@@ -1,0 +1,13 @@
+{
+  "scenarios": [
+    {
+      "id": "atrapa-001",
+      "file": "atrapa.json",
+      "title": "Scenariusz testowy (atrapa)",
+      "status": "testowy",
+      "area": "Test silnika",
+      "level": "Podstawowy",
+      "estimatedMinutes": 2
+    }
+  ]
+}

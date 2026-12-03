@@ -1,0 +1,312 @@
+{
+  "id": "atrapa-001",
+  "version": "0.1.0",
+  "title": "Scenariusz testowy (atrapa)",
+  "status": "testowy",
+  "banner": "SCENARIUSZ TESTOWY — brak treści medycznych",
+  "area": "Test silnika",
+  "level": "Podstawowy",
+  "estimatedMinutes": 2,
+  "disclaimer": "Materiał edukacyjny, nie jest wyrobem medycznym. Ten scenariusz jest atrapą bez treści medycznych.",
+  "startNodeId": "krok-1",
+  "dispatch": {
+    "title": "Wezwanie testowe",
+    "text": "To jest fikcyjne wezwanie-atrapa, wyłącznie do sprawdzenia działania aplikacji. Nie opisuje zdarzenia, pacjenta ani postępowania."
+  },
+  "paramSchema": [
+    {
+      "id": "rr",
+      "label": "RR",
+      "unit": ""
+    },
+    {
+      "id": "hr",
+      "label": "HR",
+      "unit": ""
+    },
+    {
+      "id": "spo2",
+      "label": "SpO₂",
+      "unit": ""
+    },
+    {
+      "id": "etco2",
+      "label": "EtCO₂",
+      "unit": ""
+    },
+    {
+      "id": "gcs",
+      "label": "GCS",
+      "unit": ""
+    },
+    {
+      "id": "rytm",
+      "label": "Rytm",
+      "unit": ""
+    },
+    {
+      "id": "glikemia",
+      "label": "Glikemia",
+      "unit": ""
+    }
+  ],
+  "nodes": {
+    "krok-1": {
+      "id": "krok-1",
+      "type": "decision",
+      "description": "Krok testowy 1. Wybierz jedną opcję atrapy — treść nie jest medyczna.",
+      "timeLimitSec": 25,
+      "timeoutNext": "pogorszenie",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Wyjaśnienie-atrapa: brak decyzji w limicie czasu przenosi do węzła pogorszenia. To nie jest treść medyczna.",
+        "source": "Źródło-atrapa (brak treści medycznej)"
+      },
+      "params": {
+        "rr": {
+          "value": "—"
+        },
+        "hr": {
+          "value": "70",
+          "example": true
+        },
+        "spo2": {
+          "value": "98",
+          "example": true
+        },
+        "etco2": {
+          "value": "—"
+        },
+        "gcs": {
+          "value": "15",
+          "example": true
+        },
+        "rytm": {
+          "value": "—"
+        },
+        "glikemia": {
+          "value": "—"
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Opcja A (atrapa)",
+          "next": "krok-2",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "timeBonusMax": 10,
+          "explanation": "Wyjaśnienie-atrapa: opcja A jest oznaczona jako poprawna, żeby pokazać punktację i premię za czas. Nie stanowi treści medycznej.",
+          "source": "Źródło-atrapa (brak treści medycznej)"
+        },
+        {
+          "id": "b",
+          "label": "Opcja B (atrapa)",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "timeBonusMax": 0,
+          "explanation": "Wyjaśnienie-atrapa: opcja B jest błędem niekrytycznym. Scenariusz można kontynuować. Nie stanowi treści medycznej.",
+          "source": "Źródło-atrapa (brak treści medycznej)"
+        },
+        {
+          "id": "c",
+          "label": "Opcja C (atrapa)",
+          "next": "koniec",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "timeBonusMax": 0,
+          "explanation": "Wyjaśnienie-atrapa: opcja C jest błędem krytycznym i kończy scenariusz jako niezaliczony. Nie stanowi treści medycznej.",
+          "source": "Źródło-atrapa (brak treści medycznej)"
+        },
+        {
+          "id": "d",
+          "label": "Opcja D (atrapa)",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "timeBonusMax": 0,
+          "explanation": "Wyjaśnienie-atrapa: opcja D jest błędem niekrytycznym. Nie stanowi treści medycznej.",
+          "source": "Źródło-atrapa (brak treści medycznej)"
+        }
+      ]
+    },
+    "pogorszenie": {
+      "id": "pogorszenie",
+      "type": "decision",
+      "description": "Krok testowy po upływie czasu. Parametry przykładowe zmieniły się, aby pokazać gałąź pogorszenia. Treść nie jest medyczna.",
+      "timeLimitSec": 20,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Wyjaśnienie-atrapa: ponowny brak decyzji kończy scenariusz. Nie stanowi treści medycznej.",
+        "source": "Źródło-atrapa (brak treści medycznej)"
+      },
+      "params": {
+        "rr": {
+          "value": "—"
+        },
+        "hr": {
+          "value": "90",
+          "example": true,
+          "trend": "up"
+        },
+        "spo2": {
+          "value": "94",
+          "example": true,
+          "trend": "down"
+        },
+        "etco2": {
+          "value": "—"
+        },
+        "gcs": {
+          "value": "14",
+          "example": true,
+          "trend": "down"
+        },
+        "rytm": {
+          "value": "—"
+        },
+        "glikemia": {
+          "value": "—"
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Opcja A (atrapa)",
+          "next": "koniec",
+          "correct": true,
+          "critical": false,
+          "points": 15,
+          "timeBonusMax": 5,
+          "explanation": "Wyjaśnienie-atrapa: po timeoutcie nadal można wybrać poprawną opcję atrapy. Nie stanowi treści medycznej.",
+          "source": "Źródło-atrapa (brak treści medycznej)"
+        },
+        {
+          "id": "b",
+          "label": "Opcja B (atrapa)",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "timeBonusMax": 0,
+          "explanation": "Wyjaśnienie-atrapa: błędna opcja po pogorszeniu. Nie stanowi treści medycznej.",
+          "source": "Źródło-atrapa (brak treści medycznej)"
+        }
+      ]
+    },
+    "krok-2": {
+      "id": "krok-2",
+      "type": "decision",
+      "description": "Krok testowy 2. Ostatnia decyzja atrapy — treść nie jest medyczna.",
+      "timeLimitSec": 20,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Wyjaśnienie-atrapa: brak decyzji w drugim kroku kończy scenariusz. Nie stanowi treści medycznej.",
+        "source": "Źródło-atrapa (brak treści medycznej)"
+      },
+      "params": {
+        "rr": {
+          "value": "—"
+        },
+        "hr": {
+          "value": "68",
+          "example": true,
+          "trend": "down"
+        },
+        "spo2": {
+          "value": "98",
+          "example": true
+        },
+        "etco2": {
+          "value": "—"
+        },
+        "gcs": {
+          "value": "15",
+          "example": true
+        },
+        "rytm": {
+          "value": "—"
+        },
+        "glikemia": {
+          "value": "—"
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Opcja A (atrapa)",
+          "next": "koniec",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "timeBonusMax": 10,
+          "explanation": "Wyjaśnienie-atrapa: opcja A w drugim kroku jest poprawna. Nie stanowi treści medycznej.",
+          "source": "Źródło-atrapa (brak treści medycznej)"
+        },
+        {
+          "id": "b",
+          "label": "Opcja B (atrapa)",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "timeBonusMax": 0,
+          "explanation": "Wyjaśnienie-atrapa: opcja B w drugim kroku jest błędna, ale niekrytyczna. Nie stanowi treści medycznej.",
+          "source": "Źródło-atrapa (brak treści medycznej)"
+        },
+        {
+          "id": "c",
+          "label": "Opcja C (atrapa)",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "timeBonusMax": 0,
+          "explanation": "Wyjaśnienie-atrapa: opcja C w drugim kroku jest błędna, ale niekrytyczna. Nie stanowi treści medycznej.",
+          "source": "Źródło-atrapa (brak treści medycznej)"
+        }
+      ]
+    },
+    "koniec": {
+      "id": "koniec",
+      "type": "end",
+      "description": "Koniec scenariusza testowego. Poniżej podsumowanie przebiegu — bez treści medycznych.",
+      "params": {
+        "rr": {
+          "value": "—"
+        },
+        "hr": {
+          "value": "68",
+          "example": true
+        },
+        "spo2": {
+          "value": "98",
+          "example": true
+        },
+        "etco2": {
+          "value": "—"
+        },
+        "gcs": {
+          "value": "15",
+          "example": true
+        },
+        "rytm": {
+          "value": "—"
+        },
+        "glikemia": {
+          "value": "—"
+        }
+      }
+    }
+  }
+}
