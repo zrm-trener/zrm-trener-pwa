@@ -160,7 +160,7 @@ function renderMonitor(params, schema, { showExampleLegend = true } = {}) {
       const exClass = p.example ? " has-example" : "";
       return `<div class="monitor-cell">
         <span class="mon-label">${esc(field.label)}</span>
-        <div class="mon-value${exClass}">${esc(p.value)}${unit}${trend}</div>
+        <div class="mon-value${exClass}"><span class="mon-reading">${esc(p.value)}${unit}</span>${trend}</div>
       </div>`;
     })
     .join("");

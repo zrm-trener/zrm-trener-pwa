@@ -1,5 +1,5 @@
 /* Cache-first. Po zmianie zasobów podnieś CACHE_VERSION. */
-const CACHE_VERSION = "zrm-trener-v6";
+const CACHE_VERSION = "zrm-trener-v7";
 
 const ASSETS = [
   "./",
