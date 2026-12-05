@@ -1,6 +1,94 @@
 {
   "scenarios": [
     {
+      "id": "nzk-vf-01",
+      "title": "NZK w karetce – migotanie komór (VF)",
+      "status": "testowy",
+      "category": "als",
+      "level": "Średni",
+      "estimatedMinutes": 7,
+      "free": true,
+      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+      "file": "01-nzk-vf.json"
+    },
+    {
+      "id": "anafilaksja-01",
+      "title": "Anafilaksja po użądleniu",
+      "status": "testowy",
+      "category": "als",
+      "level": "Podstawowy",
+      "estimatedMinutes": 5,
+      "free": true,
+      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+      "file": "02-anafilaksja.json"
+    },
+    {
+      "id": "hipoglikemia-01",
+      "title": "Nieprzytomny pacjent z cukrzycą – hipoglikemia",
+      "status": "testowy",
+      "category": "als",
+      "level": "Podstawowy",
+      "estimatedMinutes": 4,
+      "free": true,
+      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+      "file": "03-hipoglikemia.json"
+    },
+    {
+      "id": "stemi-dolny-01",
+      "title": "Ból w klatce piersiowej – STEMI ściany dolnej",
+      "status": "testowy",
+      "category": "als",
+      "level": "Średni",
+      "estimatedMinutes": 6,
+      "free": true,
+      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+      "file": "04-stemi-dolny.json"
+    },
+    {
+      "id": "stan-padaczkowy-01",
+      "title": "Drgawki trwające ponad 5 minut – stan padaczkowy",
+      "status": "testowy",
+      "category": "als",
+      "level": "Średni",
+      "estimatedMinutes": 5,
+      "free": true,
+      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+      "file": "05-stan-padaczkowy.json"
+    },
+    {
+      "id": "pediatria-nzk-vf-01",
+      "title": "Pediatria – NZK u dziecka, VF, dawki na kg",
+      "status": "testowy",
+      "category": "als",
+      "level": "Zaawansowany",
+      "estimatedMinutes": 8,
+      "free": true,
+      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+      "file": "06-pediatria-nzk-vf.json"
+    },
+    {
+      "id": "wstrzas-krwotoczny-01",
+      "title": "Uraz – wstrząs krwotoczny po wypadku motocyklowym",
+      "status": "testowy",
+      "category": "urazy",
+      "level": "Średni",
+      "estimatedMinutes": 6,
+      "free": true,
+      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+      "file": "07-wstrzas-krwotoczny.json"
+    },
+    {
+      "id": "opioidy-01",
+      "title": "Przedawkowanie opioidów – depresja oddechowa",
+      "status": "testowy",
+      "category": "als",
+      "level": "Podstawowy",
+      "estimatedMinutes": 5,
+      "free": true,
+      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+      "file": "08-przedawkowanie-opioidow.json"
+    },
+    {
       "id": "als-makieta-01",
       "title": "ALS · scenariusz-makieta 1",
       "status": "testowy",
@@ -9,62 +97,7 @@
       "estimatedMinutes": 3,
       "free": true,
       "playerRole": "kierownik zespołu S",
-      "file": "als-makieta-01.json"
-    },
-    {
-      "id": "bls-makieta-01",
-      "title": "BLS · scenariusz-makieta 1",
-      "status": "testowy",
-      "category": "bls",
-      "level": "Podstawowy",
-      "estimatedMinutes": 3,
-      "free": true,
-      "playerRole": "członek zespołu P",
-      "file": "bls-makieta-01.json"
-    },
-    {
-      "id": "urazy-makieta-01",
-      "title": "Urazy · scenariusz-makieta 1",
-      "status": "testowy",
-      "category": "urazy",
-      "level": "Średni",
-      "estimatedMinutes": 3,
-      "free": true,
-      "playerRole": "kierownik zespołu P",
-      "file": "urazy-makieta-01.json"
-    },
-    {
-      "id": "als-makieta-02",
-      "title": "ALS · scenariusz-makieta 2",
-      "status": "testowy",
-      "category": "als",
-      "level": "Zaawansowany",
-      "estimatedMinutes": 3,
-      "free": true,
-      "playerRole": "kierownik zespołu S",
-      "file": "als-makieta-02.json"
-    },
-    {
-      "id": "bls-makieta-02",
-      "title": "BLS · scenariusz-makieta 2",
-      "status": "testowy",
-      "category": "bls",
-      "level": "Średni",
-      "estimatedMinutes": 3,
-      "free": false,
-      "playerRole": "członek zespołu S",
-      "file": "bls-makieta-02.json"
-    },
-    {
-      "id": "atrapa-001",
-      "file": "atrapa.json",
-      "title": "Scenariusz testowy silnika (atrapa)",
-      "status": "testowy",
-      "category": "bls",
-      "level": "Podstawowy",
-      "estimatedMinutes": 2,
-      "free": true,
-      "playerRole": "—",
+      "file": "als-makieta-01.json",
       "hidden": true
     }
   ]

@@ -99,12 +99,21 @@ export function currentStreak() {
 }
 
 /* ---------- wyniki scenariuszy ---------- */
+/** Klucz tożsamości przebiegu: runId, a dla starszych wpisów (bez runId) scenariusz + start + koniec. */
+const runKey = (r) => r.runId || `${r.scenarioId}|${r.startedAt}|${r.finishedAt}`;
 export function loadResults() {
   const data = read(RESULTS_KEY, []);
-  return Array.isArray(data) ? data : [];
+  if (!Array.isArray(data)) return [];
+  // dawny błąd: finish() zapisywało każdy przebieg dwa razy (inne id, ten sam start i koniec) — odczyt je scala
+  const seen = new Set();
+  const uniq = data.filter((r) => { const k = runKey(r); if (seen.has(k)) return false; seen.add(k); return true; });
+  if (uniq.length !== data.length) write(RESULTS_KEY, uniq);
+  return uniq;
 }
 export function saveResult(result) {
   const items = loadResults();
+  const dup = items.find((r) => runKey(r) === runKey(result));
+  if (dup) return dup; // idempotentne: ten sam przebieg nie zapisze się drugi raz
   items.unshift(result);
   write(RESULTS_KEY, items.slice(0, 100));
   return result;
@@ -113,13 +122,14 @@ export function lastResultFor(scenarioId) {
   return loadResults().find((r) => r.scenarioId === scenarioId) || null;
 }
 
-export function resultFromSnapshot(snap) {
+export function resultFromSnapshot(snap, runId = null) {
   const decisions = snap.history.filter((s) => !s.timedOut);
   const avgMs = snap.history.length
     ? Math.round(snap.history.reduce((a, s) => a + s.decisionMs, 0) / snap.history.length)
     : 0;
   return {
     id: crypto.randomUUID ? crypto.randomUUID() : `r-${Date.now()}`,
+    runId: runId || undefined,
     scenarioId: snap.scenario.id,
     scenarioVersion: snap.scenario.version,
     scenarioTitle: snap.scenario.title,

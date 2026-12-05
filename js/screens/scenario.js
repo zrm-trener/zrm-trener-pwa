@@ -1,7 +1,8 @@
 /** Scenariusz: briefing → decyzje z timerem → pauza / koniec czasu → omówienie → karta wiarygodności. */
 import { h, icon, catChip, openModal, snackbar, fmtSec, download } from "../ui.js";
-import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSourceSheet, nDecyzji, vibrationSupported, scenarioLocked } from "../core.js";
+import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSourceSheet, nDecyzji, vibrationSupported, scenarioLocked, contentLabel } from "../core.js";
 import { verdict, ruleText } from "../scoring.js";
+import { sourceInfo, withDot } from "../sources.js";
 import { createEngine } from "../engine.js";
 import { getState, updateState, saveResult, resultFromSnapshot, saveSession, loadSession, clearSession, loadResults, addReview, markActiveToday, todayKey } from "../storage.js";
 import { T } from "../legal.js";
@@ -10,28 +11,74 @@ import { APP_NAME, CONTENT_LABEL, APP_VERSION, PASS_RULE } from "../config.js";
 const PHASE_LABEL = { spokojnie: "Spokojnie", uwaga: "Uwaga", krytycznie: "Krytycznie" };
 const PHASE_ICON = { spokojnie: "clock", uwaga: "warn", krytycznie: "octagon" };
 
+const newRunId = () => (crypto.randomUUID ? crypto.randomUUID() : `run-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+const NO_LIMIT = "bez limitu czasu (limit ustali recenzent)";
+const decisionNodes = (sc) => Object.values(sc.nodes).filter((n) => n.type === "decision");
+
+/** Opis limitów w briefingu. Tryb dzienny to jedna decyzja (pierwszy krok), nie cały scenariusz. */
+export function limitText(sc, daily = false) {
+  const first = sc.nodes[sc.startNodeId];
+  if (daily) return `1 decyzja · ${first.timeLimitSec != null ? `limit ${first.timeLimitSec} s` : NO_LIMIT}`;
+  const nodes = decisionNodes(sc);
+  const lim = nodes.map((n) => n.timeLimitSec).filter((x) => x != null);
+  const unl = nodes.length - lim.length;
+  let t = nDecyzji(nodes.length);
+  if (lim.length) { const a = Math.min(...lim), b = Math.max(...lim); t += ` · limit ${a === b ? a : `${a}–${b}`} s na krok`; }
+  if (unl) t += ` · ${unl === nodes.length ? "wszystkie kroki" : `${unl} z ${nodes.length} kroków`} ${NO_LIMIT}`;
+  return t;
+}
+
+/** Baner „treść w recenzji” — na briefingu, w omówieniu i na karcie wiarygodności (tekst z pliku scenariusza). */
+export function reviewBanner(sc) {
+  if (!sc || (sc.status !== "testowy" && !sc.reviewStatus)) return null;
+  return h("div", { class: "warn-box", role: "note", "data-testid": "review-banner" }, icon("warn"),
+    h("span", {}, sc.reviewStatus ? h("b", {}, `${sc.reviewStatus}. `) : null, sc.banner || "Treść w trakcie recenzji medycznej"));
+}
+
+/** Karta uproszczona (np. 07): widoczny znacznik i notka z pliku scenariusza — na briefingu, w omówieniu i na karcie wiarygodności. */
+export function simplifiedBlock(sc) {
+  if (!sc?.simplified) return null;
+  return h("div", { class: "info-box", role: "note", "data-testid": "simplified" }, icon("info"),
+    h("span", {}, h("b", {}, "Wersja uproszczona. "), sc.simplifiedNote || "Scenariusz uproszczony."));
+}
+/** Zdanie o progu dydaktycznym wycinamy z debrief.source — dopisek przy werdykcie pochodzi tylko z config (PASS_RULE.note). */
+const stripPassSentence = (s) => String(s || "").replace(/\s*Próg dydaktyczny[^.]*\.\s*$/, "").trim();
+
+/** Znaczniki recenzji (proposal, openPoints) — tryb testowy. */
+function markChips(x) {
+  const out = [];
+  if (x?.proposal) out.push(h("span", { class: "rv rv-prop", "data-mark": "proposal" }, "PROPOZYCJA"));
+  for (const op of x?.openPoints || []) out.push(h("span", { class: "rv", "data-mark": "open" }, op));
+  return out;
+}
+const ORIGIN = { card: "uzasadnienie z karty", derived: "uzasadnienie wyprowadzone z faktów karty — do potwierdzenia", missing: "brak uzasadnienia w karcie" };
+const TREND = { up: "↑", down: "↓" };
+
 /* ---------------- 11 briefing ---------------- */
 export async function briefingScreen(id, query) {
   const sc = await loadScenario(id);
   runtime.currentScenarioId = sc.id;
   if (!sc.free && !getState().purchased) return go("#/zakup");
   const first = sc.nodes[sc.startNodeId];
+  const src = sourceInfo(sc);
   const params = sc.paramSchema.map((p) => h("div", { class: "row", style: { justifyContent: "space-between", padding: "6px 0", borderTop: "1px solid var(--outline-variant)" } }, h("span", { class: "small" }, p.label), h("b", { class: "small" }, `${first.params?.[p.id]?.value ?? "—"}${p.unit && first.params?.[p.id]?.value !== "—" ? ` ${p.unit}` : ""}`)));
   const daily = query.get("dzienna") === "1";
   const session = loadSession();
   const hasSession = session && session.scenarioId === sc.id;
   return subScreen("briefing", "", [
-    h("div", { class: "row" }, catChip(sc.category), h("span", { class: "chip", style: { cursor: "default" } }, `Rola: ${sc.playerRole}`)),
+    h("div", { class: "row" }, catChip(sc.category), sc.simplified ? h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-simplified" }, "wersja uproszczona") : null, h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-role" }, `Rola: ${sc.playerRole}`)),
     h("h1", { class: "h1" }, sc.title),
-    h("p", { class: "small muted" }, `${sc.level} · ok. ${sc.estimatedMinutes} min · ${nDecyzji(Object.values(sc.nodes).filter((n) => n.type === "decision").length)} · limit ${Math.min(...Object.values(sc.nodes).filter((n) => n.type === "decision").map((n) => n.timeLimitSec))}–${Math.max(...Object.values(sc.nodes).filter((n) => n.type === "decision").map((n) => n.timeLimitSec))} s na krok${daily ? " · tryb: jedna decyzja dziennie" : ""}`),
-    sc.status === "testowy" ? h("div", { class: "warn-box" }, icon("warn"), h("span", {}, sc.banner || "Scenariusz-makieta")) : null,
+    h("p", { class: "small muted", "data-testid": "brief-limits" }, `${sc.level} · ok. ${sc.estimatedMinutes} min · ${limitText(sc, daily)}${daily ? " · tryb: jedna decyzja dziennie" : ""}`),
+    reviewBanner(sc) || (sc.status === "testowy" ? h("div", { class: "warn-box" }, icon("warn"), h("span", {}, sc.banner || "Scenariusz-makieta")) : null),
+    simplifiedBlock(sc),
+    reviewNotes(sc),
     h("section", { class: "card" },
       h("p", { class: "overline" }, sc.dispatch.title),
       h("p", { style: { fontStyle: "italic", margin: "6px 0 10px" } }, sc.dispatch.text),
       params),
     h("div", { class: "row small" }, h("span", { style: { color: "var(--spokojnie-main)" } }, icon("clock")), h("span", {}, h("b", {}, "Zegar ruszy po dotknięciu Start. "), "Limit liczy tylko czas decyzji, nie czytanie.")),
     h("p", { class: "small muted", "data-testid": "t9" }, T.T9),
-    mockFooter(),
+    mockFooter("", sc),
     h("div", { class: "actionbar" },
       hasSession ? h("button", { class: "btn btn-tonal btn-block", onclick: () => go(`#/gra/${sc.id}?wznow=1`), "data-testid": "resume-brief" }, "Wznów przerwany scenariusz") : null,
       h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": "start", onclick: () => {
@@ -39,7 +86,7 @@ export async function briefingScreen(id, query) {
         runtime.play = null;
         go(`#/gra/${sc.id}${daily ? "?dzienna=1" : ""}`);
       } }, icon("play"), "Start"),
-      h("p", { class: "xs muted", style: { textAlign: "center" }, "data-testid": "t17" }, `${T.ERC_LABEL}. ${T.T17(sc.contentUpdated || "[RRRR-MM-DD]", sc.version)}`)),
+      h("p", { class: "xs muted", style: { textAlign: "center" }, "data-testid": "t17" }, `${withDot(src.short || T.ERC_LABEL)} ${src.t17(sc.contentUpdated, sc.version)}`)),
   ], { backTo: "#/testy", closeIcon: true, actions: [h("button", { class: "icon-btn", "aria-label": "ⓘ Źródło dźwięku", onclick: soundSourceSheet }, icon("volume"))] });
 }
 
@@ -58,11 +105,11 @@ export async function playScreen(id, query) {
     if (saved && saved.scenarioId === sc.id) {
       engine = createEngine(sc, { restore: saved.engine });
       restoredTimeout = saved.pendingTimeout || null;
-      runtime.play = { engine, scenario: sc, daily: saved.daily };
+      runtime.play = { engine, scenario: sc, daily: saved.daily, runId: saved.runId || newRunId() };
     } else {
       engine = createEngine(sc);
       engine.start();
-      runtime.play = { engine, scenario: sc, daily };
+      runtime.play = { engine, scenario: sc, daily, runId: newRunId() };
     }
   }
   const play = runtime.play;
@@ -84,7 +131,7 @@ export async function playScreen(id, query) {
     h("div", { class: "prog" }, progI), srLive);
   const body = h("main", { class: "play-body", id: "main", tabindex: "-1" });
   const root = h("div", { class: "play", "data-screen": "decyzja" }, timerbar, body,
-    h("p", { class: "play-foot" }, "Nazwy międzynarodowe · dawki po recenzji · ", h("b", {}, CONTENT_LABEL)));
+    h("p", { class: "play-foot" }, "Nazwy międzynarodowe · dawki po recenzji · ", h("b", {}, contentLabel(sc))));
 
   let renderedNode = null;
   let lastPhase = null;
@@ -97,7 +144,7 @@ export async function playScreen(id, query) {
 
   let pendingTimeout = null;
   function persist() {
-    saveSession({ scenarioId: sc.id, daily: play.daily, engine: engine.serialize(), pendingTimeout });
+    saveSession({ scenarioId: sc.id, daily: play.daily, runId: play.runId, engine: engine.serialize(), pendingTimeout });
   }
 
   function renderBody(snap) {
@@ -110,9 +157,13 @@ export async function playScreen(id, query) {
       return h("div", { class: "mp" }, h("div", { class: "ml" }, p.label.replace(/\s*\(.*\)/, "")), h("div", { class: "mv" }, v.value), h("div", { class: "mu" }, p.unit || (p.label.match(/\((.*)\)/)?.[1] ?? "")),
         v.trend !== "none" ? h("div", { class: "trend" }, v.trend === "up" ? "↑ wzrost" : "↓ spadek") : null, v.example ? h("div", { class: "mu" }, "przykład") : null);
     };
-    const opts = node.options.map((o, i) =>
-      h("button", { class: "opt", "data-testid": `opt-${o.id}`, onclick: (e) => choose(o.id, e.currentTarget) },
-        h("span", { class: "key", "aria-hidden": "true" }, "ABCD"[i]), h("span", {}, o.label)));
+    const opts = node.options.map((o, i) => {
+      const marks = markChips(o); // tryb testowy: PROPOZYCJA i otwarte punkty; uwagi i ocena dopiero w omówieniu
+      return h("button", { class: "opt", "data-testid": `opt-${o.id}`, onclick: (e) => choose(o.id, e.currentTarget) },
+        h("span", { class: "key", "aria-hidden": "true" }, "ABCD"[i]),
+        h("span", { class: "opt-main" }, h("span", {}, o.label), marks.length ? h("span", { class: "rvrow", "data-testid": `opt-marks-${o.id}` }, marks) : null));
+    });
+    const nodeMarks = markChips(node);
     body.replaceChildren(
       h("div", { class: "role-row" }, catChip(sc.category), h("span", { class: "grow" }, sc.playerRole[0].toUpperCase() + sc.playerRole.slice(1)),
         h("button", { class: "icon-btn", "aria-label": "Telefon do lekarza (SBAR)", onclick: sbarSheet, "data-testid": "sbar" }, icon("phone")),
@@ -121,6 +172,8 @@ export async function playScreen(id, query) {
         h("div", { class: "mgrid" }, shown.map(mp)),
         h("div", { class: "all" }, h("button", { onclick: () => allParams(snap), "data-testid": "all-params" }, `Wszystkie parametry (${sc.paramSchema.length}) ▾`))),
       h("p", { class: "question", id: "q" }, node.description),
+      snap.unlimited ? h("p", { class: "small no-limit-note", "data-testid": "no-limit-note" }, icon("clock"), `Krok ${NO_LIMIT}.`) : null,
+      nodeMarks.length ? h("div", { class: "rvrow", "data-testid": "node-marks" }, nodeMarks) : null,
       h("div", { class: "options", role: "group", "aria-labelledby": "q" }, opts));
   }
 
@@ -129,7 +182,7 @@ export async function playScreen(id, query) {
       h("h2", { class: "h2" }, "Wszystkie parametry"),
       h("dl", { style: { background: "var(--mon-surface)", color: "var(--mon-on-surface)", borderRadius: "16px", padding: "8px 14px" } },
         sc.paramSchema.map((p) => h("div", { class: "row", style: { justifyContent: "space-between", minHeight: "40px", borderBottom: "1px solid var(--mon-divider)" } }, h("dt", { style: { color: "var(--mon-label)" } }, p.label), h("dd", { style: { margin: 0, fontWeight: 800 } }, `${snap.params[p.id]?.value ?? "—"} ${snap.params[p.id]?.value !== "—" ? p.unit : ""}`)))),
-      h("p", { class: "xs muted" }, "Zegar biegnie dalej. Wartości: makieta."),
+      h("p", { class: "xs muted" }, sc.reviewStatus ? "Zegar biegnie dalej (o ile krok ma limit). Wartości z karty; po kroku 1 brak nowych wartości w karcie (OP-8)." : "Zegar biegnie dalej. Wartości: makieta."),
       h("button", { class: "btn btn-filled btn-block", onclick: () => m.close() }, "Wróć do decyzji")), { sheet: true, label: "Wszystkie parametry" });
   }
 
@@ -167,8 +220,10 @@ export async function playScreen(id, query) {
   }
 
   function finish(snap) {
+    if (play.finished) return; // idempotentne: finish() bywa wołane z kliknięcia opcji i z pętli timera
+    play.finished = true;
     stop();
-    const result = resultFromSnapshot(snap);
+    const result = resultFromSnapshot(snap, play.runId);
     if (play.daily) {
       result.daily = true;
       result.aborted = false;
@@ -176,7 +231,6 @@ export async function playScreen(id, query) {
     }
     saveResult(result);
     clearSession();
-    play.finished = true;
     runtime.play = null;
     runtime.inSession = false;
     // błędne kroki wracają w powtórkach
@@ -229,7 +283,7 @@ export async function playScreen(id, query) {
     const m = openModal(h("div", { class: "stack", "data-screen-overlay": "pauza" },
       h("span", { style: { color: "var(--secondary)" } }, icon("pause")),
       h("h2", { class: "h2" }, "Scenariusz wstrzymany"),
-      h("p", { class: "small muted" }, `Zegar stoi na ${fmtSec(snap.remainingMs)}. Pauza zostanie odnotowana w omówieniu. Możesz wrócić później: Testy › Wznów.`),
+      h("p", { class: "small muted" }, `${snap.unlimited ? "Ten krok nie ma limitu czasu." : `Zegar stoi na ${fmtSec(snap.remainingMs)}.`} Pauza zostanie odnotowana w omówieniu. Możesz wrócić później: Testy › Wznów.`),
       h("div", { class: "actions" },
         h("button", { class: "btn btn-filled btn-block", "data-testid": "resume-play", "data-autofocus": true, onclick: () => m.close() }, "Wznów"),
         h("button", { class: "btn btn-outline btn-block", "data-testid": "save-exit", onclick: () => { persist(); stop(); runtime.inSession = false; runtime.play = null; m.close(true); go("#/testy"); } }, "Zakończ i zapisz postęp"),
@@ -255,10 +309,13 @@ export async function playScreen(id, query) {
     if (snap.finished) return overlayOpen ? null : finish(snap);
     if (snap.nodeId !== renderedNode) renderBody(snap);
     const ph = snap.timerPhase;
-    clock.textContent = fmtSec(snap.remainingMs);
+    const unl = snap.unlimited; // krok bez licznika: nie ma limitu, więc nie ma też końca czasu
+    clock.textContent = unl ? "∞" : fmtSec(snap.remainingMs);
+    clock.setAttribute("aria-label", unl ? "bez limitu czasu" : "");
+    timerbar.dataset.unlimited = unl ? "1" : "0";
     const stepNo = snap.history.length + 1;
-    stepLabel.textContent = `Krok ${stepNo} z ${totalSteps} · limit ${snap.timeLimitSec} s${snap.paused ? " · pauza" : ""}`;
-    progI.style.transform = `scaleX(${snap.timeLimitSec ? snap.remainingMs / (snap.timeLimitSec * 1000) : 0})`;
+    stepLabel.textContent = `Krok ${stepNo} z ${play.daily ? 1 : totalSteps} · ${unl ? "bez limitu czasu" : `limit ${snap.timeLimitSec} s`}${snap.paused ? " · pauza" : ""}`;
+    progI.style.transform = `scaleX(${!unl && snap.timeLimitSec ? Math.max(0, Math.min(1, snap.remainingMs / (snap.timeLimitSec * 1000))) : 0})`;
     if (ph !== lastPhase) {
       lastPhase = ph;
       timerbar.dataset.phase = ph;
@@ -324,6 +381,32 @@ export async function playScreen(id, query) {
   return root;
 }
 
+/** Formuła źródeł scenariusza (pole sourceFormula): krótka, pełna i aktywne linki, jeśli licencja ich wymaga. DOI zostaje tekstem. */
+export function sourceBlock(sc, { full = true } = {}) {
+  const src = sourceInfo(sc);
+  return h("div", { class: "src-formula", "data-testid": "src-formula" },
+    h("p", { class: "small", "data-testid": "src-short" }, withDot(src.short)),
+    full ? (src.full ? h("p", { class: "small", "data-testid": "src-full" }, src.full)
+      : h("p", { class: "xs muted", "data-testid": "src-missing" }, "Pełna formuła źródeł: brak w pliku scenariusza (pole sourceFormula.full) — do uzupełnienia.")) : null,
+    full && src.doi && !String(src.full || "").includes(src.doi) ? h("p", { class: "xs muted", "data-testid": "src-doi" }, `DOI: ${src.doi}`) : null,
+    full && src.links.length ? h("p", { class: "small", "data-testid": "src-links" }, src.links.map((l, i) => [i ? " · " : "", h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer" }, l.label || l.url)])) : null);
+}
+function sourceSection(sc) {
+  return h("section", { class: "card", "data-testid": "cred-sources" }, h("b", {}, "Źródła tego scenariusza"), sourceBlock(sc));
+}
+
+/** Uwagi recenzji na poziomie scenariusza (otwarte punkty, propozycje) — rozwijane. */
+function reviewNotes(sc) {
+  const ops = sc.openPoints || [], props = sc.proposalItems || [];
+  if (!ops.length && !props.length && !sc.estimatedMinutesNote && !sc.categoryNote) return null;
+  return h("details", { class: "rv-details", "data-testid": "review-notes" },
+    h("summary", {}, `Uwagi recenzji: ${ops.length} otwartych punktów${props.length ? `, ${props.length} propozycji` : ""}`),
+    ops.length ? h("div", { class: "rvrow" }, ops.map((o) => h("span", { class: "rv", "data-mark": "open" }, o))) : null,
+    props.length ? h("ul", { class: "small" }, props.map((x) => h("li", {}, h("b", {}, "PROPOZYCJA: "), x))) : null,
+    sc.estimatedMinutesNote ? h("p", { class: "small" }, sc.estimatedMinutesNote) : null,
+    sc.categoryNote ? h("p", { class: "small" }, sc.categoryNote) : null);
+}
+
 function correctOptionLabel(sc, nodeId) {
   const n = sc.nodes[nodeId];
   return (n?.options || []).filter((o) => o.correct).map((o) => o.label).join(" / ") || "—";
@@ -362,14 +445,42 @@ export async function debriefScreen(resultId) {
   const cls = sum.passed ? "pass" : "fail"; // B1: kolor, kształt i słowo mówią to samo; „Zaliczony” nigdy przy zbyt małej liczbie trafnych
   const userPauses = (r.pauses || []).filter((p) => p.reason !== "timeout-screen");
   const stepCards = (r.steps || []).map((s, i) => {
+    const node = sc?.nodes[s.nodeId];
     const co = sc ? correctOption(sc, s.nodeId) : null;
-    const title = sc?.nodes[s.nodeId]?.stepTitle || `Krok ${i + 1}`;
+    const chosen = node?.options?.find((o) => o.id === s.optionId) || null;
+    const title = node?.stepTitle || `Krok ${i + 1}`;
+    const wrong = !s.correct;
+    const srcs = [...new Set([s.source, wrong ? co?.source : null].filter(Boolean))];
+    // tryb testowy: znaczniki recenzji przy kroku i przy opcjach
+    const optNote = (o, who) => o ? h("div", { class: "rv-opt", "data-testid": `rv-opt-${o.id}` },
+      h("p", { class: "xs" }, h("b", {}, `${who} (opcja ${o.id.toUpperCase()}): `), [o.grade, ORIGIN[o.explanationOrigin]].filter(Boolean).join(" · ")),
+      markChips(o).length ? h("div", { class: "rvrow" }, markChips(o)) : null,
+      o.reviewNote ? h("p", { class: "xs" }, o.reviewNote) : null,
+      o.effect ? h("p", { class: "xs" }, `Skutek tej decyzji (kierunek, informacyjnie): ${Object.entries(o.effect).filter(([k]) => k !== "valuesMissing").map(([k, v]) => `${sc.paramSchema.find((p) => p.id === k)?.label.replace(/\s*\(.*\)/, "") || k} ${TREND[v.trend] || ""}`).join(", ")}${o.effect.valuesMissing ? " — wartości liczbowe do uzupełnienia" : ""}.`) : null) : null;
+    const nodeHas = node && (node.proposal || node.openPoints?.length || node.reviewNote || node.timeLimitMissing || node.missingOptions?.length);
+    const notes = sc && (nodeHas || chosen || co) ? h("details", { class: "rv-details", "data-testid": `rv-notes-${i + 1}` },
+      h("summary", {}, "Uwagi recenzji do tego kroku"),
+      nodeHas ? h("div", { class: "rv-opt" },
+        markChips(node).length ? h("div", { class: "rvrow" }, markChips(node)) : null,
+        node.timeLimitMissing ? h("p", { class: "xs" }, `Limit czasu tego kroku: brak w karcie${node.timeLimitProposalSec ? ` (propozycja karty ${node.timeLimitProposalSec} s — nie stosowana)` : ""}.`) : null,
+        node.missingOptions?.length ? h("p", { class: "xs" }, `Brak w karcie opcji: ${node.missingOptions.map((x) => x.toUpperCase()).join(", ")}.`) : null,
+        node.reviewNote ? h("p", { class: "xs" }, node.reviewNote) : null) : null,
+      optNote(chosen, "Twój wybór"), wrong && co && co !== chosen ? optNote(co, "Poprawna") : null) : null;
     return h("article", { class: "step-card", "data-testid": `step-${i + 1}` },
-      h("div", { class: "row" }, h("span", { style: { color: s.correct ? "var(--poprawna-main)" : "var(--krytycznie-main)" } }, icon(s.critical ? "octagon" : s.correct ? "checkCircle" : "xSquare")), h("b", {}, `Krok ${i + 1} · ${title.replace(/^Krok \d+ · /, "")}`)),
+      h("div", { class: "row" }, h("span", { style: { color: s.correct ? "var(--poprawna-main)" : "var(--krytycznie-main)" } }, icon(s.critical ? "octagon" : s.correct ? "checkCircle" : "xSquare")), h("b", {}, `Krok ${i + 1} · ${title.replace(/^Krok [\w]+ · /, "")}`)),
       h("div", { class: s.correct ? "ok-box" : "bad-box" }, h("p", { class: "small box-title" }, icon(s.correct ? "checkCircle" : s.critical ? "octagon" : "xSquare"), h("span", {}, s.correct ? "Twoja decyzja: poprawna" : s.timedOut ? "Twoja decyzja: brak w limicie czasu" : "Twoja decyzja (błędna)")), h("p", { class: "small" }, s.optionLabel), h("p", { class: "xs" }, `Czas: ${(s.decisionMs / 1000).toFixed(1).replace(".", ",")} s${s.critical ? " · błąd krytyczny" : ""}`)),
-      !s.correct && co ? h("div", { class: "ok-box" }, h("p", { class: "small box-title" }, icon("checkCircle"), h("span", {}, "Poprawne postępowanie")), h("p", { class: "small" }, co.label)) : null,
-      h("p", { class: "small" }, h("b", {}, "Dlaczego: "), s.correct ? s.explanation : (co?.explanation || s.explanation)),
-      h("span", { class: "src-chip" }, icon("doc"), s.source || "[źródło]"));
+      wrong && co ? h("div", { class: "ok-box" }, h("p", { class: "small box-title" }, icon("checkCircle"), h("span", {}, "Poprawne postępowanie")), h("p", { class: "small" }, co.label)) : null,
+      // uzasadnienia dosłownie z pliku (także „[BRAK UZASADNIENIA W KARCIE…]” i „[Wyprowadzone…]”)
+      s.correct ? h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, "Dlaczego: "), s.explanation)
+        : [h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, s.timedOut ? "Brak decyzji: " : "Dlaczego Twoja decyzja jest błędna: "), s.explanation),
+          co ? h("p", { class: "small", "data-testid": `why-ok-${i + 1}` }, h("b", {}, "Dlaczego poprawne: "), co.explanation) : null],
+      // karta 04: wybór dydaktyczny scenariusza; karta 05: pochodzenie dawki (pola didacticChoice / doseOrigin z eksportu)
+      [chosen, wrong && co !== chosen ? co : null].filter(Boolean).flatMap((o) => [
+        o.didacticChoice ? h("p", { class: "info-box small", "data-testid": `didactic-${i + 1}-${o.id}` }, icon("info"), h("span", {}, h("b", {}, `Wybór dydaktyczny scenariusza (opcja ${o.id.toUpperCase()}): `), "ocena tej opcji jest założeniem scenariusza, a nie zapisem wytycznych.")) : null,
+        o.doseOrigin ? h("p", { class: "info-box small", "data-testid": `dose-${i + 1}-${o.id}` }, icon("info"), h("span", {}, h("b", {}, `Pochodzenie dawki (opcja ${o.id.toUpperCase()}): `), o.doseOrigin)) : null]),
+      srcs.map((x) => h("span", { class: "src-chip" }, icon("doc"), x)),
+      !srcs.length ? h("span", { class: "src-chip" }, icon("doc"), "[źródło]") : null,
+      notes);
   });
   const exportText = () => debriefText(r, sc, sum);
   const rest = stepCards.slice(1);
@@ -389,14 +500,18 @@ export async function debriefScreen(resultId) {
       h("div", { class: "nums" }, h("div", {}, h("b", {}, `${sum.verdict.correct} z ${sum.verdict.total}`), h("span", { class: "xs" }, "decyzji trafnych")), h("div", {}, h("b", {}, `${avg} s`), h("span", { class: "xs" }, "śr. czas decyzji"))),
       h("p", { class: "xs", "data-testid": "verdict-rule" },
         `${ruleText()}${sum.verdict.noDecision ? ` Brak decyzji (${sum.verdict.noDecision}) liczy się jak krok błędny i daje Niezaliczony.` : ""}`,
-        sum.verdict.note ? ` ${sum.verdict.note}` : "")),
+        sourceInfo(sc).passNote ? ` ${sourceInfo(sc).passNote}` : "")),
+    reviewBanner(sc),
+    simplifiedBlock(sc),
     sum.critIdx >= 0 ? critMessage(r, sc, sum.critIdx) : null,
+    sum.verdict.unreached ? h("p", { class: "info-box", "data-testid": "verdict-unreached" }, icon("info"), h("span", {}, `Pozostałe kroki (${sum.verdict.unreached}): nieosiągnięte (scenariusz zakończony błędem krytycznym). To nie jest brak decyzji ani koniec czasu.`)) : null,
     h("p", { class: "small muted", "data-testid": "t10" }, T.T10),
     userPauses.length ? h("p", { class: "info-box" }, icon("pause"), h("span", {}, `Pauza: ${userPauses.length}× (zegar zatrzymany, bez dodatkowego czasu).`)) : null,
     r.daily ? h("p", { class: "info-box" }, icon("timer"), "Tryb: jedna decyzja dziennie.") : null,
     stepCards[0],
     restWrap,
-    h("a", { class: "list-item card", href: `#/karta/${r.scenarioId}`, "data-testid": "to-card" }, h("span", { class: "lead" }, icon("doc")), h("span", { class: "grow" }, h("b", { style: { display: "block" } }, "Karta wiarygodności"), h("span", { class: "s" }, sc ? `v${sc.credibility?.cardVersion} · ${sc.credibility?.cardStatus} · ERC 2025 · ${sc.credibility?.reviewers?.length || 0} recenzentów` : "")), icon("chev")),
+    cardDebrief(sc),
+    h("a", { class: "list-item card", href: `#/karta/${r.scenarioId}`, "data-testid": "to-card" }, h("span", { class: "lead" }, icon("doc")), h("span", { class: "grow" }, h("b", { style: { display: "block" } }, "Karta wiarygodności"), h("span", { class: "s" }, sc ? `v${sc.credibility?.cardVersion} · ${sc.credibility?.cardStatus} · ${sc.credibility?.reviewers?.length || 0} recenzentów` : "")), icon("chev")),
     h("div", { class: "grid2 no-print" },
       h("button", { class: "btn btn-tonal", onclick: () => window.print(), "data-testid": "print" }, icon("print"), "Karta do druku"),
       h("button", { class: "btn btn-outline", "data-testid": "export", onclick: async () => {
@@ -409,10 +524,28 @@ export async function debriefScreen(resultId) {
       } }, icon("share"), "Eksportuj")),
     h("a", { class: "btn btn-filled btn-big btn-block no-print", href: `#/scenariusz/${r.scenarioId}`, "data-testid": "again" }, "Powtórz scenariusz"),
     h("button", { class: "btn btn-text no-print", onclick: () => openFeedback({ type: "blad-tresc", screen: "omowienie", scenarioId: r.scenarioId }), "data-testid": "idea" }, icon("flag"), "Zgłoś pomysł lub błąd"),
-    h("p", { class: "mock-label" }, `${T.T9short} · `, h("b", {}, CONTENT_LABEL)),
+    h("p", { class: "mock-label" }, `${T.T9short} · `, h("b", {}, contentLabel(sc))),
     h("div", { class: "actionbar no-print" }, toggleBtn,
       h("button", { class: "btn btn-outline", onclick: () => openFeedback({ type: "watpliwosc", screen: "omowienie", scenarioId: r.scenarioId }), "data-testid": "doubt" }, icon("flag"), "Zgłoś wątpliwość")),
   ], { backTo: "#/testy" });
+}
+
+/** Podsumowanie scenariusza z karty (summary albo points, źródło, błędy krytyczne) — dosłownie z pliku. */
+function cardDebrief(sc) {
+  const d = sc?.debrief;
+  if (!d) return null;
+  const stepName = (id) => { const n = sc.nodes?.[id]; return n?.stepTitle?.replace(/^Krok [\w]+ · /, "") || id; };
+  const src = stripPassSentence(d.source);
+  return h("section", { class: "card", "data-testid": "card-debrief" },
+    h("p", { class: "overline" }, "Podsumowanie scenariusza (wg karty)"),
+    d.summary ? h("p", { class: "small" }, d.summary) : null,
+    d.points?.length ? h("ul", { class: "small", style: { margin: "6px 0", paddingLeft: "20px" } }, d.points.map((x) => h("li", {}, x))) : null,
+    d.criticalErrors ? h("p", { class: "small" }, h("b", {}, "Błędy krytyczne: "), d.criticalErrors) : null,
+    d.didacticChoices?.length ? h("div", { class: "info-box", "data-testid": "didactic-choices" }, icon("info"), h("div", {}, h("b", { class: "small" }, "Wybory dydaktyczne scenariusza"),
+      h("ul", { class: "small", style: { margin: "4px 0 0", paddingLeft: "18px" } }, d.didacticChoices.map((c) => h("li", {}, h("b", {}, `${stepName(c.step)}, opcja ${String(c.option).toUpperCase()}: `), c.text))))) : null,
+    d.doseNote ? h("p", { class: "info-box small", "data-testid": "dose-note" }, icon("info"), h("span", {}, h("b", {}, "Dawki: "), d.doseNote)) : null,
+    d.simplified ? h("p", { class: "small", "data-testid": "debrief-simplified" }, h("b", {}, "Uproszczenie: "), d.simplified) : null,
+    src ? h("span", { class: "src-chip" }, icon("doc"), src) : null);
 }
 
 function debriefText(r, sc, sum) {
@@ -430,13 +563,15 @@ function debriefText(r, sc, sum) {
         `Krok ${i + 1}: ${s.nodeDescription}`,
         `  Twoja decyzja: ${s.optionLabel}${s.correct ? " (poprawna)" : s.critical ? " (błąd krytyczny)" : " (błędna)"} · ${(s.decisionMs / 1000).toFixed(1)} s`,
         !s.correct && co ? `  Poprawne postępowanie: ${co.label}` : null,
-        `  Dlaczego: ${s.correct ? s.explanation : co?.explanation || s.explanation}`,
+        s.correct ? `  Dlaczego: ${s.explanation}` : `  Dlaczego Twoja decyzja jest błędna: ${s.explanation}`,
+        !s.correct && co ? `  Dlaczego poprawne: ${co.explanation}` : null,
         `  Źródło: ${s.source}`,
         "",
       ].filter(Boolean);
     }),
-    `${T.ERC_LABEL}.`,
-    `Treść: ${CONTENT_LABEL}. ${T.T9short}`,
+    withDot(sourceInfo(sc).short || T.ERC_LABEL),
+    sc?.banner ? `${sc.reviewStatus ? `${sc.reviewStatus}. ` : ""}${sc.banner}` : null,
+    `Treść: ${contentLabel(sc)}. ${T.T9short}`,
     T.T15,
     `Aplikacja ${APP_VERSION}`,
   ];
@@ -451,6 +586,8 @@ export async function credibilityScreen(id) {
   const kv = (k, v, testid) => h("div", { class: "kv", "data-testid": testid }, h("dt", {}, k), h("dd", {}, v));
   const STATUSES = ["szkic", "w recenzji", "zweryfikowany", "opublikowany", "do aktualizacji", "wycofany"];
   return subScreen("karta-wiarygodnosci", "Karta wiarygodności", [
+    reviewBanner(sc),
+    simplifiedBlock(sc),
     h("div", { class: "row" }, catChip(sc.category), h("b", { class: "grow" }, sc.title)),
     h("dl", { class: "card" },
       kv("Wersja karty / status", h("span", {}, `${c.cardVersion || "—"} · `, h("span", { class: "tag", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } }, c.cardStatus || "szkic")), "cred-status"),
@@ -466,6 +603,10 @@ export async function credibilityScreen(id) {
     h("section", { class: "card", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } },
       h("div", { class: "row" }, h("span", { style: { color: "var(--uwaga-main)", "--ico-on": "var(--uwaga-container)" } }, icon("warn")), h("b", {}, `Niezweryfikowane (${(c.unverified || []).length})`)),
       h("ul", { style: { margin: "8px 0 0", paddingLeft: "20px" } }, (c.unverified || []).map((u) => h("li", { class: "small" }, u)))),
+    (c.sourceDivergences || []).length ? h("section", { class: "card", "data-testid": "cred-divergences" }, h("b", {}, `Rozbieżności źródeł (${c.sourceDivergences.length})`), h("ul", { style: { margin: "8px 0 0", paddingLeft: "20px" } }, c.sourceDivergences.map((u) => h("li", { class: "small" }, u)))) : null,
+    sourceSection(sc),
+    c.guidelinesNote || c.guidelinesFormulaNote ? h("p", { class: "small", "data-testid": "cred-guidelines-note" }, c.guidelinesNote, c.guidelinesNote && c.guidelinesFormulaNote ? " " : "", c.guidelinesFormulaNote) : null,
+    reviewNotes(sc),
     h("p", { class: "xs muted" }, `Możliwe statusy karty: ${STATUSES.join(" / ")}.`),
     h("div", { class: "row" },
       h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "watpliwosc", screen: "karta-wiarygodnosci", scenarioId: sc.id }) }, icon("flag"), "Zgłoś wątpliwość"),

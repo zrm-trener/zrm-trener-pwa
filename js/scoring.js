@@ -29,12 +29,15 @@ export function verdict(r, rule = PASS_RULE) {
   const critIdx = steps.findIndex((s) => s.critical);
   const hasCritical = critIdx >= 0;
   const timeouts = steps.filter((s) => s.timedOut).length;
-  const missing = Math.max(0, total - steps.length); // kroki, w których nie było decyzji (przerwanie)
+  const missing = Math.max(0, total - steps.length); // kroki, które nie zostały rozegrane
+  // scenariusz zakończony błędem krytycznym: pozostałe kroki są „nieosiągnięte”, a nie brakiem decyzji (i nie timeoutem)
+  const endedByCritical = missing > 0 && !r.aborted && Boolean(steps[steps.length - 1]?.critical);
+  const unreached = endedByCritical ? missing : 0;
   const nonCritical = steps.filter((s) => !s.correct && !s.critical && !s.timedOut).length;
-  const noDecision = timeouts + missing;
+  const noDecision = timeouts + (missing - unreached); // brak decyzji: koniec czasu albo przerwanie przez użytkownika
   const passed = total > 0
     && !(rule.noCritical && hasCritical)
     && nonCritical <= rule.maxNonCriticalErrors
     && !(rule.timeoutFails && noDecision > 0);
-  return { passed, correct, total, critIdx, hasCritical, timeouts, missing, noDecision, nonCritical, note: rule.note || "" };
+  return { passed, correct, total, critIdx, hasCritical, timeouts, missing, unreached, noDecision, nonCritical, note: rule.note || "" };
 }

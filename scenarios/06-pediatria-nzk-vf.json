@@ -1,0 +1,430 @@
+{
+  "id": "pediatria-nzk-vf-01",
+  "version": "0.2.0",
+  "title": "Pediatria – NZK u dziecka, VF, dawki na kg",
+  "status": "testowy",
+  "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "category": "als",
+  "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+  "team": null,
+  "area": "Pediatria / PLS",
+  "level": "Zaawansowany",
+  "estimatedMinutes": 8,
+  "free": true,
+  "contentUpdated": "2026-12-05",
+  "disclaimer": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "startNodeId": "krok-1",
+  "dispatch": {
+    "title": "Wezwanie",
+    "text": "Chłopiec, 6 lat, nagle osunął się na boisku. Brak oddechu. Na monitorze VF. Masę ciała szacujesz na ok. 20 kg."
+  },
+  "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
+  "cardFile": "06-pediatria-nzk-vf-v2.md",
+  "cardVersion": "0.2 (v2)",
+  "categoryProposal": false,
+  "openPoints": [
+    "OP-1",
+    "OP-7",
+    "OP-8",
+    "OP-9",
+    "OP-77",
+    "OP-47",
+    "OP-48",
+    "OP-49",
+    "OP-50",
+    "OP-51",
+    "OP-52",
+    "P06-1",
+    "P06-2",
+    "P06-3",
+    "P06-4"
+  ],
+  "paramSchema": [
+    {
+      "id": "rytm",
+      "label": "Rytm",
+      "unit": "",
+      "primary": true
+    },
+    {
+      "id": "masa",
+      "label": "Masa ciała (szacowana)",
+      "unit": "kg",
+      "primary": true
+    },
+    {
+      "id": "rko",
+      "label": "RKO",
+      "unit": "",
+      "primary": true
+    },
+    {
+      "id": "oddech",
+      "label": "Oddech",
+      "unit": ""
+    },
+    {
+      "id": "dostep",
+      "label": "Dostęp",
+      "unit": ""
+    },
+    {
+      "id": "dohosp",
+      "label": "Czas do szpitala",
+      "unit": ""
+    }
+  ],
+  "nodes": {
+    "krok-1": {
+      "id": "krok-1",
+      "type": "decision",
+      "stepTitle": "Krok 1 · Energia pierwszego wstrząsu",
+      "description": "Chłopiec, 6 lat, nagle osunął się na boisku. Brak oddechu, na monitorze VF. Masa ciała ok. 20 kg, dostęp i.o. w trakcie, RKO 15:2. Jaką energię wybierasz do pierwszego wstrząsu?",
+      "situation": "Chłopiec, 6 lat, nagle osunął się na boisku. Brak oddechu, na monitorze VF. Masa ciała ok. 20 kg, dostęp i.o. w trakcie, RKO 15:2.",
+      "question": "Jaką energię wybierasz do pierwszego wstrząsu?",
+      "timeLimitSec": null,
+      "timeoutNext": "krok-2",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: 80 J (4 J/kg).",
+        "source": "ERC 2025 Paediatric Life Support, rozdział „Paediatric advanced life support (PALS)” (4 J/kg, maks. 120–200 J)",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "criticalLabel": "[nazwa błędu krytycznego — DO UZUPEŁNIENIA; wartość true z makiet, P06-3]",
+        "openPoints": [
+          "P06-3"
+        ],
+        "reviewNote": "Propozycja karty: timeout krytyczny dla kroków 1 i 2 (P06-3); w eksporcie wartość z makiet: tylko krok 1.",
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "40 J",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "Zalecana energia to 4 J/kg; 40 J to ok. 2 J/kg, czyli za mało dla dziecka 20 kg.",
+          "source": "ERC 2025 Paediatric Life Support, rozdział „Paediatric advanced life support (PALS)” (4 J/kg, maks. 120–200 J)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "P06-1"
+          ],
+          "reviewNote": "P06-1: czy opcje B–D energii mają być krytyczne, czy tylko C; czy debrief ma podawać krotności (40 J = 2 J/kg)."
+        },
+        {
+          "id": "b",
+          "label": "80 J (4 J/kg)",
+          "next": "krok-2",
+          "correct": true,
+          "critical": false,
+          "explanation": "U dziecka energię liczy się na kilogram: 4 J/kg × 20 kg = 80 J.",
+          "source": "ERC 2025 Paediatric Life Support, rozdział „Paediatric advanced life support (PALS)” (4 J/kg, maks. 120–200 J)",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-49"
+          ],
+          "reviewNote": "Wytyczne podają też limit 120–200 J (OP-49)."
+        },
+        {
+          "id": "c",
+          "label": "200 J – jak u dorosłego",
+          "next": "krok-2",
+          "correct": false,
+          "critical": true,
+          "explanation": "To energia dorosła u dziecka: dla 20 kg 200 J to 10 J/kg, czyli 2,5× więcej niż zalecane 4 J/kg.",
+          "source": "ERC 2025 Paediatric Life Support, rozdział „Paediatric advanced life support (PALS)” (4 J/kg, maks. 120–200 J); obliczenie redakcyjne w karcie 06 §6",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "P06-1"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "120 J",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "Zalecana energia to 4 J/kg; 120 J to 6 J/kg, czyli za dużo dla dziecka 20 kg.",
+          "source": "ERC 2025 Paediatric Life Support, rozdział „Paediatric advanced life support (PALS)” (4 J/kg, maks. 120–200 J)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "P06-1"
+          ],
+          "reviewNote": "Wartość krotności (6 J/kg) pochodzi z pytania P06-1 w karcie; ocena opcji w karcie: 'błędna'."
+        }
+      ],
+      "params": {
+        "masa": {
+          "value": "20"
+        },
+        "oddech": {
+          "value": "brak"
+        },
+        "rytm": {
+          "value": "VF"
+        },
+        "dostep": {
+          "value": "i.o. w trakcie"
+        },
+        "rko": {
+          "value": "15:2"
+        },
+        "dohosp": {
+          "value": "ok. 15 min"
+        }
+      },
+      "timeLimitMissing": true,
+      "timeLimitOpenPoints": [
+        "OP-7",
+        "OP-49"
+      ],
+      "openPoints": [
+        "OP-8",
+        "OP-49",
+        "P06-1"
+      ],
+      "reviewNote": "Karta: krok typu 'wpisz wartość' (pole numeryczne); w eksporcie jako opcje wyboru (schemat nie ma pola numerycznego)."
+    },
+    "krok-2": {
+      "id": "krok-2",
+      "type": "decision",
+      "stepTitle": "Krok 2 · Po 3. wstrząsie nadal VF – dawki",
+      "description": "Po trzecim wstrząsie nadal VF. Masa ciała ok. 20 kg. Jakie dawki podajesz?",
+      "situation": "Po trzecim wstrząsie nadal VF. Masa ciała ok. 20 kg.",
+      "question": "Jakie dawki podajesz?",
+      "timeLimitSec": 30,
+      "timeoutNext": "krok-3",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Adrenalina 0,2 mg (10 µg/kg) + amiodaron 100 mg (5 mg/kg).",
+        "source": "ERC 2025 Paediatric Life Support, rozdział „Paediatric advanced life support (PALS)”; Dz.U. 2025 poz. 576, Lp. 14, Lp. 3",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "P06-3"
+        ],
+        "reviewNote": "Propozycja karty: timeout krytyczny także dla kroku 2 (P06-3); w eksporcie false (wartość z makiet).",
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Adrenalina 1 mg + amiodaron 300 mg",
+          "next": "krok-3",
+          "correct": false,
+          "critical": true,
+          "explanation": "To dawki dorosłe: dla 20 kg adrenalina 1 mg to 50 µg/kg (ok. 5× za dużo wobec 10 µg/kg), a amiodaron 300 mg to 15 mg/kg (3× za dużo wobec 5 mg/kg). U dziecka dawkę liczy się na kilogram.",
+          "source": "ERC 2025 Paediatric Life Support, rozdział „Paediatric advanced life support (PALS)” (adrenalina 10 µg/kg, amiodaron 5 mg/kg po 3. wstrząsie); decyzja recenzenta OP-77",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-77"
+          ],
+          "reviewNote": "Uwaga karty: 1 mg i 300 mg to maksymalne dawki pojedyncze w PLS; krytyczność wynika z decyzji recenzenta (OP-77), nie z przekroczenia maksimum."
+        },
+        {
+          "id": "b",
+          "label": "Adrenalina 0,2 mg (10 µg/kg) + amiodaron 100 mg (5 mg/kg)",
+          "next": "krok-3",
+          "correct": true,
+          "critical": false,
+          "explanation": "Po trzecim wstrząsie przy utrzymującym się VF: adrenalina 10 µg/kg, czyli 0,2 mg przy 20 kg, i amiodaron 5 mg/kg, czyli 100 mg.",
+          "source": "ERC 2025 Paediatric Life Support, rozdział „Paediatric advanced life support (PALS)”; Dz.U. 2025 poz. 576, Lp. 14, Lp. 3",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-47"
+          ],
+          "reviewNote": "Stężenia, rozcieńczenia i objętości w ml: DO UZUPEŁNIENIA (OP-47, P06-4)."
+        },
+        {
+          "id": "c",
+          "label": "Adrenalina 0,02 mg + amiodaron 20 mg",
+          "next": "krok-3",
+          "correct": false,
+          "critical": true,
+          "explanation": "To dawki za małe: dla 20 kg adrenalina 0,02 mg to 1 µg/kg (10× za mało), a amiodaron 20 mg to 1 mg/kg (5× za mało) – niedodawkowanie w trakcie NZK.",
+          "source": "ERC 2025 Paediatric Life Support, rozdział „Paediatric advanced life support (PALS)”; decyzja recenzenta OP-77",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-77"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "Tylko adrenalina i.m.",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: adrenalina 0,2 mg (10 µg/kg) + amiodaron 100 mg (5 mg/kg).",
+          "source": "karta 06 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ],
+      "openPoints": [
+        "OP-77",
+        "OP-47",
+        "P06-4"
+      ]
+    },
+    "krok-3": {
+      "id": "krok-3",
+      "type": "decision",
+      "stepTitle": "Krok 3 · Po 5. wstrząsie nadal VF",
+      "description": "Po piątym wstrząsie nadal VF. Masa ciała ok. 20 kg. Co robisz dalej?",
+      "situation": "Po piątym wstrząsie nadal VF. Masa ciała ok. 20 kg.",
+      "question": "Co robisz dalej?",
+      "timeLimitSec": null,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Druga dawka adrenaliny 10 µg/kg i amiodaronu 5 mg/kg (maks. 150 mg).",
+        "source": "ERC 2025 Paediatric Life Support, rozdział „Paediatric advanced life support (PALS)”; Dz.U. 2025 poz. 576, Lp. 14, Lp. 3",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "P06-3"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Druga dawka adrenaliny 10 µg/kg i amiodaronu 5 mg/kg (maks. 150 mg)",
+          "next": "koniec",
+          "correct": true,
+          "critical": false,
+          "explanation": "Po 5. wstrząsie podaje się drugą dawkę: adrenalina 10 µg/kg (maks. 1 mg) i amiodaron 5 mg/kg (maks. 150 mg); adrenalinę powtarza się co 4 min (co drugi cykl).",
+          "source": "ERC 2025 Paediatric Life Support, rozdział „Paediatric advanced life support (PALS)”; Dz.U. 2025 poz. 576, Lp. 14, Lp. 3",
+          "grade": "poprawna",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "b",
+          "label": "Amiodaron 300 mg",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "Drugą dawką po 5. wstrząsie jest 5 mg/kg (maks. 150 mg), nie 300 mg. [Wyprowadzone z dawek w karcie; do potwierdzenia.]",
+          "source": "ERC 2025 Paediatric Life Support, rozdział „Paediatric advanced life support (PALS)”",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived",
+          "openPoints": [
+            "P06-2"
+          ],
+          "reviewNote": "P06-2: czy ta opcja ma być krytyczna jak opcja A w kroku 2 (dawka dorosła). Obecnie 'błędna'."
+        },
+        {
+          "id": "c",
+          "label": "Koniec resuscytacji",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: druga dawka adrenaliny 10 µg/kg i amiodaronu 5 mg/kg (maks. 150 mg).",
+          "source": "karta 06 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        },
+        {
+          "id": "d",
+          "label": "Atropina",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: druga dawka adrenaliny 10 µg/kg i amiodaronu 5 mg/kg (maks. 150 mg).",
+          "source": "karta 06 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ],
+      "timeLimitMissing": true,
+      "timeLimitOpenPoints": [
+        "OP-7"
+      ],
+      "openPoints": [
+        "OP-7"
+      ]
+    },
+    "koniec": {
+      "id": "koniec",
+      "type": "end",
+      "description": "Koniec scenariusza. Postępowanie wzorcowe (wg karty): wstrząs 4 J/kg; po 3. wstrząsie adrenalina 10 µg/kg (maks. 1 mg) i amiodaron 5 mg/kg (maks. 300 mg) i.v./i.o.; po 5. wstrząsie druga dawka adrenaliny i amiodaronu 5 mg/kg (maks. 150 mg); dalej adrenalina co 4 minuty (co drugi cykl)."
+    }
+  },
+  "passRule": {
+    "noCritical": true,
+    "maxNonCriticalErrors": 1,
+    "timeoutFails": true,
+    "note": "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego."
+  },
+  "debrief": {
+    "points": [
+      "Poprawnie: adrenalina 10 µg/kg, czyli 0,2 mg przy 20 kg, i amiodaron 5 mg/kg, czyli 100 mg – po trzecim wstrząsie przy utrzymującym się VF. (ERC 2025 PLS, PALS)",
+      "Opcja A – dawki dorosłe (błąd krytyczny): 1 mg adrenaliny to ok. 5× za dużo, 300 mg amiodaronu to 3× za dużo. U dziecka dawkę liczy się na kilogram.",
+      "Opcja C – dawki za małe (błąd krytyczny): 0,02 mg adrenaliny to 10× za mało, 20 mg amiodaronu to 5× za mało – niedodawkowanie w trakcie NZK."
+    ],
+    "source": "ERC 2025 PLS · Dz.U. 2025 poz. 576 (karta 06 §10). Próg dydaktyczny, nie wymóg ERC.",
+    "humor": "nie stosować (scenariusz z dzieckiem, NZK i błędy krytyczne)"
+  },
+  "credibility": {
+    "cardVersion": "0.2",
+    "cardStatus": "w recenzji",
+    "guidelines": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+    "guidelineChapter": "ERC 2025 Paediatric Life Support (PALS: NZK u dziecka, algorytm dawek)",
+    "drugList": "Dz.U. 2025 poz. 576, zał. 1 pkt 31",
+    "drugListLp": [
+      "Lp. 14",
+      "Lp. 3"
+    ],
+    "team": "DO UZUPEŁNIENIA PRZEZ RECENZENTA",
+    "teamRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+    "reviewers": [
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (ratownik medyczny)"
+      },
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (lekarz)"
+      },
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "konsultacja pediatryczna (zalecana)"
+      }
+    ],
+    "reviewDate": "— (przed recenzją)",
+    "nextReviewDate": "DO UZUPEŁNIENIA",
+    "unverified": [
+      "szacowanie masy, stężenia i objętości (OP-47, OP-48)",
+      "RKO 15:2 vs 30:2 (OP-50)",
+      "przepłukanie po leku (OP-52)",
+      "limity czasu kroków 1 i 3",
+      "krytyczność pozostałych opcji (P06-1, P06-2)",
+      "typ zespołu"
+    ],
+    "sourceDivergences": [
+      "opis 'błąd ×10' w materiale wyjściowym vs rzeczywiste krotności (poprawione w v2: osobno dla każdego leku)"
+    ],
+    "guidelinesFull": "Treści treningowe są własnym opracowaniem ZRM Trener, przygotowanym na podstawie publicznie dostępnych wytycznych ERC 2025 oraz wykazu leków z Dz.U. 2025 poz. 576. European Resuscitation Council ani Polska Rada Resuscytacji nie są powiązane z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść."
+  },
+  "legalOpinionRef": "prawnik/formuly-zrodel-scenariusze-v1.md §6.0 (bez zmian: formuła ERC)",
+  "changesAfterLegal": [
+    "dodano credibility.guidelinesFull (pełna formuła ERC wg §6.0); formuła krótka bez zmian"
+  ],
+  "sourceFormula": {
+    "short": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+    "full": "Treści treningowe są własnym opracowaniem ZRM Trener, przygotowanym na podstawie publicznie dostępnych wytycznych ERC 2025 oraz wykazu leków z Dz.U. 2025 poz. 576. European Resuscitation Council ani Polska Rada Resuscytacji nie są powiązane z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść.",
+    "variant": "ERC",
+    "doi": null
+  }
+}

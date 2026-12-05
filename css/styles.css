@@ -422,3 +422,16 @@ button.chip { min-height: 48px; padding: 4px 14px; }
 .changelog { margin-top: 8px; }
 .changelog summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; }
 .changelog ul { margin: 0 0 8px; padding-left: 20px; }
+
+/* ---------- scenariusze od recenzenta (v0.6.0): znaczniki recenzji, krok bez limitu ---------- */
+.rvrow { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.rv { display: inline-block; font-size: 11px; line-height: 1.2; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--surface-container-high); color: var(--on-surface); }
+.rv-prop { background: var(--uwaga-container); color: var(--uwaga-on-container); }
+.opt .opt-main { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; text-align: left; }
+.rv-details { margin: 6px 0; }
+.rv-details summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; }
+.rv-opt { margin: 6px 0; padding: 8px 10px; border-left: 3px solid var(--outline-variant); }
+.no-limit-note { display: flex; align-items: center; gap: 6px; margin: 0; }
+.timerbar[data-unlimited="1"] .clock { opacity: 0.8; }
+
+.cred-reviewers summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; }

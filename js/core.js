@@ -90,6 +90,8 @@ export const loadScenario = async (id) => {
   const idx = await loadIndex();
   const meta = idx.scenarios.find((s) => s.id === id);
   if (!meta) throw new Error("Nie ma takiego scenariusza.");
+  // withheld: scenariusz w repo, ale niewydany w tej wersji (np. czeka na poprawioną kartę) — nie otwiera się nawet z bezpośredniego adresu
+  if (meta.withheld) throw new Error("Ten scenariusz nie jest jeszcze dostępny w tej wersji aplikacji.");
   return loadJSON(`./scenarios/${meta.file}`);
 };
 
@@ -144,8 +146,10 @@ export function subScreen(id, title, children, { backTo = "#/start", actions = [
   );
 }
 
-export function mockFooter(extra = "") {
-  return h("p", { class: "mock-label" }, extra ? `${extra} · ` : "Treść: ", h("b", {}, CONTENT_LABEL));
+/** Etykieta treści: scenariusze od recenzenta nie są makietami, tylko treścią w recenzji (sc.reviewStatus). */
+export const contentLabel = (sc) => (sc?.reviewStatus ? "treść w recenzji medycznej, niezatwierdzona" : CONTENT_LABEL);
+export function mockFooter(extra = "", sc = null) {
+  return h("p", { class: "mock-label" }, extra ? `${extra} · ` : "Treść: ", h("b", {}, contentLabel(sc)));
 }
 export function t15Footer() {
   return h("p", { class: "footer-note" }, T.T15);

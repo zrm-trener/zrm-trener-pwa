@@ -2,7 +2,7 @@
  * CACHE_VERSION podbija tools/bump-version.sh przy każdym wdrożeniu.
  * Nowy SW instaluje się w tle i CZEKA; aplikacja sama decyduje, kiedy go włączyć
  * (nigdy w trakcie scenariusza ani quizu) — wiadomość SKIP_WAITING. */
-const CACHE_VERSION = "zrm-trener-0.5.0-19";
+const CACHE_VERSION = "zrm-trener-0.6.0-20";
 const ASSETS = [
   "./",
   "./index.html",
@@ -21,6 +21,7 @@ const ASSETS = [
   "./js/storage.js",
   "./js/engine.js",
   "./js/scoring.js",
+  "./js/sources.js",
   "./js/backend.js",
   "./js/screens/onboarding.js",
   "./js/screens/tabs.js",
@@ -34,12 +35,15 @@ const ASSETS = [
   "./licencje/AtkinsonHyperlegibleNext-OFL-1.1.txt",
   "./licencje/Inter-OFL-1.1.txt",
   "./scenarios/index.json",
-  "./scenarios/als-makieta-01.json",
-  "./scenarios/als-makieta-02.json",
-  "./scenarios/bls-makieta-01.json",
-  "./scenarios/bls-makieta-02.json",
-  "./scenarios/urazy-makieta-01.json",
-  "./scenarios/atrapa.json",
+  "./scenarios/01-nzk-vf.json",
+  "./scenarios/02-anafilaksja.json",
+  "./scenarios/03-hipoglikemia.json",
+  "./scenarios/04-stemi-dolny.json",
+  "./scenarios/05-stan-padaczkowy.json",
+  "./scenarios/06-pediatria-nzk-vf.json",
+  "./scenarios/07-wstrzas-krwotoczny.json",
+  "./scenarios/08-przedawkowanie-opioidow.json",
+  "./scenarios/als-makieta-01.json", // ukryta: karta wiarygodności linkowana z Wiedzy (makieta)
   "./content/quiz.json",
   "./content/nauka.json",
   "./content/wiedza.json",

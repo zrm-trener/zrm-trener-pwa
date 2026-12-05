@@ -63,7 +63,7 @@ js/storage.js           stan lokalny, wyniki, sesja, powtórki (reguła 2 popraw
 js/backend.js           adapter: "local" (demo) | "supabase" (REST), kolejka offline
 js/app.js               router (hash), strażnik onboardingu, logika aktualizacji SW
 js/screens/*.js         ekrany: onboarding, zakładki, scenariusz, quiz/powtórki, konto, admin, instalacja
-scenarios/*.json        scenariusze-makiety + SCHEMA.md (schemat, metadane wiarygodności)
+scenarios/*.json        scenariusze 01–08 od recenzenta (status testowy, „DO WERYFIKACJI MEDYCZNEJ”; pliki wyeksportowane bez zmian treści) + SCHEMA.md; makiety (`*-makieta-*`, `atrapa`) zostają w repo poza `index.json` (ukryta `als-makieta-01` obsługuje link z Wiedzy)
 content/*.json          quiz, ścieżki nauki, baza wiedzy (makiety)
 fonts/, licencje/       Atkinson Hyperlegible Next + podzbiór Inter (OFL)
 icons/                  zestaw ikon Projektanta (bez zmian)
@@ -166,6 +166,7 @@ Po 1–2 minutach nowa wersja jest na Pages. Zainstalowane aplikacje zaktualizuj
 ## Testy
 
 Testy Playwright są poza repo, w katalogu `/workspace/zrm-trener/testy/`:
+- `run-v060.mjs`: scenariusze 01–08 od recenzenta (wczytanie, przejście, omówienie, baner, krok bez limitu), silnik (walidacja, krok bez licznika, zgodność `passed` ze `scoring.js` we wszystkich kombinacjach) i drobiazgi (a)–(d). Starsze zestawy (`run-prototyp.mjs`, `run-v050.mjs`) testują makiety: uruchamia się je na kopii z dawnym `scenarios/index.json` (`git show fe1bf18:scenarios/index.json`).
 - `run-v050.mjs`: poprawki po teście Pacjenta Zero (werdykt, B1–B13, N1/N3/N10, poprawki Projektanta, aktualizacja SW; ok. 126 sprawdzeń).
 - `run-prototyp.mjs`: pełne E2E (ponad 100 sprawdzeń; `REDUCED=1 SHOT_DIR=…` robi zrzuty bez animacji) obejmujące:
   - wszystkie zakładki;

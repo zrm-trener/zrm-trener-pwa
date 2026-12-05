@@ -18,9 +18,9 @@ export async function dailyPick() {
   const meta = free[((day % free.length) + free.length) % free.length] || idx.scenarios[0];
   const sc = await loadScenario(meta.id);
   const first = sc.nodes[sc.startNodeId];
-  return { id: meta.id, category: meta.category, title: meta.title, limit: first?.timeLimitSec || 20 };
+  return { id: meta.id, category: meta.category, title: meta.title, limit: first?.timeLimitSec ?? null };
 }
-export const dailyLabel = (d) => `${d.limit} s · dziś: ${CAT_LABEL[d.category] || d.title}`;
+export const dailyLabel = (d) => `${d.limit != null ? `${d.limit} s` : "bez limitu czasu"} · dziś: ${CAT_LABEL[d.category] || d.title}`;
 
 export async function startScreen() {
   const s = getState();

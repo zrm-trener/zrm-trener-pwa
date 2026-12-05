@@ -38,7 +38,7 @@ Pusty (niezaznaczony), nieobowiązkowy checkbox. Tekst dosłownie:
 W Prywatności: etykieta „Informacje handlowe”, opis „powiadomienia”. Nigdzie nie wspominamy o e-mailu. Systemowe pozwolenie na powiadomienia to osobna sprawa i nie zastępuje tej zgody. Zgoda zapisywana lokalnie, z datą, z możliwością wycofania (`consents.t6`, `consents.t6At`; wersja tekstu zgód: `2026-12-05-v2`).
 
 ### Reguła zaliczenia scenariusza (N8/N9, 2026-12-05)
-To nie jest tekst prawny, ale dopisek przy werdykcie musi brzmieć dokładnie: „Próg dydaktyczny, nie wymóg ERC.” (jedno miejsce: `PASS_RULE.note` w `js/config.js`).
+To nie jest tekst prawny, ale dopisek przy werdykcie musi brzmieć dokładnie: „Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.” (jedno miejsce: `PASS_RULE.note` w `js/config.js`).
 
 ### Retencja zgłoszeń (N4)
 Zdanie „usuwamy je najpóźniej 12 miesięcy po zamknięciu zgłoszenia” zostaje bez zmian do decyzji Michała. `pg_cron` pozostaje wyłączony.

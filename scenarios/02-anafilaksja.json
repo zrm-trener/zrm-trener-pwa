@@ -1,0 +1,904 @@
+{
+  "id": "anafilaksja-01",
+  "version": "0.2.0",
+  "title": "Anafilaksja po użądleniu",
+  "status": "testowy",
+  "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "category": "als",
+  "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+  "team": null,
+  "area": "Alergologia / stany nagłe",
+  "level": "Podstawowy",
+  "estimatedMinutes": 5,
+  "free": true,
+  "contentUpdated": "2026-12-05",
+  "disclaimer": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "startNodeId": "krok-1a",
+  "dispatch": {
+    "title": "Wezwanie",
+    "text": "Kobieta, 34 lata, użądlona przez osę 10 minut temu. Duszność, świsty, obrzęk warg, pokrzywka na tułowiu. Niepokój."
+  },
+  "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
+  "cardFile": "02-anafilaksja-v2.md",
+  "cardVersion": "0.2 (v2)",
+  "categoryProposal": false,
+  "estimatedMinutesNote": "Czas po dodaniu kroków 4–5: DO UZUPEŁNIENIA (karta: 5 min).",
+  "openPoints": [
+    "OP-1",
+    "OP-8",
+    "OP-9",
+    "OP-72",
+    "P02-1",
+    "P02-2",
+    "P02-3",
+    "P02-4",
+    "P02-5",
+    "P02-6",
+    "P02-7",
+    "P02-8",
+    "P02-9"
+  ],
+  "proposalItems": [
+    "krok-1b: opcje w ml i ich oceny (w tym 5 ml = błąd krytyczny)",
+    "krok-4: opcje B, C, D i ich oceny; limit czasu",
+    "krok-5: sytuacja, opcje B, C, D i ich oceny, limit czasu"
+  ],
+  "paramSchema": [
+    {
+      "id": "rr",
+      "label": "Ciśnienie tętnicze",
+      "unit": "mmHg",
+      "primary": true
+    },
+    {
+      "id": "tetno",
+      "label": "Tętno",
+      "unit": "/min",
+      "primary": true
+    },
+    {
+      "id": "spo2",
+      "label": "Saturacja (SpO₂)",
+      "unit": "%",
+      "primary": true
+    },
+    {
+      "id": "oddech",
+      "label": "Oddech",
+      "unit": "/min"
+    },
+    {
+      "id": "gcs",
+      "label": "Przytomność (GCS)",
+      "unit": "pkt"
+    },
+    {
+      "id": "skora",
+      "label": "Skóra",
+      "unit": ""
+    }
+  ],
+  "nodes": {
+    "krok-1a": {
+      "id": "krok-1a",
+      "type": "decision",
+      "stepTitle": "Krok 1a · Pierwszy lek (lek i droga)",
+      "description": "Kobieta, 34 lata, użądlona przez osę 10 minut temu. Duszność, świsty, obrzęk warg, pokrzywka na tułowiu, niepokój. RR 80/50, HR 125, SpO₂ 90%. Jaki lek podajesz jako pierwszy i jaką drogą?",
+      "situation": "Kobieta, 34 lata, użądlona przez osę 10 minut temu. Duszność, świsty, obrzęk warg, pokrzywka na tułowiu, niepokój. RR 80/50, HR 125, SpO₂ 90%.",
+      "question": "Jaki lek podajesz jako pierwszy i jaką drogą?",
+      "timeLimitSec": 30,
+      "timeoutNext": "krok-1b",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Adrenalina 0,5 mg i.m. w przednio-boczną część uda.",
+        "source": "ERC 2025 Special Circumstances – anafilaksja, „Give adrenaline”; RCUK 2021, sekcja 5.1 (s. 29)",
+        "consequence": "Stan pacjentki się pogarsza: ciśnienie spada, tętno rośnie, saturacja spada (decyzja recenzenta OP-8). Wartości liczbowe: DO UZUPEŁNIENIA PRZEZ RECENZENTA.",
+        "criticalLabel": "Opóźnienie podania adrenaliny",
+        "openPoints": [
+          "P02-7"
+        ],
+        "reviewNote": "Propozycja redakcyjna karty: timeout krytyczny tylko w kroku 1 (opóźnienie adrenaliny). Karta dzieli krok 1 na części a i b; w eksporcie to dwa węzły (1a, 1b) — timeout.critical=true tylko w 1a.",
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Klemastyna i.v.",
+          "next": "krok-1b",
+          "correct": false,
+          "critical": false,
+          "explanation": "Antyhistaminy działają wolno i nie mogą opóźniać adrenaliny; ERC 2025 nie traktuje ich jako leczenia pierwszego rzutu.",
+          "source": "ERC 2025 Special Circumstances – anafilaksja („Role of steroids and antihistamines…”, tabela zmian 2021→2025); RCUK 2021, sekcje 5.4–5.5 (s. 32–33)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-72",
+            "P02-1"
+          ],
+          "reviewNote": "P02-1: czy opcja ma być błędem krytycznym (sekcja błędów [P] mówi, że opóźnianie adrenaliny na rzecz antyhistaminy jest krytyczne). Decyzja recenzenta: 'zostaje błędna'.",
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        },
+        {
+          "id": "b",
+          "label": "Adrenalina 0,5 mg i.m. w przednio-boczną część uda",
+          "next": "krok-1b",
+          "correct": true,
+          "critical": false,
+          "explanation": "Adrenalina i.m. w udo to lek pierwszego rzutu, podawany przy pierwszym podejrzeniu anafilaksji; przy braku poprawy po 5 min dawkę się powtarza.",
+          "source": "ERC 2025 Special Circumstances – anafilaksja, „Give adrenaline”; RCUK 2021, sekcja 5.1 (s. 29)",
+          "grade": "poprawna",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "c",
+          "label": "Hydrokortyzon i.v.",
+          "next": "krok-1b",
+          "correct": false,
+          "critical": false,
+          "explanation": "ERC 2025 odradza rutynowe stosowanie kortykosteroidów; nie zastępują adrenaliny i nie mogą jej opóźniać.",
+          "source": "ERC 2025 Special Circumstances – anafilaksja („Role of steroids and antihistamines…”, tabela zmian 2021→2025); RCUK 2021, sekcje 5.4–5.5 (s. 32–33)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-72",
+            "P02-1"
+          ],
+          "reviewNote": "P02-1 jak przy opcji A.",
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        },
+        {
+          "id": "d",
+          "label": "Adrenalina 1 mg i.v. w bolusie",
+          "next": "krok-1b",
+          "correct": false,
+          "critical": true,
+          "explanation": "U pacjentki z zachowanym krążeniem bolus i.v. grozi tachyarytmią, ciężkim nadciśnieniem, zawałem i udarem; drogę i.v. stosują doświadczeni specjaliści w odpowiednich warunkach, opisano zgony po niewłaściwym użyciu. Wlewu i.v. scenariusz nie obejmuje.",
+          "source": "RCUK 2021, sekcja 5.1.2 (s. 30); ERC 2025 Special Circumstances – anafilaksja; decyzja recenzenta OP-26",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "card",
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        }
+      ],
+      "params": {
+        "rr": {
+          "value": "80/50"
+        },
+        "tetno": {
+          "value": "125"
+        },
+        "spo2": {
+          "value": "90"
+        },
+        "oddech": {
+          "value": "28, świsty"
+        },
+        "gcs": {
+          "value": "15"
+        },
+        "skora": {
+          "value": "pokrzywka, zaczerwienienie"
+        }
+      },
+      "openPoints": [
+        "OP-8",
+        "OP-1"
+      ]
+    },
+    "krok-1b": {
+      "id": "krok-1b",
+      "type": "decision",
+      "stepTitle": "Krok 1b · Objętość adrenaliny",
+      "description": "Ampułka adrenaliny w karetce: 1 mg w 1 ml (decyzja recenzenta OP-9). Ile ml roztworu podajesz, aby uzyskać dawkę 0,5 mg?",
+      "situation": "Ampułka adrenaliny w karetce: 1 mg w 1 ml (decyzja recenzenta OP-9).",
+      "question": "Ile ml roztworu podajesz, aby uzyskać dawkę 0,5 mg?",
+      "timeLimitSec": 30,
+      "timeoutNext": "krok-2",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: 0,5 ml.",
+        "source": "RCUK 2021, sekcja 5.1 (s. 29); decyzja recenzenta OP-9 (ampułka 1 mg w 1 ml); ostrzeżenie o mieszaniu stężeń: RCUK 2021, sekcja 5.1.2 (s. 30)",
+        "consequence": "Stan pacjentki się pogarsza: ciśnienie spada, tętno rośnie, saturacja spada (OP-8). Wartości liczbowe: DO UZUPEŁNIENIA PRZEZ RECENZENTA.",
+        "openPoints": [
+          "P02-7"
+        ],
+        "reviewNote": "Limit 30 s pochodzi z kroku 1 karty (obejmuje części a i b); po podziale na dwa węzły: do potwierdzenia.",
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "0,05 ml",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "To 0,05 mg, czyli 10× za mało – niedodawkowanie. [Ocena opcji i krytyczność: PROPOZYCJA do potwierdzenia.]",
+          "source": "RCUK 2021, sekcja 5.1 (s. 29); decyzja recenzenta OP-9 (ampułka 1 mg w 1 ml)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived",
+          "openPoints": [
+            "P02-2"
+          ],
+          "proposal": true,
+          "reviewNote": "Opcja i ocena = PROPOZYCJA redakcyjna; krytyczność 10× za mało — pytanie P02-2 (decyzja: niekrytyczna do czasu odpowiedzi).",
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        },
+        {
+          "id": "b",
+          "label": "0,5 ml",
+          "next": "krok-2",
+          "correct": true,
+          "critical": false,
+          "explanation": "Przy roztworze 1 mg/ml dawce 0,5 mg odpowiada 0,5 ml. Pomyłka objętości o rząd wielkości to realne ryzyko.",
+          "source": "RCUK 2021, sekcja 5.1 (s. 29); decyzja recenzenta OP-9 (ampułka 1 mg w 1 ml); ostrzeżenie o mieszaniu stężeń: RCUK 2021, sekcja 5.1.2 (s. 30)",
+          "grade": "poprawna",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "c",
+          "label": "1 ml",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "To 1 mg, czyli 2× za dużo. [Ocena opcji: PROPOZYCJA, niekrytyczna do potwierdzenia.]",
+          "source": "RCUK 2021, sekcja 5.1 (s. 29); decyzja recenzenta OP-9 (ampułka 1 mg w 1 ml)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived",
+          "openPoints": [
+            "P02-2"
+          ],
+          "proposal": true,
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        },
+        {
+          "id": "d",
+          "label": "5 ml",
+          "next": "krok-2",
+          "correct": false,
+          "critical": true,
+          "explanation": "To 5 mg, czyli 10× za dużo – pomyłka objętości o rząd wielkości. [Krytyczność: PROPOZYCJA do potwierdzenia.] Uwaga dla recenzenta: 5 ml roztworu 1 mg/ml to według RCUK dawka do nebulizacji, nie i.m.",
+          "source": "RCUK 2021, sekcja 5.1 (s. 29); decyzja recenzenta OP-9 (ampułka 1 mg w 1 ml); RCUK 2021, sekcja 5.1.3 (s. 30)",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "derived",
+          "openPoints": [
+            "P02-2"
+          ],
+          "proposal": true,
+          "reviewNote": "Błąd krytyczny jako PROPOZYCJA (P02-2); RCUK 5.1.3: 5 ml 1 mg/ml = dawka nebulizacji.",
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        }
+      ],
+      "openPoints": [
+        "OP-9",
+        "P02-2"
+      ],
+      "proposal": true,
+      "reviewNote": "Część b kroku 1 (przeliczenie na ml): opcje w ml i ich oceny to PROPOZYCJA; alternatywa z karty: pole numeryczne (poprawnie 0,5 ml)."
+    },
+    "krok-2": {
+      "id": "krok-2",
+      "type": "decision",
+      "stepTitle": "Krok 2 · Po 5 minutach brak poprawy",
+      "description": "Po 5 minutach od pierwszej dawki adrenaliny nie ma poprawy. Co robisz?",
+      "situation": "Po 5 minutach od pierwszej dawki adrenaliny nie ma poprawy.",
+      "question": "Co robisz?",
+      "timeLimitSec": 30,
+      "timeoutNext": "krok-3",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Powtórzyć adrenalinę 0,5 mg i.m. (0,5 ml roztworu 1 mg/ml) i podać bolus krystaloidu 500 ml i.v..",
+        "source": "ERC 2025 Special Circumstances – anafilaksja, „Give adrenaline”; RCUK 2021, sekcja 5.1 (s. 29); RCUK 2021, sekcja 5.3 (s. 31); ERC 2025 Special Circumstances – anafilaksja, „Secure vascular access…”",
+        "consequence": "Stan pacjentki się pogarsza: ciśnienie spada, tętno rośnie, saturacja spada (OP-8). Wartości liczbowe: DO UZUPEŁNIENIA PRZEZ RECENZENTA.",
+        "openPoints": [
+          "P02-7"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Czekać na działanie leków przeciwhistaminowych",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "Antyhistaminy działają wolno i nie mogą opóźniać adrenaliny; przy braku poprawy po 5 min powtarza się adrenalinę i.m.",
+          "source": "ERC 2025 Special Circumstances – anafilaksja („Role of steroids and antihistamines…”, tabela zmian 2021→2025); RCUK 2021, sekcje 5.4–5.5 (s. 32–33); ERC 2025 Special Circumstances – anafilaksja, „Give adrenaline”; RCUK 2021, sekcja 5.1 (s. 29)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-72"
+          ],
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        },
+        {
+          "id": "b",
+          "label": "Powtórzyć adrenalinę 0,5 mg i.m. (0,5 ml roztworu 1 mg/ml) i podać bolus krystaloidu 500 ml i.v.",
+          "next": "krok-3",
+          "correct": true,
+          "critical": false,
+          "explanation": "Przy braku poprawy po 5 min dawkę i.m. powtarza się. Anafilaksja powoduje utratę objętości wewnątrznaczyniowej, więc po adrenalinie zapewnia się dostęp i podaje bolus; w karcie 500 ml (decyzja recenzenta, RCUK 2021). ERC liczy płyny na kilogram (10–20 ml/kg) – rozbieżność źródeł pozostaje jawna.",
+          "source": "ERC 2025 Special Circumstances – anafilaksja, „Give adrenaline”; RCUK 2021, sekcja 5.1 (s. 29); RCUK 2021, sekcja 5.3 (s. 31); ERC 2025 Special Circumstances – anafilaksja, „Secure vascular access…”",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "reviewNote": "Rozbieżność: RCUK 2021 500–1000 ml vs ERC 10–20 ml/kg (masa pacjentki niepodana). Decyzje OP-22 (500 ml), OP-24 ('po 5 min')."
+        },
+        {
+          "id": "c",
+          "label": "Podać salbutamol i nic więcej",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: powtórzyć adrenalinę 0,5 mg i.m. i podać bolus krystaloidu 500 ml i.v.",
+          "source": "karta 02 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true,
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        },
+        {
+          "id": "d",
+          "label": "Podać furosemid",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: powtórzyć adrenalinę 0,5 mg i.m. i podać bolus krystaloidu 500 ml i.v.",
+          "source": "karta 02 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true,
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        }
+      ]
+    },
+    "krok-3": {
+      "id": "krok-3",
+      "type": "decision",
+      "stepTitle": "Krok 3 · Ułożenie pacjentki",
+      "description": "Pacjentka ma RR 80/50 (zaburzenia krążenia). Jak ją ułożysz?",
+      "situation": "Pacjentka ma RR 80/50 (zaburzenia krążenia).",
+      "question": "Jak ją ułożysz?",
+      "timeLimitSec": 30,
+      "timeoutNext": "krok-4",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Leżąca z uniesionymi nogami.",
+        "source": "ERC 2025 Special Circumstances – anafilaksja, „The initial approach…”; RCUK 2021, sekcja 4.4 (s. 26)",
+        "consequence": "Stan pacjentki się pogarsza: ciśnienie spada, tętno rośnie, saturacja spada (OP-8). Wartości liczbowe: DO UZUPEŁNIENIA PRZEZ RECENZENTA.",
+        "openPoints": [
+          "P02-7"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Pozycja stojąca",
+          "next": "krok-4",
+          "correct": false,
+          "critical": false,
+          "explanation": "Siadanie lub wstawanie wiązano ze zgonami w anafilaksji; przy zaburzeniach krążenia pacjentki nie sadza się ani nie stawia.",
+          "source": "ERC 2025 Special Circumstances – anafilaksja, „The initial approach…”; RCUK 2021, sekcja 4.4 (s. 26)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "P02-3"
+          ],
+          "reviewNote": "P02-3: czy pozycja stojąca ma być błędem krytycznym (zgony związane z pozycją pionową).",
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        },
+        {
+          "id": "b",
+          "label": "Leżąca z uniesionymi nogami",
+          "next": "krok-4",
+          "correct": true,
+          "critical": false,
+          "explanation": "Przy RR 80/50 poprawna jest pozycja leżąca z uniesionymi nogami.",
+          "source": "ERC 2025 Special Circumstances – anafilaksja, „The initial approach…”; RCUK 2021, sekcja 4.4 (s. 26)",
+          "grade": "poprawna",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "c",
+          "label": "Pozycja na brzuchu",
+          "next": "krok-4",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: leżąca z uniesionymi nogami.",
+          "source": "karta 02 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true,
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        },
+        {
+          "id": "d",
+          "label": "Bez znaczenia",
+          "next": "krok-4",
+          "correct": false,
+          "critical": false,
+          "explanation": "Pozycja ma znaczenie: siadanie lub wstawanie wiązano ze zgonami, a przy RR 80/50 poprawna jest pozycja leżąca z uniesionymi nogami. [Wyprowadzone z karty; do potwierdzenia.]",
+          "source": "ERC 2025 Special Circumstances – anafilaksja, „The initial approach…”; RCUK 2021, sekcja 4.4 (s. 26)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived",
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        }
+      ]
+    },
+    "krok-4": {
+      "id": "krok-4",
+      "type": "decision",
+      "stepTitle": "Krok 4 · Tlen",
+      "description": "Pacjentka jest ułożona; leczenie trwa. Jak podajesz tlen?",
+      "situation": "Pacjentka jest ułożona; leczenie trwa.",
+      "question": "Jak podajesz tlen?",
+      "timeLimitSec": null,
+      "timeoutNext": "krok-5",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Maska z workiem tlenowym, 15 l/min, następnie miareczkowanie do SpO₂ 94–98%.",
+        "source": "ERC 2025 Special Circumstances – anafilaksja, „Give oxygen”; RCUK 2021, sekcja 5.2 (s. 31)",
+        "consequence": "Stan pacjentki się pogarsza: ciśnienie spada, tętno rośnie, saturacja spada (OP-8). Wartości liczbowe: DO UZUPEŁNIENIA PRZEZ RECENZENTA.",
+        "openPoints": [
+          "P02-7",
+          "P02-9"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Maska z workiem tlenowym, 15 l/min, następnie miareczkowanie do SpO₂ 94–98%",
+          "next": "krok-5",
+          "correct": true,
+          "critical": false,
+          "explanation": "Tlen podaje się każdej osobie z anafilaksją: najpierw najwyższe możliwe stężenie przez maskę z workiem, potem miareczkowanie do SpO₂ 94–98%.",
+          "source": "ERC 2025 Special Circumstances – anafilaksja, „Give oxygen”; RCUK 2021, sekcja 5.2 (s. 31)",
+          "grade": "poprawna",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "b",
+          "label": "Tlen przez wąsy tlenowe (kaniulę donosową) z niskim przepływem",
+          "next": "krok-5",
+          "correct": false,
+          "critical": false,
+          "explanation": "Niski przepływ przez wąsy odbiega od zasady najwyższego możliwego stężenia na początku. [Opcja i ocena: PROPOZYCJA.]",
+          "source": "ERC 2025 Special Circumstances – anafilaksja, „Give oxygen”; RCUK 2021, sekcja 5.2 (s. 31)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "P02-4"
+          ],
+          "proposal": true,
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        },
+        {
+          "id": "c",
+          "label": "Tlen dopiero, gdy SpO₂ spadnie poniżej 90%",
+          "next": "krok-5",
+          "correct": false,
+          "critical": false,
+          "explanation": "Tlen podaje się każdej osobie z anafilaksją, nie czeka się na spadek saturacji. [Opcja i ocena: PROPOZYCJA.]",
+          "source": "ERC 2025 Special Circumstances – anafilaksja, „Give oxygen”; RCUK 2021, sekcja 5.2 (s. 31)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "P02-4"
+          ],
+          "proposal": true,
+          "reviewNote": "P02-4: czy ta opcja ma być krytyczna, czy niekrytyczna.",
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        },
+        {
+          "id": "d",
+          "label": "Tlen z miareczkowaniem do SpO₂ 88–92%",
+          "next": "krok-5",
+          "correct": false,
+          "critical": false,
+          "explanation": "Zakres 88–92% rozważa się tylko u osób zagrożonych hiperkapnią; w wywiadzie pacjentki takiego ryzyka brak (wywiad: do uzupełnienia). [Opcja i ocena: PROPOZYCJA.]",
+          "source": "ERC 2025 Special Circumstances – anafilaksja, „Give oxygen”; RCUK 2021, sekcja 5.2 (s. 31)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "P02-4"
+          ],
+          "proposal": true,
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        }
+      ],
+      "timeLimitMissing": true,
+      "timeLimitProposalSec": 30,
+      "timeLimitOpenPoints": [
+        "P02-9",
+        "OP-25"
+      ],
+      "openPoints": [
+        "OP-25",
+        "P02-5"
+      ],
+      "reviewNote": "Krok NOWY (decyzja OP-25: tlen jako osobny krok); treść ze źródeł. P02-5: czy tlen ma być przed powtórzeniem adrenaliny. W praktyce tlen i monitorowanie podaje się równolegle z adrenaliną i nie mogą jej opóźniać (RCUK 5.2)."
+    },
+    "krok-5": {
+      "id": "krok-5",
+      "type": "decision",
+      "stepTitle": "Krok 5 · Obserwacja po leczeniu",
+      "description": "[PROPOZYCJA] Po adrenalinie (dwie dawki i.m.), tlenie i bolusie objawy ustępują. Parametry po poprawie i czas od wezwania: DO UZUPEŁNIENIA PRZEZ RECENZENTA. Co robisz dalej?",
+      "situation": "[PROPOZYCJA] Po adrenalinie (dwie dawki i.m.), tlenie i bolusie objawy ustępują. Parametry po poprawie i czas od wezwania: DO UZUPEŁNIENIA PRZEZ RECENZENTA.",
+      "question": "Co robisz dalej?",
+      "timeLimitSec": null,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Transport do szpitala z monitorowaniem (SpO₂, RR, EKG), pacjentka leżąca; przekazanie informacji o dwóch dawkach adrenaliny i godzinach podań.",
+        "source": "RCUK 2021, sekcje 8.1–8.2 (s. 42–43), 8.3 (s. 43); monitorowanie: sekcja 4.1 (s. 24)",
+        "consequence": "Stan pacjentki się pogarsza (nawrót): ciśnienie spada, tętno rośnie, saturacja spada (OP-8). Wartości liczbowe i czas nawrotu: DO UZUPEŁNIENIA PRZEZ RECENZENTA.",
+        "openPoints": [
+          "P02-7",
+          "P02-9"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Transport do szpitala z monitorowaniem (SpO₂, RR, EKG), pacjentka leżąca; przekazanie informacji o dwóch dawkach adrenaliny i godzinach podań",
+          "next": "koniec",
+          "correct": true,
+          "critical": false,
+          "explanation": "Objawy mogą wrócić po kilku godzinach, zwłaszcza gdy potrzebna była więcej niż jedna dawka adrenaliny; pacjentka powinna być obserwowana tam, gdzie można leczyć zagrożenia ABC.",
+          "source": "RCUK 2021, sekcje 8.1–8.2 (s. 42–43), 8.3 (s. 43); monitorowanie: sekcja 4.1 (s. 24)",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "P02-8"
+          ],
+          "reviewNote": "P02-8: czy w debriefie podawać 'co najmniej 6 h po ustąpieniu objawów przy 2 dawkach adrenaliny' (RCUK 2021, kontekst szpitalny), czy tylko 'obserwacja w szpitalu'. ERC-SC nie podaje czasu obserwacji."
+        },
+        {
+          "id": "b",
+          "label": "Pozostawić pacjentkę na miejscu, skoro objawy ustąpiły, z zaleceniem obserwacji w domu",
+          "next": "koniec",
+          "correct": false,
+          "critical": true,
+          "explanation": "Objawy mogą nawrócić po kilku godzinach (reakcja dwufazowa, ok. 5% chorych), więc pozostawienie bez transportu jest niebezpieczne. [Krytyczność: PROPOZYCJA.]",
+          "source": "RCUK 2021, sekcje 8.1–8.2 (s. 42–43), 8.3 (s. 43); monitorowanie: sekcja 4.1 (s. 24)",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "derived",
+          "openPoints": [
+            "P02-6"
+          ],
+          "proposal": true,
+          "reviewNote": "Błąd krytyczny = PROPOZYCJA (P02-6).",
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        },
+        {
+          "id": "c",
+          "label": "Zakończyć interwencję po krótkiej obserwacji na miejscu, jeśli objawy nie nawracają",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "Po dwóch dawkach adrenaliny zaleca się obserwację co najmniej 6 h po ustąpieniu objawów w miejscu z możliwością leczenia zagrożeń ABC; krótka obserwacja na miejscu tego nie spełnia. [Wyprowadzone z RCUK; do potwierdzenia.]",
+          "source": "RCUK 2021, sekcje 8.1–8.2 (s. 42–43), 8.3 (s. 43); monitorowanie: sekcja 4.1 (s. 24)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived",
+          "openPoints": [
+            "P02-6"
+          ],
+          "reviewNote": "P02-6: krytyczność; czas obserwacji w opcji i kryteria odmowy transportu w polskim ZRM — DO UZUPEŁNIENIA (brak w źródłach).",
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        },
+        {
+          "id": "d",
+          "label": "Transport, ale przekazać w szpitalu, że po 2 godzinach można wypisać pacjentkę",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "Skrócona obserwacja (ok. 2 h) dotyczy tylko dobrej odpowiedzi na jedną dawkę i całkowitego ustąpienia objawów; tu podano dwie dawki. Decyzję o wypisie podejmuje lekarz w szpitalu. [Opcja i ocena: PROPOZYCJA.]",
+          "source": "RCUK 2021, sekcja 8.2 (s. 43), 8.3",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "P02-8"
+          ],
+          "proposal": true,
+          "effect": {
+            "rr": {
+              "trend": "down"
+            },
+            "tetno": {
+              "trend": "up"
+            },
+            "spo2": {
+              "trend": "down"
+            },
+            "valuesMissing": true
+          }
+        }
+      ],
+      "timeLimitMissing": true,
+      "timeLimitProposalSec": 30,
+      "timeLimitOpenPoints": [
+        "P02-9",
+        "OP-73"
+      ],
+      "openPoints": [
+        "OP-73",
+        "P02-6",
+        "P02-8"
+      ],
+      "proposal": true,
+      "reviewNote": "Krok NOWY (decyzja OP-73: krok obserwacji po leczeniu); struktura, sytuacja, dystraktory i limit czasu = PROPOZYCJA do recenzji."
+    },
+    "koniec": {
+      "id": "koniec",
+      "type": "end",
+      "description": "Koniec scenariusza. Postępowanie wzorcowe (wg karty v2): adrenalina 0,5 mg i.m. (0,5 ml roztworu 1 mg/ml) przy pierwszym podejrzeniu, powtórzenie po 5 min bez poprawy; pozycja leżąca z uniesionymi nogami; tlen 15 l/min z maską z workiem, miareczkowanie do SpO₂ 94–98%; dostęp i.v. i bolus krystaloidu 500 ml; transport z monitorowaniem do miejsca obserwacji. Antyhistaminy i kortykosteroidy nie są leczeniem pierwszego rzutu i nie opóźniają adrenaliny."
+    }
+  },
+  "passRule": {
+    "noCritical": true,
+    "maxNonCriticalErrors": 1,
+    "timeoutFails": true,
+    "note": "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego."
+  },
+  "debrief": {
+    "points": [
+      "Adrenalina i.m. pierwsza: lek pierwszego rzutu, w udo przy pierwszym podejrzeniu; po 5 min bez poprawy dawkę powtarza się. (ERC-SC „Give adrenaline”; RCUK 2021 5.1, s. 29)",
+      "Dawka w ml: 0,5 mg to 0,5 ml roztworu 1 mg/ml (decyzja recenzenta; RCUK 2021 5.1, s. 29). Ostrzeżenie o mieszaniu stężeń: RCUK 2021 5.1.2 (s. 30).",
+      "Nie i.v. w bolusie: u pacjentki z zachowanym krążeniem to ryzyko groźnych zaburzeń rytmu i nadciśnienia; wlew i.v. jest poza zakresem scenariusza. (RCUK 2021 5.1.2; ERC-SC)",
+      "Steroidy i antyhistaminy: ERC 2025 odradza rutynowe kortykosteroidy; antyhistaminy działają wolno i nie mogą opóźniać adrenaliny. (ERC-SC; RCUK 2021 5.4–5.5, s. 32–33)",
+      "Płyny: po pierwszej adrenalinie dostęp i bolus; w karcie 500 ml (decyzja recenzenta; RCUK 2021 5.3, s. 31), ERC-SC liczy 10–20 ml/kg – różnica jawna.",
+      "Pozycja: siadanie lub wstawanie wiązano ze zgonami; przy RR 80/50 poprawna jest pozycja leżąca z uniesionymi nogami. (ERC-SC; RCUK 2021 4.4, s. 26)",
+      "Tlen: podaje się go każdej osobie z anafilaksją; najpierw najwyższe możliwe stężenie przez maskę z workiem, potem cel SpO₂ 94–98%. (ERC-SC „Give oxygen”; RCUK 2021 5.2, s. 31)",
+      "Obserwacja: objawy mogą wrócić po kilku godzinach, zwłaszcza gdy potrzebna była więcej niż jedna dawka adrenaliny; pacjentka powinna być obserwowana tam, gdzie można leczyć zagrożenia ABC. (RCUK 2021 8.1–8.2, s. 42–43)"
+    ],
+    "source": "ERC-SC · RCUK 2021 · Dz.U. 2025 poz. 576 (karta 02 §10). Próg dydaktyczny, nie wymóg ERC.",
+    "humor": "nie stosować w tym scenariuszu ani w debriefie błędów krytycznych"
+  },
+  "credibility": {
+    "cardVersion": "0.2",
+    "cardStatus": "w recenzji",
+    "guidelines": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+    "guidelineChapter": "ERC 2025 Special Circumstances (anafilaksja); RCUK 2021, sekcje 4.4, 5.1–5.5, 8.1–8.3",
+    "drugList": "Dz.U. 2025 poz. 576, zał. 1 pkt 31",
+    "drugListLp": [
+      "Lp. 14",
+      "Lp. 36",
+      "Lp. 43",
+      "Lp. 8",
+      "Lp. 23",
+      "Lp. 46"
+    ],
+    "team": "DO UZUPEŁNIENIA PRZEZ RECENZENTA",
+    "teamRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+    "reviewers": [
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (ratownik medyczny)"
+      },
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (lekarz)"
+      }
+    ],
+    "reviewDate": "— (przed recenzją)",
+    "nextReviewDate": "DO UZUPEŁNIENIA (RCUK 2021 ma w dokumencie datę przeglądu maj 2026 – sprawdzić nowszą wersję)",
+    "unverified": [
+      "wartości parametrów po decyzjach (OP-8)",
+      "ChPL adrenaliny",
+      "typ zespołu",
+      "kryteria odmowy transportu",
+      "limity czasu kroków 4–5",
+      "krytyczność opcji oznaczonych PROPOZYCJA",
+      "wywiad pacjentki"
+    ],
+    "sourceDivergences": [
+      "bolus 500 ml (RCUK 2021) vs 10–20 ml/kg (ERC-SC)",
+      "powtórzenie adrenaliny 'po 5 min' (karta, decyzja OP-24) vs 'po 3–5 min' (ERC-SC, wariant tylko jako uwaga)"
+    ],
+    "guidelinesNote": "Oparte na wytycznych ERC 2025 Special Circumstances oraz RCUK 2021; ERC, PRC i RCUK nie zatwierdziły tego materiału.",
+    "guidelinesFull": "Treści treningowe są własnym opracowaniem ZRM Trener, przygotowanym na podstawie publicznie dostępnych wytycznych ERC 2025 oraz wykazu leków z Dz.U. 2025 poz. 576. European Resuscitation Council ani Polska Rada Resuscytacji nie są powiązane z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść."
+  },
+  "legalOpinionRef": "prawnik/formuly-zrodel-scenariusze-v1.md §6.0 (bez zmian: formuła ERC)",
+  "changesAfterLegal": [
+    "dodano credibility.guidelinesFull (pełna formuła ERC wg §6.0); formuła krótka bez zmian"
+  ],
+  "sourceFormula": {
+    "short": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+    "full": "Treści treningowe są własnym opracowaniem ZRM Trener, przygotowanym na podstawie publicznie dostępnych wytycznych ERC 2025 oraz wykazu leków z Dz.U. 2025 poz. 576. European Resuscitation Council ani Polska Rada Resuscytacji nie są powiązane z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść.",
+    "variant": "ERC",
+    "doi": null
+  }
+}

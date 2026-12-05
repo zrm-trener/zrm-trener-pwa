@@ -1,0 +1,524 @@
+{
+  "id": "stemi-dolny-01",
+  "version": "0.2.0",
+  "title": "Ból w klatce piersiowej – STEMI ściany dolnej",
+  "status": "testowy",
+  "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "category": "als",
+  "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+  "team": null,
+  "area": "Kardiologia / OZW",
+  "level": "Średni",
+  "estimatedMinutes": 6,
+  "free": true,
+  "contentUpdated": "2026-12-05",
+  "disclaimer": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "startNodeId": "krok-1",
+  "dispatch": {
+    "title": "Wezwanie",
+    "text": "Mężczyzna, 61 lat, ucisk za mostkiem od 40 minut, promieniuje do żuchwy, zlany potem. Pali papierosy, nadciśnienie."
+  },
+  "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
+  "cardFile": "04-stemi-dolny-v2.md",
+  "cardVersion": "0.2 (v2)",
+  "categoryProposal": false,
+  "estimatedMinutesNote": "Karta: 6 min (przed dodaniem kroku 2a).",
+  "openPoints": [
+    "OP-1",
+    "OP-2",
+    "OP-7",
+    "OP-8",
+    "OP-9",
+    "OP-32",
+    "OP-66",
+    "OP-67",
+    "OP-33",
+    "OP-34",
+    "OP-35",
+    "OP-36",
+    "OP-37",
+    "OP-38",
+    "OP-39",
+    "P04-1",
+    "P04-2",
+    "P04-3",
+    "P04-4",
+    "P04-5",
+    "P04-6"
+  ],
+  "proposalItems": [
+    "krok-2a (nitrogliceryna): struktura, opcja B, dane V4R, limit czasu; opcje C i D nie podane"
+  ],
+  "guidelinesBasis": "ESC 2023 (OZW) i polski wykaz leków",
+  "paramSchema": [
+    {
+      "id": "ekg",
+      "label": "EKG",
+      "unit": "",
+      "primary": true
+    },
+    {
+      "id": "rr",
+      "label": "Ciśnienie tętnicze",
+      "unit": "mmHg",
+      "primary": true
+    },
+    {
+      "id": "tetno",
+      "label": "Tętno",
+      "unit": "/min",
+      "primary": true
+    },
+    {
+      "id": "spo2",
+      "label": "Saturacja (SpO₂)",
+      "unit": "%"
+    },
+    {
+      "id": "oddech",
+      "label": "Oddech",
+      "unit": "/min"
+    },
+    {
+      "id": "gcs",
+      "label": "Przytomność (GCS)",
+      "unit": "pkt"
+    }
+  ],
+  "nodes": {
+    "krok-1": {
+      "id": "krok-1",
+      "type": "decision",
+      "stepTitle": "Krok 1 · Diagnostyka",
+      "description": "Mężczyzna, 61 lat, ucisk za mostkiem od 40 minut, promieniuje do żuchwy, zlany potem. Pali papierosy, nadciśnienie. Jakie jest Twoje pierwsze działanie diagnostyczne?",
+      "situation": "Mężczyzna, 61 lat, ucisk za mostkiem od 40 minut, promieniuje do żuchwy, zlany potem. Pali papierosy, nadciśnienie.",
+      "question": "Jakie jest Twoje pierwsze działanie diagnostyczne?",
+      "timeLimitSec": 30,
+      "timeoutNext": "krok-2",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: EKG 12-odprowadzeniowe i teletransmisja do ośrodka kardiologicznego.",
+        "source": "ESC 2023 (ostre zespoły wieńcowe): EKG w ciągu 10 min od pierwszego kontaktu (numer rozdziału: DO UZUPEŁNIENIA); Dz.U. 2025 poz. 576, zał. 1 pkt 13",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "criticalLabel": "Brak EKG / teletransmisji",
+        "openPoints": [
+          "P04-4"
+        ],
+        "reviewNote": "Propozycja karty: timeout krytyczny dla kroku 1 (EKG) – do decyzji recenzenta (P04-4).",
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Transport bez EKG",
+          "next": "krok-2",
+          "correct": false,
+          "critical": true,
+          "explanation": "Bez EKG nie rozpozna się STEMI ani nie uruchomi teletransmisji do ośrodka kardiologicznego; EKG wykonuje się w ciągu 10 min od pierwszego kontaktu. [Uzasadnienie wyprowadzone z karty §6 i §9; do potwierdzenia.]",
+          "source": "ESC 2023 (ostre zespoły wieńcowe): EKG w ciągu 10 min od pierwszego kontaktu (numer rozdziału: DO UZUPEŁNIENIA); Dz.U. 2025 poz. 576, zał. 1 pkt 13",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "derived"
+        },
+        {
+          "id": "b",
+          "label": "EKG 12-odprowadzeniowe i teletransmisja do ośrodka kardiologicznego",
+          "next": "krok-2",
+          "correct": true,
+          "critical": false,
+          "explanation": "EKG 12-odprowadzeniowe w pierwszym kontakcie i teletransmisja do ośrodka kardiologicznego to podstawa rozpoznania i dalszego postępowania (konsultacja przed lekami P2Y12).",
+          "source": "ESC 2023 (ostre zespoły wieńcowe): EKG w ciągu 10 min od pierwszego kontaktu (numer rozdziału: DO UZUPEŁNIENIA); Dz.U. 2025 poz. 576, zał. 1 pkt 13",
+          "grade": "poprawna",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "c",
+          "label": "Tylko pulsoksymetria",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: EKG 12-odprowadzeniowe i teletransmisja do ośrodka kardiologicznego.",
+          "source": "karta 04 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        },
+        {
+          "id": "d",
+          "label": "Echo serca na miejscu",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: EKG 12-odprowadzeniowe i teletransmisja do ośrodka kardiologicznego.",
+          "source": "karta 04 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ],
+      "params": {
+        "ekg": {
+          "value": "uniesienia ST w II, III, aVF"
+        },
+        "rr": {
+          "value": "145/90"
+        },
+        "tetno": {
+          "value": "92"
+        },
+        "spo2": {
+          "value": "96"
+        },
+        "oddech": {
+          "value": "18"
+        },
+        "gcs": {
+          "value": "15"
+        }
+      },
+      "openPoints": [
+        "OP-8"
+      ]
+    },
+    "krok-2": {
+      "id": "krok-2",
+      "type": "decision",
+      "stepTitle": "Krok 2 · Leki wstępne",
+      "description": "EKG: uniesienia ST w II, III, aVF. RR 145/90, SpO₂ 96%. Jaki lek podajesz?",
+      "situation": "EKG: uniesienia ST w II, III, aVF. RR 145/90, SpO₂ 96%.",
+      "question": "Jaki lek podajesz?",
+      "timeLimitSec": 30,
+      "timeoutNext": "krok-2a",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Kwas acetylosalicylowy 150–300 mg p.o. do rozgryzienia.",
+        "source": "ESC 2023 (ostre zespoły wieńcowe) (dawka niepotwierdzona, OP-35); Dz.U. 2025 poz. 576, Lp. 1; [P] p.txt:802–803",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "P04-4"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Kwas acetylosalicylowy 150–300 mg p.o. do rozgryzienia",
+          "next": "krok-2a",
+          "correct": true,
+          "critical": false,
+          "explanation": "Kwas acetylosalicylowy podaje się doustnie do rozgryzienia jako lek wstępny w STEMI. Dawka 150–300 mg pochodzi z materiału projektu i nie została potwierdzona w pobranym fragmencie ESC 2023.",
+          "source": "ESC 2023 (ostre zespoły wieńcowe) (dawka niepotwierdzona, OP-35); Dz.U. 2025 poz. 576, Lp. 1; [P] p.txt:802–803",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-35"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Tlen 15 l/min przy SpO₂ 96%",
+          "next": "krok-2a",
+          "correct": false,
+          "critical": false,
+          "explanation": "Tlen podaje się tylko przy SpO₂ poniżej 90%; przy saturacji 96% nie jest wskazany.",
+          "source": "ESC 2023 (ostre zespoły wieńcowe), rozdz. 4.2.2.1",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "c",
+          "label": "Heparyna bez konsultacji jako jedyny lek",
+          "next": "krok-2a",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: kwas acetylosalicylowy 150–300 mg p.o. do rozgryzienia.",
+          "source": "karta 04 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        },
+        {
+          "id": "d",
+          "label": "Metoprolol i.v. rutynowo",
+          "next": "krok-2a",
+          "correct": false,
+          "critical": false,
+          "explanation": "To wybór dydaktyczny scenariusza, a nie zapis wytycznych: według obecnego założenia materiału (decyzja recenzenta „na razie”, OP-66) rutynowe podanie metoprololu i.v. jest tu błędem niekrytycznym. ESC 2023 dopuszcza rozważenie dożylnego beta-blokera (najlepiej metoprololu) u chorych z roboczym rozpoznaniem STEMI kierowanych na PPCI, bez cech ostrej niewydolności serca, z ciśnieniem skurczowym powyżej 120 mmHg i bez innych przeciwwskazań (rozdz. 4.2.2.4). Rozbieżność pozostaje otwarta (P04-5).",
+          "source": "ESC 2023 (ostre zespoły wieńcowe), rozdz. 4.2.2.4; decyzja recenzenta OP-66",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-66",
+            "P04-1",
+            "P04-5"
+          ],
+          "reviewNote": "OP-66: decyzja 'na razie błąd' (2026-12-05 19:24), temat może wrócić. P04-1: niekrytyczny czy krytyczny; kiedy wracamy. Pacjent karty (RR 145/90, bez cech niewydolności) mieści się w kryteriach ESC 2023.",
+          "didacticChoice": true
+        }
+      ]
+    },
+    "krok-2a": {
+      "id": "krok-2a",
+      "type": "decision",
+      "stepTitle": "Krok 2a · Ból trwa; odprowadzenia prawokomorowe",
+      "description": "Ból w klatce piersiowej trwa. W odprowadzeniach V3R i V4R widoczne uniesienie ST w V4R (zajęcie prawej komory). [Dane kroku: PROPOZYCJA do potwierdzenia przez recenzenta.] Co robisz?",
+      "situation": "Ból w klatce piersiowej trwa. W odprowadzeniach V3R i V4R widoczne uniesienie ST w V4R (zajęcie prawej komory). [Dane kroku: PROPOZYCJA do potwierdzenia przez recenzenta.]",
+      "question": "Co robisz?",
+      "timeLimitSec": null,
+      "timeoutNext": "krok-3",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Nie podawać nitrogliceryny; kontynuować monitorowanie i transport.",
+        "source": "ESC 2023 (ostre zespoły wieńcowe), rozdz. 4.2.2.2; rozdz. 3.2.1 (V3R, V4R przy STEMI ściany dolnej)",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "P04-4"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Nitrogliceryna podjęzykowo na ból",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "Nitratów nie podaje się m.in. przy hipotensji i zawale prawej komory – przy zawale ściany dolnej ryzykiem jest spadek ciśnienia po nitratach. Stopień błędu to wybór dydaktyczny scenariusza: według decyzji recenzenta (OP-67) jest to błąd niekrytyczny, choć ESC 2023 (rozdz. 4.2.2.2) stwierdza wprost, że przy zawale prawej komory nitratów nie należy podawać (P04-6).",
+          "source": "ESC 2023 (ostre zespoły wieńcowe), rozdz. 4.2.2.2; decyzja recenzenta OP-67 (błąd niekrytyczny)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-67",
+            "P04-2",
+            "P04-6"
+          ],
+          "reviewNote": "Siła sformułowania źródła ('nie należy podawać') jest mocniejsza niż 'niekrytyczny' – wybór dydaktyczny recenzenta. Dawki nitrogliceryny: brak w źródle (nie podano w opcji).",
+          "didacticChoice": true
+        },
+        {
+          "id": "b",
+          "label": "Nie podawać nitrogliceryny; kontynuować monitorowanie i transport",
+          "next": "krok-3",
+          "correct": true,
+          "critical": false,
+          "explanation": "Przy zawale prawej komory nitraty są przeciwwskazane; kontynuuje się monitorowanie i transport do pracowni hemodynamiki. [Treść opcji: PROPOZYCJA.]",
+          "source": "ESC 2023 (ostre zespoły wieńcowe), rozdz. 4.2.2.2; rozdz. 3.2.1 (V3R, V4R przy STEMI ściany dolnej)",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-67",
+            "P04-2"
+          ],
+          "proposal": true
+        }
+      ],
+      "timeLimitMissing": true,
+      "timeLimitProposalSec": 30,
+      "timeLimitOpenPoints": [
+        "P04-2",
+        "OP-67"
+      ],
+      "openPoints": [
+        "OP-67",
+        "P04-2",
+        "OP-33"
+      ],
+      "proposal": true,
+      "reviewNote": "Krok NOWY (decyzja OP-67: nitro = błąd niekrytyczny). Struktura i dystraktory = PROPOZYCJA. Opcje C i D (dystraktory) NIE zostały podane w karcie ('DO UZUPEŁNIENIA PRZEZ RECENZENTA') – w eksporcie są tylko opcje A i B. Wynik V4R do potwierdzenia (w [P] brak odprowadzeń prawokomorowych). Wywiad PDE-5: pytanie P04-2.",
+      "missingOptions": [
+        "c",
+        "d"
+      ]
+    },
+    "krok-3": {
+      "id": "krok-3",
+      "type": "decision",
+      "stepTitle": "Krok 3 · Inhibitor P2Y12 (klopidogrel / prasugrel / tikagrelor)",
+      "description": "Rozważasz podanie inhibitora P2Y12. Kiedy możesz go podać?",
+      "situation": "Rozważasz podanie inhibitora P2Y12.",
+      "question": "Kiedy możesz go podać?",
+      "timeLimitSec": null,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis.",
+        "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 10, 41a, 45 (warunek: po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG)",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "P04-4"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Podać od razu, bez konsultacji",
+          "next": "koniec",
+          "correct": false,
+          "critical": true,
+          "explanation": "Wykaz leków dopuszcza klopidogrel, prasugrel i tikagrelor dopiero po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis; podanie bez tego warunku jest błędem krytycznym.",
+          "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 10, 41a, 45 (warunek: po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG)",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "b",
+          "label": "Po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis",
+          "next": "koniec",
+          "correct": true,
+          "critical": false,
+          "explanation": "Tak stanowi wykaz leków MZ: inhibitor P2Y12 podaje się wyłącznie po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis. Scenariusz uczy jednocześnie wytycznych ESC i polskiego prawa.",
+          "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 10, 41a, 45 (warunek: po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG)",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-34"
+          ],
+          "reviewNote": "Dawki P2Y12 i moment podania: nie sprawdzono (OP-34)."
+        },
+        {
+          "id": "c",
+          "label": "Nigdy w ZRM",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "Wykaz leków dopuszcza podanie w ZRM po spełnieniu warunku teletransmisji i konsultacji, więc „nigdy” jest nieprawdą. [Wyprowadzone z wykazu; do potwierdzenia.]",
+          "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 10, 41a, 45 (warunek: po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived"
+        },
+        {
+          "id": "d",
+          "label": "Tylko w SOR",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "Wykaz leków dopuszcza podanie w ZRM po teletransmisji EKG i konsultacji, nie tylko w SOR. [Wyprowadzone z wykazu; do potwierdzenia.]",
+          "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 10, 41a, 45 (warunek: po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived"
+        }
+      ],
+      "timeLimitMissing": true,
+      "timeLimitOpenPoints": [
+        "OP-7"
+      ],
+      "openPoints": [
+        "OP-7",
+        "OP-34"
+      ]
+    },
+    "koniec": {
+      "id": "koniec",
+      "type": "end",
+      "description": "Koniec scenariusza. Postępowanie wzorcowe (wg karty): EKG 12-odprowadzeniowe, teletransmisja, ASA 150–300 mg p.o., tlen tylko przy SpO₂ < 90%, inhibitor P2Y12 wyłącznie po teletransmisji i konsultacji, transport do pracowni hemodynamiki; przy zawale ściany dolnej uwaga na ryzyko hipotensji po nitratach (zajęcie prawej komory)."
+    }
+  },
+  "passRule": {
+    "noCritical": true,
+    "maxNonCriticalErrors": 1,
+    "timeoutFails": true,
+    "note": "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego."
+  },
+  "debrief": {
+    "summary": "Scenariusz uczy jednocześnie wytycznych ESC i polskiego prawa: ratownik podaje klopidogrel, prasugrel lub tikagrelor dopiero po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis. Uwaga: oceny metoprololu i.v. (krok 2) oraz nitrogliceryny (krok 2a) to wybór dydaktyczny scenariusza (decyzje recenzenta OP-66, OP-67); ESC 2023 dopuszcza rozważenie i.v. beta-blokera u wybranych chorych, a przy zawale prawej komory nie zaleca nitratów.",
+    "source": "ESC 2023 (OZW); Dz.U. 2025 poz. 576 (karta 04 §10, [P] p.txt:817–825). Próg dydaktyczny ZRM Trener, nie wymóg żadnego towarzystwa naukowego.",
+    "criticalErrors": "Brak EKG / teletransmisji; P2Y12 bez konsultacji. Niekrytyczne (decyzje recenzenta): metoprolol i.v. rutynowo (na razie błąd), nitrogliceryna przy zawale prawej komory.",
+    "didacticChoices": [
+      {
+        "step": "krok-2",
+        "option": "d",
+        "text": "Metoprolol i.v. rutynowo = błąd niekrytyczny („na razie”, OP-66). ESC 2023 (4.2.2.4) dopuszcza rozważenie i.v. beta-blokera u wybranych chorych."
+      },
+      {
+        "step": "krok-2a",
+        "option": "a",
+        "text": "Nitrogliceryna przy zawale prawej komory = błąd niekrytyczny (OP-67). ESC 2023 (4.2.2.2): nitratów nie należy podawać przy zawale prawej komory."
+      }
+    ]
+  },
+  "credibility": {
+    "cardVersion": "0.2",
+    "cardStatus": "w recenzji",
+    "guidelines": "Oparte na wytycznych ESC 2023 (ostre zespoły wieńcowe); ESC nie zatwierdziło tego materiału.",
+    "guidelineChapter": "ESC 2023 (OZW), rozdz. 3.2.1, 4.2.2.1–4.2.2.4",
+    "drugList": "Dz.U. 2025 poz. 576, zał. 1 pkt 31",
+    "drugListLp": [
+      "Lp. 1",
+      "Lp. 10",
+      "Lp. 41a",
+      "Lp. 45",
+      "Lp. 22",
+      "Lp. 32",
+      "Lp. 18",
+      "Lp. 5",
+      "Lp. 46"
+    ],
+    "team": "DO UZUPEŁNIENIA PRZEZ RECENZENTA",
+    "teamRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+    "reviewers": [
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (ratownik medyczny)"
+      },
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (lekarz)"
+      }
+    ],
+    "reviewDate": "— (przed recenzją)",
+    "nextReviewDate": "DO UZUPEŁNIENIA",
+    "unverified": [
+      "dawki ASA, P2Y12, nitrogliceryny (OP-34, OP-35)",
+      "klasa zalecenia dla beta-blokera",
+      "wynik V4R w kroku 2a",
+      "limity czasu kroków 2a i 3",
+      "ocena krytyczności metoprololu (OP-66)",
+      "typ zespołu"
+    ],
+    "guidelinesFormulaNote": "Formuła źródeł wg opinii Prawnika (prawnik/formuly-zrodel-scenariusze-v1.md, §6.1, 2026-12-05); stosować dopiero po recenzji merytorycznej. Pole `guidelines` = wersja krótka (karta), `guidelinesFull` = wersja pełna (ekran „Źródła”).",
+    "sourceDivergences": [
+      "metoprolol i.v. ocenione jako błąd niekrytyczny („na razie”, OP-66) – ESC 2023, rozdz. 4.2.2.4, dopuszcza rozważenie i.v. beta-blokera u wybranych chorych; wybór dydaktyczny scenariusza (P04-5)",
+      "nitrogliceryna przy zawale prawej komory ocenione jako błąd niekrytyczny (OP-67) – ESC 2023, rozdz. 4.2.2.2, stwierdza, że nitratów nie należy podawać; wybór dydaktyczny scenariusza (P04-6)"
+    ],
+    "guidelinesFull": "Treści tego scenariusza są własnym opracowaniem ZRM Trener, przygotowanym na podstawie publicznie dostępnych wytycznych 2023 ESC Guidelines for the management of acute coronary syndromes (Byrne R.A. i in., European Heart Journal 2023;44(38):3720–3826, doi:10.1093/eurheartj/ehad191) oraz wykazu leków z Dz.U. 2025 poz. 576. European Society of Cardiology ani autorzy wytycznych nie są powiązani z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść. Scenariusz zawiera uproszczenia dydaktyczne i nie zastępuje wytycznych. Nie jest protokołem postępowania i nie służy do użycia przy pacjencie.",
+    "guidelinesConditionalNote": "W krokach 2 (metoprolol i.v.) i 2a (nitrogliceryna) ocena odpowiedzi jest wyborem dydaktycznym scenariusza i odbiega od zaleceń ESC 2023: wytyczne dopuszczają rozważenie dożylnego beta-blokera u wybranych chorych ze STEMI kierowanych na PPCI (rozdz. 4.2.2.4), a przy zawale prawej komory stwierdzają, że nitratów nie należy podawać (rozdz. 4.2.2.2), natomiast scenariusz ocenia nitroglicerynę jako błąd niekrytyczny.",
+    "guidelinesConditionalNoteStatus": "projekt Prawnika (§6.1 dopisek warunkowy); treść do uzgodnienia z recenzentem; użyć tylko, jeśli ocena zostanie utrzymana (P04-5, P04-6)"
+  },
+  "legalOpinionRef": "prawnik/formuly-zrodel-scenariusze-v1.md §6.1",
+  "openPointsDetail": [
+    {
+      "id": "P04-5",
+      "step": "krok-2 (opcja d)",
+      "linkedTo": [
+        "OP-66"
+      ],
+      "status": "otwarty",
+      "question": "Czy utrzymać ocenę „metoprolol i.v. rutynowo = błąd niekrytyczny” (na razie, OP-66), skoro ESC 2023 (rozdz. 4.2.2.4) dopuszcza rozważenie dożylnego beta-blokera (najlepiej metoprololu) przy STEMI i PPCI, bez cech ostrej niewydolności serca, z SBP > 120 mmHg i bez innych przeciwwskazań, a pacjent karty (RR 145/90, bez cech niewydolności) mieści się w tych kryteriach? Jeśli tak: czy zgadzasz się na opis w rozwiązaniu kroku „wybór dydaktyczny scenariusza” (tekst w eksporcie) i na dopisek warunkowy do formuły źródeł? Jeśli nie: jak zmienić ocenę (poprawna / niekrytyczny / krytyczny)?"
+    },
+    {
+      "id": "P04-6",
+      "step": "krok-2a (opcja a)",
+      "linkedTo": [
+        "OP-67"
+      ],
+      "status": "otwarty",
+      "question": "Czy utrzymać ocenę „nitrogliceryna przy zawale prawej komory = błąd niekrytyczny” (OP-67), skoro ESC 2023 (rozdz. 4.2.2.2) stwierdza, że przy zawale prawej komory nitratów nie należy podawać (czyli ocena jest łagodniejsza niż wytyczne)? Jeśli tak: czy zgadzasz się na opis „wybór dydaktyczny scenariusza” w rozwiązaniu kroku? Jeśli nie: czy zmienić na błąd krytyczny?"
+    }
+  ],
+  "changesAfterLegal": [
+    "formuła źródeł 04 wg §6.1 (krótka w credibility.guidelines, pełna w credibility.guidelinesFull); usunięto ERC/PRC",
+    "opis „wybór dydaktyczny scenariusza” w rozwiązaniu kroku 2 (metoprolol) i 2a (nitrogliceryna) oraz w debriefie; oceny bez zmian (OP-66, OP-67)",
+    "nowe openPoints P04-5, P04-6 (powiązane z OP-66, OP-67)",
+    "debrief.source: „Próg dydaktyczny ZRM Trener, nie wymóg żadnego towarzystwa naukowego.” (§6.7)"
+  ],
+  "sourceFormula": {
+    "short": "Oparte na wytycznych ESC 2023 (ostre zespoły wieńcowe); ESC nie zatwierdziło tego materiału.",
+    "full": "Treści tego scenariusza są własnym opracowaniem ZRM Trener, przygotowanym na podstawie publicznie dostępnych wytycznych 2023 ESC Guidelines for the management of acute coronary syndromes (Byrne R.A. i in., European Heart Journal 2023;44(38):3720–3826, doi:10.1093/eurheartj/ehad191) oraz wykazu leków z Dz.U. 2025 poz. 576. European Society of Cardiology ani autorzy wytycznych nie są powiązani z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść. Scenariusz zawiera uproszczenia dydaktyczne i nie zastępuje wytycznych. Nie jest protokołem postępowania i nie służy do użycia przy pacjencie.",
+    "variant": "6.1",
+    "doi": "10.1093/eurheartj/ehad191"
+  }
+}

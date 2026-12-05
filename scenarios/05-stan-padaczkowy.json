@@ -1,0 +1,470 @@
+{
+  "id": "stan-padaczkowy-01",
+  "version": "0.1.0",
+  "title": "Drgawki trwające ponad 5 minut – stan padaczkowy",
+  "status": "testowy",
+  "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "category": "als",
+  "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+  "team": null,
+  "area": "Neurologia",
+  "level": "Średni",
+  "estimatedMinutes": 5,
+  "free": true,
+  "contentUpdated": "2026-12-05",
+  "disclaimer": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "startNodeId": "krok-1",
+  "dispatch": {
+    "title": "Wezwanie",
+    "text": "Kobieta, 27 lat, padaczka w wywiadzie. Drgawki uogólnione trwają od ok. 7 minut, nie ustąpiły do przyjazdu zespołu. Ślinotok, sinica warg."
+  },
+  "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
+  "cardFile": "05-stan-padaczkowy.md",
+  "cardVersion": "0.1 (v1)",
+  "categoryProposal": true,
+  "categoryNote": "Karta nie wskazuje kategorii (midazolam i.m., ratownik). Przypisano 'als' — NIEJASNE, do decyzji Michała (ALS/BLS/urazy).",
+  "openPoints": [
+    "OP-1",
+    "OP-7",
+    "OP-8",
+    "OP-9",
+    "OP-40",
+    "OP-41",
+    "OP-42",
+    "OP-43",
+    "OP-44",
+    "OP-45",
+    "OP-46",
+    "P05-1",
+    "P05-2"
+  ],
+  "guidelinesBasis": "badanie RAMPART (NEJM 2012; randomizowane badanie kliniczne, nie wytyczne) i polski wykaz leków",
+  "paramSchema": [
+    {
+      "id": "drgawki",
+      "label": "Drgawki",
+      "unit": "",
+      "primary": true
+    },
+    {
+      "id": "spo2",
+      "label": "Saturacja (SpO₂)",
+      "unit": "%",
+      "primary": true
+    },
+    {
+      "id": "tetno",
+      "label": "Tętno",
+      "unit": "/min",
+      "primary": true
+    },
+    {
+      "id": "rr",
+      "label": "Ciśnienie tętnicze",
+      "unit": "mmHg"
+    },
+    {
+      "id": "masa",
+      "label": "Masa ciała",
+      "unit": "kg"
+    },
+    {
+      "id": "glikemia",
+      "label": "Glikemia",
+      "unit": ""
+    }
+  ],
+  "nodes": {
+    "krok-1": {
+      "id": "krok-1",
+      "type": "decision",
+      "stepTitle": "Krok 1 · Pierwsze działania",
+      "description": "Kobieta, 27 lat, padaczka w wywiadzie. Drgawki uogólnione trwają od ok. 7 minut, nie ustąpiły do przyjazdu zespołu. Ślinotok, sinica warg. SpO₂ 88%. Jakie są Twoje pierwsze działania?",
+      "situation": "Kobieta, 27 lat, padaczka w wywiadzie. Drgawki uogólnione trwają od ok. 7 minut, nie ustąpiły do przyjazdu zespołu. Ślinotok, sinica warg. SpO₂ 88%.",
+      "question": "Jakie są Twoje pierwsze działania?",
+      "timeLimitSec": 20,
+      "timeoutNext": "krok-2",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Ochrona przed urazem, drożność dróg oddechowych, tlen, pomiar glikemii.",
+        "source": "[P] p.txt:866–869 (karta 05 §5); źródło pierwotne w karcie: badanie RAMPART (nie wytyczne); źródło do uzupełnienia",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "criticalLabel": "[nazwa błędu krytycznego — DO UZUPEŁNIENIA; karta nie wskazuje błędu krytycznego w kroku 1]",
+        "openPoints": [
+          "N9"
+        ],
+        "reviewNote": "timeout.critical = true tylko dla kroku 1 — wartość z makiet (N9); karta 05 nie wskazuje błędu krytycznego w kroku 1.",
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Wkładanie przedmiotów między zęby",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: ochrona przed urazem, drożność dróg oddechowych, tlen, pomiar glikemii.",
+          "source": "karta 05 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        },
+        {
+          "id": "b",
+          "label": "Ochrona przed urazem, drożność dróg oddechowych, tlen, pomiar glikemii",
+          "next": "krok-2",
+          "correct": true,
+          "critical": false,
+          "explanation": "Najpierw bezpieczeństwo pacjentki, drożność dróg oddechowych, tlen i pomiar glikemii, potem benzodiazepina bez zwłoki.",
+          "source": "[P] p.txt:866–869 (karta 05 §5); źródło pierwotne w karcie: badanie RAMPART (nie wytyczne); źródło do uzupełnienia",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-42"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Przytrzymywanie kończyn na siłę",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: ochrona przed urazem, drożność dróg oddechowych, tlen, pomiar glikemii.",
+          "source": "karta 05 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        },
+        {
+          "id": "d",
+          "label": "Czekać aż drgawki same ustaną",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: ochrona przed urazem, drożność dróg oddechowych, tlen, pomiar glikemii.",
+          "source": "karta 05 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ],
+      "params": {
+        "drgawki": {
+          "value": "trwają"
+        },
+        "spo2": {
+          "value": "88"
+        },
+        "tetno": {
+          "value": "130"
+        },
+        "rr": {
+          "value": "150/90"
+        },
+        "masa": {
+          "value": "ok. 60"
+        },
+        "glikemia": {
+          "value": "do zmierzenia"
+        }
+      },
+      "openPoints": [
+        "OP-8",
+        "OP-45"
+      ]
+    },
+    "krok-2": {
+      "id": "krok-2",
+      "type": "decision",
+      "stepTitle": "Krok 2 · Brak dostępu i.v. – lek",
+      "description": "Drgawki trwają, nie ma dostępu dożylnego. Masa ciała ok. 60 kg. Jaki lek podajesz?",
+      "situation": "Drgawki trwają, nie ma dostępu dożylnego. Masa ciała ok. 60 kg.",
+      "question": "Jaki lek podajesz?",
+      "timeLimitSec": 30,
+      "timeoutNext": "krok-3",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Midazolam 10 mg i.m. (masa > 40 kg).",
+        "source": "badanie RAMPART (NEJM 2012, doi:10.1056/NEJMoa1107494; dawki z badania, nie z ChPL; potwierdzone w Epilepsia 2013;54(Suppl 6):74–77 – OP-41, P05-1); karta 05 §9–10, [P] p.txt:866–869",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "N9"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Midazolam 10 mg i.m. (masa > 40 kg)",
+          "next": "krok-3",
+          "correct": true,
+          "critical": false,
+          "explanation": "Benzodiazepinę podaje się bez zwłoki; midazolam i.m. można podać szybciej niż walczyć o dostęp i.v. U dorosłych i dzieci o masie > 40 kg w badaniu RAMPART podawano 10 mg i.m. Dawka 10 mg to dawka z badania RAMPART (nie zalecenie towarzystwa ani zapis ChPL).",
+          "source": "badanie RAMPART (NEJM 2012, doi:10.1056/NEJMoa1107494; dawki z badania, nie z ChPL; potwierdzone w Epilepsia 2013;54(Suppl 6):74–77 – OP-41, P05-1); karta 05 §9–10, [P] p.txt:866–869",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-41",
+            "OP-42",
+            "OP-44",
+            "P05-1",
+            "P05-2"
+          ],
+          "reviewNote": "Dawki 10 mg (> 40 kg) i 5 mg (ok. 13–40 kg) to dawki z badania RAMPART; potwierdzone w opracowaniu autorów badania (Epilepsia 2013;54(Suppl 6):74–77); pełnego tekstu NEJM nie otwarto. Nie wynikają z ChPL midazolamu w roztworze do wstrzykiwań (brak wskazania drgawek; i.m. tylko wyjątkowo; dawki w mg/kg) – P05-1, P05-2.",
+          "doseOrigin": "dawka z badania RAMPART (dorośli i dzieci > 40 kg: 10 mg i.m.); nie z ChPL"
+        },
+        {
+          "id": "b",
+          "label": "Flumazenil i.v.",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: midazolam 10 mg i.m. (masa > 40 kg).",
+          "source": "karta 05 §5–6",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true,
+          "openPoints": [
+            "OP-46"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Midazolam 2 mg i.m.",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "Zbyt mała dawka to częsty błąd; dla masy > 40 kg w badaniu RAMPART stosowano 10 mg i.m. (dawka z badania, nie zalecenie).",
+          "source": "badanie RAMPART (NEJM 2012, doi:10.1056/NEJMoa1107494; dawki z badania, nie z ChPL; potwierdzone w Epilepsia 2013;54(Suppl 6):74–77 – OP-41, P05-1); karta 05 §9–10, [P] p.txt:866–869",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-41"
+          ],
+          "doseOrigin": "dawka z badania RAMPART; nie z ChPL"
+        },
+        {
+          "id": "d",
+          "label": "Hydroksyzyna p.o.",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: midazolam 10 mg i.m. (masa > 40 kg).",
+          "source": "karta 05 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ],
+      "reviewNote": "Dawki midazolamu w tym kroku: dawki z badania RAMPART (nie zalecenie, nie ChPL) – P05-1, P05-2.",
+      "openPoints": [
+        "P05-1",
+        "P05-2"
+      ]
+    },
+    "krok-3": {
+      "id": "krok-3",
+      "type": "decision",
+      "stepTitle": "Krok 3 · Drgawki ustały",
+      "description": "Drgawki ustały. Co robisz dalej?",
+      "situation": "Drgawki ustały.",
+      "question": "Co robisz dalej?",
+      "timeLimitSec": null,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Pozycja bezpieczna, monitorowanie oddechu i SpO₂, transport.",
+        "source": "badanie RAMPART (NEJM 2012, doi:10.1056/NEJMoa1107494; dawki z badania, nie z ChPL; potwierdzone w Epilepsia 2013;54(Suppl 6):74–77 – OP-41, P05-1); karta 05 §9–10, [P] p.txt:866–869",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "N9"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Brak monitorowania – pacjentka zasnęła",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "Po ustaniu drgawek monitoruje się oddech i SpO₂ (ryzyko depresji oddechowej po benzodiazepinie). [Wyprowadzone z karty §5.]",
+          "source": "badanie RAMPART (NEJM 2012, doi:10.1056/NEJMoa1107494; dawki z badania, nie z ChPL; potwierdzone w Epilepsia 2013;54(Suppl 6):74–77 – OP-41, P05-1); karta 05 §9–10, [P] p.txt:866–869",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived",
+          "reviewNote": "Karta 05 §6 wymienia 'brak kontroli oddechu' jako błąd krytyczny, a opcję A ocenia tylko jako 'błędna' — krytyczność do rozstrzygnięcia."
+        },
+        {
+          "id": "b",
+          "label": "Pozycja bezpieczna, monitorowanie oddechu i SpO₂, transport",
+          "next": "koniec",
+          "correct": true,
+          "critical": false,
+          "explanation": "Po ustaniu drgawek kontroluje się oddech (ryzyko depresji oddechowej po benzodiazepinie) i transportuje pacjentkę.",
+          "source": "badanie RAMPART (NEJM 2012, doi:10.1056/NEJMoa1107494; dawki z badania, nie z ChPL; potwierdzone w Epilepsia 2013;54(Suppl 6):74–77 – OP-41, P05-1); karta 05 §9–10, [P] p.txt:866–869",
+          "grade": "poprawna",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "c",
+          "label": "Podać flumazenil, żeby szybciej się wybudziła",
+          "next": "koniec",
+          "correct": false,
+          "critical": true,
+          "explanation": "Flumazenil po benzodiazepinie podanej z powodu drgawek jest błędem krytycznym. [UWAGA: źródłowe uzasadnienie krytyczności — BRAK w karcie, OP-46.]",
+          "source": "karta 05 §6 ([P] p.txt:871, 877–878); źródło krytyczności: brak (OP-46)",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-46"
+          ],
+          "reviewNote": "Uzasadnienie źródłowe krytyczności flumazenilu: BRAK (OP-46)."
+        },
+        {
+          "id": "d",
+          "label": "Odstąpić od transportu",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: pozycja bezpieczna, monitorowanie oddechu i SpO₂, transport.",
+          "source": "karta 05 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ],
+      "timeLimitMissing": true,
+      "timeLimitOpenPoints": [
+        "OP-7"
+      ],
+      "openPoints": [
+        "OP-7"
+      ]
+    },
+    "koniec": {
+      "id": "koniec",
+      "type": "end",
+      "description": "Koniec scenariusza. Postępowanie wzorcowe (wg karty): bezpieczeństwo, drożność, tlen, glikemia; benzodiazepina bez zwłoki (dawki z badania RAMPART, nie zalecenie: dorośli i dzieci > 40 kg dostawali midazolam 10 mg i.m., 13–40 kg: 5 mg); po ustaniu drgawek monitorowanie oddechu i transport."
+    }
+  },
+  "passRule": {
+    "noCritical": true,
+    "maxNonCriticalErrors": 1,
+    "timeoutFails": true,
+    "note": "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego."
+  },
+  "debrief": {
+    "summary": "Midazolam i.m. można podać szybciej niż walczyć o dostęp i.v.; zbyt mała dawka to częsty błąd; po ustaniu drgawek kontroluje się oddech. Dawki midazolamu w scenariuszu to dawki z badania RAMPART, a nie zalecenie.",
+    "source": "RAMPART (NEJM 2012); Dz.U. 2025 poz. 576 (karta 05 §10, [P] p.txt:870–879). Próg dydaktyczny ZRM Trener, nie wymóg żadnego towarzystwa naukowego.",
+    "criticalErrors": "Flumazenil po benzodiazepinie podanej z powodu drgawek; brak kontroli oddechu.",
+    "doseNote": "dawki z badania RAMPART (10 mg i.m. > 40 kg; 5 mg ok. 13–40 kg), nie zalecenie towarzystwa i nie zapis ChPL"
+  },
+  "credibility": {
+    "cardVersion": "0.1",
+    "cardStatus": "w recenzji",
+    "guidelines": "Oparte na wynikach badania klinicznego RAMPART (NEJM 2012), nie na wytycznych; autorzy badania i NEJM nie zatwierdzili tego materiału.",
+    "guidelineChapter": "RAMPART: Silbergleit R. i in., N Engl J Med 2012;366:591–600, doi:10.1056/NEJMoa1107494 – dawkowanie z opisu metod badania; pełny tekst NEJM nie był otwarty, dawki potwierdzono w opracowaniu autorów badania (Silbergleit R. i in., Epilepsia 2013;54(Suppl 6):74–77)",
+    "drugList": "Dz.U. 2025 poz. 576, zał. 1 pkt 31",
+    "drugListLp": [
+      "Lp. 33",
+      "Lp. 12",
+      "Lp. 46"
+    ],
+    "team": "DO UZUPEŁNIENIA PRZEZ RECENZENTA",
+    "teamRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+    "reviewers": [
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (ratownik medyczny)"
+      },
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (lekarz)"
+      }
+    ],
+    "reviewDate": "— (przed recenzją)",
+    "nextReviewDate": "DO UZUPEŁNIENIA",
+    "unverified": [
+      "dawki midazolamu 10 mg / 5 mg = dawki z badania RAMPART, nie z ChPL (OP-41, P05-1, P05-2)",
+      "krytyczność flumazenilu – źródło (OP-46)",
+      "glikemia i parametry po decyzjach (OP-8, OP-45)",
+      "brak odpowiednika w wytycznych towarzystwa naukowego dla dorosłych (OP-42, OP-44)",
+      "uzasadnienia opcji z oznaczeniem 'brak'",
+      "typ zespołu"
+    ],
+    "guidelinesFormulaNote": "Formuła źródeł wg opinii Prawnika (prawnik/formuly-zrodel-scenariusze-v1.md, §6.2, 2026-12-05); stosować dopiero po recenzji merytorycznej. Pole `guidelines` = wersja krótka (karta), `guidelinesFull` = wersja pełna (ekran „Źródła”).",
+    "guidelinesFull": "Treści tego scenariusza są własnym opracowaniem ZRM Trener, przygotowanym na podstawie wyników badania RAMPART (Rapid Anticonvulsant Medication Prior to Arrival Trial): Silbergleit R. i in., Intramuscular versus intravenous therapy for prehospital status epilepticus, N Engl J Med 2012;366:591–600, doi:10.1056/NEJMoa1107494, oraz wykazu leków z Dz.U. 2025 poz. 576. RAMPART to randomizowane badanie kliniczne (sieć NETT, finansowane m.in. przez National Institute of Neurological Disorders and Stroke, USA), a nie wytyczne towarzystwa naukowego ani algorytm postępowania. Autorzy badania, sieć NETT, NINDS ani New England Journal of Medicine nie są powiązani z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść. Wyniki jednego badania nie zastępują wytycznych ani protokołów postępowania. Nie jest protokołem postępowania i nie służy do użycia przy pacjencie. Dawki midazolamu w scenariuszu to dawki użyte w badaniu (10 mg i.m. u dorosłych i dzieci > 40 kg; 5 mg u dzieci o masie ok. 13–40 kg), a nie zalecenie towarzystwa naukowego.",
+    "sourceType": "badanie kliniczne (RCT), nie wytyczne",
+    "reviewNote": "Sprawdzenie ChPL midazolamu (2026-12-05): ChPL midazolamu w roztworze do wstrzykiwań (Midanium, Midazolam B. Braun, Midazolam Sandoz/Accord) nie zawiera wskazania „drgawki / stan padaczkowy”; droga domięśniowa tylko w sytuacjach wyjątkowych, dawki w mg/kg. Dawki RAMPART nie wynikają z ChPL. Szczegóły: openPoints P05-1, P05-2."
+  },
+  "legalOpinionRef": "prawnik/formuly-zrodel-scenariusze-v1.md §6.2",
+  "doseNote": "Dawki midazolamu w tym scenariuszu to dawki z badania RAMPART, a nie zalecenie ani zapis ChPL. Dawki midazolamu w scenariuszu to dawki użyte w badaniu (10 mg i.m. u dorosłych i dzieci > 40 kg; 5 mg u dzieci o masie ok. 13–40 kg), a nie zalecenie towarzystwa naukowego.",
+  "verificationNotes": [
+    {
+      "date": "2026-12-05",
+      "topic": "dawki midazolamu (RAMPART) vs ChPL",
+      "result": "NIE WYNIKAJĄ Z ChPL (rozbieżne / poza wskazaniami ChPL)",
+      "detail": "ChPL Midanium 5 mg/ml (Polfa Warszawa), Midazolam B. Braun 5 mg/ml, Midazolam Sandoz/Accord 5 mg/ml: wskazania to sedacja, premedykacja, indukcja znieczulenia, sedacja na OIT – bez drgawek i stanu padaczkowego. Droga i.m. „tylko w sytuacjach wyjątkowych” (bolesna; preferowana doodbytnicza); dawki i.m. w mg/kg (sedacja u dzieci 1–15 lat 0,05–0,15 mg/kg; u dorosłych premedykacja 0,07–0,1 mg/kg); całkowita dawka > 10 mg zwykle niepotrzebna. Stała dawka 10 mg i.m. i 5 mg (dzieci) pochodzi z RAMPART (autowstrzykiwacz), nie z ChPL.",
+      "source": "ChPL (dane URPL, odczyt przez med-ulotka.pl, stan danych 25.10.2026); Rejestr Produktów Leczniczych (rejestry.ezdrowie.gov.pl) nie był otwarty bezpośrednio"
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "Buccolam (midazolam, roztwór do stosowania w jamie ustnej)",
+      "result": "inna postać i droga; poza wykazem w postaci „roztwór do wstrzykiwań”",
+      "detail": "ChPL Buccolam: przedłużone ostre napady drgawkowe od 3. mies. życia do dorosłych; dawki wg wieku (3–<12 mies. 2,5 mg; 1–<5 lat 5 mg; 5–<10 lat 7,5 mg; ≥ 10 lat i dorośli 10 mg), podanie w jamie ustnej. Zbieżność 10 mg dla dorosłych z RAMPART jest przypadkowa co do drogi – nie zastępuje ChPL i.m.",
+      "source": "ChPL Buccolam (EMA/URPL; med-ulotka.pl)"
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "wykaz leków (Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 33)",
+      "result": "midazolam w wykazie: tak, postać „roztwór do wstrzykiwań”",
+      "detail": "Wykaz nie podaje wskazań, dróg ani dawek; Buccolam (roztwór do stosowania w jamie ustnej) nie występuje w wykazie jako postać.",
+      "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 33 (kopia lokalna)"
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "dawki w RAMPART",
+      "result": "potwierdzone w opracowaniu autorów (nie w pełnym tekście NEJM)",
+      "detail": "10 mg i.m. dorośli i dzieci > 40 kg; 5 mg i.m. dzieci szacowane < 40 kg; dzieci < 13 kg nie włączano.",
+      "source": "Silbergleit R. i in., Epilepsia 2013;54(Suppl 6):74–77 (PMC3767187); NEJM 2012;366:591–600 nie otwarto (paywall)"
+    }
+  ],
+  "openPointsDetail": [
+    {
+      "id": "P05-1",
+      "step": "krok-2 (opcja a, c)",
+      "linkedTo": [
+        "OP-41",
+        "OP-44"
+      ],
+      "status": "otwarty",
+      "question": "ChPL midazolamu w roztworze do wstrzykiwań (Midanium, B. Braun, Sandoz/Accord) nie ma wskazania „drgawki / stan padaczkowy”, dopuszcza i.m. tylko wyjątkowo i podaje dawki w mg/kg (a 10 mg dla pacjentki 60 kg to ok. 0,17 mg/kg); stała dawka 10 mg (> 40 kg) i 5 mg (13–40 kg) pochodzi z badania RAMPART. Czy zostawić dawki jako „dawki z badania RAMPART” z adnotacją w debriefie, że nie wynikają z ChPL, czy scenariusz ma pokazywać inne dawkowanie (podaj źródło)? Dawek nie zmieniono."
+    },
+    {
+      "id": "P05-2",
+      "step": "krok-2",
+      "linkedTo": [
+        "OP-41",
+        "OP-42"
+      ],
+      "status": "otwarty",
+      "question": "Wykaz leków (Dz.U. 2025 poz. 576, Lp. 33) zawiera midazolam tylko jako roztwór do wstrzykiwań, bez wskazań i dawek; midazolam w jamie ustnej (Buccolam, 10 mg dla ≥ 10 lat i dorosłych) nie jest w wykazie. Czy scenariusz ma pozostać przy midazolamie i.m. z RAMPART (w badaniu użyto autowstrzykiwacza i.m., w zespole będą ampułki), czy dodać w rozwiązaniu uwagę o preparacie?"
+    }
+  ],
+  "changesAfterLegal": [
+    "formuła źródeł 05 wg §6.2 (krótka + pełna + zdanie o dawkach z badania); usunięto ERC/PRC i „nie na wytycznych ERC”; RAMPART opisany jako badanie kliniczne, nie wytyczne",
+    "dawki midazolamu opisane jako „dawki z badania RAMPART” (pola doseNote, doseOrigin, debrief.doseNote, rozwiązanie kroku 2, tekst końcowy); dawek nie zmieniono",
+    "sprawdzenie ChPL midazolamu (i.m./i.v. oraz Buccolam) i wykazu Dz.U. 2025 poz. 576: wynik w verificationNotes oraz openPoints P05-1, P05-2",
+    "NEJM: sam DOI jako tekst, bez linku; bez tabel i rycin",
+    "debrief.source: „Próg dydaktyczny ZRM Trener, nie wymóg żadnego towarzystwa naukowego.” (§6.7)"
+  ],
+  "sourceFormula": {
+    "short": "Oparte na wynikach badania klinicznego RAMPART (NEJM 2012), nie na wytycznych; autorzy badania i NEJM nie zatwierdzili tego materiału.",
+    "full": "Treści tego scenariusza są własnym opracowaniem ZRM Trener, przygotowanym na podstawie wyników badania RAMPART (Rapid Anticonvulsant Medication Prior to Arrival Trial): Silbergleit R. i in., Intramuscular versus intravenous therapy for prehospital status epilepticus, N Engl J Med 2012;366:591–600, doi:10.1056/NEJMoa1107494, oraz wykazu leków z Dz.U. 2025 poz. 576. RAMPART to randomizowane badanie kliniczne (sieć NETT, finansowane m.in. przez National Institute of Neurological Disorders and Stroke, USA), a nie wytyczne towarzystwa naukowego ani algorytm postępowania. Autorzy badania, sieć NETT, NINDS ani New England Journal of Medicine nie są powiązani z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść. Wyniki jednego badania nie zastępują wytycznych ani protokołów postępowania. Nie jest protokołem postępowania i nie służy do użycia przy pacjencie. Dawki midazolamu w scenariuszu to dawki użyte w badaniu (10 mg i.m. u dorosłych i dzieci > 40 kg; 5 mg u dzieci o masie ok. 13–40 kg), a nie zalecenie towarzystwa naukowego.",
+    "variant": "6.2",
+    "doi": "10.1056/NEJMoa1107494"
+  }
+}

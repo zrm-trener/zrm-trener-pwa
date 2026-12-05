@@ -1,6 +1,8 @@
 /** Profil (28), Ustawienia (29), Wygląd (29b), Prywatność (30), Usuń dane (31), Zakup (32), Źródła (33), O aplikacji (34), Offline (35), Zgłoszenia. */
 import { h, icon, openModal, snackbar, download } from "../ui.js";
-import { subScreen, go, humor, initials, listItem, t15Footer, logo, runtime, openFeedback, setConsentFlag, nDecyzji, nScenariuszy, vibrationSupported, isIOS, isAndroid } from "../core.js";
+import { subScreen, go, humor, initials, listItem, t15Footer, logo, runtime, openFeedback, setConsentFlag, nDecyzji, nScenariuszy, vibrationSupported, isIOS, isAndroid, loadIndex, loadScenario } from "../core.js";
+import { sourceInfo } from "../sources.js";
+import { sourceBlock } from "./scenario.js";
 import { getState, updateState, exportAll, wipeAll } from "../storage.js";
 import { T, STATS_CONSENT, FEEDBACK_TEXTS, FEEDBACK_TYPES } from "../legal.js";
 import { APP_NAME, APP_NAME_TM, APP_SLOGAN, APP_VERSION, APP_BUILD, CONTENT_UPDATED, LEGAL_PLACEHOLDERS as P, PRICE_PLACEHOLDER, FREE_SCENARIOS, BACKEND_MODE, CHANGELOG } from "../config.js";
@@ -169,7 +171,7 @@ function deleteDialog() {
   const m = openModal(h("div", { class: "stack" },
     icon("trash"),
     h("h2", { class: "h2" }, "Usunąć dane z tego telefonu?"),
-    h("p", { class: "small" }, "Usuniemy postępy, statystyki, powtórki i ustawienia. Tego nie da się cofnąć. Zakup pełnej wersji zostaje na Twoim koncie Google Play."),
+    h("p", { class: "small", "data-testid": "delete-note" }, "Usuniemy postępy, statystyki, powtórki i ustawienia. Tego nie da się cofnąć. " + `Zakup pełnej wersji zostaje ${storeAccount()}.`,),
     h("p", { class: "small muted" }, `Gdy pojawi się konto: ${T.T14}`),
     h("p", { class: "small", style: { fontWeight: 800 } }, "Najpierw zapisz kopię: Eksport danych."),
     h("div", { class: "actions row-end" },
@@ -184,6 +186,13 @@ function deleteDialog() {
 }
 
 /* ---------------- 32 zakup (atrapa) ---------------- */
+/** Konto sklepu w tekście „Usuń dane”: Google Play tylko na Androidzie (inaczej obiecywalibyśmy kanał, którego nie ma). */
+function storeAccount() {
+  if (isIOS()) return "na Twoim koncie App Store";
+  if (isAndroid()) return "na Twoim koncie Google Play";
+  return "na Twoim koncie w sklepie z aplikacjami";
+}
+
 /** Opis kanału płatności zależny od urządzenia (B16). */
 function paymentChannel() {
   if (isIOS()) return "Płatność: App Store.";
@@ -216,7 +225,11 @@ export function zakupScreen() {
 }
 
 /* ---------------- 33 źródła i licencje ---------------- */
-export function zrodlaScreen() {
+export async function zrodlaScreen() {
+  const idx = await loadIndex();
+  const scs = (await Promise.all(idx.scenarios.filter((x) => !x.hidden).map((m) => loadScenario(m.id).catch(() => null)))).filter(Boolean);
+  const infos = scs.map((sc) => ({ sc, src: sourceInfo(sc) }));
+  const ercGroup = infos.filter((x) => x.src.erc);
   const lic = (name, file, note) => listItem({ onclick: async () => {
     const txt = await fetch(`./licencje/${file}`).then((r) => r.text()).catch(() => "Brak pliku licencji offline.");
     const m = openModal(h("div", { class: "stack" }, h("h2", { class: "h2" }, name), h("pre", { style: { whiteSpace: "pre-wrap", fontSize: "12px", maxHeight: "50dvh", overflow: "auto" } }, txt), h("button", { class: "btn btn-filled btn-block", onclick: () => m.close() }, "Zamknij")), { sheet: true, label: name });
@@ -224,7 +237,9 @@ export function zrodlaScreen() {
   return subScreen("zrodla", "Źródła i licencje", [
     h("p", { "data-testid": "t11" }, T.T11),
     h("p", { class: "section-title" }, "Wytyczne i prawo"),
-    h("section", { class: "card" }, h("b", {}, "ERC 2025 · Dz.U. 2025 poz. 576"), h("p", { class: "small", style: { marginTop: "6px" }, "data-testid": "t16" }, T.T16), h("p", { class: "xs muted", style: { marginTop: "6px" } }, `${T.ERC_LABEL}.`)),
+    // T16 per scenariusz: ERC/PRC tylko przy scenariuszach, które faktycznie na ERC się opierają; pozostałe mają własną formułę z pliku
+    ercGroup.length ? h("section", { class: "card", "data-testid": "src-erc" }, h("b", {}, "ERC 2025 · Dz.U. 2025 poz. 576"), h("p", { class: "xs muted", style: { marginTop: "4px" } }, `Scenariusze: ${ercGroup.map((x) => x.sc.title).join("; ")}.`), h("p", { class: "small", style: { marginTop: "6px" }, "data-testid": "t16" }, T.T16), h("p", { class: "xs muted", style: { marginTop: "6px" } }, `${T.ERC_LABEL}.`)) : null,
+    infos.filter((x) => !x.src.erc).map(({ sc }) => h("section", { class: "card", "data-testid": `src-${sc.id}` }, h("b", {}, sc.title), sourceBlock(sc))),
     h("p", { class: "section-title" }, "Dźwięki (moduł osłuchiwania, później)"),
     h("section", { class: "card" }, h("div", { class: "row" }, icon("ear"), h("b", { class: "grow" }, "Przykład atrybucji przy klipie"), h("span", { class: "chip", style: { cursor: "default" } }, "ⓘ Źródło")), h("p", { class: "small", style: { marginTop: "6px" } }, T.T12)),
     h("p", { class: "section-title" }, "Czcionki i oprogramowanie"),
@@ -241,7 +256,7 @@ export function oAplikacjiScreen() {
     h("div", { class: "row" }, h("span", { style: { width: "48px", height: "48px", display: "grid" } }, logo()), h("div", {}, h("b", { class: "h2" }, APP_NAME), h("p", { class: "small muted" }, APP_SLOGAN))),
     h("section", { class: "legal" }, h("b", {}, "Zastrzeżenie"), h("p", { class: "small", style: { marginTop: "6px" }, "data-testid": "t1" }, T.T1)),
     h("section", { class: "card" }, h("p", { class: "overline" }, "Wersja"), h("b", {}, `Aplikacja ${APP_VERSION} (build ${APP_BUILD})`),
-      h("p", { class: "small muted", style: { marginTop: "6px" } }, `${T.ERC_LABEL}. Wykaz leków: Dz.U. 2025 poz. 576 · Aktualizacja treści: ${CONTENT_UPDATED}`),
+      h("p", { class: "small muted", style: { marginTop: "6px" } }, `Wykaz leków: Dz.U. 2025 poz. 576 · Aktualizacja treści: ${CONTENT_UPDATED} · Źródła każdego scenariusza: patrz „Źródła i licencje” i karta wiarygodności.`),
       CHANGELOG[0] ? h("details", { class: "changelog", "data-testid": "changelog" }, h("summary", {}, `Co nowego w ${CHANGELOG[0].version}`), h("ul", { class: "small" }, CHANGELOG[0].items.map((i) => h("li", {}, i)))) : null,
       h("p", { class: "xs muted", style: { marginTop: "6px" } }, `Backend: ${backendMode === "supabase" ? "Supabase (UE, Frankfurt)" : "lokalny (prototyp)"}`)),
     h("p", { class: "small muted" }, "Aplikacja nie jest powiązana z Ministerstwem Zdrowia, NFZ, LPR, ERC, PRC ani z pracodawcami autorów."),

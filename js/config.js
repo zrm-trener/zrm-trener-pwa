@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.5.0";
-export const APP_BUILD = "19";
+export const APP_VERSION = "0.6.0";
+export const APP_BUILD = "20";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -55,6 +55,16 @@ export const CONSENT_TEXT_VERSION = "2026-12-05-v2";
 /** „Co nowego” (O aplikacji) — najnowsza wersja na górze. */
 export const CHANGELOG = [
   {
+    version: "0.6.0",
+    items: [
+      "Prawdziwe scenariusze 01–08 od recenzenta zamiast makiet „opcja A/B”. Treść czeka na recenzję medyczną i jest tak oznaczona.",
+      "Kroki bez limitu czasu pokazują „bez limitu czasu (limit ustali recenzent)”.",
+      "Źródła i formuły pokazywane osobno przy każdym scenariuszu; karta 07 oznaczona jako uproszczona; w omówieniu widać wybory dydaktyczne scenariusza i pochodzenie dawek.",
+      "Każdy ukończony scenariusz zapisuje się raz (wcześniej dwa razy); po błędzie krytycznym pozostałe kroki są „nieosiągnięte”, a nie „brak decyzji”.",
+      "Tryb „jedna decyzja dziennie” mówi o jednej decyzji, a „Usuń dane” wspomina sklep właściwy dla urządzenia.",
+    ],
+  },
+  {
     version: "0.5.0",
     items: [
       "Wynik scenariusza według reguły dydaktycznej: Zaliczony tylko bez błędu krytycznego, z co najwyżej jednym błędem niekrytycznym i bez braku decyzji.",
@@ -65,7 +75,7 @@ export const CHANGELOG = [
   },
 ];
 
-export const FREE_SCENARIOS = 4;
+export const FREE_SCENARIOS = 8; // ile scenariuszy z index.json ma free: true (zostawione tak, jak w eksporcie — decyzja Michała)
 
 /**
  * Reguła zaliczenia scenariusza (N8/N9, 2026-12-05).
@@ -79,7 +89,10 @@ export const PASS_RULE = {
   noCritical: true,
   maxNonCriticalErrors: 1,
   timeoutFails: true,
-  note: "Próg dydaktyczny, nie wymóg ERC.",
+  // Czy wybór opcji krytycznej kończy scenariusz od razu (zgodnie z `next` opcji, jak w makietach). Rozstrzyga Doktor House.
+  // false = po błędzie krytycznym scenariusz idzie dalej do następnego kroku (jak przy końcu czasu).
+  criticalEndsScenario: true,
+  note: "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.",
 };
 export const passRule = PASS_RULE;
 export const PRICE_PLACEHOLDER = "XX,XX zł";

@@ -3,6 +3,14 @@
  * Bez DOM, bez sieci. Schemat: ../scenarios/SCHEMA.md
  */
 
+import { PASS_RULE } from "./config.js";
+import { verdict, countDecisionSteps } from "./scoring.js";
+
+/** Krok bez licznika: `timeLimitSec: null` razem z `timeLimitMissing: true` (limit ustali recenzent). */
+export function isUnlimited(node) {
+  return node?.type === "decision" && (node.timeLimitSec == null) && node.timeLimitMissing === true;
+}
+
 export class ScenarioError extends Error {
   constructor(message) {
     super(message);
@@ -47,6 +55,8 @@ export function scoreDecision(option, { remainingMs, timeLimitSec, timedOut }) {
   const timeBonus = Math.round(cap * frac);
   return { points: base + timeBonus, timeBonus };
 }
+
+const finiteOrNull = (n) => (Number.isFinite(n) ? n : null);
 
 function nodeMaxScore(node) {
   if (!node || node.type !== "decision") return 0;
@@ -121,9 +131,16 @@ export function validateScenario(scenario) {
     }
     if (node.type === "end") continue;
 
-    const limit = Number(node.timeLimitSec);
-    if (!Number.isFinite(limit) || limit <= 0) {
-      throw new ScenarioError(`Węzeł „${key}” wymaga timeLimitSec > 0.`);
+    if (node.timeLimitSec == null) {
+      // krok bez licznika dozwolony tylko jawnie (limit czasu do ustalenia przez recenzenta) — limitu nie wymyślamy
+      if (node.timeLimitMissing !== true) {
+        throw new ScenarioError(`Węzeł „${key}” wymaga timeLimitSec > 0 albo timeLimitSec: null z timeLimitMissing: true.`);
+      }
+    } else {
+      const limit = Number(node.timeLimitSec);
+      if (!Number.isFinite(limit) || limit <= 0) {
+        throw new ScenarioError(`Węzeł „${key}” wymaga timeLimitSec > 0 (albo null z timeLimitMissing: true).`);
+      }
     }
     if (!node.timeoutNext || !nodes[node.timeoutNext]) {
       throw new ScenarioError(`Węzeł „${key}”: timeoutNext wskazuje nieistniejący węzeł.`);
@@ -202,6 +219,7 @@ export function createEngine(scenario, options = {}) {
     if (pausedAt != null) at = pausedAt;
     const node = currentNode();
     if (!node || node.type !== "decision") return 0;
+    if (isUnlimited(node)) return Infinity; // krok bez limitu: licznik nie biegnie, timeout nie występuje
     const limitMs = node.timeLimitSec * 1000;
     return Math.max(0, limitMs - (at - enteredAt));
   }
@@ -209,10 +227,10 @@ export function createEngine(scenario, options = {}) {
   function buildStep({ option, timedOut, at }) {
     const node = currentNode();
     const rem = timedOut ? 0 : remainingMs(at);
-    const decisionMs = timedOut ? node.timeLimitSec * 1000 : Math.max(0, at - enteredAt);
+    const decisionMs = timedOut ? (Number(node.timeLimitSec) || 0) * 1000 : Math.max(0, at - enteredAt);
     const scored = scoreDecision(option, {
       remainingMs: rem,
-      timeLimitSec: node.timeLimitSec,
+      timeLimitSec: node.timeLimitSec ?? 0,
       timedOut,
     });
     const critical = Boolean(option.critical);
@@ -253,7 +271,12 @@ export function createEngine(scenario, options = {}) {
     const step = buildStep({ option, timedOut, at });
     history = [...history, step];
     if (step.critical) hadCritical = true;
-    const nextId = timedOut ? currentNode().timeoutNext : option.next;
+    let nextId = timedOut ? currentNode().timeoutNext : option.next;
+    // criticalEndsScenario: false → opcja krytyczna nie przerywa scenariusza (przeskok do węzła końcowego zamieniamy na następny krok)
+    if (!timedOut && option.critical && PASS_RULE.criticalEndsScenario === false
+      && scenario.nodes[nextId]?.type === "end" && scenario.nodes[currentNode().timeoutNext]?.type === "decision") {
+      nextId = currentNode().timeoutNext;
+    }
     goTo(nextId, at);
   }
 
@@ -293,7 +316,8 @@ export function createEngine(scenario, options = {}) {
     const rem = remainingMs(at);
     const { score, maxScore } = scoreTotals();
     const finished = phase === "debrief";
-    const passed = finished && !hadCritical && !aborted;
+    // Jedno źródło prawdy: ta sama reguła co w scoring.js (PASS_RULE): bez krytycznego, ≤1 niekrytyczny, brak decyzji = niezaliczony
+    const passed = finished && !aborted && verdict({ steps: history, totalSteps: countDecisionSteps(scenario) }, PASS_RULE).passed;
     return {
       phase,
       scenario,
@@ -301,9 +325,10 @@ export function createEngine(scenario, options = {}) {
       nodeId,
       params: lastParams,
       remainingMs: rem,
-      timeLimitSec: node?.type === "decision" ? node.timeLimitSec : 0,
+      timeLimitSec: node?.type === "decision" ? (node.timeLimitSec ?? null) : 0,
+      unlimited: isUnlimited(node),
       timerPhase:
-        phase === "decision" && node?.type === "decision"
+        phase === "decision" && node?.type === "decision" && !isUnlimited(node)
           ? timerPhase(rem / 1000, node.timeLimitSec)
           : "spokojnie",
       history,
@@ -336,7 +361,7 @@ export function createEngine(scenario, options = {}) {
     if (phase === "decision") {
       // Wznowiona sesja startuje zatrzymana — użytkownik sam wznawia zegar.
       pausedAt = at;
-      pauses = [...pauses, { nodeId, remainingMs: remainingMs(at), reason: "interrupted", durationMs: 0 }];
+      pauses = [...pauses, { nodeId, remainingMs: finiteOrNull(remainingMs(at)), reason: "interrupted", durationMs: 0 }];
     }
   }
 
@@ -381,7 +406,7 @@ export function createEngine(scenario, options = {}) {
 
     /** Hak testowy: wymusza natychmiastowy timeout bieżącego kroku. */
     expireTimer() {
-      if (phase !== "decision") return snapshot();
+      if (phase !== "decision" || isUnlimited(currentNode())) return snapshot();
       if (pausedAt != null) this.resume();
       const at = enteredAt + currentNode().timeLimitSec * 1000;
       applyChoice(timeoutOption(), { timedOut: true, at });
@@ -398,7 +423,7 @@ export function createEngine(scenario, options = {}) {
       if (phase !== "decision" || pausedAt != null) return snapshot();
       const at = nowFn();
       pausedAt = at;
-      pauses = [...pauses, { nodeId, remainingMs: remainingMs(at), reason, durationMs: 0 }];
+      pauses = [...pauses, { nodeId, remainingMs: finiteOrNull(remainingMs(at)), reason, durationMs: 0 }];
       return snapshot(at);
     },
 

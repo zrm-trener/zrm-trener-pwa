@@ -26,7 +26,7 @@ Kodowanie plików: UTF-8. Ścieżki w `index.json` są względne wobec tego fold
 }
 ```
 
-Pole `id` musi zgadzać się z `id` wewnątrz pliku scenariusza. Dozwolone `status`: `testowy` | `roboczy` | `zrecenzowany`. W interfejsie status `testowy` zawsze pokazuje baner ostrzegawczy.
+Pole `id` musi zgadzać się z `id` wewnątrz pliku scenariusza. Dozwolone `status`: `testowy` | `roboczy` | `zrecenzowany`. W interfejsie status `testowy` zawsze pokazuje baner ostrzegawczy. Opcjonalne `hidden: true` ukrywa wpis na listach (plik zostaje, karta wiarygodności nadal się otwiera); od v0.6.0 ukryta jest tylko `als-makieta-01` (link z Wiedzy), pozostałe makiety leżą w repo poza indeksem.
 
 ---
 
@@ -78,11 +78,12 @@ W MVP typowego scenariusza oczekiwane są pola: RR, HR, SpO₂, EtCO₂, GCS, ry
 | `type` | string | tak | `decision` albo `end`. |
 | `description` | string | tak | W decyzji: pytanie / polecenie. W końcu: tekst zamykający. |
 | `params` | obiekt | nie | Aktualne wartości parametrów (patrz niżej). Brak pola = nie zmieniaj ostatnio pokazanych (w węźle `end` można pominąć). |
-| `timeLimitSec` | number | przy `decision` | Limit czasu na decyzję w sekundach (liczba całkowita > 0). |
+| `timeLimitSec` | number \| null | przy `decision` | Limit czasu na decyzję w sekundach (> 0). **`null` razem z `timeLimitMissing: true`** = krok bez licznika (limit ustali recenzent): UI pokazuje „bez limitu czasu (limit ustali recenzent)”, timeout nie może wystąpić, premii za czas nie ma. `null` bez `timeLimitMissing: true` jest błędem walidacji. Limitu nigdy nie wpisujemy za recenzenta. |
 | `timeoutNext` | string | przy `decision` | Id węzła, do którego przechodzi silnik, gdy czas spadnie do zera. |
 | `timeout` | obiekt | zalecane przy `decision` | Metadane „decyzji” timeoutu, używane w debriefie. |
 | `options` | tablica | przy `decision` | 1–4 opcje. Silnik odrzuci plik z więcej niż czterema opcjami. |
 | `stepTitle` | string | nie | Krótka nazwa kroku do omówienia, np. „Krok 1 · Pierwsza decyzja”. |
+| `timeLimitMissing` | boolean | nie | `true` przy `timeLimitSec: null` (patrz wyżej). |
 
 Węzeł `end` nie ma opcji ani limitu. Zaliczenie **nie** wynika z samego dojścia do węzła końcowego, tylko z przebiegu (patrz punktacja).
 
@@ -156,7 +157,7 @@ Dla każdego kroku (wybór opcji albo timeout):
 2. **Błędna decyzja** (`correct: false`): 0 punktów i **0 premii za czas**, nawet gdy wybór był szybki.
 3. **Timeout**: traktowany jak decyzja z `correct: false`; punkty z `timeout.points` (zwykle 0), bez premii.
 4. **Błąd krytyczny** (`critical: true` przy opcji albo przy `timeout`): krok daje 0 punktów, scenariusz jest **niezaliczony**, a omówienie pokazuje czerwony komunikat z wyjaśnieniem. Błąd niekrytyczny (także brak decyzji z `timeout.critical: false`) pokazuje zwykłe „Dlaczego” ze źródłem.
-5. **Zaliczenie** (reguła z recenzji merytorycznej, N8/N9, 2026-12-05; w kodzie `PASS_RULE` w `js/config.js`, liczy `js/scoring.js`). „Zaliczony” tylko gdy **jednocześnie**: (1) nie ma błędu krytycznego, (2) w całym scenariuszu jest najwyżej **jeden** błąd niekrytyczny (`maxNonCriticalErrors: 1`), (3) w żadnym kroku nie ma braku decyzji (`timeoutFails: true`; kroki niewykonane po przerwaniu to też brak decyzji). Wynik pokazywany jako „X z N decyzji trafnych”, z dopiskiem „Próg dydaktyczny, nie wymóg ERC.” (tekst w `PASS_RULE.note`). Przykłady dla 3 kroków: 3/3 — zaliczony; 2/3 z jednym błędem niekrytycznym — zaliczony; 2/3 z brakiem decyzji w kroku 3 — niezaliczony (bez czerwonego komunikatu, gdy `timeout.critical: false`); 1/3 i 0/3 — niezaliczony; błąd krytyczny przy 2/3 — niezaliczony. Suma punktów jest pokazywana osobno (`zdobyte / maksimum na przebytej ścieżce`). Maksimum kroku to `points + timeBonusMax` najlepszej poprawnej opcji w tym węźle.
+5. **Zaliczenie** (reguła z recenzji merytorycznej, N8/N9, 2026-12-05; w kodzie `PASS_RULE` w `js/config.js`, liczy `js/scoring.js`). „Zaliczony” tylko gdy **jednocześnie**: (1) nie ma błędu krytycznego, (2) w całym scenariuszu jest najwyżej **jeden** błąd niekrytyczny (`maxNonCriticalErrors: 1`), (3) w żadnym kroku nie ma braku decyzji (`timeoutFails: true`; kroki niewykonane po przerwaniu to też brak decyzji). Wynik pokazywany jako „X z N decyzji trafnych”, z dopiskiem „Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.” (tekst w `PASS_RULE.note`). Przykłady dla 3 kroków: 3/3 — zaliczony; 2/3 z jednym błędem niekrytycznym — zaliczony; 2/3 z brakiem decyzji w kroku 3 — niezaliczony (bez czerwonego komunikatu, gdy `timeout.critical: false`); 1/3 i 0/3 — niezaliczony; błąd krytyczny przy 2/3 — niezaliczony. Suma punktów jest pokazywana osobno (`zdobyte / maksimum na przebytej ścieżce`). Maksimum kroku to `points + timeBonusMax` najlepszej poprawnej opcji w tym węźle.
 
 ---
 
@@ -180,3 +181,30 @@ Dla każdego kroku (wybór opcji albo timeout):
 - Scenariusz-atrapa musi pozostać wolny od treści medycznych.
 
 Przykład kompletnego pliku: `atrapa.json`.
+
+---
+
+## 6. Pola recenzji (opcjonalne, od v0.6.0; eksport scenariuszy 01–08 od recenzenta)
+
+Silnik ich nie używa do oceny. Interfejs pokazuje je w trybie testowym (status `testowy`). Wszystkie są opcjonalne, plik bez nich jest poprawny.
+
+**Scenariusz:** `reviewStatus` (np. „DO WERYFIKACJI MEDYCZNEJ” — pokazywany w banerze razem z `banner`), `cardFile`, `cardVersion`, `categoryProposal`/`categoryNote`, `estimatedMinutesNote`, `openPoints[]` (identyfikatory otwartych punktów), `proposalItems[]` (lista PROPOZYCJI redakcyjnych), `guidelinesBasis`, `passRule` (lustro `PASS_RULE`; aplikacja używa własnego z `config.js`), `debrief` `{summary | points[], source, criticalErrors, humor}` (pokazywane w omówieniu dosłownie; `humor` to wskazówka redakcyjna i nie jest wyświetlana).
+**Węzeł:** `situation`, `question` (składniki `description`), `timeLimitMissing`, `timeLimitProposalSec` (propozycja karty, **nie stosowana** jako limit), `timeLimitOpenPoints[]`, `openPoints[]`, `proposal` (bool), `reviewNote`, `missingOptions[]` (opcje, których nie podano w karcie).
+**Opcja:** `grade` („poprawna” / „błąd niekrytyczny” / „błąd krytyczny”), `explanationOrigin` (`card` / `derived` / `missing`), `explanationMissing`, `openPoints[]`, `proposal` (bool), `reviewNote`, `effect` (kierunek zmiany parametrów, np. `{"rr": {"trend": "down"}, "valuesMissing": true}`; silnik ignoruje, omówienie pokazuje jako informację).
+**`timeout`:** `openPoints[]`, `reviewNote`, `criticalValueSource`. **`credibility`:** `sourceDivergences[]`, `guidelinesNote`, `guidelinesFormulaNote` (pokazywane na karcie wiarygodności).
+
+Znaczniki w interfejsie: przy opcjach w trakcie gry tylko „PROPOZYCJA” i identyfikatory otwartych punktów (nie ujawniają oceny); `reviewNote`, `grade` i `explanationOrigin` dopiero w omówieniu, w rozwijanych „Uwagach recenzji”. Teksty uzasadnień, także zaczynające się od „[BRAK UZASADNIENIA W KARCIE…” i „[Wyprowadzone…”, są wyświetlane dosłownie.
+
+**Silnik a wynik:** `snapshot().passed` liczy `scoring.js verdict()` z `PASS_RULE` (jedno źródło prawdy; test zgodności w `testy/run-v060.mjs`).
+
+
+## Pola eksportu v2 używane przez UI (od v0.6.0)
+
+- `sourceFormula` `{short, full, variant, doi}` (scenariusz): krótka formuła (briefing, karta), pełna (karta wiarygodności, ekran „Źródła”), `variant` (`ERC` | `6.1` | `6.2` | `6.3` | `A` | `B`; steruje etykietą T17), `doi` (tekst albo `null`; **zawsze tylko tekst, bez linku**). Aktywne linki (CC BY) powstają wyłącznie z adresów `https://` w `full`. Brak pola: krótka = `credibility.guidelines`, ekran „Źródła” pokazuje lukę.
+- `simplified`, `simplifiedNote` (scenariusz): widoczny znacznik „wersja uproszczona” i notka na briefingu, w omówieniu i na karcie; `debrief.simplified` — zdanie w podsumowaniu.
+- `options[].didacticChoice` + `debrief.didacticChoices[]` `{step, option, text}`: w omówieniu informacja „Wybór dydaktyczny scenariusza” przy kroku i lista w podsumowaniu.
+- `options[].doseOrigin` + `debrief.doseNote`: w omówieniu „Pochodzenie dawki” przy kroku i notka o dawkach w podsumowaniu.
+- `passRule.note` w pliku scenariusza NIE jest wyświetlane; dopisek przy werdykcie to zawsze `PASS_RULE.note` z `js/config.js`. Z `debrief.source` UI wycina końcowe zdanie „Próg dydaktyczny …” (jedno źródło prawdy).
+- `index.json`: `withheld: true` (z `hidden: true`) — scenariusz zostaje w repo, ale nie wchodzi na listę i nie otwiera się z bezpośredniego adresu.
+- Wynik (`zrm-trener-results-v1`): `runId` — unikalny identyfikator przebiegu; `saveResult` jest idempotentne po `runId`, a odczyt scala dawne duplikaty (scenariusz + start + koniec).
+- `config.js` `PASS_RULE.criticalEndsScenario` (domyślnie `true`): czy opcja krytyczna kończy scenariusz zgodnie z `next` opcji (jak w makietach). `false` → po błędzie krytycznym scenariusz idzie do następnego kroku. Pozostałe kroki po zakończeniu na błędzie krytycznym są „nieosiągnięte (scenariusz zakończony błędem krytycznym)” — nie „brak decyzji” i nie timeout (`verdict().unreached`).

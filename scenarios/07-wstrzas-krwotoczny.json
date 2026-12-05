@@ -1,0 +1,441 @@
+{
+  "id": "wstrzas-krwotoczny-01",
+  "version": "0.1.0",
+  "title": "Uraz – wstrząs krwotoczny po wypadku motocyklowym",
+  "status": "testowy",
+  "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "category": "urazy",
+  "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+  "team": null,
+  "area": "Urazy",
+  "level": "Średni",
+  "estimatedMinutes": 6,
+  "free": true,
+  "contentUpdated": "2026-12-05",
+  "disclaimer": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "startNodeId": "krok-1",
+  "dispatch": {
+    "title": "Wezwanie",
+    "text": "Mężczyzna, 30 lat, wypadek motocyklowy 40 minut temu. Masywne krwawienie z rany uda, bladość, niepokój."
+  },
+  "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
+  "cardFile": "07-wstrzas-krwotoczny.md",
+  "cardVersion": "0.1 (v1)",
+  "categoryProposal": false,
+  "openPoints": [
+    "OP-1",
+    "OP-7",
+    "OP-8",
+    "OP-9",
+    "OP-53",
+    "OP-54",
+    "OP-55",
+    "OP-56",
+    "OP-57",
+    "OP-58",
+    "P07-1",
+    "P07-2"
+  ],
+  "guidelinesBasis": "European guideline on major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023)",
+  "paramSchema": [
+    {
+      "id": "rr",
+      "label": "Ciśnienie tętnicze",
+      "unit": "mmHg",
+      "primary": true
+    },
+    {
+      "id": "tetno",
+      "label": "Tętno",
+      "unit": "/min",
+      "primary": true
+    },
+    {
+      "id": "spo2",
+      "label": "Saturacja (SpO₂)",
+      "unit": "%",
+      "primary": true
+    },
+    {
+      "id": "gcs",
+      "label": "Przytomność (GCS)",
+      "unit": "pkt"
+    },
+    {
+      "id": "skora",
+      "label": "Skóra",
+      "unit": ""
+    },
+    {
+      "id": "czas",
+      "label": "Czas od urazu",
+      "unit": ""
+    }
+  ],
+  "nodes": {
+    "krok-1": {
+      "id": "krok-1",
+      "type": "decision",
+      "stepTitle": "Krok 1 · Pierwsze działanie",
+      "description": "Mężczyzna, 30 lat, wypadek motocyklowy 40 minut temu. Masywne krwawienie z rany uda, bladość, niepokój. RR 85/50, HR 135. Jakie jest Twoje pierwsze działanie?",
+      "situation": "Mężczyzna, 30 lat, wypadek motocyklowy 40 minut temu. Masywne krwawienie z rany uda, bladość, niepokój. RR 85/50, HR 135.",
+      "question": "Jakie jest Twoje pierwsze działanie?",
+      "timeLimitSec": 15,
+      "timeoutNext": "krok-2",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Zatamowanie krwotoku: ucisk i opaska uciskowa.",
+        "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023); [P] p.txt:971–977; Recommendation 2 (ucisk miejscowy, opaska uciskowa; Grade 1B), Recommendation 1 (czas od urazu do kontroli krwawienia; Grade 1B)",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "criticalLabel": "Opóźnienie tamowania krwotoku",
+        "openPoints": [
+          "N9"
+        ],
+        "reviewNote": "timeout.critical = true tylko dla kroku 1 — wartość z makiet (N9).",
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Dostęp dożylny przed czymkolwiek innym",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "Liczy się czas od urazu do kontroli krwawienia; najpierw tamuje się krwotok. [Wyprowadzone z celu dydaktycznego karty, [P] p.txt:977; do potwierdzenia.]",
+          "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023); [P] p.txt:975–977; Recommendation 2 (ucisk miejscowy, opaska uciskowa; Grade 1B), Recommendation 1 (czas od urazu do kontroli krwawienia; Grade 1B)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived"
+        },
+        {
+          "id": "b",
+          "label": "Zatamowanie krwotoku: ucisk i opaska uciskowa",
+          "next": "krok-2",
+          "correct": true,
+          "critical": false,
+          "explanation": "Natychmiastowe tamowanie krwotoku (ucisk, opaska) – liczy się czas od urazu do kontroli krwawienia.",
+          "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023); [P] p.txt:971–977; Recommendation 2 (ucisk miejscowy, opaska uciskowa; Grade 1B), Recommendation 1 (czas od urazu do kontroli krwawienia; Grade 1B)",
+          "grade": "poprawna",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "c",
+          "label": "Unieruchomienie kręgosłupa jako pierwsze",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "Najpierw tamuje się krwotok; unieruchomienie kręgosłupa go nie opóźnia. [Wyprowadzone z celu dydaktycznego karty; do potwierdzenia.]",
+          "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023); [P] p.txt:975–977; Recommendation 1 (czas od urazu do kontroli krwawienia; Grade 1B)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived"
+        },
+        {
+          "id": "d",
+          "label": "Pełne badanie urazowe przed tamowaniem",
+          "next": "krok-2",
+          "correct": false,
+          "critical": true,
+          "explanation": "Opóźnienie tamowania krwotoku jest błędem krytycznym – liczy się czas od urazu do kontroli krwawienia.",
+          "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023); [P] p.txt:975–977, 980–981; Recommendation 1 (czas od urazu do kontroli krwawienia; Grade 1B)",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "card"
+        }
+      ],
+      "params": {
+        "rr": {
+          "value": "85/50"
+        },
+        "tetno": {
+          "value": "135"
+        },
+        "spo2": {
+          "value": "94"
+        },
+        "gcs": {
+          "value": "14"
+        },
+        "skora": {
+          "value": "blada, chłodna"
+        },
+        "czas": {
+          "value": "40 min"
+        }
+      },
+      "openPoints": [
+        "OP-8"
+      ]
+    },
+    "krok-2": {
+      "id": "krok-2",
+      "type": "decision",
+      "stepTitle": "Krok 2 · Kwas traneksamowy",
+      "description": "Od urazu minęło 40 minut. Co robisz w sprawie kwasu traneksamowego?",
+      "situation": "Od urazu minęło 40 minut.",
+      "question": "Co robisz w sprawie kwasu traneksamowego?",
+      "timeLimitSec": 30,
+      "timeoutNext": "krok-3",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: 1 g i.v. we wlewie przez 10 min – do 3 h od urazu.",
+        "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023), Recommendation 23 (Antifibrinolytic agents; Grade 1A); Dz.U. 2025 poz. 576, Lp. 46a",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "N9"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "1 g i.v. we wlewie przez 10 min – do 3 h od urazu",
+          "next": "krok-3",
+          "correct": true,
+          "critical": false,
+          "explanation": "Kwas traneksamowy podaje się jak najszybciej, w drodze do szpitala, w ciągu 3 h od urazu: 1 g i.v. we wlewie przez 10 min. Dalszy wlew (1 g przez 8 h) w karcie pominięto (OP-53).",
+          "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023), Recommendation 23 (Antifibrinolytic agents; Grade 1A); Dz.U. 2025 poz. 576, Lp. 46a",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-53"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Nie podawać przed szpitalem",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "Wytyczne zalecają podanie jak najszybciej, w drodze do szpitala, nie dopiero po przyjeździe. [Wyprowadzone z karty §9; do potwierdzenia.]",
+          "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023), Recommendation 23",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived"
+        },
+        {
+          "id": "c",
+          "label": "2 g i.m.",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "Zalecana dawka to 1 g i.v. we wlewie przez 10 min; „2 g i.m.” to dystraktor spoza wytycznych. [Wyprowadzone z karty; do potwierdzenia.]",
+          "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023), Recommendation 23",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived"
+        },
+        {
+          "id": "d",
+          "label": "Tylko jeśli od urazu minęło > 3 h",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "Lek podaje się w ciągu 3 h od urazu, nie po tym czasie. [Wyprowadzone z karty; do potwierdzenia.]",
+          "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023), Recommendation 23",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived"
+        }
+      ],
+      "reviewNote": "Uproszczenie: brak wlewu 1 g/8 h z Recommendation 23 (OP-53, P07-1). Dawki kwasu traneksamowego w scenariuszu: 1 g przez 10 min – zgodne z R23 (Grade 1A); nie dodawano nowych dawek.",
+      "openPoints": [
+        "P07-1"
+      ]
+    },
+    "krok-3": {
+      "id": "krok-3",
+      "type": "decision",
+      "stepTitle": "Krok 3 · Płyny (bez urazu głowy)",
+      "description": "Pacjent bez urazu głowy, RR 85/50. Jak prowadzisz płynoterapię?",
+      "situation": "Pacjent bez urazu głowy, RR 85/50.",
+      "question": "Jak prowadzisz płynoterapię?",
+      "timeLimitSec": null,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Ograniczona resuscytacja płynowa – cel RR skurczowe ok. 80–90 mmHg.",
+        "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023), Recommendation 13 (Grade 1B); Dz.U. 2025 poz. 576, Lp. 36, 40, 43",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "N9"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "2 litry krystaloidu jak najszybciej",
+          "next": "koniec",
+          "correct": false,
+          "critical": true,
+          "explanation": "Agresywna płynoterapia do normotensji jest błędem krytycznym; stosuje się ograniczoną resuscytację płynową.",
+          "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023), Recommendation 13 (Volume replacement and target blood pressure; Grade 1B)",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "b",
+          "label": "Ograniczona resuscytacja płynowa – cel RR skurczowe ok. 80–90 mmHg",
+          "next": "koniec",
+          "correct": true,
+          "critical": false,
+          "explanation": "Przy braku urazu mózgu stosuje się ograniczoną resuscytację płynową do ciśnienia skurczowego 80–90 mmHg. Objętość, tempo i typ płynu: DO UZUPEŁNIENIA. Uwaga redakcyjna: RR 85 mieści się już w tym przedziale (OP-54).",
+          "source": "European guideline on management of major bleeding and coagulopathy following trauma, 6th ed. (Crit Care 2023), Recommendation 13 (Grade 1B); Dz.U. 2025 poz. 576, Lp. 36, 40, 43",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-54",
+            "P07-2"
+          ],
+          "reviewNote": "Wytyczne: ograniczona resuscytacja przeciwwskazana także przy urazie rdzenia (brak w karcie, OP-54). Uwaga redakcyjna karty: RR skurczowe 85 mmHg już mieści się w docelowym przedziale 80–90. Uproszczenie scenariusza: R13 wyłącza ograniczoną resuscytację płynową przy urazie mózgu (treść zalecenia) i rdzenia (uzasadnienie zalecenia); P07-2."
+        },
+        {
+          "id": "c",
+          "label": "Bez płynów w ogóle",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: ograniczona resuscytacja płynowa – cel RR skurczowe ok. 80–90 mmHg.",
+          "source": "karta 07 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        },
+        {
+          "id": "d",
+          "label": "Koloidy do normotensji",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: ograniczona resuscytacja płynowa – cel RR skurczowe ok. 80–90 mmHg.",
+          "source": "karta 07 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true,
+          "reviewNote": "Karta 07 §6: 'agresywna płynoterapia do normotensji' = błąd krytyczny, a opcja D jest oceniona tylko jako 'błędna' — krytyczność do rozstrzygnięcia."
+        }
+      ],
+      "timeLimitMissing": true,
+      "timeLimitOpenPoints": [
+        "OP-7"
+      ],
+      "openPoints": [
+        "OP-7",
+        "OP-54",
+        "P07-2"
+      ]
+    },
+    "koniec": {
+      "id": "koniec",
+      "type": "end",
+      "description": "Koniec scenariusza. Postępowanie wzorcowe (wg karty): natychmiastowe tamowanie krwotoku (ucisk, opaska); kwas traneksamowy 1 g i.v. przez 10 min jak najszybciej, w drodze do szpitala, w ciągu 3 h od urazu; ograniczona resuscytacja płynowa do RR skurczowego 80–90 mmHg przy braku urazu mózgu; szybki transport do ośrodka urazowego."
+    }
+  },
+  "passRule": {
+    "noCritical": true,
+    "maxNonCriticalErrors": 1,
+    "timeoutFails": true,
+    "note": "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego."
+  },
+  "debrief": {
+    "summary": "Liczy się czas od urazu do kontroli krwawienia. Kwas traneksamowy w ciągu 3 h od urazu; ograniczona resuscytacja płynowa do RR skurczowego 80–90 mmHg przy braku urazu mózgu. (Scenariusz uproszczony – patrz uwagi o pominięciach.)",
+    "source": "European guideline… 6th ed. (Crit Care 2023); Dz.U. 2025 poz. 576 (karta 07 §10, [P] p.txt:975–982). Próg dydaktyczny ZRM Trener, nie wymóg żadnego towarzystwa naukowego.",
+    "criticalErrors": "Opóźnienie tamowania krwotoku; agresywna płynoterapia do normotensji.",
+    "simplified": "Scenariusz uproszczony: pomija wlew kwasu traneksamowego po dawce początkowej oraz wyjątek od permisywnej hipotensji przy urazie mózgu i rdzenia."
+  },
+  "credibility": {
+    "cardVersion": "0.1",
+    "cardStatus": "w recenzji",
+    "guidelines": "Oparte na europejskich wytycznych dot. krwotoku i koagulopatii pourazowej (6. wyd., 2023); ich autorzy i towarzystwa naukowe nie zatwierdzili tego materiału.",
+    "guidelineChapter": "European guideline… 6th ed. (Crit Care 2023): Recommendation 1 (czas do kontroli krwawienia), Recommendation 2 (ucisk miejscowy i opaska uciskowa), Recommendation 13 (ograniczona resuscytacja płynowa, cel ciśnienia), Recommendation 23 (kwas traneksamowy). Recommendation 22 dotyczy miejscowych środków hemostatycznych i NIE jest podstawą dla opaski uciskowej.",
+    "drugList": "Dz.U. 2025 poz. 576, zał. 1 pkt 31",
+    "drugListLp": [
+      "Lp. 46a",
+      "Lp. 36",
+      "Lp. 40",
+      "Lp. 43"
+    ],
+    "team": "DO UZUPEŁNIENIA PRZEZ RECENZENTA",
+    "teamRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+    "reviewers": [
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (ratownik medyczny)"
+      },
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (lekarz)"
+      }
+    ],
+    "reviewDate": "— (przed recenzją)",
+    "nextReviewDate": "DO UZUPEŁNIENIA",
+    "unverified": [
+      "dalszy wlew TXA i rozcieńczenie (OP-53)",
+      "objętość, tempo i typ płynu (OP-54)",
+      "przeciwwskazanie przy urazie rdzenia (OP-54)",
+      "noradrenalina przy SBP < 80 (OP-56)",
+      "parametry po tamowaniu i po płynach (OP-8)",
+      "uzasadnienia opcji z oznaczeniem 'brak'",
+      "typ zespołu",
+      "uproszczenia: brak wlewu TXA 1 g/8 h (R23) i wyłączenia dla urazu mózgu/rdzenia (R13) – P07-1, P07-2"
+    ],
+    "guidelinesFormulaNote": "Formuła źródeł wg opinii Prawnika (prawnik/formuly-zrodel-scenariusze-v1.md, §6.3, 2026-12-05); stosować dopiero po recenzji merytorycznej. Pole `guidelines` = wersja krótka (karta), `guidelinesFull` = wersja pełna (ekran „Źródła”).",
+    "guidelinesFull": "Treści tego scenariusza są własnym, uproszczonym opracowaniem ZRM Trener, przygotowanym na podstawie wytycznych The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition (Rossaint R. i in., Critical Care 2023;27:80, doi:10.1186/s13054-023-04327-7; © The Author(s) 2023; licencja CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; artykuł: https://link.springer.com/article/10.1186/s13054-023-04327-7) oraz wykazu leków z Dz.U. 2025 poz. 576. Zmieniono i uproszczono treść źródła. Wytyczne opracowała grupa zadaniowa Advanced Bleeding Care in Trauma z udziałem przedstawicieli europejskich towarzystw naukowych. Ani autorzy wytycznych, ani te towarzystwa, ani wydawca czasopisma nie są powiązani z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść. Nie jest protokołem postępowania i nie służy do użycia przy pacjencie.",
+    "guidelinesNote": "UPROSZCZONE. W scenariuszu brakuje: (1) wlewu TXA 1 g przez 8 h po dawce początkowej 1 g przez 10 min (Recommendation 23); (2) wyłączenia ograniczonej resuscytacji płynowej (permisywnej hipotensji) przy urazie mózgu i rdzenia kręgowego (Recommendation 13: cel SBP 80–90 mmHg dotyczy sytuacji bez cech urazu mózgu; wyłączenie dla urazu rdzenia jest w uzasadnieniu zalecenia). Do czasu decyzji recenzenta (P07-1, P07-2) nie dodano opcji ani dawek. Użyć sformułowania „opracowane na podstawie”, nie „zgodnie z zaleceniem R23”."
+  },
+  "legalOpinionRef": "prawnik/formuly-zrodel-scenariusze-v1.md §6.3",
+  "simplified": true,
+  "simplifiedNote": "Scenariusz uproszczony: nie odtwarza pełnej treści zaleceń europejskich wytycznych urazowych 2023 (R13, R23). Braki wymieniono w simplifiedMissing. Nie jest to pełne ujęcie zalecenia o kwasie traneksamowym ani o resuscytacji płynowej.",
+  "simplifiedMissing": [
+    "wlew kwasu traneksamowego 1 g przez 8 h po dawce 1 g przez 10 min (Recommendation 23); scenariusz kończy się na dawce 1 g przez 10 min (OP-53)",
+    "wyłączenie ograniczonej resuscytacji płynowej / permisywnej hipotensji przy urazie mózgu i rdzenia kręgowego (Recommendation 13 i jego uzasadnienie); scenariusz zakłada pacjenta bez urazu głowy i nie omawia urazu rdzenia (OP-54)"
+  ],
+  "estimatedMinutesNote": "Karta 07 jest uproszczona (patrz simplified).",
+  "verificationNotes": [
+    {
+      "date": "2026-12-05",
+      "topic": "numeracja zaleceń",
+      "result": "zgodna z źródłem",
+      "detail": "R1: czas od urazu do kontroli krwawienia (1B); R2: ucisk miejscowy i opaska uciskowa przy krwotokach zewnętrznych kończyn (1B); R13: ograniczona objętość płynów, cel SBP 80–90 mmHg do zatamowania krwawienia i bez cech urazu mózgu (1B), przy ciężkim TBI MAP ≥ 80 mmHg (1C); R22: miejscowe środki hemostatyczne – NIE opaska; R23: TXA 1 g przez 10 min, potem wlew 1 g przez 8 h, w ciągu 3 h od urazu (1A).",
+      "source": "Rossaint R. i in., Crit Care 2023;27:80 (CC BY 4.0), kopia lokalna; potwierdzenie Prawnika (§2.3)"
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "R13 – urazy rdzenia",
+      "result": "wyłączenie dla urazu mózgu i rdzenia jest w uzasadnieniu (rationale), w treści zalecenia jest „bez cech urazu mózgu”",
+      "detail": "Prawnik podaje wyłączenie jako R13; ścisłe: treść R13 + uzasadnienie R13.",
+      "source": "j.w."
+    }
+  ],
+  "openPointsDetail": [
+    {
+      "id": "P07-1",
+      "step": "krok-2",
+      "linkedTo": [
+        "OP-53"
+      ],
+      "status": "otwarty",
+      "question": "Czy wprowadzić do scenariusza dalszy wlew kwasu traneksamowego 1 g przez 8 h po dawce 1 g przez 10 min (Recommendation 23, Grade 1A), czy zostawić scenariusz jako „uproszczony” (bez wlewu, z adnotacją w rozwiązaniu kroku)? Jeśli wprowadzić: jaka forma (osobny krok, opcja, tylko opis w debriefie) i jakie rozcieńczenie/szybkość (dawek nie dodawałem)."
+    },
+    {
+      "id": "P07-2",
+      "step": "krok-3",
+      "linkedTo": [
+        "OP-54"
+      ],
+      "status": "otwarty",
+      "question": "Czy wprowadzić wyjątek z Recommendation 13: ograniczona resuscytacja płynowa (cel SBP 80–90 mmHg) nie dotyczy pacjentów z urazem mózgu i rdzenia kręgowego (przy ciężkim urazie mózgu MAP ≥ 80 mmHg)? Jeśli tak: czy jako dodatkowy krok/opcja w scenariuszu, czy tylko jako uwaga w rozwiązaniu kroku 3; jeśli nie – potwierdź, że scenariusz zostaje oznaczony jako uproszczony."
+    }
+  ],
+  "changesAfterLegal": [
+    "formuła źródeł 07 wg §6.3 (krótka + pełna z atrybucją CC BY 4.0 i informacją „zmieniono i uproszczono”); usunięto ERC/PRC",
+    "karta oznaczona jako uproszczona: pola simplified, simplifiedNote, simplifiedMissing[], credibility.guidelinesNote, debrief.simplified",
+    "numeracja zaleceń sprawdzona w źródle: tamowanie/opaska = R2 (i R1 dla czasu), nie R22 (R22 = środki miejscowe); zastąpiono „DO UZUPEŁNIENIA” w źródłach kroku 1",
+    "nowe openPoints P07-1 (wlew TXA), P07-2 (wyjątek R13); powiązane OP-53, OP-54; nie dodano opcji ani dawek",
+    "debrief.source: „Próg dydaktyczny ZRM Trener, nie wymóg żadnego towarzystwa naukowego.” (§6.7)"
+  ],
+  "sourceFormula": {
+    "short": "Oparte na europejskich wytycznych dot. krwotoku i koagulopatii pourazowej (6. wyd., 2023); ich autorzy i towarzystwa naukowe nie zatwierdzili tego materiału.",
+    "full": "Treści tego scenariusza są własnym, uproszczonym opracowaniem ZRM Trener, przygotowanym na podstawie wytycznych The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition (Rossaint R. i in., Critical Care 2023;27:80, doi:10.1186/s13054-023-04327-7; © The Author(s) 2023; licencja CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; artykuł: https://link.springer.com/article/10.1186/s13054-023-04327-7) oraz wykazu leków z Dz.U. 2025 poz. 576. Zmieniono i uproszczono treść źródła. Wytyczne opracowała grupa zadaniowa Advanced Bleeding Care in Trauma z udziałem przedstawicieli europejskich towarzystw naukowych. Ani autorzy wytycznych, ani te towarzystwa, ani wydawca czasopisma nie są powiązani z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść. Nie jest protokołem postępowania i nie służy do użycia przy pacjencie.",
+    "variant": "6.3",
+    "doi": "10.1186/s13054-023-04327-7"
+  }
+}

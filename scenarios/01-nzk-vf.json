@@ -1,0 +1,398 @@
+{
+  "id": "nzk-vf-01",
+  "version": "0.1.0",
+  "title": "NZK w karetce – migotanie komór (VF)",
+  "status": "testowy",
+  "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "category": "als",
+  "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+  "team": null,
+  "area": "Kardiologia / ALS",
+  "level": "Średni",
+  "estimatedMinutes": 7,
+  "free": true,
+  "contentUpdated": "2026-12-03",
+  "disclaimer": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "startNodeId": "krok-1",
+  "dispatch": {
+    "title": "Wezwanie",
+    "text": "Mężczyzna, 62 lata, ból w klatce piersiowej od ok. 40 minut. W trakcie transportu nagle traci przytomność. Brak prawidłowego oddechu. Na monitorze: migotanie komór."
+  },
+  "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
+  "cardFile": "01-nzk-vf.md",
+  "cardVersion": "0.1 (v1)",
+  "categoryProposal": false,
+  "openPoints": [
+    "OP-1",
+    "OP-7",
+    "OP-8",
+    "OP-9",
+    "OP-10",
+    "OP-11",
+    "OP-12",
+    "OP-13",
+    "OP-14",
+    "OP-15",
+    "OP-16",
+    "OP-17",
+    "OP-18",
+    "OP-19",
+    "OP-20",
+    "OP-21"
+  ],
+  "paramSchema": [
+    {
+      "id": "rytm",
+      "label": "Rytm",
+      "unit": "",
+      "primary": true
+    },
+    {
+      "id": "tetno",
+      "label": "Tętno",
+      "unit": "",
+      "primary": true
+    },
+    {
+      "id": "oddech",
+      "label": "Oddech",
+      "unit": "",
+      "primary": true
+    },
+    {
+      "id": "gcs",
+      "label": "Przytomność (GCS)",
+      "unit": "pkt"
+    },
+    {
+      "id": "spo2",
+      "label": "Saturacja (SpO₂)",
+      "unit": "%"
+    },
+    {
+      "id": "etco2",
+      "label": "Kapnometria (EtCO₂)",
+      "unit": "mmHg"
+    },
+    {
+      "id": "rr",
+      "label": "Ciśnienie tętnicze",
+      "unit": "mmHg"
+    },
+    {
+      "id": "dohosp",
+      "label": "Czas do szpitala",
+      "unit": ""
+    }
+  ],
+  "nodes": {
+    "krok-1": {
+      "id": "krok-1",
+      "type": "decision",
+      "stepTitle": "Krok 1 · Pierwsza decyzja",
+      "description": "Mężczyzna, 62 lata, w trakcie transportu nagle stracił przytomność. Brak prawidłowego oddechu, tętno niewyczuwalne, na monitorze migotanie komór. Jaka jest Twoja pierwsza decyzja?",
+      "situation": "Mężczyzna, 62 lata, w trakcie transportu nagle stracił przytomność. Brak prawidłowego oddechu, tętno niewyczuwalne, na monitorze migotanie komór.",
+      "question": "Jaka jest Twoja pierwsza decyzja?",
+      "timeLimitSec": 10,
+      "timeoutNext": "krok-2",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: RKO i defibrylacja tak szybko, jak to możliwe.",
+        "source": "ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Energy levels and number of shocks”; karta 01 §9–10; [P] p.txt:643–646",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "criticalLabel": "Opóźnienie pierwszej defibrylacji",
+        "openPoints": [
+          "N9"
+        ],
+        "reviewNote": "timeout.critical = true tylko dla kroku 1 — wartość z makiet (N9); nie ustalona przez recenzenta dla tej karty.",
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Adrenalina 1 mg i.v. od razu",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "Lek nie zastępuje defibrylacji. W rytmie do defibrylacji adrenalinę podaje się dopiero po 3. wstrząsie; typowy błąd to dobry lek w złym momencie.",
+          "source": "ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Vasopressor drugs”; karta 01 §9; [P] p.txt:649–652",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "reviewNote": "Karta 01 §6: czy ta opcja jest błędem krytycznym — do rozstrzygnięcia (w [P] krytyczny: false)."
+        },
+        {
+          "id": "b",
+          "label": "RKO i defibrylacja tak szybko, jak to możliwe",
+          "next": "krok-2",
+          "correct": true,
+          "critical": false,
+          "points": 10,
+          "explanation": "W rytmie do defibrylacji liczą się wysokiej jakości uciśnięcia z minimalnymi przerwami i jak najwcześniejsza defibrylacja.",
+          "source": "ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Energy levels and number of shocks”; karta 01 §9–10; [P] p.txt:643–646",
+          "grade": "poprawna",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "c",
+          "label": "Intubacja przed pierwszym wstrząsem",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: RKO i defibrylacja tak szybko, jak to możliwe.",
+          "source": "karta 01 §5 (OP-17)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true,
+          "openPoints": [
+            "OP-17"
+          ],
+          "reviewNote": "Karta 01 §6 wymienia opóźnienie pierwszej defibrylacji jako błąd krytyczny, a opcję ocenia tylko jako 'błędna' — krytyczność do rozstrzygnięcia."
+        },
+        {
+          "id": "d",
+          "label": "Pomiar glikemii",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: RKO i defibrylacja tak szybko, jak to możliwe.",
+          "source": "karta 01 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true,
+          "reviewNote": "Jak opcja C (opóźnienie defibrylacji vs ocena w karcie 'błędna'); glikemia w tym scenariuszu to dystraktor."
+        }
+      ],
+      "params": {
+        "rytm": {
+          "value": "VF"
+        },
+        "tetno": {
+          "value": "niewyczuwalne"
+        },
+        "spo2": {
+          "value": "brak odczytu"
+        },
+        "oddech": {
+          "value": "brak prawidłowego"
+        },
+        "gcs": {
+          "value": "3"
+        },
+        "dohosp": {
+          "value": "ok. 12 min"
+        },
+        "etco2": {
+          "value": "—"
+        },
+        "rr": {
+          "value": "—"
+        }
+      },
+      "openPoints": [
+        "OP-8",
+        "OP-18"
+      ]
+    },
+    "krok-2": {
+      "id": "krok-2",
+      "type": "decision",
+      "stepTitle": "Krok 2 · Po 3. wstrząsie nadal VF – leki",
+      "description": "Po trzecim wstrząsie nadal migotanie komór. Jakie leki podajesz?",
+      "situation": "Po trzecim wstrząsie nadal migotanie komór.",
+      "question": "Jakie leki podajesz?",
+      "timeLimitSec": 20,
+      "timeoutNext": "krok-3",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Adrenalina 1 mg i.v. + amiodaron 300 mg i.v..",
+        "source": "ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Vasopressor drugs”; karta 01 §9; ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Antiarrhythmic drugs”; karta 01 §9",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "N9"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Amiodaron 150 mg i.v.",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "Samo 150 mg amiodaronu to dawka drugiego podania (po 5. wstrząsie). Po 3. wstrząsie podaje się amiodaron 300 mg i adrenalinę 1 mg. [Wyprowadzone z dawek w karcie; uzasadnienie opcji — do potwierdzenia.]",
+          "source": "ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Antiarrhythmic drugs”; karta 01 §9",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived",
+          "reviewNote": "Karta 01 §5: uzasadnienia opcji A, C, D kroku 2 — DO UZUPEŁNIENIA."
+        },
+        {
+          "id": "b",
+          "label": "Adrenalina 1 mg i.v. + amiodaron 300 mg i.v.",
+          "next": "krok-3",
+          "correct": true,
+          "critical": false,
+          "explanation": "Po 3. wstrząsie przy utrzymującym się VF podaje się adrenalinę 1 mg (potem co 3–5 min) i amiodaron 300 mg i.v.",
+          "source": "ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Vasopressor drugs”; karta 01 §9; ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Antiarrhythmic drugs”; karta 01 §9",
+          "grade": "poprawna",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "c",
+          "label": "Adrenalina 0,5 mg i.m.",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "Dawka 0,5 mg i.m. to dawka z anafilaksji; w NZK w VF po 3. wstrząsie podaje się adrenalinę 1 mg i.v. [Wyprowadzone z karty 01 §7; do potwierdzenia.]",
+          "source": "ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Vasopressor drugs”; karta 01 §9",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived"
+        },
+        {
+          "id": "d",
+          "label": "Atropina i.v.",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: adrenalina 1 mg i.v. + amiodaron 300 mg i.v.",
+          "source": "karta 01 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ]
+    },
+    "krok-3": {
+      "id": "krok-3",
+      "type": "decision",
+      "stepTitle": "Krok 3 · Po 5. wstrząsie nadal VF",
+      "description": "Po piątym wstrząsie nadal migotanie komór. Co robisz dalej?",
+      "situation": "Po piątym wstrząsie nadal migotanie komór.",
+      "question": "Co robisz dalej?",
+      "timeLimitSec": 20,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Amiodaron 150 mg i.v.; adrenalina dalej co 3–5 min.",
+        "source": "ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Antiarrhythmic drugs”; karta 01 §9; ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Vasopressor drugs”; karta 01 §9",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "N9"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Amiodaron 150 mg i.v.; adrenalina dalej co 3–5 min",
+          "next": "koniec",
+          "correct": true,
+          "critical": false,
+          "explanation": "Po 5. wstrząsie podaje się drugą dawkę amiodaronu, 150 mg, a adrenalinę powtarza się co 3–5 min, dopóki trwa ALS.",
+          "source": "ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Antiarrhythmic drugs”; karta 01 §9; ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Vasopressor drugs”; karta 01 §9",
+          "grade": "poprawna",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "b",
+          "label": "Amiodaron 300 mg i.v. ponownie",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "Drugą dawką amiodaronu po 5. wstrząsie jest 150 mg, nie 300 mg. [Wyprowadzone z dawek w karcie; do potwierdzenia.]",
+          "source": "ERC 2025 Adult ALS, Concise guidelines for clinical practice, „Antiarrhythmic drugs”; karta 01 §9",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived"
+        },
+        {
+          "id": "c",
+          "label": "Zakończyć resuscytację",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: amiodaron 150 mg i.v.; adrenalina dalej co 3–5 min.",
+          "source": "karta 01 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        },
+        {
+          "id": "d",
+          "label": "Lidokaina i amiodaron jednocześnie",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: amiodaron 150 mg i.v.; adrenalina dalej co 3–5 min.",
+          "source": "karta 01 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ]
+    },
+    "koniec": {
+      "id": "koniec",
+      "type": "end",
+      "description": "Koniec scenariusza. Postępowanie wzorcowe (wg karty): wysokiej jakości RKO z minimalnymi przerwami i wczesna defibrylacja; w rytmie do defibrylacji adrenalina 1 mg po 3. wstrząsie, potem co 3–5 min; amiodaron 300 mg i.v. po 3 wstrząsach, 150 mg po 5; szukanie odwracalnych przyczyn (4H/4T)."
+    }
+  },
+  "passRule": {
+    "noCritical": true,
+    "maxNonCriticalErrors": 1,
+    "timeoutFails": true,
+    "note": "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego."
+  },
+  "debrief": {
+    "summary": "W rytmie do defibrylacji najważniejsze są uciśnięcia i wstrząs – lek nie zastąpi defibrylacji. Typowy błąd: dobry lek w złym momencie (np. adrenalina przed 3. wstrząsem w VF).",
+    "source": "ERC 2025 Adult ALS; RCUK ALS 2025; Dz.U. 2025 poz. 576 (karta 01 §10, [P] p.txt:647–655). Próg dydaktyczny, nie wymóg ERC.",
+    "criticalErrors": "Opóźnienie pierwszej defibrylacji; długie przerwy w uciśnięciach (progi liczbowe: DO UZUPEŁNIENIA, OP-12)."
+  },
+  "credibility": {
+    "cardVersion": "0.1",
+    "cardStatus": "w recenzji",
+    "guidelines": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+    "guidelineChapter": "ERC 2025 Adult ALS (Concise guidelines: Vasopressor drugs, Antiarrhythmic drugs, Energy levels and number of shocks); rozdział/strona w wersji publikowanej: DO UZUPEŁNIENIA",
+    "drugList": "Dz.U. 2025 poz. 576, zał. 1 pkt 31",
+    "drugListLp": [
+      "Lp. 14",
+      "Lp. 3"
+    ],
+    "team": "DO UZUPEŁNIENIA PRZEZ RECENZENTA",
+    "teamRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+    "reviewers": [
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (ratownik medyczny)"
+      },
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (lekarz)"
+      }
+    ],
+    "reviewDate": "— (przed recenzją)",
+    "nextReviewDate": "DO UZUPEŁNIENIA",
+    "unverified": [
+      "energia defibrylacji (OP-10)",
+      "parametry pacjenta po decyzjach (OP-8)",
+      "krytyczność opcji kroku 1 poza 'błędna' (karta §6)",
+      "uzasadnienia opcji kroku 1 (C, D), kroku 2 (D), kroku 3 (C, D)",
+      "stężenia i objętości amiodaronu (OP-16)",
+      "typ zespołu P/S",
+      "EtCO₂ (wartość z makiety bez jednostki, OP-18)",
+      "wersja polska PRC (OP-6)"
+    ],
+    "guidelinesFull": "Treści treningowe są własnym opracowaniem ZRM Trener, przygotowanym na podstawie publicznie dostępnych wytycznych ERC 2025 oraz wykazu leków z Dz.U. 2025 poz. 576. European Resuscitation Council ani Polska Rada Resuscytacji nie są powiązane z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść."
+  },
+  "legalOpinionRef": "prawnik/formuly-zrodel-scenariusze-v1.md §6.0 (bez zmian: formuła ERC)",
+  "changesAfterLegal": [
+    "dodano credibility.guidelinesFull (pełna formuła ERC wg §6.0); formuła krótka bez zmian"
+  ],
+  "sourceFormula": {
+    "short": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+    "full": "Treści treningowe są własnym opracowaniem ZRM Trener, przygotowanym na podstawie publicznie dostępnych wytycznych ERC 2025 oraz wykazu leków z Dz.U. 2025 poz. 576. European Resuscitation Council ani Polska Rada Resuscytacji nie są powiązane z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść.",
+    "variant": "ERC",
+    "doi": null
+  }
+}

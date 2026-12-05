@@ -1,0 +1,506 @@
+{
+  "id": "opioidy-01",
+  "version": "0.1.0",
+  "title": "Przedawkowanie opioidów – depresja oddechowa",
+  "status": "testowy",
+  "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "category": "als",
+  "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+  "team": null,
+  "area": "Toksykologia",
+  "level": "Podstawowy",
+  "estimatedMinutes": 5,
+  "free": true,
+  "contentUpdated": "2026-12-05",
+  "disclaimer": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "startNodeId": "krok-1",
+  "dispatch": {
+    "title": "Wezwanie",
+    "text": "Mężczyzna, ok. 24 lata, znaleziony nieprzytomny w toalecie klubu. Obok strzykawka. Szpilkowate źrenice."
+  },
+  "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
+  "cardFile": "08-przedawkowanie-opioidow.md",
+  "cardVersion": "0.1 (v1)",
+  "categoryProposal": true,
+  "categoryNote": "Karta nie wskazuje kategorii (toksykologia; wentylacja workiem, nalokson i.v.). Przypisano 'als' — NIEJASNE, do decyzji Michała (ALS/BLS/urazy).",
+  "openPoints": [
+    "OP-1",
+    "OP-7",
+    "OP-8",
+    "OP-9",
+    "OP-59",
+    "OP-60",
+    "OP-61",
+    "OP-62",
+    "OP-63",
+    "OP-64",
+    "OP-65",
+    "P08-1",
+    "P08-2",
+    "P08-3",
+    "P08-4"
+  ],
+  "guidelinesBasis": "RCEM/NPIS 2024 (dorośli, oddział ratunkowy; adaptacja dydaktyczna); pomocniczo przegląd King i Thanacoody 2025",
+  "paramSchema": [
+    {
+      "id": "oddech",
+      "label": "Oddech",
+      "unit": "/min",
+      "primary": true
+    },
+    {
+      "id": "spo2",
+      "label": "Saturacja (SpO₂)",
+      "unit": "%",
+      "primary": true
+    },
+    {
+      "id": "gcs",
+      "label": "Przytomność (GCS)",
+      "unit": "pkt",
+      "primary": true
+    },
+    {
+      "id": "tetno",
+      "label": "Tętno",
+      "unit": "/min"
+    },
+    {
+      "id": "rr",
+      "label": "Ciśnienie tętnicze",
+      "unit": "mmHg"
+    },
+    {
+      "id": "zrenice",
+      "label": "Źrenice",
+      "unit": ""
+    }
+  ],
+  "nodes": {
+    "krok-1": {
+      "id": "krok-1",
+      "type": "decision",
+      "stepTitle": "Krok 1 · Priorytet",
+      "description": "Mężczyzna, ok. 24 lata, znaleziony nieprzytomny w toalecie klubu. Obok strzykawka. Szpilkowate źrenice. Oddechy 4/min, SpO₂ 78%, GCS 5. Co robisz w pierwszej kolejności?",
+      "situation": "Mężczyzna, ok. 24 lata, znaleziony nieprzytomny w toalecie klubu. Obok strzykawka. Szpilkowate źrenice. Oddechy 4/min, SpO₂ 78%, GCS 5.",
+      "question": "Co robisz w pierwszej kolejności?",
+      "timeLimitSec": 15,
+      "timeoutNext": "krok-2",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Udrożnienie dróg oddechowych i wentylacja workiem z tlenem.",
+        "source": "RCEM/NPIS 2024 (dorośli, oddział ratunkowy; adaptacja dydaktyczna), rozdz. „Management”, rys. 1 na s. 6 (ścieżka okołozatrzymaniowa: wentylacja workiem z tlenem); [P] p.txt:1026–1029",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "criticalLabel": "Odkładanie wentylacji",
+        "openPoints": [
+          "N9"
+        ],
+        "reviewNote": "timeout.critical = true tylko dla kroku 1 — wartość z makiet (N9).",
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Nalokson przed jakąkolwiek wentylacją",
+          "next": "krok-2",
+          "correct": false,
+          "critical": true,
+          "explanation": "Odkładanie wentylacji do czasu podania leku jest błędem krytycznym; najpierw udrożnienie dróg oddechowych i wentylacja z tlenem.",
+          "source": "RCEM/NPIS 2024 (dorośli, oddział ratunkowy; adaptacja dydaktyczna), rozdz. „Management”, rys. 1 na s. 6 (ścieżka okołozatrzymaniowa: wentylacja workiem z tlenem); [P] p.txt:1026–1031",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-59"
+          ],
+          "reviewNote": "Kolejność (wentylacja przed naloksonem w stanie okołozatrzymaniowym) zgodna z RCEM/NPIS 2024, rys. 1; ocena „błąd krytyczny” to ocena scenariusza, nie zapis dokumentu."
+        },
+        {
+          "id": "b",
+          "label": "Udrożnienie dróg oddechowych i wentylacja workiem z tlenem",
+          "next": "krok-2",
+          "correct": true,
+          "critical": false,
+          "explanation": "Najpierw oddech: udrożnienie dróg oddechowych i wentylacja workiem z tlenem, dopiero potem nalokson miareczkowany.",
+          "source": "RCEM/NPIS 2024 (dorośli, oddział ratunkowy; adaptacja dydaktyczna), rozdz. „Management”, rys. 1 na s. 6 (ścieżka okołozatrzymaniowa: wentylacja workiem z tlenem); [P] p.txt:1026–1029",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-59"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Flumazenil",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: udrożnienie dróg oddechowych i wentylacja workiem z tlenem.",
+          "source": "karta 08 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        },
+        {
+          "id": "d",
+          "label": "Tylko obserwacja",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: udrożnienie dróg oddechowych i wentylacja workiem z tlenem.",
+          "source": "karta 08 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ],
+      "params": {
+        "oddech": {
+          "value": "4"
+        },
+        "spo2": {
+          "value": "78"
+        },
+        "tetno": {
+          "value": "58"
+        },
+        "rr": {
+          "value": "100/60"
+        },
+        "gcs": {
+          "value": "5"
+        },
+        "zrenice": {
+          "value": "szpilkowate"
+        }
+      },
+      "openPoints": [
+        "OP-8"
+      ],
+      "reviewNote": "Pacjent kroku (oddechy 4/min, SpO₂ 78%) spełnia w RCEM/NPIS kryteria ścieżki okołozatrzymaniowej – P08-2."
+    },
+    "krok-2": {
+      "id": "krok-2",
+      "type": "decision",
+      "stepTitle": "Krok 2 · Nalokson – dawkowanie i.v.",
+      "description": "Rozważasz podanie naloksonu i.v. Jak dawkujesz nalokson i.v.?",
+      "situation": "Rozważasz podanie naloksonu i.v.",
+      "question": "Jak dawkujesz nalokson i.v.?",
+      "timeLimitSec": null,
+      "timeoutNext": "krok-3",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Miareczkowanie: start 0,4 mg w stanie okołozatrzymaniowym, 0,1–0,2 mg w pozostałych.",
+        "source": "RCEM/NPIS 2024 (dorośli, oddział ratunkowy; adaptacja dydaktyczna), rozdz. „Management”, rys. 1 i przypisy D–E na s. 6, „Commencing a Naloxone infusion” s. 8; Dz.U. 2025 poz. 576, Lp. 35",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "N9"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Miareczkowanie: start 0,4 mg w stanie okołozatrzymaniowym, 0,1–0,2 mg w pozostałych",
+          "next": "krok-3",
+          "correct": true,
+          "critical": false,
+          "explanation": "Nalokson miareczkuje się: start 0,4 mg w stanie okołozatrzymaniowym, 0,1–0,2 mg w pozostałych przypadkach. Dawki wymagają potwierdzenia w ChPL i polskiej praktyce; interwały i dawka maksymalna: DO UZUPEŁNIENIA.",
+          "source": "RCEM/NPIS 2024 (dorośli, oddział ratunkowy; adaptacja dydaktyczna), rozdz. „Management”, rys. 1 i przypisy D–E na s. 6, „Commencing a Naloxone infusion” s. 8; Dz.U. 2025 poz. 576, Lp. 35",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-62",
+            "OP-65",
+            "OP-59",
+            "P08-1",
+            "P08-2"
+          ],
+          "reviewNote": "Dawki zweryfikowane 2026-12-05 z oryginałem RCEM/NPIS 2024 (rys. 1, s. 6): 0,4 mg i.v. w stanie okołozatrzymaniowym i 0,1–0,2 mg i.v. w pozostałych – ZGODNE. Oryginał dodatkowo podaje interwał 60 s i maksimum 2 mg (więcej przy silnych opioidach) – nie wpisano do opcji (P08-1); to dokument dla dorosłych na SOR (adaptacja dydaktyczna). Limit czasu — OP-65. ChPL naloksonu nie sprawdzano.",
+          "doseVerification": "zgodne z RCEM/NPIS 2024 (rys. 1, s. 6), 2026-12-05"
+        },
+        {
+          "id": "b",
+          "label": "Jednorazowo 10 mg",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "Zbyt duża dawka naloksonu może wywołać ostry zespół odstawienny i pobudzenie – dlatego stosuje się miareczkowanie.",
+          "source": "karta 08 §3 ([P] p.txt:1032–1033)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "c",
+          "label": "Nalokson jest niewskazany",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: miareczkowanie naloksonu (start 0,4 mg w stanie okołozatrzymaniowym, 0,1–0,2 mg w pozostałych).",
+          "source": "karta 08 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        },
+        {
+          "id": "d",
+          "label": "Tylko doustnie",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: miareczkowanie naloksonu (start 0,4 mg w stanie okołozatrzymaniowym, 0,1–0,2 mg w pozostałych).",
+          "source": "karta 08 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ],
+      "timeLimitMissing": true,
+      "timeLimitOpenPoints": [
+        "OP-7"
+      ],
+      "openPoints": [
+        "OP-7",
+        "OP-62",
+        "OP-65"
+      ]
+    },
+    "krok-3": {
+      "id": "krok-3",
+      "type": "decision",
+      "stepTitle": "Krok 3 · Pacjent się wybudził i chce wyjść",
+      "description": "Pacjent po naloksonie wybudził się i chce odejść. Co robisz?",
+      "situation": "Pacjent po naloksonie wybudził się i chce odejść.",
+      "question": "Co robisz?",
+      "timeLimitSec": null,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Poinformować o ryzyku nawrotu depresji oddechowej, zalecić transport i obserwację.",
+        "source": "RCEM/NPIS 2024 (dorośli, oddział ratunkowy; adaptacja dydaktyczna), „Summary of recommendations” pkt 3 (s. 2), „Discharge following the use of naloxone” (s. 9); [P] p.txt:1026–1029",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "N9"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Zostawić – objawy minęły",
+          "next": "koniec",
+          "correct": false,
+          "critical": true,
+          "explanation": "Pozostawienie pacjenta bez obserwacji jest błędem krytycznym: depresja oddechowa może wrócić. Według dokumentu RCEM/NPIS 2024 pacjenta obserwuje się co najmniej 4 godziny po ostatniej dawce naloksonu i co najmniej 6 godzin po przypuszczalnym czasie zażycia opioidu („Summary of recommendations”, pkt 3, s. 2; „Discharge following the use of naloxone”, s. 9; przy opioidach o dłuższym działaniu czas obserwacji może wynosić do 12 godzin).",
+          "source": "RCEM/NPIS 2024 (dorośli, oddział ratunkowy; adaptacja dydaktyczna), „Summary of recommendations” pkt 3 (s. 2), „Discharge following the use of naloxone” (s. 9)",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-64",
+            "P08-3",
+            "P08-4"
+          ],
+          "proposal": true,
+          "reviewNote": "Uzasadnienie zastąpiono czasem obserwacji z oryginału RCEM/NPIS 2024 (własnymi słowami, z odwołaniem do strony). PROPOZYCJA do akceptacji recenzenta (P08-3). Wartości z ChPL nie wpisano do treści karty (P08-4)."
+        },
+        {
+          "id": "b",
+          "label": "Poinformować o ryzyku nawrotu depresji oddechowej, zalecić transport i obserwację",
+          "next": "koniec",
+          "correct": true,
+          "critical": false,
+          "explanation": "Po ustąpieniu działania naloksonu depresja oddechowa może nawrócić, więc zaleca się obserwację i transport. Kwestia odmowy transportu – poza wykazem (OP-64).",
+          "source": "RCEM/NPIS 2024 (dorośli, oddział ratunkowy; adaptacja dydaktyczna), „Summary of recommendations” pkt 3 (s. 2), „Discharge following the use of naloxone” (s. 9); [P] p.txt:1026–1029",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-64"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Podać kolejną dużą dawkę naloksonu",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "Zbyt duża dawka naloksonu może wywołać ostry zespół odstawienny i pobudzenie. [Wyprowadzone z karty §3; do potwierdzenia.]",
+          "source": "karta 08 §3 ([P] p.txt:1032–1033)",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived"
+        },
+        {
+          "id": "d",
+          "label": "Podać midazolam",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: poinformować o ryzyku nawrotu, zalecić transport i obserwację.",
+          "source": "karta 08 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ],
+      "timeLimitMissing": true,
+      "timeLimitOpenPoints": [
+        "OP-7"
+      ],
+      "openPoints": [
+        "OP-7",
+        "OP-64"
+      ]
+    },
+    "koniec": {
+      "id": "koniec",
+      "type": "end",
+      "description": "Koniec scenariusza. Postępowanie wzorcowe (wg karty): najpierw oddech – udrożnienie i wentylacja z tlenem; nalokson miareczkowany i.v. (i.m. lub donosowo, gdy brak dostępu), cel: wydolny oddech, nie pełne wybudzenie; ryzyko nawrotu depresji oddechowej po ustąpieniu działania naloksonu – obserwacja."
+    }
+  },
+  "passRule": {
+    "noCritical": true,
+    "maxNonCriticalErrors": 1,
+    "timeoutFails": true,
+    "note": "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego."
+  },
+  "debrief": {
+    "summary": "Najpierw wentylacja, nalokson miareczkowany; zbyt duża dawka naloksonu może wywołać ostry zespół odstawienny i pobudzenie; po ustąpieniu działania naloksonu możliwy nawrót depresji oddechowej – obserwacja.",
+    "source": "przegląd cytujący RCEM 2024; Dz.U. 2025 poz. 576 (karta 08 §10, [P] p.txt:1030–1039). Próg dydaktyczny ZRM Trener, nie wymóg żadnego towarzystwa naukowego.",
+    "criticalErrors": "Odkładanie wentylacji do czasu podania leku; pozostawienie pacjenta bez obserwacji."
+  },
+  "credibility": {
+    "cardVersion": "0.1",
+    "cardStatus": "w recenzji",
+    "guidelines": "Oparte na zaleceniach RCEM i NPIS z 2024 r. (dorośli, oddział ratunkowy); to adaptacja dydaktyczna. RCEM, NPIS i autorzy nie zatwierdzili tego materiału.",
+    "guidelineChapter": "RCEM/NPIS 2024 (kwiecień 2024; EMJ 2024;41:440–445): „Summary of recommendations” pkt 1–3 (s. 2), „Management” i rys. 1 (s. 5–6), „Commencing a Naloxone infusion” (s. 8), „Discharge following the use of naloxone” (s. 9). Pomocniczo: King A., Thanacoody R.H.K., Medical Research Archives 2025;13(10)",
+    "drugList": "Dz.U. 2025 poz. 576, zał. 1 pkt 31",
+    "drugListLp": [
+      "Lp. 35",
+      "Lp. 46"
+    ],
+    "team": "DO UZUPEŁNIENIA PRZEZ RECENZENTA",
+    "teamRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+    "reviewers": [
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (ratownik medyczny)"
+      },
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (lekarz)"
+      }
+    ],
+    "reviewDate": "— (przed recenzją)",
+    "nextReviewDate": "DO UZUPEŁNIENIA",
+    "unverified": [
+      "dawki naloksonu – ChPL i polska praktyka (OP-59, OP-62)",
+      "interwały i dawka maksymalna (OP-62)",
+      "droga i.m./donosowa a wykaz (OP-61)",
+      "cel 'wydolny oddech, nie pełne wybudzenie' (OP-62)",
+      "odmowa transportu (OP-64)",
+      "parametry po decyzjach (OP-8)",
+      "uzasadnienia opcji z oznaczeniem 'brak'",
+      "typ zespołu",
+      "okres półtrwania z ChPL – nie wpisany do treści karty do decyzji recenzenta (P08-4)"
+    ],
+    "guidelinesFormulaNote": "Formuła źródeł wg opinii Prawnika (prawnik/formuly-zrodel-scenariusze-v1.md, §6.4 (wariant A, decyzja Prawnika 2026-12-05), 2026-12-05); stosować dopiero po recenzji merytorycznej. Pole `guidelines` = wersja krótka (karta), `guidelinesFull` = wersja pełna (ekran „Źródła”).",
+    "guidelinesFull": "Treści tego scenariusza są własnym opracowaniem ZRM Trener, przygotowanym na podstawie dokumentu Guideline for the Assessment and Management of Acute Opioid Toxicity in Adults in the Emergency Department (Royal College of Emergency Medicine i National Poisons Information Service, kwiecień 2024; wersja czasopismowa: Blundell M. i in., Emerg Med J 2024;41:440–445, doi:10.1136/emermed-2024-214163), przeglądu Opioid overdose: evidence-based management guidelines and new antidote development (King A., Thanacoody R.H.K., Medical Research Archives 2025;13(10), doi:10.18103/mra.v13i10.6949; licencja CC BY 4.0) oraz wykazu leków z Dz.U. 2025 poz. 576. Dokument RCEM/NPIS dotyczy dorosłych na oddziale ratunkowym i określa „sugerowaną ścieżkę”, a nie obowiązkowy standard; zastosowanie w scenariuszu przedszpitalnym jest adaptacją dydaktyczną ZRM Trener. Royal College of Emergency Medicine, National Poisons Information Service, autorzy ani wydawcy tych źródeł nie są powiązani z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść. Nie jest protokołem postępowania i nie służy do użycia przy pacjencie.",
+    "guidelinesVariantB": "Oparte na przeglądzie piśmiennictwa (King, Thanacoody 2025) omawiającym zalecenia RCEM i NPIS z 2024 r.; autorzy, RCEM i NPIS nie zatwierdzili tego materiału.",
+    "guidelinesVariantBFull": "Treści tego scenariusza są własnym opracowaniem ZRM Trener, przygotowanym na podstawie przeglądu Opioid overdose: evidence-based management guidelines and new antidote development (King A., Thanacoody R.H.K., Medical Research Archives 2025;13(10), doi:10.18103/mra.v13i10.6949; licencja CC BY 4.0), który omawia zalecenia RCEM i NPIS z 2024 r. (oryginału dokumentu autor scenariusza nie przeanalizował) oraz wykazu leków z Dz.U. 2025 poz. 576. Royal College of Emergency Medicine, National Poisons Information Service, autorzy ani wydawcy tych źródeł nie są powiązani z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść. Nie jest protokołem postępowania i nie służy do użycia przy pacjencie.",
+    "guidelinesVariantNote": "Wariant A obowiązuje od decyzji Prawnika z 2026-12-05. Formuła krótka i pełna (§6.4 A) zawiera dopisek, że dokument dotyczy dorosłych na oddziale ratunkowym, a scenariusz przedszpitalny jest adaptacją dydaktyczną. Wariant B zachowany w polach guidelinesVariantB / guidelinesVariantBFull (formuła Prawnika bez zmian).",
+    "sourceType": "zalecenia towarzystw (RCEM/NPIS, „sugerowana ścieżka”, dorośli, oddział ratunkowy) + przegląd piśmiennictwa (pomocniczo)",
+    "guidelinesNote": "Źródłowy dokument RCEM/NPIS dotyczy dorosłych na oddziale ratunkowym i jest „sugerowaną ścieżką”, a nie obowiązkowym standardem; zastosowanie w scenariuszu przedszpitalnym to adaptacja dydaktyczna ZRM Trener. Dokument nie wskazuje postępowania ratowników przedszpitalnie. Nie powołujemy się na inne dokumenty, których nie otwarto i nie porównano z kartą."
+  },
+  "legalOpinionRef": "prawnik/formuly-zrodel-scenariusze-v1.md §6.4 (wariant A, decyzja Prawnika 2026-12-05)",
+  "verificationNotes": [
+    {
+      "date": "2026-12-05",
+      "topic": "dawki naloksonu: karta vs RCEM/NPIS 2024",
+      "result": "ZGODNE",
+      "detail": "Karta: 0,4 mg w stanie okołozatrzymaniowym, 0,1–0,2 mg w pozostałych. Oryginał (rys. 1, s. 6): stan okołozatrzymaniowy – 400 µg i.v. (i.o./i.m., gdy brak i.v.), przy braku odpowiedzi co 60 s kolejne, rosnące dawki; pozostali – miareczkowane dawki 100–200 µg i.v. co 60 s do maksimum 2000 µg (cel: RR > 10/min); przypis: start 100 µg, 200 µg po czterech dawkach 100 µg bez efektu; przy ciężkiej toksyczności lub silnych opioidach może być potrzeba więcej. Wartości 0,4 i 0,1–0,2 mg się zgadzają; interwały i maksimum są w oryginale, ale nie w karcie (OP-62, P08-1).",
+      "source": "RCEM/NPIS, Guideline for the Assessment and Management of Acute Opioid Toxicity in Adults in the Emergency Department, kwiecień 2024, PDF 16 s. (kopia lokalna, nie na Drive)"
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "kolejność: wentylacja przed naloksonem",
+      "result": "ZGODNE",
+      "detail": "Ścieżka okołozatrzymaniowa: wentylacja workiem z tlenem (10–12 oddechów/min), zabezpieczenie dostępu, dopiero nalokson.",
+      "source": "j.w., rys. 1"
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "cel leczenia i obserwacja po naloksonie",
+      "result": "ZGODNE (kierunkowo)",
+      "detail": "Cel: odwrócenie depresji oddechowej i zachowanie odruchów obronnych dróg oddechowych, nie pełne wybudzenie; obserwacja ≥ 4 h po ostatniej dawce i ≥ 6 h po przypuszczalnym zażyciu. Karta nie podaje czasu obserwacji.",
+      "source": "j.w., „Summary of recommendations” pkt 1 i 3; „Discharge following the use of naloxone”"
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "okres półtrwania naloksonu w ChPL (Polska)",
+      "result": "ZNALEZIONO w ChPL; nie wpisano do treści karty (P08-4)",
+      "detail": "Naloxonum hydrochloricum WZF, 400 mikrogramów/ml, roztwór do wstrzykiwań (podmiot odpowiedzialny: Zakłady Farmaceutyczne POLPHARMA S.A.; wytwórca: Warszawskie Zakłady Farmaceutyczne POLFA S.A.; pozwolenie nr R/1042). Pkt 5.2 (Właściwości farmakokinetyczne), Eliminacja: „Naloksonu chlorowodorek ma krótki okres półtrwania w osoczu i wynosi około 1-1,5 godzin po podaniu pozajelitowym. Osoczowy okres półtrwania dla noworodków wynosi około 3 godziny.” Pkt 5.1 (dodatkowo, nie okres półtrwania): czas trwania działania antagonistycznego na ogół 1–4 godziny (zależnie od dawki). Wartości nie zostały wpisane do uzasadnień ani formuły – do decyzji recenzenta (P08-4).",
+      "source": "ChPL (dane URPL, odczyt przez med-ulotka.pl, stan danych 25.10.2026); kopia lokalna tresci-medyczne/zrodla-pobrane/chpl_naloxonum_wzf.txt; Rejestr Produktów Leczniczych nie był otwarty bezpośrednio"
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "zakres dokumentu",
+      "result": "dorośli, oddział ratunkowy; „sugerowana ścieżka, nie obowiązkowy standard”; brak poparcia towarzystw",
+      "detail": "Scenariusz przedszpitalny = adaptacja dydaktyczna.",
+      "source": "j.w."
+    }
+  ],
+  "openPointsDetail": [
+    {
+      "id": "P08-1",
+      "step": "krok-2 (opcja a)",
+      "linkedTo": [
+        "OP-62"
+      ],
+      "status": "otwarty",
+      "question": "Dawki naloksonu z karty (0,4 mg w stanie okołozatrzymaniowym; 0,1–0,2 mg w pozostałych) są zgodne z RCEM/NPIS 2024 (dorośli, SOR). Oryginał podaje też interwał 60 s i maksimum 2 mg (więcej przy silnych opioidach). Czy dopisać te wartości do kroku 2 (OP-62), czy zostawić kartę bez nich, i czy chcesz sprawdzenia ChPL naloksonu / polskiej praktyki zespołów (dawki wymagają potwierdzenia w ChPL)? Nic nie zmieniono."
+    },
+    {
+      "id": "P08-2",
+      "step": "krok-1 i krok-2",
+      "linkedTo": [
+        "OP-59"
+      ],
+      "status": "otwarty",
+      "question": "Pacjent karty (oddechy 4/min, SpO₂ 78%, GCS 5) spełnia w RCEM/NPIS kryteria ścieżki okołozatrzymaniowej (RR ≤ 5/min lub SpO₂ < 85%), w której start to 0,4 mg i.v. Czy w kroku 2 prawidłowa jest dawka 0,4 mg, a opcja zawiera obie alternatywy (0,4 mg i 0,1–0,2 mg) tylko dla pełni, czy rozdzielić je na dwie opcje/dwa przypadki? Czy zostawić tytuł kroku „dawkowanie i.v.” mimo że dokument jest dla dorosłych na SOR (adaptacja)?"
+    },
+    {
+      "id": "P08-3",
+      "step": "krok-3 (opcja a)",
+      "linkedTo": [
+        "OP-64"
+      ],
+      "status": "otwarty",
+      "question": "Uzasadnienie opcji A w kroku 3 zastąpiono (własnymi słowami, jako propozycja) czasem obserwacji z oryginału RCEM/NPIS 2024: co najmniej 4 godziny po ostatniej dawce naloksonu i co najmniej 6 godzin po przypuszczalnym czasie zażycia opioidu („Summary of recommendations”, pkt 3, s. 2; „Discharge following the use of naloxone”, s. 9; do 12 godzin przy opioidach o dłuższym działaniu). Czy to uzasadnienie jest OK?"
+    },
+    {
+      "id": "P08-4",
+      "step": "krok-3",
+      "linkedTo": [
+        "OP-64"
+      ],
+      "status": "otwarty",
+      "question": "ChPL Naloxonum hydrochloricum WZF 400 µg/ml (Polpharma / Polfa Warszawa; pkt 5.2, Eliminacja; dane URPL, stan 25.10.2026) podaje okres półtrwania w osoczu ok. 1–1,5 godziny po podaniu pozajelitowym u dorosłych (u noworodków ok. 3 godziny). Wartości nie wpisano do treści karty. Czy dopisać je do uzasadnienia kroku 3? Źródło trafi do formuły dopiero po Twojej decyzji."
+    }
+  ],
+  "changesAfterLegal": [
+    "usunięto wszystkie powołania na dokument, którego nie otwarto ani nie porównano z kartą (opinia Prawnika §5 pkt 6a): źródła opcji i timeoutów, guidelinesBasis, chapter, formuła",
+    "dawki naloksonu zweryfikowane z oryginałem RCEM/NPIS 2024 (PDF, 16 s.): ZGODNE; źródło zmienione na RCEM/NPIS 2024 z rozdziałem/stroną; przegląd King i Thanacoody pomocniczo",
+    "formuła źródeł 08 wg §6.4: obowiązuje wariant A (decyzja Prawnika 2026-12-05) w credibility.guidelines / guidelinesFull / sourceFormula; wariant B zachowany w guidelinesVariantB",
+    "uzasadnienie kroku 3 (opcja A): czas obserwacji z oryginału RCEM/NPIS 2024, własnymi słowami, proposal: true (P08-3); okres półtrwania z ChPL tylko w verificationNotes (P08-4)",
+    "adnotacja „dorośli, oddział ratunkowy; adaptacja dydaktyczna” (credibility.guidelinesNote); przegląd opisany jako przegląd, nie wytyczne",
+    "nowe openPoints P08-1, P08-2, P08-3; dawek nie zmieniono",
+    "debrief.source: „Próg dydaktyczny ZRM Trener, nie wymóg żadnego towarzystwa naukowego.” (§6.7)"
+  ],
+  "sourceFormula": {
+    "short": "Oparte na zaleceniach RCEM i NPIS z 2024 r. (dorośli, oddział ratunkowy); to adaptacja dydaktyczna. RCEM, NPIS i autorzy nie zatwierdzili tego materiału.",
+    "full": "Treści tego scenariusza są własnym opracowaniem ZRM Trener, przygotowanym na podstawie dokumentu Guideline for the Assessment and Management of Acute Opioid Toxicity in Adults in the Emergency Department (Royal College of Emergency Medicine i National Poisons Information Service, kwiecień 2024; wersja czasopismowa: Blundell M. i in., Emerg Med J 2024;41:440–445, doi:10.1136/emermed-2024-214163), przeglądu Opioid overdose: evidence-based management guidelines and new antidote development (King A., Thanacoody R.H.K., Medical Research Archives 2025;13(10), doi:10.18103/mra.v13i10.6949; licencja CC BY 4.0) oraz wykazu leków z Dz.U. 2025 poz. 576. Dokument RCEM/NPIS dotyczy dorosłych na oddziale ratunkowym i określa „sugerowaną ścieżkę”, a nie obowiązkowy standard; zastosowanie w scenariuszu przedszpitalnym jest adaptacją dydaktyczną ZRM Trener. Royal College of Emergency Medicine, National Poisons Information Service, autorzy ani wydawcy tych źródeł nie są powiązani z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść. Nie jest protokołem postępowania i nie służy do użycia przy pacjencie.",
+    "variant": "A",
+    "doi": "10.1136/emermed-2024-214163"
+  }
+}

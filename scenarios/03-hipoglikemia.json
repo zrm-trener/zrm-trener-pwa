@@ -1,0 +1,395 @@
+{
+  "id": "hipoglikemia-01",
+  "version": "0.1.0",
+  "title": "Nieprzytomny pacjent z cukrzycą – hipoglikemia",
+  "status": "testowy",
+  "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "category": "als",
+  "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+  "team": null,
+  "area": "Metabolizm",
+  "level": "Podstawowy",
+  "estimatedMinutes": 4,
+  "free": true,
+  "contentUpdated": "2026-12-03",
+  "disclaimer": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
+  "startNodeId": "krok-1",
+  "dispatch": {
+    "title": "Wezwanie",
+    "text": "Mężczyzna, 58 lat, cukrzyca leczona insuliną. Żona znalazła go nieprzytomnego w łóżku. Spocony, oddech wydolny."
+  },
+  "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
+  "cardFile": "03-hipoglikemia.md",
+  "cardVersion": "0.1 (v1)",
+  "categoryProposal": true,
+  "categoryNote": "Karta nie wskazuje kategorii (poziom 'Podstawowy', ale leki i.v./i.m.). Przypisano 'als' — NIEJASNE, do decyzji Michała (ALS/BLS/urazy).",
+  "openPoints": [
+    "OP-1",
+    "OP-3",
+    "OP-7",
+    "OP-8",
+    "OP-9",
+    "OP-27",
+    "OP-28",
+    "OP-29",
+    "OP-30",
+    "OP-31"
+  ],
+  "paramSchema": [
+    {
+      "id": "gcs",
+      "label": "Przytomność (GCS)",
+      "unit": "pkt",
+      "primary": true
+    },
+    {
+      "id": "glikemia",
+      "label": "Glikemia",
+      "unit": "",
+      "primary": true
+    },
+    {
+      "id": "spo2",
+      "label": "Saturacja (SpO₂)",
+      "unit": "%",
+      "primary": true
+    },
+    {
+      "id": "oddech",
+      "label": "Oddech",
+      "unit": "/min"
+    },
+    {
+      "id": "tetno",
+      "label": "Tętno",
+      "unit": "/min"
+    },
+    {
+      "id": "rr",
+      "label": "Ciśnienie tętnicze",
+      "unit": "mmHg"
+    }
+  ],
+  "nodes": {
+    "krok-1": {
+      "id": "krok-1",
+      "type": "decision",
+      "stepTitle": "Krok 1 · Pierwsze badanie",
+      "description": "Mężczyzna, 58 lat, cukrzyca leczona insuliną. Żona znalazła go nieprzytomnego w łóżku. Spocony, oddech wydolny. GCS 8. Co robisz w pierwszej kolejności?",
+      "situation": "Mężczyzna, 58 lat, cukrzyca leczona insuliną. Żona znalazła go nieprzytomnego w łóżku. Spocony, oddech wydolny. GCS 8.",
+      "question": "Co robisz w pierwszej kolejności?",
+      "timeLimitSec": 20,
+      "timeoutNext": "krok-2",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Pomiar glikemii z krwi włośniczkowej.",
+        "source": "ERC 2025 First Aid (fragmenty); karta 03 §10, [D] d.txt:312–316; [P] p.txt:757–758",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "criticalLabel": "Pominięcie pomiaru glikemii",
+        "openPoints": [
+          "N9"
+        ],
+        "reviewNote": "timeout.critical = true tylko dla kroku 1 — wartość z makiet (N9); nie ustalona przez recenzenta dla tej karty.",
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Nalokson i.v. na wszelki wypadek",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "U każdego pacjenta z zaburzeniami świadomości najpierw mierzy się glikemię, zanim poda się jakikolwiek lek. [Wyprowadzone z celów dydaktycznych karty; do potwierdzenia.]",
+          "source": "ERC 2025 First Aid (fragmenty); karta 03 §10, [D] d.txt:312–316; [P] p.txt:757–758",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived",
+          "reviewNote": "Karta 03 §6: 'pominięcie pomiaru glikemii' to błąd krytyczny, ale opcje A, C, D kroku 1 są w karcie ocenione tylko jako 'błędna' — krytyczność do rozstrzygnięcia."
+        },
+        {
+          "id": "b",
+          "label": "Pomiar glikemii z krwi włośniczkowej",
+          "next": "krok-2",
+          "correct": true,
+          "critical": false,
+          "explanation": "Glikemię mierzy się u każdego pacjenta z zaburzeniami świadomości; u chorego na cukrzycę leczonego insuliną hipoglikemia jest częstą przyczyną.",
+          "source": "ERC 2025 First Aid (fragmenty); karta 03 §10, [D] d.txt:312–316; [P] p.txt:757–758",
+          "grade": "poprawna",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "c",
+          "label": "Flumazenil i.v.",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "U każdego pacjenta z zaburzeniami świadomości najpierw mierzy się glikemię, zanim poda się jakikolwiek lek. [Wyprowadzone z celów dydaktycznych karty; do potwierdzenia.]",
+          "source": "ERC 2025 First Aid (fragmenty); karta 03 §10, [D] d.txt:312–316; [P] p.txt:757–758",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived",
+          "reviewNote": "Jak opcja A."
+        },
+        {
+          "id": "d",
+          "label": "Tomografia – szybki transport bez badań",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "explanation": "U każdego pacjenta z zaburzeniami świadomości najpierw mierzy się glikemię, zanim poda się jakikolwiek lek. [Wyprowadzone z celów dydaktycznych karty; do potwierdzenia.]",
+          "source": "ERC 2025 First Aid (fragmenty); karta 03 §10, [D] d.txt:312–316; [P] p.txt:757–758",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "derived",
+          "reviewNote": "Jak opcja A."
+        }
+      ],
+      "params": {
+        "gcs": {
+          "value": "8"
+        },
+        "oddech": {
+          "value": "16"
+        },
+        "spo2": {
+          "value": "96"
+        },
+        "tetno": {
+          "value": "104"
+        },
+        "rr": {
+          "value": "135/80"
+        },
+        "glikemia": {
+          "value": "do zmierzenia"
+        }
+      },
+      "openPoints": [
+        "OP-8",
+        "OP-28"
+      ]
+    },
+    "krok-2": {
+      "id": "krok-2",
+      "type": "decision",
+      "stepTitle": "Krok 2 · Glikemia bardzo niska, dostęp i.v. założony",
+      "description": "Glikemia bardzo niska (wartość: DO UZUPEŁNIENIA, OP-28). Dostęp i.v. założony. Pacjent nadal nieprzytomny. Jaki lek i jaką drogą podajesz?",
+      "situation": "Glikemia bardzo niska (wartość: DO UZUPEŁNIENIA, OP-28). Dostęp i.v. założony. Pacjent nadal nieprzytomny.",
+      "question": "Jaki lek i jaką drogą podajesz?",
+      "timeLimitSec": null,
+      "timeoutNext": "krok-3",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Glukoza 20% i.v. – dawka wg protokołu.",
+        "source": "ERC 2025 First Aid (fragmenty); karta 03 §10, [D] d.txt:312–316; [P] p.txt:757–758; Dz.U. 2025 poz. 576, Lp. 21",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "N9"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Glukoza doustnie",
+          "next": "krok-3",
+          "correct": false,
+          "critical": true,
+          "explanation": "Osobie nieprzytomnej nie podaje się cukru doustnie – ryzyko zachłyśnięcia.",
+          "source": "ERC 2025 First Aid (fragment: nie podawać cukru doustnie osobie nieprzytomnej – ryzyko zachłyśnięcia; wytyczne dla świadków, OP-30); [D] d.txt:312–316",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "b",
+          "label": "Glukoza 20% i.v. – dawka wg protokołu",
+          "next": "krok-3",
+          "correct": true,
+          "critical": false,
+          "explanation": "Przy dostępie żylnym nieprzytomnemu choremu podaje się glukozę 20% i.v. i kontroluje glikemię po podaniu. Dawka dla dorosłych: DO UZUPEŁNIENIA PRZEZ RECENZENTA (brak w źródłach).",
+          "source": "ERC 2025 First Aid (fragmenty); karta 03 §10, [D] d.txt:312–316; [P] p.txt:757–758; Dz.U. 2025 poz. 576, Lp. 21",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-27"
+          ],
+          "reviewNote": "Dawka glukozy 20% u dorosłych nie jest podana w karcie ani w otwartych źródłach (OP-27)."
+        },
+        {
+          "id": "c",
+          "label": "Insulina s.c.",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "Insuliny nie ma w wykazie leków ratownika (Dz.U. 2025 poz. 576) – lek spoza wykazu.",
+          "source": "karta 03 §5 (OP-3); Dz.U. 2025 poz. 576",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-3"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "Tylko obserwacja",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: glukoza 20% i.v. – dawka wg protokołu.",
+          "source": "karta 03 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ],
+      "timeLimitMissing": true,
+      "timeLimitOpenPoints": [
+        "OP-7"
+      ],
+      "openPoints": [
+        "OP-7",
+        "OP-27"
+      ]
+    },
+    "krok-3": {
+      "id": "krok-3",
+      "type": "decision",
+      "stepTitle": "Krok 3 · Wariant: brak dostępu i.v.",
+      "description": "Glikemia bardzo niska, nie udaje się założyć dostępu dożylnego. GCS 8. Co robisz?",
+      "situation": "Glikemia bardzo niska, nie udaje się założyć dostępu dożylnego. GCS 8.",
+      "question": "Co robisz?",
+      "timeLimitSec": null,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Glukagon 1 mg i.m..",
+        "source": "ChPL glukagonu (GlucaGen, leki.pl – źródło wtórne); Dz.U. 2025 poz. 576, Lp. 19; karta 03 §9",
+        "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
+        "openPoints": [
+          "N9"
+        ],
+        "criticalValueSource": "makiety (krok 1 = true, pozostałe false); nieustalone przez recenzenta"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Glukagon 1 mg i.m.",
+          "next": "koniec",
+          "correct": true,
+          "critical": false,
+          "explanation": "Bez dostępu żylnego podaje się glukagon 1 mg i.m. (dorośli wg ChPL); potem kontrola glikemii.",
+          "source": "ChPL glukagonu (GlucaGen, leki.pl – źródło wtórne); Dz.U. 2025 poz. 576, Lp. 19; karta 03 §9",
+          "grade": "poprawna",
+          "explanationOrigin": "card",
+          "openPoints": [
+            "OP-29"
+          ],
+          "reviewNote": "OP-29: wg wtórnego streszczenia ChPL droga s.c. lub i.m.; pełny ChPL nie otwarty."
+        },
+        {
+          "id": "b",
+          "label": "Glukoza doustnie mimo GCS 8",
+          "next": "koniec",
+          "correct": false,
+          "critical": true,
+          "explanation": "Osobie nieprzytomnej nie podaje się cukru doustnie – ryzyko zachłyśnięcia.",
+          "source": "ERC 2025 First Aid (fragment: nie podawać cukru doustnie osobie nieprzytomnej – ryzyko zachłyśnięcia; wytyczne dla świadków, OP-30); [D] d.txt:312–316",
+          "grade": "błąd krytyczny",
+          "explanationOrigin": "card"
+        },
+        {
+          "id": "c",
+          "label": "Czekać na dostęp",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: glukagon 1 mg i.m.",
+          "source": "karta 03 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        },
+        {
+          "id": "d",
+          "label": "Hydrokortyzon i.m.",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: glukagon 1 mg i.m.",
+          "source": "karta 03 §5",
+          "grade": "błąd niekrytyczny",
+          "explanationOrigin": "missing",
+          "explanationMissing": true
+        }
+      ],
+      "timeLimitMissing": true,
+      "timeLimitOpenPoints": [
+        "OP-7"
+      ],
+      "openPoints": [
+        "OP-7"
+      ]
+    },
+    "koniec": {
+      "id": "koniec",
+      "type": "end",
+      "description": "Koniec scenariusza. Postępowanie wzorcowe (wg karty): u każdego pacjenta z zaburzeniami świadomości zmierzyć glikemię; u nieprzytomnego nie podawać niczego doustnie; glukoza 20% i.v. przy dostępie żylnym, bez dostępu glukagon 1 mg i.m. (dorośli wg ChPL); kontrola glikemii po podaniu, ustalenie przyczyny (dawka insuliny, posiłek)."
+    }
+  },
+  "passRule": {
+    "noCritical": true,
+    "maxNonCriticalErrors": 1,
+    "timeoutFails": true,
+    "note": "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego."
+  },
+  "debrief": {
+    "summary": "Glikemia u każdego nieprzytomnego. Nieprzytomnemu nie podaje się cukru doustnie – ryzyko zachłyśnięcia.",
+    "source": "ERC 2025 First Aid; Dz.U. 2025 poz. 576 (karta 03 §10, [D] d.txt:312–316, [P] p.txt:760–769). Próg dydaktyczny, nie wymóg ERC.",
+    "criticalErrors": "Podanie glukozy doustnie nieprzytomnemu; pominięcie pomiaru glikemii."
+  },
+  "credibility": {
+    "cardVersion": "0.1",
+    "cardStatus": "w recenzji",
+    "guidelines": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+    "guidelineChapter": "ERC 2025 First Aid (fragmenty), ERC 2025 PLS (dzieci); ChPL glukagonu; rozdział: DO UZUPEŁNIENIA",
+    "drugList": "Dz.U. 2025 poz. 576, zał. 1 pkt 31",
+    "drugListLp": [
+      "Lp. 21",
+      "Lp. 19"
+    ],
+    "team": "DO UZUPEŁNIENIA PRZEZ RECENZENTA",
+    "teamRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+    "reviewers": [
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (ratownik medyczny)"
+      },
+      {
+        "name": "[imię i nazwisko — po przeglądzie prawnym]",
+        "role": "recenzja merytoryczna materiału edukacyjnego (lekarz)"
+      }
+    ],
+    "reviewDate": "— (przed recenzją)",
+    "nextReviewDate": "DO UZUPEŁNIENIA",
+    "unverified": [
+      "dawka glukozy 20% u dorosłych (OP-27)",
+      "wartość glikemii w scenariuszu (OP-28)",
+      "droga glukagonu s.c./i.m. (OP-29)",
+      "wytyczne First Aid są dla świadków, nie dla ZRM (OP-30)",
+      "parametry po lekach (OP-8)",
+      "uzasadnienia opcji z oznaczeniem 'brak'",
+      "typ zespołu"
+    ],
+    "guidelinesFull": "Treści treningowe są własnym opracowaniem ZRM Trener, przygotowanym na podstawie publicznie dostępnych wytycznych ERC 2025 oraz wykazu leków z Dz.U. 2025 poz. 576. European Resuscitation Council ani Polska Rada Resuscytacji nie są powiązane z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść."
+  },
+  "legalOpinionRef": "prawnik/formuly-zrodel-scenariusze-v1.md §6.0 (bez zmian: formuła ERC)",
+  "changesAfterLegal": [
+    "dodano credibility.guidelinesFull (pełna formuła ERC wg §6.0); formuła krótka bez zmian"
+  ],
+  "sourceFormula": {
+    "short": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+    "full": "Treści treningowe są własnym opracowaniem ZRM Trener, przygotowanym na podstawie publicznie dostępnych wytycznych ERC 2025 oraz wykazu leków z Dz.U. 2025 poz. 576. European Resuscitation Council ani Polska Rada Resuscytacji nie są powiązane z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść.",
+    "variant": "ERC",
+    "doi": null
+  }
+}
