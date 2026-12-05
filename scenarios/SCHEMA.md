@@ -50,6 +50,12 @@ Pole `id` musi zgadzać się z `id` wewnątrz pliku scenariusza. Dozwolone `stat
 | `dispatch.title` | string | tak | Krótki nagłówek wezwania. |
 | `dispatch.text` | string | tak | Treść wezwania. Pokazywana w całości na odprawie (przed startem zegara) i w skrócie podczas decyzji. |
 | `paramSchema` | tablica | tak | Lista pól monitora — interfejs jest generyczny, nie zakłada na sztywno zestawu pól. |
+| `category` | string | zalecane | `als` / `bls` / `urazy` (kolor, ikona i nazwa kategorii w UI). |
+| `playerRole` | string | zalecane | Rola gracza, np. „kierownik zespołu S”. Pokazywana na briefingu i w ekranie decyzji. |
+| `team` | string | nie | Zespół: „P (podstawowy)” / „S (specjalistyczny)”. |
+| `free` | boolean | nie | `true` = dostępny w wersji darmowej. |
+| `contentUpdated` | string | zalecane | Data aktualizacji treści `RRRR-MM-DD` (etykieta T17). |
+| `credibility` | obiekt | zalecane | Karta wiarygodności — patrz 2.7. |
 | `nodes` | obiekt | tak | Mapa `id węzła → węzeł`. |
 
 ### 2.2. `paramSchema`
@@ -76,6 +82,7 @@ W MVP typowego scenariusza oczekiwane są pola: RR, HR, SpO₂, EtCO₂, GCS, ry
 | `timeoutNext` | string | przy `decision` | Id węzła, do którego przechodzi silnik, gdy czas spadnie do zera. |
 | `timeout` | obiekt | zalecane przy `decision` | Metadane „decyzji” timeoutu, używane w debriefie. |
 | `options` | tablica | przy `decision` | 1–4 opcje. Silnik odrzuci plik z więcej niż czterema opcjami. |
+| `stepTitle` | string | nie | Krótka nazwa kroku do omówienia, np. „Krok 1 · Pierwsza decyzja”. |
 
 Węzeł `end` nie ma opcji ani limitu. Zaliczenie **nie** wynika z samego dojścia do węzła końcowego, tylko z przebiegu (patrz punktacja).
 
@@ -88,6 +95,8 @@ Może być ciągiem (np. `"—"`) albo obiektem:
 | `value` | string lub number | Wartość do wyświetlenia. `"—"` oznacza brak / nie dotyczy. |
 | `example` | boolean | `true` = wartość przykładowa (atrapa, test). UI dopisuje oznaczenie „przykład”, nie tylko kolorem. |
 | `trend` | string | `up` / `down` / `none`. Zmiana względem poprzedniego kroku; UI pokazuje strzałkę **i** słowo („wzrost” / „spadek”). |
+
+W `paramSchema` można oznaczyć do 3 pól `"primary": true` — te są widoczne na monitorze w ekranie decyzji; pozostałe pod przyciskiem „Wszystkie parametry (N)”. Etykiety piszemy pełnymi nazwami z jednostką (np. „Saturacja (SpO₂)”, `unit: "%"`).
 
 ### 2.5. Opcja
 
@@ -111,6 +120,29 @@ Może być ciągiem (np. `"—"`) albo obiektem:
 | `points` | number | Zwykle 0. |
 | `explanation` | string | Wyjaśnienie w debriefie. |
 | `source` | string | Źródło tego wyjaśnienia. |
+| `criticalLabel` | string | Nazwa błędu krytycznego na ekranie „Czas na decyzję minął” (gdy `critical: true`). |
+| `consequence` | string | Opis zmiany stanu/parametrów pokazywany na ekranie końca czasu. |
+
+### 2.7. Karta wiarygodności (`credibility`)
+
+Pokazywana na ekranie „Karta wiarygodności” (z omówienia, z karty leku). Wszystkie pola są tekstami do wyświetlenia.
+
+| Pole | Typ | Opis |
+|---|---|---|
+| `cardVersion` | string | Wersja karty, np. `0.1`. |
+| `cardStatus` | string | `szkic` / `w recenzji` / `zweryfikowany` / `opublikowany` / `do aktualizacji` / `wycofany`. |
+| `guidelines` | string | Zawsze „Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału” (nigdy „zgodne z ERC”). |
+| `guidelineChapter` | string | Rozdział wytycznych, np. „rozdz. [x]”. |
+| `drugList` | string | „Dz.U. 2025 poz. 576, zał. 1 pkt 31”. |
+| `drugListLp` | string[] | Pozycje (Lp.) wykazu leków użyte w scenariuszu. |
+| `team` | string | Zespół P/S. |
+| `teamRole` | string | Rola w zespole (kierownik / członek). |
+| `reviewers` | `{ name, role }[]` | Recenzenci. Do czasu pisemnej zgody `name` = „[imię i nazwisko — po przeglądzie prawnym]”, `role` = „recenzja merytoryczna materiału edukacyjnego (ratownik medyczny / lekarz)”. |
+| `reviewDate` | string | Data ostatniego przeglądu (lub „— (przed recenzją)”). |
+| `nextReviewDate` | string | Data następnego przeglądu. |
+| `unverified` | string[] | Lista pozycji niezweryfikowanych (pokazywana na żółtym tle). |
+
+Przykład: `als-makieta-01.json`.
 
 ---
 
@@ -134,6 +166,8 @@ Dla każdego kroku (wybór opcji albo timeout):
 2. Po „Start” silnik wchodzi w węzeł `startNodeId` i dopiero wtedy zaczyna się limit tego kroku.
 3. Timer jest stale widoczny. Progi wizualne (nie wpływają na punktację): „uwaga” przy ≤ 10 s **tylko gdy limit kroku ≥ 20 s**; „krytycznie” przy ≤ 5 s.
 4. Wybór opcji albo upływ czasu przenosi do wskazanego węzła. Gdy następny węzeł ma `type: end`, następuje debrief i zapis wyniku w `localStorage` (bez konta, bez wysyłania).
+5. Upływ czasu pokazuje ekran „Czas na decyzję minął” (zegar następnego kroku stoi, dopóki użytkownik nie stuknie „Dalej”).
+6. Pauza (`engine.pause()`) zatrzymuje zegar i jest odnotowana w omówieniu; nie daje dodatkowego czasu ani premii. `engine.serialize()` + `createEngine(sc, { restore })` pozwala wznowić przerwaną sesję (wznawia się zatrzymana).
 
 ---
 

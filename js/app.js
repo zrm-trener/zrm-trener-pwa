@@ -90,6 +90,7 @@ async function render() {
   el.classList.add(cls);
   if (tabIdx >= 0) prevTab = screenId;
   const swap = () => {
+    document.querySelectorAll(".scrim").forEach((x) => x.remove()); // okna nie przeżywają nawigacji
     app.replaceChildren(el);
     current = el;
     window.scrollTo(0, 0);

@@ -70,6 +70,7 @@ export function onStatsConsentGranted() {
   if (!getInstallId()) localStorage.setItem(K.installId, uuid());
   enqueue({ kind: "install" });
   recordLaunch();
+  flush();
 }
 
 /**

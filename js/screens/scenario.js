@@ -51,7 +51,7 @@ export async function playScreen(id, query) {
   if (runtime.play && runtime.play.scenario.id === sc.id && !runtime.play.finished) {
     engine = runtime.play.engine;
   } else {
-    const saved = query.get("wznow") === "1" ? loadSession() : null;
+    const saved = loadSession(); // Start z briefingu czyści sesję; inaczej (wznów, przeładowanie) wznawiamy
     if (saved && saved.scenarioId === sc.id) {
       engine = createEngine(sc, { restore: saved.engine });
       runtime.play = { engine, scenario: sc, daily: saved.daily };
