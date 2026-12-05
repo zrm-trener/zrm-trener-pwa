@@ -114,8 +114,8 @@ W `config.js` są już adres projektu (`https://migbjjhhqwbkpqtlepre.supabase.co
    - Authentication → Users → **Add user** (e-mail + silne hasło, „Auto confirm user”).
    - Następnie w SQL Editor:
      ```sql
-     insert into public.admins (user_id, email)
-     select id, email from auth.users where email = 'ADRES@ADMINA' on conflict do nothing;
+     insert into public.admins (user_id)
+     select id from auth.users where email = 'ADRES@ADMINA' on conflict do nothing;
      ```
    - Authentication → Providers: zostaw tylko Email. Rozważ wyłączenie „Allow new users to sign up”; aplikacja nie potrzebuje rejestracji.
 4. W `js/config.js` ustaw `BACKEND_MODE = "supabase"`, podbij wersję i wdroż.
