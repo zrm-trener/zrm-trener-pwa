@@ -290,7 +290,7 @@ export function postepyScreen() {
         const dd = new Date(monday);
         dd.setDate(monday.getDate() + i);
         const on = set.has(todayKey(dd));
-        return h("div", { class: `d${on ? " on" : ""}`, "aria-label": `${d}: ${on ? "trening" : "brak"}` }, h("i", {}, on ? icon("check") : ""), d);
+        return h("div", { class: `d${on ? " on" : ""}`, role: "img", "aria-label": `${d}: ${on ? "trening" : "brak"}` }, h("i", {}, on ? icon("check") : ""), d);
       })),
       currentStreak() >= 7 ? h("p", { class: "small muted", style: { marginTop: "8px" } }, humor("streak7", { n: currentStreak() })) : null),
     h("section", { class: "card stack" }, h("b", {}, "Trafność według kategorii"),

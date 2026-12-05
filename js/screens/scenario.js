@@ -77,7 +77,7 @@ export async function playScreen(id, query) {
     h("div", { class: "trow" }, h("div", { class: "state" }, stateIcon, h("div", { style: { minWidth: 0 } }, stateLabel, stepLabel)), clock, pauseBtn),
     vibrNote,
     h("div", { class: "prog" }, progI), srLive);
-  const body = h("div", { class: "play-body" });
+  const body = h("main", { class: "play-body", id: "main", tabindex: "-1" });
   const root = h("div", { class: "play", "data-screen": "decyzja" }, timerbar, body,
     h("p", { class: "play-foot" }, "Nazwy międzynarodowe · dawki po recenzji · ", h("b", {}, CONTENT_LABEL)));
 

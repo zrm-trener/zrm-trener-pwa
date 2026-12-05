@@ -89,7 +89,7 @@ export function reviewsScreen() {
     h("div", { class: "list" }, r.map((x) => h("div", { class: "list-item", style: { cursor: "default" } },
       ["als", "bls", "urazy"].includes(x.category) ? catChip(x.category) : h("span", { class: "chip", style: { cursor: "default" } }, CAT_LABEL[x.category] || "Fiszka"),
       h("span", { class: "grow" }, h("span", { class: "s", style: { display: "block" } }, x.reason), h("b", { class: "small" }, x.title)),
-      h("span", { class: "small tnum", "aria-label": `opanowanie ${x.streak} z ${REVIEW_TARGET}` }, `${x.streak} z ${REVIEW_TARGET}`)))),
+      h("span", { class: "small tnum", role: "img", "aria-label": `opanowanie ${x.streak} z ${REVIEW_TARGET}` }, `${x.streak} z ${REVIEW_TARGET}`)))),
     h("div", { class: "spacer" }),
     h("a", { class: "btn btn-filled btn-big btn-block", href: "#/powtorki/sesja", "data-testid": "start-reviews" }, "Zacznij powtórki"),
     h("p", { class: "xs muted", style: { textAlign: "center" } }, "Pełne powtórki rozłożone w czasie: później (Faza 3). W MVP: powtórki błędów."),

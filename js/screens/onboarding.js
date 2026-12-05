@@ -18,7 +18,7 @@ export function splash() {
 
 const STEPS = 5;
 function dots(n) {
-  return h("div", { class: "dots", "aria-label": `Krok ${n} z ${STEPS}` }, Array.from({ length: STEPS }, (_, i) => h("i", { class: i + 1 === n ? "on" : "" })));
+  return h("div", { class: "dots", role: "img", "aria-label": `Krok ${n} z ${STEPS}` }, Array.from({ length: STEPS }, (_, i) => h("i", { class: i + 1 === n ? "on" : "" })));
 }
 function obScreen(n, children, { backTo, skip } = {}) {
   return h("div", { class: "screen", "data-screen": `onboarding-${n}` },

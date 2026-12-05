@@ -87,7 +87,7 @@ async function render() {
   let cls = "enter";
   if (tabIdx < 0) cls = runtime.navDir === "back" ? "enter-back" : "enter-fwd";
   runtime.navDir = null;
-  el.classList.add(cls);
+  if (current) el.classList.add(cls); // pierwszy ekran bez animacji wejścia (szybszy pierwszy render)
   if (tabIdx >= 0) prevTab = screenId;
   const swap = () => {
     document.querySelectorAll(".scrim").forEach((x) => x.remove()); // okna nie przeżywają nawigacji

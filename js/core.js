@@ -81,7 +81,7 @@ export function navbar(active) {
     h("div", { class: "navbar-inner" },
       TABS.map((t) =>
         h("a", { href: t.href, "aria-current": t.id === active ? "page" : null, "data-tab": t.id },
-          h("span", { class: "pill" }, icon(t.icon), t.id === "testy" && reviews ? h("span", { class: "badge", "aria-label": `${reviews} powtórek` }, String(reviews)) : null),
+          h("span", { class: "pill" }, icon(t.icon), t.id === "testy" && reviews ? h("span", { class: "badge", role: "img", "aria-label": `${reviews} powtórek` }, String(reviews)) : null),
           t.label)
       )
     )

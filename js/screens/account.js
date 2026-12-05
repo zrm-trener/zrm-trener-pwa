@@ -79,7 +79,7 @@ export function ustawieniaScreen() {
 /* ---------------- 29b wygląd ---------------- */
 export function wygladScreen() {
   const s = getState().settings;
-  const preview = h("div", { class: "grid2", "aria-label": "Podgląd na żywo" },
+  const preview = h("div", { class: "grid2", role: "group", "aria-label": "Podgląd na żywo" },
     h("div", { class: "card hero", style: { padding: "12px" } }, h("b", { class: "small" }, `Dzień dobry${getState().profile.name ? `, ${getState().profile.name}` : ""}`), h("div", { class: "bar hero", style: { margin: "8px 0" } }, h("i", { style: { width: "60%" } })), h("span", { class: "continue", style: { marginTop: "4px", minHeight: "36px", padding: "6px 12px" } }, h("b", { class: "small" }, "Kontynuuj"))),
     h("div", { class: "card", style: { background: "var(--spokojnie-container)", color: "var(--spokojnie-on-container)", padding: "12px" } }, h("div", { class: "row small" }, icon("clock"), h("b", {}, "Spokojnie")), h("b", { class: "tnum", style: { fontSize: "1.75rem" } }, "0:14"), h("p", { class: "xs" }, "krok 2 z 3")));
   const seg = (key, opts, label) => {
