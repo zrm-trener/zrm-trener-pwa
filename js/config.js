@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.6.0";
-export const APP_BUILD = "20";
+export const APP_VERSION = "0.6.1";
+export const APP_BUILD = "21";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -55,6 +55,13 @@ export const CONSENT_TEXT_VERSION = "2026-12-05-v2";
 /** „Co nowego” (O aplikacji) — najnowsza wersja na górze. */
 export const CHANGELOG = [
   {
+    version: "0.6.1",
+    items: [
+      "Po błędzie krytycznym scenariusz trwa do ostatniego kroku; kolejne kroki są oceniane normalnie, a wynik pozostaje Niezaliczony.",
+      "Etykieta „Brak decyzji” pojawia się tylko przy prawdziwym końcu czasu w kroku.",
+    ],
+  },
+  {
     version: "0.6.0",
     items: [
       "Prawdziwe scenariusze 01–08 od recenzenta zamiast makiet „opcja A/B”. Treść czeka na recenzję medyczną i jest tak oznaczona.",
@@ -89,9 +96,10 @@ export const PASS_RULE = {
   noCritical: true,
   maxNonCriticalErrors: 1,
   timeoutFails: true,
-  // Czy wybór opcji krytycznej kończy scenariusz od razu (zgodnie z `next` opcji, jak w makietach). Rozstrzyga Doktor House.
-  // false = po błędzie krytycznym scenariusz idzie dalej do następnego kroku (jak przy końcu czasu).
-  criticalEndsScenario: true,
+  // Decyzja Doktora House (2026-12-05): po błędzie krytycznym scenariusz idzie dalej do końca;
+  // kolejne kroki są oceniane normalnie. Wynik: Niezaliczony. „Brak decyzji” tylko przy timeoucie.
+  // true = wybór opcji krytycznej kończy scenariusz od razu (zgodnie z `next` opcji, jak w makietach).
+  criticalEndsScenario: false,
   note: "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.",
 };
 export const passRule = PASS_RULE;
