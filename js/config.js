@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.3.0";
-export const APP_BUILD = "14";
+export const APP_VERSION = "0.3.1";
+export const APP_BUILD = "15";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";

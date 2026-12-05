@@ -138,7 +138,9 @@ function maybeApplyUpdate(reason) {
 
 function initSW() {
   if (!("serviceWorker" in navigator)) return;
+  const hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) return; // pierwsza instalacja SW: nie przeładowujemy (to nie jest aktualizacja)
     if (reloading) return;
     if (runtime.inSession) return; // przeładuje się przy następnym starcie
     reloading = true;
