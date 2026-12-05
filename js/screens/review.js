@@ -1,0 +1,148 @@
+/** Szybki quiz (10) i powtórki (22–24): pytanie wraca, aż 2 poprawne odpowiedzi z rzędu. */
+import { h, icon, catChip, CAT_LABEL } from "../ui.js";
+import { subScreen, go, humor, loadJSON, runtime, mockFooter, openFeedback } from "../core.js";
+import { getState, updateState, addReview, answerReview, REVIEW_TARGET, markActiveToday, todayKey } from "../storage.js";
+
+/* ---------------- quiz ---------------- */
+export async function quizScreen() {
+  const quiz = await loadJSON("./content/quiz.json");
+  const qs = quiz.questions.slice(0, 5);
+  let i = 0;
+  let correct = 0;
+  runtime.inSession = true;
+  const started = Date.now();
+  const timeEl = h("span", { class: "tnum", style: { fontWeight: 800 } }, "0:00");
+  const body = h("div", { class: "stack", style: { flex: 1 } });
+  const tick = setInterval(() => {
+    if (!document.contains(body)) return clearInterval(tick);
+    const s = Math.floor((Date.now() - started) / 1000);
+    timeEl.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  }, 500);
+
+  const draw = () => {
+    if (i >= qs.length) return summary();
+    const q = qs[i];
+    const next = h("button", { class: "btn btn-filled btn-big btn-block", style: { display: "none" }, "data-testid": "quiz-next", onclick: () => { i += 1; draw(); } }, i + 1 < qs.length ? "Następne pytanie" : "Zobacz wynik");
+    const fb = h("div", { "aria-live": "polite" });
+    const opts = q.options.map((o, k) =>
+      h("button", { class: "qopt", "data-testid": `qopt-${k}`, onclick: (e) => {
+        const ok = k === q.correct;
+        opts.forEach((b, j) => { b.disabled = true; if (j === q.correct) b.classList.add("correct"); });
+        if (!ok) e.currentTarget.classList.add("wrong");
+        e.currentTarget.append(h("span", { class: "xs", style: { marginLeft: "auto" } }, "Twoja odpowiedź"));
+        if (ok) correct += 1;
+        else addReview({ id: `quiz-${q.id}`, kind: "quiz", category: q.category, title: `Pytanie ${q.id}`, question: q.prompt, answer: q.options[q.correct], source: q.source, reason: "Błąd w quizie" });
+        updateState((s) => { s.quizStats.answered += 1; if (ok) s.quizStats.correct += 1; s.dailyDone[todayKey()] = (s.dailyDone[todayKey()] || 0) + 1; });
+        fb.replaceChildren(h("div", { class: "card stack" },
+          h("div", { class: "row" }, h("span", { style: { color: ok ? "var(--poprawna-main)" : "var(--krytycznie-main)" } }, icon(ok ? "checkCircle" : "xSquare")), h("b", {}, ok ? "Poprawna odpowiedź" : "Niepoprawna odpowiedź")),
+          h("p", { class: "small" }, ok ? humor("quizCorrect") : humor("quizWrong")),
+          h("p", { class: "small" }, h("b", {}, "Dlaczego: "), q.explanation),
+          h("div", { class: "row" }, h("span", { class: "src-chip" }, icon("doc"), `ⓘ Źródło: ${q.source}`)),
+          h("button", { class: "btn btn-text", style: { alignSelf: "flex-start" }, onclick: () => openFeedback({ type: "watpliwosc", screen: "quiz" }) }, icon("flag"), "Zgłoś wątpliwość")));
+        next.style.display = "";
+      } }, h("span", { class: "key", style: { width: "32px", height: "32px", borderRadius: "8px", display: "grid", placeItems: "center", background: "var(--surface-container-highest)" } }, q.kind === "tf" ? "PF"[k] : "ABCD"[k]), h("span", {}, o)));
+    body.replaceChildren(
+      h("div", { class: "row" }, h("b", { class: "grow" }, `Pytanie ${i + 1} z ${qs.length}`), catChip(q.category)),
+      h("div", { class: "progress-line" }, h("i", { style: { width: `${(i / qs.length) * 100}%` } })),
+      h("p", { class: "overline" }, q.kind === "tf" ? "Prawda czy fałsz?" : "Jedna odpowiedź"),
+      h("p", { class: "question", style: { fontSize: "1.375rem" } }, q.prompt),
+      h("div", { class: "stack" }, opts), fb, h("div", { class: "spacer" }), next);
+    body.classList.remove("enter-fwd"); void body.offsetWidth; body.classList.add("enter-fwd");
+  };
+  const summary = () => {
+    runtime.inSession = false;
+    clearInterval(tick);
+    markActiveToday();
+    body.replaceChildren(
+      h("div", { class: "big-circle" }, h("span", { class: "display tnum" }, `${correct}/${qs.length}`)),
+      h("h2", { class: "h2", style: { textAlign: "center" }, "data-testid": "quiz-summary" }, correct === qs.length ? humor("quizPerfect", { n: qs.length }) : `${correct} z ${qs.length} poprawnie`),
+      h("p", { class: "muted", style: { textAlign: "center" } }, correct < qs.length ? "Błędne pytania trafiły do powtórek." : "Wynik dotyczy tylko tego ćwiczenia."),
+      h("div", { class: "spacer" }),
+      h("a", { class: "btn btn-filled btn-big btn-block", href: "#/powtorki" }, "Powtórki"),
+      h("a", { class: "btn btn-outline btn-block", href: "#/testy" }, "Wróć do testów"));
+  };
+  draw();
+  const scr = subScreen("quiz", "Szybki quiz", [body, mockFooter()], { backTo: "#/testy", closeIcon: true, actions: [timeEl, h("span", { style: { width: "12px" } })] });
+  scr._onLeave = () => { runtime.inSession = false; clearInterval(tick); };
+  return scr;
+}
+
+/* ---------------- powtórki: lista ---------------- */
+export function reviewsScreen() {
+  const r = getState().reviews;
+  if (!r.length)
+    return subScreen("powtorki", "Powtórki", [
+      h("div", { class: "big-circle" }, icon("check")),
+      h("h2", { class: "h1", style: { textAlign: "center" }, "data-testid": "reviews-empty" }, humor(sessionStorage.getItem("zrm-reviews-done") ? "reviewsDone" : "reviewsEmpty")),
+      h("p", { class: "muted", style: { textAlign: "center" } }, "Na dziś nie ma powtórek. Błędy ze scenariuszy, quizu i lekcji pojawią się tutaj."),
+      h("div", { class: "spacer" }),
+      h("a", { class: "btn btn-filled btn-big btn-block", href: "#/scenariusz/als-makieta-01?dzienna=1" }, "Jedna decyzja dziennie · 60 s"),
+      h("a", { class: "btn btn-outline btn-block", href: "#/quiz" }, "Szybki quiz"),
+    ], { backTo: "#/testy" });
+  const mastered = r.reduce((a, x) => a + x.streak, 0);
+  const total = r.length * REVIEW_TARGET;
+  return subScreen("powtorki", "Powtórki", [
+    h("section", { class: "card row" },
+      h("div", { class: "donut", style: { "--p": Math.round((mastered / total) * 100) } }, h("span", { class: "tnum" }, `${mastered}/${total}`)),
+      h("div", {}, h("b", { class: "h2" }, `Na dziś: ${r.length}`), h("p", { class: "small muted" }, `Powtórki, zanim wiedza się zatrze. Ok. ${Math.max(1, Math.ceil(r.length * 0.7))} min.`))),
+    h("p", { class: "small" }, "Pytanie wraca, aż odpowiesz dobrze ", h("b", {}, "2 razy z rzędu"), "."),
+    h("div", { class: "list" }, r.map((x) => h("div", { class: "list-item", style: { cursor: "default" } },
+      ["als", "bls", "urazy"].includes(x.category) ? catChip(x.category) : h("span", { class: "chip", style: { cursor: "default" } }, CAT_LABEL[x.category] || "Fiszka"),
+      h("span", { class: "grow" }, h("span", { class: "s", style: { display: "block" } }, x.reason), h("b", { class: "small" }, x.title)),
+      h("span", { class: "small tnum", "aria-label": `opanowanie ${x.streak} z ${REVIEW_TARGET}` }, `${x.streak} z ${REVIEW_TARGET}`)))),
+    h("div", { class: "spacer" }),
+    h("a", { class: "btn btn-filled btn-big btn-block", href: "#/powtorki/sesja", "data-testid": "start-reviews" }, "Zacznij powtórki"),
+    h("p", { class: "xs muted", style: { textAlign: "center" } }, "Pełne powtórki rozłożone w czasie: później (Faza 3). W MVP: powtórki błędów."),
+  ], { backTo: "#/testy" });
+}
+
+/* ---------------- powtórka: fiszka ---------------- */
+export function reviewSessionScreen() {
+  runtime.inSession = true;
+  const queue = getState().reviews.map((x) => x.id);
+  let pos = 0;
+  const body = h("div", { class: "stack", style: { flex: 1 } });
+  const titleEl = h("h1", {}, "Powtórka");
+  const draw = () => {
+    const items = getState().reviews;
+    const id = queue[pos];
+    const it = items.find((x) => x.id === id);
+    if (!it) {
+      runtime.inSession = false;
+      sessionStorage.setItem("zrm-reviews-done", "1");
+      return go("#/powtorki");
+    }
+    titleEl.textContent = `Powtórka ${pos + 1} z ${queue.length}`;
+    const answer = h("div", { style: { display: "none" }, class: "stack" },
+      h("hr", { style: { border: 0, borderTop: "1px solid var(--outline-variant)", width: "100%" } }),
+      h("p", { class: "overline" }, "Odpowiedź"),
+      h("p", { style: { fontWeight: 800 } }, it.answer),
+      h("span", { class: "src-chip" }, icon("doc"), it.source || "[źródło]"));
+    const rate = h("div", { style: { display: "none" }, class: "stack" },
+      h("p", { class: "small muted", style: { textAlign: "center" } }, "Jak poszło?"),
+      h("div", { class: "grid2" },
+        h("button", { class: "btn btn-outline btn-big", "data-testid": "rev-no", onclick: () => { answerReview(it.id, false); queue.push(it.id); pos += 1; draw(); } }, "Jeszcze nie"),
+        h("button", { class: "btn btn-filled btn-big", "data-testid": "rev-yes", onclick: () => {
+          const out = answerReview(it.id, true);
+          if (out !== "mastered") queue.push(it.id);
+          pos += 1;
+          draw();
+        } }, icon("check"), "Umiem")));
+    const show = h("button", { class: "btn btn-tonal btn-big btn-block", "data-testid": "rev-show", onclick: () => { answer.style.display = ""; rate.style.display = ""; show.remove(); } }, "Pokaż odpowiedź");
+    body.replaceChildren(
+      h("div", { class: "progress-line" }, h("i", { style: { width: `${(pos / queue.length) * 100}%` } })),
+      h("section", { class: "flash" },
+        h("div", { class: "row" }, ["als", "bls", "urazy"].includes(it.category) ? catChip(it.category) : h("span", { class: "chip" }, CAT_LABEL[it.category] || "Fiszka"), h("span", { class: "grow" }), h("span", { class: "xs muted tnum", "data-testid": "rev-streak" }, `Opanowanie: ${it.streak} z ${REVIEW_TARGET}`)),
+        h("p", { class: "question", style: { fontSize: "1.375rem" } }, it.question),
+        answer),
+      h("div", { class: "spacer" }), show, rate,
+      h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "watpliwosc", screen: "powtorka" }) }, icon("flag"), "Zgłoś wątpliwość"),
+      mockFooter());
+  };
+  draw();
+  const scr = h("div", { class: "screen", "data-screen": "powtorka" },
+    h("header", { class: "topbar back" }, h("button", { class: "icon-btn", "aria-label": "Zamknij", onclick: () => { runtime.inSession = false; go("#/powtorki"); } }, icon("close")), titleEl),
+    h("main", { id: "main", class: "content", tabindex: "-1" }, body));
+  scr._onLeave = () => { runtime.inSession = false; };
+  return scr;
+}

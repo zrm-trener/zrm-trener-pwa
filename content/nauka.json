@@ -1,0 +1,345 @@
+{
+  "label": "makieta, niezatwierdzona klinicznie",
+  "highlight": {
+    "id": "erc2025",
+    "title": "Co się zmieniło w ERC 2025",
+    "subtitle": "[krótkie lekcje — treść po recenzji]",
+    "free": true,
+    "lessons": [
+      {
+        "id": "l1",
+        "title": "Lekcja 1 · [temat po recenzji]",
+        "minutes": 6,
+        "state": "current"
+      },
+      {
+        "id": "l2",
+        "title": "Lekcja 2 · [temat po recenzji]",
+        "minutes": 7,
+        "state": "todo"
+      },
+      {
+        "id": "l3",
+        "title": "Lekcja 3 · [temat po recenzji]",
+        "minutes": 8,
+        "state": "locked"
+      },
+      {
+        "id": "l4",
+        "title": "Lekcja 4 · [temat po recenzji]",
+        "minutes": 5,
+        "state": "locked"
+      },
+      {
+        "id": "l5",
+        "title": "Lekcja 5 · [temat po recenzji]",
+        "minutes": 6,
+        "state": "locked"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "id": "als",
+      "category": "als",
+      "title": "ALS · zaawansowane",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Lekcja 1 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "done"
+        },
+        {
+          "id": "l2",
+          "title": "Lekcja 2 · [temat po recenzji]",
+          "minutes": 7,
+          "state": "done"
+        },
+        {
+          "id": "l3",
+          "title": "Lekcja 3 · [temat po recenzji]",
+          "minutes": 8,
+          "state": "done"
+        },
+        {
+          "id": "l4",
+          "title": "Lekcja 4 · [temat po recenzji]",
+          "minutes": 5,
+          "state": "done"
+        },
+        {
+          "id": "l5",
+          "title": "Lekcja 5 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "current"
+        },
+        {
+          "id": "l6",
+          "title": "Lekcja 6 · [temat po recenzji]",
+          "minutes": 7,
+          "state": "todo"
+        },
+        {
+          "id": "l7",
+          "title": "Lekcja 7 · [temat po recenzji]",
+          "minutes": 8,
+          "state": "locked"
+        },
+        {
+          "id": "l8",
+          "title": "Lekcja 8 · [temat po recenzji]",
+          "minutes": 5,
+          "state": "locked"
+        },
+        {
+          "id": "l9",
+          "title": "Lekcja 9 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "locked"
+        },
+        {
+          "id": "l10",
+          "title": "Lekcja 10 · [temat po recenzji]",
+          "minutes": 7,
+          "state": "locked"
+        },
+        {
+          "id": "l11",
+          "title": "Lekcja 11 · [temat po recenzji]",
+          "minutes": 8,
+          "state": "locked"
+        },
+        {
+          "id": "l12",
+          "title": "Lekcja 12 · [temat po recenzji]",
+          "minutes": 5,
+          "state": "locked"
+        }
+      ]
+    },
+    {
+      "id": "bls",
+      "category": "bls",
+      "title": "BLS · podstawowe",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Lekcja 1 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "done"
+        },
+        {
+          "id": "l2",
+          "title": "Lekcja 2 · [temat po recenzji]",
+          "minutes": 7,
+          "state": "done"
+        },
+        {
+          "id": "l3",
+          "title": "Lekcja 3 · [temat po recenzji]",
+          "minutes": 8,
+          "state": "current"
+        },
+        {
+          "id": "l4",
+          "title": "Lekcja 4 · [temat po recenzji]",
+          "minutes": 5,
+          "state": "todo"
+        },
+        {
+          "id": "l5",
+          "title": "Lekcja 5 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "locked"
+        },
+        {
+          "id": "l6",
+          "title": "Lekcja 6 · [temat po recenzji]",
+          "minutes": 7,
+          "state": "locked"
+        }
+      ]
+    },
+    {
+      "id": "urazy",
+      "category": "urazy",
+      "title": "Urazy",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Lekcja 1 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "done"
+        },
+        {
+          "id": "l2",
+          "title": "Lekcja 2 · [temat po recenzji]",
+          "minutes": 7,
+          "state": "current"
+        },
+        {
+          "id": "l3",
+          "title": "Lekcja 3 · [temat po recenzji]",
+          "minutes": 8,
+          "state": "todo"
+        },
+        {
+          "id": "l4",
+          "title": "Lekcja 4 · [temat po recenzji]",
+          "minutes": 5,
+          "state": "locked"
+        },
+        {
+          "id": "l5",
+          "title": "Lekcja 5 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "locked"
+        },
+        {
+          "id": "l6",
+          "title": "Lekcja 6 · [temat po recenzji]",
+          "minutes": 7,
+          "state": "locked"
+        },
+        {
+          "id": "l7",
+          "title": "Lekcja 7 · [temat po recenzji]",
+          "minutes": 8,
+          "state": "locked"
+        },
+        {
+          "id": "l8",
+          "title": "Lekcja 8 · [temat po recenzji]",
+          "minutes": 5,
+          "state": "locked"
+        },
+        {
+          "id": "l9",
+          "title": "Lekcja 9 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "locked"
+        },
+        {
+          "id": "l10",
+          "title": "Lekcja 10 · [temat po recenzji]",
+          "minutes": 7,
+          "state": "locked"
+        }
+      ]
+    },
+    {
+      "id": "torba",
+      "category": "torba",
+      "title": "Torba ZRM",
+      "subtitle": "leki z wykazu (zał. 1 pkt 31)",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Lekcja 1 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "done"
+        },
+        {
+          "id": "l2",
+          "title": "Lekcja 2 · [temat po recenzji]",
+          "minutes": 7,
+          "state": "current"
+        },
+        {
+          "id": "l3",
+          "title": "Lekcja 3 · [temat po recenzji]",
+          "minutes": 8,
+          "state": "todo"
+        },
+        {
+          "id": "l4",
+          "title": "Lekcja 4 · [temat po recenzji]",
+          "minutes": 5,
+          "state": "locked"
+        },
+        {
+          "id": "l5",
+          "title": "Lekcja 5 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "locked"
+        },
+        {
+          "id": "l6",
+          "title": "Lekcja 6 · [temat po recenzji]",
+          "minutes": 7,
+          "state": "locked"
+        },
+        {
+          "id": "l7",
+          "title": "Lekcja 7 · [temat po recenzji]",
+          "minutes": 8,
+          "state": "locked"
+        },
+        {
+          "id": "l8",
+          "title": "Lekcja 8 · [temat po recenzji]",
+          "minutes": 5,
+          "state": "locked"
+        },
+        {
+          "id": "l9",
+          "title": "Lekcja 9 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "locked"
+        }
+      ]
+    },
+    {
+      "id": "pulapki",
+      "category": "pulapki",
+      "title": "Pułapki kompetencji",
+      "subtitle": "samodzielnie czy po konsultacji?",
+      "lessons": [
+        {
+          "id": "l1",
+          "title": "Lekcja 1 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "current"
+        },
+        {
+          "id": "l2",
+          "title": "Lekcja 2 · [temat po recenzji]",
+          "minutes": 7,
+          "state": "todo"
+        },
+        {
+          "id": "l3",
+          "title": "Lekcja 3 · [temat po recenzji]",
+          "minutes": 8,
+          "state": "locked"
+        },
+        {
+          "id": "l4",
+          "title": "Lekcja 4 · [temat po recenzji]",
+          "minutes": 5,
+          "state": "locked"
+        },
+        {
+          "id": "l5",
+          "title": "Lekcja 5 · [temat po recenzji]",
+          "minutes": 6,
+          "state": "locked"
+        },
+        {
+          "id": "l6",
+          "title": "Lekcja 6 · [temat po recenzji]",
+          "minutes": 7,
+          "state": "locked"
+        }
+      ]
+    }
+  ],
+  "later": [
+    {
+      "id": "osluch",
+      "title": "Osłuchiwanie",
+      "subtitle": "płuca i serce, pytania z dźwiękiem"
+    }
+  ]
+}

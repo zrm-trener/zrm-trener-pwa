@@ -1,48 +1,127 @@
 /**
- * Lokalny zapis wyników (localStorage). Bez kont, bez wysyłania danych.
+ * Lokalny stan aplikacji (localStorage). Tryb gościa, bez kont.
+ * Niezbędny zapis do świadczenia usługi żądanej przez użytkownika
+ * (postępy, ustawienia, zgody) — nie wymaga zgody T7.
  */
 
-const KEY = "zrm-trener-results-v1";
+const RESULTS_KEY = "zrm-trener-results-v1"; // zgodność z v0.1
+const STATE_KEY = "zrm-trener-state-v2";
+const SESSION_KEY = "zrm-trener-session-v1";
 
-function readAll() {
+const DEFAULT_STATE = {
+  onboarded: false,
+  consents: null, // { textVersion, at, t3, t4, t5, t6, stats }
+  profile: { name: "", role: "ratownik", dailyGoal: 3 },
+  settings: {
+    mode: "system", // system | light | dark
+    accent: "karetka",
+    textSize: "system", // system | large
+    highContrast: false,
+    humor: true,
+    reduceMotion: false,
+    sound: true,
+    vibration: true,
+    notifDaily: false,
+    notifReviews: false,
+  },
+  purchased: false,
+  reviews: [], // { id, kind, category, title, question, answer, source, reason, streak, addedAt, dueAt }
+  quizStats: { answered: 0, correct: 0 },
+  lessons: {}, // lessonId -> "done"
+  streakDays: [], // "RRRR-MM-DD"
+  dailyDone: {}, // "RRRR-MM-DD" -> liczba decyzji
+};
+
+function read(key, fallback) {
   try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return [];
-    const data = JSON.parse(raw);
-    return Array.isArray(data) ? data : [];
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
   } catch {
-    return [];
+    return fallback;
+  }
+}
+function write(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* pełna pamięć — ignorujemy, aplikacja działa dalej */
   }
 }
 
-function writeAll(items) {
-  localStorage.setItem(KEY, JSON.stringify(items));
+let state = null;
+
+export function getState() {
+  if (!state) {
+    const saved = read(STATE_KEY, {});
+    state = {
+      ...structuredClone(DEFAULT_STATE),
+      ...saved,
+      profile: { ...DEFAULT_STATE.profile, ...(saved.profile || {}) },
+      settings: { ...DEFAULT_STATE.settings, ...(saved.settings || {}) },
+    };
+  }
+  return state;
 }
 
+export function updateState(mutator) {
+  const s = getState();
+  mutator(s);
+  write(STATE_KEY, s);
+  return s;
+}
+
+export function todayKey(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+export function markActiveToday() {
+  updateState((s) => {
+    const t = todayKey();
+    if (!s.streakDays.includes(t)) s.streakDays = [...s.streakDays, t].slice(-60);
+  });
+}
+
+export function currentStreak() {
+  const days = new Set(getState().streakDays);
+  let n = 0;
+  const d = new Date();
+  if (!days.has(todayKey(d))) d.setDate(d.getDate() - 1);
+  while (days.has(todayKey(d))) {
+    n += 1;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+
+/* ---------- wyniki scenariuszy ---------- */
 export function loadResults() {
-  return readAll();
+  const data = read(RESULTS_KEY, []);
+  return Array.isArray(data) ? data : [];
 }
-
 export function saveResult(result) {
-  const items = readAll();
+  const items = loadResults();
   items.unshift(result);
-  writeAll(items.slice(0, 50));
+  write(RESULTS_KEY, items.slice(0, 100));
   return result;
 }
-
 export function lastResultFor(scenarioId) {
-  return readAll().find((r) => r.scenarioId === scenarioId) || null;
+  return loadResults().find((r) => r.scenarioId === scenarioId) || null;
 }
 
 export function resultFromSnapshot(snap) {
+  const decisions = snap.history.filter((s) => !s.timedOut);
+  const avgMs = snap.history.length
+    ? Math.round(snap.history.reduce((a, s) => a + s.decisionMs, 0) / snap.history.length)
+    : 0;
   return {
-    id:
-      typeof crypto !== "undefined" && crypto.randomUUID
-        ? crypto.randomUUID()
-        : `r-${Date.now()}`,
+    id: crypto.randomUUID ? crypto.randomUUID() : `r-${Date.now()}`,
     scenarioId: snap.scenario.id,
     scenarioVersion: snap.scenario.version,
     scenarioTitle: snap.scenario.title,
+    category: snap.scenario.category || "",
     startedAt: snap.startedAt ? new Date(snap.startedAt).toISOString() : null,
     finishedAt: snap.finishedAt ? new Date(snap.finishedAt).toISOString() : null,
     passed: snap.passed,
@@ -50,6 +129,78 @@ export function resultFromSnapshot(snap) {
     hadCritical: snap.hadCritical,
     score: snap.score,
     maxScore: snap.maxScore,
+    correctCount: snap.history.filter((s) => s.correct).length,
+    stepCount: snap.history.length,
+    decisionCount: decisions.length,
+    avgDecisionMs: avgMs,
+    pauses: snap.pauses || [],
     steps: snap.history,
   };
+}
+
+/* ---------- przerwana sesja scenariusza ---------- */
+export function saveSession(data) {
+  write(SESSION_KEY, { ...data, savedAt: Date.now() });
+}
+export function loadSession() {
+  return read(SESSION_KEY, null);
+}
+export function clearSession() {
+  localStorage.removeItem(SESSION_KEY);
+}
+
+/* ---------- powtórki: wraca, aż 2 poprawne odpowiedzi z rzędu ---------- */
+export const REVIEW_TARGET = 2;
+
+export function addReview(item) {
+  updateState((s) => {
+    const existing = s.reviews.find((r) => r.id === item.id);
+    if (existing) {
+      existing.streak = 0;
+      existing.reason = item.reason || existing.reason;
+    } else {
+      s.reviews = [...s.reviews, { streak: 0, addedAt: Date.now(), ...item }];
+    }
+  });
+}
+
+/** @returns {"mastered"|"again"|"progress"} */
+export function answerReview(id, correct) {
+  let outcome = "again";
+  updateState((s) => {
+    const r = s.reviews.find((x) => x.id === id);
+    if (!r) return;
+    if (correct) {
+      r.streak += 1;
+      outcome = "progress";
+      if (r.streak >= REVIEW_TARGET) {
+        s.reviews = s.reviews.filter((x) => x.id !== id);
+        outcome = "mastered";
+      }
+    } else {
+      r.streak = 0;
+    }
+  });
+  return outcome;
+}
+
+/* ---------- eksport / usunięcie danych ---------- */
+export function exportAll() {
+  return {
+    eksport: "ZRM Trener — dane lokalne",
+    utworzono: new Date().toISOString(),
+    stan: getState(),
+    wyniki: loadResults(),
+    przerwanaSesja: loadSession(),
+  };
+}
+
+export function wipeAll() {
+  const keys = [];
+  for (let i = 0; i < localStorage.length; i += 1) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("zrm-trener")) keys.push(k);
+  }
+  keys.forEach((k) => localStorage.removeItem(k));
+  state = null;
 }

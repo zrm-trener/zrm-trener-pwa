@@ -1,0 +1,434 @@
+/** Scenariusz: briefing → decyzje z timerem → pauza / koniec czasu → omówienie → karta wiarygodności. */
+import { h, icon, catChip, openModal, snackbar, fmtSec, download } from "../ui.js";
+import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSourceSheet } from "../core.js";
+import { createEngine } from "../engine.js";
+import { getState, updateState, saveResult, resultFromSnapshot, saveSession, loadSession, clearSession, loadResults, addReview, markActiveToday, todayKey } from "../storage.js";
+import { T } from "../legal.js";
+import { APP_NAME, CONTENT_LABEL, APP_VERSION } from "../config.js";
+
+const PHASE_LABEL = { spokojnie: "Spokojnie", uwaga: "Uwaga", krytycznie: "Krytycznie" };
+const PHASE_ICON = { spokojnie: "clock", uwaga: "warn", krytycznie: "octagon" };
+
+/* ---------------- 11 briefing ---------------- */
+export async function briefingScreen(id, query) {
+  const sc = await loadScenario(id);
+  runtime.currentScenarioId = sc.id;
+  if (!sc.free && !getState().purchased) return go("#/zakup");
+  const first = sc.nodes[sc.startNodeId];
+  const params = sc.paramSchema.map((p) => h("div", { class: "row", style: { justifyContent: "space-between", padding: "6px 0", borderTop: "1px solid var(--outline-variant)" } }, h("span", { class: "small" }, p.label), h("b", { class: "small" }, `${first.params?.[p.id]?.value ?? "—"}${p.unit && first.params?.[p.id]?.value !== "—" ? ` ${p.unit}` : ""}`)));
+  const daily = query.get("dzienna") === "1";
+  const session = loadSession();
+  const hasSession = session && session.scenarioId === sc.id;
+  return subScreen("briefing", "", [
+    h("div", { class: "row" }, catChip(sc.category), h("span", { class: "chip", style: { cursor: "default" } }, `Rola: ${sc.playerRole}`)),
+    h("h1", { class: "h1" }, sc.title),
+    h("p", { class: "small muted" }, `${sc.level} · ok. ${sc.estimatedMinutes} min · ${Object.values(sc.nodes).filter((n) => n.type === "decision").length} decyzje · limit ${Math.min(...Object.values(sc.nodes).filter((n) => n.type === "decision").map((n) => n.timeLimitSec))}–${Math.max(...Object.values(sc.nodes).filter((n) => n.type === "decision").map((n) => n.timeLimitSec))} s na krok${daily ? " · tryb: jedna decyzja dziennie" : ""}`),
+    sc.status === "testowy" ? h("div", { class: "warn-box" }, icon("warn"), h("span", {}, sc.banner || "Scenariusz-makieta")) : null,
+    h("section", { class: "card" },
+      h("p", { class: "overline" }, sc.dispatch.title),
+      h("p", { style: { fontStyle: "italic", margin: "6px 0 10px" } }, sc.dispatch.text),
+      params),
+    h("div", { class: "row small" }, h("span", { style: { color: "var(--spokojnie-main)" } }, icon("clock")), h("span", {}, h("b", {}, "Zegar ruszy po dotknięciu Start. "), "Limit liczy tylko czas decyzji, nie czytanie.")),
+    h("p", { class: "small muted", "data-testid": "t9" }, T.T9),
+    h("div", { class: "spacer" }),
+    hasSession ? h("button", { class: "btn btn-tonal btn-block", onclick: () => go(`#/gra/${sc.id}?wznow=1`), "data-testid": "resume-brief" }, "Wznów przerwany scenariusz") : null,
+    h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": "start", onclick: () => {
+      clearSession();
+      runtime.play = null;
+      go(`#/gra/${sc.id}${daily ? "?dzienna=1" : ""}`);
+    } }, icon("play"), "Start"),
+    h("p", { class: "xs muted", style: { textAlign: "center" }, "data-testid": "t17" }, `${T.ERC_LABEL}. ${T.T17(sc.contentUpdated || "[RRRR-MM-DD]", sc.version)}`),
+    mockFooter(),
+  ], { backTo: "#/testy", closeIcon: true, actions: [h("button", { class: "icon-btn", "aria-label": "ⓘ Źródło dźwięku", onclick: soundSourceSheet }, icon("volume"))] });
+}
+
+/* ---------------- 12–14 decyzja ---------------- */
+export async function playScreen(id, query) {
+  const sc = await loadScenario(id);
+  runtime.currentScenarioId = sc.id;
+  const daily = query.get("dzienna") === "1";
+  let engine;
+  if (runtime.play && runtime.play.scenario.id === sc.id && !runtime.play.finished) {
+    engine = runtime.play.engine;
+  } else {
+    const saved = query.get("wznow") === "1" ? loadSession() : null;
+    if (saved && saved.scenarioId === sc.id) {
+      engine = createEngine(sc, { restore: saved.engine });
+      runtime.play = { engine, scenario: sc, daily: saved.daily };
+    } else {
+      engine = createEngine(sc);
+      engine.start();
+      runtime.play = { engine, scenario: sc, daily };
+    }
+  }
+  const play = runtime.play;
+  runtime.inSession = true;
+  const settings = getState().settings;
+
+  const stateIcon = h("span", { "aria-hidden": "true" });
+  const stateLabel = h("b", {});
+  const stepLabel = h("small", {});
+  const clock = h("span", { class: "clock", role: "timer", "aria-live": "off", "data-testid": "clock" });
+  const srLive = h("span", { class: "sr-only", "aria-live": "assertive" });
+  const progI = h("i", {});
+  const vibrNote = h("span", { class: "xs", style: { display: "none", padding: "0 0 2px" } }, "wibracja");
+  const pauseBtn = h("button", { class: "icon-btn", "aria-label": "Pauza", "data-testid": "pause", onclick: () => openPause() }, icon("pause"));
+  const timerbar = h("div", { class: "timerbar", "data-phase": "spokojnie" },
+    h("div", { class: "trow" }, h("div", { class: "state" }, stateIcon, h("div", { style: { minWidth: 0 } }, stateLabel, stepLabel)), clock, pauseBtn),
+    vibrNote,
+    h("div", { class: "prog" }, progI), srLive);
+  const body = h("div", { class: "play-body" });
+  const root = h("div", { class: "play", "data-screen": "decyzja" }, timerbar, body,
+    h("p", { class: "play-foot" }, "Nazwy międzynarodowe · dawki po recenzji · ", h("b", {}, CONTENT_LABEL)));
+
+  let renderedNode = null;
+  let lastPhase = null;
+  let vibrated = null;
+  let lastHistLen = engine.getSnapshot().history.length;
+  let overlayOpen = false;
+  let timer = null;
+  let lastSaved = 0;
+  const totalSteps = Object.values(sc.nodes).filter((n) => n.type === "decision").length;
+
+  function persist() {
+    saveSession({ scenarioId: sc.id, daily: play.daily, engine: engine.serialize() });
+  }
+
+  function renderBody(snap) {
+    const node = snap.node;
+    renderedNode = snap.nodeId;
+    const primary = sc.paramSchema.filter((p) => p.primary).slice(0, 3);
+    const shown = primary.length ? primary : sc.paramSchema.slice(0, 3);
+    const mp = (p) => {
+      const v = snap.params[p.id] || { value: "—" };
+      return h("div", { class: "mp" }, h("div", { class: "ml" }, p.label.replace(/\s*\(.*\)/, "")), h("div", { class: "mv" }, v.value), h("div", { class: "mu" }, p.unit || (p.label.match(/\((.*)\)/)?.[1] ?? "")),
+        v.trend !== "none" ? h("div", { class: "trend" }, v.trend === "up" ? "↑ wzrost" : "↓ spadek") : null, v.example ? h("div", { class: "mu" }, "przykład") : null);
+    };
+    const opts = node.options.map((o, i) =>
+      h("button", { class: "opt", "data-testid": `opt-${o.id}`, onclick: (e) => choose(o.id, e.currentTarget) },
+        h("span", { class: "key", "aria-hidden": "true" }, "ABCD"[i]), h("span", {}, o.label)));
+    body.replaceChildren(
+      h("div", { class: "role-row" }, catChip(sc.category), h("span", { class: "grow" }, sc.playerRole[0].toUpperCase() + sc.playerRole.slice(1)),
+        h("button", { class: "icon-btn", "aria-label": "Telefon do lekarza (SBAR)", onclick: sbarSheet, "data-testid": "sbar" }, icon("phone")),
+        h("button", { class: "icon-btn", "aria-label": "ⓘ Źródło dźwięku", onclick: soundSourceSheet }, icon("volume"))),
+      h("section", { class: "monitor", "aria-label": "Monitor" },
+        h("div", { class: "mgrid" }, shown.map(mp)),
+        h("div", { class: "all" }, h("button", { onclick: () => allParams(snap), "data-testid": "all-params" }, `Wszystkie parametry (${sc.paramSchema.length}) ▾`))),
+      h("p", { class: "question", id: "q" }, node.description),
+      h("div", { class: "options", role: "group", "aria-labelledby": "q" }, opts));
+  }
+
+  function allParams(snap) {
+    const m = openModal(h("div", { class: "stack" },
+      h("h2", { class: "h2" }, "Wszystkie parametry"),
+      h("dl", { style: { background: "var(--mon-surface)", color: "var(--mon-on-surface)", borderRadius: "16px", padding: "8px 14px" } },
+        sc.paramSchema.map((p) => h("div", { class: "row", style: { justifyContent: "space-between", minHeight: "40px", borderBottom: "1px solid var(--mon-divider)" } }, h("dt", { style: { color: "var(--mon-label)" } }, p.label), h("dd", { style: { margin: 0, fontWeight: 800 } }, `${snap.params[p.id]?.value ?? "—"} ${snap.params[p.id]?.value !== "—" ? p.unit : ""}`)))),
+      h("p", { class: "xs muted" }, "Zegar biegnie dalej. Wartości: makieta."),
+      h("button", { class: "btn btn-filled btn-block", onclick: () => m.close() }, "Wróć do decyzji")), { sheet: true, label: "Wszystkie parametry" });
+  }
+
+  function sbarSheet() {
+    const row = (l, t) => h("div", { class: "row", style: { minHeight: "56px", borderTop: "1px solid var(--outline-variant)" } }, h("span", { class: "key", style: { width: "32px", height: "32px", borderRadius: "8px", display: "grid", placeItems: "center", background: "var(--hero)", color: "var(--on-hero)", fontWeight: 800 } }, l), h("div", { class: "grow" }, h("p", { class: "xs muted" }, t), h("b", { class: "small" }, "[treść po recenzji]")));
+    const m = openModal(h("div", { class: "stack" },
+      h("div", { class: "row" }, icon("phone"), h("div", {}, h("h2", { class: "h2" }, "Telefon do lekarza"), h("p", { class: "xs muted" }, "konsultacja w symulacji · schemat SBAR"))),
+      row("S", "Sytuacja"), row("B", "Tło"), row("A", "Ocena"), row("R", "Prośba"),
+      h("p", { class: "xs muted row" }, icon("lock"), "Leki wymagające konsultacji jako odwołania do Lp. z wykazu (Dz.U. 2025 poz. 576) — po recenzji. Zegar biegnie."),
+      h("button", { class: "btn btn-filled btn-block", onclick: () => { m.close(); snackbar("Konsultacja w symulacji zgłoszona (makieta)."); } }, "Zgłoś konsultację")), { sheet: true, label: "Telefon do lekarza" });
+  }
+
+  function choose(optId, btn) {
+    const snap = engine.getSnapshot();
+    if (snap.phase !== "decision" || snap.paused) return;
+    body.querySelectorAll(".opt").forEach((b) => (b.disabled = true));
+    btn.classList.add("picked");
+    btn.setAttribute("aria-pressed", "true");
+    engine.choose(optId); // decyzja zapisana natychmiast (czas liczony do tapnięcia)
+    lastHistLen = engine.getSnapshot().history.length;
+    persist();
+    setTimeout(() => afterStep(), getState().settings.reduceMotion ? 0 : 260);
+  }
+
+  function afterStep() {
+    const snap = engine.getSnapshot();
+    if (play.daily && snap.history.length >= 1 && !snap.finished) engine.abort();
+    const s2 = engine.getSnapshot();
+    if (s2.finished) return finish(s2);
+    renderBody(s2);
+    body.classList.remove("enter-fwd");
+    void body.offsetWidth;
+    body.classList.add("enter-fwd");
+    body.querySelector(".question")?.focus?.();
+  }
+
+  function finish(snap) {
+    stop();
+    const result = resultFromSnapshot(snap);
+    if (play.daily) {
+      result.daily = true;
+      result.aborted = false;
+      result.passed = snap.history.length > 0 && snap.history.every((s) => s.correct && !s.critical);
+    }
+    saveResult(result);
+    clearSession();
+    play.finished = true;
+    runtime.play = null;
+    runtime.inSession = false;
+    // błędne kroki wracają w powtórkach
+    snap.history.filter((s) => !s.correct).forEach((s, i) => addReview({
+      id: `sc-${sc.id}-${s.nodeId}`, kind: "scenariusz", category: sc.category,
+      title: `${sc.title} · ${sc.nodes[s.nodeId]?.stepTitle || s.nodeId}`,
+      question: s.nodeDescription,
+      answer: correctOptionLabel(sc, s.nodeId),
+      source: s.source, reason: "Błąd w scenariuszu",
+    }));
+    updateState((st) => { st.dailyDone[todayKey()] = (st.dailyDone[todayKey()] || 0) + snap.history.length; });
+    markActiveToday();
+    runtime.lastResult = result;
+    go(`#/omowienie/${result.id}`);
+  }
+
+  function showTimeout(step) {
+    overlayOpen = true;
+    engine.pause("timeout-screen");
+    persist();
+    const node = sc.nodes[step.nodeId];
+    const crit = step.critical;
+    const snapNow = engine.getSnapshot();
+    const nextIsEnd = snapNow.finished || (play.daily);
+    const stepNo = engine.getSnapshot().history.length;
+    const ov = h("div", { class: "screen", "data-screen": "koniec-czasu", style: { position: "fixed", inset: 0, zIndex: 30, background: "var(--surface)", overflow: "auto" }, role: "alertdialog", "aria-labelledby": "to-title" },
+      h("div", { class: "state-hero", style: { flex: 1 } },
+        h("span", { class: "state-icon", style: { color: "var(--krytycznie-main)", "--ico-on": "var(--krytycznie-on)" } }, icon("octagon", "ico big")),
+        h("h1", { class: "h1", id: "to-title", tabindex: "-1" }, "Czas na decyzję minął"),
+        h("p", {}, `Krok ${stepNo} · limit ${node.timeLimitSec} s. Brak decyzji też jest decyzją: stan pacjenta zmienił się zgodnie z przebiegiem scenariusza.`),
+        h("div", { class: "monitor", style: { padding: "12px 14px" } }, h("p", { class: "ml" }, "Zmiana parametrów"), h("p", { style: { fontWeight: 800, color: "var(--mon-alarm)" } }, node.timeout?.consequence || "[zmiana stanu — po recenzji]")),
+        crit ? h("div", { class: "crit-box" }, h("div", { class: "row" }, h("span", { style: { color: "var(--krytycznie-main)", "--ico-on": "var(--krytycznie-on)" } }, icon("octagon")), h("b", {}, "Błąd krytyczny")), h("p", { class: "small" }, `${node.timeout?.criticalLabel || "[nazwa błędu]"}. Scenariusz będzie niezaliczony; możesz go dokończyć, by przećwiczyć dalsze kroki.`)) : null,
+        h("div", { class: "spacer" }),
+        !nextIsEnd ? h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": "timeout-next", onclick: () => { ov.remove(); overlayOpen = false; engine.resume(); renderBody(engine.getSnapshot()); } }, `Dalej: krok ${stepNo + 1}`) : null,
+        h("button", { class: `btn ${nextIsEnd ? "btn-filled btn-big" : "btn-outline"} btn-block`, "data-testid": "timeout-debrief", onclick: () => { ov.remove(); overlayOpen = false; if (!engine.getSnapshot().finished) engine.abort(); finish(engine.getSnapshot()); } }, nextIsEnd ? "Zobacz omówienie" : "Zakończ i zobacz omówienie"),
+        mockFooter()));
+    root.append(ov);
+    ov.querySelector("#to-title").focus();
+  }
+
+  function openPause() {
+    if (overlayOpen) return;
+    engine.pause("user");
+    persist();
+    overlayOpen = true;
+    const snap = engine.getSnapshot();
+    const m = openModal(h("div", { class: "stack", "data-screen-overlay": "pauza" },
+      h("span", { style: { color: "var(--secondary)" } }, icon("pause")),
+      h("h2", { class: "h2" }, "Scenariusz wstrzymany"),
+      h("p", { class: "small muted" }, `Zegar stoi na ${fmtSec(snap.remainingMs)}. Pauza zostanie odnotowana w omówieniu. Możesz wrócić później: Testy › Wznów.`),
+      h("div", { class: "actions" },
+        h("button", { class: "btn btn-filled btn-block", "data-testid": "resume-play", "data-autofocus": true, onclick: () => m.close() }, "Wznów"),
+        h("button", { class: "btn btn-outline btn-block", "data-testid": "save-exit", onclick: () => { persist(); stop(); runtime.inSession = false; runtime.play = null; m.close(true); go("#/testy"); } }, "Zakończ i zapisz postęp"),
+        h("button", { class: "btn btn-text btn-block", "data-testid": "exit-nosave", onclick: () => { stop(); clearSession(); runtime.inSession = false; runtime.play = null; m.close(true); go("#/testy"); } }, "Zakończ bez zapisu"))),
+      { label: "Pauza", dismissible: true, onClose: () => { overlayOpen = false; if (runtime.play) { engine.resume(); persist(); } } });
+    const origClose = m.close;
+    m.close = (leaving) => { if (leaving) runtime.play = null; origClose(); };
+  }
+
+  function update() {
+    if (!document.contains(root)) return stop();
+    const snap = engine.tick();
+    if (snap.history.length > lastHistLen) {
+      const step = snap.history[snap.history.length - 1];
+      lastHistLen = snap.history.length;
+      if (step.timedOut) {
+        if (play.daily && !snap.finished) engine.abort();
+        showTimeout(step);
+        if (!engine.getSnapshot().finished) renderBody(engine.getSnapshot());
+        return;
+      }
+    }
+    if (snap.finished) return overlayOpen ? null : finish(snap);
+    if (snap.nodeId !== renderedNode) renderBody(snap);
+    const ph = snap.timerPhase;
+    clock.textContent = fmtSec(snap.remainingMs);
+    const stepNo = snap.history.length + 1;
+    stepLabel.textContent = `Krok ${stepNo} z ${totalSteps} · limit ${snap.timeLimitSec} s${snap.paused ? " · pauza" : ""}`;
+    progI.style.transform = `scaleX(${snap.timeLimitSec ? snap.remainingMs / (snap.timeLimitSec * 1000) : 0})`;
+    if (ph !== lastPhase) {
+      lastPhase = ph;
+      timerbar.dataset.phase = ph;
+      stateLabel.textContent = PHASE_LABEL[ph];
+      stateIcon.replaceChildren(icon(PHASE_ICON[ph]));
+      stateIcon.style.setProperty("--ico-on", ph === "uwaga" ? "var(--uwaga-container)" : "var(--krytycznie-main)");
+      if (ph !== "spokojnie") srLive.textContent = `${PHASE_LABEL[ph]}: ${Math.ceil(snap.remainingMs / 1000)} sekund`;
+    }
+    if (ph === "krytycznie" && settings.vibration && vibrated !== snap.nodeId && !snap.paused) {
+      vibrated = snap.nodeId;
+      vibrNote.style.display = "block";
+      try { navigator.vibrate?.([200, 100, 200]); } catch { /* brak API */ }
+    } else if (ph !== "krytycznie") vibrNote.style.display = "none";
+    if (Date.now() - lastSaved > 1000) {
+      lastSaved = Date.now();
+      persist();
+    }
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    document.removeEventListener("visibilitychange", onVis);
+  }
+  function onVis() {
+    if (document.visibilityState === "hidden" && runtime.play && !overlayOpen) {
+      engine.pause("interrupted");
+      persist();
+    } else if (document.visibilityState === "visible" && runtime.play && !overlayOpen && engine.getSnapshot().paused) {
+      openPauseResumeOnly();
+    }
+  }
+  function openPauseResumeOnly() {
+    // po powrocie do aplikacji zegar stoi, użytkownik sam wznawia
+    engine.resume();
+    openPause();
+  }
+
+  // hak testowy (Playwright): natychmiastowy koniec czasu bieżącego kroku
+  window.__zrmExpire = () => { engine.expireTimer(); update(); };
+
+  const snap0 = engine.getSnapshot();
+  if (snap0.finished) {
+    finish(snap0);
+    return h("div", { "data-screen": "decyzja" });
+  }
+  renderBody(snap0);
+  update();
+  timer = setInterval(update, 200);
+  document.addEventListener("visibilitychange", onVis);
+  root._onLeave = () => {
+    // wyjście z ekranu (np. przycisk Wstecz przeglądarki): pauza i zapis — sesję można wznowić
+    if (runtime.play && !engine.getSnapshot().finished) {
+      engine.pause("interrupted");
+      persist();
+      runtime.play = null;
+    }
+    stop();
+    runtime.inSession = false;
+  };
+  if (snap0.paused) setTimeout(() => { engine.resume(); openPause(); }, 50);
+  return root;
+}
+
+function correctOptionLabel(sc, nodeId) {
+  const n = sc.nodes[nodeId];
+  return (n?.options || []).filter((o) => o.correct).map((o) => o.label).join(" / ") || "—";
+}
+function correctOption(sc, nodeId) {
+  return (sc.nodes[nodeId]?.options || []).find((o) => o.correct);
+}
+
+/* ---------------- 18–19 omówienie ---------------- */
+export function resultSummary(r) {
+  const critIdx = (r.steps || []).findIndex((s) => s.critical);
+  const passed = r.passed;
+  const parts = [passed ? "Zaliczony" : "Niezaliczony", `${r.correctCount} z ${r.stepCount}`];
+  if (critIdx >= 0) parts.push(`błąd krytyczny w kroku ${critIdx + 1}`);
+  else if (r.aborted && !r.daily) parts.push("przerwany");
+  return { passed, critIdx, text: parts.join(" / ") };
+}
+
+export async function debriefScreen(resultId) {
+  const r = loadResults().find((x) => x.id === resultId) || runtime.lastResult;
+  if (!r) return go("#/postepy");
+  const sc = await loadScenario(r.scenarioId).catch(() => null);
+  runtime.currentScenarioId = r.scenarioId;
+  const sum = resultSummary(r);
+  const avg = r.stepCount ? Math.round(r.avgDecisionMs / 1000) : 0;
+  const cls = sum.passed ? "pass" : sum.critIdx >= 0 ? "fail" : "partial";
+  const userPauses = (r.pauses || []).filter((p) => p.reason !== "timeout-screen");
+  const stepCards = (r.steps || []).map((s, i) => {
+    const co = sc ? correctOption(sc, s.nodeId) : null;
+    const title = sc?.nodes[s.nodeId]?.stepTitle || `Krok ${i + 1}`;
+    return h("article", { class: "step-card", "data-testid": `step-${i + 1}` },
+      h("div", { class: "row" }, h("span", { style: { color: s.correct ? "var(--poprawna-main)" : "var(--krytycznie-main)" } }, icon(s.critical ? "octagon" : s.correct ? "checkCircle" : "xSquare")), h("b", {}, `Krok ${i + 1} · ${title.replace(/^Krok \d+ · /, "")}`)),
+      h("div", { class: s.correct ? "ok-box" : "bad-box" }, h("p", { class: "small", style: { fontWeight: 800 } }, s.correct ? "Twoja decyzja: poprawna" : s.timedOut ? "Twoja decyzja: brak w limicie czasu" : "Twoja decyzja (błędna)"), h("p", { class: "small" }, s.optionLabel), h("p", { class: "xs" }, `Czas: ${(s.decisionMs / 1000).toFixed(1).replace(".", ",")} s${s.critical ? " · błąd krytyczny" : ""}`)),
+      !s.correct && co ? h("div", { class: "ok-box" }, h("p", { class: "small", style: { fontWeight: 800 } }, "Poprawne postępowanie"), h("p", { class: "small" }, co.label)) : null,
+      h("p", { class: "small" }, h("b", {}, "Dlaczego: "), s.correct ? s.explanation : (co?.explanation || s.explanation)),
+      h("span", { class: "src-chip" }, icon("doc"), s.source || "[źródło]"));
+  });
+  const exportText = () => debriefText(r, sc, sum);
+  return subScreen("omowienie", "Omówienie", [
+    h("section", { class: `result-card ${cls}`, "data-testid": "result" },
+      h("div", { class: "row" }, icon(sum.passed ? "checkCircle" : sum.critIdx >= 0 ? "octagon" : "warn"), h("div", {}, h("b", { class: "h2", style: { display: "block" } }, sum.passed ? "Zaliczony" : "Niezaliczony"), h("span", { class: "small" }, sum.text.split(" / ").slice(1).join(" / ")))),
+      h("div", { class: "nums" }, h("div", {}, h("b", {}, `${r.correctCount} z ${r.stepCount}`), h("span", { class: "xs" }, "kroki poprawne")), h("div", {}, h("b", {}, `${avg} s`), h("span", { class: "xs" }, "śr. czas decyzji")))),
+    h("p", { class: "small muted", "data-testid": "t10" }, T.T10),
+    userPauses.length ? h("p", { class: "info-box" }, icon("pause"), h("span", {}, `Pauza: ${userPauses.length}× (zegar zatrzymany, bez dodatkowego czasu).`)) : null,
+    r.daily ? h("p", { class: "info-box" }, icon("timer"), "Tryb: jedna decyzja dziennie.") : null,
+    stepCards,
+    h("a", { class: "list-item card", href: `#/karta/${r.scenarioId}`, "data-testid": "to-card" }, h("span", { class: "lead" }, icon("doc")), h("span", { class: "grow" }, h("b", { style: { display: "block" } }, "Karta wiarygodności"), h("span", { class: "s" }, sc ? `v${sc.credibility?.cardVersion} · ${sc.credibility?.cardStatus} · ERC 2025 · ${sc.credibility?.reviewers?.length || 0} recenzentów` : "")), icon("chev")),
+    h("div", { class: "grid2 no-print" },
+      h("button", { class: "btn btn-tonal", onclick: () => window.print(), "data-testid": "print" }, icon("print"), "Karta do druku"),
+      h("button", { class: "btn btn-outline", "data-testid": "export", onclick: async () => {
+        const text = exportText();
+        if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+          try { await navigator.share({ title: `Omówienie — ${r.scenarioTitle}`, text }); return; } catch { /* anulowano */ }
+        }
+        download(`omowienie-${r.scenarioId}-${r.finishedAt?.slice(0, 10) || "wynik"}.txt`, text);
+        snackbar("Zapisano omówienie jako plik tekstowy.");
+      } }, icon("share"), "Eksportuj")),
+    h("div", { class: "row no-print" },
+      h("a", { class: "btn btn-filled btn-big grow", href: `#/scenariusz/${r.scenarioId}`, "data-testid": "again" }, "Powtórz scenariusz"),
+      h("button", { class: "btn btn-outline btn-big", onclick: () => openFeedback({ type: "watpliwosc", screen: "omowienie", scenarioId: r.scenarioId }), "data-testid": "doubt" }, icon("flag"), "Zgłoś wątpliwość")),
+    h("button", { class: "btn btn-text no-print", onclick: () => openFeedback({ type: "blad-tresc", screen: "omowienie", scenarioId: r.scenarioId }), "data-testid": "idea" }, icon("flag"), "Zgłoś pomysł lub błąd"),
+    h("p", { class: "mock-label" }, `${T.T9short} · `, h("b", {}, CONTENT_LABEL)),
+  ], { backTo: "#/testy" });
+}
+
+function debriefText(r, sc, sum) {
+  const lines = [
+    `${APP_NAME} — omówienie scenariusza`,
+    `${r.scenarioTitle} (wersja ${r.scenarioVersion})`,
+    `Data: ${new Date(r.finishedAt).toLocaleString("pl-PL")}`,
+    `Wynik: ${sum.text}`,
+    T.T10,
+    "",
+    ...(r.steps || []).flatMap((s, i) => {
+      const co = sc ? correctOption(sc, s.nodeId) : null;
+      return [
+        `Krok ${i + 1}: ${s.nodeDescription}`,
+        `  Twoja decyzja: ${s.optionLabel}${s.correct ? " (poprawna)" : s.critical ? " (błąd krytyczny)" : " (błędna)"} · ${(s.decisionMs / 1000).toFixed(1)} s`,
+        !s.correct && co ? `  Poprawne postępowanie: ${co.label}` : null,
+        `  Dlaczego: ${s.correct ? s.explanation : co?.explanation || s.explanation}`,
+        `  Źródło: ${s.source}`,
+        "",
+      ].filter(Boolean);
+    }),
+    `${T.ERC_LABEL}.`,
+    `Treść: ${CONTENT_LABEL}. ${T.T9short}`,
+    T.T15,
+    `Aplikacja ${APP_VERSION}`,
+  ];
+  return lines.join("\n");
+}
+
+/* ---------------- 20 karta wiarygodności ---------------- */
+export async function credibilityScreen(id) {
+  const sc = await loadScenario(id);
+  runtime.currentScenarioId = sc.id;
+  const c = sc.credibility || {};
+  const kv = (k, v, testid) => h("div", { class: "kv", "data-testid": testid }, h("dt", {}, k), h("dd", {}, v));
+  const STATUSES = ["szkic", "w recenzji", "zweryfikowany", "opublikowany", "do aktualizacji", "wycofany"];
+  return subScreen("karta-wiarygodnosci", "Karta wiarygodności", [
+    h("div", { class: "row" }, catChip(sc.category), h("b", { class: "grow" }, sc.title)),
+    h("dl", { class: "card" },
+      kv("Wersja karty / status", h("span", {}, `${c.cardVersion || "—"} · `, h("span", { class: "tag", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } }, c.cardStatus || "szkic")), "cred-status"),
+      kv("Wytyczne", `${c.guidelines || T.ERC_LABEL} · ${c.guidelineChapter || "rozdz. [x]"}`),
+      kv("Wykaz leków", `${c.drugList || "Dz.U. 2025 poz. 576"} · ${(c.drugListLp || []).join(", ")}`),
+      kv("Zespół", `${c.team || "—"} · rola: ${c.teamRole || "—"}`),
+      ...(c.reviewers || []).map((rv, i) => kv(`Recenzent ${i + 1}`, h("span", {}, rv.name, h("br"), h("span", { class: "small muted", style: { fontWeight: 400 } }, rv.role)))),
+      kv("Przegląd: ostatni / następny", `${c.reviewDate || "—"} / ${c.nextReviewDate || "—"}`),
+      kv("Wersja scenariusza / aktualizacja treści", `${sc.version} · ${sc.contentUpdated || "—"}`)),
+    h("section", { class: "card", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } },
+      h("div", { class: "row" }, h("span", { style: { color: "var(--uwaga-main)", "--ico-on": "var(--uwaga-container)" } }, icon("warn")), h("b", {}, `Niezweryfikowane (${(c.unverified || []).length})`)),
+      h("ul", { style: { margin: "8px 0 0", paddingLeft: "20px" } }, (c.unverified || []).map((u) => h("li", { class: "small" }, u)))),
+    h("p", { class: "xs muted" }, `Możliwe statusy karty: ${STATUSES.join(" / ")}.`),
+    h("div", { class: "row" },
+      h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "watpliwosc", screen: "karta-wiarygodnosci", scenarioId: sc.id }) }, icon("flag"), "Zgłoś wątpliwość"),
+      h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "blad-tresc", screen: "karta-wiarygodnosci", scenarioId: sc.id }) }, "Zgłoś pomysł lub błąd")),
+    h("p", { class: "mock-label" }, h("b", {}, T.NOT_FOR_PATIENT)),
+  ], { backTo: "#/testy" });
+}

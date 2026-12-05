@@ -1,0 +1,157 @@
+/** Wspólne elementy aplikacji: nawigacja, powłoka ekranu, treści, humor, stan sesji. */
+import { h, icon, openModal } from "./ui.js";
+import { getState, updateState } from "./storage.js";
+import { HUMOR } from "./humor.js";
+import { APP_NAME, CONTENT_LABEL } from "./config.js";
+import { LOGO_SVG } from "./logo.js";
+import { T } from "./legal.js";
+
+export const runtime = {
+  inSession: false, // scenariusz w toku albo quiz — wtedy NIGDY nie przeładowujemy aplikacji
+  updateReady: false,
+  deferredInstall: null,
+  currentScreen: "start",
+  currentScenarioId: null,
+  play: null, // { engine, scenario }
+  lastResult: null,
+};
+
+export function go(hash) {
+  if (location.hash === hash) window.dispatchEvent(new HashChangeEvent("hashchange"));
+  else location.hash = hash;
+}
+/** Wstecz = przejście do ekranu nadrzędnego (przewidywalne, bez zależności od historii). */
+export function back(fallback = "#/start") {
+  runtime.navDir = "back";
+  go(fallback);
+}
+
+export function humor(key, vars = {}) {
+  const pair = HUMOR[key];
+  if (!pair) return "";
+  let t = getState().settings.humor ? pair[0] : pair[1];
+  for (const [k, v] of Object.entries(vars)) t = t.replaceAll(`{${k}}`, v);
+  return t;
+}
+
+export function initials() {
+  const n = (getState().profile.name || "").trim();
+  if (!n) return "G";
+  return n.split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+}
+
+export function logo() {
+  const s = document.createElement("span");
+  s.innerHTML = LOGO_SVG;
+  return s.firstChild;
+}
+
+/* ---------- treści (JSON, precache w SW) ---------- */
+const cache = new Map();
+export async function loadJSON(path) {
+  if (cache.has(path)) return cache.get(path);
+  const p = fetch(path, { cache: "no-cache" }).then((r) => {
+    if (!r.ok) throw new Error(`Nie udało się wczytać ${path}`);
+    return r.json();
+  });
+  cache.set(path, p);
+  p.catch(() => cache.delete(path));
+  return p;
+}
+export const loadIndex = () => loadJSON("./scenarios/index.json");
+export const loadScenario = async (id) => {
+  const idx = await loadIndex();
+  const meta = idx.scenarios.find((s) => s.id === id);
+  if (!meta) throw new Error("Nie ma takiego scenariusza.");
+  return loadJSON(`./scenarios/${meta.file}`);
+};
+
+/* ---------- powłoka ---------- */
+const TABS = [
+  { id: "start", label: "Start", icon: "home", href: "#/start" },
+  { id: "nauka", label: "Nauka", icon: "book", href: "#/nauka" },
+  { id: "testy", label: "Testy", icon: "timer", href: "#/testy" },
+  { id: "wiedza", label: "Wiedza", icon: "library", href: "#/wiedza" },
+  { id: "postepy", label: "Postępy", icon: "chart", href: "#/postepy" },
+];
+
+export function navbar(active) {
+  const reviews = getState().reviews.length;
+  return h("nav", { class: "navbar no-print", "aria-label": "Główna nawigacja" },
+    h("div", { class: "navbar-inner" },
+      TABS.map((t) =>
+        h("a", { href: t.href, "aria-current": t.id === active ? "page" : null, "data-tab": t.id },
+          h("span", { class: "pill" }, icon(t.icon), t.id === "testy" && reviews ? h("span", { class: "badge", "aria-label": `${reviews} powtórek` }, String(reviews)) : null),
+          t.label)
+      )
+    )
+  );
+}
+
+export function avatarButton() {
+  return h("button", { class: "avatar-wrap", "aria-label": "Profil i ustawienia", onclick: () => go("#/profil"), "data-testid": "avatar" },
+    h("span", { class: "avatar", "aria-hidden": "true" }, initials()));
+}
+
+/**
+ * Ekran z zakładką (górny pasek + dolna nawigacja).
+ */
+export function tabScreen(id, title, children, { brand = false } = {}) {
+  return h("div", { class: "screen has-nav", "data-screen": id },
+    h("header", { class: "topbar" },
+      brand ? h("div", { class: "brand" }, logo(), h("span", {}, APP_NAME)) : h("h1", {}, title),
+      avatarButton()),
+    h("main", { id: "main", class: "content", tabindex: "-1" }, children),
+    navbar(id)
+  );
+}
+
+/** Ekran podrzędny (strzałka wstecz, bez dolnej nawigacji). */
+export function subScreen(id, title, children, { backTo = "#/start", actions = [], closeIcon = false, onBack } = {}) {
+  return h("div", { class: "screen", "data-screen": id },
+    h("header", { class: "topbar back" },
+      h("button", { class: "icon-btn", "aria-label": closeIcon ? "Zamknij" : "Wstecz", onclick: onBack || (() => back(backTo)), "data-testid": "back" }, icon(closeIcon ? "close" : "back")),
+      h("h1", {}, title),
+      actions),
+    h("main", { id: "main", class: "content", tabindex: "-1" }, children)
+  );
+}
+
+export function mockFooter(extra = "") {
+  return h("p", { class: "mock-label" }, extra ? `${extra} · ` : "Treść: ", h("b", {}, CONTENT_LABEL));
+}
+export function t15Footer() {
+  return h("p", { class: "footer-note" }, T.T15);
+}
+
+export function listItem({ href, onclick, lead, leadClass = "", title, sub, trailing, testid }) {
+  const tag = href ? "a" : "button";
+  return h(tag, { class: "list-item", href, onclick, "data-testid": testid, type: href ? null : "button" },
+    lead ? h("span", { class: `lead ${leadClass}` }, typeof lead === "string" ? icon(lead) : lead) : null,
+    h("span", { class: "grow" }, h("span", { class: "t", style: { display: "block" } }, title), sub ? h("span", { class: "s", style: { display: "block" } }, sub) : null),
+    trailing === undefined ? h("span", { class: "chev" }, icon("chev")) : trailing);
+}
+
+/** Otwiera formularz zgłoszenia z kontekstem. */
+export function openFeedback({ type = "pomysl", scenarioId = runtime.currentScenarioId, screen = runtime.currentScreen, lockedTypes } = {}) {
+  sessionStorage.setItem("zrm-feedback-ctx", JSON.stringify({ type, scenarioId, screen, lockedTypes }));
+  go("#/zglos");
+}
+
+/** Arkusz z informacją o źródle dźwięku (T12). */
+export function soundSourceSheet() {
+  const m = openModal(
+    h("div", { class: "stack" },
+      h("h2", { class: "h2" }, "ⓘ Źródło dźwięku"),
+      h("p", {}, T.T12),
+      h("p", { class: "small muted" }, T.T12sim),
+      h("p", { class: "small muted" }, "W prototypie scenariusze nie odtwarzają jeszcze dźwięków (moduł osłuchiwania — później)."),
+      h("button", { class: "btn btn-filled btn-block", onclick: () => m.close() }, "Zamknij")),
+    { sheet: true, label: "Źródło dźwięku" });
+}
+
+export function setConsentFlag(key, val) {
+  updateState((s) => {
+    s.consents = { ...(s.consents || {}), [key]: val, [`${key}At`]: new Date().toISOString() };
+  });
+}

@@ -177,6 +177,8 @@ export function createEngine(scenario, options = {}) {
   let hadCritical = false;
   let aborted = false;
   let lastParams = collectParams(scenario.nodes[scenario.startNodeId], {});
+  let pausedAt = null; // znacznik czasu pauzy (zegar stoi)
+  let pauses = []; // { nodeId, remainingMs, reason, durationMs }
 
   function collectParams(node, previous) {
     const next = { ...previous };
@@ -197,6 +199,7 @@ export function createEngine(scenario, options = {}) {
 
   function remainingMs(at = nowFn()) {
     if (phase !== "decision") return 0;
+    if (pausedAt != null) at = pausedAt;
     const node = currentNode();
     if (!node || node.type !== "decision") return 0;
     const limitMs = node.timeLimitSec * 1000;
@@ -272,6 +275,7 @@ export function createEngine(scenario, options = {}) {
 
   function maybeTimeout(at = nowFn()) {
     if (phase !== "decision") return false;
+    if (pausedAt != null) return false;
     if (remainingMs(at) > 0) return false;
     applyChoice(timeoutOption(), { timedOut: true, at });
     return true;
@@ -311,8 +315,29 @@ export function createEngine(scenario, options = {}) {
       maxScore,
       startedAt,
       finishedAt,
+      paused: pausedAt != null,
+      pauses,
       stepIndex: history.length + (phase === "decision" ? 1 : 0),
     };
+  }
+
+  if (options.restore && options.restore.scenarioId === scenario.id && scenario.nodes[options.restore.nodeId]) {
+    const r = options.restore;
+    const at = nowFn();
+    phase = r.phase === "decision" ? "decision" : r.phase;
+    nodeId = r.nodeId;
+    startedAt = r.startedAt ?? at;
+    history = Array.isArray(r.history) ? r.history : [];
+    hadCritical = Boolean(r.hadCritical);
+    aborted = Boolean(r.aborted);
+    lastParams = r.lastParams || lastParams;
+    pauses = Array.isArray(r.pauses) ? r.pauses : [];
+    enteredAt = at - (Number(r.elapsedInNodeMs) || 0);
+    if (phase === "decision") {
+      // Wznowiona sesja startuje zatrzymana — użytkownik sam wznawia zegar.
+      pausedAt = at;
+      pauses = [...pauses, { nodeId, remainingMs: remainingMs(at), reason: "interrupted", durationMs: 0 }];
+    }
   }
 
   return {
@@ -329,7 +354,7 @@ export function createEngine(scenario, options = {}) {
 
     choose(optionId) {
       maybeTimeout();
-      if (phase !== "decision") return snapshot();
+      if (phase !== "decision" || pausedAt != null) return snapshot();
       const node = currentNode();
       const option = (node.options || []).find((o) => o.id === optionId);
       if (!option) {
@@ -357,9 +382,54 @@ export function createEngine(scenario, options = {}) {
     /** Hak testowy: wymusza natychmiastowy timeout bieżącego kroku. */
     expireTimer() {
       if (phase !== "decision") return snapshot();
+      if (pausedAt != null) this.resume();
       const at = enteredAt + currentNode().timeLimitSec * 1000;
       applyChoice(timeoutOption(), { timedOut: true, at });
       return snapshot(at);
+    },
+
+    /**
+     * Pauza: zegar stoi, ale pauza jest odnotowana w omówieniu
+     * (nie przyznaje dodatkowego czasu ani premii).
+     * @param {"user"|"timeout-screen"|"interrupted"} reason
+     */
+    pause(reason = "user") {
+      maybeTimeout();
+      if (phase !== "decision" || pausedAt != null) return snapshot();
+      const at = nowFn();
+      pausedAt = at;
+      pauses = [...pauses, { nodeId, remainingMs: remainingMs(at), reason, durationMs: 0 }];
+      return snapshot(at);
+    },
+
+    resume() {
+      if (pausedAt == null) return snapshot();
+      const at = nowFn();
+      const dur = at - pausedAt;
+      enteredAt += dur;
+      const last = pauses[pauses.length - 1];
+      if (last) last.durationMs += dur;
+      pausedAt = null;
+      return snapshot(at);
+    },
+
+    /** Stan do zapisu (wznawianie przerwanej sesji). */
+    serialize() {
+      const at = pausedAt ?? nowFn();
+      return {
+        v: 1,
+        scenarioId: scenario.id,
+        scenarioVersion: scenario.version,
+        phase,
+        nodeId,
+        elapsedInNodeMs: phase === "decision" ? Math.max(0, at - enteredAt) : 0,
+        startedAt,
+        history,
+        hadCritical,
+        aborted,
+        lastParams,
+        pauses,
+      };
     },
 
     getSnapshot() {

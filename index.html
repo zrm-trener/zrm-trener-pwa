@@ -1,35 +1,44 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="dark">
+<html lang="pl" data-mode="dark" data-accent="karetka">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#111318" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="ZRM Trener" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta
-      name="description"
-      content="Trening decyzji dla ratowników medycznych. Materiał edukacyjny, nie jest wyrobem medycznym."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="ZRM Trener — trening decyzji w karetce. Materiał edukacyjny, nie wyrób medyczny." />
     <title>ZRM Trener</title>
     <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <!-- Ikony i meta PWA: icons/head-snippet.html od Projektanta (ścieżki z prefiksem ./icons/) -->
+    <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="./icons/favicon-16.png" sizes="16x16" type="image/png">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ZRM Trener">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9f9fc">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121316">
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./icons/apple-splash-1179x2556.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./icons/apple-splash-1290x2796.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./icons/apple-splash-1170x2532.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./icons/apple-splash-750x1334.png">
+    <link rel="stylesheet" href="./css/themes.css" />
     <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="modulepreload" href="./js/core.js" />
+    <script>
+      // Motyw przed pierwszym malowaniem (bez mignięcia).
+      try {
+        var s = JSON.parse(localStorage.getItem("zrm-trener-state-v2") || "{}").settings || {};
+        var m = s.mode && s.mode !== "system" ? s.mode : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.mode = m;
+        document.documentElement.dataset.accent = s.accent || "karetka";
+      } catch (e) {}
+    </script>
   </head>
   <body>
-    <div id="app"></div>
-    <noscript>
-      <p style="padding: 16px; font-family: sans-serif">
-        ZRM Trener wymaga włączonego JavaScriptu. Materiał edukacyjny, nie jest
-        wyrobem medycznym.
-      </p>
-    </noscript>
+    <a class="skip" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');m&&m.focus()">Przejdź do treści</a>
+    <div id="app" aria-live="off"></div>
+    <noscript><p style="padding:16px;font-family:sans-serif">ZRM Trener wymaga włączonego JavaScriptu. Materiał edukacyjny, nie wyrób medyczny.</p></noscript>
     <script type="module" src="./js/app.js"></script>
   </body>
 </html>

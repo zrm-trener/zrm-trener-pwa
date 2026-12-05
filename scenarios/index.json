@@ -1,13 +1,71 @@
 {
   "scenarios": [
     {
+      "id": "als-makieta-01",
+      "title": "ALS · scenariusz-makieta 1",
+      "status": "testowy",
+      "category": "als",
+      "level": "Średni",
+      "estimatedMinutes": 3,
+      "free": true,
+      "playerRole": "kierownik zespołu S",
+      "file": "als-makieta-01.json"
+    },
+    {
+      "id": "bls-makieta-01",
+      "title": "BLS · scenariusz-makieta 1",
+      "status": "testowy",
+      "category": "bls",
+      "level": "Podstawowy",
+      "estimatedMinutes": 3,
+      "free": true,
+      "playerRole": "członek zespołu P",
+      "file": "bls-makieta-01.json"
+    },
+    {
+      "id": "urazy-makieta-01",
+      "title": "Urazy · scenariusz-makieta 1",
+      "status": "testowy",
+      "category": "urazy",
+      "level": "Średni",
+      "estimatedMinutes": 3,
+      "free": true,
+      "playerRole": "kierownik zespołu P",
+      "file": "urazy-makieta-01.json"
+    },
+    {
+      "id": "als-makieta-02",
+      "title": "ALS · scenariusz-makieta 2",
+      "status": "testowy",
+      "category": "als",
+      "level": "Zaawansowany",
+      "estimatedMinutes": 3,
+      "free": true,
+      "playerRole": "kierownik zespołu S",
+      "file": "als-makieta-02.json"
+    },
+    {
+      "id": "bls-makieta-02",
+      "title": "BLS · scenariusz-makieta 2",
+      "status": "testowy",
+      "category": "bls",
+      "level": "Średni",
+      "estimatedMinutes": 3,
+      "free": false,
+      "playerRole": "członek zespołu S",
+      "file": "bls-makieta-02.json"
+    },
+    {
       "id": "atrapa-001",
       "file": "atrapa.json",
-      "title": "Scenariusz testowy (atrapa)",
+      "title": "Scenariusz testowy silnika (atrapa)",
       "status": "testowy",
-      "area": "Test silnika",
+      "category": "bls",
       "level": "Podstawowy",
-      "estimatedMinutes": 2
+      "estimatedMinutes": 2,
+      "free": true,
+      "playerRole": "—",
+      "hidden": true
     }
   ]
 }
