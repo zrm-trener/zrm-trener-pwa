@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.4.0";
-export const APP_BUILD = "16";
+export const APP_VERSION = "0.4.1";
+export const APP_BUILD = "17";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -23,6 +23,9 @@ export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
  * PRZEŁĄCZNIK: "supabase" = prawdziwy backend (schema.sql wgrany 2026-12-05); "local" = demo bez sieci.
  */
 export const BACKEND_MODE = "supabase"; // "local" | "supabase"
+
+/** Adres powrotu z listu odzyskiwania hasła (query, nie hash — żeby nie kolidował z routerem). */
+export const ADMIN_RECOVERY_REDIRECT = "https://zrm-trener.github.io/zrm-trener-pwa/?admin-recovery=1";
 
 export const BACKEND = {
   supabaseUrl: "https://migbjjhhqwbkpqtlepre.supabase.co",

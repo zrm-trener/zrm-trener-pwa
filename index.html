@@ -52,6 +52,16 @@
         document.documentElement.dataset.mode = m;
         document.documentElement.dataset.accent = s.accent || "karetka";
       } catch (e) {}
+      // Token odzyskiwania hasła przychodzi w hashu (#access_token=…&type=recovery).
+      // Schowaj go zanim router (hash) uzna to za ścieżkę aplikacji.
+      try {
+        var q = location.search || "";
+        var h = (location.hash || "").replace(/^#/, "");
+        if (h && h.charAt(0) !== "/" && (/(?:^|&)(access_token|type=recovery)=/.test(h) || /(?:^|[?&])admin-recovery=1(?:&|$)/.test(q))) {
+          sessionStorage.setItem("zrm-trener-auth-hash", h);
+          history.replaceState(null, "", location.pathname + q + "#/admin");
+        }
+      } catch (e) {}
     </script>
   </head>
   <body>

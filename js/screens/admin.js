@@ -1,7 +1,7 @@
 /** Ukryty panel admina (#/admin). Tryb local: dane DEMO + kolejka tego urządzenia. Tryb supabase: Supabase Auth + RLS. */
 import { h, icon, snackbar } from "../ui.js";
 import { go } from "../core.js";
-import { mode, adminSession, adminLogin, adminLogout, adminLoadDashboard, adminSetStatus } from "../backend.js";
+import { mode, adminSession, adminLogin, adminLogout, adminLoadDashboard, adminSetStatus, pendingRecovery, adminRequestPasswordReset, adminUpdatePassword, recoveryError } from "../backend.js";
 import { ADMIN_LOCAL_PASSWORD_SHA256, APP_NAME } from "../config.js";
 import { FEEDBACK_TYPES } from "../legal.js";
 
@@ -17,6 +17,7 @@ function shell(children) {
 
 export async function adminScreen() {
   document.title = "Panel admina";
+  if (pendingRecovery()) return setPasswordView();
   if (!adminSession()) return loginView();
   let data;
   try {
@@ -62,6 +63,7 @@ function loginView() {
   const email = h("input", { class: "input", id: "ad-email", type: "email", autocomplete: "username", "data-testid": "ad-email" });
   const pass = h("input", { class: "input", id: "ad-pass", type: "password", autocomplete: "current-password", required: true, "data-testid": "ad-pass" });
   const err = h("p", { role: "alert", class: "small", style: { color: "var(--error)" } });
+  const info = h("p", { role: "status", class: "small muted", "data-testid": "ad-forgot-sent" });
   return shell([
     h("form", { class: "card stack", style: { maxWidth: "420px" }, onsubmit: async (e) => {
       e.preventDefault();
@@ -75,7 +77,43 @@ function loginView() {
       mode === "supabase" ? h("div", { class: "field" }, h("label", { for: "ad-email" }, "E-mail"), email) : null,
       h("div", { class: "field" }, h("label", { for: "ad-pass" }, "Hasło"), pass),
       err,
-      h("button", { class: "btn btn-filled btn-block", type: "submit", "data-testid": "ad-login" }, "Zaloguj")),
+      h("button", { class: "btn btn-filled btn-block", type: "submit", "data-testid": "ad-login" }, "Zaloguj"),
+      mode === "supabase" ? h("button", { class: "btn btn-text btn-block", type: "button", "data-testid": "ad-forgot", onclick: async () => {
+        err.textContent = "";
+        info.textContent = "";
+        const r = await adminRequestPasswordReset(email.value.trim()).catch(() => ({ ok: false, error: "Brak połączenia z serwerem." }));
+        if (r.ok) info.textContent = "Jeśli konto istnieje, wysłaliśmy wiadomość z linkiem do ustawienia hasła.";
+        else err.textContent = r.error;
+      } }, "Nie pamiętam hasła") : null,
+      info),
     h("p", { class: "xs muted" }, "Strona ukryta, nieindeksowana. Panel nie pokazuje identyfikatorów instalacji."),
+  ]);
+}
+
+function setPasswordView() {
+  const s = adminSession() || {};
+  const email = h("input", { class: "input", id: "ad-recovery-email", type: "email", value: s.email || "", readonly: true, autocomplete: "username", "data-testid": "ad-recovery-email" });
+  const pass = h("input", { class: "input", id: "new-password", name: "password", type: "password", autocomplete: "new-password", required: true, minLength: 8, "data-testid": "new-password" });
+  const err = h("p", { role: "alert", class: "small", style: { color: "var(--error)" } }, recoveryError());
+  const ok = h("p", { role: "status", class: "ok-box", "data-testid": "ad-password-saved", hidden: true }, "Hasło zapisane");
+  const save = h("button", { class: "btn btn-filled btn-block", type: "submit", "data-testid": "ad-save-password" }, "Zapisz hasło");
+  return shell([
+    h("form", { class: "card stack", style: { maxWidth: "420px" }, onsubmit: async (e) => {
+      e.preventDefault();
+      err.textContent = "";
+      ok.hidden = true;
+      if ((pass.value || "").length < 8) { err.textContent = "Hasło musi mieć co najmniej 8 znaków."; pass.focus(); return; }
+      save.disabled = true;
+      const r = await adminUpdatePassword(pass.value).catch(() => ({ ok: false, error: "Brak połączenia z serwerem." }));
+      save.disabled = false;
+      if (!r.ok) { err.textContent = r.error; return; }
+      ok.hidden = false;
+      pass.value = "";
+    } },
+      h("h2", { class: "h2" }, "Ustaw nowe hasło"),
+      h("p", { class: "small muted" }, "Wpisz nowe hasło do panelu administratora. Link z wiadomości jest jednorazowy."),
+      h("div", { class: "field" }, h("label", { for: "ad-recovery-email" }, "E-mail"), email),
+      h("div", { class: "field" }, h("label", { for: "new-password" }, "Nowe hasło"), pass),
+      err, ok, save),
   ]);
 }

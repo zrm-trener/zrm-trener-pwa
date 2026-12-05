@@ -42,6 +42,7 @@ Klikalny prototyp aplikacji treningowej dla ratowników ZRM, zbudowany według s
 - **Panel admina.**
   - Ukryta trasa `#/admin`.
   - Pokazuje uruchomienia (dziś i łącznie), unikalne urządzenia, wykres z 14 dni oraz zgłoszenia ze statusem nowe / w toku / zamknięte.
+  - Odzyskiwanie hasła: link „Nie pamiętam hasła” wysyła list z adresem powrotu `?admin-recovery=1` (poza hashem routera). Po otwarciu linku pojawia się ekran „Ustaw nowe hasło”.
 - **Celowo pominięte.**
   - „Karta po akcji” ze szkicu: Prawnik (pkt 1.5) zabrania pól karty po akcji.
   - Role instruktora i zespołu oraz rankingi: decyzja Ordynatora.

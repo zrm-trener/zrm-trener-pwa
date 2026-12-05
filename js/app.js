@@ -3,7 +3,7 @@ import { h, icon, snackbar } from "./ui.js";
 import { runtime, go } from "./core.js";
 import { getState } from "./storage.js";
 import { applyTheme } from "./theme.js";
-import { initBackend, bindConsent, flush } from "./backend.js";
+import { initBackend, bindConsent, flush, consumeAuthRedirect, pendingRecovery } from "./backend.js";
 import { humor } from "./core.js";
 import { APP_NAME } from "./config.js";
 import { initInstall } from "./screens/install.js";
@@ -170,10 +170,12 @@ function initSW() {
 
 /* ---------------- start ---------------- */
 async function boot() {
+  await consumeAuthRedirect(); // zanim router zobaczy #access_token=… z listu odzyskiwania
   applyTheme();
   bindConsent(() => Boolean(getState().consents?.stats));
   initBackend();
   initInstall(() => { if (runtime.currentScreen === "start" || runtime.currentScreen === "profil") render(); });
+  if (pendingRecovery() && !location.hash.startsWith("#/admin")) history.replaceState(null, "", location.pathname + location.search + "#/admin");
   if (!location.hash && !getState().onboarded) {
     app.replaceChildren(splash());
     await new Promise((r) => setTimeout(r, 900));

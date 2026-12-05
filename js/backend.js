@@ -9,7 +9,8 @@
  * Kolejka offline: wszystko, co ma trafić na serwer, idzie najpierw do "outbox"
  * i jest wysyłane, gdy jest sieć (online, start aplikacji, powrót do aplikacji).
  */
-import { APP_VERSION, BACKEND, BACKEND_MODE } from "./config.js";
+import { APP_VERSION, BACKEND, BACKEND_MODE, ADMIN_RECOVERY_REDIRECT } from "./config.js";
+export { ADMIN_RECOVERY_REDIRECT };
 
 const K = {
   installId: "zrm-trener-install-id",
@@ -265,6 +266,118 @@ export function adminSession() {
 }
 export function adminLogout() {
   sessionStorage.removeItem(K.adminSession);
+}
+
+
+function emailFromJwt(token) {
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return payload.email || payload.user_metadata?.email || "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Złap token odzyskiwania z hasha (albo ze schowka ustawionego w index.html przed routerem)
+ * i zamień adres na #/admin, zanim router potraktuje access_token jako ścieżkę.
+ * @returns {{ recovery: boolean, error?: string }}
+ */
+export async function consumeAuthRedirect() {
+  const stashKey = "zrm-trener-auth-hash";
+  const rawHash = sessionStorage.getItem(stashKey) || (location.hash.startsWith("#/") ? "" : location.hash.replace(/^#/, ""));
+  sessionStorage.removeItem(stashKey);
+  const params = new URLSearchParams(rawHash);
+  const search = new URLSearchParams(location.search);
+  const err = params.get("error_description") || params.get("error") || search.get("error_description") || search.get("error");
+  const access = params.get("access_token");
+  const isRecovery = params.get("type") === "recovery" || search.get("admin-recovery") === "1";
+  const clean = () => {
+    const url = new URL(location.href);
+    url.searchParams.delete("admin-recovery");
+    url.searchParams.delete("error");
+    url.searchParams.delete("error_description");
+    url.hash = "#/admin";
+    const q = url.searchParams.toString();
+    history.replaceState(null, "", url.pathname + (q ? "?" + q : "") + "#/admin");
+  };
+  if (err && isRecovery) {
+    sessionStorage.setItem("zrm-trener-recovery-error", err);
+    clean();
+    return { recovery: false, error: err };
+  }
+  if (access && isRecovery) {
+    const expiresIn = Number(params.get("expires_in") || 3600);
+    let email = emailFromJwt(access);
+    if (!email) {
+      try {
+        const r = await fetch(`${BACKEND.supabaseUrl}/auth/v1/user`, { headers: { apikey: BACKEND.supabaseAnonKey, Authorization: `Bearer ${access}` } });
+        if (r.ok) email = (await r.json()).email || "";
+      } catch { /* e-mail uzupełnimy puste pole */ }
+    }
+    sessionStorage.setItem(K.adminSession, JSON.stringify({
+      mode: "supabase",
+      token: access,
+      refresh: params.get("refresh_token") || "",
+      expiresAt: Date.now() + expiresIn * 1000,
+      recovery: true,
+      email,
+    }));
+    sessionStorage.removeItem("zrm-trener-recovery-error");
+    clean();
+    return { recovery: true };
+  }
+  if (search.get("admin-recovery") === "1") clean();
+  return { recovery: Boolean(adminSession()?.recovery) };
+}
+
+export function pendingRecovery() {
+  return Boolean(adminSession()?.recovery);
+}
+
+export function recoveryError() {
+  return sessionStorage.getItem("zrm-trener-recovery-error") || "";
+}
+
+/** Odpowiednik supabase.auth.resetPasswordForEmail(email, { redirectTo }). */
+export async function adminRequestPasswordReset(email) {
+  if (mode !== "supabase") return { ok: false, error: "Odzyskiwanie hasła jest dostępne tylko w trybie Supabase." };
+  const addr = (email || "").trim();
+  if (!addr) return { ok: false, error: "Podaj e-mail, na który wyślemy link." };
+  const url = `${BACKEND.supabaseUrl}/auth/v1/recover?redirect_to=${encodeURIComponent(ADMIN_RECOVERY_REDIRECT)}`;
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { apikey: BACKEND.supabaseAnonKey, "Content-Type": "application/json" },
+    body: JSON.stringify({ email: addr }),
+  });
+  if (!r.ok) return { ok: false, error: "Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę." };
+  return { ok: true };
+}
+
+/** Odpowiednik supabase.auth.updateUser({ password }). */
+export async function adminUpdatePassword(password) {
+  const s = adminSession();
+  if (!s?.token) return { ok: false, error: "Brak sesji odzyskiwania. Otwórz świeży link z wiadomości." };
+  const r = await fetch(`${BACKEND.supabaseUrl}/auth/v1/user`, {
+    method: "PUT",
+    headers: { apikey: BACKEND.supabaseAnonKey, Authorization: `Bearer ${s.token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ password }),
+  });
+  if (!r.ok) {
+    let msg = "Nie udało się zapisać hasła.";
+    try {
+      const j = await r.json();
+      if (j?.msg) msg = j.msg;
+      else if (j?.error_description) msg = j.error_description;
+    } catch { /* zostaw domyślny */ }
+    return { ok: false, error: msg };
+  }
+  if (s.recovery) {
+    s.recovery = false;
+    sessionStorage.setItem(K.adminSession, JSON.stringify(s));
+  }
+  sessionStorage.removeItem("zrm-trener-recovery-error");
+  return { ok: true };
 }
 
 /** @returns {Promise<{ok: boolean, error?: string}>} */
