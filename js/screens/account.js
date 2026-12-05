@@ -8,7 +8,7 @@ import { THEME_SWATCHES } from "../theme-swatches.js";
 import { applyTheme } from "../theme.js";
 import { withdrawStatsConsent, onStatsConsentGranted, submitFeedback, getInstallId, mode as backendMode, pendingFeedbackCount } from "../backend.js";
 import { canInstall, promptInstall, isStandalone } from "./install.js";
-import { docSheet } from "./onboarding.js";
+import { docSheet, policyLink } from "./onboarding.js";
 
 const ROLE_LABEL = { student: "student/ka ratownictwa", ratownik: "ratownik/czka w ZRM lub na SOR" };
 
@@ -123,7 +123,7 @@ export function prywatnoscScreen() {
       // włączenie = zgoda; najpierw pełna treść zgody (nic nie jest wstępnie zaznaczone)
       e.target.checked = false;
       const m = openModal(h("div", { class: "stack" },
-        h("h2", { class: "h2" }, STATS_CONSENT.title), h("p", { class: "small" }, STATS_CONSENT.body),
+        h("h2", { class: "h2" }, STATS_CONSENT.title), h("p", { class: "small" }, STATS_CONSENT.body, " ", STATS_CONSENT.detailsPre, policyLink(STATS_CONSENT.detailsLink), STATS_CONSENT.detailsPost),
         h("div", { class: "consent-btns" },
           h("button", { class: "btn btn-outline", "data-testid": "t7-no", onclick: () => m.close() }, STATS_CONSENT.no),
           h("button", { class: "btn btn-outline", "data-testid": "t7-yes", onclick: () => {
@@ -139,7 +139,7 @@ export function prywatnoscScreen() {
     statsSwitch.disabled = true;
     const res = await withdrawStatsConsent();
     statsSwitch.disabled = false;
-    const msg = `${STATS_CONSENT.withdrawnBase} ${res.serverDeleted ? `${STATS_CONSENT.withdrawnDeleted}.` : STATS_CONSENT.withdrawnAskEmail}`;
+    const msg = `${STATS_CONSENT.withdrawnBase.replace(/^Zgoda wycofana\.\s*/, "")} ${res.serverDeleted ? `${STATS_CONSENT.withdrawnDeleted}.` : STATS_CONSENT.withdrawnAskEmail}`;
     const m = openModal(h("div", { class: "stack" }, h("h2", { class: "h2" }, "Zgoda wycofana"), h("p", { "data-testid": "withdraw-msg" }, msg),
       h("button", { class: "btn btn-filled btn-block", onclick: () => m.close() }, "OK")), { label: "Zgoda wycofana" });
   } });
@@ -148,7 +148,7 @@ export function prywatnoscScreen() {
     h("div", { class: "card row" }, icon("wifiOff"), h("p", { class: "small" }, "Twoje wyniki są tylko na tym telefonie. Nie wysyłamy ich nigdzie bez Twojej zgody.")),
     h("p", { class: "section-title" }, "Zgody (możesz wycofać)"),
     h("div", { class: "list" },
-      h("div", { class: "switch-row" }, h("label", { class: "grow", for: "sw-mkt" }, h("b", { style: { display: "block" } }, "Informacje handlowe"), h("span", { class: "small muted" }, "e-mail i powiadomienia (T6)")), mkt),
+      h("div", { class: "switch-row" }, h("label", { class: "grow", for: "sw-mkt" }, h("b", { style: { display: "block" } }, "Informacje handlowe"), h("span", { class: "small muted" }, "e-mail i powiadomienia")), mkt),
       h("div", { class: "switch-row" }, h("label", { class: "grow", for: "sw-stats" }, h("b", { style: { display: "block" } }, STATS_CONSENT.settingsLabel), h("span", { class: "small muted" }, STATS_CONSENT.settingsDesc)), statsSwitch)),
     getInstallId() ? h("p", { class: "xs muted" }, `Identyfikator instalacji na tym urządzeniu: ${getInstallId().slice(0, 8)}… (usuwany po wycofaniu zgody)`) : h("p", { class: "xs muted", "data-testid": "no-id" }, "Na tym urządzeniu nie ma identyfikatora instalacji."),
     h("p", { class: "section-title" }, "Dokumenty i dane"),
@@ -249,7 +249,7 @@ export function kontaktScreen() {
       h("div", { class: "kv" }, h("dt", {}, "Administrator danych"), h("dd", {}, P.admin)),
       h("div", { class: "kv" }, h("dt", {}, "Reklamacje"), h("dd", {}, P.email))),
     h("button", { class: "btn btn-filled btn-block", onclick: () => openFeedback({ type: "pomysl", screen: "kontakt", scenarioId: null }) }, icon("flag"), "Zgłoś pomysł lub błąd"),
-    h("p", { class: "xs muted" }, "Dane kontaktowe uzupełni Halinka przed publicznym startem."),
+    h("p", { class: "xs muted" }, "Dane kontaktowe zostaną uzupełnione przed publicznym startem."),
   ], { backTo: "#/profil" });
 }
 
@@ -257,7 +257,7 @@ export function kontaktScreen() {
 export function offlineScreen() {
   const pending = pendingFeedbackCount();
   return subScreen("offline", "", [
-    h("div", { class: "big-circle", style: { background: "var(--secondary-container)", color: "var(--on-secondary-container)" } }, icon("wifiOff")),
+    h("div", { class: "big-circle", style: { background: "var(--secondary-container)", color: "var(--on-secondary-container)" } }, icon(navigator.onLine ? "wifi" : "wifiOff")),
     h("h1", { class: "h1", style: { textAlign: "center" } }, navigator.onLine ? "Jesteś online" : "Jesteś offline"),
     h("p", { style: { textAlign: "center" } }, "Nic się nie zmienia: scenariusze, quizy, powtórki, wiedza i statystyki działają bez internetu."),
     h("p", { class: "small muted", style: { textAlign: "center" } }, humor("offline")),
@@ -276,7 +276,7 @@ export function zglosScreen() {
   const types = FEEDBACK_TYPES.filter((t) => t.id !== "watpliwosc" || isDoubt);
   const chips = types.map((t) => h("button", { class: "chip", type: "button", "aria-pressed": String(t.id === type), "data-testid": `fb-type-${t.id}`, onclick: () => { type = t.id; chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.id === type))); }, "data-id": t.id }, t.label));
   const title = h("input", { class: "input", id: "fb-title", maxlength: "120", required: true, "data-testid": "fb-title", placeholder: "Krótki tytuł" });
-  const desc = h("textarea", { class: "input", id: "fb-desc", maxlength: "4000", required: true, "data-testid": "fb-desc", "aria-describedby": "fb-warn fb-t13", placeholder: isDoubt ? "Opisz, co budzi wątpliwość i na jakim źródle się opierasz…" : "Opisz pomysł albo błąd…" });
+  const desc = h("textarea", { class: "input", id: "fb-desc", maxlength: "4000", required: true, "data-testid": "fb-desc", "aria-describedby": "fb-warn", placeholder: isDoubt ? "Opisz, co budzi wątpliwość i na jakim źródle się opierasz…" : "Opisz pomysł albo błąd…" });
   const contact = h("input", { class: "input", id: "fb-contact", maxlength: "200", autocomplete: "email", "data-testid": "fb-contact", "aria-describedby": "fb-contact-note", placeholder: "e-mail lub telefon (opcjonalnie)" });
   const err = h("p", { class: "small", role: "alert", style: { color: "var(--error)" } });
   const meta = { app: APP_VERSION, screen: ctx.screen || "—", scenario: ctx.scenarioId || "—" };
@@ -300,13 +300,12 @@ export function zglosScreen() {
     h("p", { style: { fontWeight: 800 } }, "Rodzaj zgłoszenia"),
     h("div", { class: "chips", role: "group", "aria-label": "Rodzaj zgłoszenia" }, chips),
     h("div", { class: "field" }, h("label", { for: "fb-title" }, "Tytuł"), title),
-    h("div", { class: "warn-box", id: "fb-warn" }, icon("warn"), h("span", {}, FEEDBACK_TEXTS.aboveDescription)),
-    h("p", { class: "small muted", id: "fb-t13" }, T.T13),
+    h("div", { class: "warn-box", id: "fb-warn" }, icon("warn"), h("span", {}, h("b", {}, FEEDBACK_TEXTS.aboveDescription + "."), " ", T.T13)),
     h("div", { class: "field" }, h("label", { for: "fb-desc" }, "Opis"), desc),
-    h("div", { class: "field" }, h("label", { for: "fb-contact" }, "Kontakt (opcjonalnie)"), contact, h("p", { class: "xs muted", id: "fb-contact-note" }, FEEDBACK_TEXTS.contactNote)),
+    h("div", { class: "field" }, h("label", { for: "fb-contact" }, "Kontakt (opcjonalnie)"), contact, h("p", { class: "xs muted", id: "fb-contact-note" }, FEEDBACK_TEXTS.contactNote, " ", FEEDBACK_TEXTS.contactMore, policyLink(FEEDBACK_TEXTS.contactMoreLink), ".")),
     h("div", { class: "info-box", "data-testid": "fb-meta" }, icon("info"), h("span", { class: "xs" }, `Dołączymy automatycznie: wersja aplikacji ${meta.app} · ekran: ${meta.screen} · scenariusz: ${meta.scenario}. Bez identyfikatora instalacji.`)),
     err,
     h("p", { class: "xs muted" }, navigator.onLine ? "Bez internetu zapiszemy zgłoszenie i wyślemy je później." : "Jesteś offline — zgłoszenie zapiszemy i wyślemy później."),
-    sendBtn);
+    h("div", { class: "actionbar" }, sendBtn));
   return subScreen("zglos", isDoubt ? "Zgłoś wątpliwość" : "Zgłoś pomysł lub błąd", [form], { backTo: "#/profil", onBack: () => (history.length > 1 ? history.back() : go("#/profil")) });
 }

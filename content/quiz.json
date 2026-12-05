@@ -5,20 +5,20 @@
       "id": "q-1",
       "category": "bls",
       "kind": "tf",
-      "prompt": "[Pytanie-makieta 1 — treść dostarczy Doktor House]",
+      "prompt": "[Pytanie 1 — treść po recenzji klinicznej]",
       "options": [
         "Prawda",
         "Fałsz"
       ],
       "correct": 1,
-      "explanation": "[Wyjaśnienie 1–2 zdania — Doktor House] (makieta, niezatwierdzona klinicznie)",
+      "explanation": "[Wyjaśnienie — treść po recenzji klinicznej]",
       "source": "[Karta / ERC 2025 / Dz.U. 2025 poz. 576, Lp. x]"
     },
     {
       "id": "q-2",
       "category": "urazy",
       "kind": "single",
-      "prompt": "[Pytanie-makieta 2 — treść dostarczy Doktor House]",
+      "prompt": "[Pytanie 2 — treść po recenzji klinicznej]",
       "options": [
         "Odpowiedź A — [po recenzji]",
         "Odpowiedź B — [po recenzji]",
@@ -26,14 +26,14 @@
         "Odpowiedź D — [po recenzji]"
       ],
       "correct": 2,
-      "explanation": "[Wyjaśnienie 1–2 zdania — Doktor House] (makieta, niezatwierdzona klinicznie)",
+      "explanation": "[Wyjaśnienie — treść po recenzji klinicznej]",
       "source": "[Karta / ERC 2025 / Dz.U. 2025 poz. 576, Lp. x]"
     },
     {
       "id": "q-3",
       "category": "torba",
       "kind": "single",
-      "prompt": "[Pytanie-makieta 3 — treść dostarczy Doktor House]",
+      "prompt": "[Pytanie 3 — treść po recenzji klinicznej]",
       "options": [
         "Odpowiedź A — [po recenzji]",
         "Odpowiedź B — [po recenzji]",
@@ -41,27 +41,27 @@
         "Odpowiedź D — [po recenzji]"
       ],
       "correct": 3,
-      "explanation": "[Wyjaśnienie 1–2 zdania — Doktor House] (makieta, niezatwierdzona klinicznie)",
+      "explanation": "[Wyjaśnienie — treść po recenzji klinicznej]",
       "source": "[Karta / ERC 2025 / Dz.U. 2025 poz. 576, Lp. x]"
     },
     {
       "id": "q-4",
       "category": "pulapki",
       "kind": "tf",
-      "prompt": "[Pytanie-makieta 4 — treść dostarczy Doktor House]",
+      "prompt": "[Pytanie 4 — treść po recenzji klinicznej]",
       "options": [
         "Prawda",
         "Fałsz"
       ],
       "correct": 0,
-      "explanation": "[Wyjaśnienie 1–2 zdania — Doktor House] (makieta, niezatwierdzona klinicznie)",
+      "explanation": "[Wyjaśnienie — treść po recenzji klinicznej]",
       "source": "[Karta / ERC 2025 / Dz.U. 2025 poz. 576, Lp. x]"
     },
     {
       "id": "q-5",
       "category": "als",
       "kind": "single",
-      "prompt": "[Pytanie-makieta 5 — treść dostarczy Doktor House]",
+      "prompt": "[Pytanie 5 — treść po recenzji klinicznej]",
       "options": [
         "Odpowiedź A — [po recenzji]",
         "Odpowiedź B — [po recenzji]",
@@ -69,14 +69,14 @@
         "Odpowiedź D — [po recenzji]"
       ],
       "correct": 1,
-      "explanation": "[Wyjaśnienie 1–2 zdania — Doktor House] (makieta, niezatwierdzona klinicznie)",
+      "explanation": "[Wyjaśnienie — treść po recenzji klinicznej]",
       "source": "[Karta / ERC 2025 / Dz.U. 2025 poz. 576, Lp. x]"
     },
     {
       "id": "q-6",
       "category": "bls",
       "kind": "single",
-      "prompt": "[Pytanie-makieta 6 — treść dostarczy Doktor House]",
+      "prompt": "[Pytanie 6 — treść po recenzji klinicznej]",
       "options": [
         "Odpowiedź A — [po recenzji]",
         "Odpowiedź B — [po recenzji]",
@@ -84,27 +84,27 @@
         "Odpowiedź D — [po recenzji]"
       ],
       "correct": 2,
-      "explanation": "[Wyjaśnienie 1–2 zdania — Doktor House] (makieta, niezatwierdzona klinicznie)",
+      "explanation": "[Wyjaśnienie — treść po recenzji klinicznej]",
       "source": "[Karta / ERC 2025 / Dz.U. 2025 poz. 576, Lp. x]"
     },
     {
       "id": "q-7",
       "category": "urazy",
       "kind": "tf",
-      "prompt": "[Pytanie-makieta 7 — treść dostarczy Doktor House]",
+      "prompt": "[Pytanie 7 — treść po recenzji klinicznej]",
       "options": [
         "Prawda",
         "Fałsz"
       ],
       "correct": 1,
-      "explanation": "[Wyjaśnienie 1–2 zdania — Doktor House] (makieta, niezatwierdzona klinicznie)",
+      "explanation": "[Wyjaśnienie — treść po recenzji klinicznej]",
       "source": "[Karta / ERC 2025 / Dz.U. 2025 poz. 576, Lp. x]"
     },
     {
       "id": "q-8",
       "category": "torba",
       "kind": "single",
-      "prompt": "[Pytanie-makieta 8 — treść dostarczy Doktor House]",
+      "prompt": "[Pytanie 8 — treść po recenzji klinicznej]",
       "options": [
         "Odpowiedź A — [po recenzji]",
         "Odpowiedź B — [po recenzji]",
@@ -112,7 +112,7 @@
         "Odpowiedź D — [po recenzji]"
       ],
       "correct": 0,
-      "explanation": "[Wyjaśnienie 1–2 zdania — Doktor House] (makieta, niezatwierdzona klinicznie)",
+      "explanation": "[Wyjaśnienie — treść po recenzji klinicznej]",
       "source": "[Karta / ERC 2025 / Dz.U. 2025 poz. 576, Lp. x]"
     }
   ]

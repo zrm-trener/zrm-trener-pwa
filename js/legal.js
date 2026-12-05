@@ -37,7 +37,10 @@ export const T = {
 /** Zgoda na statystyki użycia (T7) — tekst ostateczny do prototypu od Prawnika. */
 export const STATS_CONSENT = {
   title: `Pomóż nam ulepszać ${N}`,
-  body: `Za Twoją zgodą aplikacja zapisze na tym urządzeniu losowy identyfikator instalacji i będzie wysyłać nam liczbę uruchomień powiązaną z tym identyfikatorem. Nie zbieramy imienia, e-maila, lokalizacji ani Twoich odpowiedzi w scenariuszach. Dane są przechowywane na serwerach Supabase w regionie UE (Frankfurt) i służą tylko do sprawdzania, jak często używana jest aplikacja. Zgoda jest dobrowolna: bez niej aplikacja działa tak samo. Możesz ją wycofać w każdej chwili w Ustawieniach. Szczegóły znajdziesz w Polityce prywatności ${P.link}.`,
+  body: `Za Twoją zgodą aplikacja zapisze na tym urządzeniu losowy identyfikator instalacji i będzie wysyłać nam liczbę uruchomień powiązaną z tym identyfikatorem. Nie zbieramy imienia, e-maila, lokalizacji ani Twoich odpowiedzi w scenariuszach. Dane są przechowywane na serwerach Supabase w regionie UE (Frankfurt) i służą tylko do sprawdzania, jak często używana jest aplikacja. Zgoda jest dobrowolna: bez niej aplikacja działa tak samo. Możesz ją wycofać w każdej chwili w Ustawieniach.`,
+  detailsPre: "Szczegóły znajdziesz w ",
+  detailsLink: "Polityce prywatności",
+  detailsPost: ".",
   yes: "Zgadzam się",
   no: "Nie, dziękuję",
   settingsLabel: "Statystyki użycia",
@@ -50,7 +53,10 @@ export const STATS_CONSENT = {
 /** Formularz zgłoszeń — teksty od Prawnika. */
 export const FEEDBACK_TEXTS = {
   aboveDescription: "Nie wpisuj danych pacjentów ani innych osób",
-  contactNote: `Podaj e-mail lub telefon tylko wtedy, gdy chcesz, żebyśmy odpowiedzieli na zgłoszenie. Użyjemy go wyłącznie do kontaktu w tej sprawie, na podstawie Twojej zgody wyrażonej przez podanie danych (art. 6 ust. 1 lit. a RODO). Dane są przechowywane w Supabase (UE, Frankfurt) i usuwamy je najpóźniej 12 miesięcy po zamknięciu zgłoszenia. Możesz w każdej chwili cofnąć zgodę i zażądać usunięcia danych: ${P.email}. Administrator: ${P.admin}. Więcej w Polityce prywatności ${P.link}.`,
+  contactNote: `Podaj e-mail lub telefon tylko wtedy, gdy chcesz, żebyśmy odpowiedzieli na zgłoszenie. Użyjemy go wyłącznie do kontaktu w tej sprawie, na podstawie Twojej zgody wyrażonej przez podanie danych (art. 6 ust. 1 lit. a RODO). Dane są przechowywane w Supabase (UE, Frankfurt) i usuwamy je najpóźniej 12 miesięcy po zamknięciu zgłoszenia. Możesz w każdej chwili cofnąć zgodę i zażądać usunięcia danych: ${P.email}. Administrator: ${P.admin}.`,
+  contactMore: "Więcej w ",
+  contactMoreLink: "Polityce prywatności",
+  contactMore: "Więcej w Polityce prywatności",
 };
 
 /** Typy zgłoszeń — wartości zapisywane w kolumnie feedback.type. */

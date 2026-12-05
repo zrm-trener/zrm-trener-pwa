@@ -83,8 +83,8 @@ export function reviewsScreen() {
   const total = r.length * REVIEW_TARGET;
   return subScreen("powtorki", "Powtórki", [
     h("section", { class: "card row" },
-      h("div", { class: "donut", style: { "--p": Math.round((mastered / total) * 100) } }, h("span", { class: "tnum" }, `${mastered}/${total}`)),
-      h("div", {}, h("b", { class: "h2" }, `Na dziś: ${r.length}`), h("p", { class: "small muted" }, `Powtórki, zanim wiedza się zatrze. Ok. ${Math.max(1, Math.ceil(r.length * 0.7))} min.`))),
+      h("div", { class: "donut", role: "img", "aria-label": `Opanowane ${mastered} z ${total} odpowiedzi`, style: { "--p": Math.round((mastered / total) * 100) } }, h("span", { class: "tnum" }, `${mastered}/${total}`)),
+      h("div", {}, h("b", { class: "h2" }, `Na dziś: ${r.length}`), h("p", { class: "small muted" }, `Powtórki, zanim wiedza się zatrze. Ok. ${Math.max(1, Math.ceil(r.length * 0.7))} min.`), h("p", { class: "xs muted" }, `Opanowane odpowiedzi: ${mastered} z ${total} (${REVIEW_TARGET} poprawne z rzędu na pytanie)`))),
     h("p", { class: "small" }, "Pytanie wraca, aż odpowiesz dobrze ", h("b", {}, "2 razy z rzędu"), "."),
     h("div", { class: "list" }, r.map((x) => h("div", { class: "list-item", style: { cursor: "default" } },
       ["als", "bls", "urazy"].includes(x.category) ? catChip(x.category) : h("span", { class: "chip", style: { cursor: "default" } }, CAT_LABEL[x.category] || "Fiszka"),

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "title": "BLS · scenariusz-makieta 2",
   "status": "testowy",
-  "banner": "Scenariusz-makieta: makieta, niezatwierdzona klinicznie",
+  "banner": "Scenariusz-makieta: niezatwierdzona klinicznie",
   "category": "bls",
   "playerRole": "członek zespołu S",
   "team": "S (specjalistyczny)",
@@ -12,11 +12,11 @@
   "estimatedMinutes": 3,
   "free": false,
   "contentUpdated": "2026-12-05",
-  "disclaimer": "Treść kliniczna tego scenariusza jest placeholderem. Scenariusze dostarcza wyłącznie Doktor House po recenzji.",
+  "disclaimer": "Treść kliniczna tego scenariusza jest placeholderem do czasu recenzji klinicznej.",
   "startNodeId": "krok-1",
   "dispatch": {
     "title": "Wezwanie",
-    "text": "[Tekst wezwania — dostarczy Doktor House po recenzji klinicznej. makieta, niezatwierdzona klinicznie.]"
+    "text": "[Treść wezwania — po recenzji klinicznej]"
   },
   "credibility": {
     "cardVersion": "0.1",
@@ -92,7 +92,7 @@
       "id": "krok-1",
       "type": "decision",
       "stepTitle": "Krok 1 · [nazwa kroku]",
-      "description": "[Pytanie kroku 1 — makieta, niezatwierdzona klinicznie]",
+      "description": "[Pytanie kroku 1 — po recenzji klinicznej]",
       "timeLimitSec": 20,
       "timeoutNext": "krok-2",
       "timeout": {
@@ -100,7 +100,7 @@
         "points": 0,
         "criticalLabel": "[nazwa błędu krytycznego — po recenzji]",
         "consequence": "[Zmiana stanu pacjenta zgodnie z przebiegiem — po recenzji]",
-        "explanation": "[Wyjaśnienie skutku braku decyzji — Doktor House] (makieta, niezatwierdzona klinicznie)",
+        "explanation": "[Wyjaśnienie skutku braku decyzji — treść po recenzji klinicznej]",
         "source": "[ERC 2025, rozdz. x]"
       },
       "params": {
@@ -135,7 +135,7 @@
           "critical": false,
           "points": 20,
           "timeBonusMax": 10,
-          "explanation": "[Uzasadnienie opcji A w 1–2 zdaniach — dostarczy Doktor House po recenzji] (makieta, niezatwierdzona klinicznie)",
+          "explanation": "[Uzasadnienie opcji A — treść po recenzji klinicznej]",
           "source": "[ERC 2025, rozdz. x] · [Dz.U. 2025 poz. 576, Lp. x]"
         },
         {
@@ -146,7 +146,7 @@
           "critical": true,
           "points": 0,
           "timeBonusMax": 0,
-          "explanation": "[Uzasadnienie opcji B w 1–2 zdaniach — dostarczy Doktor House po recenzji] (makieta, niezatwierdzona klinicznie)",
+          "explanation": "[Uzasadnienie opcji B — treść po recenzji klinicznej]",
           "source": "[ERC 2025, rozdz. x] · [Dz.U. 2025 poz. 576, Lp. x]"
         },
         {
@@ -157,7 +157,7 @@
           "critical": false,
           "points": 0,
           "timeBonusMax": 0,
-          "explanation": "[Uzasadnienie opcji C w 1–2 zdaniach — dostarczy Doktor House po recenzji] (makieta, niezatwierdzona klinicznie)",
+          "explanation": "[Uzasadnienie opcji C — treść po recenzji klinicznej]",
           "source": "[ERC 2025, rozdz. x] · [Dz.U. 2025 poz. 576, Lp. x]"
         },
         {
@@ -168,7 +168,7 @@
           "critical": false,
           "points": 0,
           "timeBonusMax": 0,
-          "explanation": "[Uzasadnienie opcji D w 1–2 zdaniach — dostarczy Doktor House po recenzji] (makieta, niezatwierdzona klinicznie)",
+          "explanation": "[Uzasadnienie opcji D — treść po recenzji klinicznej]",
           "source": "[ERC 2025, rozdz. x] · [Dz.U. 2025 poz. 576, Lp. x]"
         }
       ]
@@ -177,7 +177,7 @@
       "id": "krok-2",
       "type": "decision",
       "stepTitle": "Krok 2 · [nazwa kroku]",
-      "description": "[Pytanie kroku 2 — makieta, niezatwierdzona klinicznie]",
+      "description": "[Pytanie kroku 2 — po recenzji klinicznej]",
       "timeLimitSec": 15,
       "timeoutNext": "krok-3",
       "timeout": {
@@ -185,7 +185,7 @@
         "points": 0,
         "criticalLabel": "",
         "consequence": "[Zmiana stanu pacjenta zgodnie z przebiegiem — po recenzji]",
-        "explanation": "[Wyjaśnienie skutku braku decyzji — Doktor House] (makieta, niezatwierdzona klinicznie)",
+        "explanation": "[Wyjaśnienie skutku braku decyzji — treść po recenzji klinicznej]",
         "source": "[ERC 2025, rozdz. x]"
       },
       "params": {
@@ -220,7 +220,7 @@
           "critical": false,
           "points": 0,
           "timeBonusMax": 0,
-          "explanation": "[Uzasadnienie opcji A w 1–2 zdaniach — dostarczy Doktor House po recenzji] (makieta, niezatwierdzona klinicznie)",
+          "explanation": "[Uzasadnienie opcji A — treść po recenzji klinicznej]",
           "source": "[ERC 2025, rozdz. x] · [Dz.U. 2025 poz. 576, Lp. x]"
         },
         {
@@ -231,7 +231,7 @@
           "critical": false,
           "points": 20,
           "timeBonusMax": 10,
-          "explanation": "[Uzasadnienie opcji B w 1–2 zdaniach — dostarczy Doktor House po recenzji] (makieta, niezatwierdzona klinicznie)",
+          "explanation": "[Uzasadnienie opcji B — treść po recenzji klinicznej]",
           "source": "[ERC 2025, rozdz. x] · [Dz.U. 2025 poz. 576, Lp. x]"
         },
         {
@@ -242,7 +242,7 @@
           "critical": true,
           "points": 0,
           "timeBonusMax": 0,
-          "explanation": "[Uzasadnienie opcji C w 1–2 zdaniach — dostarczy Doktor House po recenzji] (makieta, niezatwierdzona klinicznie)",
+          "explanation": "[Uzasadnienie opcji C — treść po recenzji klinicznej]",
           "source": "[ERC 2025, rozdz. x] · [Dz.U. 2025 poz. 576, Lp. x]"
         },
         {
@@ -253,7 +253,7 @@
           "critical": false,
           "points": 0,
           "timeBonusMax": 0,
-          "explanation": "[Uzasadnienie opcji D w 1–2 zdaniach — dostarczy Doktor House po recenzji] (makieta, niezatwierdzona klinicznie)",
+          "explanation": "[Uzasadnienie opcji D — treść po recenzji klinicznej]",
           "source": "[ERC 2025, rozdz. x] · [Dz.U. 2025 poz. 576, Lp. x]"
         }
       ]
@@ -262,7 +262,7 @@
       "id": "krok-3",
       "type": "decision",
       "stepTitle": "Krok 3 · [nazwa kroku]",
-      "description": "[Pytanie kroku 3 — makieta, niezatwierdzona klinicznie]",
+      "description": "[Pytanie kroku 3 — po recenzji klinicznej]",
       "timeLimitSec": 20,
       "timeoutNext": "koniec",
       "timeout": {
@@ -270,7 +270,7 @@
         "points": 0,
         "criticalLabel": "",
         "consequence": "[Zmiana stanu pacjenta zgodnie z przebiegiem — po recenzji]",
-        "explanation": "[Wyjaśnienie skutku braku decyzji — Doktor House] (makieta, niezatwierdzona klinicznie)",
+        "explanation": "[Wyjaśnienie skutku braku decyzji — treść po recenzji klinicznej]",
         "source": "[ERC 2025, rozdz. x]"
       },
       "params": {
@@ -305,7 +305,7 @@
           "critical": true,
           "points": 0,
           "timeBonusMax": 0,
-          "explanation": "[Uzasadnienie opcji A w 1–2 zdaniach — dostarczy Doktor House po recenzji] (makieta, niezatwierdzona klinicznie)",
+          "explanation": "[Uzasadnienie opcji A — treść po recenzji klinicznej]",
           "source": "[ERC 2025, rozdz. x] · [Dz.U. 2025 poz. 576, Lp. x]"
         },
         {
@@ -316,7 +316,7 @@
           "critical": false,
           "points": 0,
           "timeBonusMax": 0,
-          "explanation": "[Uzasadnienie opcji B w 1–2 zdaniach — dostarczy Doktor House po recenzji] (makieta, niezatwierdzona klinicznie)",
+          "explanation": "[Uzasadnienie opcji B — treść po recenzji klinicznej]",
           "source": "[ERC 2025, rozdz. x] · [Dz.U. 2025 poz. 576, Lp. x]"
         },
         {
@@ -327,7 +327,7 @@
           "critical": false,
           "points": 0,
           "timeBonusMax": 0,
-          "explanation": "[Uzasadnienie opcji C w 1–2 zdaniach — dostarczy Doktor House po recenzji] (makieta, niezatwierdzona klinicznie)",
+          "explanation": "[Uzasadnienie opcji C — treść po recenzji klinicznej]",
           "source": "[ERC 2025, rozdz. x] · [Dz.U. 2025 poz. 576, Lp. x]"
         },
         {
@@ -338,7 +338,7 @@
           "critical": false,
           "points": 20,
           "timeBonusMax": 10,
-          "explanation": "[Uzasadnienie opcji D w 1–2 zdaniach — dostarczy Doktor House po recenzji] (makieta, niezatwierdzona klinicznie)",
+          "explanation": "[Uzasadnienie opcji D — treść po recenzji klinicznej]",
           "source": "[ERC 2025, rozdz. x] · [Dz.U. 2025 poz. 576, Lp. x]"
         }
       ]
@@ -346,7 +346,7 @@
     "koniec": {
       "id": "koniec",
       "type": "end",
-      "description": "[Tekst zamykający scenariusz — makieta, niezatwierdzona klinicznie]"
+      "description": "[Tekst zamykający scenariusz — po recenzji klinicznej]"
     }
   }
 }

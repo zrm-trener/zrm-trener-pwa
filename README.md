@@ -89,66 +89,58 @@ Nie ma kroku budowania: to czyste moduły ES. Do lokalnego testu wystarczy dowol
 Jedna flaga w `js/config.js`:
 
 ```js
-export const BACKEND_MODE = "local"; // "local" | "supabase"
+export const BACKEND_MODE = "supabase"; // "local" | "supabase"
 ```
 
-- **`local`** (domyślny). Nic nie wychodzi z urządzenia, a „serwer” jest symulowany w localStorage. Panel admina pokazuje **dane DEMO** (z wyraźną etykietą) plus prawdziwe zdarzenia z tego urządzenia. Hasło demo jest przechowywane wyłącznie jako skrót SHA-256 (`ADMIN_LOCAL_PASSWORD_SHA256`) i nie ma go w repo.
-- **`supabase`**. Wywołania REST bez SDK:
+- **`supabase`** (**obecnie włączony**, od v0.3.0). Wywołania REST bez SDK:
   - zapisy przez PostgREST (`Prefer: return=minimal`);
   - logowanie admina przez Supabase Auth (e-mail + hasło);
-  - odczyt przez widoki `admin_stats_daily` i `admin_stats_totals`.
+  - odczyt przez widoki `admin_stats_daily` i `admin_stats_totals`;
+  - wycofanie zgody T7 przez RPC `delete_my_stats`.
+- **`local`**. Nic nie wychodzi z urządzenia, a „serwer” jest symulowany w localStorage. Panel admina pokazuje **dane DEMO** (z etykietą) plus zdarzenia z tego urządzenia. Hasło demo jest przechowywane wyłącznie jako skrót SHA-256 (`ADMIN_LOCAL_PASSWORD_SHA256`). Testy E2E (`testy/run-prototyp.mjs`) wymuszają ten tryb przez podmianę `config.js`.
 
-W `config.js` są już adres projektu (`https://migbjjhhqwbkpqtlepre.supabase.co`, Frankfurt) i **publiczny klucz anon**. Jest publiczny z natury, a bezpieczeństwo zapewnia RLS. **Klucz service_role nigdy nie trafia do repo ani do klienta.**
+Projekt: `https://migbjjhhqwbkpqtlepre.supabase.co` (Frankfurt, plan Free). W `config.js` są adres projektu i **publiczny klucz anon**. Jest publiczny z natury, a bezpieczeństwo zapewnia RLS. **Klucz service_role i inne sekrety nigdy nie trafiają do repo ani do klienta.**
 
-### Podłączenie (Etap 2)
+### Stan wdrożenia (Etap 2, 2026-12-05)
 
-1. Supabase → SQL Editor: wklej i uruchom całe `supabase/schema.sql`. Skrypt jest idempotentny i:
-   - tworzy tabele `admins`, `installs`, `launches` i `feedback`;
-   - **jawnie włącza (i wymusza) RLS na każdej tabeli**;
-   - nadaje jawne `GRANT` dla `anon` i `authenticated`;
-   - tworzy RPC `delete_my_stats(p_install_id)` i widoki agregatów (`security_invoker`).
-2. Uprawnienia:
-   - `anon`: tylko INSERT oraz RPC usuwające wyłącznie rekordy podanego install_id;
-   - odczyt i zmiana statusu: tylko zalogowany admin, którego `user_id` jest w `public.admins`.
-3. Pierwszy admin:
-   - Authentication → Users → **Add user** (e-mail + silne hasło, „Auto confirm user”).
-   - Następnie w SQL Editor:
-     ```sql
-     insert into public.admins (user_id)
-     select id from auth.users where email = 'ADRES@ADMINA' on conflict do nothing;
-     ```
-   - Authentication → Providers: zostaw tylko Email. Rozważ wyłączenie „Allow new users to sign up”; aplikacja nie potrzebuje rejestracji.
-4. W `js/config.js` ustaw `BACKEND_MODE = "supabase"`, podbij wersję i wdroż.
-5. Sprawdź: uruchomienie z zgodą T7 → wiersz w `launches`; zgłoszenie → wiersz w `feedback`; panel `#/admin` → logowanie e-mailem admina.
-6. Retencja: w `schema.sql` jest gotowe zadanie `pg_cron`, które czyści kontakt 12 miesięcy po zamknięciu zgłoszenia. Wymaga potwierdzenia.
+| Element | Stan |
+|---|---|
+| `supabase/schema.sql` | wgrany; RLS włączony i wymuszony na `admins`, `installs`, `launches`, `feedback`; jawne GRANT |
+| Administrator | użytkownik Supabase Auth `zrm.trener@gmail.com` (e-mail potwierdzony), wpis w `public.admins`; hasło poza repo |
+| Rejestracja nowych użytkowników | wyłączona (`disable_signup = true`) |
+| Edge Function `notify-feedback` | **wdrożona** (`--no-verify-jwt`), uwierzytelnia nagłówek `x-webhook-secret` |
+| Webhook INSERT → funkcja | trigger `zrm_notify_feedback` (`supabase/webhook-notify-feedback.sql`, `pg_net`); sekret w Supabase Vault, niedostępny dla `anon` |
+| Poczta | Resend, nadawca `onboarding@resend.dev`, odbiorca `zrm.trener@gmail.com` (konto bez własnej domeny; patrz niżej) |
+| Retencja 12 miesięcy | **WYŁĄCZONA** do potwierdzenia przez Michała (patrz niżej) |
 
-### Powiadomienia e-mail o zgłoszeniach (Edge Function `notify-feedback`)
+**Ograniczenie poczty.** Bez zweryfikowanej domeny Resend wysyła tylko na adres właściciela konta (`zrm.trener@gmail.com`). Gdy pojawi się domena: zweryfikuj ją w Resend (SPF/DKIM), zmień sekret `MAIL_FROM` i, jeśli potrzeba, `MAIL_TO`.
 
-Kod jest w `supabase/functions/notify-feedback/index.ts`. **Funkcja nie jest wdrożona.**
+**Retencja.** W `schema.sql` jest tylko zakomentowane zadanie `pg_cron`, które czyści kontakt 12 miesięcy po zamknięciu zgłoszenia. Rozszerzenie `pg_cron` nie jest włączone i nic nie jest zaplanowane. Włączenie wymaga zgody Michała: odkomentować `cron.schedule(...)` po `create extension pg_cron`.
 
-Po każdym INSERT do `feedback` wysyła e-mail na `zrm.trener@gmail.com`:
+### Powtórzenie wdrożenia od zera (np. nowy projekt)
+
+1. SQL Editor (albo Management API `POST /v1/projects/<ref>/database/query`): wykonaj `supabase/schema.sql`, potem `supabase/webhook-notify-feedback.sql`.
+2. Authentication → Users → **Add user** (e-mail + silne hasło, „Auto confirm”), potem:
+   ```sql
+   insert into public.admins (user_id) select id from auth.users where email = 'ADRES@ADMINA' on conflict do nothing;
+   ```
+   Authentication → Sign In / Providers → wyłącz „Allow new users to sign up”.
+3. Sekret webhooka w Vault (wartość wygeneruj losowo; ta sama w sekrecie funkcji):
+   ```sql
+   select vault.create_secret('<WEBHOOK_SECRET>', 'zrm_webhook_secret');
+   ```
+4. Sekrety funkcji (tylko w Supabase): `MAIL_PROVIDER=resend`, `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO`, `WEBHOOK_SECRET`.
+5. Wdrożenie funkcji: `supabase functions deploy notify-feedback --project-ref <ref> --no-verify-jwt`.
+6. W `js/config.js` ustaw adres projektu i klucz anon, `BACKEND_MODE = "supabase"`, podbij wersję i wdroż.
+7. Sprawdź: uruchomienie z zgodą T7 → wiersze w `launches` i `installs`; zgłoszenie → wiersz w `feedback` i e-mail `[ZRM][TAG] tytuł`; panel `#/admin` → logowanie e-mailem admina; wycofanie zgody → brak wierszy tego ID.
+
+### Powiadomienia e-mail (Edge Function `notify-feedback`)
+
+Kod: `supabase/functions/notify-feedback/index.ts`. Po każdym INSERT do `feedback` wysyła e-mail:
 - temat: `[ZRM][POMYSL] <tytuł>` (tagi: POMYSL, SUGESTIA, BLAD-TRESC, BLAD-APLIKACJA, WATPLIWOSC);
 - treść: opis, wersja, ekran, id scenariusza, kontakt (jeśli podany) i data.
 
-1. Konto **Resend w regionie UE**: zweryfikuj domenę nadawcy (rekordy DNS SPF/DKIM) i wygeneruj klucz API.
-2. Sekrety ustawiasz **tylko w Supabase**, nigdy w kodzie:
-   ```bash
-   supabase secrets set --project-ref migbjjhhqwbkpqtlepre \
-     MAIL_PROVIDER=resend RESEND_API_KEY=re_... \
-     MAIL_FROM="ZRM Trener <zgloszenia@twoja-domena.pl>" \
-     WEBHOOK_SECRET=$(openssl rand -hex 24)
-   # opcjonalnie: MAIL_TO=..., RESEND_API_URL=...
-   # alternatywa: MAIL_PROVIDER=smtp SMTP_USER=... SMTP_PASS=<hasło aplikacji Gmail>
-   ```
-3. Wdrożenie (webhook przychodzi bez JWT użytkownika, uwierzytelnia go wspólny sekret):
-   ```bash
-   supabase functions deploy notify-feedback --project-ref migbjjhhqwbkpqtlepre --no-verify-jwt
-   ```
-4. Database → Webhooks → **Create**:
-   - tabela `public.feedback`, zdarzenie **Insert**;
-   - typ: HTTP Request (POST) na `https://migbjjhhqwbkpqtlepre.supabase.co/functions/v1/notify-feedback`;
-   - nagłówek `x-webhook-secret: <ta sama wartość co WEBHOOK_SECRET>`.
-5. Test: wyślij zgłoszenie z aplikacji (tryb supabase) i sprawdź skrzynkę oraz logi funkcji.
+Wysyłka jest asynchroniczna (`pg_net`): błąd poczty nigdy nie blokuje zapisu zgłoszenia, które i tak jest w panelu admina. Dostawca: `MAIL_PROVIDER=resend` albo `smtp` (`SMTP_USER`, `SMTP_PASS`).
 
 ## Wdrożenie (GitHub Pages)
 
@@ -171,7 +163,7 @@ Po 1–2 minutach nowa wersja jest na Pages. Zainstalowane aplikacje zaktualizuj
 ## Testy
 
 Testy Playwright są poza repo, w katalogu `/workspace/zrm-trener/testy/`:
-- `run-prototyp.mjs`: pełne E2E (84 sprawdzenia) obejmujące:
+- `run-prototyp.mjs`: pełne E2E (ponad 100 sprawdzeń; `REDUCED=1 SHOT_DIR=…` robi zrzuty bez animacji) obejmujące:
   - wszystkie zakładki;
   - scenariusz od briefingu do omówienia, z pauzą i końcem czasu;
   - quiz i powtórki;
@@ -182,4 +174,6 @@ Testy Playwright są poza repo, w katalogu `/workspace/zrm-trener/testy/`:
   - brak błędów konsoli.
 - `sqltest/test.mjs`: test `schema.sql` w PGlite (RLS, GRANT, RPC, idempotencja).
 
-Zrzuty ekranu: `/workspace/zrm-trener/screenshots-pwa/prototyp-v1/`.
+- `live-e2e-supabase.mjs`: test na żywej stronie i prawdziwym Supabase (zgoda T7, rekordy, zgłoszenie, e-mail, panel admina, wycofanie zgody).
+
+Zrzuty ekranu: `/workspace/zrm-trener/screenshots-pwa/prototyp-v2/`.

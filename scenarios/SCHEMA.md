@@ -2,7 +2,7 @@
 
 Ten dokument opisuje format pliku JSON, z którego korzysta silnik regułowy PWA. Scenariusze leżą w tym folderze. Silnik jest **deterministycznym grafem stanów**: każdy węzeł ma opis, parametry i (w węzłach decyzji) maksymalnie cztery opcje z przejściem do kolejnego węzła. Brak decyzji w limicie czasu to też decyzja — następuje przejście do węzła podanego w `timeoutNext` (zwykle pogorszenie).
 
-**Treść medyczna nie należy do tego szkieletu.** Scenariusz-atrapa (`atrapa.json`) nie zawiera leków, dawek, algorytmów ani rytmów klinicznych. Docelowe scenariusze dostarcza recenzent merytoryczny (Doktor House) w tym samym formacie; zanim trafią do aplikacji, przechodzą recenzję zgodnie z briefem („nic nie trafia do aplikacji bez recenzji”).
+**Treść medyczna nie należy do tego szkieletu.** Scenariusz-atrapa (`atrapa.json`) nie zawiera leków, dawek, algorytmów ani rytmów klinicznych. Docelowe scenariusze dostarcza recenzent merytoryczny w tym samym formacie; zanim trafią do aplikacji, przechodzą recenzję zgodnie z briefem („nic nie trafia do aplikacji bez recenzji”).
 
 Kodowanie plików: UTF-8. Ścieżki w `index.json` są względne wobec tego folderu.
 

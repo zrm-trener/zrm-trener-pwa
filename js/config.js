@@ -1,6 +1,6 @@
 /**
  * JEDNO miejsce konfiguracji ZRM Trener.
- * Nazwa, wersja, backend i placeholdery prawne (uzupełni Halinka).
+ * Nazwa, wersja, backend i placeholdery prawne .
  * W repo NIE MA sekretów: anon key Supabase jest z natury publiczny,
  * klucz service_role nigdy nie trafia do klienta.
  */
@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.3.1";
-export const APP_BUILD = "15";
+export const APP_VERSION = "0.4.0";
+export const APP_BUILD = "16";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -38,13 +38,10 @@ export const BACKEND = {
  */
 export const ADMIN_LOCAL_PASSWORD_SHA256 = "9a1f7a9d2e6536bfa8748a8efcd4d3ef4a738d1ea036a8bf1a0396d987033a84";
 
-/** Widoczne placeholdery prawne — uzupełni Halinka (jedno miejsce). */
+/** Widoczne placeholdery prawne — jedno miejsce. */
 export const LEGAL_PLACEHOLDERS = {
   email: "[e-mail]",
   admin: "[dane administratora]",
-  link: "[link]",
-  regulaminUrl: "[link]",
-  politykaUrl: "[link]",
   usuwanieDanychUrl: "[URL]",
   sprzedawca: "[firma, adres, NIP]",
 };

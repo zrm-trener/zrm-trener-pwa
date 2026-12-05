@@ -33,9 +33,14 @@ export function docSheet(kind) {
   const title = kind === "regulamin" ? "Regulamin" : "Polityka prywatności";
   const m = openModal(h("div", { class: "stack" },
     h("h2", { class: "h2" }, title),
-    h("p", {}, `Pełna treść dokumentu będzie dostępna pod publicznym adresem: ${kind === "regulamin" ? P.regulaminUrl : P.politykaUrl}.`),
-    h("p", { class: "small muted" }, "Dokument przygotowuje Halinka. W prototypie to placeholder — przed publicznym startem link prowadzi do pełnej, nieedytowalnej treści (do zapisania i wydruku)."),
+    h("p", {}, "Pełna treść tego dokumentu pojawi się w tej aplikacji przed publicznym startem. Będzie można ją przeczytać, zapisać i wydrukować."),
+    h("p", { class: "small muted" }, `Administrator: ${P.admin}. Kontakt w sprawie danych: ${P.email}.`),
     h("button", { class: "btn btn-filled btn-block", onclick: () => m.close() }, "Zamknij")), { sheet: true, label: title });
+}
+
+/** Link do Polityki prywatności w aplikacji (otwiera ekran dokumentu, nie adres zewnętrzny). */
+export function policyLink(txt) {
+  return h("a", { href: "#", onclick: (e) => { e.preventDefault(); docSheet("polityka"); } }, txt);
 }
 
 export function onboarding(step) {
@@ -90,9 +95,7 @@ export function onboarding(step) {
       h("hr", { style: { border: 0, borderTop: "1px solid var(--outline-variant)", width: "100%" } }),
       cb("t6", T.T6, false),
       h("p", { class: "xs muted" }, "Zgodę na statystyki użycia zobaczysz osobno na następnym ekranie."),
-      h("div", { class: "spacer" }),
-      dots(3),
-      nextBtn,
+      h("div", { class: "actionbar" }, dots(3), nextBtn),
     ], { backTo: "#/onboarding/2" });
   }
   if (n === 4) {
@@ -104,7 +107,7 @@ export function onboarding(step) {
     return obScreen(4, [
       h("p", { class: "overline" }, "Dobrowolnie"),
       h("h1", { class: "h1", id: "t7-title" }, STATS_CONSENT.title),
-      h("p", { "data-testid": "t7-body" }, STATS_CONSENT.body),
+      h("p", { "data-testid": "t7-body" }, STATS_CONSENT.body, " ", STATS_CONSENT.detailsPre, policyLink(STATS_CONSENT.detailsLink), STATS_CONSENT.detailsPost),
       h("div", { class: "info-box" }, icon("info"), h("span", {}, "Bez zgody aplikacja nie tworzy identyfikatora, niczego nie liczy i niczego nie wysyła.")),
       h("div", { class: "spacer" }),
       dots(4),

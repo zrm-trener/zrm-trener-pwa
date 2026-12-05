@@ -6,6 +6,9 @@ import { FREE_SCENARIOS } from "../config.js";
 import { installEntry } from "./install.js";
 
 /* ---------------- Start ---------------- */
+/** Odmiana „dzień / dni” — jedna funkcja dla Startu i Postępów. */
+export function dniLabel(n) { return `${n} ${n === 1 ? "dzień" : "dni"}`; }
+
 export async function startScreen() {
   const s = getState();
   const idx = await loadIndex();
@@ -19,7 +22,7 @@ export async function startScreen() {
   const sub = hour < 5 || hour >= 22 ? humor("night") : results.length === 0 ? humor("morning") : humor("morning");
   const doneToday = s.dailyDone[todayKey()] || 0;
   const goal = s.profile.dailyGoal;
-  const streakText = streak >= 7 ? humor("streak7", { n: streak }) : streak >= 3 ? humor("streak3", { n: streak }) : streak > 0 ? `${streak} ${streak === 1 ? "dzień" : "dni"} z rzędu.` : "Zacznij serię jedną decyzją.";
+  const streakText = streak >= 7 ? humor("streak7", { n: streak }) : streak >= 3 ? humor("streak3", { n: streak }) : streak > 0 ? `${dniLabel(streak)} z rzędu.` : "Zacznij serię jedną decyzją.";
   const sessionMeta = session ? list.find((x) => x.id === session.scenarioId) : null;
   const contTarget = sessionMeta || list[0];
   const contLabel = sessionMeta
@@ -33,7 +36,7 @@ export async function startScreen() {
     h("div", {}, h("h2", { class: "h1" }, greet), h("p", { class: "muted" }, sub)),
     installEntry(),
     h("section", { class: "card hero streak-card", "aria-label": "Seria i cel dnia" },
-      h("div", { class: "row" }, h("b", { class: "grow" }, `Seria: ${streak} ${streak === 1 ? "dzień" : "dni"}`), h("span", { class: "small tnum" }, `Cel: ${Math.min(doneToday, goal)} z ${goal}`)),
+      h("div", { class: "row" }, h("b", { class: "grow" }, `Seria: ${dniLabel(streak)}`), h("span", { class: "small tnum" }, `Cel: ${Math.min(doneToday, goal)} z ${goal}`)),
       h("div", { class: "bar hero", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(goal), "aria-valuenow": String(Math.min(doneToday, goal)), "aria-label": "Cel dnia" }, h("i", { style: { width: `${Math.min(100, (doneToday / goal) * 100)}%` } })),
       h("p", { class: "small" }, doneToday >= goal ? humor("goalDone") : streakText),
       h("button", { class: "continue", "data-testid": "continue", onclick: () => go(`#/scenariusz/${contTarget.id}`) },
@@ -116,7 +119,7 @@ export async function lessonScreen(pathId, lessonId) {
   const showQuestion = () => {
     body.replaceChildren(
       h("p", { class: "overline" }, "Pytanie kontrolne"),
-      h("p", { class: "question" }, "[Pytanie kontrolne lekcji — dostarczy Doktor House]"),
+      h("p", { class: "question" }, "[Pytanie kontrolne — treść po recenzji klinicznej]"),
       ["Odpowiedź A — [po recenzji]", "Odpowiedź B — [po recenzji]"].map((txt, i) =>
         h("button", { class: "qopt", onclick: (e) => {
           const ok = i === 0;
@@ -131,7 +134,7 @@ export async function lessonScreen(pathId, lessonId) {
         } }, h("span", { class: "key" }, "AB"[i]), txt)));
   };
   body.append(
-    h("div", { class: "card" }, h("p", { class: "overline" }, "Treść lekcji"), h("p", {}, "[Krótka treść lekcji (1–2 ekrany) — dostarczy Doktor House po recenzji klinicznej. Bez dawek w prototypie.]")),
+    h("div", { class: "card" }, h("p", { class: "overline" }, "Treść lekcji"), h("p", {}, "[Treść lekcji — po recenzji klinicznej]")),
     h("button", { class: "btn btn-filled btn-big btn-block", onclick: showQuestion, "data-testid": "lesson-next" }, "Dalej: pytanie kontrolne"));
   return subScreen("lekcja", l.title, [body, h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "watpliwosc", screen: "lekcja" }) }, icon("flag"), "Zgłoś wątpliwość"), mockFooter()], { backTo: `#/nauka/${p.id}`, closeIcon: true });
 }
@@ -246,7 +249,7 @@ export async function wiedzaItemScreen(id) {
     ], { backTo: "#/wiedza", actions: [printBtn] });
   return subScreen("wiedza-pozycja", i.title, [
     h("p", { class: "small muted" }, i.subtitle),
-    h("div", { class: "card" }, h("p", { class: "overline" }, "Opracowanie własne"), h("p", {}, "[Treść opracowania — dostarczy Doktor House po recenzji. Bez schematów i tabel z wytycznych ERC.]"), h("p", { class: "small muted", style: { marginTop: "8px" } }, "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.")),
+    h("div", { class: "card" }, h("p", { class: "overline" }, "Opracowanie własne"), h("p", {}, "[Treść opracowania — po recenzji klinicznej]"), h("p", { class: "small muted", style: { marginTop: "8px" } }, "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.")),
     h("div", { class: "row" }, h("button", { class: "btn btn-outline grow", onclick: () => window.print() }, icon("print"), "Drukuj"), h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "watpliwosc", screen: `wiedza/${id}` }) }, icon("flag"), "Zgłoś wątpliwość")),
     mockFooter(),
   ], { backTo: "#/wiedza", actions: [printBtn] });
@@ -285,7 +288,7 @@ export function postepyScreen() {
       h("div", { class: "stat" }, h("b", {}, `${acc}%`), h("span", { class: "small muted" }, "trafne decyzje")),
       h("div", { class: "stat" }, h("b", {}, `${avg} s`), h("span", { class: "small muted" }, "śr. czas decyzji"))),
     h("section", { class: "card" },
-      h("div", { class: "row" }, h("b", { class: "grow" }, `Seria: ${currentStreak()} dni`)),
+      h("div", { class: "row" }, h("b", { class: "grow" }, `Seria: ${dniLabel(currentStreak())}`)),
       h("div", { class: "week", style: { marginTop: "10px" } }, days.map((d, i) => {
         const dd = new Date(monday);
         dd.setDate(monday.getDate() + i);
@@ -298,8 +301,12 @@ export function postepyScreen() {
         const a = catAcc(c);
         return h("div", { class: "hbar" }, catChip(c), h("div", { class: `bar ${c}` }, h("i", { style: { width: `${a ?? 0}%` } })), h("span", { class: "tnum" }, a == null ? "—" : `${a}%`));
       })),
-    h("section", { class: "card" }, h("b", {}, "Czas decyzji, ostatnie sesje"),
-      h("div", { class: "bars", style: { marginTop: "10px" }, role: "img", "aria-label": "Średni czas decyzji w ostatnich sesjach" }, last7.map((r) => h("i", { style: { height: `${((r.avgDecisionMs || 0) / maxAvg) * 100}%` } })))),
+    h("section", { class: "card" }, h("b", {}, "Czas decyzji, ostatnie sesje (s)"),
+      last7.length < 3
+        ? h("p", { class: "small muted", style: { marginTop: "8px" }, "data-testid": "chart-empty" }, "Za mało sesji na wykres (minimum 3).")
+        : [h("div", { class: "bars", style: { marginTop: "10px" }, role: "img", "aria-label": `Średni czas decyzji w sekundach, ostatnie sesje: ${last7.map((r) => Math.round((r.avgDecisionMs || 0) / 1000)).join(", ")}` },
+            last7.map((r) => h("div", { class: "barcol" }, h("span", { class: "xs tnum" }, String(Math.round((r.avgDecisionMs || 0) / 1000))), h("i", { style: { height: `${((r.avgDecisionMs || 0) / maxAvg) * 100}%` } })))),
+          h("p", { class: "xs muted" }, `Skala: 0–${Math.round(maxAvg / 1000)} s`)]),
     weakest ? h("section", { class: "card row", style: { background: "var(--secondary-container)", color: "var(--on-secondary-container)" } },
       h("div", { class: "grow" }, h("p", { class: "overline", style: { color: "inherit" } }, "Słaby obszar"), h("b", {}, CAT_LABEL[weakest.c])),
       h("a", { class: "btn btn-filled", href: "#/scenariusze" }, "Ćwicz")) : null,

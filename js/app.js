@@ -91,6 +91,7 @@ async function render() {
   if (tabIdx >= 0) prevTab = screenId;
   const swap = () => {
     document.querySelectorAll(".scrim").forEach((x) => x.remove()); // okna nie przeżywają nawigacji
+    document.querySelectorAll(".snackbar:not([data-update])").forEach((x) => x.remove()); // komunikaty nie przeżywają zmiany ekranu
     app.replaceChildren(el);
     current = el;
     window.scrollTo(0, 0);
@@ -104,8 +105,9 @@ async function render() {
 /* ---------------- sieć ---------------- */
 function renderNetPill() {
   document.querySelector(".offline-pill")?.remove();
+  document.body.classList.toggle("is-offline", !navigator.onLine);
   if (navigator.onLine) return;
-  document.body.append(h("a", { class: "offline-pill no-print", href: "#/offline", "data-testid": "offline-pill" }, icon("wifiOff"), "Offline · trening działa"));
+  document.body.prepend(h("a", { class: "offline-pill no-print", href: "#/offline", "data-testid": "offline-pill" }, icon("wifiOff"), "Offline · trening działa"));
 }
 window.addEventListener("online", () => { renderNetPill(); flush(); });
 window.addEventListener("offline", renderNetPill);
