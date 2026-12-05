@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.4.2";
-export const APP_BUILD = "18";
+export const APP_VERSION = "0.5.0";
+export const APP_BUILD = "19";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -50,7 +50,36 @@ export const LEGAL_PLACEHOLDERS = {
 };
 
 /** Wersje tekstów zgód — zapisywane lokalnie razem z datą zgody. */
-export const CONSENT_TEXT_VERSION = "2026-12-05-v1";
+export const CONSENT_TEXT_VERSION = "2026-12-05-v2";
+
+/** „Co nowego” (O aplikacji) — najnowsza wersja na górze. */
+export const CHANGELOG = [
+  {
+    version: "0.5.0",
+    items: [
+      "Wynik scenariusza według reguły dydaktycznej: Zaliczony tylko bez błędu krytycznego, z co najwyżej jednym błędem niekrytycznym i bez braku decyzji.",
+      "Poprawione pytanie kontrolne w lekcjach, prawdziwy postęp w Nauce od zera, układ poziomy ekranu decyzji.",
+      "Ekran „Czas na decyzję minął” przeżywa odświeżenie strony; arkusze nie zasłaniają go po upływie czasu.",
+      "Poprawki zgłoszeń, odmiany liczebników, płatne treści zablokowane także z bezpośredniego adresu, aktualizacja na iPhonie.",
+    ],
+  },
+];
 
 export const FREE_SCENARIOS = 4;
+
+/**
+ * Reguła zaliczenia scenariusza (N8/N9, 2026-12-05).
+ * „Zaliczony” tylko gdy JEDNOCZEŚNIE: (1) brak błędu krytycznego, (2) co najwyżej
+ * maxNonCriticalErrors błędów niekrytycznych w całym scenariuszu, (3) w żadnym kroku
+ * nie ma braku decyzji (timeoutFails: koniec czasu zawsze = Niezaliczony, niezależnie od
+ * timeout.critical). timeout.critical decyduje tylko o czerwonym komunikacie w omówieniu.
+ * Zmiana reguły = zmiana tu; tekst dopisku też tylko tu.
+ */
+export const PASS_RULE = {
+  noCritical: true,
+  maxNonCriticalErrors: 1,
+  timeoutFails: true,
+  note: "Próg dydaktyczny, nie wymóg ERC.",
+};
+export const passRule = PASS_RULE;
 export const PRICE_PLACEHOLDER = "XX,XX zł";

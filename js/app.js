@@ -5,7 +5,7 @@ import { getState } from "./storage.js";
 import { applyTheme } from "./theme.js";
 import { initBackend, bindConsent, flush, consumeAuthRedirect, pendingRecovery } from "./backend.js";
 import { humor } from "./core.js";
-import { APP_NAME } from "./config.js";
+import { APP_NAME, APP_VERSION, APP_BUILD } from "./config.js";
 import { initInstall } from "./screens/install.js";
 import { splash, onboarding } from "./screens/onboarding.js";
 import { startScreen, naukaScreen, pathScreen, lessonScreen, testyScreen, scenarioListScreen, examScreen, wiedzaScreen, wiedzaItemScreen, postepyScreen } from "./screens/tabs.js";
@@ -66,6 +66,8 @@ async function render() {
   }
   if (!route) return go("#/start");
   if (path !== "/admin") document.title = APP_NAME;
+  // B7: kontekst scenariusza nie przecieka do zgłoszeń z Wiedzy, lekcji, quizu itd.
+  if (!/^\/(scenariusz|gra|omowienie|karta)\//.test(path)) runtime.currentScenarioId = null;
   // wyjście z poprzedniego ekranu (np. pauza scenariusza)
   if (current && typeof current._onLeave === "function") current._onLeave();
   const [re, fn] = route;
@@ -150,6 +152,49 @@ function maybeApplyUpdate(reason) {
   sb.setAttribute("data-testid", "update-snackbar");
 }
 
+/**
+ * Samonaprawa: jeśli worker, który nas obsługuje, ma inną wersję niż załadowany kod
+ * (stara treść z cache po wyścigu aktualizacji, strona przywrócona z bfcache), przeładuj RAZ.
+ * Nigdy w trakcie scenariusza/quizu; znacznik w sessionStorage chroni przed pętlą.
+ */
+/**
+ * Przeładowanie po aktualizacji. WebKit (iPhone) przy zwykłym location.reload() bierze moduły JS z własnej pamięci
+ * z pominięciem workera i pokazuje starą wersję. Zwykła nawigacja pod innym adresem (?r=…) pyta workera.
+ * Parametr usuwamy zaraz po starcie (patrz cleanReloadParam), hash (ekran) zostaje.
+ */
+function freshReload() {
+  try { location.replace(`${location.pathname}?r=${Date.now()}${location.hash}`); } catch { location.reload(); }
+}
+function cleanReloadParam() {
+  if (/[?&]r=\d+/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
+}
+
+function verifyServedVersion() {
+  const c = navigator.serviceWorker?.controller;
+  if (!c || runtime.inSession) return;
+  const expected = `zrm-trener-${APP_VERSION}-${APP_BUILD}`;
+  const ch = new MessageChannel();
+  const timer = setTimeout(() => {}, 0);
+  ch.port1.onmessage = (e) => {
+    clearTimeout(timer);
+    const got = e.data?.version;
+    if (!got || got === expected) { try { sessionStorage.removeItem("zrm-sw-heal"); } catch { /* brak */ } return; }
+    if (runtime.inSession || reloading) return;
+    let healed = null;
+    try { healed = sessionStorage.getItem("zrm-sw-heal"); sessionStorage.setItem("zrm-sw-heal", got); } catch { /* brak */ }
+    if (healed === got) {
+      // Przeładowanie nie pomogło (WebKit trzyma stare moduły w pamięci procesu) — pełny restart aplikacji to naprawia.
+      const sb = snackbar("Aktualizacja gotowa — zamknij aplikację całkiem i otwórz ją jeszcze raz.", { duration: 0, action: "OK", onAction: () => {} });
+      sb?.setAttribute?.("data-testid", "restart-snackbar");
+      return; // bez pętli
+    }
+    reloading = true;
+    freshReload();
+  };
+  c.postMessage({ type: "GET_VERSION" }, [ch.port2]);
+}
+window.addEventListener("pageshow", (e) => { if (e.persisted) { swReg?.update().catch(() => {}); verifyServedVersion(); } });
+
 function initSW() {
   if (!("serviceWorker" in navigator)) return;
   const hadController = Boolean(navigator.serviceWorker.controller);
@@ -157,11 +202,16 @@ function initSW() {
     if (!hadController) return; // pierwsza instalacja SW: nie przeładowujemy (to nie jest aktualizacja)
     if (reloading) return;
     if (runtime.inSession) return; // przeładuje się przy następnym starcie
-    reloading = true;
-    location.reload();
+    // WebKit potrafi zgłosić controllerchange, zanim nowy worker skończy aktywację (stare cache jeszcze żyją):
+    // przeładowanie wtedy podałoby starą wersję. Czekamy na stan „activated”.
+    const c = navigator.serviceWorker.controller;
+    const go = () => { if (reloading || runtime.inSession) return; reloading = true; freshReload(); };
+    if (c && c.state !== "activated") c.addEventListener("statechange", () => { if (c.state === "activated") go(); });
+    else go();
   });
   navigator.serviceWorker.register("./sw.js").then((reg) => {
     swReg = reg;
+    verifyServedVersion();
     if (reg.waiting && navigator.serviceWorker.controller) maybeApplyUpdate("boot");
     reg.addEventListener("updatefound", () => {
       const nw = reg.installing;
@@ -181,6 +231,7 @@ function initSW() {
 }
 
 /* ---------------- start ---------------- */
+cleanReloadParam();
 async function boot() {
   await consumeAuthRedirect(); // zanim router zobaczy #access_token=… z listu odzyskiwania
   applyTheme();

@@ -1,9 +1,9 @@
 /** Profil (28), Ustawienia (29), Wygląd (29b), Prywatność (30), Usuń dane (31), Zakup (32), Źródła (33), O aplikacji (34), Offline (35), Zgłoszenia. */
 import { h, icon, openModal, snackbar, download } from "../ui.js";
-import { subScreen, go, humor, initials, listItem, t15Footer, logo, runtime, openFeedback, setConsentFlag } from "../core.js";
+import { subScreen, go, humor, initials, listItem, t15Footer, logo, runtime, openFeedback, setConsentFlag, nDecyzji, nScenariuszy, vibrationSupported, isIOS, isAndroid } from "../core.js";
 import { getState, updateState, exportAll, wipeAll } from "../storage.js";
 import { T, STATS_CONSENT, FEEDBACK_TEXTS, FEEDBACK_TYPES } from "../legal.js";
-import { APP_NAME, APP_NAME_TM, APP_SLOGAN, APP_VERSION, APP_BUILD, CONTENT_UPDATED, LEGAL_PLACEHOLDERS as P, PRICE_PLACEHOLDER, FREE_SCENARIOS, BACKEND_MODE } from "../config.js";
+import { APP_NAME, APP_NAME_TM, APP_SLOGAN, APP_VERSION, APP_BUILD, CONTENT_UPDATED, LEGAL_PLACEHOLDERS as P, PRICE_PLACEHOLDER, FREE_SCENARIOS, BACKEND_MODE, CHANGELOG } from "../config.js";
 import { THEME_SWATCHES } from "../theme-swatches.js";
 import { applyTheme } from "../theme.js";
 import { withdrawStatsConsent, onStatsConsentGranted, submitFeedback, getInstallId, mode as backendMode, pendingFeedbackCount } from "../backend.js";
@@ -17,10 +17,10 @@ export function profilScreen() {
   const s = getState();
   return subScreen("profil", "Profil", [
     h("div", { class: "row" }, h("span", { class: "avatar", style: { width: "56px", height: "56px", fontSize: "1.25rem" } }, initials()),
-      h("div", {}, h("b", { class: "h2" }, s.profile.name || "Gość"), h("p", { class: "small muted" }, `Gość · ${ROLE_LABEL[s.profile.role] || ""} · cel: ${s.profile.dailyGoal} decyzje dziennie`))),
+      h("div", {}, h("b", { class: "h2" }, s.profile.name || "Gość"), h("p", { class: "small muted" }, `Gość · ${ROLE_LABEL[s.profile.role] || ""} · cel: ${nDecyzji(s.profile.dailyGoal)} dziennie`))),
     h("div", { class: "card row" }, icon("wifiOff"), h("div", {}, h("b", {}, "Synchronizacja: wyłączona"), h("p", { class: "small muted" }, "dane na telefonie · konto i kopia w chmurze: później (Faza 3)"))),
     s.purchased ? null : h("section", { class: "card hero row" },
-      h("div", { class: "grow" }, h("p", { class: "overline", style: { color: "inherit", opacity: 0.8 } }, "Wersja darmowa"), h("b", {}, `${FREE_SCENARIOS} scenariusze i szybki quiz`)),
+      h("div", { class: "grow" }, h("p", { class: "overline", style: { color: "inherit", opacity: 0.8 } }, "Wersja darmowa"), h("b", {}, `${nScenariuszy(FREE_SCENARIOS)} i szybki quiz`)),
       h("a", { class: "btn btn-accent", href: "#/zakup", style: { background: "var(--hero-accent)", color: "var(--on-hero-accent)" } }, "Pełna wersja")),
     h("div", { class: "list" },
       canInstall() ? listItem({ onclick: promptInstall, lead: icon("install"), title: "Zainstaluj aplikację", sub: "ekran główny, pełny ekran, offline", testid: "pr-install" }) : null,
@@ -40,7 +40,7 @@ function switchRow(label, desc, key, { onChange, testid, disabled } = {}) {
   const id = `sw-${key}`;
   return h("div", { class: "switch-row" },
     h("label", { class: "grow", for: id }, h("b", { style: { display: "block" } }, label), desc ? h("span", { class: "small muted" }, desc) : null),
-    h("input", { type: "checkbox", role: "switch", class: "switch", id, checked: s[key] ? true : null, disabled: disabled || null, "data-testid": testid || id, onchange: (e) => {
+    h("input", { type: "checkbox", role: "switch", class: "switch", id, checked: s[key] && !disabled ? true : null, disabled: disabled || null, "data-testid": testid || id, onchange: (e) => {
       updateState((st) => { st.settings[key] = e.target.checked; });
       onChange && onChange(e.target.checked);
       applyTheme();
@@ -61,7 +61,7 @@ export function ustawieniaScreen() {
     h("p", { class: "section-title" }, "Scenariusz"),
     h("div", { class: "list" },
       switchRow("Dźwięki: alarmy monitora, syrena", humor("sound"), "sound"),
-      switchRow("Wibracja 5 s przed końcem", "razem ze zmianą koloru timera", "vibration"),
+      switchRow("Wibracja 5 s przed końcem", vibrationSupported() ? "razem ze zmianą koloru timera" : (isIOS() ? "niedostępne na iPhonie" : "niedostępne na tym urządzeniu"), "vibration", { disabled: !vibrationSupported() }),
       switchRow("Ogranicz animacje", "timer nie pulsuje, przejścia bez ruchu", "reduceMotion")),
     h("p", { class: "section-title" }, "Prywatność i pomoc"),
     h("div", { class: "list" },
@@ -143,12 +143,13 @@ export function prywatnoscScreen() {
     const m = openModal(h("div", { class: "stack" }, h("h2", { class: "h2" }, "Zgoda wycofana"), h("p", { "data-testid": "withdraw-msg" }, msg),
       h("button", { class: "btn btn-filled btn-block", onclick: () => m.close() }, "OK")), { label: "Zgoda wycofana" });
   } });
-  const mkt = h("input", { type: "checkbox", role: "switch", class: "switch", id: "sw-mkt", checked: c.t6 ? true : null, onchange: (e) => setConsentFlag("t6", e.target.checked) });
+  const mkt = h("input", { type: "checkbox", role: "switch", class: "switch", id: "sw-mkt", "data-testid": "sw-mkt", "aria-describedby": "mkt-text", checked: c.t6 ? true : null, onchange: (e) => setConsentFlag("t6", e.target.checked) });
   return subScreen("prywatnosc", "Prywatność i dane", [
     h("div", { class: "card row" }, icon("wifiOff"), h("p", { class: "small" }, "Twoje wyniki są tylko na tym telefonie. Nie wysyłamy ich nigdzie bez Twojej zgody.")),
     h("p", { class: "section-title" }, "Zgody (możesz wycofać)"),
     h("div", { class: "list" },
-      h("div", { class: "switch-row" }, h("label", { class: "grow", for: "sw-mkt" }, h("b", { style: { display: "block" } }, "Informacje handlowe"), h("span", { class: "small muted" }, "e-mail i powiadomienia")), mkt),
+      h("div", { class: "switch-row" }, h("label", { class: "grow", for: "sw-mkt" }, h("b", { style: { display: "block" } }, "Informacje handlowe"), h("span", { class: "small muted" }, "powiadomienia")), mkt),
+      h("p", { class: "xs muted", style: { padding: "0 16px 12px" }, id: "mkt-text", "data-testid": "t6-text" }, T.T6, c.t6At ? ` (zapisano lokalnie: ${new Date(c.t6At).toLocaleDateString("pl-PL")})` : ""),
       h("div", { class: "switch-row" }, h("label", { class: "grow", for: "sw-stats" }, h("b", { style: { display: "block" } }, STATS_CONSENT.settingsLabel), h("span", { class: "small muted" }, STATS_CONSENT.settingsDesc)), statsSwitch)),
     getInstallId() ? h("p", { class: "xs muted" }, `Identyfikator instalacji na tym urządzeniu: ${getInstallId().slice(0, 8)}… (usuwany po wycofaniu zgody)`) : h("p", { class: "xs muted", "data-testid": "no-id" }, "Na tym urządzeniu nie ma identyfikatora instalacji."),
     h("p", { class: "section-title" }, "Dokumenty i dane"),
@@ -183,10 +184,17 @@ function deleteDialog() {
 }
 
 /* ---------------- 32 zakup (atrapa) ---------------- */
+/** Opis kanału płatności zależny od urządzenia (B16). */
+function paymentChannel() {
+  if (isIOS()) return "Płatność: App Store.";
+  if (isAndroid()) return "Płatność: Google Play.";
+  return "Płatność: sklep z aplikacjami na tym urządzeniu (Google Play albo App Store).";
+}
+
 export function zakupScreen() {
   let t8 = false;
   const buy = h("button", { class: "btn btn-filled btn-big btn-block", disabled: true, "data-testid": "buy", onclick: () => {
-    const m = openModal(h("div", { class: "stack" }, h("h2", { class: "h2" }, "Prototyp: brak płatności"), h("p", {}, `To atrapa ekranu zakupu. Nie pobieramy żadnych opłat, cena „${PRICE_PLACEHOLDER}” to placeholder. W aplikacji płatność obsłuży Google Play.`),
+    const m = openModal(h("div", { class: "stack" }, h("h2", { class: "h2" }, "Prototyp: brak płatności"), h("p", {}, `To atrapa ekranu zakupu. Nie pobieramy żadnych opłat, cena „${PRICE_PLACEHOLDER}” to placeholder. W wydaniu sklepowym płatność obsłuży Google Play albo App Store, zależnie od urządzenia.`),
       h("button", { class: "btn btn-outline btn-block", onclick: () => { updateState((s) => { s.purchased = true; }); m.close(); snackbar("Tryb demo: odblokowano wszystkie scenariusze-makiety."); go("#/testy"); } }, "Odblokuj w trybie demo"),
       h("button", { class: "btn btn-text btn-block", onclick: () => m.close() }, "Zamknij")), { label: "Atrapa zakupu" });
   } }, icon("cart"), T.T8a);
@@ -194,7 +202,11 @@ export function zakupScreen() {
     h("section", { class: "card hero" }, h("div", { class: "row" }, h("span", { style: { color: "var(--on-hero)", "--logo-dot": "var(--hero-accent)" } }, logo()), h("b", {}, `${APP_NAME} · pełna wersja`)),
       h("p", { class: "display tnum", style: { marginTop: "12px" } }, PRICE_PLACEHOLDER), h("p", { class: "small" }, "z VAT · jednorazowo · bez subskrypcji")),
     h("ul", { class: "stack", style: { listStyle: "none", padding: 0, margin: 0 } }, ["Wszystkie scenariusze ALS, BLS i urazy", "Egzamin próbny i pełne statystyki", "Torba ZRM i Pułapki kompetencji", "Aktualizacje treści w tej wersji"].map((t) => h("li", { class: "row" }, h("span", { style: { color: "var(--poprawna-main)" } }, icon("checkCircle")), t))),
-    h("p", { class: "xs muted" }, `Sprzedawca: ${P.sprzedawca} · Płatność: Google Play · Dostęp od razu po zakupie · `, h("a", { href: "#", onclick: (e) => { e.preventDefault(); docSheet("regulamin"); } }, "Informacje przed zawarciem umowy"), " · ", h("a", { href: "#", onclick: (e) => { e.preventDefault(); docSheet("regulamin"); } }, "Regulamin")),
+    h("p", { class: "xs muted", "data-testid": "buy-seller" }, `Sprzedawca: ${P.sprzedawca}. ${paymentChannel()} Dostęp od razu po zakupie.`),
+    h("p", { class: "small", style: { fontWeight: 700 } }, "Przed zakupem przeczytaj:"),
+    h("div", { class: "list" },
+      listItem({ onclick: () => docSheet("regulamin"), lead: icon("doc"), title: "Informacje przed zawarciem umowy", testid: "buy-info" }),
+      listItem({ onclick: () => docSheet("regulamin"), lead: icon("doc"), title: "Regulamin", testid: "buy-terms" })),
     h("label", { class: "check" }, h("input", { type: "checkbox", "data-testid": "cb-t8", onchange: (e) => { t8 = e.target.checked; buy.disabled = !t8; } }), h("span", { class: "small" }, T.T8)),
     buy,
     h("button", { class: "btn btn-text", onclick: () => snackbar("Prototyp: brak zakupów do przywrócenia.") }, "Przywróć zakup"),
@@ -230,6 +242,7 @@ export function oAplikacjiScreen() {
     h("section", { class: "legal" }, h("b", {}, "Zastrzeżenie"), h("p", { class: "small", style: { marginTop: "6px" }, "data-testid": "t1" }, T.T1)),
     h("section", { class: "card" }, h("p", { class: "overline" }, "Wersja"), h("b", {}, `Aplikacja ${APP_VERSION} (build ${APP_BUILD})`),
       h("p", { class: "small muted", style: { marginTop: "6px" } }, `${T.ERC_LABEL}. Wykaz leków: Dz.U. 2025 poz. 576 · Aktualizacja treści: ${CONTENT_UPDATED}`),
+      CHANGELOG[0] ? h("details", { class: "changelog", "data-testid": "changelog" }, h("summary", {}, `Co nowego w ${CHANGELOG[0].version}`), h("ul", { class: "small" }, CHANGELOG[0].items.map((i) => h("li", {}, i)))) : null,
       h("p", { class: "xs muted", style: { marginTop: "6px" } }, `Backend: ${backendMode === "supabase" ? "Supabase (UE, Frankfurt)" : "lokalny (prototyp)"}`)),
     h("p", { class: "small muted" }, "Aplikacja nie jest powiązana z Ministerstwem Zdrowia, NFZ, LPR, ERC, PRC ani z pracodawcami autorów."),
     h("div", { class: "list" },
@@ -260,7 +273,7 @@ export function offlineScreen() {
     h("div", { class: "big-circle", style: { background: "var(--secondary-container)", color: "var(--on-secondary-container)" } }, icon(navigator.onLine ? "wifi" : "wifiOff")),
     h("h1", { class: "h1", style: { textAlign: "center" } }, navigator.onLine ? "Jesteś online" : "Jesteś offline"),
     h("p", { style: { textAlign: "center" } }, "Nic się nie zmienia: scenariusze, quizy, powtórki, wiedza i statystyki działają bez internetu."),
-    h("p", { class: "small muted", style: { textAlign: "center" } }, humor("offline")),
+    navigator.onLine ? null : h("p", { class: "small muted", style: { textAlign: "center" }, "data-testid": "offline-joke" }, humor("offline")),
     h("div", { class: "card" }, h("p", { class: "small muted" }, "Poczeka na sieć:"), h("b", { class: "small" }, `wysłanie zgłoszeń (${pending} w kolejce) · statystyki (tylko po zgodzie) · pobranie nowych scenariuszy · zakup`)),
     h("div", { class: "spacer" }),
     h("button", { class: "btn btn-filled btn-big btn-block", onclick: () => go("#/start") }, "Rozumiem"),
@@ -272,11 +285,18 @@ export function zglosScreen() {
   let ctx = {};
   try { ctx = JSON.parse(sessionStorage.getItem("zrm-feedback-ctx") || "{}"); } catch { /* brak */ }
   let type = ctx.type || "pomysl";
-  const isDoubt = type === "watpliwosc";
-  const types = FEEDBACK_TYPES.filter((t) => t.id !== "watpliwosc" || isDoubt);
-  const chips = types.map((t) => h("button", { class: "chip", type: "button", "aria-pressed": String(t.id === type), "data-testid": `fb-type-${t.id}`, onclick: () => { type = t.id; chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.id === type))); }, "data-id": t.id }, t.label));
+  const titleFor = (t) => (t === "watpliwosc" ? "Zgłoś wątpliwość" : "Zgłoś pomysł lub błąd");
+  const placeholderFor = (t) => (t === "watpliwosc" ? "Opisz, co budzi wątpliwość i na jakim źródle się opierasz…" : "Opisz pomysł albo błąd…");
+  // B8: wszystkie 5 rodzajów w każdym wejściu; nagłówek i podpowiedź reagują na zmianę rodzaju
+  const apply = () => {
+    const h1 = document.querySelector("[data-screen=zglos] h1");
+    if (h1) h1.textContent = titleFor(type);
+    desc.placeholder = placeholderFor(type);
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.id === type)));
+  };
+  const chips = FEEDBACK_TYPES.map((t) => h("button", { class: "chip", type: "button", "aria-pressed": String(t.id === type), "data-testid": `fb-type-${t.id}`, onclick: () => { type = t.id; apply(); }, "data-id": t.id }, t.label));
   const title = h("input", { class: "input", id: "fb-title", maxlength: "120", required: true, "data-testid": "fb-title", placeholder: "Krótki tytuł" });
-  const desc = h("textarea", { class: "input", id: "fb-desc", maxlength: "4000", required: true, "data-testid": "fb-desc", "aria-describedby": "fb-warn", placeholder: isDoubt ? "Opisz, co budzi wątpliwość i na jakim źródle się opierasz…" : "Opisz pomysł albo błąd…" });
+  const desc = h("textarea", { class: "input", id: "fb-desc", maxlength: "4000", required: true, "data-testid": "fb-desc", "aria-describedby": "fb-warn", placeholder: placeholderFor(type) });
   const contact = h("input", { class: "input", id: "fb-contact", maxlength: "200", autocomplete: "email", "data-testid": "fb-contact", "aria-describedby": "fb-contact-note", placeholder: "e-mail lub telefon (opcjonalnie)" });
   const err = h("p", { class: "small", role: "alert", style: { color: "var(--error)" } });
   const meta = { app: APP_VERSION, screen: ctx.screen || "—", scenario: ctx.scenarioId || "—" };
@@ -294,18 +314,18 @@ export function zglosScreen() {
     const m = openModal(h("div", { class: "stack", "data-testid": "fb-result" },
       h("span", { style: { color: "var(--poprawna-main)" } }, icon("checkCircle")),
       h("h2", { class: "h2" }, res.sent ? "Dziękujemy, zgłoszenie wysłane" : "Zapisane — wyślemy po odzyskaniu sieci"),
-      h("p", { class: "small muted" }, res.sent ? (backendMode === "local" ? "Prototyp w trybie lokalnym: zgłoszenie trafiło do panelu na tym urządzeniu." : "Zgłoszenie trafiło do redakcji treści i recenzentów.") : "Brak internetu. Zgłoszenie czeka w kolejce na tym telefonie i wyślemy je automatycznie."),
+      h("p", { class: "small muted" }, res.sent ? (backendMode === "local" ? "Prototyp w trybie lokalnym: zgłoszenie trafiło do panelu na tym urządzeniu." : "Zgłoszenie trafiło do zespołu ZRM Trener.") : "Brak internetu. Zgłoszenie czeka w kolejce na tym telefonie i wyślemy je automatycznie."),
       h("button", { class: "btn btn-filled btn-block", onclick: () => { m.close(); history.length > 1 ? history.back() : go("#/profil"); } }, "OK")), { label: "Zgłoszenie" });
   } },
     h("p", { style: { fontWeight: 800 } }, "Rodzaj zgłoszenia"),
     h("div", { class: "chips", role: "group", "aria-label": "Rodzaj zgłoszenia" }, chips),
     h("div", { class: "field" }, h("label", { for: "fb-title" }, "Tytuł"), title),
-    h("div", { class: "warn-box", id: "fb-warn" }, icon("warn"), h("span", {}, h("b", {}, FEEDBACK_TEXTS.aboveDescription + "."), " ", T.T13)),
+    h("div", { class: "warn-box", id: "fb-warn" }, icon("warn"), h("span", { "data-testid": "t13" }, T.T13)),
     h("div", { class: "field" }, h("label", { for: "fb-desc" }, "Opis"), desc),
     h("div", { class: "field" }, h("label", { for: "fb-contact" }, "Kontakt (opcjonalnie)"), contact, h("p", { class: "xs muted", id: "fb-contact-note" }, FEEDBACK_TEXTS.contactNote, " ", FEEDBACK_TEXTS.contactMore, policyLink(FEEDBACK_TEXTS.contactMoreLink), ".")),
     h("div", { class: "info-box", "data-testid": "fb-meta" }, icon("info"), h("span", { class: "xs" }, `Dołączymy automatycznie: wersja aplikacji ${meta.app} · ekran: ${meta.screen} · scenariusz: ${meta.scenario}. Bez identyfikatora instalacji.`)),
     err,
     h("p", { class: "xs muted" }, navigator.onLine ? "Bez internetu zapiszemy zgłoszenie i wyślemy je później." : "Jesteś offline — zgłoszenie zapiszemy i wyślemy później."),
     h("div", { class: "actionbar" }, sendBtn));
-  return subScreen("zglos", isDoubt ? "Zgłoś wątpliwość" : "Zgłoś pomysł lub błąd", [form], { backTo: "#/profil", onBack: () => (history.length > 1 ? history.back() : go("#/profil")) });
+  return subScreen("zglos", titleFor(type), [form], { backTo: "#/profil", onBack: () => (history.length > 1 ? history.back() : go("#/profil")) });
 }

@@ -69,7 +69,8 @@ fonts/, licencje/       Atkinson Hyperlegible Next + podzbiór Inter (OFL)
 icons/                  zestaw ikon Projektanta (bez zmian)
 supabase/schema.sql     tabele, RLS, GRANT, RPC, widoki agregatów
 supabase/functions/notify-feedback/index.ts   powiadomienie e-mail o zgłoszeniu (Deno)
-tools/bump-version.sh   podbicie wersji aplikacji i cache SW
+tools/bump-version.sh   podbicie wersji aplikacji i cache SW (wywołuje też tools/stamp-urls.py)
+tools/stamp-urls.py     numer builda w adresach modułów i CSS + import map w index.html (aktualizacja na iPhonie)
 docs/                   teksty prawne prototypu
 ```
 
@@ -77,13 +78,14 @@ Nie ma kroku budowania: to czyste moduły ES. Do lokalnego testu wystarczy dowol
 
 ## Aktualizacje (service worker)
 
-1. Każde wdrożenie z nową treścią **musi** podbić wersję poleceniem `tools/bump-version.sh 0.2.2`. Skrypt zmienia `APP_VERSION` i `APP_BUILD` w `config.js` oraz `CACHE_VERSION` w `sw.js`.
+1. Każde wdrożenie z nową treścią **musi** podbić wersję poleceniem `tools/bump-version.sh 0.2.2`. Skrypt zmienia `APP_VERSION` i `APP_BUILD` w `config.js` oraz `CACHE_VERSION` w `sw.js`, a `tools/stamp-urls.py` dopisuje `?v=<wersja>-<build>` do adresów modułów i CSS w `index.html` i generuje import map (bez tego WebKit na iPhonie po przeładowaniu potrafił pokazać starą wersję z własnej pamięci, choć nowa była w cache).
 2. Przeglądarka wykrywa zmieniony `sw.js` i instaluje nową wersję w tle. SW **nie** robi samodzielnie `skipWaiting`.
 3. Aplikacja przełącza się na nową wersję:
    - **po cichu**, jeśli nowa wersja jest gotowa w ciągu 4 s od startu albo po powrocie do aplikacji, która była w tle dłużej niż 60 s (czyli praktycznie między sesjami);
    - **przez komunikat „Nowa wersja — odśwież”** (snackbar) w pozostałych przypadkach.
 4. **Nigdy w trakcie scenariusza ani quizu.** Gdy `runtime.inSession` ma wartość true, aktualizacja czeka do wyjścia z ekranu.
-5. Nawigacja działa offline: SW zwraca `index.html` z cache. Żądania do innych domen (Supabase) omijają cache.
+5. Przeładowanie po aktualizacji to nawigacja pod adresem `?r=…` (nie `location.reload()`), po starcie parametr jest usuwany. Worker odpowiada tylko z cache własnej wersji, oddaje odpowiedzi z `Cache-Control: no-cache` i na komunikat `GET_VERSION` zwraca swój numer. Strona porównuje go z załadowanym kodem i przy niezgodności przeładowuje się raz (poza scenariuszem/quizem); jeśli to nie pomaga, pokazuje „zamknij aplikację całkiem i otwórz ją jeszcze raz”.
+6. Nawigacja działa offline: SW zwraca `index.html` z cache. Żądania do innych domen (Supabase) omijają cache.
 
 ## Backend: tryb local i Supabase
 
@@ -164,6 +166,7 @@ Po 1–2 minutach nowa wersja jest na Pages. Zainstalowane aplikacje zaktualizuj
 ## Testy
 
 Testy Playwright są poza repo, w katalogu `/workspace/zrm-trener/testy/`:
+- `run-v050.mjs`: poprawki po teście Pacjenta Zero (werdykt, B1–B13, N1/N3/N10, poprawki Projektanta, aktualizacja SW; ok. 126 sprawdzeń).
 - `run-prototyp.mjs`: pełne E2E (ponad 100 sprawdzeń; `REDUCED=1 SHOT_DIR=…` robi zrzuty bez animacji) obejmujące:
   - wszystkie zakładki;
   - scenariusz od briefingu do omówienia, z pauzą i końcem czasu;

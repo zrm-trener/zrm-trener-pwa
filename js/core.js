@@ -16,6 +16,33 @@ export const runtime = {
   lastResult: null,
 };
 
+/** Odmiana liczebnika: 1 → one, 2–4 (poza 12–14) → few, reszta → many. */
+export function plural(n, one, few, many) {
+  const a = Math.abs(n);
+  if (a === 1) return one;
+  const m10 = a % 10, m100 = a % 100;
+  return m10 >= 2 && m10 <= 4 && !(m100 >= 12 && m100 <= 14) ? few : many;
+}
+export const nDecyzji = (n) => `${n} ${plural(n, "decyzja", "decyzje", "decyzji")}`;
+export const nScenariuszy = (n) => `${n} ${plural(n, "scenariusz", "scenariusze", "scenariuszy")}`;
+
+/** Czy to urządzenie ma Vibration API (Safari na iOS go nie ma). */
+export function vibrationSupported() {
+  return typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
+}
+export function isIOS() {
+  const ua = navigator.userAgent || "";
+  return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+export function isAndroid() { return /Android/i.test(navigator.userAgent || ""); }
+
+/** Treści płatne zablokowane także z bezpośredniego adresu (makieta — blokada w routerze/ekranie). */
+export async function scenarioLocked(id) {
+  const idx = await loadIndex();
+  const m = idx.scenarios.find((s) => s.id === id);
+  return Boolean(m) && !m.free && !getState().purchased;
+}
+
 export function go(hash) {
   if (location.hash === hash) window.dispatchEvent(new HashChangeEvent("hashchange"));
   else location.hash = hash;

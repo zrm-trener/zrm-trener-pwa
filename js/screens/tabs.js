@@ -1,6 +1,7 @@
 /** Zakładki: Start, Nauka, Testy, Wiedza, Postępy. */
 import { h, icon, catChip, CAT_ICON, CAT_LABEL, openModal, snackbar } from "../ui.js";
-import { tabScreen, subScreen, go, humor, loadIndex, loadJSON, listItem, mockFooter, t15Footer, runtime, openFeedback } from "../core.js";
+import { tabScreen, subScreen, go, humor, loadIndex, loadJSON, loadScenario, listItem, mockFooter, t15Footer, runtime, openFeedback, plural, nDecyzji, nScenariuszy } from "../core.js";
+import { verdict } from "../scoring.js";
 import { getState, updateState, loadResults, loadSession, currentStreak, todayKey, addReview, markActiveToday } from "../storage.js";
 import { FREE_SCENARIOS } from "../config.js";
 import { installEntry } from "./install.js";
@@ -8,6 +9,18 @@ import { installEntry } from "./install.js";
 /* ---------------- Start ---------------- */
 /** Odmiana „dzień / dni” — jedna funkcja dla Startu i Postępów. */
 export function dniLabel(n) { return `${n} ${n === 1 ? "dzień" : "dni"}`; }
+
+/** Scenariusz dnia (B9): obraca się co dzień wśród darmowych; limit i kategoria są prawdziwe. */
+export async function dailyPick() {
+  const idx = await loadIndex();
+  const free = idx.scenarios.filter((x) => !x.hidden && x.free);
+  const day = Math.floor(new Date(`${todayKey()}T00:00:00Z`).getTime() / 86400000);
+  const meta = free[((day % free.length) + free.length) % free.length] || idx.scenarios[0];
+  const sc = await loadScenario(meta.id);
+  const first = sc.nodes[sc.startNodeId];
+  return { id: meta.id, category: meta.category, title: meta.title, limit: first?.timeLimitSec || 20 };
+}
+export const dailyLabel = (d) => `${d.limit} s · dziś: ${CAT_LABEL[d.category] || d.title}`;
 
 export async function startScreen() {
   const s = getState();
@@ -25,6 +38,7 @@ export async function startScreen() {
   const streakText = streak >= 7 ? humor("streak7", { n: streak }) : streak >= 3 ? humor("streak3", { n: streak }) : streak > 0 ? `${dniLabel(streak)} z rzędu.` : "Zacznij serię jedną decyzją.";
   const sessionMeta = session ? list.find((x) => x.id === session.scenarioId) : null;
   const contTarget = sessionMeta || list[0];
+  const daily = await dailyPick();
   const contLabel = sessionMeta
     ? `${sessionMeta.title} · krok ${Math.min((session.history?.length || 0) + 1, 3)} z 3`
     : `${contTarget.title} · od początku`;
@@ -43,7 +57,7 @@ export async function startScreen() {
         h("span", { class: "grow" }, h("b", { style: { display: "block" } }, sessionMeta ? "Kontynuuj" : "Zacznij scenariusz"), h("span", { class: "small" }, contLabel)),
         h("span", { class: "go" }, icon("play")))),
     h("div", { class: "grid2" },
-      h("a", { class: "tile", href: `#/scenariusz/${list[0].id}?dzienna=1`, "data-testid": "tile-daily" }, h("span", { class: "ti" }, icon("timer")), h("b", {}, "Jedna decyzja dziennie"), h("span", { class: "small muted" }, "60 s · nowa dziś")),
+      h("a", { class: "tile", href: `#/scenariusz/${daily.id}?dzienna=1`, "data-testid": "tile-daily" }, h("span", { class: "ti" }, icon("timer")), h("b", {}, "Jedna decyzja dziennie"), h("span", { class: "small muted", "data-testid": "tile-daily-sub" }, dailyLabel(daily))),
       h("a", { class: "tile", href: "#/powtorki", "data-testid": "tile-reviews" }, h("span", { class: "ti blue" }, icon("refresh")), h("b", {}, "Powtórki na dziś"), h("span", { class: "small muted" }, reviews ? `${reviews} do zrobienia · ok. ${Math.max(1, Math.ceil(reviews * 0.7))} min` : "brak na dziś"))),
     h("div", { class: "row" }, h("h2", { class: "grow", style: { fontWeight: 800 } }, "Szybki scenariusz"), h("a", { href: "#/scenariusze", class: "btn btn-text" }, "Wszystkie")),
     h("div", { class: "grid3" },
@@ -59,19 +73,31 @@ export async function startScreen() {
 }
 
 /* ---------------- Nauka ---------------- */
+/** Stan lekcji liczony z postępu użytkownika (B3): done / current (następna) / todo / locked. Nowy użytkownik: 0 zrobionych. */
+export function lessonStates(p, s = getState()) {
+  let assigned = false;
+  return p.lessons.map((l) => {
+    if (s.lessons[`${p.id}/${l.id}`] === "done") return "done";
+    if (l.state === "locked" && !s.purchased) return "locked";
+    if (!assigned) { assigned = true; return "current"; }
+    return "todo";
+  });
+}
+
 export async function naukaScreen() {
   const n = await loadJSON("./content/nauka.json");
   const s = getState();
-  const prog = (p) => p.lessons.filter((l) => s.lessons[`${p.id}/${l.id}`] === "done" || l.state === "done").length;
+  const prog = (p) => lessonStates(p, s).filter((x) => x === "done").length;
   return tabScreen("nauka", "Nauka", [
     h("a", { class: "card accent", href: `#/nauka/${n.highlight.id}`, style: { textDecoration: "none" }, "data-testid": "erc2025" },
-      h("div", { class: "row" }, h("span", { class: "tag", style: { background: "#1f1c00", color: "#f6e600" } }, "ZA DARMO"), h("span", { class: "small", style: { fontWeight: 700 } }, `${n.highlight.lessons.length} krótkich lekcji`)),
+      h("div", { class: "row" }, h("span", { class: "tag", style: { background: "#1f1c00", color: "#f6e600" } }, "ZA DARMO"), h("span", { class: "small", style: { fontWeight: 700 } }, `${n.highlight.lessons.length} ${plural(n.highlight.lessons.length, "krótka lekcja", "krótkie lekcje", "krótkich lekcji")}`)),
       h("h2", { class: "h2", style: { marginTop: "6px" } }, n.highlight.title),
       h("p", { class: "small" }, n.highlight.subtitle)),
     h("div", { class: "list" },
       n.paths.map((p) => {
         const d = prog(p);
-        const next = p.lessons.find((l) => l.state === "current" || l.state === "todo");
+        const sts = lessonStates(p, s);
+        const next = p.lessons.find((l, i) => sts[i] === "current");
         return h("a", { class: "list-item", href: `#/nauka/${p.id}`, "data-testid": `path-${p.id}` },
           h("span", { class: `lead cat-${p.category}` }, icon(CAT_ICON[p.category])),
           h("span", { class: "grow" },
@@ -89,19 +115,20 @@ export async function pathScreen(pathId) {
   const p = n.highlight.id === pathId ? { ...n.highlight, category: "torba" } : n.paths.find((x) => x.id === pathId);
   if (!p) return go("#/nauka");
   const s = getState();
-  const stateOf = (l) => (s.lessons[`${p.id}/${l.id}`] === "done" ? "done" : l.state);
-  const cur = p.lessons.find((l) => stateOf(l) === "current") || p.lessons.find((l) => stateOf(l) === "todo");
-  const done = p.lessons.filter((l) => stateOf(l) === "done").length;
+  const sts = lessonStates(p, s);
+  const stateOf = (l) => sts[p.lessons.indexOf(l)];
+  const cur = p.lessons.find((l) => stateOf(l) === "current");
+  const done = sts.filter((x) => x === "done").length;
   const mark = (st) => st === "done" ? h("span", { style: { color: "var(--poprawna-main)" } }, icon("checkCircle")) : st === "current" ? h("span", { style: { color: "var(--secondary)" } }, icon("clock")) : st === "locked" ? icon("lock") : icon("chev");
   return subScreen("nauka-sciezka", `Ścieżka ${CAT_LABEL[p.category] || ""}`.trim(), [
     h("div", { class: `card`, style: { background: `var(--${["als", "bls", "urazy"].includes(p.category) ? p.category : "surface"}-container, var(--surface-container-high))` } },
       h("div", { class: "row" }, icon(CAT_ICON[p.category] || "book"), h("b", { class: "h2 grow" }, p.title)),
-      h("p", { class: "small" }, `${p.lessons.length} lekcji · ${mockLabelShort()}`),
+      h("p", { class: "small" }, `${p.lessons.length} ${plural(p.lessons.length, "lekcja", "lekcje", "lekcji")} · ${mockLabelShort()}`),
       h("div", { class: "row" }, h("div", { class: `bar ${p.category} grow` }, h("i", { style: { width: `${(done / p.lessons.length) * 100}%` } })), h("b", { class: "tnum" }, `${done} z ${p.lessons.length}`))),
     h("div", { class: "list" },
       p.lessons.map((l) => {
         const st = stateOf(l);
-        return listItem({ href: st === "locked" ? null : `#/lekcja/${p.id}/${l.id}`, onclick: st === "locked" ? () => go("#/zakup") : null, lead: mark(st), title: l.title, sub: st === "locked" ? "pełna wersja" : `${l.minutes} min${st === "current" ? " · w toku" : ""}`, trailing: null });
+        return listItem({ href: st === "locked" ? null : `#/lekcja/${p.id}/${l.id}`, onclick: st === "locked" ? () => go("#/zakup") : null, lead: mark(st), title: l.title, sub: st === "locked" ? "pełna wersja" : `${l.minutes} min${st === "current" ? " · następna" : st === "done" ? " · zrobiona" : ""}`, trailing: null });
       })),
     cur ? h("button", { class: "btn btn-filled btn-big btn-block", onclick: () => go(`#/lekcja/${p.id}/${cur.id}`) }, `Kontynuuj: ${cur.title.split(" ·")[0]}`) : null,
     mockFooter("Treści lekcji"),
@@ -115,12 +142,15 @@ export async function lessonScreen(pathId, lessonId) {
   const p = n.highlight.id === pathId ? { ...n.highlight, category: "torba" } : n.paths.find((x) => x.id === pathId);
   const l = p?.lessons.find((x) => x.id === lessonId);
   if (!l) return go("#/nauka");
+  if (l.state === "locked" && !getState().purchased) { go("#/zakup"); return null; } // B10
+  runtime.currentScenarioId = null;
   const body = h("div", { class: "stack" });
   const showQuestion = () => {
+    // B2: replaceChildren natywnie NIE spłaszcza tablic — rozwijamy je przez spread
     body.replaceChildren(
       h("p", { class: "overline" }, "Pytanie kontrolne"),
       h("p", { class: "question" }, "[Pytanie kontrolne — treść po recenzji klinicznej]"),
-      ["Odpowiedź A — [po recenzji]", "Odpowiedź B — [po recenzji]"].map((txt, i) =>
+      ...["Odpowiedź A — [po recenzji]", "Odpowiedź B — [po recenzji]"].map((txt, i) =>
         h("button", { class: "qopt", onclick: (e) => {
           const ok = i === 0;
           body.querySelectorAll(".qopt").forEach((b) => (b.disabled = true));
@@ -130,16 +160,21 @@ export async function lessonScreen(pathId, lessonId) {
           markActiveToday();
           body.append(
             h("p", { class: ok ? "ok-box" : "bad-box", role: "status" }, ok ? humor("lessonDone") : humor("quizWrong")),
-            h("button", { class: "btn btn-filled btn-block", onclick: () => go(`#/nauka/${p.id}`) }, "Wróć do ścieżki"));
+            h("button", { class: "btn btn-filled btn-block", "data-testid": "lesson-back", onclick: () => go(`#/nauka/${p.id}`) }, "Wróć do ścieżki"));
         } }, h("span", { class: "key" }, "AB"[i]), txt)));
   };
   body.append(
     h("div", { class: "card" }, h("p", { class: "overline" }, "Treść lekcji"), h("p", {}, "[Treść lekcji — po recenzji klinicznej]")),
     h("button", { class: "btn btn-filled btn-big btn-block", onclick: showQuestion, "data-testid": "lesson-next" }, "Dalej: pytanie kontrolne"));
-  return subScreen("lekcja", l.title, [body, h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "watpliwosc", screen: "lekcja" }) }, icon("flag"), "Zgłoś wątpliwość"), mockFooter()], { backTo: `#/nauka/${p.id}`, closeIcon: true });
+  return subScreen("lekcja", l.title, [body, h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "watpliwosc", screen: `lekcja/${p.id}/${l.id}`, scenarioId: null }) }, icon("flag"), "Zgłoś wątpliwość"), mockFooter()], { backTo: `#/nauka/${p.id}`, closeIcon: true });
 }
 
 /* ---------------- Testy ---------------- */
+/** Znacznik „Lekcje” (N6): te kafelki prowadzą do ścieżek w Nauce, nie do testu na czas. */
+function lessonsTag() {
+  return h("span", { class: "row", style: { gap: "6px" } }, h("span", { class: "tag tag-info" }, "Lekcje"), icon("chev"));
+}
+
 export async function testyScreen() {
   const s = getState();
   const session = loadSession();
@@ -154,11 +189,11 @@ export async function testyScreen() {
     h("div", { class: "list" },
       mode("timer", "Scenariusz na czas", "limit na każdy krok, parametry zmieniają się", "#/scenariusze"),
       mode("help", "Szybki quiz", "5–10 pytań · ok. 2 min", "#/quiz", null, "cat-torba"),
-      mode("doc", "Egzamin próbny", "bez podpowiedzi, losowe scenariusze, raport", "#/egzamin"),
+      mode("doc", "Egzamin próbny", "w przygotowaniu — nie jest jeszcze dostępny", "#/egzamin"),
       listItem({ href: "#/powtorki", lead: icon("refresh"), title: "Powtórki błędów", sub: "opanowane po 2 poprawnych z rzędu", trailing: reviews ? h("span", { class: "badge", style: { position: "static" } }, String(reviews)) : undefined, testid: "mode-powtorki" }),
-      mode("bag", "Torba ZRM", "dobierz leki z wykazu (zał. 1 pkt 31)", "#/nauka/torba"),
-      mode("fork", "Pułapki kompetencji", "samodzielnie czy po konsultacji?", "#/nauka/pulapki")),
-    h("p", { class: "small" }, h("span", { class: "tag tag-free" }, "ZA DARMO"), ` ${FREE_SCENARIOS} scenariusze i szybki quiz · reszta w `, h("a", { href: "#/zakup" }, "pełnej wersji")),
+      mode("bag", "Torba ZRM", "Lekcje: leki z wykazu (zał. 1 pkt 31)", "#/nauka/torba", lessonsTag()),
+      mode("fork", "Pułapki kompetencji", "Lekcje: samodzielnie czy po konsultacji?", "#/nauka/pulapki", lessonsTag())),
+    h("p", { class: "small row", style: { flexWrap: "wrap", gap: "4px 8px" } }, h("span", { class: "tag tag-free" }, "ZA DARMO"), `${nScenariuszy(FREE_SCENARIOS)} i szybki quiz · reszta w`, h("a", { class: "link-48", href: "#/zakup", "data-testid": "to-full" }, "pełnej wersji")),
     mockFooter(),
   ]);
 }
@@ -176,7 +211,7 @@ export async function scenarioListScreen() {
           href: locked ? "#/zakup" : `#/scenariusz/${m.id}`,
           lead: icon(locked ? "lock" : CAT_ICON[m.category]), leadClass: `cat-${m.category}`,
           title: m.title,
-          sub: `${m.level} · ok. ${m.estimatedMinutes} min${locked ? " · pełna wersja" : m.free ? " · za darmo" : ""}${last ? ` · ostatnio: ${last.passed ? "zaliczony" : "niezaliczony"}` : ""}`,
+          sub: `${m.level} · ok. ${m.estimatedMinutes} min${locked ? " · pełna wersja" : m.free ? " · za darmo" : ""}${last ? ` · ostatnio: ${verdict(last).passed ? "zaliczony" : "niezaliczony"}` : ""}`,
           testid: `sc-${m.id}`,
         });
       })),
@@ -187,10 +222,11 @@ export async function scenarioListScreen() {
 export function examScreen() {
   return subScreen("egzamin", "Egzamin próbny", [
     h("div", { class: "big-circle" }, icon("doc")),
-    h("h2", { class: "h2", style: { textAlign: "center" } }, "Egzamin próbny — w pełnej wersji"),
-    h("p", { class: "muted", style: { textAlign: "center" } }, "Losowe scenariusze bez podpowiedzi i raport na końcu. W prototypie dostępny jest pojedynczy scenariusz na czas i szybki quiz."),
-    h("a", { class: "btn btn-filled btn-block", href: "#/scenariusze" }, "Scenariusz na czas"),
-    h("a", { class: "btn btn-outline btn-block", href: "#/zakup" }, "Pełna wersja"),
+    h("div", { class: "row", style: { justifyContent: "center" } }, h("span", { class: "tag tag-info", "data-testid": "exam-soon" }, "Wkrótce")),
+    h("h1", { class: "h2", style: { textAlign: "center" } }, "Egzamin próbny — w przygotowaniu"),
+    h("p", { class: "muted", style: { textAlign: "center" } }, "Losowe scenariusze bez podpowiedzi i raport na końcu. W tej wersji prototypu egzaminu jeszcze nie ma — zakup pełnej wersji go nie odblokuje."),
+    h("a", { class: "btn btn-filled btn-big btn-block", href: "#/scenariusze" }, "Scenariusz na czas"),
+    h("a", { class: "btn btn-text btn-block", href: "#/zakup", "data-testid": "exam-full" }, "Zobacz, co będzie w pełnej wersji"),
   ], { backTo: "#/testy" });
 }
 
@@ -284,7 +320,7 @@ export function postepyScreen() {
   const weakest = ["als", "bls", "urazy"].map((c) => ({ c, a: catAcc(c) })).filter((x) => x.a != null).sort((a, b) => a.a - b.a)[0];
   return tabScreen("postepy", "Postępy", [
     h("div", { class: "grid3" },
-      h("div", { class: "stat" }, h("b", {}, String(results.length)), h("span", { class: "small muted" }, "scenariusze")),
+      h("div", { class: "stat" }, h("b", {}, String(results.length)), h("span", { class: "small muted" }, plural(results.length, "scenariusz", "scenariusze", "scenariuszy"))),
       h("div", { class: "stat" }, h("b", {}, `${acc}%`), h("span", { class: "small muted" }, "trafne decyzje")),
       h("div", { class: "stat" }, h("b", {}, `${avg} s`), h("span", { class: "small muted" }, "śr. czas decyzji"))),
     h("section", { class: "card" },
@@ -311,7 +347,7 @@ export function postepyScreen() {
       h("div", { class: "grow" }, h("p", { class: "overline", style: { color: "inherit" } }, "Słaby obszar"), h("b", {}, CAT_LABEL[weakest.c])),
       h("a", { class: "btn btn-filled", href: "#/scenariusze" }, "Ćwicz")) : null,
     h("section", { class: "card stack" }, h("b", {}, "Twoje omówienia"),
-      results.slice(0, 5).map((r) => listItem({ href: `#/omowienie/${r.id}`, lead: icon(r.passed ? "check" : "close"), title: r.scenarioTitle, sub: `${new Date(r.finishedAt).toLocaleString("pl-PL")} · ${r.correctCount} z ${r.stepCount}` }))),
+      results.slice(0, 5).map((r) => listItem({ href: `#/omowienie/${r.id}`, lead: icon(verdict(r).passed ? "check" : "close"), title: r.scenarioTitle, sub: `${new Date(r.finishedAt).toLocaleString("pl-PL")} · ${verdict(r).correct} z ${verdict(r).total}` }))),
     laterTile(),
   ]);
 }

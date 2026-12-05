@@ -18,3 +18,28 @@ Nad polem opisu: Nie wpisuj danych pacjentów ani innych osób
 Pod polem „Kontakt (opcjonalnie)”: Podaj e-mail lub telefon tylko wtedy, gdy chcesz, żebyśmy odpowiedzieli na zgłoszenie. Użyjemy go wyłącznie do kontaktu w tej sprawie, na podstawie Twojej zgody wyrażonej przez podanie danych (art. 6 ust. 1 lit. a RODO). Dane są przechowywane w Supabase (UE, Frankfurt) i usuwamy je najpóźniej 12 miesięcy po zamknięciu zgłoszenia. Możesz w każdej chwili cofnąć zgodę i zażądać usunięcia danych: [e-mail]. Administrator: [dane administratora]. Więcej w Polityce prywatności [link].
 
 Placeholdery [e-mail], [dane administratora], [link] uzupełni Halinka. 12 miesięcy do potwierdzenia przez Michała. Teksty do prototypu; weryfikacja prawnika przed publicznym startem.
+
+---
+
+## Uzupełnienia potwierdzone przez Prawnika 2026-12-05
+
+*(potwierdzone przez Prawnika 2026-12-05)*
+
+### Formularz zgłoszeń: jedno ostrzeżenie nad polem opisu (T13, B17)
+Jeden żółty box, bez drugiego akapitu i bez załączników ze zdjęciami. Tekst dosłownie:
+
+> Nie wpisuj danych pacjentów ani innych osób, miejsc ani dat rzeczywistych zdarzeń, ani własnych danych zdrowotnych.
+
+### Onboarding i Prywatność: zgoda na informacje handlowe (T6, N5)
+Pusty (niezaznaczony), nieobowiązkowy checkbox. Tekst dosłownie:
+
+> Wyrażam zgodę na otrzymywanie informacji handlowych o ZRM Trener w powiadomieniach aplikacji. Zgodę mogę w każdej chwili wycofać w Ustawieniach.
+
+W Prywatności: etykieta „Informacje handlowe”, opis „powiadomienia”. Nigdzie nie wspominamy o e-mailu. Systemowe pozwolenie na powiadomienia to osobna sprawa i nie zastępuje tej zgody. Zgoda zapisywana lokalnie, z datą, z możliwością wycofania (`consents.t6`, `consents.t6At`; wersja tekstu zgód: `2026-12-05-v2`).
+
+### Reguła zaliczenia scenariusza (N8/N9, 2026-12-05)
+To nie jest tekst prawny, ale dopisek przy werdykcie musi brzmieć dokładnie: „Próg dydaktyczny, nie wymóg ERC.” (jedno miejsce: `PASS_RULE.note` w `js/config.js`).
+
+### Retencja zgłoszeń (N4)
+Zdanie „usuwamy je najpóźniej 12 miesięcy po zamknięciu zgłoszenia” zostaje bez zmian do decyzji Michała. `pg_cron` pozostaje wyłączony.
+

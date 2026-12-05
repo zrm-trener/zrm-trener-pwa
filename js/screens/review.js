@@ -1,6 +1,7 @@
 /** Szybki quiz (10) i powtórki (22–24): pytanie wraca, aż 2 poprawne odpowiedzi z rzędu. */
 import { h, icon, catChip, CAT_LABEL } from "../ui.js";
 import { subScreen, go, humor, loadJSON, runtime, mockFooter, openFeedback } from "../core.js";
+import { dailyPick } from "./tabs.js";
 import { getState, updateState, addReview, answerReview, REVIEW_TARGET, markActiveToday, todayKey } from "../storage.js";
 
 /* ---------------- quiz ---------------- */
@@ -68,23 +69,26 @@ export async function quizScreen() {
 }
 
 /* ---------------- powtórki: lista ---------------- */
-export function reviewsScreen() {
+export async function reviewsScreen() {
   const r = getState().reviews;
-  if (!r.length)
+  if (!r.length) {
+    const daily = await dailyPick();
     return subScreen("powtorki", "Powtórki", [
       h("div", { class: "big-circle" }, icon("check")),
       h("h2", { class: "h1", style: { textAlign: "center" }, "data-testid": "reviews-empty" }, humor(sessionStorage.getItem("zrm-reviews-done") ? "reviewsDone" : "reviewsEmpty")),
       h("p", { class: "muted", style: { textAlign: "center" } }, "Na dziś nie ma powtórek. Błędy ze scenariuszy, quizu i lekcji pojawią się tutaj."),
       h("div", { class: "spacer" }),
-      h("a", { class: "btn btn-filled btn-big btn-block", href: "#/scenariusz/als-makieta-01?dzienna=1" }, "Jedna decyzja dziennie · 60 s"),
+      h("a", { class: "btn btn-filled btn-big btn-block", href: `#/scenariusz/${daily.id}?dzienna=1`, "data-testid": "reviews-daily" }, `Jedna decyzja dziennie · ${daily.limit} s`),
       h("a", { class: "btn btn-outline btn-block", href: "#/quiz" }, "Szybki quiz"),
     ], { backTo: "#/testy" });
-  const mastered = r.reduce((a, x) => a + x.streak, 0);
-  const total = r.length * REVIEW_TARGET;
+  }
+  const md = getState().masteredToday;
+  const mastered = md && md.day === todayKey() ? md.n : 0; // jednostka: pozycja (pytanie/krok), nie „odpowiedzi”
+  const total = r.length + mastered;
   return subScreen("powtorki", "Powtórki", [
     h("section", { class: "card row" },
-      h("div", { class: "donut", role: "img", "aria-label": `Opanowane ${mastered} z ${total} odpowiedzi`, style: { "--p": Math.round((mastered / total) * 100) } }, h("span", { class: "tnum" }, `${mastered}/${total}`)),
-      h("div", {}, h("b", { class: "h2" }, `Na dziś: ${r.length}`), h("p", { class: "small muted" }, `Powtórki, zanim wiedza się zatrze. Ok. ${Math.max(1, Math.ceil(r.length * 0.7))} min.`), h("p", { class: "xs muted" }, `Opanowane odpowiedzi: ${mastered} z ${total} (${REVIEW_TARGET} poprawne z rzędu na pytanie)`))),
+      h("div", { class: "donut", "data-testid": "rev-donut", role: "img", "aria-label": `Opanowane ${mastered} z ${total}`, style: { "--p": Math.round((mastered / total) * 100) } }, h("span", { class: "tnum" }, `${mastered}/${total}`)),
+      h("div", {}, h("b", { class: "h2" }, `Na dziś: ${total}`), h("p", { class: "small muted" }, `Powtórki, zanim wiedza się zatrze. Ok. ${Math.max(1, Math.ceil(total * 0.7))} min.`), h("p", { class: "small muted", "data-testid": "rev-state" }, `Opanowane: ${mastered} z ${total}`))),
     h("p", { class: "small" }, "Pytanie wraca, aż odpowiesz dobrze ", h("b", {}, "2 razy z rzędu"), "."),
     h("div", { class: "list" }, r.map((x) => h("div", { class: "list-item", style: { cursor: "default" } },
       ["als", "bls", "urazy"].includes(x.category) ? catChip(x.category) : h("span", { class: "chip", style: { cursor: "default" } }, CAT_LABEL[x.category] || "Fiszka"),

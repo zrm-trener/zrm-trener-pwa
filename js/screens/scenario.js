@@ -1,10 +1,11 @@
 /** Scenariusz: briefing → decyzje z timerem → pauza / koniec czasu → omówienie → karta wiarygodności. */
 import { h, icon, catChip, openModal, snackbar, fmtSec, download } from "../ui.js";
-import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSourceSheet } from "../core.js";
+import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSourceSheet, nDecyzji, vibrationSupported, scenarioLocked } from "../core.js";
+import { verdict, ruleText } from "../scoring.js";
 import { createEngine } from "../engine.js";
 import { getState, updateState, saveResult, resultFromSnapshot, saveSession, loadSession, clearSession, loadResults, addReview, markActiveToday, todayKey } from "../storage.js";
 import { T } from "../legal.js";
-import { APP_NAME, CONTENT_LABEL, APP_VERSION } from "../config.js";
+import { APP_NAME, CONTENT_LABEL, APP_VERSION, PASS_RULE } from "../config.js";
 
 const PHASE_LABEL = { spokojnie: "Spokojnie", uwaga: "Uwaga", krytycznie: "Krytycznie" };
 const PHASE_ICON = { spokojnie: "clock", uwaga: "warn", krytycznie: "octagon" };
@@ -22,7 +23,7 @@ export async function briefingScreen(id, query) {
   return subScreen("briefing", "", [
     h("div", { class: "row" }, catChip(sc.category), h("span", { class: "chip", style: { cursor: "default" } }, `Rola: ${sc.playerRole}`)),
     h("h1", { class: "h1" }, sc.title),
-    h("p", { class: "small muted" }, `${sc.level} · ok. ${sc.estimatedMinutes} min · ${Object.values(sc.nodes).filter((n) => n.type === "decision").length} decyzje · limit ${Math.min(...Object.values(sc.nodes).filter((n) => n.type === "decision").map((n) => n.timeLimitSec))}–${Math.max(...Object.values(sc.nodes).filter((n) => n.type === "decision").map((n) => n.timeLimitSec))} s na krok${daily ? " · tryb: jedna decyzja dziennie" : ""}`),
+    h("p", { class: "small muted" }, `${sc.level} · ok. ${sc.estimatedMinutes} min · ${nDecyzji(Object.values(sc.nodes).filter((n) => n.type === "decision").length)} · limit ${Math.min(...Object.values(sc.nodes).filter((n) => n.type === "decision").map((n) => n.timeLimitSec))}–${Math.max(...Object.values(sc.nodes).filter((n) => n.type === "decision").map((n) => n.timeLimitSec))} s na krok${daily ? " · tryb: jedna decyzja dziennie" : ""}`),
     sc.status === "testowy" ? h("div", { class: "warn-box" }, icon("warn"), h("span", {}, sc.banner || "Scenariusz-makieta")) : null,
     h("section", { class: "card" },
       h("p", { class: "overline" }, sc.dispatch.title),
@@ -46,14 +47,17 @@ export async function briefingScreen(id, query) {
 export async function playScreen(id, query) {
   const sc = await loadScenario(id);
   runtime.currentScenarioId = sc.id;
+  if (await scenarioLocked(sc.id)) { go("#/zakup"); return null; } // B10: płatne także z bezpośredniego adresu
   const daily = query.get("dzienna") === "1";
   let engine;
+  let restoredTimeout = null; // B5: ekran „Czas na decyzję minął” przeżywa odświeżenie
   if (runtime.play && runtime.play.scenario.id === sc.id && !runtime.play.finished) {
     engine = runtime.play.engine;
   } else {
     const saved = loadSession(); // Start z briefingu czyści sesję; inaczej (wznów, przeładowanie) wznawiamy
     if (saved && saved.scenarioId === sc.id) {
       engine = createEngine(sc, { restore: saved.engine });
+      restoredTimeout = saved.pendingTimeout || null;
       runtime.play = { engine, scenario: sc, daily: saved.daily };
     } else {
       engine = createEngine(sc);
@@ -71,7 +75,8 @@ export async function playScreen(id, query) {
   const clock = h("span", { class: "clock", role: "timer", "aria-live": "off", "data-testid": "clock" });
   const srLive = h("span", { class: "sr-only", "aria-live": "assertive" });
   const progI = h("i", {});
-  const vibrNote = h("span", { class: "xs", style: { display: "none", padding: "0 0 2px" } }, "wibracja");
+  const canVibrate = vibrationSupported(); // B13: iOS/Safari nie ma navigator.vibrate
+  const vibrNote = h("span", { class: "xs", "data-testid": "vibr-note", style: { display: "none", padding: "0 0 2px" } }, "wibracja");
   const pauseBtn = h("button", { class: "icon-btn", "aria-label": "Pauza", "data-testid": "pause", onclick: () => openPause() }, icon("pause"));
   const timerbar = h("div", { class: "timerbar", "data-phase": "spokojnie" },
     h("div", { class: "trow" }, h("div", { class: "state" }, stateIcon, h("div", { style: { minWidth: 0 } }, stateLabel, stepLabel)), clock, pauseBtn),
@@ -90,8 +95,9 @@ export async function playScreen(id, query) {
   let lastSaved = 0;
   const totalSteps = Object.values(sc.nodes).filter((n) => n.type === "decision").length;
 
+  let pendingTimeout = null;
   function persist() {
-    saveSession({ scenarioId: sc.id, daily: play.daily, engine: engine.serialize() });
+    saveSession({ scenarioId: sc.id, daily: play.daily, engine: engine.serialize(), pendingTimeout });
   }
 
   function renderBody(snap) {
@@ -166,7 +172,7 @@ export async function playScreen(id, query) {
     if (play.daily) {
       result.daily = true;
       result.aborted = false;
-      result.passed = snap.history.length > 0 && snap.history.every((s) => s.correct && !s.critical);
+      result.totalSteps = snap.history.length; // tryb dzienny: jedna decyzja, liczy się tylko ona
     }
     saveResult(result);
     clearSession();
@@ -188,7 +194,9 @@ export async function playScreen(id, query) {
   }
 
   function showTimeout(step) {
+    document.querySelectorAll(".scrim").forEach((x) => x.remove()); // B4: arkusze (parametry, SBAR) nie zasłaniają ekranu końca czasu
     overlayOpen = true;
+    pendingTimeout = step;
     engine.pause("timeout-screen");
     persist();
     const node = sc.nodes[step.nodeId];
@@ -202,10 +210,11 @@ export async function playScreen(id, query) {
         h("h1", { class: "h1", id: "to-title", tabindex: "-1" }, "Czas na decyzję minął"),
         h("p", {}, `Krok ${stepNo} · limit ${node.timeLimitSec} s. Brak decyzji też jest decyzją: stan pacjenta zmienił się zgodnie z przebiegiem scenariusza.`),
         h("div", { class: "monitor", style: { padding: "12px 14px" } }, h("p", { class: "ml" }, "Zmiana parametrów"), h("p", { style: { fontWeight: 800, color: String(node.timeout?.consequence || "[").startsWith("[") ? "inherit" : "var(--mon-alarm)" } }, node.timeout?.consequence || "[zmiana stanu — po recenzji klinicznej]")),
-        crit ? h("div", { class: "crit-box" }, h("div", { class: "row" }, h("span", { style: { color: "var(--krytycznie-main)", "--ico-on": "var(--krytycznie-on)" } }, icon("octagon")), h("b", {}, "Błąd krytyczny")), h("p", { class: "small" }, `${node.timeout?.criticalLabel || "[nazwa błędu]"}. Scenariusz będzie niezaliczony; możesz go dokończyć, by przećwiczyć dalsze kroki.`)) : null,
+        !crit ? h("p", { class: "small", "data-testid": "timeout-rule" }, "Koniec czasu w kroku oznacza wynik „Niezaliczony”.") : null,
+        crit ? h("div", { class: "crit-box" }, h("div", { class: "row" }, h("span", { style: { color: "var(--krytycznie-main)", "--ico-on": "var(--krytycznie-on)" } }, icon("octagon")), h("b", {}, "Błąd krytyczny")), h("p", { class: "small" }, `${node.timeout?.criticalLabel || "[nazwa błędu]"}. Błąd krytyczny wyklucza zaliczenie scenariusza; możesz go dokończyć, by przećwiczyć dalsze kroki.`)) : null,
         h("div", { class: "spacer" }),
-        !nextIsEnd ? h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": "timeout-next", onclick: () => { ov.remove(); overlayOpen = false; engine.resume(); renderBody(engine.getSnapshot()); } }, `Dalej: krok ${stepNo + 1}`) : null,
-        h("button", { class: `btn ${nextIsEnd ? "btn-filled btn-big" : "btn-outline"} btn-block`, "data-testid": "timeout-debrief", onclick: () => { ov.remove(); overlayOpen = false; if (!engine.getSnapshot().finished) engine.abort(); finish(engine.getSnapshot()); } }, nextIsEnd ? "Zobacz omówienie" : "Zakończ i zobacz omówienie"),
+        !nextIsEnd ? h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": "timeout-next", onclick: () => { ov.remove(); overlayOpen = false; pendingTimeout = null; engine.resume(); persist(); renderBody(engine.getSnapshot()); } }, `Dalej: krok ${stepNo + 1}`) : null,
+        h("button", { class: `btn ${nextIsEnd ? "btn-filled btn-big" : "btn-outline"} btn-block`, "data-testid": "timeout-debrief", onclick: () => { ov.remove(); overlayOpen = false; pendingTimeout = null; if (!engine.getSnapshot().finished) engine.abort(); finish(engine.getSnapshot()); } }, nextIsEnd ? "Zobacz omówienie" : "Zakończ i zobacz omówienie"),
         mockFooter()));
     root.append(ov);
     ov.querySelector("#to-title").focus();
@@ -258,7 +267,7 @@ export async function playScreen(id, query) {
       stateIcon.style.setProperty("--ico-on", ph === "uwaga" ? "var(--uwaga-container)" : "var(--krytycznie-main)");
       if (ph !== "spokojnie") srLive.textContent = `${PHASE_LABEL[ph]}: ${Math.ceil(snap.remainingMs / 1000)} sekund`;
     }
-    if (ph === "krytycznie" && settings.vibration && vibrated !== snap.nodeId && !snap.paused) {
+    if (ph === "krytycznie" && canVibrate && settings.vibration && vibrated !== snap.nodeId && !snap.paused) {
       vibrated = snap.nodeId;
       vibrNote.style.display = "block";
       try { navigator.vibrate?.([200, 100, 200]); } catch { /* brak API */ }
@@ -291,11 +300,12 @@ export async function playScreen(id, query) {
   window.__zrmExpire = () => { engine.expireTimer(); update(); };
 
   const snap0 = engine.getSnapshot();
-  if (snap0.finished) {
+  if (snap0.finished && !restoredTimeout) {
     finish(snap0);
     return h("div", { "data-screen": "decyzja" });
   }
-  renderBody(snap0);
+  if (restoredTimeout) overlayOpen = true; // zanim ruszy update(): inaczej zakończyłby scenariusz
+  if (!snap0.finished) renderBody(snap0);
   update();
   timer = setInterval(update, 200);
   document.addEventListener("visibilitychange", onVis);
@@ -309,7 +319,8 @@ export async function playScreen(id, query) {
     stop();
     runtime.inSession = false;
   };
-  if (snap0.paused) setTimeout(() => { engine.resume(); openPause(); }, 50);
+  if (restoredTimeout) setTimeout(() => showTimeout(restoredTimeout), 0);
+  else if (snap0.paused) setTimeout(() => { engine.resume(); openPause(); }, 50);
   return root;
 }
 
@@ -323,12 +334,22 @@ function correctOption(sc, nodeId) {
 
 /* ---------------- 18–19 omówienie ---------------- */
 export function resultSummary(r) {
-  const critIdx = (r.steps || []).findIndex((s) => s.critical);
-  const passed = r.passed;
-  const parts = [passed ? "Zaliczony" : "Niezaliczony", `${r.correctCount} z ${r.stepCount}`];
-  if (critIdx >= 0) parts.push(`błąd krytyczny w kroku ${critIdx + 1}`);
+  const v = verdict(r);
+  const parts = [v.passed ? "Zaliczony" : "Niezaliczony", `${v.correct} z ${v.total} decyzji trafnych`];
+  if (v.critIdx >= 0) parts.push(`błąd krytyczny w kroku ${v.critIdx + 1}`);
   else if (r.aborted && !r.daily) parts.push("przerwany");
-  return { passed, critIdx, text: parts.join(" / ") };
+  return { passed: v.passed, critIdx: v.critIdx, verdict: v, text: parts.join(" / ") };
+}
+
+/** Czerwony komunikat o błędzie krytycznym w omówieniu (tylko dla kroków oznaczonych critical). */
+function critMessage(r, sc, idx) {
+  const st = r.steps[idx];
+  const co = sc ? correctOption(sc, st.nodeId) : null;
+  const what = st.timedOut ? (sc?.nodes[st.nodeId]?.timeout?.criticalLabel || "brak decyzji w limicie czasu") : st.optionLabel;
+  return h("div", { class: "crit-box", role: "alert", "data-testid": "crit-msg" },
+    h("div", { class: "row" }, h("span", { style: { color: "var(--krytycznie-main)", "--ico-on": "var(--krytycznie-on)" } }, icon("octagon")), h("b", {}, `Błąd krytyczny w kroku ${idx + 1}`)),
+    h("p", { class: "small" }, `${what}. `, h("b", {}, "Dlaczego: "), co?.explanation || st.explanation || "[wyjaśnienie — po recenzji klinicznej]"),
+    st.source ? h("span", { class: "src-chip" }, icon("doc"), st.source) : null);
 }
 
 export async function debriefScreen(resultId) {
@@ -338,7 +359,7 @@ export async function debriefScreen(resultId) {
   runtime.currentScenarioId = r.scenarioId;
   const sum = resultSummary(r);
   const avg = r.stepCount ? Math.round(r.avgDecisionMs / 1000) : 0;
-  const cls = sum.passed ? "pass" : sum.critIdx >= 0 ? "fail" : "partial";
+  const cls = sum.passed ? "pass" : "fail"; // B1: kolor, kształt i słowo mówią to samo; „Zaliczony” nigdy przy zbyt małej liczbie trafnych
   const userPauses = (r.pauses || []).filter((p) => p.reason !== "timeout-screen");
   const stepCards = (r.steps || []).map((s, i) => {
     const co = sc ? correctOption(sc, s.nodeId) : null;
@@ -364,8 +385,12 @@ export async function debriefScreen(resultId) {
   } }, h("span", {}, `${restLabel} ⌄`)) : null;
   return subScreen("omowienie", "Omówienie", [
     h("section", { class: `result-card ${cls}`, "data-testid": "result" },
-      h("div", { class: "row" }, icon(sum.passed ? "checkCircle" : sum.critIdx >= 0 ? "octagon" : "warn"), h("div", {}, h("b", { class: "h2", style: { display: "block" } }, sum.passed ? "Zaliczony" : "Niezaliczony"), h("span", { class: "small" }, sum.text.split(" / ").slice(1).join(" / ")))),
-      h("div", { class: "nums" }, h("div", {}, h("b", {}, `${r.correctCount} z ${r.stepCount}`), h("span", { class: "xs" }, "kroki poprawne")), h("div", {}, h("b", {}, `${avg} s`), h("span", { class: "xs" }, "śr. czas decyzji")))),
+      h("div", { class: "row" }, icon(sum.passed ? "checkCircle" : sum.critIdx >= 0 ? "octagon" : "xSquare"), h("div", {}, h("b", { class: "h2", style: { display: "block" }, "data-testid": "verdict" }, sum.passed ? "Zaliczony" : "Niezaliczony"), h("span", { class: "small", "data-testid": "verdict-sub" }, sum.text.split(" / ").slice(1).join(" / ")))),
+      h("div", { class: "nums" }, h("div", {}, h("b", {}, `${sum.verdict.correct} z ${sum.verdict.total}`), h("span", { class: "xs" }, "decyzji trafnych")), h("div", {}, h("b", {}, `${avg} s`), h("span", { class: "xs" }, "śr. czas decyzji"))),
+      h("p", { class: "xs", "data-testid": "verdict-rule" },
+        `${ruleText()}${sum.verdict.noDecision ? ` Brak decyzji (${sum.verdict.noDecision}) liczy się jak krok błędny i daje Niezaliczony.` : ""}`,
+        sum.verdict.note ? ` ${sum.verdict.note}` : "")),
+    sum.critIdx >= 0 ? critMessage(r, sc, sum.critIdx) : null,
     h("p", { class: "small muted", "data-testid": "t10" }, T.T10),
     userPauses.length ? h("p", { class: "info-box" }, icon("pause"), h("span", {}, `Pauza: ${userPauses.length}× (zegar zatrzymany, bez dodatkowego czasu).`)) : null,
     r.daily ? h("p", { class: "info-box" }, icon("timer"), "Tryb: jedna decyzja dziennie.") : null,
@@ -396,6 +421,7 @@ function debriefText(r, sc, sum) {
     `${r.scenarioTitle} (wersja ${r.scenarioVersion})`,
     `Data: ${new Date(r.finishedAt).toLocaleString("pl-PL")}`,
     `Wynik: ${sum.text}`,
+    sum.verdict.provisional ? sum.verdict.note : null,
     T.T10,
     "",
     ...(r.steps || []).flatMap((s, i) => {
@@ -414,7 +440,7 @@ function debriefText(r, sc, sum) {
     T.T15,
     `Aplikacja ${APP_VERSION}`,
   ];
-  return lines.join("\n");
+  return lines.filter((l) => l !== null).join("\n");
 }
 
 /* ---------------- 20 karta wiarygodności ---------------- */

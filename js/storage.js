@@ -4,6 +4,8 @@
  * (postępy, ustawienia, zgody) — nie wymaga zgody T7.
  */
 
+import { countDecisionSteps } from "./scoring.js";
+
 const RESULTS_KEY = "zrm-trener-results-v1"; // zgodność z v0.1
 const STATE_KEY = "zrm-trener-state-v2";
 const SESSION_KEY = "zrm-trener-session-v1";
@@ -124,7 +126,8 @@ export function resultFromSnapshot(snap) {
     category: snap.scenario.category || "",
     startedAt: snap.startedAt ? new Date(snap.startedAt).toISOString() : null,
     finishedAt: snap.finishedAt ? new Date(snap.finishedAt).toISOString() : null,
-    passed: snap.passed,
+    // werdykt liczy scoring.verdict() z kroków i PASS_RULE — nie zapisujemy go na sztywno
+    totalSteps: countDecisionSteps(snap.scenario),
     aborted: snap.aborted,
     hadCritical: snap.hadCritical,
     score: snap.score,
@@ -175,6 +178,8 @@ export function answerReview(id, correct) {
       outcome = "progress";
       if (r.streak >= REVIEW_TARGET) {
         s.reviews = s.reviews.filter((x) => x.id !== id);
+        const day = todayKey();
+        s.masteredToday = { day, n: (s.masteredToday?.day === day ? s.masteredToday.n : 0) + 1 };
         outcome = "mastered";
       }
     } else {

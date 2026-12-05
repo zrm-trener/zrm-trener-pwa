@@ -106,7 +106,7 @@ W `paramSchema` można oznaczyć do 3 pól `"primary": true` — te są widoczne
 | `label` | string | tak | Tekst na przycisku. **Nie ujawniać** tu, czy opcja jest poprawna albo krytyczna. |
 | `next` | string | tak | Id następnego węzła. |
 | `correct` | boolean | tak | `true` = decyzja poprawna albo wariant uznany przez recenzenta za akceptowalny. |
-| `critical` | boolean | tak | `true` = błąd krytyczny. Scenariusz jest **niezaliczony**, niezależnie od pozostałych punktów. |
+| `critical` | boolean | tak | `true` = błąd krytyczny. Scenariusz jest **niezaliczony**, a omówienie pokazuje czerwony komunikat krytyczny. |
 | `points` | number | nie | Punkty za poprawność (domyślnie 0). Przyznawane tylko gdy `correct` jest `true`. |
 | `timeBonusMax` | number | nie | Maksymalna premia za czas (domyślnie 0). Liczona tylko przy `correct: true`. |
 | `explanation` | string | tak | Wyjaśnienie pokazywane w debriefie. |
@@ -116,7 +116,7 @@ W `paramSchema` można oznaczyć do 3 pól `"primary": true` — te są widoczne
 
 | Pole | Typ | Opis |
 |---|---|---|
-| `critical` | boolean | Czy sam upływ czasu jest błędem krytycznym (domyślnie `false`). |
+| `critical` | boolean | Czy brak decyzji w tym kroku jest błędem **krytycznym** (domyślnie `false`). Decyduje wyłącznie o tym, czy omówienie pokaże czerwony komunikat krytyczny. **Nie wpływa na zaliczenie:** koniec czasu w dowolnym kroku zawsze daje „Niezaliczony” (reguła `PASS_RULE.timeoutFails`). W makietach `true` ma tylko krok 1 (N9). |
 | `points` | number | Zwykle 0. |
 | `explanation` | string | Wyjaśnienie w debriefie. |
 | `source` | string | Źródło tego wyjaśnienia. |
@@ -155,8 +155,8 @@ Dla każdego kroku (wybór opcji albo timeout):
    Premia jest proporcjonalna do niewykorzystanego limitu: natychmiastowa poprawna decyzja daje pełną premię, decyzja w ostatniej chwili — ok. 0.
 2. **Błędna decyzja** (`correct: false`): 0 punktów i **0 premii za czas**, nawet gdy wybór był szybki.
 3. **Timeout**: traktowany jak decyzja z `correct: false`; punkty z `timeout.points` (zwykle 0), bez premii.
-4. **Błąd krytyczny** (`critical: true` przy opcji albo przy `timeout`): krok daje 0 punktów, a cały scenariusz ma status **niezaliczony**.
-5. Wynik scenariusza: `zaliczony` tylko gdy sesja została dokończona (osiągnięto węzeł `end`) **i** nie było błędu krytycznego **i** nie przerwano. Suma punktów jest pokazywana osobno (`zdobyte / maksimum na przebytej ścieżce`). Maksimum kroku to `points + timeBonusMax` najlepszej poprawnej opcji w tym węźle.
+4. **Błąd krytyczny** (`critical: true` przy opcji albo przy `timeout`): krok daje 0 punktów, scenariusz jest **niezaliczony**, a omówienie pokazuje czerwony komunikat z wyjaśnieniem. Błąd niekrytyczny (także brak decyzji z `timeout.critical: false`) pokazuje zwykłe „Dlaczego” ze źródłem.
+5. **Zaliczenie** (reguła z recenzji merytorycznej, N8/N9, 2026-12-05; w kodzie `PASS_RULE` w `js/config.js`, liczy `js/scoring.js`). „Zaliczony” tylko gdy **jednocześnie**: (1) nie ma błędu krytycznego, (2) w całym scenariuszu jest najwyżej **jeden** błąd niekrytyczny (`maxNonCriticalErrors: 1`), (3) w żadnym kroku nie ma braku decyzji (`timeoutFails: true`; kroki niewykonane po przerwaniu to też brak decyzji). Wynik pokazywany jako „X z N decyzji trafnych”, z dopiskiem „Próg dydaktyczny, nie wymóg ERC.” (tekst w `PASS_RULE.note`). Przykłady dla 3 kroków: 3/3 — zaliczony; 2/3 z jednym błędem niekrytycznym — zaliczony; 2/3 z brakiem decyzji w kroku 3 — niezaliczony (bez czerwonego komunikatu, gdy `timeout.critical: false`); 1/3 i 0/3 — niezaliczony; błąd krytyczny przy 2/3 — niezaliczony. Suma punktów jest pokazywana osobno (`zdobyte / maksimum na przebytej ścieżce`). Maksimum kroku to `points + timeBonusMax` najlepszej poprawnej opcji w tym węźle.
 
 ---
 

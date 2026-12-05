@@ -2,7 +2,7 @@
  * CACHE_VERSION podbija tools/bump-version.sh przy każdym wdrożeniu.
  * Nowy SW instaluje się w tle i CZEKA; aplikacja sama decyduje, kiedy go włączyć
  * (nigdy w trakcie scenariusza ani quizu) — wiadomość SKIP_WAITING. */
-const CACHE_VERSION = "zrm-trener-0.4.2-18";
+const CACHE_VERSION = "zrm-trener-0.5.0-19";
 const ASSETS = [
   "./",
   "./index.html",
@@ -20,6 +20,7 @@ const ASSETS = [
   "./js/theme-swatches.js",
   "./js/storage.js",
   "./js/engine.js",
+  "./js/scoring.js",
   "./js/backend.js",
   "./js/screens/onboarding.js",
   "./js/screens/tabs.js",
@@ -60,10 +61,6 @@ const ASSETS = [
   "./icons/icon-maskable-192.png",
   "./icons/icon-maskable-512.png",
   "./icons/monochrome-512.png",
-  "./icons/apple-splash-1170x2532.png",
-  "./icons/apple-splash-1179x2556.png",
-  "./icons/apple-splash-1290x2796.png",
-  "./icons/apple-splash-750x1334.png",
 ];
 
 self.addEventListener("install", (event) => {
@@ -73,7 +70,27 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("message", (event) => {
   if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
+  // strona pyta, czyja wersja ją obsługuje (samonaprawa po wyścigu aktualizacji, zwłaszcza na iOS/WebKit)
+  if (event.data?.type === "GET_VERSION") event.ports?.[0]?.postMessage({ version: CACHE_VERSION });
 });
+
+/** Odpowiedź wyłącznie z cache TEJ wersji (nigdy z cache starszej, jeśli jeszcze nie została skasowana). */
+async function fromOwnCache(request, options) {
+  const cache = await caches.open(CACHE_VERSION);
+  return noStale(await cache.match(request, options));
+}
+
+/**
+ * Odpowiedź z cache dostaje „Cache-Control: no-cache”. Bez tego WebKit (iPhone) trzyma moduły JS w pamięci
+ * (nagłówek z serwera: max-age=600) i po przeładowaniu strony podaje je z pominięciem workera — czyli
+ * starą wersję, choć nowa jest już w cache. Z „no-cache” każde ładowanie pyta workera.
+ */
+function noStale(res) {
+  if (!res || res.type === "opaque" || res.status !== 200) return res;
+  const headers = new Headers(res.headers);
+  headers.set("Cache-Control", "no-cache");
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -89,11 +106,11 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // np. Supabase — zawsze sieć
   if (req.mode === "navigate") {
-    event.respondWith(caches.match("./index.html").then((c) => c || fetch(req)).catch(() => caches.match("./index.html")));
+    event.respondWith(fromOwnCache("./index.html").then((c) => c || fetch(req)).catch(() => fromOwnCache("./index.html")));
     return;
   }
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => cached || fetch(req).then((res) => {
+    fromOwnCache(req, { ignoreSearch: true }).then((cached) => cached || fetch(req).then((res) => {
       if (res && res.ok) {
         const copy = res.clone();
         caches.open(CACHE_VERSION).then((c) => c.put(req, copy));

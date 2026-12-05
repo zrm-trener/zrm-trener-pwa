@@ -213,8 +213,9 @@ dl { margin: 0; }
 .install-banner { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; border-radius: var(--r-l); background: var(--secondary-container); color: var(--on-secondary-container); }
 
 /* ---------- scenariusz: decyzja ---------- */
-.play { height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); }
-.timerbar { --tb: var(--spokojnie-container); --tf: var(--spokojnie-on-container); --tm: var(--spokojnie-main); background: var(--tb); color: var(--tf); padding: calc(6px + var(--safe-t)) 4px 0 14px; display: flex; flex-direction: column; flex: none; transition: background 250ms linear; }
+/* B6: ekran decyzji przewija się, gdy treść jest wyższa niż okno (np. telefon poziomo); pasek timera przyklejony */
+.play { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface); }
+.timerbar { position: sticky; top: 0; z-index: 6; --tb: var(--spokojnie-container); --tf: var(--spokojnie-on-container); --tm: var(--spokojnie-main); background: var(--tb); color: var(--tf); padding: calc(6px + var(--safe-t)) 4px 0 14px; display: flex; flex-direction: column; flex: none; transition: background 250ms linear; }
 :root[data-mode="dark"] .timerbar { --tb: var(--spokojnie-container); --tf: var(--spokojnie-on-container); }
 .timerbar[data-phase="uwaga"] { --tb: var(--uwaga-container); --tf: var(--uwaga-on-container); --tm: var(--uwaga-main); }
 .timerbar[data-phase="krytycznie"] { --tb: var(--krytycznie-main); --tf: var(--krytycznie-on); --tm: var(--krytycznie-on); }
@@ -227,7 +228,7 @@ dl { margin: 0; }
 .timerbar .icon-btn { color: var(--tf); }
 .timerbar .prog { height: 6px; margin: 4px -4px 0 -14px; background: color-mix(in srgb, var(--tf) 18%, transparent); }
 .timerbar .prog i { display: block; height: 100%; background: var(--tm); transform-origin: left; }
-.play-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 16px 6px; }
+.play-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left)); }
 .role-row { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: var(--fs-small); font-weight: 700; }
 .monitor { background: var(--mon-surface); color: var(--mon-on-surface); border-radius: var(--r-l); padding: 10px 12px 4px; flex: none; }
 .monitor .mgrid { display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -405,3 +406,19 @@ button.chip { min-height: 48px; padding: 4px 14px; }
 .screen[data-screen="karta-wiarygodnosci"] .cred-reviewers > summary { cursor: pointer; font-size: var(--fs-xs); font-weight: 700; color: var(--on-surface-variant); padding: 6px 0; list-style: none; }
 .screen[data-screen="karta-wiarygodnosci"] .cred-reviewers > summary::-webkit-details-marker { display: none; }
 .screen[data-screen="karta-wiarygodnosci"] .cred-reviewers[open] > summary { padding-bottom: 0; }
+
+/* ---------- poprawki po teście Pacjenta Zero (v0.5.0) ---------- */
+/* B6: telefon poziomo — opcje 2×2, każda ≥ 56 px, obsługa notcha i dolnego paska */
+@media (min-width: 700px) {
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .opt { min-height: 56px; }
+  .play-foot { padding-bottom: calc(10px + var(--safe-b)); }
+}
+.play-body { padding-bottom: calc(6px + var(--safe-b)); }
+.play-foot { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+/* B15 / N2 / N6: cele dotyku ≥ 48 px, znaczniki „Wkrótce”, „Lekcje” */
+.link-48 { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; padding: 12px 8px; font-weight: 700; }
+.tag-info { background: var(--surface-container-high); color: var(--on-surface); font-size: var(--fs-xs); font-weight: 800; min-height: 24px; padding: 4px 10px; border-radius: 8px; }
+.changelog { margin-top: 8px; }
+.changelog summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; }
+.changelog ul { margin: 0 0 8px; padding-left: 20px; }

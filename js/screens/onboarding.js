@@ -1,6 +1,6 @@
 /** Splash i onboarding (01–05 + osobny ekran zgody na statystyki). */
 import { h, icon, openModal } from "../ui.js";
-import { go, humor, logo, setConsentFlag } from "../core.js";
+import { go, humor, logo, setConsentFlag, listItem } from "../core.js";
 import { getState, updateState } from "../storage.js";
 import { T, STATS_CONSENT } from "../legal.js";
 import { APP_NAME, APP_SLOGAN, CONSENT_TEXT_VERSION, LEGAL_PLACEHOLDERS as P } from "../config.js";
@@ -20,12 +20,12 @@ const STEPS = 5;
 function dots(n) {
   return h("div", { class: "dots", role: "img", "aria-label": `Krok ${n} z ${STEPS}` }, Array.from({ length: STEPS }, (_, i) => h("i", { class: i + 1 === n ? "on" : "" })));
 }
-function obScreen(n, children, { backTo, skip } = {}) {
+function obScreen(n, children, { backTo, skip, skipLabel = "Pomiń" } = {}) {
   return h("div", { class: "screen", "data-screen": `onboarding-${n}` },
     h("header", { class: "topbar back" },
       backTo ? h("button", { class: "icon-btn", "aria-label": "Wstecz", onclick: () => go(backTo) }, icon("back")) : h("span", { style: { width: "48px" } }),
       h("span", { class: "grow" }),
-      skip ? h("button", { class: "btn btn-text", onclick: () => go(skip) }, "Pomiń") : null),
+      skip ? h("button", { class: "btn btn-text", "data-testid": "ob-skip", onclick: () => go(skip) }, skipLabel) : null),
     h("main", { id: "main", class: "content", tabindex: "-1" }, children));
 }
 
@@ -59,7 +59,7 @@ export function onboarding(step) {
       h("div", { class: "spacer" }),
       dots(1),
       h("button", { class: "btn btn-filled btn-big btn-block", onclick: () => go("#/onboarding/2"), "data-testid": "ob-next" }, "Dalej"),
-    ], { skip: "#/onboarding/2" });
+    ], { skip: "#/onboarding/2", skipLabel: "Pomiń wprowadzenie" }); // B12: pomija tylko wprowadzenie; zastrzeżenie (krok 2) i zgody są obowiązkowe
   if (n === 2)
     return obScreen(2, [
       h("p", { class: "overline" }, "Zanim zaczniesz"),
@@ -72,17 +72,19 @@ export function onboarding(step) {
       h("button", { class: "btn btn-filled btn-big btn-block", onclick: () => go("#/onboarding/3"), "data-testid": "ob-next" }, "Rozumiem"),
     ], { backTo: "#/onboarding/1" });
   if (n === 3) {
-    const st = { t3: false, t4: false, t5: false, t6: false };
-    const nextBtn = h("button", { class: "btn btn-filled btn-big btn-block", disabled: true, "data-testid": "ob-next", onclick: () => {
+    // B12: zaznaczenia zostają po cofnięciu z ekranu statystyk (stan formularza, nie nowy tekst)
+    const prev = !getState().onboarded && getState().consents?.textVersion === CONSENT_TEXT_VERSION ? getState().consents : null;
+    const st = { t3: Boolean(prev?.t3), t4: Boolean(prev?.t4), t5: Boolean(prev?.t5), t6: Boolean(prev?.t6) };
+    const nextBtn = h("button", { class: "btn btn-filled btn-big btn-block", disabled: !(st.t3 && st.t4 && st.t5), "data-testid": "ob-next", onclick: () => {
       updateState((s) => {
-        s.consents = { ...(s.consents || {}), textVersion: CONSENT_TEXT_VERSION, at: new Date().toISOString(), t3: true, t4: true, t5: true, t6: st.t6 };
+        s.consents = { ...(s.consents || {}), textVersion: CONSENT_TEXT_VERSION, at: new Date().toISOString(), t3: true, t4: true, t5: true, t6: st.t6, t6At: st.t6 ? new Date().toISOString() : null };
       });
       go("#/onboarding/4");
     } }, "Dalej");
     const upd = () => { nextBtn.disabled = !(st.t3 && st.t4 && st.t5); };
     const cb = (key, content, required) =>
       h("label", { class: "check" },
-        h("input", { type: "checkbox", "data-testid": `cb-${key}`, onchange: (e) => { st[key] = e.target.checked; upd(); } }),
+        h("input", { type: "checkbox", "data-testid": `cb-${key}`, checked: st[key] ? true : null, onchange: (e) => { st[key] = e.target.checked; upd(); } }),
         h("span", {}, content, h("span", { class: "req" }, required ? "wymagane" : "nieobowiązkowe")));
     const link = (txt, kind) => h("a", { href: "#", onclick: (e) => { e.preventDefault(); docSheet(kind); } }, txt);
     return obScreen(3, [
@@ -90,6 +92,9 @@ export function onboarding(step) {
       h("h1", { class: "h1" }, "Zgody i oświadczenia"),
       h("p", { class: "small muted" }, "Pola są puste. Trzy pierwsze są potrzebne, żeby zacząć."),
       cb("t3", [T.T3_pre, link("Regulaminem", "regulamin"), T.T3_mid, link("Polityką prywatności", "polityka"), T.T3_post], true),
+      h("div", { class: "list", "aria-label": "Dokumenty do przeczytania" },
+        listItem({ onclick: () => docSheet("regulamin"), lead: icon("doc"), title: "Przeczytaj Regulamin", testid: "read-terms" }),
+        listItem({ onclick: () => docSheet("polityka"), lead: icon("doc"), title: "Przeczytaj Politykę prywatności", testid: "read-policy" })),
       cb("t4", T.T4, true),
       cb("t5", T.T5, true),
       h("hr", { style: { border: 0, borderTop: "1px solid var(--outline-variant)", width: "100%" } }),

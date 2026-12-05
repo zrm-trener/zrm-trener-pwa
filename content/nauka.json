@@ -10,13 +10,13 @@
         "id": "l1",
         "title": "Lekcja 1 · [temat po recenzji]",
         "minutes": 6,
-        "state": "current"
+        "state": "free"
       },
       {
         "id": "l2",
         "title": "Lekcja 2 · [temat po recenzji]",
         "minutes": 7,
-        "state": "todo"
+        "state": "free"
       },
       {
         "id": "l3",
@@ -48,37 +48,37 @@
           "id": "l1",
           "title": "Lekcja 1 · [temat po recenzji]",
           "minutes": 6,
-          "state": "done"
+          "state": "free"
         },
         {
           "id": "l2",
           "title": "Lekcja 2 · [temat po recenzji]",
           "minutes": 7,
-          "state": "done"
+          "state": "free"
         },
         {
           "id": "l3",
           "title": "Lekcja 3 · [temat po recenzji]",
           "minutes": 8,
-          "state": "done"
+          "state": "free"
         },
         {
           "id": "l4",
           "title": "Lekcja 4 · [temat po recenzji]",
           "minutes": 5,
-          "state": "done"
+          "state": "free"
         },
         {
           "id": "l5",
           "title": "Lekcja 5 · [temat po recenzji]",
           "minutes": 6,
-          "state": "current"
+          "state": "free"
         },
         {
           "id": "l6",
           "title": "Lekcja 6 · [temat po recenzji]",
           "minutes": 7,
-          "state": "todo"
+          "state": "free"
         },
         {
           "id": "l7",
@@ -127,25 +127,25 @@
           "id": "l1",
           "title": "Lekcja 1 · [temat po recenzji]",
           "minutes": 6,
-          "state": "done"
+          "state": "free"
         },
         {
           "id": "l2",
           "title": "Lekcja 2 · [temat po recenzji]",
           "minutes": 7,
-          "state": "done"
+          "state": "free"
         },
         {
           "id": "l3",
           "title": "Lekcja 3 · [temat po recenzji]",
           "minutes": 8,
-          "state": "current"
+          "state": "free"
         },
         {
           "id": "l4",
           "title": "Lekcja 4 · [temat po recenzji]",
           "minutes": 5,
-          "state": "todo"
+          "state": "free"
         },
         {
           "id": "l5",
@@ -170,19 +170,19 @@
           "id": "l1",
           "title": "Lekcja 1 · [temat po recenzji]",
           "minutes": 6,
-          "state": "done"
+          "state": "free"
         },
         {
           "id": "l2",
           "title": "Lekcja 2 · [temat po recenzji]",
           "minutes": 7,
-          "state": "current"
+          "state": "free"
         },
         {
           "id": "l3",
           "title": "Lekcja 3 · [temat po recenzji]",
           "minutes": 8,
-          "state": "todo"
+          "state": "free"
         },
         {
           "id": "l4",
@@ -238,19 +238,19 @@
           "id": "l1",
           "title": "Lekcja 1 · [temat po recenzji]",
           "minutes": 6,
-          "state": "done"
+          "state": "free"
         },
         {
           "id": "l2",
           "title": "Lekcja 2 · [temat po recenzji]",
           "minutes": 7,
-          "state": "current"
+          "state": "free"
         },
         {
           "id": "l3",
           "title": "Lekcja 3 · [temat po recenzji]",
           "minutes": 8,
-          "state": "todo"
+          "state": "free"
         },
         {
           "id": "l4",
@@ -300,13 +300,13 @@
           "id": "l1",
           "title": "Lekcja 1 · [temat po recenzji]",
           "minutes": 6,
-          "state": "current"
+          "state": "free"
         },
         {
           "id": "l2",
           "title": "Lekcja 2 · [temat po recenzji]",
           "minutes": 7,
-          "state": "todo"
+          "state": "free"
         },
         {
           "id": "l3",
