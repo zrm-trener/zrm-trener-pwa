@@ -95,6 +95,18 @@ async function render() {
     app.replaceChildren(el);
     current = el;
     window.scrollTo(0, 0);
+    document.documentElement.style.removeProperty("--actionbar-h");
+    const content = el.querySelector(".content");
+    const bar = el.querySelector(".actionbar");
+    if (content && bar) {
+      const setH = () => {
+        const h = `${Math.ceil(bar.getBoundingClientRect().height)}px`;
+        content.style.setProperty("--actionbar-h", h);
+        document.documentElement.style.setProperty("--actionbar-h", h);
+      };
+      setH();
+      requestAnimationFrame(setH);
+    }
   };
   swap();
   const main = el.querySelector("#main, h1");

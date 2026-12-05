@@ -176,7 +176,7 @@ h1, h2, h3, p { margin: 0; }
 .input { min-height: var(--tap); border-radius: var(--r-s); border: 1px solid var(--outline); background: var(--surface); padding: 12px 14px; width: 100%; }
 textarea.input { min-height: 120px; resize: vertical; }
 .input:focus { outline: 2px solid var(--secondary); border-color: transparent; }
-.warn-box { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-m); background: var(--uwaga-container); color: var(--uwaga-on-container); font-weight: 700; font-size: var(--fs-small); }
+.warn-box { --ico-on: var(--uwaga-container); display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-m); background: var(--uwaga-container); color: var(--uwaga-on-container); font-weight: 700; font-size: var(--fs-small); }
 .info-box { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-m); background: var(--surface-container-high); font-size: var(--fs-small); }
 .legal { background: var(--primary-container); color: var(--on-primary-container); border-radius: var(--r-l); padding: 16px; }
 :root[data-mode="dark"] .legal { background: var(--surface-container-high); color: var(--on-surface); border-left: 4px solid var(--hero-accent); }
@@ -306,7 +306,7 @@ body.is-offline:has([data-screen="decyzja"]) .screen { min-height: 100dvh; }
 .week { display: flex; justify-content: space-between; }
 .week .d { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: var(--fs-xs); }
 .week .d i { width: 30px; height: 30px; border-radius: 50%; border: 2px dashed var(--outline); display: grid; place-items: center; }
-.week .d.on i { background: var(--primary-container); border: 0; color: var(--on-primary-container); }
+.week .d.on i { background: var(--primary); border: 0; color: var(--on-primary); }
 .bars { display: flex; align-items: flex-end; gap: 8px; height: 90px; }
 .bars i { flex: 1; background: var(--spokojnie-main); border-radius: 6px 6px 0 0; min-height: 4px; opacity: 0.85; }
 .hbar { display: grid; grid-template-columns: 84px 1fr 44px; gap: 8px; align-items: center; font-weight: 700; font-size: var(--fs-small); }
@@ -371,7 +371,10 @@ body.is-offline:has([data-screen="decyzja"]) .screen { min-height: 100dvh; }
 .state-icon { justify-self: start; }
 .hero .logo { width: 24px; height: 24px; flex: none; }
 /* W2/W3/W8: pasek akcji przyklejony do dołu */
-.actionbar { position: sticky; bottom: 0; z-index: 4; display: flex; flex-direction: column; gap: 8px; margin: 8px -16px -16px; padding: 12px 16px calc(12px + var(--safe-b)); background: var(--surface); box-shadow: 0 -1px 0 var(--outline-variant); }
+.actionbar { position: sticky; bottom: 0; z-index: 4; display: flex; flex-direction: column; gap: 8px; margin: 8px -16px calc(-1 * var(--actionbar-h, 8rem)); padding: 12px 16px calc(12px + var(--safe-b)); background: var(--surface); box-shadow: 0 -1px 0 var(--outline-variant); }
+/* N1: rezerwa pod przyklejonym paskiem, żeby treść (Powtórz, nota, parametry) dawała się przewinąć w całości nad nim */
+html { scroll-padding-bottom: var(--actionbar-h, 0px); }
+.content:has(.actionbar) { padding-bottom: var(--actionbar-h, 8rem); scroll-padding-bottom: var(--actionbar-h, 8rem); }
 .actionbar .btn { flex: none; }
 .actionbar:has(> .btn + .btn:not(.btn-block)) { flex-direction: row; flex-wrap: wrap; }
 .actionbar:has(> .btn + .btn:not(.btn-block)) .btn { flex: 1 1 140px; }
@@ -393,3 +396,12 @@ button.chip { min-height: 48px; padding: 4px 14px; }
 
 [hidden] { display: none !important; }
 
+
+/* D12: karta wiarygodności ciaśniejsza, żeby „Niezweryfikowane” było w pierwszym ekranie 360×740 */
+.screen[data-screen="karta-wiarygodnosci"] .content { gap: 8px; }
+.screen[data-screen="karta-wiarygodnosci"] .kv { padding: 5px 0; }
+.screen[data-screen="karta-wiarygodnosci"] .card { padding: 10px 14px; }
+.screen[data-screen="karta-wiarygodnosci"] .cred-reviewers { margin: 0; }
+.screen[data-screen="karta-wiarygodnosci"] .cred-reviewers > summary { cursor: pointer; font-size: var(--fs-xs); font-weight: 700; color: var(--on-surface-variant); padding: 6px 0; list-style: none; }
+.screen[data-screen="karta-wiarygodnosci"] .cred-reviewers > summary::-webkit-details-marker { display: none; }
+.screen[data-screen="karta-wiarygodnosci"] .cred-reviewers[open] > summary { padding-bottom: 0; }

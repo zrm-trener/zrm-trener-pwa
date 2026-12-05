@@ -56,7 +56,6 @@ export const FEEDBACK_TEXTS = {
   contactNote: `Podaj e-mail lub telefon tylko wtedy, gdy chcesz, żebyśmy odpowiedzieli na zgłoszenie. Użyjemy go wyłącznie do kontaktu w tej sprawie, na podstawie Twojej zgody wyrażonej przez podanie danych (art. 6 ust. 1 lit. a RODO). Dane są przechowywane w Supabase (UE, Frankfurt) i usuwamy je najpóźniej 12 miesięcy po zamknięciu zgłoszenia. Możesz w każdej chwili cofnąć zgodę i zażądać usunięcia danych: ${P.email}. Administrator: ${P.admin}.`,
   contactMore: "Więcej w ",
   contactMoreLink: "Polityce prywatności",
-  contactMore: "Więcej w Polityce prywatności",
 };
 
 /** Typy zgłoszeń — wartości zapisywane w kolumnie feedback.type. */
