@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.2.2";
-export const APP_BUILD = "13";
+export const APP_VERSION = "0.3.0";
+export const APP_BUILD = "14";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -20,9 +20,9 @@ export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
  *  - "local"    — brak serwera. Zgłoszenia i liczniki w kolejce na urządzeniu,
  *                 panel admina pokazuje dane DEMO.
  *  - "supabase" — projekt Supabase we Frankfurcie (eu-central-1).
- * PRZEŁĄCZNIK: zmień BACKEND_MODE na "supabase" dopiero po wgraniu supabase/schema.sql.
+ * PRZEŁĄCZNIK: "supabase" = prawdziwy backend (schema.sql wgrany 2026-12-05); "local" = demo bez sieci.
  */
-export const BACKEND_MODE = "local"; // "local" | "supabase"
+export const BACKEND_MODE = "supabase"; // "local" | "supabase"
 
 export const BACKEND = {
   supabaseUrl: "https://migbjjhhqwbkpqtlepre.supabase.co",
