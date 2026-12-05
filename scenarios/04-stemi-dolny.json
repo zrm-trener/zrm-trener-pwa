@@ -425,7 +425,7 @@
   },
   "debrief": {
     "summary": "Scenariusz uczy jednocześnie wytycznych ESC i polskiego prawa: ratownik podaje klopidogrel, prasugrel lub tikagrelor dopiero po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis. Uwaga: oceny metoprololu i.v. (krok 2) oraz nitrogliceryny (krok 2a) to wybór dydaktyczny scenariusza (decyzje recenzenta OP-66, OP-67); ESC 2023 dopuszcza rozważenie i.v. beta-blokera u wybranych chorych, a przy zawale prawej komory nie zaleca nitratów.",
-    "source": "ESC 2023 (OZW); Dz.U. 2025 poz. 576 (karta 04 §10, [P] p.txt:817–825). Próg dydaktyczny ZRM Trener, nie wymóg żadnego towarzystwa naukowego.",
+    "source": "ESC 2023 (OZW); Dz.U. 2025 poz. 576 (karta 04 §10, [P] p.txt:817–825). Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.",
     "criticalErrors": "Brak EKG / teletransmisji; P2Y12 bez konsultacji. Niekrytyczne (decyzje recenzenta): metoprolol i.v. rutynowo (na razie błąd), nitrogliceryna przy zawale prawej komory.",
     "didacticChoices": [
       {

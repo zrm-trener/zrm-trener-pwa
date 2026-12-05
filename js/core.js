@@ -7,7 +7,7 @@ import { LOGO_SVG } from "./logo.js";
 import { T } from "./legal.js";
 
 export const runtime = {
-  inSession: false, // scenariusz w toku albo quiz — wtedy NIGDY nie przeładowujemy aplikacji
+  inSession: false, // briefing, scenariusz w toku albo quiz — wtedy NIGDY nie przeładowujemy aplikacji
   updateReady: false,
   deferredInstall: null,
   currentScreen: "start",

@@ -41,8 +41,18 @@ export function simplifiedBlock(sc) {
   return h("div", { class: "info-box", role: "note", "data-testid": "simplified" }, icon("info"),
     h("span", {}, h("b", {}, "Wersja uproszczona. "), sc.simplifiedNote || "Scenariusz uproszczony."));
 }
-/** Zdanie o progu dydaktycznym wycinamy z debrief.source — dopisek przy werdykcie pochodzi tylko z config (PASS_RULE.note). */
-const stripPassSentence = (s) => String(s || "").replace(/\s*Próg dydaktyczny[^.]*\.\s*$/, "").trim();
+/**
+ * Z debrief.source wycinamy wyłącznie:
+ *  — stary wariant kończący się na „nie wymóg ERC.”,
+ *  — dokładny dopisek z config (PASS_RULE.note), żeby oficjalne zdanie pokazało się raz, przy werdykcie.
+ * Szerokiego wycinania „Próg dydaktyczny…” nie stosujemy.
+ */
+const stripPassSentence = (s) => {
+  let t = String(s || "").replace(/\s*Próg dydaktyczny,\s*nie wymóg ERC\.\s*$/, "").trim();
+  const note = PASS_RULE.note || "";
+  if (note && t.endsWith(note)) t = t.slice(0, -note.length).trim();
+  return t;
+};
 
 /** Znaczniki recenzji (proposal, openPoints) — tryb testowy. */
 function markChips(x) {
@@ -59,13 +69,15 @@ export async function briefingScreen(id, query) {
   const sc = await loadScenario(id);
   runtime.currentScenarioId = sc.id;
   if (!sc.free && !getState().purchased) return go("#/zakup");
+  // Od otwarcia briefingu do debriefu: nowy SW nie przejmuje aplikacji (jak na ekranie decyzji).
+  runtime.inSession = true;
   const first = sc.nodes[sc.startNodeId];
   const src = sourceInfo(sc);
   const params = sc.paramSchema.map((p) => h("div", { class: "row", style: { justifyContent: "space-between", padding: "6px 0", borderTop: "1px solid var(--outline-variant)" } }, h("span", { class: "small" }, p.label), h("b", { class: "small" }, `${first.params?.[p.id]?.value ?? "—"}${p.unit && first.params?.[p.id]?.value !== "—" ? ` ${p.unit}` : ""}`)));
   const daily = query.get("dzienna") === "1";
   const session = loadSession();
   const hasSession = session && session.scenarioId === sc.id;
-  return subScreen("briefing", "", [
+  const el = subScreen("briefing", "", [
     h("div", { class: "row" }, catChip(sc.category), sc.simplified ? h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-simplified" }, "wersja uproszczona") : null, h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-role" }, `Rola: ${sc.playerRole}`)),
     h("h1", { class: "h1" }, sc.title),
     h("p", { class: "small muted", "data-testid": "brief-limits" }, `${sc.level} · ok. ${sc.estimatedMinutes} min · ${limitText(sc, daily)}${daily ? " · tryb: jedna decyzja dziennie" : ""}`),
@@ -88,13 +100,16 @@ export async function briefingScreen(id, query) {
       } }, icon("play"), "Start"),
       h("p", { class: "xs muted", style: { textAlign: "center" }, "data-testid": "t17" }, `${withDot(src.short || T.ERC_LABEL)} ${src.t17(sc.contentUpdated, sc.version)}`)),
   ], { backTo: "#/testy", closeIcon: true, actions: [h("button", { class: "icon-btn", "aria-label": "ⓘ Źródło dźwięku", onclick: soundSourceSheet }, icon("volume"))] });
+  // hash jest już nowy, gdy router woła _onLeave: przy Starcie (#/gra/...) zostawiamy inSession
+  el._onLeave = () => { if (!/^#\/gra\//.test(location.hash)) runtime.inSession = false; };
+  return el;
 }
 
 /* ---------------- 12–14 decyzja ---------------- */
 export async function playScreen(id, query) {
   const sc = await loadScenario(id);
   runtime.currentScenarioId = sc.id;
-  if (await scenarioLocked(sc.id)) { go("#/zakup"); return null; } // B10: płatne także z bezpośredniego adresu
+  if (await scenarioLocked(sc.id)) { runtime.inSession = false; go("#/zakup"); return null; } // B10: płatne także z bezpośredniego adresu
   const daily = query.get("dzienna") === "1";
   let engine;
   let restoredTimeout = null; // B5: ekran „Czas na decyzję minął” przeżywa odświeżenie

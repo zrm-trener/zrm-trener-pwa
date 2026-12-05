@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.6.1";
-export const APP_BUILD = "21";
+export const APP_VERSION = "0.6.2";
+export const APP_BUILD = "22";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -54,6 +54,13 @@ export const CONSENT_TEXT_VERSION = "2026-12-05-v2";
 
 /** „Co nowego” (O aplikacji) — najnowsza wersja na górze. */
 export const CHANGELOG = [
+  {
+    version: "0.6.2",
+    items: [
+      "Karty 01–08: na końcu źródła w omówieniu jest zdanie „Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.” (pokazywane raz, przy werdykcie).",
+      "Aktualizacja aplikacji nie wchodzi od otwarcia briefingu aż do końca scenariusza.",
+    ],
+  },
   {
     version: "0.6.1",
     items: [
