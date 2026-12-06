@@ -7,7 +7,7 @@ import { h, icon } from "../ui.js";
 import { anatomySvg, stethoMark, stethoCursor } from "./anatomy-svg.js";
 import { drawingBox, zoneOf } from "../anatomy.js";
 import { flowValues, findingOf, needsDose } from "../interactive.js";
-import { renderBag, deviceSvg } from "./ampularium.js";
+import { renderBag, deviceSvg, butlaSvg } from "./ampularium.js";
 
 const sec = (ms) => Math.max(0, Math.ceil(ms / 1000));
 const unitOf = (node) => node.flowSelection?.unit || "l/min";
@@ -344,10 +344,16 @@ function renderOxygen(node, snap, api) {
   const neb = h("p", { class: "xs muted", hidden: true, "data-testid": "neb-note" }, "Lek wybierzesz w kroku 3.");
   const confirm = finishBtn(node.confirm?.label || "Zatwierdź ustawienie", () => api.finish(), "confirm-oxygen");
   let dial = null, flowFor = undefined;
+  // Butla z reduktorem (rysunek z pliku, viewBox 260×440): pokazana po wyborze sposobu podania, pokrętło na rysunku odzwierciedla ustawienie.
+  const butla = butlaSvg();
+  const butlaHead = h("p", { class: "ix-butla-h", id: "butla-h" }, "Ustaw przepływ");
+  const butlaSub = h("p", { class: "xs muted ix-butla-sub", "data-testid": "butla-sub" });
+  const butlaBox = butla ? h("figure", { class: "ix-butla", hidden: true, "aria-labelledby": "butla-h", "data-testid": "butla" }, butlaHead, butlaSub, h("div", { class: "ix-butla-art", "aria-hidden": "true" }, butla.svg)) : null;
   const el = h("div", { class: "ix", "data-ix": "oxygenTherapy" },
     questionBlock(node),
     devices.el,
     node.confirm?.readjust ? h("p", { class: "xs muted" }, "Ustawienie możesz zmieniać do zatwierdzenia.") : null,
+    butlaBox,
     stickyFoot(h("div", { class: "ix-flow", role: "group", "aria-label": `Przepływ na reduktorze (${unit})` }, flowBox, neb), confirm));
   function refresh(s) {
     const w = s.interactive?.work || {};
@@ -360,6 +366,13 @@ function renderOxygen(node, snap, api) {
       flowBox.replaceChildren(dial.el);
     }
     dial.set(w.flow, Boolean(w.device));
+    if (butla) {
+      const vals = flowValues(node, dev);
+      butlaBox.hidden = !dev;
+      butlaSub.textContent = dev ? `${dev.label}. Pokrętło ma ${vals.length} pozycji.` : "";
+      const ix = w.flow == null ? 0 : Math.max(0, vals.indexOf(Number(w.flow)));
+      butla.set(ix, w.flow == null ? 0 : w.flow, vals.length);
+    }
     neb.hidden = !(dev && /nebuliz/i.test(`${dev.id} ${dev.label}`));
     confirm.disabled = !w.device || w.flow == null;
   }
@@ -374,7 +387,7 @@ function seededOrder(list, seed) {
   return list.map((o, i) => ({ o, k: ((x ^ (i + 1) * 2654435761) >>> 0) % 1000003 })).sort((a, b) => a.k - b.k).map((z) => z.o);
 }
 function renderDrugs(node, snap, api) {
-  const bag = renderBag(node, snap, api, { questionBlock, stickyFoot, finishBtn, seeded: seededOrder });
+  const bag = renderBag(node, snap, api, { questionBlock, stickyFoot, finishBtn, seeded: seededOrder, studentText });
   if (bag) return bag;
   // Zapas, gdy plików rysunków nie ma (np. brak sieci przy pierwszym uruchomieniu): zwykła lista, bez wyszukiwarki i bez licznika limitu.
   const btns = (node.items || []).filter((it) => !it.neutral).map((it) => ({ it, b: h("button", { class: "ix-btn", "data-testid": `drug-${it.id}`, "aria-pressed": "false", onclick: () => api.act((e) => e.pickDrug(it.id)) }, h("span", {}, it.label)) }));

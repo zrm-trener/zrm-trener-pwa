@@ -1,14 +1,69 @@
 {
-  "_opis": "Zestaw rysunków ampularium. Podmiana na inny styl (np. v3 realistyczny) = podmiana plików SVG/JSON i wpisów poniżej; kod aplikacji się nie zmienia. Pliki są względne wobec tego katalogu.",
-  "wersja": "v2",
-  "substancje": "ampularium-substancje-v2.json",
-  "style": null,
+  "_opis": "Zestaw rysunków ampularium (realistyczny v3, zatwierdzony przez Michała). Podmiana stylu = podmiana plików SVG/JSON/CSS i wpisów poniżej; kod aplikacji się nie zmienia. Pliki są względne wobec tego katalogu. Poprzedni, płaski zestaw v2: manifest-v2-plaski.json. `etykieta` = parametry pola napisu w jednostkach viewBox rysunku (dostepne = długość pola, smax/smaxWiele/smin = rozmiar czcionki, przerwa = odstęp linii); położenie pola czytane z przykładowego <text class=\"op-nazwa\"> w szablonie. `neutralny` = rysunek zastępczy dla pozycji z karty, których zestaw nie rysuje.",
+  "wersja": "v3",
+  "substancje": "ampularium-substancje-v3.json",
+  "style": "ampularium-styl-v3.css",
   "wysokoscAmpulkiDp": 184,
   "opakowania": {
-    "ampulka": { "plik": "ampularium-ampulka-v2.svg", "etykieta": { "dostepne": 88, "smax": 15, "smaxWiele": 14, "smin": 13, "przerwa": 2.5 } },
-    "ampulka10": { "plik": "ampularium-ampulka-10ml-v2.svg", "etykieta": { "dostepne": 96, "smax": 14, "smaxWiele": 14, "smin": 12.5, "przerwa": 2 } },
-    "fiolka": { "plik": "ampularium-fiolka-v2.svg", "etykieta": { "dostepne": 84, "smax": 15, "smaxWiele": 14, "smin": 13, "przerwa": 2.5 } },
-    "ampulkostrzykawka": { "plik": "ampularium-ampulkostrzykawka-v2.svg", "etykieta": { "dostepne": 76, "smax": 14, "smaxWiele": 14, "smin": 13, "przerwa": 2.5 } },
-    "tabletki": { "plik": "ampularium-tabletki-v2.svg", "etykieta": { "dostepne": 132, "smax": 17, "smaxWiele": 15, "smin": 14, "przerwa": 2 } }
+    "ampulka": {
+      "plik": "ampularium-ampulka-v3.svg",
+      "etykieta": {
+        "dostepne": 182,
+        "smax": 32,
+        "smaxWiele": 27,
+        "smin": 27,
+        "przerwa": 3
+      }
+    },
+    "ampulka10": {
+      "plik": "ampularium-ampulka-10ml-v3.svg",
+      "etykieta": {
+        "dostepne": 196,
+        "smax": 30,
+        "smaxWiele": 27,
+        "smin": 27,
+        "przerwa": 3
+      }
+    },
+    "fiolka": {
+      "plik": "ampularium-fiolka-v3.svg",
+      "etykieta": {
+        "dostepne": 182,
+        "smax": 30,
+        "smaxWiele": 27,
+        "smin": 27,
+        "przerwa": 3
+      }
+    },
+    "ampulkostrzykawka": {
+      "plik": "ampularium-ampulkostrzykawka-v3.svg",
+      "etykieta": {
+        "dostepne": 132,
+        "smax": 28,
+        "smaxWiele": 27,
+        "smin": 27,
+        "przerwa": 3
+      }
+    },
+    "tabletki": {
+      "plik": "ampularium-tabletki-v3.svg",
+      "etykieta": {
+        "dostepne": 262,
+        "smax": 36,
+        "smaxWiele": 27,
+        "smin": 27,
+        "przerwa": 3
+      }
+    }
+  },
+  "neutralny": {
+    "plik": "ampularium-neutralny-v3.svg",
+    "etykieta": {
+      "dostepne": 236,
+      "smax": 28,
+      "smaxWiele": 26,
+      "smin": 22,
+      "przerwa": 3
+    }
   }
 }

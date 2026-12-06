@@ -1,7 +1,10 @@
 /**
  * Ampularium (krok „Leki”, karta 09+) i rysunki sposobów podania tlenu.
- * Specyfikacja: projekt/07-tlenoterapia/ampularium-spec-v2.md. Dane substancji i rysunki są PLIKAMI (scenarios/dev/grafika/ampularium/):
- * zmiana stylu (np. realistyczny v3) albo składu torby = podmiana plików i wpisów manifestu, bez zmian w kodzie.
+ * Specyfikacja: projekt/07-tlenoterapia/ampularium-spec-v3.md (realistyczny v3; v2 i v1 zostają jako warianty w manifestach). Dane substancji i rysunki są PLIKAMI (scenarios/dev/grafika/ampularium/):
+ * zmiana stylu albo składu torby = podmiana plików i wpisów manifestu, bez zmian w kodzie.
+ *  - każdy SVG wstawiany inline dostaje unikalny prefiks id (gradienty, maski, klipy kolidują w jednym dokumencie);
+ *  - motyw (jasny/ciemny) ustala przodek `[data-mode]` z themes.css (arkusz rysunków obsługuje oba), nie atrybut na <svg>;
+ *  - pozycje z karty bez rysunku w zestawie dostają neutralny rysunek zastępczy (manifest.neutralny), nigdy nie są pomijane.
  *  - na opakowaniu tylko nazwa substancji (pole `nazwa` / `etykieta` z JSON-a), bez nazw handlowych, logo i ®;
  *  - kolejność losowana raz na podejście (ziarno), osobno kieszeń z tabletkami; salbutamole (`blok`) zawsze obok siebie w jednym rzędzie;
  *  - brak wyszukiwarki, licznika i limitu na ekranie (limit tylko w ocenie).
@@ -19,6 +22,14 @@ export const grafikaReady = () => G;
 
 async function getJson(u) { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json(); }
 async function getText(u) { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.text(); }
+/** Dzieli CSS na reguły najwyższego poziomu (z @media w całości) — do deduplikacji z zachowaniem kolejności pierwszego wystąpienia. */
+function topRules(css) {
+  const out = []; let depth = 0, cur = "";
+  for (const ch of css) { cur += ch; if (ch === "{") depth++; else if (ch === "}" && --depth === 0) { out.push(cur.trim()); cur = ""; } }
+  return out;
+}
+/** Dodaje reguły do uporządkowanego zbioru; powtórzona reguła (np. ten sam arkusz w kilku plikach SVG) nie przesuwa się na koniec i nie nadpisuje późniejszych. */
+const addRules = (set, css) => { for (const r of topRules(css)) set.add(r); };
 function ensureStyleOnce(id, css) {
   if (!css || document.getElementById(id)) return;
   const s = document.createElement("style"); s.id = id; s.textContent = css; document.head.append(s);
@@ -31,37 +42,45 @@ function splitStyle(svgText) {
 
 export async function loadGrafika(baseUrl) {
   if (G) return true;
-  const out = { man: null, subst: new Map(), tpl: new Map(), tlen: new Map() };
+  const out = { man: null, subst: new Map(), tpl: new Map(), tlen: new Map(), butla: null };
   try {
     const amBase = `${baseUrl}ampularium/`;
     const man = await getJson(`${amBase}manifest.json`);
     const data = await getJson(`${amBase}${man.substancje}`);
     for (const s of data.substancje) out.subst.set(s.id, s);
     out.man = man;
-    let css = "";
-    for (const [kind, def] of Object.entries(man.opakowania)) {
+    const styles = new Set();
+    const addTpl = async (kind, def) => {
       const { css: c, body } = splitStyle(await getText(`${amBase}${def.plik}`));
-      css += c + "\n";
+      addRules(styles, c);
       const doc = new DOMParser().parseFromString(body, "image/svg+xml").documentElement;
-      const sample = doc.querySelector("text.op-nazwa");
-      const tr = sample?.getAttribute("transform") || "";
-      const m = tr.match(/translate\(\s*([-\d.]+)[ ,]+([-\d.]+)\s*\)/);
-      const vertical = /rotate\(-90\)/.test(tr);
-      const slot = sample ? { vertical, cx: vertical ? Number(m?.[1]) : Number(sample.getAttribute("x")), cy: vertical ? Number(m?.[2]) : Number(sample.getAttribute("y")), size: Number(sample.getAttribute("font-size")) } : null;
+      const samples = [...doc.querySelectorAll("text.op-nazwa")];
+      const sample = samples[0];
+      const vertical = /rotate\(-90\)/.test(sample?.getAttribute("transform") || "");
+      // środek pola napisu = średnia położeń wszystkich przykładowych linii (szablon może mieć kilka linii, np. ampułka 10 ml)
+      const pos = samples.map((s) => { const m = (s.getAttribute("transform") || "").match(/translate\(\s*([-\d.]+)[ ,]+([-\d.]+)\s*\)/); return vertical ? { x: Number(m?.[1]), y: Number(m?.[2]) } : { x: Number(s.getAttribute("x")), y: Number(s.getAttribute("y")) }; });
+      const avg = (k) => pos.reduce((a, b) => a + b[k], 0) / pos.length;
+      const slot = sample ? { vertical, cx: avg("x"), cy: avg("y"), size: Number(sample.getAttribute("font-size")), style: sample.getAttribute("style") || "" } : null;
       out.tpl.set(kind, { doc, slot, def: def.etykieta || {} });
-    }
-    if (man.style) css += `\n${await getText(`${amBase}${man.style}`)}`;
+    };
+    for (const [kind, def] of Object.entries(man.opakowania)) await addTpl(kind, def);
+    if (man.neutralny) await addTpl("neutralny", man.neutralny);
+    let css = man.style ? await getText(`${amBase}${man.style}`) : [...styles].join("\n");
     ensureStyleOnce("zrm-ampularium-style", css);
   } catch { out.subst = new Map(); }
   try {
     const tBase = `${baseUrl}tlen/`;
     const man = await getJson(`${tBase}manifest.json`);
-    let css = "";
+    // Kolejność arkuszy ma znaczenie: butla (tylko wartości domyślne `svg.rz`) idzie PIERWSZA, żeby jej bazowy CSS nie nadpisał
+    // wzmocnienia kontrastu (CONTRAST_CSS: kontur głowy i sprzętu, WCAG 1.4.11) wbudowanego w pliki sposobów podania.
+    const styles = new Set();
+    if (man.butla) { const { css: c, body } = splitStyle(await getText(`${tBase}${man.butla}`)); addRules(styles, c); out.butla = body; }
     for (const [id, file] of Object.entries(man.sposoby || {})) {
       const { css: c, body } = splitStyle(await getText(`${tBase}${file}`));
-      css += c + "\n"; out.tlen.set(id, body);
+      addRules(styles, c);
+      out.tlen.set(id, body);
     }
-    ensureStyleOnce("zrm-tlen-style", css);
+    ensureStyleOnce("zrm-tlen-style", [...styles].join("\n"));
   } catch { out.tlen = new Map(); }
   G = out;
   return true;
@@ -88,22 +107,26 @@ function fit(lines, d) {
 }
 
 let uidN = 0;
+/** Unikalny prefiks id w jednym SVG (gradienty, klipy i maski nie mogą się zderzać między rysunkami); zwraca prefiks. */
+function prefixIds(svg, uid) {
+  const ids = new Set(); svg.querySelectorAll("[id]").forEach((e) => ids.add(e.id));
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = ids.size ? new RegExp(`#(${[...ids].sort((x, y) => y.length - x.length).map(esc).join("|")})(?![\\w-])`, "g") : null;
+  const rename = (v) => (re ? v.replace(re, (_, id) => `#${uid}-${id}`) : v);
+  svg.querySelectorAll("[id]").forEach((e) => { e.id = `${uid}-${e.id}`; });
+  svg.querySelectorAll("*").forEach((e) => { for (const a of [...e.attributes]) if (a.value.includes("#")) e.setAttribute(a.name, rename(a.value)); });
+  return uid;
+}
 /** Rysunek jednej pozycji: kopia szablonu opakowania z nazwą substancji; zwraca <svg> dekoracyjny (nazwę niesie przycisk). */
 export function substanceSvg(it) {
   const t = G.tpl.get(it.opakowanie);
   if (!t) return null;
   const svg = t.doc.cloneNode(true);
-  const uid = `ap${++uidN}`;
-  // unikalne id i odwołania (url(#…), href="#…") — kilkadziesiąt rysunków w jednym dokumencie
-  const ids = new Set(); svg.querySelectorAll("[id]").forEach((e) => { ids.add(e.id); });
-  const rename = (v) => { let o = v; for (const id of ids) o = o.split(`#${id})`).join(`#${uid}-${id})`).split(`#${id}"`).join(`#${uid}-${id}"`); return o; };
-  svg.querySelectorAll("[id]").forEach((e) => { e.id = `${uid}-${e.id}`; });
-  svg.querySelectorAll("*").forEach((e) => { for (const a of [...e.attributes]) if (a.value.includes("#")) e.setAttribute(a.name, rename(a.value)); });
+  prefixIds(svg, `ap${++uidN}`);
   svg.removeAttribute("role"); svg.removeAttribute("aria-label");
   svg.querySelectorAll("title").forEach((e) => e.remove());
   svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
-  svg.setAttribute("data-mode", "light"); // motyw ustala przodek `[data-mode="dark"]`, nie preferencja systemu
-  svg.setAttribute("data-grupa", it.grupa);
+  if (it.grupa) svg.setAttribute("data-grupa", it.grupa); else svg.removeAttribute("data-grupa");
   svg.setAttribute("data-szklo", it.szklo || "bezbarwne");
   if (it.opakowanie === "fiolka") svg.setAttribute("data-zawartosc", it.zawartosc || "plyn");
   // nazwa: podmiana tekstu wzorcowego
@@ -118,6 +141,7 @@ export function substanceSvg(it) {
     lines.forEach((ln, i) => {
       const off = (i - (lines.length - 1) / 2) * (size + gap);
       const te = mk("text", { class: "op-nazwa", "text-anchor": "middle", "font-size": String(size), dy: ".36em" });
+      if (t.slot.style) te.setAttribute("style", t.slot.style);
       if (t.slot.vertical) te.setAttribute("transform", `translate(${(t.slot.cx + off).toFixed(1)} ${t.slot.cy}) rotate(-90)`);
       else { te.setAttribute("x", String(t.slot.cx)); te.setAttribute("y", (t.slot.cy + off).toFixed(1)); }
       if (tls[i]) { te.setAttribute("textLength", tls[i].toFixed(1)); te.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
@@ -136,13 +160,33 @@ export function deviceSvg(id) {
   const txt = G?.tlen?.get(id);
   if (!txt) return null;
   const svg = new DOMParser().parseFromString(txt, "image/svg+xml").documentElement;
-  const uid = `dv${++uidN}`;
-  const ids = new Set(); svg.querySelectorAll("[id]").forEach((e) => ids.add(e.id));
-  svg.querySelectorAll("[id]").forEach((e) => { e.id = `${uid}-${e.id}`; });
-  svg.querySelectorAll("*").forEach((e) => { for (const a of [...e.attributes]) if (a.value.includes("#")) { let v = a.value; for (const id2 of ids) v = v.split(`#${id2})`).join(`#${uid}-${id2})`).split(`#${id2}"`).join(`#${uid}-${id2}"`); e.setAttribute(a.name, v); } });
+  prefixIds(svg, `dv${++uidN}`);
   svg.removeAttribute("role"); svg.removeAttribute("aria-label"); svg.querySelectorAll("title").forEach((e) => e.remove());
-  svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false"); svg.setAttribute("data-mode", "light");
+  svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
   return svg;
+}
+
+/**
+ * Butla z reduktorem (krok 2, viewBox 260×440). Pokrętło skokowe obraca aplikacja (styl wbudowany w SVG odwołuje się do id z prefiksem,
+ * więc obrót ustawiamy inline), okienko wartości pokazuje bieżący przepływ. Zwraca { svg, set(index, wartość, liczbaPozycji) } albo null.
+ */
+export function butlaSvg() {
+  if (!G?.butla) return null;
+  const svg = new DOMParser().parseFromString(G.butla, "image/svg+xml").documentElement;
+  prefixIds(svg, `bu${++uidN}`);
+  svg.removeAttribute("role"); svg.removeAttribute("aria-label"); svg.querySelectorAll("title").forEach((e) => e.remove());
+  svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+  svg.removeAttribute("width"); svg.removeAttribute("height");
+  const knob = svg.querySelector('[id$="-pokretlo-skokowe"]'), win = svg.querySelector('[id$="-przeplyw-wartosc"]');
+  if (knob) { knob.style.transformOrigin = "176px 106px"; knob.style.transition = "transform .2s ease-out"; }
+  const set = (idx, value, n = 12) => {
+    const i = idx ?? 0;
+    svg.setAttribute("data-przeplyw-index", String(i)); svg.setAttribute("data-przeplyw", value == null ? "0" : String(value));
+    svg.style.setProperty("--to-przeplyw-index", String(i)); svg.style.setProperty("--to-przeplyw", value == null ? "0" : String(value));
+    if (knob) knob.style.transform = `rotate(${i * 360 / n}deg)`;
+    if (win) win.textContent = value == null ? "0" : String(value).replace(".", ",");
+  };
+  return { svg, set };
 }
 
 /* ---------------- kolejność (ziarno = podejście), blok salbutamoli ---------------- */
@@ -187,11 +231,20 @@ export function renderBag(node, snap, api, helpers) {
   if (!ampulariumReady()) return null;
   const { questionBlock, stickyFoot, finishBtn } = helpers;
   const nodeItems = new Map((node.items || []).map((i) => [i.id, i]));
-  const subst = G.subst;
-  const visible = (kieszen) => [...subst.values()].filter((s) => s.kieszen === kieszen && nodeItems.has(s.id) && G.tpl.has(s.opakowanie)).map((s) => s.id);
+  const subst = new Map(G.subst); // kopia: dopisujemy pozycje z karty bez rysunku w zestawie (nie zmieniamy danych wczytanych z pliku)
+  const visible = (kieszen) => [...G.subst.values()].filter((s) => s.kieszen === kieszen && nodeItems.has(s.id) && G.tpl.has(s.opakowanie)).map((s) => s.id);
   const seed = `bag:${snap.startedAt ?? ""}`;
   const bagIds = kolejnosc(visible("torba"), subst, seed, 3);
   const pocketIds = kolejnosc(visible("tabletki"), subst, `${seed}+1`, 2);
+  // Pozycje karty bez rysunku w zestawie (np. płyny do wlewu, aerozol, butelka; wpis poza_v2 albo brak w JSON) NIE znikają: dostają neutralny rysunek
+  // zastępczy w sekcji „Pozostałe pozycje” — ocena i silnik widzą je jak każdą inną. `neutral: true` (tlen — krok 2) zostaje poza listą, jak w karcie.
+  const drawn = new Set([...bagIds, ...pocketIds]);
+  const restItems = (node.items || []).filter((it) => !it.neutral && !drawn.has(it.id));
+  for (const it of restItems) {
+    const j = G.subst.get(it.id);
+    subst.set(it.id, { id: it.id, nazwa: j?.nazwa || helpers.studentText?.(it.name || it.label) || it.label, grupa: null, szklo: null, opakowanie: "neutralny", rozroznienie_formy: j?.rozroznienie_formy || null, szczegoly: j?.szczegoly || null, blok: null, zastepczy: true });
+  }
+  const restIds = kolejnosc(restItems.map((it) => it.id), subst, `${seed}+2`, 3);
   const nameOf = (id) => { const s = subst.get(id); return s.rozroznienie_formy ? `${s.nazwa}, ${s.rozroznienie_formy}` : s.nazwa; };
 
   const live = h("div", { class: "sr-only", role: "status", "aria-live": "polite", "data-testid": "drug-live" });
@@ -199,9 +252,9 @@ export function renderBag(node, snap, api, helpers) {
   const cell = (id, pocket) => {
     const s = subst.get(id);
     const svg = substanceSvg(s);
-    const b = h("button", { class: `ap-cell${pocket ? " ap-pocket" : ""}`, type: "button", "aria-pressed": "false", "aria-label": nameOf(id), "data-testid": `drug-${id}`, "data-id": id,
+    const b = h("button", { class: `ap-cell${pocket ? " ap-pocket" : ""}${s.zastepczy ? " ap-rest-cell" : ""}`, type: "button", "aria-pressed": "false", "aria-label": nameOf(id), "data-testid": `drug-${id}`, "data-id": id,
       onclick: () => api.act((e) => { if (!(e.getSnapshot().interactive?.work?.drugs || []).some((d) => d.itemId === id)) e.pickDrug(id); }) },
-      pocket ? null : h("span", { class: "ap-loop", "aria-hidden": "true" }), svg,
+      pocket ? null : h("span", { class: "ap-loop", "aria-hidden": "true" }), svg || h("span", { class: "ap-fallback", "aria-hidden": "true" }, s.nazwa),
       s.rozroznienie_formy ? h("span", { class: "ap-tag", "aria-hidden": "true" }, s.rozroznienie_formy) : null,
       h("span", { class: "ap-check", "aria-hidden": "true" }, icon("check")));
     cells.set(id, b);
@@ -216,7 +269,9 @@ export function renderBag(node, snap, api, helpers) {
     }));
   };
   // zakładki
-  const tabs = [{ id: "torba", label: "Torba", panel: strip(bagIds, 3, "ap-bag", false) }, { id: "tabletki", label: "Kieszeń z tabletkami", panel: strip(pocketIds, 2, "ap-pockets", true) }];
+  const bagPanel = h("div", { class: "ap-bagwrap" }, strip(bagIds, 3, "ap-bag", false),
+    restIds.length ? h("section", { class: "ap-rest", "aria-labelledby": "ap-rest-h", "data-testid": "bag-rest" }, h("h3", { class: "ap-rest-h", id: "ap-rest-h" }, "Pozostałe pozycje"), strip(restIds, 3, "ap-restbag", false)) : null);
+  const tabs = [{ id: "torba", label: "Torba", panel: bagPanel }, { id: "tabletki", label: "Kieszeń z tabletkami", panel: strip(pocketIds, 2, "ap-pockets", true) }];
   tabs.forEach((t) => { t.panel.setAttribute("role", "tabpanel"); t.panel.id = `ap-panel-${t.id}`; t.panel.setAttribute("aria-labelledby", `ap-tab-${t.id}`); });
   const tabEls = tabs.map((t) => h("button", { class: "ap-tab", type: "button", role: "tab", id: `ap-tab-${t.id}`, "aria-controls": `ap-panel-${t.id}`, "aria-selected": "false", "data-testid": `bag-tab-${t.id}`, onclick: () => selectTab(t.id) }, t.label));
   let curTab = "torba";

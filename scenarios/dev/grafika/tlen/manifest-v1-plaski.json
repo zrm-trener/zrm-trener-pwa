@@ -1,0 +1,14 @@
+{
+  "_opis": "Rysunki sposobów podania tlenu (krok 2). Klucz = id urządzenia z karty. Podmiana stylu = zmiana nazwy pliku tutaj.",
+  "wersja": "v1-plaski",
+  "sposoby": {
+    "nasal": "sposob-kaniule-v1.svg",
+    "rezerwuar": "sposob-maska-rezerwuar-v1.svg",
+    "nebulizator": "sposob-nebulizator-v1.svg"
+  },
+  "alternatywa-realistyczna-v2": {
+    "nasal": "sposob-kaniule-v2.svg",
+    "rezerwuar": "sposob-maska-rezerwuar-v2.svg",
+    "nebulizator": "sposob-nebulizator-v2.svg"
+  }
+}

@@ -1,14 +1,10 @@
 {
-  "_opis": "Rysunki sposobów podania tlenu (krok 2). Klucz = id urządzenia z karty. Podmiana stylu = zmiana nazwy pliku tutaj.",
-  "wersja": "v1-plaski",
+  "_opis": "Rysunki kroku 2 (tlenoterapia), realistyczny zestaw v3/v4 zatwierdzony przez Michała. Klucz w `sposoby` = id urządzenia z karty. `butla` = rysunek butli z reduktorem (viewBox 260×440; pokrętło obracane przez aplikację). Podmiana stylu = zmiana nazw plików tutaj. Poprzedni, płaski zestaw: manifest-v1-plaski.json.",
+  "wersja": "v3-realistyczny",
   "sposoby": {
-    "nasal": "sposob-kaniule-v1.svg",
-    "rezerwuar": "sposob-maska-rezerwuar-v1.svg",
-    "nebulizator": "sposob-nebulizator-v1.svg"
+    "nasal": "sposob-kaniule-v3.svg",
+    "rezerwuar": "sposob-maska-rezerwuar-v4.svg",
+    "nebulizator": "sposob-nebulizator-v4.svg"
   },
-  "alternatywa-realistyczna-v2": {
-    "nasal": "sposob-kaniule-v2.svg",
-    "rezerwuar": "sposob-maska-rezerwuar-v2.svg",
-    "nebulizator": "sposob-nebulizator-v2.svg"
-  }
+  "butla": "butla-reduktor-v3.svg"
 }

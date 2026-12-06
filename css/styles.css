@@ -666,9 +666,9 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .ap-strip[data-tag="1"] .ap-cell { height: 232px; padding-bottom: 28px; }
 .ap-pocket { width: 160px; height: 124px; align-items: center; padding: 0; }
 .ap-pocket svg { display: block; width: 152px; height: auto; }
-.ap-cell svg { display: block; }
-.ap-loop { position: absolute; left: 22px; right: 22px; bottom: 30px; height: 10px; border-radius: 6px; background: var(--op-petla); border: 1.5px solid var(--op-petla-kr); box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.12); }
-.ap-strip[data-tag="1"] .ap-loop { bottom: 56px; }
+.ap-cell svg { display: block; position: relative; z-index: 1; }
+.ap-loop { position: absolute; left: -5px; right: -5px; z-index: 0; bottom: 30px; height: 11px; border-radius: 6px; background: var(--op-petla); border: 1.5px solid var(--op-petla-kr); box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.12); }
+.ap-strip[data-tag="1"] .ap-loop { bottom: 58px; }
 .ap-tag { position: absolute; bottom: 2px; left: 2px; right: 2px; text-align: center; font-size: 0.75rem; line-height: 16px; font-weight: 700; color: var(--on-surface); background: var(--surface-container-high); border: 1.5px solid var(--outline); border-radius: 10px; padding: 1px 2px; }
 .ap-check { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 12px; background: var(--secondary); color: var(--on-secondary); display: none; align-items: center; justify-content: center; z-index: 2; }
 .ap-check svg { width: 16px; height: 16px; }
@@ -689,3 +689,15 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .ap-doseview[hidden], .ap-pick[hidden] { display: none; }
 @media (max-width: 359px) { .ap-strip { grid-template-columns: repeat(3, 96px); } .ap-cell { width: 96px; } .ap-strip.ap-pstrip { grid-template-columns: repeat(2, 140px); } .ap-pocket { width: 140px; } .ap-pocket svg { width: 132px; } }
 @media (max-height: 639px) { .ix-sticky { position: static; } }
+
+/* v3 (realistyczny zestaw): butla z reduktorem w kroku 2, sekcja „Pozostałe pozycje” z rysunkiem zastępczym */
+.ix-butla { margin: 8px 0 4px; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ix-butla[hidden] { display: none; }
+.ix-butla-h { margin: 0; font-weight: 800; font-size: var(--fs-body, 1rem); align-self: flex-start; }
+.ix-butla-sub { margin: 0; align-self: flex-start; }
+.ix-butla-art { width: min(200px, 56%); aspect-ratio: 260 / 440; }
+.ix-butla-art svg { display: block; width: 100%; height: 100%; }
+.ap-rest { margin-top: 16px; }
+.ap-rest-h { margin: 0 0 6px; font-size: var(--fs-body, 1rem); font-weight: 800; }
+.ap-fallback { align-self: center; padding: 0 6px; font-weight: 800; text-align: center; overflow-wrap: anywhere; }
+@media (max-height: 639px) { .ix-butla-art { width: min(150px, 44%); } }
