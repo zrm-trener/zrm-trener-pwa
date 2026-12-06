@@ -13,10 +13,17 @@ function finishBtn(label, onclick, testid = "finish-step") {
   return h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": testid, onclick }, label);
 }
 function questionBlock(node) {
+  // W karcie 09 description = sytuacja + pytanie + dopisek. Bez powtórzeń: sytuacja, pytanie, reszta opisu.
+  const sit = node.situation || "";
+  const q = node.question || node.description || "";
+  let rest = node.description && node.question ? node.description : "";
+  if (rest && sit && rest.includes(sit)) rest = rest.replace(sit, "");
+  if (rest && node.question && rest.includes(node.question)) rest = rest.replace(node.question, "");
+  rest = rest.trim();
   return [
-    node.situation && node.situation !== node.description ? h("p", { class: "small ix-situation" }, node.situation) : null,
-    h("p", { class: "question", id: "q", tabindex: "-1" }, node.question || node.description),
-    node.description && node.question && node.description !== node.situation ? h("p", { class: "small muted" }, node.description) : null,
+    sit && sit !== q ? h("p", { class: "small ix-situation" }, sit) : null,
+    h("p", { class: "question", id: "q", tabindex: "-1" }, q),
+    rest && rest !== sit ? h("p", { class: "small muted" }, rest) : null,
   ];
 }
 
