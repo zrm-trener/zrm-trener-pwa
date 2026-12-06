@@ -5,7 +5,8 @@
  *  - każdy SVG wstawiany inline dostaje unikalny prefiks id (gradienty, maski, klipy kolidują w jednym dokumencie);
  *  - motyw (jasny/ciemny) ustala przodek `[data-mode]` z themes.css (arkusz rysunków obsługuje oba), nie atrybut na <svg>;
  *  - pozycje z karty bez rysunku w zestawie dostają neutralny rysunek zastępczy (manifest.neutralny), nigdy nie są pomijane.
- *  - na opakowaniu tylko nazwa substancji (pole `nazwa` / `etykieta` z JSON-a), bez nazw handlowych, logo i ®;
+ *  - na opakowaniu tylko nazwa substancji (pole `nazwa` z JSON-a) i postać, jeśli JSON podaje `rozroznienie_formy`; bez nazw handlowych, logo i ®; warunek z karty (np. „po teletransmisji EKG i konsultacji”) zostaje w karcie i w debriefie (`items[].label`), nie na opakowaniu;
+ *  - procent (stężenie w rozumieniu concentrationRule) na etykiecie tylko przy `concentrationConfirmed` (kopia ampularium albo karta) albo przy nazwie standardowej „Sodu chlorek 0,9%” / „NaCl 0,9%”;
  *  - kolejność losowana raz na podejście (ziarno), osobno kieszeń z tabletkami; salbutamole (`blok`) zawsze obok siebie w jednym rzędzie;
  *  - brak wyszukiwarki, licznika i limitu na ekranie (limit tylko w ocenie).
  */
@@ -86,6 +87,22 @@ export async function loadGrafika(baseUrl) {
   return true;
 }
 
+
+/** Czy nazwa to standardowa „Sodu chlorek 0,9%” / „NaCl 0,9%” (procent zostaje mimo braku concentrationConfirmed). */
+export const isStandardNacl = (n) => /^\s*(?:sodu\s+chlorek|nacl)\s+0,9\s*%\s*$/i.test(String(n ?? ""));
+/** Usuwa końcowe stężenie typu „ 15%”, „ 8,4%”, „ 20%, 2 g/10 ml”. */
+const STRIP_PCT = /\s+\d+(?:,\d+)?\s*%(?:\s*,\s*[^,]+)?\s*$/u;
+/**
+ * Tekst na opakowaniu: nazwa substancji, bez niepotwierdzonego stężenia (procent w nazwie płynu = stężenie w rozumieniu concentrationRule).
+ * Potwierdzenie: `concentrationConfirmed` w kopii ampularium albo w pozycji karty; wyjątek: nazwa standardowa NaCl 0,9%.
+ */
+export function etykietaOpakowania(s, cardItem = null) {
+  let n = String(s?.nazwa ?? "").trim();
+  const confirmed = Boolean(s?.concentrationConfirmed || cardItem?.concentrationConfirmed);
+  if (!confirmed && !isStandardNacl(n)) n = n.replace(STRIP_PCT, "").trim() || n;
+  return n;
+}
+
 /* ---------------- pomiar tekstu, żeby dopasować nazwę do etykiety ---------------- */
 let ctx = null;
 function textLen(s, size) {
@@ -93,10 +110,11 @@ function textLen(s, size) {
   ctx.font = `800 100px "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif`;
   return ctx.measureText(s).width * size / 100;
 }
-function splitLines(it) {
+function splitLines(it, cardItem = null) {
+  const nazwa = etykietaOpakowania(it, cardItem);
   if (it.etykieta?.length) return [...it.etykieta];
-  if (it.nazwa.length > 13 && it.nazwa.includes(" ")) { const i = it.nazwa.indexOf(" "); return [it.nazwa.slice(0, i), it.nazwa.slice(i + 1)]; }
-  return [it.nazwa];
+  if (nazwa.length > 13 && nazwa.includes(" ")) { const i = nazwa.indexOf(" "); return [nazwa.slice(0, i), nazwa.slice(i + 1)]; }
+  return [nazwa];
 }
 function fit(lines, d) {
   let size = lines.length === 1 ? d.smax : Math.min(d.smax, d.smaxWiele ?? d.smax);
@@ -242,9 +260,13 @@ export function renderBag(node, snap, api, helpers) {
   const restItems = (node.items || []).filter((it) => !it.neutral && !drawn.has(it.id));
   for (const it of restItems) {
     const j = G.subst.get(it.id);
-    subst.set(it.id, { id: it.id, nazwa: j?.nazwa || helpers.studentText?.(it.name || it.label) || it.label, grupa: null, szklo: null, opakowanie: "neutralny", rozroznienie_formy: j?.rozroznienie_formy || null, szczegoly: j?.szczegoly || null, blok: null, zastepczy: true });
+    subst.set(it.id, { id: it.id, nazwa: j?.nazwa || helpers.studentText?.(it.name || it.label) || it.label, grupa: null, szklo: null, opakowanie: "neutralny", rozroznienie_formy: j?.rozroznienie_formy || null, szczegoly: j?.szczegoly || null, blok: null, zastepczy: true, concentrationConfirmed: j?.concentrationConfirmed });
   }
   const restIds = kolejnosc(restItems.map((it) => it.id), subst, `${seed}+2`, 3);
+  for (const [id, s] of subst) {
+    const it = nodeItems.get(id);
+    subst.set(id, { ...s, nazwa: etykietaOpakowania(s, it), concentrationConfirmed: Boolean(s.concentrationConfirmed || it?.concentrationConfirmed) });
+  }
   const nameOf = (id) => { const s = subst.get(id); return s.rozroznienie_formy ? `${s.nazwa}, ${s.rozroznienie_formy}` : s.nazwa; };
 
   const live = h("div", { class: "sr-only", role: "status", "aria-live": "polite", "data-testid": "drug-live" });

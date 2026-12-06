@@ -1,5 +1,5 @@
 {
- "_opis": "Parametr ampularium v3 (dane jak v2; korekty: adrenalina bezbarwna, zatwierdzenie Prawnika). Źródło: karta 09 (dok. 1nCJ8co4hKYOStTqTAP1Kq7L9wI4FyNXzbIhhULhpyPk; JSON karty karty/09-zaostrzenie-pochp-v3.json). `nazwa` = tekst na opakowaniu (bez nazw handlowych, które karta podaje w nawiasach, np. Dexaven, Corhydron). `etykieta` = opcjonalnie jawne linie etykiety (nadpisują `nazwa`). `szczegoly` = tekst po kliknięciu (pełna nazwa substancji i stężenie, bez nazw handlowych, bez uwag o przygotowaniu). `opakowanie`: ampulka | ampulka10 | fiolka | ampulkostrzykawka | tabletki (rysowane w v2); aerozol | butelka | wlew (czekają, nie rysujemy). `zawartosc` (fiolka): plyn | proszek. `szklo`: bezbarwne | brazowe. `kieszen`: torba | tabletki | poza_v2. `blok`: elementy o tym samym `blok` stoją zawsze obok siebie w jednym rzędzie.",
+ "_opis": "Parametr ampularium v3 (dane jak v2; korekty: adrenalina bezbarwna, zatwierdzenie Prawnika; decyzja House'a 20:13: concentrationConfirmed i procent na etykiecie (glukoza 5%/20%, wodorowęglan 8,4%; mannitol bez procentu; NaCl 0,9% jako nazwa standardowa)). Źródło: karta 09 (dok. 1nCJ8co4hKYOStTqTAP1Kq7L9wI4FyNXzbIhhULhpyPk; JSON karty karty/09-zaostrzenie-pochp-v3.json). `nazwa` = tekst na opakowaniu (bez nazw handlowych, które karta podaje w nawiasach, np. Dexaven, Corhydron). `etykieta` = opcjonalnie jawne linie etykiety (nadpisują `nazwa`). `szczegoly` = tekst po kliknięciu (pełna nazwa substancji i stężenie, bez nazw handlowych, bez uwag o przygotowaniu). `opakowanie`: ampulka | ampulka10 | fiolka | ampulkostrzykawka | tabletki (rysowane w v2); aerozol | butelka | wlew (czekają, nie rysujemy). `zawartosc` (fiolka): plyn | proszek. `szklo`: bezbarwne | brazowe. `kieszen`: torba | tabletki | poza_v2. `blok`: elementy o tym samym `blok` stoją zawsze obok siebie w jednym rzędzie.",
  "grupy": {
   "R": "Oddechowe i przeciwalergiczne",
   "S": "Rytm serca i wazopresyjne",
@@ -350,7 +350,8 @@
    "etykieta": null,
    "pojemnosc": null,
    "szczegoly": null,
-   "status": "płyn do wlewu: poza ampularium (decyzja Pawła 03:53)",
+   "concentrationConfirmed": true,
+   "status": "stężenie potwierdzone (Paweł, decyzja House'a 20:13): etykieta z procentem; płyn do wlewu poza zestawem rysunków v3 (rysunek zastępczy)",
    "rysowane_w_v2": false,
    "kieszen": "poza_v2",
    "rysowane_w_v3": false
@@ -367,7 +368,8 @@
    "etykieta": null,
    "pojemnosc": null,
    "szczegoly": null,
-   "status": "potwierdzone (Paweł 03:53): etykieta „Glukoza 20%”; zatwierdzone przez Prawnika (06:52)",
+   "concentrationConfirmed": true,
+   "status": "stężenie potwierdzone (Paweł 03:53 i decyzja House'a 20:13): etykieta „Glukoza 20%”; zatwierdzone przez Prawnika (06:52)",
    "rysowane_w_v2": true,
    "kieszen": "torba",
    "rysowane_w_v3": true
@@ -503,7 +505,7 @@
   },
   {
    "id": "lp-29",
-   "nazwa": "Mannitol 15%",
+   "nazwa": "Mannitol",
    "nazwa_karta": "Mannitol 15%",
    "grupa": "F",
    "opakowanie": "wlew",
@@ -513,7 +515,8 @@
    "etykieta": null,
    "pojemnosc": null,
    "szczegoly": null,
-   "status": "propozycja",
+   "concentrationConfirmed": false,
+   "status": "stężenie 15% niepotwierdzone (decyzja House'a 20:13, do decyzji Pawła): na etykiecie samo „Mannitol”, bez procentu; płyn do wlewu poza zestawem rysunków v3 (rysunek zastępczy)",
    "rysowane_w_v2": false,
    "kieszen": "poza_v2",
    "rysowane_w_v3": false
@@ -635,14 +638,15 @@
    "etykieta": null,
    "pojemnosc": null,
    "szczegoly": null,
-   "status": "propozycja",
+   "concentrationConfirmed": false,
+   "status": "procent w nazwie zostaje jako nazwa standardowa (decyzja House'a 20:13), mimo że stężenie nie jest oznaczone jako potwierdzone; płyn do wlewu poza zestawem rysunków v3 (rysunek zastępczy)",
    "rysowane_w_v2": false,
    "kieszen": "poza_v2",
    "rysowane_w_v3": false
   },
   {
    "id": "lp-37",
-   "nazwa": "Sodu wodorowęglan",
+   "nazwa": "Sodu wodorowęglan 8,4%",
    "nazwa_karta": "Sodu wodorowęglan 8,4%",
    "grupa": "F",
    "opakowanie": "ampulka",
@@ -652,7 +656,8 @@
    "etykieta": null,
    "pojemnosc": null,
    "szczegoly": null,
-   "status": "potwierdzone (Paweł 03:55): bezbarwna przezroczysta ampułka; etykieta bez stężenia (czeka na Pawła, P09-23)",
+   "concentrationConfirmed": true,
+   "status": "stężenie 8,4% potwierdzone (Paweł, decyzja House'a 20:13): przezroczysta szklana ampułka, etykieta z procentem (rozbieżność z JSON-em Projektanta, który miał nazwę bez stężenia)",
    "rysowane_w_v2": true,
    "kieszen": "torba",
    "rysowane_w_v3": true
