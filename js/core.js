@@ -2,7 +2,7 @@
 import { h, icon, openModal } from "./ui.js";
 import { getState, updateState } from "./storage.js";
 import { HUMOR } from "./humor.js";
-import { APP_NAME, CONTENT_LABEL } from "./config.js";
+import { APP_NAME, CONTENT_LABEL, DEV_SCENARIOS } from "./config.js";
 import { LOGO_SVG } from "./logo.js";
 import { T } from "./legal.js";
 
@@ -37,7 +37,29 @@ export function isIOS() {
 export function isAndroid() { return /Android/i.test(navigator.userAgent || ""); }
 
 /** Treści płatne zablokowane także z bezpośredniego adresu (makieta — blokada w routerze/ekranie). */
+/* ---------- tryb deweloperski (?dev=09) ---------- */
+const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch { return null; } return null; };
+/** Odczyt ?dev=…&wariant=A|B&limity=propozycja z adresu; zapamiętane w sessionStorage tej karty przeglądarki. */
+export function initDevMode(search = location.search) {
+  const q = new URLSearchParams(search || "");
+  const key = q.get("dev");
+  if (key === "0") { ss("zrm-dev", null); ss("zrm-dev-wariant", null); ss("zrm-dev-limity", null); return null; }
+  if (key && DEV_SCENARIOS[key]) {
+    ss("zrm-dev", key);
+    ss("zrm-dev-wariant", q.get("wariant") === "B" ? "B" : "A");
+    ss("zrm-dev-limity", q.get("limity") === "propozycja" ? "propozycja" : null);
+  }
+  return devInfo();
+}
+export function devInfo() {
+  const key = ss("zrm-dev");
+  if (!key || !DEV_SCENARIOS[key]) return null;
+  return { key, ...DEV_SCENARIOS[key], variant: ss("zrm-dev-wariant") === "B" ? "B" : "A", proposalLimits: ss("zrm-dev-limity") === "propozycja" };
+}
+export const isDevScenario = (id) => { const d = devInfo(); return Boolean(d && d.id === id); };
+
 export async function scenarioLocked(id) {
+  if (isDevScenario(id)) return false;
   const idx = await loadIndex();
   const m = idx.scenarios.find((s) => s.id === id);
   return Boolean(m) && !m.free && !getState().purchased;
@@ -89,11 +111,22 @@ export const loadIndex = () => loadJSON("./scenarios/index.json");
 export const loadScenario = async (id) => {
   const idx = await loadIndex();
   const meta = idx.scenarios.find((s) => s.id === id);
+  if (!meta && isDevScenario(id)) return loadDevScenario();
   if (!meta) throw new Error("Nie ma takiego scenariusza.");
   // withheld: scenariusz w repo, ale niewydany w tej wersji (np. czeka na poprawioną kartę) — nie otwiera się nawet z bezpośredniego adresu
   if (meta.withheld) throw new Error("Ten scenariusz nie jest jeszcze dostępny w tej wersji aplikacji.");
   return loadJSON(`./scenarios/${meta.file}`);
 };
+
+/** Karta robocza z pliku fixture (tylko tryb dev). Opcjonalnie limity czasu = propozycje karty (timeLimitProposalSec) — wyłącznie do prób, plik się nie zmienia. */
+async function loadDevScenario() {
+  const d = devInfo();
+  const sc = await loadJSON(`./scenarios/${d.file}`);
+  if (!d.proposalLimits) return sc;
+  const c = structuredClone(sc);
+  for (const n of Object.values(c.nodes)) if (n.timeLimitSec == null && Number.isFinite(n.timeLimitProposalSec)) { n.timeLimitSec = n.timeLimitProposalSec; n.timeLimitMissing = false; n.devProposalLimit = true; }
+  return c;
+}
 
 /* ---------- powłoka ---------- */
 const TABS = [

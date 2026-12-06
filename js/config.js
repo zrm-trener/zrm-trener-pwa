@@ -107,7 +107,19 @@ export const PASS_RULE = {
   // kolejne kroki są oceniane normalnie. Wynik: Niezaliczony. „Brak decyzji” tylko przy timeoucie.
   // true = wybór opcji krytycznej kończy scenariusz od razu (zgodnie z `next` opcji, jak w makietach).
   criticalEndsScenario: false,
+  // Karta 09 (passRule.afterArrestFails, decyzja Pawła): po NZK z drabiny pogorszenia scenariusz jest niezaliczony.
+  afterArrestFails: true,
   note: "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.",
 };
 export const passRule = PASS_RULE;
+
+/**
+ * Scenariusze WYŁĄCZNIE do trybu deweloperskiego (gałąź feature/karta-09-silnik).
+ * Nie ma ich w scenarios/index.json ani w precache SW; otwiera je tylko adres z ?dev=<klucz>.
+ * Karta 09 jest robocza (przed recenzją ratownika) — nie może trafić na listę scenariuszy.
+ */
+export const DEV_SCENARIOS = {
+  "09": { id: "pochp-01", file: "dev/09-zaostrzenie-pochp-v3.json", label: "karta 09 v3 — wersja robocza" },
+};
+export const DEV_BANNER = "Tryb deweloperski · makieta, niezatwierdzona klinicznie";
 export const PRICE_PLACEHOLDER = "XX,XX zł";

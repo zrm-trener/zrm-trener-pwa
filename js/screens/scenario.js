@@ -1,19 +1,30 @@
 /** Scenariusz: briefing → decyzje z timerem → pauza / koniec czasu → omówienie → karta wiarygodności. */
 import { h, icon, catChip, openModal, snackbar, fmtSec, download } from "../ui.js";
-import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSourceSheet, nDecyzji, vibrationSupported, scenarioLocked, contentLabel } from "../core.js";
+import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSourceSheet, nDecyzji, vibrationSupported, scenarioLocked, contentLabel, isDevScenario, devInfo } from "../core.js";
+import { isPlayable, isExtended, hasHiddenMonitor } from "../interactive.js";
+import { countDecisionSteps } from "../scoring.js";
+import { renderStep, monitorView, interactiveDebrief } from "./steps.js";
 import { verdict, ruleText } from "../scoring.js";
 import { sourceInfo, withDot } from "../sources.js";
 import { createEngine } from "../engine.js";
 import { getState, updateState, saveResult, resultFromSnapshot, saveSession, loadSession, clearSession, loadResults, addReview, markActiveToday, todayKey } from "../storage.js";
 import { T } from "../legal.js";
-import { APP_NAME, CONTENT_LABEL, APP_VERSION, PASS_RULE } from "../config.js";
+import { APP_NAME, CONTENT_LABEL, APP_VERSION, PASS_RULE, DEV_BANNER } from "../config.js";
 
 const PHASE_LABEL = { spokojnie: "Spokojnie", uwaga: "Uwaga", krytycznie: "Krytycznie" };
 const PHASE_ICON = { spokojnie: "clock", uwaga: "warn", krytycznie: "octagon" };
 
 const newRunId = () => (crypto.randomUUID ? crypto.randomUUID() : `run-${Date.now()}-${Math.random().toString(36).slice(2)}`);
 const NO_LIMIT = "bez limitu czasu (limit ustali recenzent)";
-const decisionNodes = (sc) => Object.values(sc.nodes).filter((n) => n.type === "decision");
+const decisionNodes = (sc) => Object.values(sc.nodes).filter((n) => isPlayable(n) && n.branch !== "nzk");
+
+/** Baner trybu deweloperskiego (karta robocza spoza index.json). */
+export function devBanner(sc) {
+  if (!sc || !isDevScenario(sc.id)) return null;
+  const d = devInfo();
+  return h("div", { class: "crit-box dev-banner", role: "note", "data-testid": "dev-banner" },
+    h("b", {}, DEV_BANNER), h("p", { class: "xs" }, `${d.label} · wariant przebiegu ${d.variant}${d.proposalLimits ? " · limity czasu = propozycje karty (tylko próba)" : ""}`));
+}
 
 /** Opis limitów w briefingu. Tryb dzienny to jedna decyzja (pierwszy krok), nie cały scenariusz. */
 export function limitText(sc, daily = false) {
@@ -22,7 +33,7 @@ export function limitText(sc, daily = false) {
   const nodes = decisionNodes(sc);
   const lim = nodes.map((n) => n.timeLimitSec).filter((x) => x != null);
   const unl = nodes.length - lim.length;
-  let t = nDecyzji(nodes.length);
+  let t = isExtended(sc) ? `${nDecyzji(countDecisionSteps(sc))} (najdłuższa ścieżka)` : nDecyzji(nodes.length);
   if (lim.length) { const a = Math.min(...lim), b = Math.max(...lim); t += ` · limit ${a === b ? a : `${a}–${b}`} s na krok`; }
   if (unl) t += ` · ${unl === nodes.length ? "wszystkie kroki" : `${unl} z ${nodes.length} kroków`} ${NO_LIMIT}`;
   return t;
@@ -68,17 +79,19 @@ const TREND = { up: "↑", down: "↓" };
 export async function briefingScreen(id, query) {
   const sc = await loadScenario(id);
   runtime.currentScenarioId = sc.id;
-  if (!sc.free && !getState().purchased) return go("#/zakup");
+  if (!sc.free && !getState().purchased && !isDevScenario(sc.id)) return go("#/zakup");
   // Od otwarcia briefingu do debriefu: nowy SW nie przejmuje aplikacji (jak na ekranie decyzji).
   runtime.inSession = true;
   const first = sc.nodes[sc.startNodeId];
   const src = sourceInfo(sc);
-  const params = sc.paramSchema.map((p) => h("div", { class: "row", style: { justifyContent: "space-between", padding: "6px 0", borderTop: "1px solid var(--outline-variant)" } }, h("span", { class: "small" }, p.label), h("b", { class: "small" }, `${first.params?.[p.id]?.value ?? "—"}${p.unit && first.params?.[p.id]?.value !== "—" ? ` ${p.unit}` : ""}`)));
+  const hidden = hasHiddenMonitor(sc); // monitor pusty na starcie: parametry dopiero po pomiarze
+  const params = sc.paramSchema.map((p) => h("div", { class: "row", style: { justifyContent: "space-between", padding: "6px 0", borderTop: "1px solid var(--outline-variant)" } }, h("span", { class: "small" }, p.label), h("b", { class: "small" }, hidden ? "nie zmierzono" : `${first.params?.[p.id]?.value ?? "—"}${p.unit && first.params?.[p.id]?.value !== "—" ? ` ${p.unit}` : ""}`)));
   const daily = query.get("dzienna") === "1";
   const session = loadSession();
   const hasSession = session && session.scenarioId === sc.id;
   const el = subScreen("briefing", "", [
     h("div", { class: "row" }, catChip(sc.category), sc.simplified ? h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-simplified" }, "wersja uproszczona") : null, h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-role" }, `Rola: ${sc.playerRole}`)),
+    devBanner(sc),
     h("h1", { class: "h1" }, sc.title),
     h("p", { class: "small muted", "data-testid": "brief-limits" }, `${sc.level} · ok. ${sc.estimatedMinutes} min · ${limitText(sc, daily)}${daily ? " · tryb: jedna decyzja dziennie" : ""}`),
     reviewBanner(sc) || (sc.status === "testowy" ? h("div", { class: "warn-box" }, icon("warn"), h("span", {}, sc.banner || "Scenariusz-makieta")) : null),
@@ -118,11 +131,11 @@ export async function playScreen(id, query) {
   } else {
     const saved = loadSession(); // Start z briefingu czyści sesję; inaczej (wznów, przeładowanie) wznawiamy
     if (saved && saved.scenarioId === sc.id) {
-      engine = createEngine(sc, { restore: saved.engine });
+      engine = createEngine(sc, { restore: saved.engine, variant: devInfo()?.variant });
       restoredTimeout = saved.pendingTimeout || null;
       runtime.play = { engine, scenario: sc, daily: saved.daily, runId: saved.runId || newRunId() };
     } else {
-      engine = createEngine(sc);
+      engine = createEngine(sc, { variant: isDevScenario(sc.id) ? devInfo().variant : "A" });
       engine.start();
       runtime.play = { engine, scenario: sc, daily, runId: newRunId() };
     }
@@ -155,7 +168,9 @@ export async function playScreen(id, query) {
   let overlayOpen = false;
   let timer = null;
   let lastSaved = 0;
-  const totalSteps = Object.values(sc.nodes).filter((n) => n.type === "decision").length;
+  const EXT = isExtended(sc);
+  let stepView = null; // widok kroku interaktywnego { el, refresh }
+  let monView = null; // monitor z ukrytymi parametrami (format rozszerzony)
 
   let pendingTimeout = null;
   function persist() {
@@ -165,6 +180,9 @@ export async function playScreen(id, query) {
   function renderBody(snap) {
     const node = snap.node;
     renderedNode = snap.nodeId;
+    stepView = null;
+    monView = null;
+    if (EXT) return renderExtended(snap);
     const primary = sc.paramSchema.filter((p) => p.primary).slice(0, 3);
     const shown = primary.length ? primary : sc.paramSchema.slice(0, 3);
     const mp = (p) => {
@@ -192,11 +210,43 @@ export async function playScreen(id, query) {
       h("div", { class: "options", role: "group", "aria-labelledby": "q" }, opts));
   }
 
+  /** Format rozszerzony (karta 09+): monitor z ukrytymi parametrami, kroki interaktywne, ścieżka ALS. */
+  function renderExtended(snap) {
+    const node = snap.node;
+    monView = monitorView(sc, () => allParams(engine.getSnapshot()));
+    monView.refresh(snap.params);
+    const nzk = node.branch === "nzk";
+    const head = [
+      devBanner(sc),
+      h("div", { class: "role-row" }, catChip(sc.category), h("span", { class: "grow" }, sc.playerRole[0].toUpperCase() + sc.playerRole.slice(1))),
+      monView.el,
+      nzk ? h("div", { class: "crit-box", role: "alert", "data-testid": "nzk-banner" }, h("b", {}, "Nagłe zatrzymanie krążenia — ścieżka ALS."), h("p", { class: "xs" }, "Po NZK scenariusz jest niezaliczony; kroki ALS są oceniane i wliczane do wyniku.")) : null,
+      node.stepTitle ? h("p", { class: "overline", "data-testid": "step-title" }, node.stepTitle) : null,
+      snap.unlimited ? h("p", { class: "small no-limit-note", "data-testid": "no-limit-note" }, icon("clock"), `Krok ${NO_LIMIT}.`) : null,
+    ];
+    if (node.type === "decision") {
+      const opts = node.options.map((o, i) => h("button", { class: "opt", "data-testid": `opt-${o.id}`, onclick: (e) => choose(o.id, e.currentTarget) },
+        h("span", { class: "key", "aria-hidden": "true" }, "ABCD"[i]), h("span", { class: "opt-main" }, h("span", {}, o.label))));
+      body.replaceChildren(...head.filter(Boolean),
+        node.situation ? h("p", { class: "small ix-situation" }, node.situation) : null,
+        h("p", { class: "question", id: "q", tabindex: "-1" }, node.question || node.description),
+        h("div", { class: "options", role: "group", "aria-labelledby": "q" }, opts));
+      body.classList.add("ix-body");
+      return;
+    }
+    stepView = renderStep(node, snap, {
+      act: (fn) => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return; fn(engine); persist(); const s2 = engine.getSnapshot(); if (s2.nodeId !== renderedNode || s2.finished) return update(); stepView?.refresh(s2); monView?.refresh(s2.params); },
+      finish: () => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return; engine.finishStep(); lastHistLen = engine.getSnapshot().history.length; persist(); afterStep(); },
+    });
+    body.replaceChildren(...head.filter(Boolean), stepView.el);
+    body.classList.add("ix-body");
+  }
+
   function allParams(snap) {
     const m = openModal(h("div", { class: "stack" },
       h("h2", { class: "h2" }, "Wszystkie parametry"),
       h("dl", { style: { background: "var(--mon-surface)", color: "var(--mon-on-surface)", borderRadius: "16px", padding: "8px 14px" } },
-        sc.paramSchema.map((p) => h("div", { class: "row", style: { justifyContent: "space-between", minHeight: "40px", borderBottom: "1px solid var(--mon-divider)" } }, h("dt", { style: { color: "var(--mon-label)" } }, p.label), h("dd", { style: { margin: 0, fontWeight: 800 } }, `${snap.params[p.id]?.value ?? "—"} ${snap.params[p.id]?.value !== "—" ? p.unit : ""}`)))),
+        sc.paramSchema.map((p) => h("div", { class: "row", style: { justifyContent: "space-between", minHeight: "40px", borderBottom: "1px solid var(--mon-divider)" } }, h("dt", { style: { color: "var(--mon-label)" } }, p.label), h("dd", { style: { margin: 0, fontWeight: 800 } }, snap.params[p.id]?.measured === false ? "nie zmierzono" : `${snap.params[p.id]?.value ?? "—"} ${snap.params[p.id]?.value !== "—" ? p.unit : ""}${snap.params[p.id]?.stale ? " (poprzedni pomiar)" : ""}`)))),
       h("p", { class: "xs muted" }, sc.reviewStatus ? "Zegar biegnie dalej (o ile krok ma limit). Wartości z karty; po kroku 1 brak nowych wartości w karcie (OP-8)." : "Zegar biegnie dalej. Wartości: makieta."),
       h("button", { class: "btn btn-filled btn-block", onclick: () => m.close() }, "Wróć do decyzji")), { sheet: true, label: "Wszystkie parametry" });
   }
@@ -244,19 +294,20 @@ export async function playScreen(id, query) {
       result.aborted = false;
       result.totalSteps = snap.history.length; // tryb dzienny: jedna decyzja, liczy się tylko ona
     }
-    saveResult(result);
+    const dev = isDevScenario(sc.id); // karta robocza: bez zapisu w Postępach, powtórkach i dziennym liczniku
+    if (!dev) saveResult(result);
     clearSession();
     runtime.play = null;
     runtime.inSession = false;
     // błędne kroki wracają w powtórkach
-    snap.history.filter((s) => !s.correct).forEach((s, i) => addReview({
+    if (!dev) snap.history.filter((s) => !s.correct).forEach((s, i) => addReview({
       id: `sc-${sc.id}-${s.nodeId}`, kind: "scenariusz", category: sc.category,
       title: `${sc.title} · ${sc.nodes[s.nodeId]?.stepTitle || s.nodeId}`,
       question: s.nodeDescription,
       answer: correctOptionLabel(sc, s.nodeId),
       source: s.source, reason: "Błąd w scenariuszu",
     }));
-    updateState((st) => { st.dailyDone[todayKey()] = (st.dailyDone[todayKey()] || 0) + snap.history.length; });
+    if (!dev) updateState((st) => { st.dailyDone[todayKey()] = (st.dailyDone[todayKey()] || 0) + snap.history.length; });
     markActiveToday();
     runtime.lastResult = result;
     go(`#/omowienie/${result.id}`);
@@ -323,13 +374,14 @@ export async function playScreen(id, query) {
     }
     if (snap.finished) return overlayOpen ? null : finish(snap);
     if (snap.nodeId !== renderedNode) renderBody(snap);
+    else if (EXT) { stepView?.refresh(snap); monView?.refresh(snap.params); }
     const ph = snap.timerPhase;
     const unl = snap.unlimited; // krok bez licznika: nie ma limitu, więc nie ma też końca czasu
     clock.textContent = unl ? "∞" : fmtSec(snap.remainingMs);
     clock.setAttribute("aria-label", unl ? "bez limitu czasu" : "");
     timerbar.dataset.unlimited = unl ? "1" : "0";
     const stepNo = snap.history.length + 1;
-    stepLabel.textContent = `Krok ${stepNo} z ${play.daily ? 1 : totalSteps} · ${unl ? "bez limitu czasu" : `limit ${snap.timeLimitSec} s`}${snap.paused ? " · pauza" : ""}`;
+    stepLabel.textContent = `Krok ${stepNo} z ${play.daily ? 1 : snap.totalSteps} · ${unl ? "bez limitu czasu" : `limit ${snap.timeLimitSec} s`}${snap.paused ? " · pauza" : ""}`;
     progI.style.transform = `scaleX(${!unl && snap.timeLimitSec ? Math.max(0, Math.min(1, snap.remainingMs / (snap.timeLimitSec * 1000))) : 0})`;
     if (ph !== lastPhase) {
       lastPhase = ph;
@@ -443,10 +495,11 @@ export function resultSummary(r) {
 function critMessage(r, sc, idx) {
   const st = r.steps[idx];
   const co = sc ? correctOption(sc, st.nodeId) : null;
-  const what = st.timedOut ? (sc?.nodes[st.nodeId]?.timeout?.criticalLabel || "brak decyzji w limicie czasu") : st.optionLabel;
+  const critErrs = (st.errors || []).filter((e) => e.severity === "krytyczny");
+  const what = st.timedOut && !critErrs.length ? (sc?.nodes[st.nodeId]?.timeout?.criticalLabel || "brak decyzji w limicie czasu") : critErrs.length ? critErrs.map((e) => e.label).join("; ") : st.optionLabel;
   return h("div", { class: "crit-box", role: "alert", "data-testid": "crit-msg" },
     h("div", { class: "row" }, h("span", { style: { color: "var(--krytycznie-main)", "--ico-on": "var(--krytycznie-on)" } }, icon("octagon")), h("b", {}, `Błąd krytyczny w kroku ${idx + 1}`)),
-    h("p", { class: "small" }, `${what}. `, h("b", {}, "Dlaczego: "), co?.explanation || st.explanation || "[wyjaśnienie — po recenzji klinicznej]"),
+    h("p", { class: "small" }, `${what}. `, h("b", {}, "Dlaczego: "), critErrs.find((e) => e.explanation)?.explanation || co?.explanation || st.explanation || "[wyjaśnienie — po recenzji klinicznej]"),
     st.source ? h("span", { class: "src-chip" }, icon("doc"), st.source) : null);
 }
 
@@ -485,6 +538,9 @@ export async function debriefScreen(resultId) {
       h("div", { class: "row" }, h("span", { style: { color: s.correct ? "var(--poprawna-main)" : "var(--krytycznie-main)" } }, icon(s.critical ? "octagon" : s.correct ? "checkCircle" : "xSquare")), h("b", {}, `Krok ${i + 1} · ${title.replace(/^Krok [\w]+ · /, "")}`)),
       h("div", { class: s.correct ? "ok-box" : "bad-box" }, h("p", { class: "small box-title" }, icon(s.correct ? "checkCircle" : s.critical ? "octagon" : "xSquare"), h("span", {}, s.correct ? "Twoja decyzja: poprawna" : s.timedOut ? "Twoja decyzja: brak w limicie czasu" : "Twoja decyzja (błędna)")), h("p", { class: "small" }, s.optionLabel), h("p", { class: "xs" }, `Czas: ${(s.decisionMs / 1000).toFixed(1).replace(".", ",")} s${s.critical ? " · błąd krytyczny" : ""}`)),
       wrong && co ? h("div", { class: "ok-box" }, h("p", { class: "small box-title" }, icon("checkCircle"), h("span", {}, "Poprawne postępowanie")), h("p", { class: "small" }, co.label)) : null,
+      s.nodeType ? interactiveDebrief(s, node, sc) : null,
+      s.stageAfter > (s.stageBefore ?? 0) ? h("p", { class: "info-box small", "data-testid": `stage-change-${i + 1}` }, icon("warn"), h("span", {}, `Stan pacjentki pogorszył się: etap ${s.stageBefore} → ${s.stageAfter} drabiny pogorszenia${s.driftTicks ? ` (w tym zwłoka w kroku: ${s.driftTicks}× okres pogorszenia)` : ""}.`)) : null,
+      s.als ? h("p", { class: "xs muted" }, "Krok ścieżki ALS (po NZK).") : null,
       // uzasadnienia dosłownie z pliku (także „[BRAK UZASADNIENIA W KARCIE…]” i „[Wyprowadzone…]”)
       s.correct ? h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, "Dlaczego: "), s.explanation)
         : [h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, s.timedOut ? "Brak decyzji: " : "Dlaczego Twoja decyzja jest błędna: "), s.explanation),
@@ -518,6 +574,8 @@ export async function debriefScreen(resultId) {
         sourceInfo(sc).passNote ? ` ${sourceInfo(sc).passNote}` : "")),
     reviewBanner(sc),
     simplifiedBlock(sc),
+    devBanner(sc),
+    sum.verdict.arrested ? h("div", { class: "crit-box", role: "note", "data-testid": "verdict-arrest" }, h("b", {}, "Doszło do nagłego zatrzymania krążenia (drabina pogorszenia)."), h("p", { class: "small" }, "Po NZK scenariusz jest niezaliczony. Kroki ALS są ocenione i wliczone do wyniku.")) : null,
     sum.critIdx >= 0 ? critMessage(r, sc, sum.critIdx) : null,
     sum.verdict.unreached ? h("p", { class: "info-box", "data-testid": "verdict-unreached" }, icon("info"), h("span", {}, `Pozostałe kroki (${sum.verdict.unreached}): nieosiągnięte (scenariusz zakończony błędem krytycznym). To nie jest brak decyzji ani koniec czasu.`)) : null,
     h("p", { class: "small muted", "data-testid": "t10" }, T.T10),

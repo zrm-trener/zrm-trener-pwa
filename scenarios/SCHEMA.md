@@ -208,3 +208,98 @@ Znaczniki w interfejsie: przy opcjach w trakcie gry tylko „PROPOZYCJA” i ide
 - `index.json`: `withheld: true` (z `hidden: true`) — scenariusz zostaje w repo, ale nie wchodzi na listę i nie otwiera się z bezpośredniego adresu.
 - Wynik (`zrm-trener-results-v1`): `runId` — unikalny identyfikator przebiegu; `saveResult` jest idempotentne po `runId`, a odczyt scala dawne duplikaty (scenariusz + start + koniec).
 - `config.js` `PASS_RULE.criticalEndsScenario` (domyślnie `true`): czy opcja krytyczna kończy scenariusz zgodnie z `next` opcji (jak w makietach). `false` → po błędzie krytycznym scenariusz idzie do następnego kroku. Pozostałe kroki po zakończeniu na błędzie krytycznym są „nieosiągnięte (scenariusz zakończony błędem krytycznym)” — nie „brak decyzji” i nie timeout (`verdict().unreached`).
+
+## 7. Format rozszerzony — nowe typy kroków (od karty 09, gałąź `feature/karta-09-silnik`)
+
+> **Status:** silnik i UI na gałęzi roboczej. Karta 09 nie jest w `index.json` ani w precache SW — otwiera ją
+> wyłącznie tryb deweloperski: `?dev=09` (opcjonalnie `&wariant=B`, `&limity=propozycja`, `?dev=0` wyłącza).
+> W tym trybie widać baner „Tryb deweloperski · makieta, niezatwierdzona klinicznie”, a wynik **nie** trafia do
+> Postępów, powtórek ani dziennego licznika. Plik: `scenarios/dev/09-zaostrzenie-pochp-v3.json` (kopia 1:1 karty).
+
+Scenariusz jest „rozszerzony”, gdy ma którykolwiek węzeł innego typu niż `decision`/`end` albo `deteriorationLadder`.
+Karty 01–08 nadal idą starą ścieżką silnika (bez zmian w zachowaniu i punktacji).
+
+### 7.1. Wspólne pola kroków interaktywnych
+
+`type` ∈ `assessment | auscultation | oxygenTherapy | drugSelection | checklist | handover`. Wymagane: `id`, `type`,
+`description` **albo** `question`, `next` (lub `finish.next`), `timeLimitSec` (liczba albo `null` + `timeLimitMissing: true`).
+Opcjonalne: `stepTitle`, `situation`, `params` / `paramsByVariant`, `timeout`, `deterioration`, `explanation`, `source`.
+
+`groups: [{ id, label, required, missingCritical }]` (assessment, auscultation, drugSelection):
+- każda pominięta **wymagana** grupa = jeden błąd niekrytyczny; `missingCritical: true` → błąd krytyczny;
+- grupy niewymagane i dodatkowe kliknięcia nie mają konsekwencji;
+- wymagana grupa musi mieć co najmniej jedną akcję/punkt (walidator);
+- debrief wypisuje grupy wykonane i pominięte.
+
+Ocena kroku: lista błędów `{severity, label, explanation, stageDelta}`; krok jest poprawny bez błędów,
+krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reguły zaliczenia (`maxNonCriticalErrors`).
+
+### 7.2. `assessment` — pomiary równoległe
+- `actions: [{ id, label, group, delaySec, reveals: [paramId], required?, result? }]`.
+- Akcje działają równolegle (pasek postępu `role=progressbar`); licznik kroku biegnie dalej.
+- Parametr bez pomiaru: „nie zmierzono”. Odsłonięty parametr zostaje widoczny do końca scenariusza (wartość żyje dalej).
+- Gdy dwie akcje odsłaniają ten sam klucz, wygrywa ta, która skończy się wcześniej.
+- Nowy pomiar ogłaszany przez `aria-live="polite"` („Zmierzono. …”).
+- Pomiar w toku w chwili końca kroku (timeout albo „Zakończ badanie”) jest **utracony** i liczy się jako niewykonany.
+- `monitorHidden: true` w reocenie: poprzednie wartości jako „poprzedni pomiar”, do ponownego zmierzenia.
+- `skipGrade`: gdy nic nie zrobiono, jeden błąd tej wagi zamiast błędów za grupy.
+- `backgroundDrift`, `paramsAfterIfMissingRequired`, `deterioration.everySec`: zob. 7.8.
+
+### 7.3. `auscultation` — osłuchiwanie
+- `points: [{ id, label, view: "front"|"back", group, required, finding | findingByVariant, audio? }]`.
+- Grafika zastępcza SVG (strefy `id="ausk-<id>"`, podpis „grafika zastępcza”) + dostępna lista przycisków ≥48 px;
+  „Zakończ osłuchiwanie”. `audio` jest opcjonalne i na razie nic nie jest odtwarzane.
+- Grupa wykonana, gdy kliknięto wszystkie jej wymagane punkty. `scoring.allMissingCritical: true` → brak jakiegokolwiek
+  kliknięcia = jeden błąd krytyczny. `nextByVariant: { A, B }` — rozgałęzienie po wariancie przebiegu.
+
+### 7.4. `oxygenTherapy` — tlen
+- `flowSelection.values` / `devices[].flowRange.values`: **dyskretna lista wartości pokrętła** (karta 09: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min).
+  UI buduje z niej segmenty (radiogroup, strzałki, ≥48 px) — wartości nigdy nie są wpisane w kod; brak suwaka.
+  Starszy zapis `min/max/step` jest nadal akceptowany.
+- `devices[]: { id, label, deviceGrade, deviceStageDelta, flowBands: [{ min, max, values?, severity, stageDelta, paramsAfter, paramsAfterVariantB?, paramsLater? }], drivingGas? }`.
+- Każda wartość pokrętła musi należeć do dokładnie jednego pasma (walidator). Ocena = gorsza z `deviceGrade` i pasma;
+  pasmo „bez oceny” nie zmienia wyniku. `stageDelta` = mniejsza z obu.
+- `confirm.label` — przycisk zatwierdzenia (aktywny po wyborze sposobu i przepływu); `confirm.readjust` — zmiana do zatwierdzenia.
+
+### 7.5. `drugSelection` — leki
+- `items: [{ id, label, group?, correct, neutral?, errorSeverity?, stageDelta?, paramsAfter?, doseStep? }]`,
+  `doseStep: { question, options: [{ id, label, grade|correct, explanation, paramsAfter?, paramsLater? }] }`, `selection.maxItems`.
+- Wybór ampułki, potem podkrok dawki/drogi (opcje w kolejności losowej, stałej w obrębie sesji). Ampułka bez wybranej dawki
+  nie jest liczona jako podana. Wybory są ostateczne. `neutral` nie zabiera limitu.
+- `paramsAfterRule` (karta 09): parametry po ostatnim błędzie, a bez błędów — po ostatniej poprawnej ampułce.
+- **UI (zasada prawnika):** na przyciskach i grafikach tylko nazwy substancji, bez nazw handlowych, logotypów i ®.
+  Etykiety z JSON pokazujemy 1:1 — nazwa handlowa w etykiecie to błąd treści do poprawy w karcie, nie w kodzie.
+  Stężenie nie jest wyświetlane (pole zawiera nazwy producentów; czeka na `concentrationConfirmed`).
+
+### 7.6. `checklist` i `handover`
+- `checklist`: `items`, `requiredItemIds`, opcjonalny `subtype` (`history`, `homeAdvice`). Brak wymaganej pozycji = błąd
+  niekrytyczny; dystraktor z `errorSeverity` i bez `harmful: false` = błąd tej wagi.
+- `handover`: `schemaOptions` (np. ATMIST/SBAR/luźny), `elements` (jak `items`). Brak schematu = błąd.
+- Oba typy nie przesuwają drabiny pogorszenia.
+
+### 7.7. `paramsAfter`, warianty i `paramsLater`
+- `paramsAfter` (opcji, pasma, dawki) nakłada się na parametry **następnego** kroku (strzałka i „wzrost/spadek” wg `trend`);
+  zmienia też parametry ukryte (wartość widać po pomiarze).
+- Wariant przebiegu `A|B` (`courseVariants`) jest przypisywany przy starcie (na tej gałęzi: A, w dev `&wariant=B`).
+  W wariancie B używane są `paramsAfterVariantB`, `paramsByVariant.B`, `gradeByVariant.B`, `findingByVariant.B`, `nextByVariant.B`.
+  Gdy poprawna opcja ma tylko ogólne `paramsAfter`, a następny węzeł ma `paramsByVariant.B`, wygrywa węzeł.
+- `paramsLater`: zmiana opóźniona — stosowana przy wejściu w krok po następnym.
+
+### 7.8. Drabina pogorszenia (`deteriorationLadder`) i ścieżka ALS
+- `stages: [{ id, label, params, node? }]`; etap z `node` (karta 09: etap 3 → `nzk-1`) = NZK.
+- `transitions: { bladKrytyczny, bladNiekrytyczny, timeout, bezczynnoscCoEverySec }` (liczby ≤ 0).
+- Na krok przypada jedno przesunięcie: najgorszy `stageDelta` z błędów kroku (`stageDelta` opcji ma pierwszeństwo).
+  Zwłoka: 3 okresy `everySec` = 1 etap, liczone przy zamknięciu kroku. Etap 1–2 nakłada swoje `params` na węzeł.
+- Po dojściu do etapu NZK silnik przechodzi do `nzk-1` → `nzk-2` → `nzk-3` (`branch: "nzk"`), które są oceniane jak decyzje.
+  Po NZK scenariusz jest **niezaliczony** (`passRule.afterArrestFails`, domyślnie `true`).
+
+### 7.9. Liczba kroków N („Krok X z N”)
+- Karty 01–08: liczba węzłów `decision` (bez zmian).
+- Format rozszerzony: N = kroki już zagrane + najdłuższa ścieżka z bieżącego węzła do `koniec` **bez** węzłów ALS.
+  Na starcie karty 09: 11 (transport), na ścieżce domowej 9; po NZK: kroki do NZK + 3. Węzły ALS liczą się tylko po osiągnięciu.
+  Wcześniejsze zakończenie (np. `krok-4` c/d → `koniec`) daje mniejsze N.
+
+### 7.10. Walidacja
+`validateScenario` przyjmuje nowe typy i odrzuca złe dane czytelnym komunikatem z identyfikatorem węzła, np.
+„Węzeł „krok-2”, „nasal”: przepływ 0 należy do kilku pasm flowBands.”, „Węzeł „krok-1”, akcja „a-pulsoksymetr”: parametr „spo3” nie istnieje w paramSchema.”,
+„deteriorationLadder: etap 3 wskazuje nieistniejący węzeł „nzk-9”.” Testy: `testy/run-karta09.mjs`.

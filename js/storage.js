@@ -137,7 +137,8 @@ export function resultFromSnapshot(snap, runId = null) {
     startedAt: snap.startedAt ? new Date(snap.startedAt).toISOString() : null,
     finishedAt: snap.finishedAt ? new Date(snap.finishedAt).toISOString() : null,
     // werdykt liczy scoring.verdict() z kroków i PASS_RULE — nie zapisujemy go na sztywno
-    totalSteps: countDecisionSteps(snap.scenario),
+    totalSteps: snap.totalSteps ?? countDecisionSteps(snap.scenario),
+    ...(snap.extended ? { arrested: Boolean(snap.arrested), variant: snap.variant, stage: snap.stage } : {}),
     aborted: snap.aborted,
     hadCritical: snap.hadCritical,
     score: snap.score,

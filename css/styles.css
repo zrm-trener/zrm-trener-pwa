@@ -435,3 +435,47 @@ button.chip { min-height: 48px; padding: 4px 14px; }
 .timerbar[data-unlimited="1"] .clock { opacity: 0.8; }
 
 .cred-reviewers summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; }
+
+/* ---------- kroki interaktywne (karta 09+, format rozszerzony) ---------- */
+.play-body.ix-body { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.monitor .mgrid-all { grid-template-columns: repeat(3, 1fr); row-gap: 6px; }
+.monitor .mgrid-all .mp:nth-child(3n + 1) { border-left: 0; }
+.monitor .mp[data-measured="0"] .mv { font-size: var(--fs-small); color: var(--mon-label); font-weight: 700; }
+.monitor .mp[data-stale="1"] .mv { opacity: 0.6; }
+.dev-banner { flex: none; }
+.ix { display: flex; flex-direction: column; gap: 10px; padding-bottom: 12px; }
+.ix-situation { color: var(--on-surface-variant); }
+.ix-list { display: flex; flex-direction: column; gap: 8px; }
+.ix-btn { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: var(--tap); padding: 10px 14px; border-radius: var(--r-m); border: 1px solid var(--outline); background: var(--surface-container-lowest); color: var(--on-surface); text-align: left; font-weight: 700; cursor: pointer; width: 100%; font-size: var(--fs-small); }
+:root[data-mode="dark"] .ix-btn { background: var(--surface-container-low); }
+.ix-btn[aria-pressed="true"], .ix-btn[aria-checked="true"] { border: 2px solid var(--secondary); background: var(--secondary-container); color: var(--on-secondary-container); }
+.ix-btn[disabled] { cursor: default; opacity: 0.55; }
+.ix-btn[aria-pressed="true"][disabled] { opacity: 1; }
+.ix-btn[role="checkbox"]::before { content: "☐ "; }
+.ix-btn[role="checkbox"][aria-checked="true"]::before { content: "☑ "; }
+.ix-btn[role="radio"]::before { content: "○ "; }
+.ix-btn[role="radio"][aria-checked="true"]::before { content: "● "; }
+.ix-main { display: flex; flex-direction: column; gap: 2px; }
+.ix-status { font-weight: 600; }
+.ix-btn[data-state="running"] .ix-status { color: var(--secondary); }
+.ix-prog { height: 6px; border-radius: 3px; background: var(--surface-container-highest); overflow: hidden; }
+.ix-prog i { display: block; height: 100%; background: var(--secondary); transform-origin: left; transform: scaleX(0); }
+.ix-segs { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 8px; }
+.ix-seg { min-height: var(--tap); min-width: var(--tap); border-radius: var(--r-m); border: 1px solid var(--outline); background: var(--surface-container-lowest); color: var(--on-surface); font-weight: 800; font-size: 1.0625rem; cursor: pointer; font-variant-numeric: tabular-nums; }
+.ix-seg[aria-checked="true"] { border: 2px solid var(--secondary); background: var(--secondary-container); color: var(--on-secondary-container); }
+.ix-flow-val { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ix-filter { min-height: var(--tap); padding: 0 14px; border-radius: var(--r-m); border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface); font: inherit; }
+.ix-dose { border-top: 1px solid var(--outline-variant); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.warn-inline { display: flex; gap: 8px; align-items: flex-start; color: var(--uwaga-on-container); background: var(--uwaga-container); border-radius: var(--r-m); padding: 8px 12px; --ico-on: var(--uwaga-container); }
+.warn-inline[hidden] { display: none; }
+.ix-finding:empty { display: none; }
+.ix-finding { background: var(--surface-container-high); border-radius: var(--r-m); padding: 8px 12px; }
+.ausk-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ausk-fig { margin: 0; text-align: center; }
+.ausk-svg { width: 100%; max-width: 200px; height: auto; }
+.ausk-torso { fill: var(--surface-container-high); stroke: var(--outline); stroke-width: 1.5; }
+.ausk-line { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+.ausk-lr { font-size: 11px; font-weight: 800; fill: var(--on-surface-variant); }
+.ausk-zone { fill: transparent; stroke: var(--secondary); stroke-width: 2; cursor: pointer; }
+.ausk-zone.on { fill: var(--secondary); }
+.ix-groups ul, .bad-box ul { margin: 4px 0 0; padding-left: 18px; }

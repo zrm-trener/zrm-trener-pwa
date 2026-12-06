@@ -1,0 +1,464 @@
+/**
+ * Kroki interaktywne silnika ZRM Trener (od karty 09): assessment, auscultation,
+ * oxygenTherapy, drugSelection, checklist, handover. Czyste funkcje: bez DOM, bez sieci, bez zegara.
+ * Treści (oceny, parametry, opisy) zawsze z pliku scenariusza — tu jest tylko mechanika.
+ * Schemat: ../scenarios/SCHEMA.md (sekcja 7).
+ */
+
+export const INTERACTIVE_TYPES = ["assessment", "auscultation", "oxygenTherapy", "drugSelection", "checklist", "handover"];
+export const PLAYABLE_TYPES = ["decision", ...INTERACTIVE_TYPES];
+export const isPlayable = (node) => Boolean(node) && PLAYABLE_TYPES.includes(node.type);
+export const isInteractive = (node) => Boolean(node) && INTERACTIVE_TYPES.includes(node.type);
+
+/** Drabina: domyślne przejścia, gdy węzeł/opcja nie podaje własnego stageDelta (karta 09: deteriorationLadder.transitions). */
+export const DEFAULT_TRANSITIONS = { bladKrytyczny: -2, bladNiekrytyczny: -1, timeout: -1, bezczynnoscCoEverySec: -1 };
+/** Karta 09, deterioration.note: „propozycja: 3 kolejne kroki zwłoki w jednym węźle = 1 etap w dół” (P09-21). */
+export const DRIFT_TICKS_PER_STAGE = 3;
+
+/** Normalizacja ocen z karty: „błąd krytyczny” / „krytyczny” / „błąd niekrytyczny” / „niekrytyczny” / „poprawna” / „bez oceny”. */
+export function sev(s) {
+  const t = String(s ?? "").toLowerCase();
+  if (!t) return null;
+  if (t.includes("bez oceny")) return "bez oceny";
+  if (t.includes("niekrytyczn")) return "niekrytyczny";
+  if (t.includes("krytyczn")) return "krytyczny";
+  if (t.includes("poprawn")) return "poprawna";
+  return null;
+}
+const RANK = { poprawna: 0, "bez oceny": -1, niekrytyczny: 1, krytyczny: 2 };
+export const worse = (a, b) => ((RANK[b] ?? -1) > (RANK[a] ?? -1) ? b : a);
+
+export function transitionsOf(scenario) {
+  return { ...DEFAULT_TRANSITIONS, ...(scenario?.deteriorationLadder?.transitions || {}) };
+}
+export function deltaFor(severity, transitions) {
+  if (severity === "krytyczny") return transitions.bladKrytyczny;
+  if (severity === "niekrytyczny") return transitions.bladNiekrytyczny;
+  return 0;
+}
+
+/** Następny węzeł zależny od wariantu przebiegu (nextByVariant w węźle albo w finish). */
+export function nextOf(node, variant, timedOut = false) {
+  if (timedOut) return node.timeoutNextByVariant?.[variant] ?? node.timeoutNext;
+  return node.nextByVariant?.[variant] ?? node.finish?.nextByVariant?.[variant] ?? node.finish?.next ?? node.confirm?.next ?? node.next;
+}
+
+/** Wszystkie krawędzie węzła (bez drabiny pogorszenia). */
+export function edgesOf(node) {
+  if (!node || node.type === "end") return [];
+  const out = [];
+  const add = (x) => { if (x) out.push(x); };
+  (node.options || []).forEach((o) => add(o.next));
+  add(node.next); add(node.finish?.next); add(node.confirm?.next); add(node.timeoutNext);
+  for (const m of [node.nextByVariant, node.finish?.nextByVariant, node.timeoutNextByVariant]) Object.values(m || {}).forEach(add);
+  return [...new Set(out)];
+}
+
+/** Węzły osiągalne ze startu zwykłymi krawędziami (bez drabiny). Węzły ALS (tylko przez drabinę) tu nie wchodzą. */
+export function reachableFromStart(scenario) {
+  const seen = new Set();
+  const stack = [scenario.startNodeId];
+  while (stack.length) {
+    const id = stack.pop();
+    if (seen.has(id) || !scenario.nodes[id]) continue;
+    seen.add(id);
+    edgesOf(scenario.nodes[id]).forEach((n) => stack.push(n));
+  }
+  return seen;
+}
+
+/** Najdłuższa liczba kroków do węzła końcowego, licząc węzeł `fromId` (graf acykliczny; pętle przerywane). */
+export function longestPath(scenario, fromId, allowed = null, memo = new Map(), stack = new Set()) {
+  const node = scenario.nodes[fromId];
+  if (!isPlayable(node)) return 0;
+  if (allowed && !allowed.has(fromId)) return 0;
+  if (memo.has(fromId)) return memo.get(fromId);
+  if (stack.has(fromId)) return 0;
+  stack.add(fromId);
+  let best = 0;
+  for (const n of edgesOf(node)) best = Math.max(best, longestPath(scenario, n, allowed, memo, stack));
+  stack.delete(fromId);
+  memo.set(fromId, best + 1);
+  return best + 1;
+}
+
+/** Scenariusz w formacie rozszerzonym (karta 09+): nowe typy kroków albo drabina pogorszenia. */
+export function isExtended(scenario) {
+  return Object.values(scenario?.nodes || {}).some((n) => isInteractive(n)) || Boolean(scenario?.deteriorationLadder);
+}
+/** Monitor z ukrytymi parametrami: scenariusz ma krok `assessment` → na starcie nic nie jest zmierzone. */
+export function hasHiddenMonitor(scenario) {
+  return Object.values(scenario?.nodes || {}).some((n) => n.type === "assessment");
+}
+
+/* ---------------- parametry ---------------- */
+export function normParam(raw) {
+  if (raw == null) return { value: "—", trend: "none" };
+  if (typeof raw !== "object") return { value: String(raw), trend: "none" };
+  const trend = raw.trend === "up" || raw.trend === "down" ? raw.trend : "none";
+  return { value: raw.value == null || raw.value === "" ? "—" : String(raw.value), trend, ...(raw.example ? { example: true } : {}) };
+}
+/** Nałożenie wartości bezwzględnych (paramsAfter itd.) na stan pacjenta; pola spoza paramSchema są pomijane. */
+export function overlay(state, src, schema) {
+  if (!src || typeof src !== "object") return state;
+  const out = { ...state };
+  for (const f of schema) if (Object.prototype.hasOwnProperty.call(src, f.id)) out[f.id] = normParam(src[f.id]);
+  return out;
+}
+/** Zwlekanie: `ticks` okresów deterioration — przesunięcie wartości liczbowych o delta z ograniczeniem min/max. */
+export function applyDrift(state, det, ticks) {
+  if (!det?.stepParamsAfter || !ticks) return state;
+  const out = { ...state };
+  for (const [k, d] of Object.entries(det.stepParamsAfter)) {
+    const cur = out[k];
+    if (!cur) continue;
+    const n = Number(String(cur.value).replace(",", "."));
+    if (!Number.isFinite(n)) continue;
+    let v = n + (Number(d.delta) || 0) * ticks;
+    if (Number.isFinite(d.min)) v = Math.max(d.min, v);
+    if (Number.isFinite(d.max)) v = Math.min(d.max, v);
+    out[k] = { value: String(Math.round(v)), trend: d.trend === "up" || d.trend === "down" ? d.trend : cur.trend };
+  }
+  return out;
+}
+
+/* ---------------- assessment ---------------- */
+/** Stan pomiarów w chwili `el` (ms od wejścia w krok). Pomiar w toku w chwili końca kroku przepada. */
+export function assessmentState(node, work, el) {
+  const actions = (node.actions || []).map((a) => {
+    const start = work.started?.[a.id];
+    const durMs = Math.max(0, Number(a.delaySec) || 0) * 1000;
+    const started = start != null;
+    const done = started && el >= start + durMs;
+    const progress = !started ? 0 : durMs === 0 ? 1 : Math.max(0, Math.min(1, (el - start) / durMs));
+    return { id: a.id, action: a, started, done, progress, start, doneAt: started ? start + durMs : null, remainingMs: started ? Math.max(0, start + durMs - el) : null };
+  });
+  // gdy dwie akcje odsłaniają ten sam parametr, wygrywa krótsze (wcześniejsze) zakończenie
+  const revealAt = {};
+  for (const s of actions) if (s.started) for (const k of s.action.reveals || []) revealAt[k] = Math.min(revealAt[k] ?? Infinity, s.doneAt);
+  const revealedKeys = Object.keys(revealAt).filter((k) => el >= revealAt[k]);
+  return { actions, revealAt, revealedKeys };
+}
+
+function groupReport(groups, doneFn) {
+  return (groups || []).map((g) => ({ id: g.id, label: g.label, required: Boolean(g.required), missingCritical: Boolean(g.missingCritical), done: doneFn(g) }));
+}
+function groupErrors(report, transitions, kindLabel) {
+  return report.filter((g) => g.required && !g.done).map((g) => {
+    const severity = g.missingCritical ? "krytyczny" : "niekrytyczny";
+    return { kind: "group", id: g.id, severity, label: `${kindLabel}: ${g.label}`, stageDelta: deltaFor(severity, transitions) };
+  });
+}
+
+function evalAssessment(node, work, ctx) {
+  const st = assessmentState(node, work, ctx.el);
+  const doneIds = new Set(st.actions.filter((a) => a.done).map((a) => a.id));
+  const groups = groupReport(node.groups, (g) => (node.actions || []).some((a) => a.group === g.id && doneIds.has(a.id)));
+  let errors;
+  if (node.skipGrade && doneIds.size === 0) {
+    const s = sev(node.skipGrade) || "niekrytyczny";
+    errors = [{ kind: "skip", severity: s, label: "Pominięta cała ponowna ocena", stageDelta: deltaFor(s, ctx.transitions) }];
+  } else errors = groupErrors(groups, ctx.transitions, "Pominięto");
+  const missingRequired = groups.some((g) => g.required && !g.done);
+  const lost = st.actions.filter((a) => a.started && !a.done).map((a) => a.action.label);
+  const paramsAfter = node.paramsAfterByVariant?.[ctx.variant] ?? (missingRequired && node.paramsAfterIfMissingRequired) ?? node.paramsAfter ?? null;
+  const done = st.actions.filter((a) => a.done).map((a) => a.action.label);
+  return {
+    errors, groups, paramsAfter,
+    summary: done.length ? `Wykonane: ${done.join("; ")}` : "Nie wykonano żadnego pomiaru",
+    details: {
+      lost,
+      results: st.actions.filter((a) => a.done && a.action.result).map((a) => ({ label: a.action.label, result: a.action.result })),
+    },
+    revealedKeys: st.revealedKeys,
+  };
+}
+
+/* ---------------- auscultation ---------------- */
+export const findingOf = (p, variant) => p.findingByVariant?.[variant] ?? p.finding ?? "";
+function evalAuscultation(node, work, ctx) {
+  const clicked = new Set(work.clicked || []);
+  const pts = node.points || [];
+  const groups = groupReport(node.groups, (g) => {
+    const inG = pts.filter((p) => p.group === g.id);
+    const req = inG.filter((p) => p.required);
+    return req.length ? req.every((p) => clicked.has(p.id)) : inG.some((p) => clicked.has(p.id));
+  });
+  let errors;
+  if (clicked.size === 0 && node.scoring?.allMissingCritical) {
+    errors = [{ kind: "skip", severity: "krytyczny", label: "Brak jakiegokolwiek osłuchiwania", stageDelta: deltaFor("krytyczny", ctx.transitions) }];
+  } else if (clicked.size === 0 && node.skipGrade) {
+    const s = sev(node.skipGrade) || "niekrytyczny";
+    errors = [{ kind: "skip", severity: s, label: "Pominięte całe ponowne osłuchiwanie", stageDelta: deltaFor(s, ctx.transitions) }];
+  } else errors = groupErrors(groups, ctx.transitions, "Nie osłuchano");
+  const order = work.clicked || [];
+  return {
+    errors, groups,
+    paramsAfter: node.paramsAfterByVariant?.[ctx.variant] ?? node.paramsAfter ?? null,
+    summary: order.length ? `Osłuchane miejsca: ${order.length}` : "Nie osłuchano żadnego miejsca",
+    details: { findings: order.map((id) => pts.find((p) => p.id === id)).filter(Boolean).map((p) => ({ id: p.id, label: p.label, finding: findingOf(p, ctx.variant) })) },
+  };
+}
+
+/* ---------------- oxygenTherapy ---------------- */
+/** Dozwolone wartości przepływu: lista dyskretna (`values`) albo zakres min–max co `step` (zgodność wstecz). */
+export function flowValues(node, device = null) {
+  const r = device?.flowRange || node.flowSelection || {};
+  if (Array.isArray(r.values) && r.values.length) return r.values.map(Number);
+  const min = Number(r.min ?? 0), max = Number(r.max ?? 0), step = Number(r.step || 1);
+  const out = [];
+  for (let v = min; v <= max + 1e-9; v += step) out.push(Math.round(v * 1000) / 1000);
+  return out;
+}
+export function bandFor(device, flow) {
+  return (device?.flowBands || []).find((b) => (Array.isArray(b.values) ? b.values.map(Number).includes(Number(flow)) : flow >= b.min && flow <= b.max)) || null;
+}
+function evalOxygen(node, work, ctx) {
+  const device = (node.devices || []).find((d) => d.id === work.device) || null;
+  if (!device || work.flow == null) {
+    return { errors: [], groups: [], paramsAfter: null, summary: "Nie zatwierdzono ustawienia tlenoterapii", details: {}, incomplete: true };
+  }
+  const band = bandFor(device, work.flow);
+  const dSev = sev(device.deviceGrade) || "poprawna";
+  const bSev = band ? sev(band.severity) : null;
+  const worst = worse(dSev, bSev === "bez oceny" ? null : bSev);
+  const errors = [];
+  if (worst !== "poprawna") {
+    const fromBand = Boolean(bSev) && bSev !== "bez oceny" && RANK[bSev] >= RANK[dSev];
+    const hasDelta = Number.isFinite(device.deviceStageDelta) || Number.isFinite(band?.stageDelta);
+    errors.push({
+      kind: "oxygen", severity: worst,
+      label: `${device.label} · ${work.flow} ${node.flowSelection?.unit || "l/min"}`,
+      explanation: fromBand ? band?.explanation : device.deviceExplanation,
+      source: fromBand ? band?.source : device.deviceSource,
+      stageDelta: hasDelta ? Math.min(Number(device.deviceStageDelta) || 0, Number(band?.stageDelta) || 0) : deltaFor(worst, ctx.transitions),
+    });
+  }
+  const pa = (ctx.variant === "B" && band?.paramsAfterVariantB) || band?.paramsAfter || null;
+  return {
+    errors, groups: [], paramsAfter: pa, paramsLater: band?.paramsLater || null,
+    summary: `${device.label} · ${work.flow} ${node.flowSelection?.unit || "l/min"}`,
+    details: { device: { label: device.label, grade: device.deviceGrade, explanation: device.deviceExplanation, source: device.deviceSource }, band: band ? { severity: band.severity, explanation: band.explanation, source: band.source, consequence: band.consequence, didacticChoice: band.didacticChoice } : null },
+  };
+}
+
+/* ---------------- drugSelection ---------------- */
+export const needsDose = (item) => Boolean(item?.doseStep?.options?.length);
+function evalDrugs(node, work, ctx) {
+  const items = node.items || [];
+  const given = (work.drugs || []).map((d) => ({ ...d, item: items.find((i) => i.id === d.itemId) }))
+    .filter((d) => d.item && (!needsDose(d.item) || d.doseId)); // ampułka bez wybranej dawki = niepodana
+  const errors = [];
+  let lastWrong = null, lastOk = null, later = null;
+  for (const d of given) {
+    const it = d.item;
+    const dose = needsDose(it) ? it.doseStep.options.find((o) => o.id === d.doseId) : null;
+    if (it.neutral) continue;
+    if (!it.correct) {
+      const s = sev(it.errorSeverity);
+      if (s === "krytyczny" || s === "niekrytyczny") {
+        errors.push({ kind: "drug", id: it.id, severity: s, label: it.label, explanation: it.explanation, source: it.source, stageDelta: Number.isFinite(it.stageDelta) ? it.stageDelta : deltaFor(s, ctx.transitions) });
+        lastWrong = it;
+      }
+      continue;
+    }
+    if (dose) {
+      const g = sev(dose.grade) || (dose.correct ? "poprawna" : dose.critical ? "krytyczny" : "niekrytyczny");
+      if (dose.paramsLater) later = dose.paramsLater;
+      if (g !== "poprawna") {
+        errors.push({ kind: "dose", id: `${it.id}:${dose.id}`, severity: g, label: `${it.label}: ${dose.label}`, explanation: dose.explanation, source: dose.source, stageDelta: Number.isFinite(dose.stageDelta) ? dose.stageDelta : deltaFor(g, ctx.transitions) });
+        lastWrong = dose;
+        continue;
+      }
+      lastOk = dose;
+    } else lastOk = it;
+  }
+  const groups = groupReport(node.groups, (g) => given.some((d) => d.item.correct && d.item.group === g.id));
+  errors.push(...groupErrors(groups, ctx.transitions, "Brak leku z grupy"));
+  const pick = (x) => (x ? (ctx.variant === "B" && x.paramsAfterVariantB) || x.paramsAfter || null : null);
+  return {
+    errors, groups,
+    paramsAfter: lastWrong ? lastWrong.paramsAfter || null : pick(lastOk),
+    paramsLater: later,
+    summary: given.length ? `Podane: ${given.map((d) => d.item.label + (d.doseId ? ` (${d.item.doseStep.options.find((o) => o.id === d.doseId)?.label})` : "")).join("; ")}` : "Nie podano żadnego leku",
+    details: { given: given.map((d) => ({ id: d.item.id, label: d.item.label, dose: d.doseId ? d.item.doseStep.options.find((o) => o.id === d.doseId)?.label : null, neutral: Boolean(d.item.neutral) })) },
+  };
+}
+
+/* ---------------- checklist / handover ---------------- */
+function itemsErrors(list, chosen, requiredIds, transitions) {
+  const req = requiredIds ? new Set(requiredIds) : new Set(list.filter((i) => i.required).map((i) => i.id));
+  const errors = [];
+  for (const it of list) {
+    if (req.has(it.id) && !chosen.has(it.id)) {
+      const s = sev(it.missingGrade) || "niekrytyczny";
+      errors.push({ kind: "missing", id: it.id, severity: s, label: `Pominięto: ${it.label}`, stageDelta: 0 });
+    }
+    // dystraktor z oceną błędu; `harmful: false` (krok-z) = bez kary
+    if (!req.has(it.id) && chosen.has(it.id) && it.errorSeverity && it.harmful !== false) {
+      const s = sev(it.errorSeverity);
+      if (s === "krytyczny" || s === "niekrytyczny") errors.push({ kind: "distractor", id: it.id, severity: s, label: `Wybrano: ${it.label}`, stageDelta: 0 });
+    }
+  }
+  const groups = list.filter((i) => req.has(i.id)).map((i) => ({ id: i.id, label: i.label, required: true, missingCritical: false, done: chosen.has(i.id) }));
+  return { errors, groups };
+}
+function evalChecklist(node, work, ctx) {
+  const chosen = new Set(work.checked || []);
+  const { errors, groups } = itemsErrors(node.items || [], chosen, node.requiredItemIds, ctx.transitions);
+  const picked = (node.items || []).filter((i) => chosen.has(i.id));
+  return {
+    errors, groups, paramsAfter: node.paramsAfter ?? null,
+    summary: picked.length ? `Zaznaczone: ${picked.length} z ${(node.items || []).length}` : "Nic nie zaznaczono",
+    details: { answers: picked.filter((i) => i.answer).map((i) => ({ label: i.label, answer: i.answer })) },
+    ladderNeutral: true,
+  };
+}
+function evalHandover(node, work, ctx) {
+  const chosen = new Set(work.checked || []);
+  const { errors, groups } = itemsErrors(node.elements || [], chosen, null, ctx.transitions);
+  const schema = (node.schemaOptions || []).find((s) => s.id === work.schema) || null;
+  if (!schema) errors.unshift({ kind: "schema", severity: "niekrytyczny", label: "Nie wybrano schematu raportu", stageDelta: 0 });
+  else if (!schema.correct) {
+    const s = sev(schema.grade) || "niekrytyczny";
+    errors.unshift({ kind: "schema", severity: s, label: `Schemat: ${schema.label}`, explanation: schema.explanation, source: schema.source, stageDelta: 0 });
+  }
+  return {
+    errors, groups, paramsAfter: node.paramsAfter ?? null,
+    summary: `${schema ? `Schemat: ${schema.label}` : "Bez schematu"} · elementy: ${chosen.size}`,
+    details: { schema: schema ? { label: schema.label, explanation: schema.explanation, didacticChoice: schema.didacticChoice } : null },
+    ladderNeutral: true,
+  };
+}
+
+const EVAL = { assessment: evalAssessment, auscultation: evalAuscultation, oxygenTherapy: evalOxygen, drugSelection: evalDrugs, checklist: evalChecklist, handover: evalHandover };
+
+/**
+ * Ocena kroku interaktywnego. Zbędne kliknięcia (opcjonalne punkty, powtórzenia) nie mają konsekwencji.
+ * @returns {{errors: any[], groups: any[], paramsAfter: object|null, paramsLater?: object|null, summary: string, details: object, correct: boolean, critical: boolean, nonCriticalErrors: number, stageDelta: number}}
+ */
+export function evaluateInteractive(node, work, ctx) {
+  const r = EVAL[node.type](node, work || {}, ctx);
+  const critical = r.errors.some((e) => e.severity === "krytyczny");
+  const nonCriticalErrors = r.errors.filter((e) => e.severity === "niekrytyczny").length;
+  // Drabina: jeden krok = jedno zdarzenie, liczy się najgorsze przesunięcie w kroku (ustalenie tymczasowe, pytanie do recenzenta).
+  // Wywiad, zalecenia i raport przekazania nie zmieniają stanu pacjentki (ladderNeutral).
+  const stageDelta = r.ladderNeutral ? 0 : Math.min(0, ...r.errors.map((e) => Number(e.stageDelta) || 0));
+  return { ...r, correct: !r.errors.length && !r.incomplete, critical, nonCriticalErrors, stageDelta };
+}
+
+/* ---------------- walidacja ---------------- */
+const isStr = (x) => typeof x === "string" && x.length > 0;
+/** Walidacja pól specyficznych dla nowych typów. Zwraca listę komunikatów (pusta = poprawnie). */
+export function validateInteractive(node, scenario) {
+  const k = node.id;
+  const errs = [];
+  const paramIds = new Set((scenario.paramSchema || []).map((p) => p.id));
+  const exists = (id) => Boolean(scenario.nodes[id]);
+  const next = nextOf(node, "A");
+  if (!next || !exists(next)) errs.push(`Węzeł „${k}” (${node.type}): finish.next / next wskazuje nieistniejący węzeł („${next ?? "brak"}”).`);
+  for (const [name, m] of [["nextByVariant", node.nextByVariant], ["finish.nextByVariant", node.finish?.nextByVariant], ["timeoutNextByVariant", node.timeoutNextByVariant]]) {
+    for (const [v, id] of Object.entries(m || {})) if (!exists(id)) errs.push(`Węzeł „${k}”: ${name}.${v} wskazuje nieistniejący węzeł „${id}”.`);
+  }
+  const groupIds = new Set();
+  if (node.groups != null) {
+    if (!Array.isArray(node.groups)) errs.push(`Węzeł „${k}”: „groups” musi być tablicą.`);
+    else for (const g of node.groups) {
+      if (!isStr(g?.id) || !isStr(g?.label)) { errs.push(`Węzeł „${k}”: każda grupa wymaga id i label.`); continue; }
+      if (groupIds.has(g.id)) errs.push(`Węzeł „${k}”: zduplikowane id grupy „${g.id}”.`);
+      groupIds.add(g.id);
+      if (g.required != null && typeof g.required !== "boolean") errs.push(`Węzeł „${k}”, grupa „${g.id}”: required musi być boolean.`);
+    }
+  }
+  const uniq = (list, what) => {
+    const s = new Set();
+    for (const x of list) { if (!isStr(x?.id)) errs.push(`Węzeł „${k}”: ${what} wymaga id.`); else if (s.has(x.id)) errs.push(`Węzeł „${k}”: zduplikowane id ${what} „${x.id}”.`); s.add(x?.id); }
+  };
+  const groupRef = (x, what) => { if (x.group != null && !groupIds.has(x.group)) errs.push(`Węzeł „${k}”, ${what} „${x.id}”: grupa „${x.group}” nie istnieje w groups.`); };
+  if (node.type === "assessment") {
+    if (!Array.isArray(node.actions) || !node.actions.length) errs.push(`Węzeł „${k}” (assessment) wymaga niepustej tablicy actions.`);
+    else {
+      uniq(node.actions, "akcji");
+      for (const a of node.actions) {
+        if (!isStr(a.label)) errs.push(`Węzeł „${k}”, akcja „${a.id}”: brak label.`);
+        if (!Array.isArray(a.reveals)) errs.push(`Węzeł „${k}”, akcja „${a.id}”: reveals musi być tablicą (może być pusta).`);
+        else for (const r of a.reveals) if (!paramIds.has(r)) errs.push(`Węzeł „${k}”, akcja „${a.id}”: parametr „${r}” nie istnieje w paramSchema.`);
+        if (!Number.isFinite(a.delaySec) || a.delaySec < 0) errs.push(`Węzeł „${k}”, akcja „${a.id}”: delaySec musi być liczbą ≥ 0.`);
+        groupRef(a, "akcja");
+      }
+    }
+  }
+  if (node.type === "auscultation") {
+    const views = node.views || ["front", "back"];
+    if (!Array.isArray(node.points) || !node.points.length) errs.push(`Węzeł „${k}” (auscultation) wymaga niepustej tablicy points.`);
+    else {
+      uniq(node.points, "punktu");
+      for (const p of node.points) {
+        if (!views.includes(p.view)) errs.push(`Węzeł „${k}”, punkt „${p.id}”: view „${p.view}” spoza ${views.join("/")}.`);
+        if (!isStr(p.label)) errs.push(`Węzeł „${k}”, punkt „${p.id}”: brak label.`);
+        if (!isStr(p.finding) && !p.findingByVariant) errs.push(`Węzeł „${k}”, punkt „${p.id}”: brak finding (opis tego, co słychać).`);
+        if (p.audio != null && typeof p.audio !== "string") errs.push(`Węzeł „${k}”, punkt „${p.id}”: audio musi być tekstem (identyfikator nagrania) albo pominięte.`);
+        groupRef(p, "punkt");
+      }
+    }
+  }
+  // wymagana grupa musi mieć czym ją wykonać (akcję albo punkt osłuchowy)
+  if (Array.isArray(node.groups) && (node.type === "assessment" || node.type === "auscultation")) {
+    const members = node.type === "assessment" ? node.actions || [] : node.points || [];
+    for (const g of node.groups) if (g.required && !members.some((m) => m.group === g.id)) errs.push(`Węzeł „${k}”: wymagana grupa „${g.id}” nie ma ${node.type === "assessment" ? "żadnej akcji" : "żadnego punktu osłuchowego"} — nie da się jej wykonać.`);
+  }
+  if (node.type === "oxygenTherapy") {
+    if (!Array.isArray(node.devices) || !node.devices.length) errs.push(`Węzeł „${k}” (oxygenTherapy) wymaga niepustej tablicy devices.`);
+    else {
+      uniq(node.devices, "sposobu podania");
+      for (const d of node.devices) {
+        const vals = flowValues(node, d);
+        if (!vals.length || vals.some((v) => !Number.isFinite(v))) { errs.push(`Węzeł „${k}”, „${d.id}”: brak poprawnej listy przepływów (flowRange.values albo min/max).`); continue; }
+        if (!Array.isArray(d.flowBands) || !d.flowBands.length) { errs.push(`Węzeł „${k}”, „${d.id}”: brak flowBands.`); continue; }
+        for (const v of vals) {
+          const hits = d.flowBands.filter((b) => (Array.isArray(b.values) ? b.values.map(Number).includes(v) : v >= b.min && v <= b.max));
+          if (hits.length === 0) errs.push(`Węzeł „${k}”, „${d.id}”: przepływ ${v} nie należy do żadnego pasma flowBands.`);
+          if (hits.length > 1) errs.push(`Węzeł „${k}”, „${d.id}”: przepływ ${v} należy do kilku pasm flowBands.`);
+        }
+        for (const b of d.flowBands) {
+          if (!sev(b.severity)) errs.push(`Węzeł „${k}”, „${d.id}”: pasmo ${b.min}–${b.max} ma nieznaną ocenę „${b.severity}”.`);
+          if (Array.isArray(b.values)) for (const v of b.values) if (!vals.includes(Number(v))) errs.push(`Węzeł „${k}”, „${d.id}”: pasmo zawiera wartość ${v}, której nie ma na pokrętle.`);
+        }
+        if (!sev(d.deviceGrade)) errs.push(`Węzeł „${k}”, „${d.id}”: nieznana ocena deviceGrade „${d.deviceGrade}”.`);
+      }
+    }
+  }
+  if (node.type === "drugSelection") {
+    if (!Array.isArray(node.items) || !node.items.length) errs.push(`Węzeł „${k}” (drugSelection) wymaga niepustej tablicy items.`);
+    else {
+      uniq(node.items, "ampułki");
+      for (const it of node.items) {
+        if (!isStr(it.label)) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: brak label.`);
+        if (typeof it.correct !== "boolean") errs.push(`Węzeł „${k}”, ampułka „${it.id}”: correct musi być boolean.`);
+        if (!it.correct && !it.neutral && it.errorSeverity != null && !["krytyczny", "niekrytyczny"].includes(sev(it.errorSeverity))) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: nieznane errorSeverity „${it.errorSeverity}”.`);
+        groupRef(it, "ampułka");
+        if (it.doseStep) {
+          if (!Array.isArray(it.doseStep.options) || !it.doseStep.options.length) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: doseStep wymaga opcji.`);
+          else { const s = new Set(); for (const o of it.doseStep.options) { if (!isStr(o.id) || !isStr(o.label)) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: opcja dawki wymaga id i label.`); if (s.has(o.id)) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: zduplikowana opcja dawki „${o.id}”.`); s.add(o.id); if (typeof o.correct !== "boolean") errs.push(`Węzeł „${k}”, ampułka „${it.id}”, dawka „${o.id}”: correct musi być boolean.`); } }
+        }
+      }
+    }
+    const mx = node.selection?.maxItems;
+    if (mx != null && (!Number.isInteger(mx) || mx < 1)) errs.push(`Węzeł „${k}”: selection.maxItems musi być liczbą całkowitą ≥ 1.`);
+  }
+  if (node.type === "checklist") {
+    if (!Array.isArray(node.items) || !node.items.length) errs.push(`Węzeł „${k}” (checklist) wymaga niepustej tablicy items.`);
+    else {
+      uniq(node.items, "pozycji");
+      const ids = new Set(node.items.map((i) => i.id));
+      for (const r of node.requiredItemIds || []) if (!ids.has(r)) errs.push(`Węzeł „${k}”: requiredItemIds zawiera nieistniejącą pozycję „${r}”.`);
+    }
+  }
+  if (node.type === "handover") {
+    if (!Array.isArray(node.schemaOptions) || !node.schemaOptions.length) errs.push(`Węzeł „${k}” (handover) wymaga schemaOptions.`);
+    else uniq(node.schemaOptions, "schematu");
+    if (!Array.isArray(node.elements) || !node.elements.length) errs.push(`Węzeł „${k}” (handover) wymaga elements.`);
+    else uniq(node.elements, "elementu");
+  }
+  return errs;
+}
