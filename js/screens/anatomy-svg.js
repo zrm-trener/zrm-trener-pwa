@@ -20,6 +20,13 @@ const mirror = (parent) => mk("g", { transform: `translate(${VIEW_W} 0) scale(-1
 
 const TORSO = "M89 2 C89 12 90 17 86 22 C72 26 54 30 40 37 C30 42 24 54 25 70 L27 140 C28 170 30 190 32 204 L168 204 C170 190 172 170 173 140 L175 70 C176 54 170 42 160 36 C146 30 128 26 114 22 C110 17 111 12 111 2 Z";
 
+
+function sideLabels(parent, view) {
+  const left = view === "back" ? "L" : "P";
+  const right = view === "back" ? "P" : "L";
+  const put = (txt, x) => { const t = mk("text", { x, y: VIEW_H - 10, class: "ausk-lr", "text-anchor": "middle" }, parent); t.textContent = txt; };
+  put(left, 16); put(right, VIEW_W - 16);
+}
 function front(svg) {
   const g = mk("g", { class: "ausk-front" }, svg);
   path(g, TORSO, "ausk-skin");
@@ -34,23 +41,37 @@ function front(svg) {
   // płuco lewe (po prawej stronie rysunku): 2 płaty, wcięcie sercowe
   path(g, "M128 26 C140 26 149 40 153 60 C158 86 160 112 157 130 C156 140 150 147 143 145 C135 138 128 136 120 138 C115 140 111 142 108 144 C110 136 118 128 124 116 C128 104 120 92 110 82 C104 74 104 62 104 50 C104 38 114 26 128 26 Z", "ausk-lung");
   path(g, "M153 74 C148 100 134 122 112 140", "ausk-fissure");     // szczelina skośna
-  // serce (sylwetka) z naczyniami
-  path(g, "M93 60 C93 53 105 50 112 56 C122 62 129 88 125 108 C121 126 114 134 108 130 C98 126 91 106 92 88 Z", "ausk-heart");
-  path(g, "M99 56 C99 44 112 42 116 52", "ausk-vessel");
+  // serce: mniejsze, przesunięte w lewo pacjenta (w prawo rysunku), wystaje spod mostka, koniuszek w dół-prawo
+  path(g, "M102 68 C106 60 116 62 122 70 C130 80 134 94 130 108 C126 118 118 122 112 116 C106 110 102 98 101 86 C100 76 100 70 102 68 Z", "ausk-heart");
   // kości: mostek, obojczyki, żebra (połowa lewa rysowana i odbijana)
   const b = mk("g", { class: "ausk-bones" }, g);
-  path(b, "M93 33 Q100 31 107 33 L108 45 H92 Z", "ausk-bone");
-  path(b, "M94 47 H106 L105 107 H95 Z", "ausk-bone");
-  path(b, "M97 109 H103 L100 121 Z", "ausk-bone");
+  path(b, "M93 33 Q100 31 107 33 L108 46 H92 Z", "ausk-bone"); // rękojeść mostka
+  path(b, "M94 46 H106 L105 108 H95 Z", "ausk-bone");          // trzon
+  path(b, "M97 108 H103 L100 120 Z", "ausk-bone");             // wyrostek mieczykowaty
   const half = (parent) => {
-    boneLine(parent, "M95 37 C84 33 68 35 46 45", 3.4);
-    const sy = [40, 50, 61, 72, 83, 95, 107], ex = [52, 43, 39, 37, 36, 36, 36], ey = [50, 66, 84, 102, 118, 130, 140];
-    for (let i = 0; i < 7; i++) boneLine(parent, `M94 ${sy[i]} C${82} ${sy[i] - 6} ${ex[i] + 22} ${ey[i] - 16} ${ex[i]} ${ey[i]}`, 1.7);
-    // żebra 8–10: łuk żebrowy
-    const mx = [40, 43, 48], my = [148, 153, 157], s8 = [[92, 116], [90, 120], [88, 124]];
-    for (let i = 0; i < 3; i++) boneLine(parent, `M${s8[i][0]} ${s8[i][1]} C${72} ${s8[i][1] - 4} ${mx[i] + 18} ${my[i] - 10} ${mx[i]} ${my[i]}`, 1.7);
+    // obojczyk: od rękojeści mostka do barku, kształt litery S, wyraźny
+    path(parent, "M95 36 C86 32 74 31 62 34 C52 37 44 42 38 46 C40 50 46 50 54 46 C66 40 80 40 95 42 Z", "ausk-bone");
+    mk("circle", { cx: 37, cy: 46, r: 3.2, class: "ausk-bone" }, parent);
+    // żebra 2–7: równomierny wachlarz od mostka, końce tworzą łuk bez krzyżowania
+    const ribs = [
+      [46, 42, 54],
+      [54, 38, 70],
+      [66, 36, 88],
+      [78, 36, 106],
+      [90, 36, 122],
+      [102, 38, 136],
+    ];
+    ribs.forEach(([sy, ex, ey], i) => {
+      const midy = sy + (ey - sy) * 0.35, midx = 70 - i;
+      boneLine(parent, `M95 ${sy} C${84} ${sy - 2} ${ex + 24} ${midy} ${ex} ${ey}`, 1.7);
+    });
+    // łuk żebrowy: jeden płynny łuk od wyrostka, żebra 8–10 dochodzą do niego i się nie krzyżują
+    boneLine(parent, "M100 120 C78 132 52 146 38 154", 2.2);
+    boneLine(parent, "M94 108 C72 118 50 136 40 148", 1.6);
+    boneLine(parent, "M94 114 C76 124 54 140 42 151", 1.6);
   };
   half(b); half(mirror(b));
+  sideLabels(g, "front");
   return g;
 }
 
@@ -90,6 +111,7 @@ function back(svg) {
     mk("circle", { cx: 41, cy: 46, r: 3, class: "ausk-bone" }, parent);
   };
   half(b); half(mirror(b));
+  sideLabels(g, "back");
   return g;
 }
 

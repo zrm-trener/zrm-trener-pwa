@@ -104,11 +104,31 @@ export function afterFor(x, variant) {
 }
 export const hasVariantAfter = (x, variant) => Boolean(x?.paramsAfterByVariant?.[variant] || (variant === "B" && x?.paramsAfterVariantB));
 const firstNum = (v) => { const m = String(v ?? "").replace(",", ".").match(/-?\d+(?:\.\d+)?/); return m ? Number(m[0]) : NaN; };
+/** Odczyt pola `paramSchema[].favorable`: `{ toward: [min, max] }`, `{ toward: "up"|"down" }` albo skrót `"up"|"down"`. */
+export function favorableOf(field) {
+  const v = field?.favorable;
+  if (v == null) return null;
+  const t = (v && typeof v === "object") ? v.toward : v;
+  if (t === "up" || t === "down") return { dir: t };
+  if (Array.isArray(t) && t.length === 2) {
+    const a = Number(t[0]), b = Number(t[1]);
+    if (Number.isFinite(a) && Number.isFinite(b)) return { lo: Math.min(a, b), hi: Math.max(a, b) };
+  }
+  return null;
+}
+const distToRange = (value, lo, hi) => {
+  const n = firstNum(value);
+  if (!Number.isFinite(n)) return Infinity;
+  if (n < lo) return lo - n;
+  if (n > hi) return n - hi;
+  return 0;
+};
 /**
  * Łączenie parametrów po kilku poprawnych lekach (P09-43, `paramsAfterMerge.mode = bestFavorableTrend`):
- * dla każdego parametru trend inny niż `none` wygrywa z `none` (późniejszy lek z `none` niczego nie nadpisuje).
- * Przy kilku trendach tego samego kierunku wygrywa wartość najdalej w kierunku trendu (up → największa, down → najmniejsza);
- * przy sprzecznych kierunkach — późniejszy lek (JSON nie podaje kierunku korzystnego; w karcie 09 nie występuje).
+ * trend `none` niczego nie nadpisuje. Gdy parametr ma `favorable.toward = [min, max]`, wygrywa wartość bliższa celowi
+ * (w przedziale odległość 0); przy remisie — późniejszy lek. `favorable: "up"|"down"` (lub `{ toward: "up"|"down" }`)
+ * wybiera skrajną wartość w tym kierunku. Bez pola zostaje reguła awaryjna: skrajna wartość w kierunku trendu,
+ * a przy sprzecznych kierunkach — późniejszy lek.
  */
 export function mergeFavorable(list, schema) {
   const out = {};
@@ -117,10 +137,25 @@ export function mergeFavorable(list, schema) {
     if (!cands.length) continue;
     const moving = cands.filter((c) => c.trend !== "none");
     if (!moving.length) { out[f.id] = cands[cands.length - 1]; continue; }
+    const fav = favorableOf(f);
+    if (fav && fav.lo != null) {
+      out[f.id] = moving.reduce((best, c) => distToRange(c.value, fav.lo, fav.hi) <= distToRange(best.value, fav.lo, fav.hi) ? c : best);
+      continue;
+    }
+    if (fav?.dir === "up" || fav?.dir === "down") {
+      const up = fav.dir === "up";
+      out[f.id] = moving.reduce((best, c) => {
+        const a = firstNum(c.value), b = firstNum(best.value);
+        if (!Number.isFinite(a) || !Number.isFinite(b)) return c;
+        if (a === b) return c;
+        return (up ? a > b : a < b) ? c : best;
+      });
+      continue;
+    }
     const dirs = new Set(moving.map((c) => c.trend));
     if (dirs.size > 1) { out[f.id] = moving[moving.length - 1]; continue; }
     const up = moving[0].trend === "up";
-    out[f.id] = moving.reduce((best, c) => { const a = firstNum(c.value), b = firstNum(best.value); if (!Number.isFinite(a) || !Number.isFinite(b)) return c; return (up ? a > b : a < b) ? c : best; });
+    out[f.id] = moving.reduce((best, c) => { const a = firstNum(c.value), b = firstNum(best.value); if (!Number.isFinite(a) || !Number.isFinite(b)) return c; if (a === b) return c; return (up ? a > b : a < b) ? c : best; });
   }
   return out;
 }
@@ -354,7 +389,7 @@ function itemsErrors(list, chosen, requiredIds, transitions) {
     // dystraktor z oceną błędu; `harmful: false` (krok-z) = bez kary
     if (!req.has(it.id) && chosen.has(it.id) && it.errorSeverity && it.harmful !== false) {
       const s = sev(it.errorSeverity);
-      if (s === "krytyczny" || s === "niekrytyczny") errors.push({ kind: "distractor", id: it.id, severity: s, label: `Wybrano: ${it.label}`, stageDelta: 0 });
+      if (s === "krytyczny" || s === "niekrytyczny") errors.push({ kind: "distractor", id: it.id, severity: s, label: `Wybrano: ${it.label}`, stageDelta: Number.isFinite(it.stageDelta) ? it.stageDelta : 0 });
     }
   }
   const groups = list.filter((i) => req.has(i.id)).map((i) => ({ id: i.id, label: i.label, required: true, missingCritical: false, done: chosen.has(i.id) }));
@@ -400,7 +435,8 @@ export function evaluateInteractive(node, work, ctx) {
   const nonCriticalErrors = r.errors.filter((e) => e.severity === "niekrytyczny").length;
   // Drabina: jeden krok = jedno zdarzenie, liczy się najgorsze przesunięcie w kroku (ustalenie tymczasowe, pytanie do recenzenta).
   // Wywiad, zalecenia i raport przekazania nie zmieniają stanu pacjentki (ladderNeutral).
-  const stageDelta = r.ladderNeutral ? 0 : Math.min(0, ...r.errors.map((e) => Number(e.stageDelta) || 0));
+  const ignoreLadder = node.ladderNeutral === false ? false : (node.ladderNeutral === true || r.ladderNeutral);
+  const stageDelta = ignoreLadder ? 0 : Math.min(0, ...r.errors.map((e) => Number(e.stageDelta) || 0));
   return { ...r, correct: !r.errors.length && !r.incomplete, critical, nonCriticalErrors, stageDelta };
 }
 

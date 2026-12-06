@@ -8,7 +8,7 @@ import { hitPoint } from "./anatomy.js";
 import { verdict, countDecisionSteps } from "./scoring.js";
 import {
   PLAYABLE_TYPES, isPlayable, isInteractive, isExtended, hasHiddenMonitor, transitionsOf, deltaFor, sev, nextOf,
-  longestPath, overlay, applyDrift, assessmentState, evaluateInteractive, validateInteractive, validateAfterMaps, flowValues, needsDose,
+  longestPath, overlay, applyDrift, assessmentState, evaluateInteractive, validateInteractive, validateAfterMaps, flowValues, bandFor, needsDose,
   DRIFT_TICKS_PER_STAGE, stateSchema, afterFor, hasVariantAfter,
 } from "./interactive.js";
 
@@ -109,6 +109,11 @@ export function validateScenario(scenario) {
     }
     if (paramIds.has(p.id)) {
       throw new ScenarioError(`Zduplikowane id parametru: ${p.id}.`);
+    }
+    if (p.favorable != null) {
+      const t = (p.favorable && typeof p.favorable === "object") ? p.favorable.toward : p.favorable;
+      const range = Array.isArray(t) && t.length === 2 && Number.isFinite(Number(t[0])) && Number.isFinite(Number(t[1]));
+      if (!(t === "up" || t === "down" || range)) throw new ScenarioError(`paramSchema „${p.id}”: favorable musi być { toward: [min, max] } albo { toward: "up"|"down" } (dopuszczalny skrót "up"/"down").`);
     }
     paramIds.add(p.id);
   }
@@ -328,8 +333,10 @@ export function createEngine(scenario, options = {}) {
   }
   function displayParams(at = nowFn()) {
     if (!EXT) return lastParams;
-    const heldLive = hold && phase === "decision" && elapsed(at) < hold.ms;
-    const live = heldLive ? hold.params : livePatient(at);
+    const elHold = elapsed(at);
+    const heldLive = hold && phase === "decision" && elHold < hold.ms;
+    const baseLive = livePatient(at);
+    const live = heldLive ? hold.params : (hold?.after && phase === "decision" ? overlay(baseLive, hold.after, schema) : baseLive);
     const node = currentNode();
     const now = new Set(revealed);
     const fresh = new Set();
@@ -345,7 +352,7 @@ export function createEngine(scenario, options = {}) {
     return out;
   }
 
-  function enterNode(nextId, at, { paramsAfter = null, viaArrest = false, prevDisplay = null, genericAfter = false, monitorDelay = 0 } = {}) {
+  function enterNode(nextId, at, { paramsAfter = null, viaArrest = false, prevDisplay = null, genericAfter = false, monitorDelay = 0, holdParams = null } = {}) {
     nodeId = nextId;
     work = emptyWork();
     frozen = {};
@@ -368,7 +375,7 @@ export function createEngine(scenario, options = {}) {
       // wariant B: parametry poprawnej opcji bez wersji dla B (paramsAfterVariantB / gradeByVariant) nie nadpisują paramsByVariant.B węzła
       if (!(genericAfter && node.paramsByVariant?.[variant])) patient = overlay(patient, paramsAfter, schema);
       // P09-26 (engineRules.monitorDelayAfterOxygenSec): efekt ustawienia tlenu widać na monitorze dopiero po opóźnieniu
-      if (monitorDelay > 0 && paramsAfter) hold = { ms: monitorDelay * 1000, params: prevPatient };
+      if (monitorDelay > 0 && paramsAfter) hold = { ms: monitorDelay * 1000, params: holdParams || prevPatient, after: paramsAfter, totalSec: monitorDelay };
       if (pendingLater && history.length >= pendingLater.due) { patient = overlay(patient, pendingLater.params, schema); pendingLater = null; }
     }
     if (HIDDEN && node.monitorHidden && prevDisplay) {
@@ -400,7 +407,11 @@ export function createEngine(scenario, options = {}) {
     let viaArrest = false;
     const arr = arrestStage(scenario);
     if (ladder && arr && !arrested && stage >= arr.id) { arrested = true; viaArrest = true; nextId = arr.node; }
-    enterNode(nextId, at, { paramsAfter: viaArrest ? null : res.paramsAfter, viaArrest, prevDisplay, genericAfter: variant === "B" && step.correct && !res.variantSpecific, monitorDelay: node.type === "oxygenTherapy" && !res.incomplete ? monitorDelaySec : 0 });
+    let delaySec = 0, holdParams = null;
+    if (node.type === "oxygenTherapy" && !res.incomplete && monitorDelaySec && !viaArrest) {
+      if (hold && el < hold.ms) { delaySec = (hold.ms - el) / 1000; holdParams = hold.params; }
+    }
+    enterNode(nextId, at, { paramsAfter: viaArrest ? null : res.paramsAfter, viaArrest, prevDisplay, genericAfter: variant === "B" && step.correct && !res.variantSpecific, monitorDelay: delaySec, holdParams });
   }
 
   function gradeVariant(opt) {
@@ -519,16 +530,17 @@ export function createEngine(scenario, options = {}) {
   }
 
   /**
-   * NZK w trakcie kroku (P09-21): tylko przy błędzie KRYTYCZNYM, po którym etap drabiny osiąga NZK.
-   * Dotyczy wyborów ostatecznych w kroku leków (ampułka/dawka) — krok zamyka się od razu. Zwłoka i błędy niekrytyczne
-   * nigdy nie przerywają kroku: liczą się przy jego zamknięciu.
+   * NZK w trakcie kroku (P09-21): po błędzie KRYTYCZNYM, który już został popełniony (nie pominięcie, które jeszcze
+   * można uzupełnić), gdy etap drabiny osiąga NZK. Działa w każdym typie kroku. Ustawienie tlenu do zatwierdzenia
+   * nie jest ostateczne — oceniane przy zamknięciu kroku. Zwłoka i błędy niekrytyczne nigdy nie przerywają kroku.
    */
   function midStepArrestCheck() {
     const node = currentNode();
     const arr = arrestStage(scenario);
-    if (!ladder || !arr || arrested || node.branch === "nzk" || node.type !== "drugSelection") return;
+    if (!ladder || !arr || arrested || !node || node.branch === "nzk" || node.type === "oxygenTherapy") return;
     const res = evaluateInteractive(node, work, { variant, el: elapsed(nowFn()), transitions, timedOut: false, schema });
-    const worstCritical = Math.min(0, ...res.errors.filter((e) => e.severity === "krytyczny" && (e.kind === "drug" || e.kind === "dose")).map((e) => Number(e.stageDelta) || 0));
+    const committed = res.errors.filter((e) => e.severity === "krytyczny" && !["skip", "group", "missing"].includes(e.kind));
+    const worstCritical = Math.min(0, ...committed.map((e) => Number(e.stageDelta) || 0));
     if (worstCritical < 0 && stage - worstCritical >= arr.id) finishInteractive(nowFn(), false, { arrestMidStep: true });
   }
 
@@ -624,7 +636,7 @@ export function createEngine(scenario, options = {}) {
       extended: EXT,
       variant,
       variantMode,
-      monitorDelay: hold && phase === "decision" && elapsed(at) < hold.ms ? { remainingMs: hold.ms - elapsed(at), totalSec: hold.ms / 1000 } : null,
+      monitorDelay: hold && phase === "decision" && elapsed(at) < hold.ms ? { remainingMs: hold.ms - elapsed(at), totalSec: hold.totalSec ?? monitorDelaySec } : null,
       stage,
       arrested,
       interactive: interactiveView(at),
@@ -680,7 +692,20 @@ export function createEngine(scenario, options = {}) {
     const node = currentNode();
     if (phase !== "decision" || pausedAt != null || node?.type !== type) return snapshot();
     fn(node, elapsed(nowFn()));
+    if (node.type === "oxygenTherapy") startOxygenHold(node);
+    midStepArrestCheck();
     return snapshot();
+  }
+
+  /** Opóźnienie monitora po zmianie tlenu (P09-26): już w kroku 2; reszta przenosi się do następnego, jeśli krok zamknięto wcześniej. */
+  function startOxygenHold(node) {
+    if (!work.device || work.flow == null) return;
+    const d = (node.devices || []).find((x) => x.id === work.device);
+    const after = afterFor(bandFor(d, work.flow), variant);
+    if (!after) return;
+    const el = elapsed(nowFn());
+    const shown = (hold && el < hold.ms) ? hold.params : (hold?.after ? overlay(livePatient(nowFn()), hold.after, schema) : livePatient(nowFn()));
+    hold = { ms: el + monitorDelaySec * 1000, params: shown, after, totalSec: monitorDelaySec };
   }
 
   return {
@@ -750,6 +775,7 @@ export function createEngine(scenario, options = {}) {
       const list = node.type === "checklist" ? node.items : node.elements;
       if (!(list || []).some((i) => i.id === itemId)) throw new ScenarioError(`Nieznana pozycja „${itemId}” w węźle „${node.id}”.`);
       work.checked = work.checked.includes(itemId) ? work.checked.filter((x) => x !== itemId) : [...work.checked, itemId];
+      midStepArrestCheck();
       return snapshot();
     },
     setSchema(schemaId) {
@@ -785,7 +811,6 @@ export function createEngine(scenario, options = {}) {
         const counted = work.drugs.filter((d) => !(node.items.find((x) => x.id === d.itemId)?.neutral)).length;
         if (!it.neutral && max && counted >= max) return;
         work.drugs.push({ itemId, doseId: null });
-        midStepArrestCheck();
       });
     },
     pickDose(itemId, doseId) {
@@ -796,7 +821,6 @@ export function createEngine(scenario, options = {}) {
         if (!it.doseStep.options.some((o) => o.id === doseId)) throw new ScenarioError(`Nieznana opcja dawki „${doseId}”.`);
         if (d.doseId) return; // dawka podana — bez zmiany
         d.doseId = doseId;
-        midStepArrestCheck();
       });
     },
     /** Zakończenie kroku interaktywnego (finish / confirm). */

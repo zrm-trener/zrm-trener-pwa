@@ -271,14 +271,14 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
 - Nie ma `drivingGas`: parametry z pasma przepływu. `deviceOrder.mode: "randomPerAttempt"` — kolejność trzech sposobów losowana raz na podejście.
 - `devices[]: { id, label, deviceGrade, deviceStageDelta, flowBands: [{ min, max, values?, severity, stageDelta, paramsAfter, paramsAfterByVariant?, paramsLater? }] }`;
   każda wartość pokrętła należy do dokładnie jednego pasma (walidator). Ocena = gorsza z `deviceGrade` i pasma.
-- `confirm.label`, `confirm.readjust`. Opóźnienie monitora po zmianie tlenu (≈20 s): `engineRules.monitorDelayAfterOxygenSec.value` — stosowane tylko, gdy pole istnieje.
+- `confirm.label`, `confirm.readjust`. Opóźnienie monitora po zmianie tlenu (≈20 s): `engineRules.monitorDelayAfterOxygenSec.value` — nowe wartości widać już w tym samym kroku po upływie czasu; jeśli krok zamknięto wcześniej, reszta opóźnienia przechodzi do następnego. Stosowane tylko, gdy pole istnieje.
 
 ### 7.5. `drugSelection` — leki
 - `items: [{ id, label, group?, correct, neutral?, errorSeverity?, stageDelta?, paramsAfter?, doseStep?, doseStepPending?, doseStepMissingReason?, concentration?, concentrationConfirmed? }]`,
   `noSelection: { grade, stageDelta, paramsAfter?, … }` (nic nie podano: jeden błąd + `paramsAfter`), `selection.maxItems`.
 - Wybór ampułki, potem podkrok dawki/drogi (opcje w kolejności losowej, stałej w obrębie podejścia). Lek bez wybranej dawki nie jest podany. Wybory ostateczne.
 - `doseStepPending: true` (+ `doseStepMissingReason`) — lek poprawny bez podkroku dawki (budezonid, P09-10). `doseStep.singleOption` (hydrokortyzon 200 mg) — jedna opcja, nadal wymagana.
-- **Parametry po lekach**: dla każdego parametru bierzemy najkorzystniejszy trend spośród podanych leków (`bestFavorableTrend`: skrajna wartość w kierunku trendu, trend `none` niczego nie nadpisuje, przy konflikcie wygrywa późniejszy);
+- **Parametry po lekach**: dla każdego parametru bierzemy najkorzystniejszy wynik spośród podanych leków (`bestFavorableTrend`). Gdy w `paramSchema` jest `favorable: { toward: [min, max] }` (albo `{ toward: "up"|"down" }` / skrót `"up"`/`"down"`), wygrywa wartość bliższa celowi (przy remisie — późniejszy lek). Bez pola zostaje reguła awaryjna: skrajna wartość w kierunku trendu, przy sprzecznych kierunkach — późniejszy. Trend `none` niczego nie nadpisuje. Wartości celu nie są wpisane w kod — podaje je karta;
   po błędzie — `paramsAfter` ostatniego błędu. Dawka i krok-3 prowadzą do `krok-3r`.
 - **Stężenie**: pole `concentration` to czysty tekst; pokazujemy je tylko przy `concentrationConfirmed: true`, w przeciwnym razie „Stężenie: do potwierdzenia” (panel wybranego leku).
 - **UI (zasada prawnika):** na przyciskach i grafikach tylko nazwy substancji, bez nazw handlowych, logotypów i ®.
@@ -301,7 +301,7 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
 - `stages: [{ id, label, params, node? }]`; etap z `node` (karta 09: etap 3 → `nzk-1`) = NZK.
 - `transitions: { bladKrytyczny, bladNiekrytyczny, timeout, bezczynnoscCoEverySec }` (liczby ≤ 0).
 - Na krok przypada jedno przesunięcie: najgorszy `stageDelta` z błędów kroku (`stageDelta` opcji ma pierwszeństwo).
-  Pominięcie całego kroku = jeden błąd o wadze najcięższego pominiętego wymagania (P09-3). NZK w trakcie kroku tylko po błędzie krytycznym (P09-21; teraz: wybór leku).
+  Pominięcie całego kroku = jeden błąd o wadze najcięższego pominiętego wymagania (P09-3). NZK w trakcie kroku po błędzie krytycznym (już popełnionym, nie po pominięciu) w każdym typie kroku, gdy drabina dojdzie do NZK (P09-21).
   Niekrytyczne błędy w `krok-4`/`4b` prowadzą do `krok-5`; scenariusz kończy się tylko krytycznym pozostawieniem pacjentki w domu.
   Zwłoka: 3 okresy `everySec` = 1 etap, liczone przy zamknięciu kroku. Etap 1–2 nakłada swoje `params` na węzeł.
 - Po dojściu do etapu NZK silnik przechodzi do `nzk-1` → `nzk-2` → `nzk-3` (`branch: "nzk"`), które są oceniane jak decyzje.

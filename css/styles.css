@@ -580,3 +580,5 @@ svg.zk.zk-tryb-test .zk-hit { fill: transparent; stroke: none; }
 .ix-dial-dot { fill: #fff; }
 .ix-dial-unit { font-size: 13px; font-weight: 800; fill: #fff; pointer-events: none; }
 .ausk-svg[data-pointer="1"]:focus-visible { outline: none; }
+
+.ausk-lr { font-size: 12px; font-weight: 800; fill: var(--on-surface-variant); pointer-events: none; }

@@ -208,7 +208,7 @@ function renderAuscultation(node, snap, api) {
       const last = taps[taps.length - 1];
       if (last && taps.length > lastTaps && lastTaps >= 0) {
         const p = last.id ? points.find((q) => q.id === last.id) : null;
-        log.textContent = p ? `${p.label}: ${findingOf(p, s.variant)}` : "Przyłożono stetoskop w tym miejscu.";
+        log.textContent = p ? `${p.label}: ${findingOf(p, s.variant)}` : "To nie jest typowe miejsce osłuchiwania płuc.";
       }
       lastTaps = taps.length;
     }
