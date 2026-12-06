@@ -4,11 +4,12 @@
  */
 
 import { PASS_RULE } from "./config.js";
+import { hitPoint } from "./anatomy.js";
 import { verdict, countDecisionSteps } from "./scoring.js";
 import {
   PLAYABLE_TYPES, isPlayable, isInteractive, isExtended, hasHiddenMonitor, transitionsOf, deltaFor, sev, nextOf,
-  longestPath, overlay, applyDrift, assessmentState, evaluateInteractive, validateInteractive, flowValues, needsDose,
-  DRIFT_TICKS_PER_STAGE,
+  longestPath, overlay, applyDrift, assessmentState, evaluateInteractive, validateInteractive, validateAfterMaps, flowValues, needsDose,
+  DRIFT_TICKS_PER_STAGE, stateSchema, afterFor, hasVariantAfter,
 } from "./interactive.js";
 
 /** Krok bez licznika: `timeLimitSec: null` razem z `timeLimitMissing: true` (limit ustali recenzent). Dotyczy każdego typu kroku. */
@@ -111,6 +112,18 @@ export function validateScenario(scenario) {
     }
     paramIds.add(p.id);
   }
+  if (scenario.assessmentSchema != null) {
+    if (!Array.isArray(scenario.assessmentSchema)) throw new ScenarioError("„assessmentSchema” musi być tablicą (wyniki oceny spoza monitora, np. AVPU).");
+    for (const a of scenario.assessmentSchema) {
+      if (!a?.id || !a?.label) throw new ScenarioError("Każde pole assessmentSchema wymaga id i label.");
+      if (paramIds.has(a.id)) throw new ScenarioError(`assessmentSchema: id „${a.id}” jest już w paramSchema (parametr monitora).`);
+      paramIds.add(a.id);
+    }
+  }
+  const mode = scenario.courseVariants?.assignmentMode;
+  if (mode != null && !["randomAtStart", "fixed"].includes(mode)) throw new ScenarioError(`courseVariants.assignmentMode „${mode}” — dozwolone: randomAtStart, fixed.`);
+  const md = scenario.engineRules?.monitorDelayAfterOxygenSec;
+  if (md != null && !(Number.isFinite(md.value) && md.value >= 0)) throw new ScenarioError("engineRules.monitorDelayAfterOxygenSec.value musi być liczbą ≥ 0 (sekundy).");
   const nodes = scenario.nodes;
   if (typeof nodes !== "object" || Array.isArray(nodes)) {
     throw new ScenarioError("„nodes” musi być obiektem-mapą.");
@@ -155,6 +168,10 @@ export function validateScenario(scenario) {
       const errs = validateInteractive(node, scenario);
       if (errs.length) throw new ScenarioError(errs.length > 1 ? `${errs[0]} (i ${errs.length - 1} innych błędów)` : errs[0]);
       continue;
+    }
+    {
+      const am = validateAfterMaps(node);
+      if (am.length) throw new ScenarioError(am[0]);
     }
     if (!Array.isArray(node.options) || node.options.length < 1) {
       throw new ScenarioError(`Węzeł „${key}” musi mieć co najmniej jedną opcję.`);
@@ -219,7 +236,8 @@ export function createEngine(scenario, options = {}) {
   const HIDDEN = hasHiddenMonitor(scenario);
   const ladder = scenario.deteriorationLadder || null;
   const transitions = transitionsOf(scenario);
-  const schema = scenario.paramSchema;
+  const schema = stateSchema(scenario); // parametry monitora + wyniki oceny spoza monitora (AVPU)
+  const monitorDelaySec = (() => { const v = scenario.engineRules?.monitorDelayAfterOxygenSec?.value; return options.monitorDelay === false ? 0 : Number.isFinite(v) && v > 0 ? v : 0; })();
 
   let phase = "briefing"; // briefing | decision | debrief
   let nodeId = scenario.startNodeId;
@@ -233,7 +251,12 @@ export function createEngine(scenario, options = {}) {
   let pausedAt = null; // znacznik czasu pauzy (zegar stoi)
   let pauses = []; // { nodeId, remainingMs, reason, durationMs }
   // --- format rozszerzony ---
-  let variant = options.variant === "B" ? "B" : "A";
+  // wariant przebiegu: wymuszony (opcja/URL ?wariant=) → losowany raz na start podejścia (courseVariants.assignmentMode = randomAtStart) → A
+  const forcedVariant = options.variant === "A" || options.variant === "B" ? options.variant : null;
+  const randomVariant = !forcedVariant && scenario.courseVariants?.assignmentMode === "randomAtStart";
+  let variantMode = forcedVariant ? "forced" : randomVariant ? "random" : "fixed";
+  let variant = forcedVariant || (randomVariant ? ((options.random || Math.random)() < 0.5 ? "A" : "B") : "A");
+  let hold = null; // opóźnienie monitora po zatwierdzeniu tlenu: { ms, params } — wartości sprzed ustawienia do upływu czasu w kroku
   let stage = 0; // etap drabiny pogorszenia (0 = wyjściowy)
   let arrested = false; // NZK (ostatni etap drabiny)
   let patient = {}; // stan rzeczywisty pacjentki (także parametry jeszcze niezmierzone)
@@ -243,7 +266,7 @@ export function createEngine(scenario, options = {}) {
   let pendingLater = null; // { params, due } — efekt opóźniony (paramsLater)
 
   function emptyWork() {
-    return { started: {}, clicked: [], checked: [], schema: null, device: null, flow: null, drugs: [], firstActiveMs: null };
+    return { started: {}, clicked: [], taps: [], checked: [], schema: null, device: null, flow: null, drugs: [], firstActiveMs: null };
   }
 
   function collectParams(node, previous) {
@@ -305,7 +328,8 @@ export function createEngine(scenario, options = {}) {
   }
   function displayParams(at = nowFn()) {
     if (!EXT) return lastParams;
-    const live = livePatient(at);
+    const heldLive = hold && phase === "decision" && elapsed(at) < hold.ms;
+    const live = heldLive ? hold.params : livePatient(at);
     const node = currentNode();
     const now = new Set(revealed);
     const fresh = new Set();
@@ -321,10 +345,12 @@ export function createEngine(scenario, options = {}) {
     return out;
   }
 
-  function enterNode(nextId, at, { paramsAfter = null, viaArrest = false, prevDisplay = null, genericAfter = false } = {}) {
+  function enterNode(nextId, at, { paramsAfter = null, viaArrest = false, prevDisplay = null, genericAfter = false, monitorDelay = 0 } = {}) {
     nodeId = nextId;
     work = emptyWork();
     frozen = {};
+    hold = null;
+    const prevPatient = patient; // stan z końca poprzedniego kroku (to widział gracz na monitorze)
     const node = currentNode();
     if (!node || node.type === "end") {
       if (paramsAfter) patient = overlay(patient, paramsAfter, schema);
@@ -341,6 +367,8 @@ export function createEngine(scenario, options = {}) {
       if (stage >= 1 && !arrested && node.branch !== "nzk" && st && typeof st.params === "object") patient = overlay(patient, st.params, schema);
       // wariant B: parametry poprawnej opcji bez wersji dla B (paramsAfterVariantB / gradeByVariant) nie nadpisują paramsByVariant.B węzła
       if (!(genericAfter && node.paramsByVariant?.[variant])) patient = overlay(patient, paramsAfter, schema);
+      // P09-26 (engineRules.monitorDelayAfterOxygenSec): efekt ustawienia tlenu widać na monitorze dopiero po opóźnieniu
+      if (monitorDelay > 0 && paramsAfter) hold = { ms: monitorDelay * 1000, params: prevPatient };
       if (pendingLater && history.length >= pendingLater.due) { patient = overlay(patient, pendingLater.params, schema); pendingLater = null; }
     }
     if (HIDDEN && node.monitorHidden && prevDisplay) {
@@ -351,7 +379,7 @@ export function createEngine(scenario, options = {}) {
   }
 
   /** Zapis kroku w formacie rozszerzonym + drabina + przejście dalej. */
-  function completeExtended(step, res, at) {
+  function completeExtended(step, res, at, flags = {}) {
     const node = currentNode();
     const el = elapsed(at);
     const prevDisplay = displayParams(at);
@@ -364,7 +392,7 @@ export function createEngine(scenario, options = {}) {
     if (!ladder || arrested || node.branch === "nzk") delta = 0;
     const stageBefore = stage;
     if (delta < 0) stage = Math.min(arrestStage(scenario)?.id ?? 3, stage - delta);
-    Object.assign(step, { als: node.branch === "nzk", stageBefore, stageAfter: stage, stageDelta: delta, driftTicks: ticks, variant });
+    Object.assign(step, { als: node.branch === "nzk", stageBefore, stageAfter: stage, stageDelta: delta, driftTicks: ticks, variant, ...(flags.arrestMidStep ? { arrestMidStep: true } : {}) });
     history = [...history, step];
     if (step.critical) hadCritical = true;
     if (res.paramsLater) pendingLater = { params: res.paramsLater, due: history.length + 1 };
@@ -372,14 +400,14 @@ export function createEngine(scenario, options = {}) {
     let viaArrest = false;
     const arr = arrestStage(scenario);
     if (ladder && arr && !arrested && stage >= arr.id) { arrested = true; viaArrest = true; nextId = arr.node; }
-    enterNode(nextId, at, { paramsAfter: viaArrest ? null : res.paramsAfter, viaArrest, prevDisplay, genericAfter: variant === "B" && step.correct && !res.variantSpecific });
+    enterNode(nextId, at, { paramsAfter: viaArrest ? null : res.paramsAfter, viaArrest, prevDisplay, genericAfter: variant === "B" && step.correct && !res.variantSpecific, monitorDelay: node.type === "oxygenTherapy" && !res.incomplete ? monitorDelaySec : 0 });
   }
 
   function gradeVariant(opt) {
     const g = opt.gradeByVariant?.[variant];
     if (!g) return opt;
     const s = sev(g.grade);
-    return { ...opt, correct: s === "poprawna", critical: s === "krytyczny", grade: g.grade, stageDelta: g.stageDelta ?? opt.stageDelta, paramsAfter: g.paramsAfter ?? opt.paramsAfter };
+    return { ...opt, correct: s === "poprawna", critical: s === "krytyczny", grade: g.grade, stageDelta: g.stageDelta ?? opt.stageDelta, paramsAfter: g.paramsAfter ?? afterFor(opt, variant) };
   }
 
   function buildStep({ option, timedOut, at }) {
@@ -437,8 +465,8 @@ export function createEngine(scenario, options = {}) {
       const severity = timedOut ? null : o.critical ? "krytyczny" : !o.correct ? "niekrytyczny" : null;
       const stageDelta = timedOut ? (Number.isFinite(node.timeout?.stageDelta) ? node.timeout.stageDelta : transitions.timeout)
         : Number.isFinite(o.stageDelta) ? o.stageDelta : deltaFor(severity, transitions);
-      const paramsAfter = timedOut ? node.timeout?.paramsAfter ?? null : (variant === "B" && o.paramsAfterVariantB) || o.paramsAfter || null;
-      const variantSpecific = Boolean(option.gradeByVariant?.[variant] || (variant === "B" && option.paramsAfterVariantB));
+      const paramsAfter = timedOut ? afterFor(node.timeout, variant) : afterFor(o, variant);
+      const variantSpecific = Boolean(option.gradeByVariant?.[variant] || hasVariantAfter(option, variant));
       completeExtended(step, { next: nextId, stageDelta, paramsAfter, paramsLater: timedOut ? null : o.paramsLater || null, variantSpecific }, at);
       return;
     }
@@ -455,10 +483,10 @@ export function createEngine(scenario, options = {}) {
   }
 
   /** Zakończenie kroku interaktywnego (przycisk „Zakończ …” albo koniec czasu). */
-  function finishInteractive(at, timedOut) {
+  function finishInteractive(at, timedOut, flags = {}) {
     const node = currentNode();
     const el = timedOut ? (Number(node.timeLimitSec) || 0) * 1000 : elapsed(at);
-    const res = evaluateInteractive(node, work, { variant, el, transitions, timedOut });
+    const res = evaluateInteractive(node, work, { variant, el, transitions, timedOut, schema });
     const t = node.timeout || {};
     const step = {
       nodeId: node.id,
@@ -484,10 +512,24 @@ export function createEngine(scenario, options = {}) {
     let paramsAfter = res.paramsAfter;
     let stageDelta = res.stageDelta;
     if (timedOut) {
-      if (!(node.type === "oxygenTherapy" && !res.incomplete)) paramsAfter = t.paramsAfter ?? paramsAfter;
+      if (!(node.type === "oxygenTherapy" && !res.incomplete)) paramsAfter = afterFor(t, variant) ?? paramsAfter;
       stageDelta = Math.min(stageDelta, Number.isFinite(t.stageDelta) ? t.stageDelta : transitions.timeout);
     }
-    completeExtended(step, { next: nextOf(node, variant, timedOut), stageDelta, paramsAfter, paramsLater: res.paramsLater || null, variantSpecific: true }, at);
+    completeExtended(step, { next: nextOf(node, variant, timedOut), stageDelta, paramsAfter, paramsLater: res.paramsLater || null, variantSpecific: true, incomplete: res.incomplete }, at, flags);
+  }
+
+  /**
+   * NZK w trakcie kroku (P09-21): tylko przy błędzie KRYTYCZNYM, po którym etap drabiny osiąga NZK.
+   * Dotyczy wyborów ostatecznych w kroku leków (ampułka/dawka) — krok zamyka się od razu. Zwłoka i błędy niekrytyczne
+   * nigdy nie przerywają kroku: liczą się przy jego zamknięciu.
+   */
+  function midStepArrestCheck() {
+    const node = currentNode();
+    const arr = arrestStage(scenario);
+    if (!ladder || !arr || arrested || node.branch === "nzk" || node.type !== "drugSelection") return;
+    const res = evaluateInteractive(node, work, { variant, el: elapsed(nowFn()), transitions, timedOut: false, schema });
+    const worstCritical = Math.min(0, ...res.errors.filter((e) => e.severity === "krytyczny" && (e.kind === "drug" || e.kind === "dose")).map((e) => Number(e.stageDelta) || 0));
+    if (worstCritical < 0 && stage - worstCritical >= arr.id) finishInteractive(nowFn(), false, { arrestMidStep: true });
   }
 
   function timeoutOption() {
@@ -581,6 +623,8 @@ export function createEngine(scenario, options = {}) {
       totalSteps: total,
       extended: EXT,
       variant,
+      variantMode,
+      monitorDelay: hold && phase === "decision" && elapsed(at) < hold.ms ? { remainingMs: hold.ms - elapsed(at), totalSec: hold.ms / 1000 } : null,
       stage,
       arrested,
       interactive: interactiveView(at),
@@ -613,6 +657,8 @@ export function createEngine(scenario, options = {}) {
     enteredAt = at - (Number(r.elapsedInNodeMs) || 0);
     if (r.ext) {
       variant = r.ext.variant === "B" ? "B" : "A";
+      variantMode = r.ext.variantMode || variantMode;
+      hold = r.ext.hold || null;
       stage = Number(r.ext.stage) || 0;
       arrested = Boolean(r.ext.arrested);
       patient = r.ext.patient || {};
@@ -681,6 +727,21 @@ export function createEngine(scenario, options = {}) {
         if (!work.clicked.includes(pointId)) work.clicked.push(pointId);
       });
     },
+    /**
+     * auscultation: przyłożenie stetoskopu w dowolnym miejscu rysunku (współrzędne rysunku, viewBox 200×200).
+     * Trafienie w niewidoczną strefę punktu `ausk-<id>` (najbliższy środek) oznacza punkt jako osłuchany;
+     * poza strefami to zbędne przyłożenie bez konsekwencji punktowych (zapisane do mapy w omówieniu).
+     */
+    tapAt(view, x, y) {
+      return act("auscultation", (node) => {
+        const fx = Number(x), fy = Number(y);
+        if (!Number.isFinite(fx) || !Number.isFinite(fy)) throw new ScenarioError("Współrzędne przyłożenia muszą być liczbami.");
+        if (!(node.views || ["front", "back"]).includes(view)) throw new ScenarioError(`Nieznany widok „${view}” w węźle „${node.id}”.`);
+        const p = hitPoint(node.points, view, fx, fy);
+        if (work.taps.length < 300) work.taps.push({ view, x: Math.round(fx * 10) / 10, y: Math.round(fy * 10) / 10, id: p ? p.id : null });
+        if (p && !work.clicked.includes(p.id)) work.clicked.push(p.id);
+      });
+    },
     /** checklist / handover: zaznacz albo odznacz pozycję (do zakończenia kroku). */
     toggleItem(itemId) {
       maybeTimeout();
@@ -724,6 +785,7 @@ export function createEngine(scenario, options = {}) {
         const counted = work.drugs.filter((d) => !(node.items.find((x) => x.id === d.itemId)?.neutral)).length;
         if (!it.neutral && max && counted >= max) return;
         work.drugs.push({ itemId, doseId: null });
+        midStepArrestCheck();
       });
     },
     pickDose(itemId, doseId) {
@@ -734,6 +796,7 @@ export function createEngine(scenario, options = {}) {
         if (!it.doseStep.options.some((o) => o.id === doseId)) throw new ScenarioError(`Nieznana opcja dawki „${doseId}”.`);
         if (d.doseId) return; // dawka podana — bez zmiany
         d.doseId = doseId;
+        midStepArrestCheck();
       });
     },
     /** Zakończenie kroku interaktywnego (finish / confirm). */
@@ -812,7 +875,7 @@ export function createEngine(scenario, options = {}) {
         aborted,
         lastParams,
         pauses,
-        ...(EXT ? { ext: { variant, stage, arrested, patient, revealed: [...revealed], frozen, work, pendingLater } } : {}),
+        ...(EXT ? { ext: { variant, variantMode, stage, arrested, patient, revealed: [...revealed], frozen, work, pendingLater, hold } } : {}),
       };
     },
 

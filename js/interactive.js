@@ -92,6 +92,38 @@ export function hasHiddenMonitor(scenario) {
 }
 
 /* ---------------- parametry ---------------- */
+/** Schemat stanu pacjentki: parametry monitora (`paramSchema`) + wyniki oceny spoza monitora (`assessmentSchema`, np. AVPU). */
+export const stateSchema = (sc) => [...(sc?.paramSchema || []), ...(sc?.assessmentSchema || []).map((a) => ({ ...a, assess: true }))];
+/** `paramsAfter` danego obiektu dla wariantu: `paramsAfterByVariant[A|B]` → `paramsAfterVariantB` (tylko B) → `paramsAfter`. Działa dla opcji, pasm, ampułek, dawek, timeoutu i węzłów. */
+export function afterFor(x, variant) {
+  if (!x || typeof x !== "object") return null;
+  const byV = x.paramsAfterByVariant?.[variant];
+  if (byV) return byV;
+  if (variant === "B" && x.paramsAfterVariantB) return x.paramsAfterVariantB;
+  return x.paramsAfter || null;
+}
+export const hasVariantAfter = (x, variant) => Boolean(x?.paramsAfterByVariant?.[variant] || (variant === "B" && x?.paramsAfterVariantB));
+const firstNum = (v) => { const m = String(v ?? "").replace(",", ".").match(/-?\d+(?:\.\d+)?/); return m ? Number(m[0]) : NaN; };
+/**
+ * Łączenie parametrów po kilku poprawnych lekach (P09-43, `paramsAfterMerge.mode = bestFavorableTrend`):
+ * dla każdego parametru trend inny niż `none` wygrywa z `none` (późniejszy lek z `none` niczego nie nadpisuje).
+ * Przy kilku trendach tego samego kierunku wygrywa wartość najdalej w kierunku trendu (up → największa, down → najmniejsza);
+ * przy sprzecznych kierunkach — późniejszy lek (JSON nie podaje kierunku korzystnego; w karcie 09 nie występuje).
+ */
+export function mergeFavorable(list, schema) {
+  const out = {};
+  for (const f of schema) {
+    const cands = list.map((m) => m?.[f.id]).filter(Boolean).map(normParam);
+    if (!cands.length) continue;
+    const moving = cands.filter((c) => c.trend !== "none");
+    if (!moving.length) { out[f.id] = cands[cands.length - 1]; continue; }
+    const dirs = new Set(moving.map((c) => c.trend));
+    if (dirs.size > 1) { out[f.id] = moving[moving.length - 1]; continue; }
+    const up = moving[0].trend === "up";
+    out[f.id] = moving.reduce((best, c) => { const a = firstNum(c.value), b = firstNum(best.value); if (!Number.isFinite(a) || !Number.isFinite(b)) return c; return (up ? a > b : a < b) ? c : best; });
+  }
+  return out;
+}
 export function normParam(raw) {
   if (raw == null) return { value: "—", trend: "none" };
   if (typeof raw !== "object") return { value: String(raw), trend: "none" };
@@ -149,16 +181,26 @@ function groupErrors(report, transitions, kindLabel) {
     return { kind: "group", id: g.id, severity, label: `${kindLabel}: ${g.label}`, stageDelta: deltaFor(severity, transitions) };
   });
 }
+/**
+ * Pominięcie kroku = JEDEN błąd o wadze najsurowszego braku w kroku (P09-3), a nie błąd za każdą grupę.
+ * Waga: najgorsza spośród pominiętych grup wymaganych (`missingCritical` → krytyczny) i opcjonalnego `floor`.
+ */
+function omissionError(report, transitions, label, floor = null) {
+  const missing = report.filter((g) => g.required && !g.done);
+  let s = sev(floor) || "niekrytyczny";
+  if (missing.some((g) => g.missingCritical)) s = "krytyczny";
+  return { kind: "skip", severity: s, label, missing: missing.map((g) => g.id), stageDelta: deltaFor(s, transitions) };
+}
 
 function evalAssessment(node, work, ctx) {
   const st = assessmentState(node, work, ctx.el);
   const doneIds = new Set(st.actions.filter((a) => a.done).map((a) => a.id));
   const groups = groupReport(node.groups, (g) => (node.actions || []).some((a) => a.group === g.id && doneIds.has(a.id)));
   let errors;
-  if (node.skipGrade && doneIds.size === 0) {
-    const s = sev(node.skipGrade) || "niekrytyczny";
-    errors = [{ kind: "skip", severity: s, label: "Pominięta cała ponowna ocena", stageDelta: deltaFor(s, ctx.transitions) }];
-  } else errors = groupErrors(groups, ctx.transitions, "Pominięto");
+  const anyMissing = groups.some((g) => g.required && !g.done);
+  if (anyMissing && doneIds.size === 0) errors = [omissionError(groups, ctx.transitions, "Pominięty cały krok (żaden pomiar)", node.skipGrade)];
+  else if (anyMissing && node.scoring?.missingRequired) errors = [omissionError(groups, ctx.transitions, "Brak wymaganych pomiarów (jeden błąd za krok)", node.scoring.missingRequired)];
+  else errors = groupErrors(groups, ctx.transitions, "Pominięto");
   const missingRequired = groups.some((g) => g.required && !g.done);
   const lost = st.actions.filter((a) => a.started && !a.done).map((a) => a.action.label);
   const paramsAfter = node.paramsAfterByVariant?.[ctx.variant] ?? (missingRequired && node.paramsAfterIfMissingRequired) ?? node.paramsAfter ?? null;
@@ -185,18 +227,18 @@ function evalAuscultation(node, work, ctx) {
     return req.length ? req.every((p) => clicked.has(p.id)) : inG.some((p) => clicked.has(p.id));
   });
   let errors;
+  const anyMissing = groups.some((g) => g.required && !g.done);
   if (clicked.size === 0 && node.scoring?.allMissingCritical) {
-    errors = [{ kind: "skip", severity: "krytyczny", label: "Brak jakiegokolwiek osłuchiwania", stageDelta: deltaFor("krytyczny", ctx.transitions) }];
-  } else if (clicked.size === 0 && node.skipGrade) {
-    const s = sev(node.skipGrade) || "niekrytyczny";
-    errors = [{ kind: "skip", severity: s, label: "Pominięte całe ponowne osłuchiwanie", stageDelta: deltaFor(s, ctx.transitions) }];
+    errors = [{ kind: "skip", severity: "krytyczny", label: "Brak jakiegokolwiek osłuchiwania", missing: groups.filter((g) => g.required).map((g) => g.id), stageDelta: deltaFor("krytyczny", ctx.transitions) }];
+  } else if (clicked.size === 0 && anyMissing) {
+    errors = [omissionError(groups, ctx.transitions, "Pominięte całe osłuchiwanie", node.skipGrade)];
   } else errors = groupErrors(groups, ctx.transitions, "Nie osłuchano");
   const order = work.clicked || [];
   return {
     errors, groups,
     paramsAfter: node.paramsAfterByVariant?.[ctx.variant] ?? node.paramsAfter ?? null,
     summary: order.length ? `Osłuchane miejsca: ${order.length}` : "Nie osłuchano żadnego miejsca",
-    details: { findings: order.map((id) => pts.find((p) => p.id === id)).filter(Boolean).map((p) => ({ id: p.id, label: p.label, finding: findingOf(p, ctx.variant) })) },
+    details: { heardIds: order.slice(), taps: (work.taps || []).slice(), extraTaps: (work.taps || []).filter((t) => !t.id).length, findings: order.map((id) => pts.find((p) => p.id === id)).filter(Boolean).map((p) => ({ id: p.id, label: p.label, finding: findingOf(p, ctx.variant) })) },
   };
 }
 
@@ -234,7 +276,7 @@ function evalOxygen(node, work, ctx) {
       stageDelta: hasDelta ? Math.min(Number(device.deviceStageDelta) || 0, Number(band?.stageDelta) || 0) : deltaFor(worst, ctx.transitions),
     });
   }
-  const pa = (ctx.variant === "B" && band?.paramsAfterVariantB) || band?.paramsAfter || null;
+  const pa = afterFor(band, ctx.variant);
   return {
     errors, groups: [], paramsAfter: pa, paramsLater: band?.paramsLater || null,
     summary: `${device.label} · ${work.flow} ${node.flowSelection?.unit || "l/min"}`,
@@ -243,13 +285,16 @@ function evalOxygen(node, work, ctx) {
 }
 
 /* ---------------- drugSelection ---------------- */
-export const needsDose = (item) => Boolean(item?.doseStep?.options?.length);
+/** Podkrok dawki jest wymagany, gdy ampułka ma `doseStep` z opcjami. `doseStepPending` (np. budezonid, P09-10) = brak podkroku. */
+export const needsDose = (item) => !item?.doseStepPending && Boolean(item?.doseStep?.options?.length);
 function evalDrugs(node, work, ctx) {
   const items = node.items || [];
   const given = (work.drugs || []).map((d) => ({ ...d, item: items.find((i) => i.id === d.itemId) }))
     .filter((d) => d.item && (!needsDose(d.item) || d.doseId)); // ampułka bez wybranej dawki = niepodana
   const errors = [];
-  let lastWrong = null, lastOk = null, later = null;
+  const wrong = []; // elementy z błędem (ampułka albo dawka) w kolejności wyboru
+  const okAfter = []; // paramsAfter poprawnych leków (ampułka, a przy podkroku — wybrana dawka)
+  let later = null;
   for (const d of given) {
     const it = d.item;
     const dose = needsDose(it) ? it.doseStep.options.find((o) => o.id === d.doseId) : null;
@@ -258,7 +303,7 @@ function evalDrugs(node, work, ctx) {
       const s = sev(it.errorSeverity);
       if (s === "krytyczny" || s === "niekrytyczny") {
         errors.push({ kind: "drug", id: it.id, severity: s, label: it.label, explanation: it.explanation, source: it.source, stageDelta: Number.isFinite(it.stageDelta) ? it.stageDelta : deltaFor(s, ctx.transitions) });
-        lastWrong = it;
+        wrong.push(it);
       }
       continue;
     }
@@ -267,21 +312,33 @@ function evalDrugs(node, work, ctx) {
       if (dose.paramsLater) later = dose.paramsLater;
       if (g !== "poprawna") {
         errors.push({ kind: "dose", id: `${it.id}:${dose.id}`, severity: g, label: `${it.label}: ${dose.label}`, explanation: dose.explanation, source: dose.source, stageDelta: Number.isFinite(dose.stageDelta) ? dose.stageDelta : deltaFor(g, ctx.transitions) });
-        lastWrong = dose;
+        wrong.push(dose);
         continue;
       }
-      lastOk = dose;
-    } else lastOk = it;
+      okAfter.push(afterFor(dose, ctx.variant) || afterFor(it, ctx.variant));
+    } else okAfter.push(afterFor(it, ctx.variant));
   }
   const groups = groupReport(node.groups, (g) => given.some((d) => d.item.correct && d.item.group === g.id));
-  errors.push(...groupErrors(groups, ctx.transitions, "Brak leku z grupy"));
-  const pick = (x) => (x ? (ctx.variant === "B" && x.paramsAfterVariantB) || x.paramsAfter || null : null);
+  const noneGiven = !given.some((d) => !d.item.neutral);
+  let paramsAfter;
+  if (noneGiven) {
+    // brak jakiegokolwiek leku = JEDEN błąd o wadze z `noSelection.grade` / najsurowszego braku (P09-3), parametry z `noSelection` (P09-10)
+    const ns = node.noSelection || {};
+    const s = sev(ns.grade) || omissionError(groups, ctx.transitions, "").severity;
+    errors.push({ kind: "skip", severity: s, label: "Nie podano żadnego leku", missing: groups.filter((g) => g.required).map((g) => g.id), explanation: ns.explanation, source: ns.source, stageDelta: Number.isFinite(ns.stageDelta) ? ns.stageDelta : deltaFor(s, ctx.transitions) });
+    paramsAfter = afterFor(ns, ctx.variant);
+  } else {
+    errors.push(...groupErrors(groups, ctx.transitions, "Brak leku z grupy"));
+    // błąd (ampułka/opcja) stosuje swój paramsAfter; bez błędów — najkorzystniejszy trend spośród poprawnych leków (P09-43)
+    const lastWrong = wrong[wrong.length - 1];
+    paramsAfter = lastWrong ? afterFor(lastWrong, ctx.variant) : okAfter.length ? mergeFavorable(okAfter, ctx.schema || []) : null;
+  }
   return {
     errors, groups,
-    paramsAfter: lastWrong ? lastWrong.paramsAfter || null : pick(lastOk),
+    paramsAfter,
     paramsLater: later,
     summary: given.length ? `Podane: ${given.map((d) => d.item.label + (d.doseId ? ` (${d.item.doseStep.options.find((o) => o.id === d.doseId)?.label})` : "")).join("; ")}` : "Nie podano żadnego leku",
-    details: { given: given.map((d) => ({ id: d.item.id, label: d.item.label, dose: d.doseId ? d.item.doseStep.options.find((o) => o.id === d.doseId)?.label : null, neutral: Boolean(d.item.neutral) })) },
+    details: { given: given.map((d) => ({ id: d.item.id, label: d.item.label, dose: d.doseId ? d.item.doseStep.options.find((o) => o.id === d.doseId)?.label : null, doseNote: d.item.doseStepPending ? "dawka do ustalenia (P09-10) — bez podkroku" : null, neutral: Boolean(d.item.neutral) })) },
   };
 }
 
@@ -353,7 +410,7 @@ const isStr = (x) => typeof x === "string" && x.length > 0;
 export function validateInteractive(node, scenario) {
   const k = node.id;
   const errs = [];
-  const paramIds = new Set((scenario.paramSchema || []).map((p) => p.id));
+  const paramIds = new Set(stateSchema(scenario).map((p) => p.id)); // monitor + wyniki oceny (assessmentSchema, np. AVPU)
   const exists = (id) => Boolean(scenario.nodes[id]);
   const next = nextOf(node, "A");
   if (!next || !exists(next)) errs.push(`Węzeł „${k}” (${node.type}): finish.next / next wskazuje nieistniejący węzeł („${next ?? "brak"}”).`);
@@ -382,7 +439,7 @@ export function validateInteractive(node, scenario) {
       for (const a of node.actions) {
         if (!isStr(a.label)) errs.push(`Węzeł „${k}”, akcja „${a.id}”: brak label.`);
         if (!Array.isArray(a.reveals)) errs.push(`Węzeł „${k}”, akcja „${a.id}”: reveals musi być tablicą (może być pusta).`);
-        else for (const r of a.reveals) if (!paramIds.has(r)) errs.push(`Węzeł „${k}”, akcja „${a.id}”: parametr „${r}” nie istnieje w paramSchema.`);
+        else for (const r of a.reveals) if (!paramIds.has(r)) errs.push(`Węzeł „${k}”, akcja „${a.id}”: parametr „${r}” nie istnieje w paramSchema ani assessmentSchema.`);
         if (!Number.isFinite(a.delaySec) || a.delaySec < 0) errs.push(`Węzeł „${k}”, akcja „${a.id}”: delaySec musi być liczbą ≥ 0.`);
         groupRef(a, "akcja");
       }
@@ -437,10 +494,21 @@ export function validateInteractive(node, scenario) {
         if (typeof it.correct !== "boolean") errs.push(`Węzeł „${k}”, ampułka „${it.id}”: correct musi być boolean.`);
         if (!it.correct && !it.neutral && it.errorSeverity != null && !["krytyczny", "niekrytyczny"].includes(sev(it.errorSeverity))) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: nieznane errorSeverity „${it.errorSeverity}”.`);
         groupRef(it, "ampułka");
+        if (it.doseStepPending && it.doseStep) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: doseStepPending: true wyklucza doseStep (brak podkroku dawki).`);
+        if (it.correct && !it.neutral && !it.doseStep && !it.doseStepPending) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: poprawna ampułka bez doseStep wymaga doseStepPending: true (i doseStepMissingReason).`);
+        if (it.doseStepPending && !isStr(it.doseStepMissingReason)) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: doseStepPending wymaga doseStepMissingReason (uzasadnienie braku podkroku).`);
         if (it.doseStep) {
           if (!Array.isArray(it.doseStep.options) || !it.doseStep.options.length) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: doseStep wymaga opcji.`);
-          else { const s = new Set(); for (const o of it.doseStep.options) { if (!isStr(o.id) || !isStr(o.label)) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: opcja dawki wymaga id i label.`); if (s.has(o.id)) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: zduplikowana opcja dawki „${o.id}”.`); s.add(o.id); if (typeof o.correct !== "boolean") errs.push(`Węzeł „${k}”, ampułka „${it.id}”, dawka „${o.id}”: correct musi być boolean.`); } }
+          else { const s = new Set(); for (const o of it.doseStep.options) { if (!isStr(o.id) || !isStr(o.label)) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: opcja dawki wymaga id i label.`); if (s.has(o.id)) errs.push(`Węzeł „${k}”, ampułka „${it.id}”: zduplikowana opcja dawki „${o.id}”.`); s.add(o.id); if (typeof o.correct !== "boolean") errs.push(`Węzeł „${k}”, ampułka „${it.id}”, dawka „${o.id}”: correct musi być boolean.`); if (o.next != null && o.next !== next) errs.push(`Węzeł „${k}”, ampułka „${it.id}”, dawka „${o.id}”: next „${o.next}” różni się od następnego kroku „${next}” (podkrok dawki i krok mają prowadzić w to samo miejsce).`); } }
         }
+      }
+    }
+    if (node.noSelection != null) {
+      const ns = node.noSelection;
+      if (typeof ns !== "object" || Array.isArray(ns)) errs.push(`Węzeł „${k}”: noSelection musi być obiektem (paramsAfter, stageDelta, grade).`);
+      else {
+        if (ns.grade != null && !["krytyczny", "niekrytyczny"].includes(sev(ns.grade))) errs.push(`Węzeł „${k}”: noSelection.grade „${ns.grade}” — dozwolone: błąd krytyczny / błąd niekrytyczny.`);
+        if (ns.stageDelta != null && !(Number.isFinite(ns.stageDelta) && ns.stageDelta <= 0)) errs.push(`Węzeł „${k}”: noSelection.stageDelta musi być liczbą ≤ 0.`);
       }
     }
     const mx = node.selection?.maxItems;
@@ -460,5 +528,26 @@ export function validateInteractive(node, scenario) {
     if (!Array.isArray(node.elements) || !node.elements.length) errs.push(`Węzeł „${k}” (handover) wymaga elements.`);
     else uniq(node.elements, "elementu");
   }
+  errs.push(...validateAfterMaps(node));
+  return errs;
+}
+
+/** paramsAfterByVariant: obiekt { A?, B? } z obiektami parametrów (dowolny krok, opcja, pasmo, ampułka, dawka, timeout). */
+export function validateAfterMaps(node) {
+  const k = node.id;
+  const errs = [];
+  const scan = (x, path, depth = 0) => {
+    if (!x || typeof x !== "object" || depth > 6) return;
+    if (Object.prototype.hasOwnProperty.call(x, "paramsAfterByVariant")) {
+      const m = x.paramsAfterByVariant;
+      if (!m || typeof m !== "object" || Array.isArray(m) || !Object.keys(m).length) errs.push(`Węzeł „${k}”, ${path}: paramsAfterByVariant musi być obiektem { A, B } z parametrami.`);
+      else for (const [v, p] of Object.entries(m)) {
+        if (v !== "A" && v !== "B") errs.push(`Węzeł „${k}”, ${path}: paramsAfterByVariant ma nieznany wariant „${v}” (dozwolone A, B).`);
+        else if (!p || typeof p !== "object" || Array.isArray(p)) errs.push(`Węzeł „${k}”, ${path}: paramsAfterByVariant.${v} musi być obiektem parametrów.`);
+      }
+    }
+    for (const [key, v] of Object.entries(x)) if (v && typeof v === "object" && key !== "paramsAfterByVariant" && key !== "params") scan(v, `${path}.${key}`, depth + 1);
+  };
+  scan(node, "krok");
   return errs;
 }

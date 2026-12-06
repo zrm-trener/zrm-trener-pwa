@@ -4,6 +4,7 @@ import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSo
 import { isPlayable, isExtended, hasHiddenMonitor } from "../interactive.js";
 import { countDecisionSteps } from "../scoring.js";
 import { renderStep, monitorView, interactiveDebrief } from "./steps.js";
+import { loadDesigner } from "./anatomy-svg.js";
 import { verdict, ruleText } from "../scoring.js";
 import { sourceInfo, withDot } from "../sources.js";
 import { createEngine } from "../engine.js";
@@ -19,11 +20,11 @@ const NO_LIMIT = "bez limitu czasu (limit ustali recenzent)";
 const decisionNodes = (sc) => Object.values(sc.nodes).filter((n) => isPlayable(n) && n.branch !== "nzk");
 
 /** Baner trybu deweloperskiego (karta robocza spoza index.json). */
-export function devBanner(sc) {
+export function devBanner(sc, snap = null) {
   if (!sc || !isDevScenario(sc.id)) return null;
   const d = devInfo();
   return h("div", { class: "crit-box dev-banner", role: "note", "data-testid": "dev-banner" },
-    h("b", {}, DEV_BANNER), h("p", { class: "xs" }, `${d.label} · wariant przebiegu ${d.variant}${d.proposalLimits ? " · limity czasu = propozycje karty (tylko próba)" : ""}`));
+    h("b", {}, DEV_BANNER), h("p", { class: "xs" }, `${d.label} · wariant przebiegu ${snap?.variant ? `${snap.variant} (${snap.variantMode === "forced" ? "wymuszony w adresie" : "wylosowany na starcie"})` : d.variant ? `${d.variant} (wymuszony w adresie)` : "losowany na starcie"}${d.proposalLimits ? " · limity czasu = propozycje karty (tylko próba)" : ""}${d.drawing === "projektant" ? " · rysunek klatki: szkic Projektanta v4" : ""}`));
 }
 
 /** Opis limitów w briefingu. Tryb dzienny to jedna decyzja (pierwszy krok), nie cały scenariusz. */
@@ -93,6 +94,7 @@ export async function briefingScreen(id, query) {
     h("div", { class: "row" }, catChip(sc.category), sc.simplified ? h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-simplified" }, "wersja uproszczona") : null, h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-role" }, `Rola: ${sc.playerRole}`)),
     devBanner(sc),
     h("h1", { class: "h1" }, sc.title),
+    sc.playerRole ? h("p", { class: "small", "data-testid": "brief-role" }, h("b", {}, "Twoja rola: "), sc.playerRole, sc.team ? ` · ${sc.team}` : "", sc.playerRoleProposal ? " (propozycja roli, do zatwierdzenia)" : "") : null,
     h("p", { class: "small muted", "data-testid": "brief-limits" }, `${sc.level} · ok. ${sc.estimatedMinutes} min · ${limitText(sc, daily)}${daily ? " · tryb: jedna decyzja dziennie" : ""}`),
     reviewBanner(sc) || (sc.status === "testowy" ? h("div", { class: "warn-box" }, icon("warn"), h("span", {}, sc.banner || "Scenariusz-makieta")) : null),
     simplifiedBlock(sc),
@@ -119,8 +121,13 @@ export async function briefingScreen(id, query) {
 }
 
 /* ---------------- 12–14 decyzja ---------------- */
+/** Tryb dev ?rysunek=projektant: szkic rysunku klatki od Projektanta (v4) zamiast własnego; strefy czytane z pliku SVG. */
+async function ensureDrawing(sc) {
+  if (sc && isDevScenario(sc.id) && devInfo()?.drawing === "projektant") await loadDesigner(new URL("./scenarios/dev/grafika/", document.baseURI).href).catch(() => false);
+}
 export async function playScreen(id, query) {
   const sc = await loadScenario(id);
+  await ensureDrawing(sc);
   runtime.currentScenarioId = sc.id;
   if (await scenarioLocked(sc.id)) { runtime.inSession = false; go("#/zakup"); return null; } // B10: płatne także z bezpośredniego adresu
   const daily = query.get("dzienna") === "1";
@@ -131,11 +138,11 @@ export async function playScreen(id, query) {
   } else {
     const saved = loadSession(); // Start z briefingu czyści sesję; inaczej (wznów, przeładowanie) wznawiamy
     if (saved && saved.scenarioId === sc.id) {
-      engine = createEngine(sc, { restore: saved.engine, variant: devInfo()?.variant });
+      engine = createEngine(sc, { restore: saved.engine });
       restoredTimeout = saved.pendingTimeout || null;
       runtime.play = { engine, scenario: sc, daily: saved.daily, runId: saved.runId || newRunId() };
     } else {
-      engine = createEngine(sc, { variant: isDevScenario(sc.id) ? devInfo().variant : "A" });
+      engine = createEngine(sc, { variant: isDevScenario(sc.id) ? devInfo().variant || undefined : undefined }); // bez wymuszenia: courseVariants.assignmentMode (karta 09: losowanie raz na start)
       engine.start();
       runtime.play = { engine, scenario: sc, daily, runId: newRunId() };
     }
@@ -161,6 +168,8 @@ export async function playScreen(id, query) {
   const root = h("div", { class: "play", "data-screen": "decyzja" }, timerbar, body,
     h("p", { class: "play-foot" }, "Nazwy międzynarodowe · dawki po recenzji · ", h("b", {}, contentLabel(sc))));
 
+  // wysokość paska czasu — przyklejony monitor (.ix-sticky) siedzi tuż pod nim
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => root.style.setProperty("--timerbar-h", `${timerbar.offsetHeight}px`)).observe(timerbar);
   let renderedNode = null;
   let lastPhase = null;
   let vibrated = null;
@@ -213,11 +222,11 @@ export async function playScreen(id, query) {
   /** Format rozszerzony (karta 09+): monitor z ukrytymi parametrami, kroki interaktywne, ścieżka ALS. */
   function renderExtended(snap) {
     const node = snap.node;
-    monView = monitorView(sc, () => allParams(engine.getSnapshot()));
-    monView.refresh(snap.params);
+    monView = monitorView(sc);
+    monView.refresh(snap.params, snap);
     const nzk = node.branch === "nzk";
     const head = [
-      devBanner(sc),
+      devBanner(sc, snap),
       h("div", { class: "role-row" }, catChip(sc.category), h("span", { class: "grow" }, sc.playerRole[0].toUpperCase() + sc.playerRole.slice(1))),
       monView.el,
       nzk ? h("div", { class: "crit-box", role: "alert", "data-testid": "nzk-banner" }, h("b", {}, "Nagłe zatrzymanie krążenia — ścieżka ALS."), h("p", { class: "xs" }, "Po NZK scenariusz jest niezaliczony; kroki ALS są oceniane i wliczane do wyniku.")) : null,
@@ -235,7 +244,7 @@ export async function playScreen(id, query) {
       return;
     }
     stepView = renderStep(node, snap, {
-      act: (fn) => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return; fn(engine); persist(); const s2 = engine.getSnapshot(); if (s2.nodeId !== renderedNode || s2.finished) return update(); stepView?.refresh(s2); monView?.refresh(s2.params); },
+      act: (fn) => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return; fn(engine); persist(); const s2 = engine.getSnapshot(); if (s2.nodeId !== renderedNode || s2.finished) return update(); stepView?.refresh(s2); monView?.refresh(s2.params, s2); },
       finish: () => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return; engine.finishStep(); lastHistLen = engine.getSnapshot().history.length; persist(); afterStep(); },
     });
     body.replaceChildren(...head.filter(Boolean), stepView.el);
@@ -374,7 +383,7 @@ export async function playScreen(id, query) {
     }
     if (snap.finished) return overlayOpen ? null : finish(snap);
     if (snap.nodeId !== renderedNode) renderBody(snap);
-    else if (EXT) { stepView?.refresh(snap); monView?.refresh(snap.params); }
+    else if (EXT) { stepView?.refresh(snap); monView?.refresh(snap.params, snap); }
     const ph = snap.timerPhase;
     const unl = snap.unlimited; // krok bez licznika: nie ma limitu, więc nie ma też końca czasu
     clock.textContent = unl ? "∞" : fmtSec(snap.remainingMs);
@@ -507,6 +516,7 @@ export async function debriefScreen(resultId) {
   const r = loadResults().find((x) => x.id === resultId) || runtime.lastResult;
   if (!r) return go("#/postepy");
   const sc = await loadScenario(r.scenarioId).catch(() => null);
+  await ensureDrawing(sc);
   runtime.currentScenarioId = r.scenarioId;
   const sum = resultSummary(r);
   const avg = r.stepCount ? Math.round(r.avgDecisionMs / 1000) : 0;
@@ -541,6 +551,7 @@ export async function debriefScreen(resultId) {
       s.nodeType ? interactiveDebrief(s, node, sc) : null,
       s.stageAfter > (s.stageBefore ?? 0) ? h("p", { class: "info-box small", "data-testid": `stage-change-${i + 1}` }, icon("warn"), h("span", {}, `Stan pacjentki pogorszył się: etap ${s.stageBefore} → ${s.stageAfter} drabiny pogorszenia${s.driftTicks ? ` (w tym zwłoka w kroku: ${s.driftTicks}× okres pogorszenia)` : ""}.`)) : null,
       s.als ? h("p", { class: "xs muted" }, "Krok ścieżki ALS (po NZK).") : null,
+      s.arrestMidStep ? h("p", { class: "info-box small", "data-testid": `arrest-midstep-${i + 1}` }, icon("warn"), h("span", {}, "Nagłe zatrzymanie krążenia nastąpiło w trakcie tego kroku — po błędzie krytycznym krok został przerwany.")) : null,
       // uzasadnienia dosłownie z pliku (także „[BRAK UZASADNIENIA W KARCIE…]” i „[Wyprowadzone…]”)
       s.correct ? h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, "Dlaczego: "), s.explanation)
         : [h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, s.timedOut ? "Brak decyzji: " : "Dlaczego Twoja decyzja jest błędna: "), s.explanation),
@@ -574,7 +585,7 @@ export async function debriefScreen(resultId) {
         sourceInfo(sc).passNote ? ` ${sourceInfo(sc).passNote}` : "")),
     reviewBanner(sc),
     simplifiedBlock(sc),
-    devBanner(sc),
+    devBanner(sc, r),
     sum.verdict.arrested ? h("div", { class: "crit-box", role: "note", "data-testid": "verdict-arrest" }, h("b", {}, "Doszło do nagłego zatrzymania krążenia (drabina pogorszenia)."), h("p", { class: "small" }, "Po NZK scenariusz jest niezaliczony. Kroki ALS są ocenione i wliczone do wyniku.")) : null,
     sum.critIdx >= 0 ? critMessage(r, sc, sum.critIdx) : null,
     sum.verdict.unreached ? h("p", { class: "info-box", "data-testid": "verdict-unreached" }, icon("info"), h("span", {}, `Pozostałe kroki (${sum.verdict.unreached}): nieosiągnięte (scenariusz zakończony błędem krytycznym). To nie jest brak decyzji ani koniec czasu.`)) : null,

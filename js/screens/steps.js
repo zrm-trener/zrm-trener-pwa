@@ -4,6 +4,8 @@
  * Zasady: nie zdradzamy w trakcie gry, co jest wymagane/poprawne; cele dotyku ≥ 48 px; nazwy leków tylko z pola label.
  */
 import { h, icon } from "../ui.js";
+import { anatomySvg, stethoMark, stethoCursor } from "./anatomy-svg.js";
+import { drawingBox, zoneOf } from "../anatomy.js";
 import { flowValues, findingOf, needsDose } from "../interactive.js";
 
 const sec = (ms) => Math.max(0, Math.ceil(ms / 1000));
@@ -28,33 +30,59 @@ function questionBlock(node) {
 }
 
 /* ---------------- monitor z ukrytymi parametrami ---------------- */
-export function monitorView(sc, onAllParams) {
+/**
+ * Zwarty monitor przyklejony u góry ekranu kroku (position: sticky) — nie znika przy przewijaniu.
+ * Parametry monitora (`paramSchema`) w siatce 3×2; wyniki oceny spoza monitora (`assessmentSchema`, np. AVPU) osobnym wierszem.
+ * Zawiera region aria-live, który ogłasza nowe pomiary.
+ */
+export function monitorView(sc) {
   const tiles = new Map();
   const live = h("div", { class: "sr-only", "aria-live": "polite", "data-testid": "monitor-live" });
   const grid = h("div", { class: "mgrid mgrid-all" }, sc.paramSchema.map((p) => {
-    const v = h("div", { class: "mv" }), u = h("div", { class: "mu" }), tr = h("div", { class: "trend" });
-    const tile = h("div", { class: "mp", "data-testid": `mon-${p.id}` }, h("div", { class: "ml" }, p.label.replace(/\s*\(.*\)/, "")), v, u, tr);
+    const v = h("span", { class: "mv" }), u = h("span", { class: "mu" }), tr = h("span", { class: "trend" });
+    const tile = h("div", { class: "mp", "data-testid": `mon-${p.id}` }, h("div", { class: "ml" }, p.label.replace(/\s*\(.*\)/, "")), h("div", { class: "mrow" }, v, u, tr));
     tiles.set(p.id, { tile, v, u, tr, p, measured: null, value: null });
     return tile;
   }));
-  const el = h("section", { class: "monitor", "aria-label": "Monitor" }, grid, live,
-    onAllParams ? h("div", { class: "all" }, h("button", { onclick: onAllParams, "data-testid": "all-params" }, `Wszystkie parametry (${sc.paramSchema.length}) ▾`)) : null);
+  const assess = new Map();
+  const assessRow = (sc.assessmentSchema || []).length
+    ? h("div", { class: "ix-assess", "data-testid": "assess-results" }, (sc.assessmentSchema || []).map((a) => {
+      const val = h("b", { "data-testid": `assess-${a.id}` });
+      assess.set(a.id, { a, val, measured: null, value: null });
+      return h("span", { class: "ix-assess-item" }, `${a.label}: `, val);
+    }))
+    : null;
+  const delay = h("p", { class: "ix-delay", "data-testid": "monitor-delay", hidden: true });
+  const monitor = h("section", { class: "monitor monitor-compact", "aria-label": "Monitor" }, grid, delay, live);
+  const el = h("div", { class: "ix-sticky" }, monitor, assessRow);
   let first = true;
-  function refresh(params) {
+  function refresh(params, snap = null) {
     const said = [];
     for (const [id, t] of tiles) {
       const x = params[id] || { value: "—", trend: "none", measured: true };
       const measured = x.measured !== false;
-      if (t.value !== x.value || t.measured !== measured || t.stale !== Boolean(x.stale)) {
+      if (t.value !== x.value || t.measured !== measured || t.stale !== Boolean(x.stale) || t.trend !== x.trend) {
         t.v.textContent = measured ? x.value : "nie zmierzono";
         t.tile.dataset.measured = measured ? "1" : "0";
         t.tile.dataset.stale = x.stale ? "1" : "0";
-        t.u.textContent = measured ? (x.stale ? `${t.p.unit || ""} · poprzedni pomiar`.trim() : t.p.unit || "") : "";
+        t.u.textContent = measured ? (x.stale ? " (poprz.)" : ` ${t.p.unit || ""}`) : "";
         t.tr.textContent = measured && !x.stale && x.trend !== "none" ? (x.trend === "up" ? "↑ wzrost" : "↓ spadek") : "";
         if (!first && measured && !x.stale && (t.measured === false || t.stale)) said.push(`${t.p.label}: ${x.value}${t.p.unit ? ` ${t.p.unit}` : ""}`);
+        t.value = x.value; t.measured = measured; t.stale = Boolean(x.stale); t.trend = x.trend;
+      }
+    }
+    for (const [id, t] of assess) {
+      const x = params[id] || { value: "—", measured: false };
+      const measured = x.measured !== false;
+      if (t.value !== x.value || t.measured !== measured || t.stale !== Boolean(x.stale)) {
+        t.val.textContent = measured ? `${x.value}${x.stale ? " (poprzednia ocena)" : ""}` : "nie oceniono";
+        if (!first && measured && !x.stale && (t.measured === false || t.stale)) said.push(`${t.a.label}: ${x.value}`);
         t.value = x.value; t.measured = measured; t.stale = Boolean(x.stale);
       }
     }
+    const d = snap?.monitorDelay;
+    delay.hidden = !d;
+    if (d) delay.textContent = `Monitor jeszcze reaguje na zmianę tlenu (ok. ${Math.ceil(d.remainingMs / 1000)} s).`;
     if (said.length) live.textContent = `Zmierzono. ${said.join(", ")}.`;
     first = false;
   }
@@ -97,83 +125,146 @@ function renderAssessment(node, snap, api) {
 }
 
 /* ---------------- auscultation ---------------- */
-const VIEW_LABEL = { front: "Przód", back: "Tył", side: "Bok" };
-/** Zastępczy rysunek klatki piersiowej (do czasu grafiki Projektanta); strefy `ausk-<id>`. Pozycje liczone z id punktów. */
-function placeholderSvg(node, view, onClick) {
-  const pts = (node.points || []).filter((p) => p.view === view).sort((a, b) => (a.anatomy?.order ?? 0) - (b.anatomy?.order ?? 0));
-  const base = (id) => id.replace(/-[lp]$/, "");
-  const lateral = (b) => /^pacha/.test(b);
-  const rowsB = [...new Set(pts.map((p) => base(p.id)).filter((b) => !lateral(b)))];
-  const W = 160, H = 210;
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  svg.setAttribute("class", "ausk-svg");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
-  svg.append(mk("path", { d: "M55 8 Q80 18 105 8 L140 30 Q150 110 138 200 L22 200 Q10 110 20 30 Z", class: "ausk-torso" }));
-  if (view === "back") svg.append(mk("path", { d: "M80 14 V198", class: "ausk-line" }));
-  else svg.append(mk("path", { d: "M80 22 V120", class: "ausk-line" }));
-  const lp = (txt, x) => { const t = mk("text", { x, y: 205, class: "ausk-lr", "text-anchor": "middle" }); t.textContent = txt; return t; };
-  // przód: lewa strona pacjenta po prawej stronie rysunku; tył: po lewej
-  svg.append(lp(view === "back" ? "L" : "P", 14), lp(view === "back" ? "P" : "L", W - 14));
-  const circles = new Map();
-  for (const p of pts) {
-    const b = base(p.id);
-    const isL = /-l$/.test(p.id);
-    const toRight = view === "back" ? !isL : isL;
-    const y = lateral(b) ? 150 : 34 + rowsB.indexOf(b) * (150 / Math.max(1, rowsB.length));
-    const dx = lateral(b) ? 58 : 28;
-    const c = mk("circle", { id: `ausk-${p.id}`, cx: 80 + (toRight ? dx : -dx), cy: y, r: 11, class: "ausk-zone" });
-    c.addEventListener("click", () => onClick(p.id));
-    svg.append(c);
-    circles.set(p.id, c);
-  }
-  return { svg, circles };
+const VIEW_LABEL = { front: "Przód", back: "Tył" };
+const VIEW_ARIA = { front: "z przodu", back: "z tyłu" };
+const SVG_NS = "http://www.w3.org/2000/svg";
+const svgEl = (tag, attrs = {}, parent = null) => { const e = document.createElementNS(SVG_NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent?.append(e); return e; };
+
+/** Dotknięcie → współrzędne rysunku (viewBox VIEW_W×VIEW_H); rysunek skaluje się proporcjonalnie, więc wystarcza proste przeliczenie. */
+function toDrawing(svg, clientX, clientY) {
+  const r = svg.getBoundingClientRect(); const [bx, by, bw, bh] = drawingBox();
+  return { x: bx + ((clientX - r.left) / r.width) * bw, y: by + ((clientY - r.top) / r.height) * bh };
 }
+
+/**
+ * Osłuchiwanie: sam rysunek anatomii, bez żadnych podpowiedzi. Strefy punktów są niewidoczne i nigdzie nie wymienione.
+ * Dotyk (albo Enter, gdy kursor przesuwany strzałkami) stawia znacznik stetoskopu dokładnie w tym miejscu;
+ * po trafieniu w strefę pokazujemy opis punktu i oznaczamy go jako osłuchany.
+ */
 function renderAuscultation(node, snap, api) {
   const views = node.views || ["front", "back"];
-  const allCircles = new Map();
-  const click = (id) => api.act((e) => e.clickPoint(id));
-  const figs = views.map((v) => {
-    const { svg, circles } = placeholderSvg(node, v, click);
-    circles.forEach((c, id) => allCircles.set(id, c));
-    return h("figure", { class: "ausk-fig", "data-view": v }, h("figcaption", { class: "xs" }, VIEW_LABEL[v] || v), svg);
-  });
+  const points = node.points || [];
+  const tap = (view, x, y) => api.act((e) => e.tapAt(view, x, y));
+  const figs = new Map();
   const log = h("p", { class: "small ix-finding", "aria-live": "polite", "data-testid": "ausk-finding" });
-  const btns = new Map();
-  const lists = views.map((v) => h("div", { class: "stack" }, h("p", { class: "overline" }, VIEW_LABEL[v] || v),
-    (node.points || []).filter((p) => p.view === v).map((p) => {
-      const fnd = h("span", { class: "xs ix-status" });
-      const b = h("button", { class: "ix-btn", "data-testid": `pt-${p.id}`, "aria-pressed": "false", onclick: () => click(p.id) }, h("span", { class: "ix-main" }, h("span", {}, p.label), fnd));
-      btns.set(p.id, { b, fnd, p });
-      return b;
-    })));
+  let current = views[0];
+  const tabs = new Map();
+  const select = (v) => {
+    current = v;
+    for (const [id, f] of figs) f.fig.hidden = id !== v;
+    for (const [id, b] of tabs) { b.setAttribute("aria-selected", id === v ? "true" : "false"); b.tabIndex = id === v ? 0 : -1; }
+  };
+  for (const v of views) {
+    const svg = anatomySvg(v);
+    svg.setAttribute("data-testid", `ausk-svg-${v}`);
+    svg.setAttribute("tabindex", "0");
+    svg.setAttribute("role", "application");
+    svg.setAttribute("aria-label", `Rysunek poglądowy klatki piersiowej, widok ${VIEW_ARIA[v] || v}. Strzałkami przesuwasz stetoskop (Shift: większy krok), Enter przykłada go w tym miejscu.`);
+    const marks = svgEl("g", { class: "ausk-marks" }, svg);
+    const [bx, by, bw, bh] = drawingBox(); const k = bw / 360; // 1 dp = bw/360 jednostek rysunku (kadr 360 dp szerokości)
+    const { g: cursor, inner: cursorInner } = stethoCursor(k);
+    svg.append(cursor);
+    const pos = { x: bx + bw / 2, y: by + bh / 2 };
+    const place = () => cursor.setAttribute("transform", `translate(${pos.x} ${pos.y})`);
+    place();
+    svg.addEventListener("pointerdown", () => { svg.dataset.pointer = "1"; }); // pierścień fokusu tylko dla klawiatury (kursor), nie wokół całego rysunku po dotyku
+    svg.addEventListener("click", (ev) => { const q = toDrawing(svg, ev.clientX, ev.clientY); pos.x = q.x; pos.y = q.y; place(); tap(v, q.x, q.y); });
+    svg.addEventListener("keydown", (ev) => {
+      delete svg.dataset.pointer;
+      const step = (ev.shiftKey ? 30 : 10) * (bw / 400); // krok 10 jednostek viewBox 400 (≈ 9 dp); Shift = potrójny
+      const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[ev.key];
+      if (d) { ev.preventDefault(); pos.x = Math.min(bx + bw, Math.max(bx, pos.x + d[0])); pos.y = Math.min(by + bh, Math.max(by, pos.y + d[1])); place(); return; }
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); tap(v, pos.x, pos.y); }
+    });
+    const fig = h("figure", { class: "ausk-fig", "data-view": v, id: `ausk-panel-${v}`, role: "tabpanel", "aria-label": VIEW_LABEL[v] || v }, svg);
+    figs.set(v, { fig, svg, marks });
+  }
+  const tabBar = h("div", { class: "ausk-tabs", role: "tablist", "aria-label": "Widok rysunku" }, views.map((v) => {
+    const b = h("button", { class: "ix-seg", role: "tab", "data-testid": `ausk-tab-${v}`, "aria-controls": `ausk-panel-${v}`, "aria-selected": "false", onclick: () => select(v) }, VIEW_LABEL[v] || v);
+    tabs.set(v, b);
+    return b;
+  }));
+  tabBar.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const i = (views.indexOf(current) + (e.key === "ArrowRight" ? 1 : -1) + views.length) % views.length;
+    select(views[i]); tabs.get(views[i]).focus();
+  });
+  const heard = h("div", { class: "ausk-heard", "data-testid": "ausk-heard", hidden: true });
   const el = h("div", { class: "ix", "data-ix": "auscultation" },
     questionBlock(node),
-    h("div", { class: "ausk-figs" }, figs),
-    h("p", { class: "xs muted", "data-testid": "ausk-placeholder" }, "Grafika zastępcza — docelowy rysunek przygotuje Projektant. Dotknij miejsca na rysunku albo wybierz je z listy."),
-    log,
-    h("div", { class: "ix-list", role: "group", "aria-labelledby": "q" }, lists),
+    h("p", { class: "small" }, "Dotknij rysunku w miejscu, w którym przykładasz stetoskop."),
+    tabBar,
+    h("div", { class: "ausk-figs" }, [...figs.values()].map((f) => f.fig)),
+    h("p", { class: "xs muted", "data-testid": "ausk-placeholder" }, "Rysunek poglądowy · wersja robocza"),
+    log, heard,
     finishBtn(node.finish?.label || "Zakończ osłuchiwanie", () => api.finish()));
-  let lastLen = 0;
+  select(current);
+  let lastTaps = -1;
   function refresh(s) {
-    const clicked = s.interactive?.work?.clicked || [];
-    for (const [id, x] of btns) {
-      const on = clicked.includes(id);
-      x.b.setAttribute("aria-pressed", on ? "true" : "false");
-      x.fnd.textContent = on ? findingOf(x.p, s.variant) : "";
-      allCircles.get(id)?.classList.toggle("on", on);
+    const work = s.interactive?.work || {};
+    const taps = work.taps || [];
+    if (taps.length !== lastTaps) {
+      for (const [v, f] of figs) f.marks.replaceChildren(...taps.filter((t) => t.view === v).map((t) => stethoMark(t.x, t.y, Boolean(t.id), drawingBox()[2] / 360, t !== taps[taps.length - 1])));
+      const last = taps[taps.length - 1];
+      if (last && taps.length > lastTaps && lastTaps >= 0) {
+        const p = last.id ? points.find((q) => q.id === last.id) : null;
+        log.textContent = p ? `${p.label}: ${findingOf(p, s.variant)}` : "Przyłożono stetoskop w tym miejscu.";
+      }
+      lastTaps = taps.length;
     }
-    if (clicked.length > lastLen) {
-      const p = (node.points || []).find((q) => q.id === clicked[clicked.length - 1]);
-      if (p) log.textContent = `${p.label}: ${findingOf(p, s.variant)}`; // pole audio: pliki jeszcze nie istnieją — nic nie odtwarzamy
-    }
-    lastLen = clicked.length;
+    const ids = work.clicked || [];
+    heard.hidden = ids.length === 0;
+    heard.replaceChildren(...(ids.length ? [h("p", { class: "overline" }, "Osłuchane:"),
+      h("ul", { class: "small ix-heard-list" }, ids.map((id) => points.find((q) => q.id === id)).filter(Boolean).map((p) =>
+        h("li", { "data-testid": `heard-${p.id}` }, h("b", {}, `${p.label}: `), findingOf(p, s.variant))))] : []));
   }
   refresh(snap);
   return { el, refresh };
+}
+
+/** Znak kategorii mapy: kształt + ikona + kolor (WCAG 1.4.1). Rysowany w dp (r ≈ 12), skalowany do rysunku. */
+function mapGlyph(parent, state, x, y, k, withTitle = null) {
+  const g = svgEl("g", { class: `ausk-map-pt ${state}`, transform: `translate(${x} ${y}) scale(${k})` }, parent);
+  if (withTitle) { const t = svgEl("title", {}, g); t.textContent = withTitle; }
+  if (state === "heard") { svgEl("circle", { r: 13 }, g); svgEl("path", { d: "M-6 1 L-2 5.5 L6.5 -5", class: "ic" }, g); }
+  else if (state === "missed") { svgEl("rect", { x: -12, y: -12, width: 24, height: 24, rx: 3 }, g); svgEl("path", { d: "M0 -6 V2 M0 6.2 V6.3", class: "ic" }, g); }
+  else svgEl("circle", { r: 12 }, g);
+  return g;
+}
+const STATE_TXT = { heard: "osłuchane", missed: "pominięte (wymagane)", optional: "pominięte (nieobowiązkowe)" };
+/** Mapa punktów w omówieniu (dopiero po zakończeniu kroku): osłuchane, pominięte wymagane, pominięte nieobowiązkowe, przyłożenia poza strefami. */
+function auscultationMap(node, d) {
+  const heardIds = new Set(d.heardIds || []);
+  const taps = d.taps || [];
+  const views = node.views || ["front", "back"];
+  const k = drawingBox()[2] / 360;
+  const figs = views.map((v) => {
+    const svg = anatomySvg(v);
+    svg.setAttribute("data-testid", `ausk-map-${v}`);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `Mapa punktów osłuchiwania, widok ${VIEW_ARIA[v] || v}`);
+    for (const p of (node.points || []).filter((q) => q.view === v)) {
+      const z = zoneOf(p);
+      if (!z) continue;
+      const state = heardIds.has(p.id) ? "heard" : p.required ? "missed" : "optional";
+      const g = mapGlyph(svg, state, z.cx, z.cy, k, `${p.label} — ${STATE_TXT[state]}`);
+      g.setAttribute("data-testid", `map-${p.id}`); g.setAttribute("data-state", state);
+    }
+    for (const t of taps.filter((q) => q.view === v && !q.id)) {
+      const x = svgEl("g", { class: "ausk-map-extra", "data-testid": "map-extra", transform: `translate(${t.x} ${t.y}) scale(${k})` }, svg);
+      svgEl("path", { d: "M-6 -6 L6 6 M6 -6 L-6 6" }, x);
+    }
+    return h("figure", { class: "ausk-map-fig" }, h("figcaption", { class: "xs" }, VIEW_LABEL[v] || v), svg);
+  });
+  const extra = taps.filter((t) => !t.id).length;
+  const sw = (state) => { const s = svgEl("svg", { viewBox: "-16 -16 32 32", class: "ausk-legend-ic", "aria-hidden": "true", focusable: "false" }); if (state === "extra") svgEl("path", { d: "M-6 -6 L6 6 M6 -6 L-6 6", class: "ausk-map-extra-ic" }, s); else mapGlyph(s, state, 0, 0, 1); return s; };
+  const li = (state, txt) => h("li", { "data-legend": state }, sw(state), h("span", {}, txt));
+  return h("div", { class: "ausk-map", "data-testid": "ausk-map" },
+    h("p", { class: "small" }, h("b", {}, "Mapa punktów osłuchiwania")),
+    h("div", { class: "ausk-map-figs" }, figs),
+    h("ul", { class: "ausk-legend xs", "data-testid": "ausk-map-legend" },
+      li("heard", "osłuchane (✓)"), li("missed", "pominięte wymagane (!)"), li("optional", "pominięte nieobowiązkowe"),
+      li("extra", `dodatkowe przyłożenia poza punktami (${extra}) — bez konsekwencji punktowych`)));
 }
 
 /* ---------------- oxygenTherapy ---------------- */
@@ -191,33 +282,98 @@ function radioGroup({ label, items, testid, onPick, cols = 1 }) {
   const set = (id) => btns.forEach((b, i) => { const on = b.dataset.value === String(id); b.setAttribute("aria-checked", on ? "true" : "false"); b.tabIndex = on || (id == null && i === 0) ? 0 : -1; });
   return { el: g, set };
 }
+/** Polska odmiana „litr/litry/litrów na minutę” do aria-valuetext pokrętła (bez żadnych pasm ani ocen). */
+function litersText(v) {
+  const n = Number(v);
+  const w = n === 1 ? "litr" : Number.isInteger(n) && n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? "litry" : "litrów";
+  return `${String(n).replace(".", ",")} ${w} na minutę`;
+}
+/**
+ * Pokrętło przepływu (spec. Projektanta v2): tarcza o N równych pozycjach (0 u góry, zgodnie z ruchem wskazówek),
+ * odstęp co INDEKS (360°/N), nie co wartość; przyciski − (po lewej) i + (po prawej) 48 dp; role="slider" (aria-valuenow = indeks).
+ * Wartości wyłącznie z karty. Bez stref kolorystycznych i oznaczeń zakresów. Segment tarczy jest dodatkowym celem dotyku.
+ */
+function flowDial({ vals, unit, onPick }) {
+  const N = vals.length, step = 360 / N;
+  const pol = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [100 + r * Math.cos(a), 100 + r * Math.sin(a)]; };
+  const svg = svgEl("svg", { viewBox: "0 0 200 200", class: "ix-dial-svg", focusable: "false", "aria-hidden": "true" });
+  svgEl("circle", { cx: 100, cy: 100, r: 96, class: "ix-dial-disc" }, svg);
+  const wedges = [];
+  vals.forEach((v, i) => {
+    const a0 = i * step - step / 2, a1 = i * step + step / 2;
+    const [x0, y0] = pol(a0, 96), [x1, y1] = pol(a1, 96), [x2, y2] = pol(a1, 52), [x3, y3] = pol(a0, 52);
+    const w = svgEl("path", { d: `M${x0} ${y0} A96 96 0 0 1 ${x1} ${y1} L${x2} ${y2} A52 52 0 0 0 ${x3} ${y3} Z`, class: `ix-dial-seg${i === 0 ? " zero" : ""}`, "data-testid": `flow-${v}`, "data-value": String(v) }, svg);
+    w.addEventListener("click", () => onPick(v));
+    wedges.push(w);
+    const [tx, ty] = pol(i * step, 74);
+    const t = svgEl("text", { x: tx, y: ty + 5, "text-anchor": "middle", class: "ix-dial-num" }, svg); t.textContent = String(v);
+  });
+  for (let i = 0; i < N; i++) { const a = i * step - step / 2; const [x0, y0] = pol(a, 96), [x1, y1] = pol(a, 52); svgEl("path", { d: `M${x0} ${y0} L${x1} ${y1}`, class: "ix-dial-tick" }, svg); }
+  const knob = svgEl("g", { class: "ix-dial-knob" }, svg);
+  svgEl("circle", { cx: 100, cy: 100, r: 44, class: "ix-dial-knob-body" }, knob);
+  svgEl("circle", { cx: 100, cy: 66, r: 5.5, class: "ix-dial-dot" }, knob);
+  const u = svgEl("text", { x: 100, y: 105, "text-anchor": "middle", class: "ix-dial-unit", transform: "rotate(0)" }, svg); u.textContent = "O₂";
+  const knobBase = { cls: knob };
+  const value = h("p", { class: "ix-flow-val", "aria-live": "polite", "data-testid": "flow-value" });
+  const bar = (sign, label, testid, dir) => h("button", { class: "ix-dial-btn", type: "button", "aria-label": label, "data-testid": testid, onclick: () => cur != null && vals[cur + dir] != null && onPick(vals[cur + dir]) }, sign);
+  let cur = null;
+  const minus = bar("−", "Zmniejsz przepływ", "flow-minus", -1), plus = bar("+", "Zwiększ przepływ", "flow-plus", 1);
+  const dial = h("div", { class: "ix-dial-wrap", role: "slider", tabindex: "0", "data-testid": "flow-dial", "aria-label": `Przepływ tlenu, ${unit}`, "aria-valuemin": "0", "aria-valuemax": String(N - 1), "aria-valuenow": "0", "aria-valuetext": "nie ustawiono", "aria-disabled": "true" }, svg);
+  dial.addEventListener("keydown", (e) => {
+    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    const jump = e.key === "Home" ? 0 : e.key === "End" ? N - 1 : null;
+    if (cur == null || (d == null && jump == null)) return;
+    e.preventDefault();
+    const nx = jump != null ? jump : cur + d;
+    if (vals[nx] != null) onPick(vals[nx]);
+  });
+  const el = h("div", { class: "ix-dial", "data-testid": "flow-control" }, value, h("div", { class: "ix-dial-row" }, minus, dial, plus));
+  function set(flow, enabled) {
+    cur = flow == null ? null : vals.indexOf(Number(flow));
+    if (cur < 0) cur = null;
+    const on = enabled && cur != null;
+    dial.setAttribute("aria-disabled", enabled ? "false" : "true");
+    dial.tabIndex = enabled ? 0 : -1;
+    dial.dataset.disabled = enabled ? "0" : "1";
+    knobBase.cls.style.transform = `rotate(${(cur ?? 0) * step}deg)`;
+    dial.setAttribute("aria-valuenow", String(cur ?? 0));
+    dial.setAttribute("aria-valuetext", cur == null ? "nie ustawiono" : litersText(vals[cur]));
+    wedges.forEach((w, i) => w.setAttribute("aria-hidden", "true"));
+    minus.disabled = !on || cur <= 0; plus.disabled = !on || cur >= N - 1;
+    value.textContent = cur == null ? (enabled ? "—" : "Najpierw wybierz sposób podania") : `${String(vals[cur]).replace(".", ",")} ${unit}`;
+    value.dataset.flow = cur == null ? "" : String(vals[cur]);
+  }
+  return { el, set };
+}
 function renderOxygen(node, snap, api) {
   const unit = unitOf(node);
-  const devices = radioGroup({ label: "Sposób podania tlenu", testid: "dev", items: node.devices.map((d) => ({ id: d.id, label: d.label })), onPick: (id) => api.act((e) => e.setDevice(id)) });
+  const devList = node.devices.map((d) => ({ id: d.id, label: d.label }));
+  const ordered = node.deviceOrder?.mode === "randomPerAttempt" ? seededOrder(devList, `dev:${snap.startedAt ?? ""}`) : devList; // losowana raz na podejście (stała w jego trakcie)
+  // Wybór sposobu podania ustawia pokrętło na pozycji startowej (0, a gdyby karta jej nie miała — pierwsza wartość).
+  const startOf = (dev) => { const v = flowValues(node, dev); return v.includes(0) ? 0 : v[0]; };
+  const devices = radioGroup({ label: "Sposób podania tlenu", testid: "dev", items: ordered, onPick: (id) => api.act((e) => { e.setDevice(id); const w = e.getSnapshot().interactive?.work; if (w?.flow == null) e.setFlow(startOf(node.devices.find((d) => d.id === id))); }) });
   const flowBox = h("div", {});
-  const value = h("p", { class: "ix-flow-val", "aria-live": "polite", "data-testid": "flow-value" });
-  const gas = h("p", { class: "xs muted", "data-testid": "driving-gas" });
+  const neb = h("p", { class: "xs muted", hidden: true, "data-testid": "neb-note" }, "Lek wybierzesz w kroku 3.");
   const confirm = finishBtn(node.confirm?.label || "Zatwierdź ustawienie", () => api.finish(), "confirm-oxygen");
-  let flowGroup = null, flowFor = undefined;
+  let dial = null, flowFor = undefined;
   const el = h("div", { class: "ix", "data-ix": "oxygenTherapy" },
     questionBlock(node),
-    h("p", { class: "overline" }, "Sposób podania"), devices.el, gas,
-    h("p", { class: "overline", id: "flow-label" }, `Przepływ na reduktorze (${unit})`), value, flowBox,
+    h("p", { class: "overline" }, "Sposób podania"), devices.el,
+    h("p", { class: "overline", id: "flow-label" }, `Przepływ na reduktorze (${unit})`), flowBox, neb,
     h("p", { class: "xs muted" }, node.confirm?.readjust ? "Ustawienie możesz zmieniać do zatwierdzenia." : ""),
     confirm);
   function refresh(s) {
     const w = s.interactive?.work || {};
     devices.set(w.device);
     const dev = node.devices.find((d) => d.id === w.device) || null;
-    if (flowFor !== (dev?.id ?? null)) {
+    if (flowFor !== (dev?.id ?? null) || !dial) {
       flowFor = dev?.id ?? null;
-      const vals = flowValues(node, dev); // wartości z pokrętła — wyłącznie z pliku scenariusza
-      flowGroup = radioGroup({ label: `Przepływ tlenu, ${unit}`, testid: "flow", cols: 4, items: vals.map((v) => ({ id: v, label: String(v) })), onPick: (v) => api.act((e) => e.setFlow(v)) });
-      flowBox.replaceChildren(flowGroup.el);
+      const vals = flowValues(node, dev); // wartości pokrętła — wyłącznie z pliku scenariusza
+      dial = flowDial({ vals, unit, onPick: (v) => api.act((e) => e.setFlow(v)) });
+      flowBox.replaceChildren(dial.el);
     }
-    flowGroup.set(w.flow);
-    value.textContent = w.flow == null ? "Przepływ: nie ustawiono" : `Przepływ: ${w.flow} ${unit}`;
-    gas.textContent = dev?.drivingGas?.length ? `Gaz napędowy: ${dev.drivingGas.map((g) => g.label).join(" / ")}` : "";
+    dial.set(w.flow, Boolean(w.device));
+    neb.hidden = !(dev && /nebuliz/i.test(`${dev.id} ${dev.label}`));
     confirm.disabled = !w.device || w.flow == null;
   }
   refresh(snap);
@@ -234,7 +390,10 @@ function renderDrugs(node, snap, api) {
   const max = node.selection?.maxItems || null;
   const counter = h("p", { class: "small", "data-testid": "drug-counter", "aria-live": "polite" });
   const filter = h("input", { class: "ix-filter", type: "search", placeholder: "Szukaj leku w torbie…", "aria-label": "Szukaj leku w torbie", "data-testid": "drug-filter" });
-  const btns = (node.items || []).map((it) => ({ it, b: h("button", { class: "ix-btn", "data-testid": `drug-${it.id}`, "aria-pressed": "false", onclick: () => api.act((e) => e.pickDrug(it.id)) }, it.label) }));
+  // Etykieta = tylko substancja i postać (pole label z JSON). Stężenie pokazujemy WYŁĄCZNIE gdy concentrationConfirmed: true;
+  // niepotwierdzone stężenie jest ukryte na liście, a w panelu wybranego leku — neutralne „stężenie do potwierdzenia”.
+  const concText = (it) => (it.concentrationConfirmed === true && it.concentration ? `Stężenie: ${it.concentration}` : null);
+  const btns = (node.items || []).map((it) => ({ it, b: h("button", { class: "ix-btn", "data-testid": `drug-${it.id}`, "aria-pressed": "false", onclick: () => api.act((e) => e.pickDrug(it.id)) }, h("span", {}, it.label), concText(it) ? h("span", { class: "xs ix-conc", "data-testid": `conc-${it.id}` }, concText(it)) : null) }));
   filter.addEventListener("input", () => { const q = filter.value.trim().toLowerCase(); btns.forEach(({ it, b }) => { b.hidden = q && !it.label.toLowerCase().includes(q); }); });
   const given = h("div", { class: "stack", "data-testid": "drug-given" });
   const finish = finishBtn(node.finish?.label || "Zakończ podawanie leków", () => api.finish());
@@ -260,14 +419,17 @@ function renderDrugs(node, snap, api) {
       sig = nsig;
       given.replaceChildren(...(drugs.length ? drugs.map((d) => {
         const it = node.items.find((i) => i.id === d.itemId);
-        if (!needsDose(it)) return h("p", { class: "small" }, icon("check"), ` ${it.label}`);
+        const conc = concText(it) || (it.neutral ? null : "Stężenie: do potwierdzenia");
+        if (!needsDose(it)) return h("div", { class: "ix-dose", "data-testid": `given-${it.id}` }, h("p", { class: "small" }, icon("check"), ` ${it.label}`), conc ? h("p", { class: "xs muted", "data-testid": `given-conc-${it.id}` }, conc) : null,
+          it.doseStepPending ? h("p", { class: "xs muted", "data-testid": `dose-pending-${it.id}` }, "Dawka i schemat tego leku nie są jeszcze ustalone — bez podkroku dawki.") : null);
         const chosen = it.doseStep.options.find((o) => o.id === d.doseId);
         return h("div", { class: "ix-dose", "data-testid": `dose-${it.id}` },
           h("p", { class: "small" }, h("b", {}, it.label)),
+          conc ? h("p", { class: "xs muted", "data-testid": `given-conc-${it.id}` }, conc) : null,
           chosen ? h("p", { class: "small" }, icon("check"), ` ${chosen.label}`)
             : [h("p", { class: "small", id: `dq-${it.id}` }, it.doseStep.question || "Dawka i droga podania"),
               h("div", { class: "ix-list", role: "group", "aria-labelledby": `dq-${it.id}` },
-                seededOrder(it.doseStep.options, it.id).map((o) => h("button", { class: "ix-btn", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, o.label)))]);
+                seededOrder(it.doseStep.options, `${it.id}:${s.startedAt ?? ""}`).map((o) => h("button", { class: "ix-btn", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, o.label)))]);
       }) : [h("p", { class: "xs muted" }, "Nie wybrano jeszcze żadnego leku.")]));
     }
     const pending = drugs.some((d) => needsDose(node.items.find((i) => i.id === d.itemId)) && !d.doseId);
@@ -337,8 +499,10 @@ export function interactiveDebrief(s, node, sc) {
     errs.length ? h("div", { class: "bad-box", "data-testid": "errors-list" },
       h("p", { class: "small box-title" }, `Błędy w kroku (${errs.length})`),
       h("ul", { class: "small" }, errs.map((e) => h("li", {}, h("b", {}, e.severity === "krytyczny" ? "Błąd krytyczny: " : "Błąd niekrytyczny: "), e.label, e.explanation ? ` — ${e.explanation}` : "")))) : null,
+    d.given?.length ? h("p", { class: "small", "data-testid": "given-report" }, h("b", {}, "Podane leki: "), d.given.map((g) => `${g.label}${g.dose ? ` — ${g.dose}` : ""}${g.doseNote ? ` (${g.doseNote})` : ""}`).join("; ")) : null,
     d.lost?.length ? h("p", { class: "small", "data-testid": "lost-measurements" }, h("b", {}, "Pomiary przerwane (bez wyniku): "), d.lost.join("; ")) : null,
     d.results?.length ? h("ul", { class: "small" }, d.results.map((r) => h("li", {}, h("b", {}, `${r.label}: `), r.result))) : null,
+    node?.type === "auscultation" ? auscultationMap(node, d) : null,
     d.findings?.length ? h("details", { class: "rv-details" }, h("summary", {}, `Osłuchane miejsca (${d.findings.length})`), h("ul", { class: "small" }, d.findings.map((f) => h("li", {}, h("b", {}, `${f.label}: `), f.finding)))) : null,
     d.answers?.length ? h("details", { class: "rv-details" }, h("summary", {}, `Odpowiedzi (${d.answers.length})`), h("ul", { class: "small" }, d.answers.map((a) => h("li", {}, h("b", {}, `${a.label} `), a.answer)))) : null,
     d.band?.explanation ? h("p", { class: "small" }, h("b", {}, "Przepływ: "), d.band.explanation) : null,

@@ -5,8 +5,16 @@
   "status": "testowy",
   "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
   "category": "als",
-  "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
-  "team": null,
+  "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
+  "playerRoleProposal": true,
+  "playerRoleOpenPoints": [
+    "P09-44"
+  ],
+  "team": "zespół podstawowy (P)",
+  "teamProposal": true,
+  "teamOpenPoints": [
+    "P09-44"
+  ],
   "area": "Choroby układu oddechowego",
   "level": "Średniozaawansowany",
   "estimatedMinutes": 12,
@@ -67,7 +75,11 @@
     "P09-36",
     "P09-37",
     "P09-39",
-    "P09-40"
+    "P09-40",
+    "P09-41",
+    "P09-42",
+    "P09-43",
+    "P09-44"
   ],
   "guidelinesBasis": "GOLD 2027/2025 (zaostrzenia), BTS 2017 (tlen), NICE NG115, ERC 2025 ALS; pomocniczo PTMR, Austin 2010",
   "paramSchema": [
@@ -98,11 +110,14 @@
       "id": "etco2",
       "label": "EtCO₂ (kapnometria)",
       "unit": "mmHg"
-    },
+    }
+  ],
+  "assessmentSchema": [
     {
       "id": "avpu",
       "label": "Przytomność (AVPU)",
-      "unit": ""
+      "unit": "",
+      "note": "Wynik oceny pacjenta w kroku oceny (krok-1, krok-3r) i w opisie stanu; nie jest parametrem monitora (Projektant, UX, 2026-12-06, 02:57–02:59)."
     }
   ],
   "deteriorationLadder": {
@@ -217,13 +232,77 @@
       "P09-2"
     ],
     "afterArrest": "Po NZK scenariusz idzie do końca (ścieżka ALS: nzk-1…nzk-3, oceniana osobno) i pozostaje niezaliczony.",
-    "decisionBy": "Paweł Janowicz (2026-12-06): pogorszenie aż do NZK; ścieżka ALS oceniana; liczby przejść – propozycja do zatwierdzenia (P09-21)."
+    "decisionBy": "Paweł Janowicz (2026-12-06): pogorszenie aż do NZK; ścieżka ALS oceniana; liczby przejść – propozycja do zatwierdzenia (P09-21).",
+    "engineRule": {
+      "proposal": true,
+      "openPoints": [
+        "P09-21"
+      ],
+      "oneShiftPerStep": true,
+      "shiftBy": "najgorszy błąd w danym kroku (krytyczny −2, niekrytyczny lub timeout −1); nie sumuje się kilku błędów z tego samego kroku",
+      "delayCountedAt": "zamknięcie kroku (timeout albo koniec czasu) – jedno przesunięcie, nie przy każdym takcie `deterioration.everySec`",
+      "nzkMidStep": "NZK w trakcie kroku tylko przy błędzie krytycznym, jeśli po przesunięciu etap osiąga 3. Zwłoka i błędy niekrytyczne nie powodują NZK w trakcie kroku.",
+      "note": "Zasada obowiązująca w tej karcie jako propozycja dla silnika, do zatwierdzenia przez Pawła (P09-21). Wagi przejść (krytyczny −2, niekrytyczny −1, timeout −1) bez zmian."
+    }
   },
   "courseVariants": {
     "A": "poprawa ujawniona w ponownej ocenie (krok-3r/3s) → krok-4",
     "B": "brak poprawy ujawniony w ponownej ocenie → krok-4b",
-    "selection": "wariant ujawniany wynikiem ponownej oceny; przypisanie przed ujawnieniem do Defibrylatora (P09-28, P09-34)",
-    "proposal": true
+    "selection": "wariant ujawniany wynikiem ponownej oceny",
+    "assignmentProposal": "losowanie raz na start podejścia (A albo B z jednakowym prawdopodobieństwem); wynik ukryty do krok-3r/3s",
+    "assignmentMode": "randomAtStart",
+    "proposal": true,
+    "openPoints": [
+      "P09-28",
+      "P09-34"
+    ]
+  },
+  "engineRules": {
+    "proposal": true,
+    "openPoints": [
+      "P09-21",
+      "P09-3",
+      "P09-43",
+      "P09-26"
+    ],
+    "deteriorationLadder": {
+      "oneShiftPerStep": true,
+      "shiftByWorstErrorInStep": true,
+      "delayCountedAtStepClose": true,
+      "nzkMidStepOnlyOnCritical": true,
+      "weightsUnchanged": {
+        "bladKrytyczny": -2,
+        "bladNiekrytyczny": -1,
+        "timeout": -1
+      },
+      "openPoints": [
+        "P09-21"
+      ]
+    },
+    "stepOmission": {
+      "oneErrorPerOmittedStep": true,
+      "severity": "najsurowszy brak w tym kroku",
+      "openPoints": [
+        "P09-3"
+      ]
+    },
+    "paramsAfterMerge": {
+      "mode": "bestFavorableTrend",
+      "noSelectionUses": "nodes.krok-3.noSelection",
+      "openPoints": [
+        "P09-43"
+      ]
+    },
+    "monitorDelayAfterOxygenSec": {
+      "value": 20,
+      "proposal": true,
+      "didacticChoice": true,
+      "openPoints": [
+        "P09-26"
+      ]
+    },
+    "nebulizerTimeLimitSec": null,
+    "nebulizerTimeLimitNote": "Limitu 360 s / 6 min nie ma: P09-40 zamknięty (6 l/min, nie 6 minut)."
   },
   "interactiveNodeTypes": {
     "checklist": [
@@ -254,6 +333,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 60,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4",
         "P09-33"
@@ -597,6 +678,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 60,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4",
         "P09-17"
@@ -641,7 +724,7 @@
         "criticalValueSource": "propozycja; nieustalone przez recenzenta"
       },
       "monitorHidden": true,
-      "monitorHiddenNote": "Wartości w `params` to stan rzeczywisty pacjentki; na monitorze są ukryte do czasu pomiaru (action.reveals). Pomiary biegną równolegle, zegar kroku idzie cały czas.",
+      "monitorHiddenNote": "Wartości liczbowe w `params` (SpO₂, oddech, tętno, ciśnienie, EtCO₂) to stan rzeczywisty; na monitorze są ukryte do czasu pomiaru (action.reveals). AVPU jest wynikiem oceny przytomności (czynność a-avpu), nie parametrem monitora (Projektant, UX, 2026-12-06, 02:57–02:59). Pomiary biegną równolegle, zegar kroku idzie cały czas.",
       "params": {
         "spo2": {
           "value": "84",
@@ -761,7 +844,8 @@
           "delaySec": 3,
           "required": false,
           "group": "przytomnosc",
-          "delayProposal": true
+          "delayProposal": true,
+          "notMonitorParam": true
         },
         {
           "id": "a-ekg",
@@ -800,14 +884,22 @@
       },
       "next": "krok-1b",
       "scoring": {
-        "rule": "Dla każdej grupy `required: true`, w której do końca kroku nie ukończono żadnego pomiaru (pomiar w toku w chwili końca czasu przepada – P09-17(a)), naliczany jest błąd. Grupa z `missingCritical: true` daje błąd KRYTYCZNY, pozostałe – NIEKRYTYCZNY. Czynności nieobowiązkowe (`required: false`) nie są oceniane; ich wykonanie przed czynnościami wymaganymi opóźnia je, a ukryte parametry pogarszają się w tle (backgroundDrift).",
+        "rule": "Pominięcie całego kroku = jeden błąd o wadze najsurowszego braku (tu: krytyczny, bo grupa SpO₂ ma `missingCritical: true`), a nie osobny błąd za każdą grupę (propozycja, P09-3). Pomiar w toku w chwili końca czasu przepada (P09-17(a)). Czynności nieobowiązkowe (`required: false`) nie są oceniane; ich wykonanie przed czynnościami wymaganymi opóźnia je, a ukryte parametry pogarszają się w tle (backgroundDrift).",
         "proposal": true,
         "openPoints": [
           "P09-3",
           "P09-17",
           "P09-19"
         ],
-        "interimNote": "Zasada „jeden błąd na grupę” jest ustaleniem tymczasowym (Paweł). Przy regule „najwyżej 1 błąd niekrytyczny” pominięcie dwóch grup wymaganych (np. oddech i ciśnienie) = niezaliczony."
+        "stepOmission": {
+          "oneError": true,
+          "severity": "najsurowszy brak w kroku",
+          "proposal": true,
+          "openPoints": [
+            "P09-3"
+          ]
+        },
+        "interimNote": "Zasada „jeden błąd za pominięty krok, nie za każdą grupę” jest propozycją dla silnika (P09-3), do zatwierdzenia przez Pawła."
       },
       "backgroundDrift": {
         "startsAfterSec": 30,
@@ -953,6 +1045,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 45,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4",
         "P09-15"
@@ -1416,11 +1510,13 @@
       "type": "oxygenTherapy",
       "stepTitle": "Krok 2 · Tlenoterapia",
       "situation": "Wyniki: SpO₂ 84% na powietrzu, 28 oddechów/min, tętno 112/min, ciśnienie 150/90 mmHg, przytomna, mówi pojedynczymi słowami. Nad płucami rozsiane świsty wydechowe i wydłużony wydech. Obok leży butla z tlenem z reduktorem. [liczby: PROPOZYCJA, P09-2]",
-      "description": "Wybierz sposób podania tlenu, a następnie ustaw przepływ na reduktorze (suwak l/min). Zatwierdź ustawienie; saturację widzisz na monitorze.",
+      "description": "Wybierz sposób podania tlenu, a następnie ustaw przepływ na pokrętle reduktora (wartości: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min). Zatwierdź ustawienie; saturację widzisz na monitorze.",
       "question": "Jak prowadzisz tlenoterapię? Wybierz sposób podania i ustaw przepływ.",
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 30,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4"
       ],
@@ -1873,11 +1969,11 @@
           "linkedDrugs": [
             "salbutamol (Ventolin, Lp. 42, roztwór do nebulizacji)"
           ],
-          "usage": "W tym zespole nebulizacja jest tylko na tlenie (decyzja recenzenta, 2026-12-06). Poprawna tlenoterapia w tym kroku to także nebulizacja napędzana tlenem 6, 7 lub 9 l/min z salbutamolem (Ventolin) i 2–3 ml jałowego 0,9% NaCl – obok wąsów donosowych. Lek i dawkę wybierasz w kroku 3. Po zakończeniu nebulizacji wraca się do wąsów donosowych, cel SpO₂ 88–92%.",
+          "usage": "W tym zespole nebulizacja jest tylko na tlenie (decyzja recenzenta, 2026-12-06). Poprawna tlenoterapia w tym kroku to także nebulizacja napędzana tlenem 6–9 l/min (na pokrętle: 6, 7 i 9) z salbutamolem (Ventolin) i 2–3 ml jałowego 0,9% NaCl – obok wąsów donosowych. Lek i dawkę wybierasz w kroku 3. Po zakończeniu nebulizacji wraca się do wąsów donosowych, cel SpO₂ 88–92%.",
           "deviceGrade": "poprawna",
           "didacticChoice": true,
-          "deviceExplanation": "Nebulizacja napędzana tlenem z salbutamolem (Ventolin 2,5–5 mg) i 2–3 ml jałowego 0,9% NaCl jest w tym scenariuszu poprawnym sposobem tlenoterapii, obok wąsów donosowych (decyzja recenzenta, 2026-12-06). W karetce nie ma nebulizatora napędzanego powietrzem – tylko tlen, poprawny przepływ 6, 7 lub 9 l/min (decyzja recenzenta, 2026-12-06, 02:44; P09-25b zamknięty). Nebulizacja na tlenie w POChP niesie ryzyko hiperkapnii: należy monitorować SpO₂, nie przedłużać (BTS, praktyka dobra dla ambulansów: do 6 min – do potwierdzenia, P09-40), a potem wrócić do wąsów z celem 88–92%. Objętość rozcieńczenia: 2–3 ml 0,9% NaCl (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:40; P09-39 zamknięty). ChPL Ventolin, pkt 4.2, stanowi, że standardowo stosuje się bez rozcieńczania, a rozcieńczenie jałowym 0,9% chlorkiem sodu dopuszcza, gdy czas podania ma przekroczyć 10 minut — objętości w ChPL nie ma.",
-          "deviceSource": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44): nebulizacja tylko na tlenie, przepływ 6, 7 lub 9 l/min, opcja poprawna obok wąsów, z NaCl i Ventolinem; decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:40): 2–3 ml 0,9% NaCl do Ventolinu; ChPL Ventolin, roztwór do nebulizacji, pkt 4.2 (2,5–5 mg; standardowo bez rozcieńczania, rozcieńczenie 0,9% NaCl gdy czas podania > 10 min, bez podanej objętości; odczyt: leksykon.com.pl, 2026-12-06; nie z Rejestru Produktów Leczniczych); BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), praktyka dobra „Driving gas for nebulised treatment in ambulances” (sekcja 10.4: tlen jako gaz napędowy do 6 min przy znanej POChP); GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114 (nebulizacja tlenem zwiększa ryzyko wzrostu PaCO₂)",
+          "deviceExplanation": "Nebulizacja napędzana tlenem z salbutamolem (Ventolin 2,5–5 mg) i 2–3 ml jałowego 0,9% NaCl jest w tym scenariuszu poprawnym sposobem tlenoterapii, obok wąsów donosowych (decyzja recenzenta, 2026-12-06). W karetce nie ma nebulizatora napędzanego powietrzem – tylko tlen, poprawny przepływ 6–9 l/min (na pokrętle: 6, 7 i 9) (decyzja recenzenta, 2026-12-06, 02:44; P09-25b zamknięty). Nebulizacja na tlenie w POChP niesie ryzyko hiperkapnii: należy monitorować SpO₂, a po zakończeniu wrócić do wąsów z celem 88–92%. W tej karcie nie obowiązuje limit 6 minut z BTS jako reguła: „limit 6 l” oznacza przepływ 6 l/min przy POChP, a nie czas (decyzja recenzenta, 2026-12-06, 02:57–02:59; P09-40 zamknięty). Objętość rozcieńczenia: 2–3 ml 0,9% NaCl (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:40; P09-39 zamknięty). ChPL Ventolin, pkt 4.2, stanowi, że standardowo stosuje się bez rozcieńczania, a rozcieńczenie jałowym 0,9% chlorkiem sodu dopuszcza, gdy czas podania ma przekroczyć 10 minut — objętości w ChPL nie ma.",
+          "deviceSource": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44): nebulizacja tylko na tlenie, przepływ 6–9 l/min (na pokrętle: 6, 7 i 9), opcja poprawna obok wąsów, z NaCl i Ventolinem; decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:40): 2–3 ml 0,9% NaCl do Ventolinu; ChPL Ventolin, roztwór do nebulizacji, pkt 4.2 (2,5–5 mg; standardowo bez rozcieńczania, rozcieńczenie 0,9% NaCl gdy czas podania > 10 min, bez podanej objętości; odczyt: leksykon.com.pl, 2026-12-06; nie z Rejestru Produktów Leczniczych); BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), praktyka dobra „Driving gas for nebulised treatment in ambulances” (sekcja 10.4; wzmianka źródłowa o 6 min – nie jest regułą tej karty, P09-40 zamknięty); GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114 (nebulizacja tlenem zwiększa ryzyko wzrostu PaCO₂)",
           "flowRange": {
             "values": [
               0,
@@ -1898,75 +1994,6 @@
             "source": "zdjęcie pokrętła reduktora w karetce (Paweł Janowicz, 2026-12-06, 02:44); wartości na skali: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15 i 25 l/min (nie ma wszystkich liczb 0–15, nie ma 8)",
             "note": "Wybór przepływu: lista dyskretnych wartości z pokrętła reduktora; ta sama lista dla każdej z 3 opcji podania."
           },
-          "timeLimitSec": 360,
-          "timeLimitNote": "Limit 6 min – BTS, praktyka dobra „Driving gas for nebulised treatment in ambulances” (sekcja 10.4). Do potwierdzenia w tym scenariuszu (P09-40). PROPOZYCJA.",
-          "drivingGas": [
-            {
-              "id": "tlen",
-              "label": "Tlen jako gaz napędowy (jedyny dostępny w tym zespole)",
-              "severity": "poprawna",
-              "correct": true,
-              "stageDelta": 0,
-              "availability": "W karetce nebulizacja jest tylko na tlenie; brak nebulizatora napędzanego powietrzem (decyzja recenzenta, 2026-12-06). P09-9 i P09-25c zamknięte.",
-              "paramsAfter": {
-                "spo2": {
-                  "value": "91",
-                  "trend": "up"
-                },
-                "oddech": {
-                  "value": "24",
-                  "trend": "down"
-                },
-                "tetno": {
-                  "value": "104",
-                  "trend": "down"
-                },
-                "rr": {
-                  "value": "140/85",
-                  "trend": "down"
-                },
-                "etco2": {
-                  "value": "45",
-                  "trend": "down"
-                },
-                "avpu": {
-                  "value": "A",
-                  "trend": "none"
-                }
-              },
-              "explanation": "Tlen jest jedynym gazem napędowym w tym zespole. Poprawny przepływ 6, 7 lub 9 l/min (decyzja recenzenta, 2026-12-06, 02:44; P09-25b zamknięty). Monitoruj SpO₂, nie przedłużaj (BTS: do 6 min, P09-40), potem wróć do wąsów, cel 88–92%.",
-              "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06); BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), praktyka dobra „Driving gas…” (sekcja 10.4)",
-              "openPoints": [
-                "P09-40"
-              ],
-              "paramsAfterVariantB": {
-                "spo2": {
-                  "value": "88",
-                  "trend": "up"
-                },
-                "oddech": {
-                  "value": "29",
-                  "trend": "none"
-                },
-                "tetno": {
-                  "value": "113",
-                  "trend": "none"
-                },
-                "rr": {
-                  "value": "150/90",
-                  "trend": "none"
-                },
-                "etco2": {
-                  "value": "49",
-                  "trend": "up"
-                },
-                "avpu": {
-                  "value": "A",
-                  "trend": "none"
-                }
-              }
-            }
-          ],
           "flowBands": [
             {
               "min": 0,
@@ -2002,7 +2029,7 @@
                 }
               },
               "explanation": "Poniżej 6 l/min (na pokrętle: 0, 1, 2, 3, 4, 5) nebulizator może nie działać skutecznie. [Ocena „niekrytyczny” = decyzja recenzenta, P09-25b zamknięty; `didacticChoice` pozostaje przy liczbach parametrów, P09-2.]",
-              "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44): poprawne 6, 7 i 9 l/min",
+              "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44): poprawny zakres 6–9 l/min (na pokrętle: 6, 7 i 9)",
               "values": [
                 0,
                 1,
@@ -2051,8 +2078,8 @@
                   "trend": "none"
                 }
               },
-              "explanation": "Na pokrętle poprawne są 6, 7 i 9 l/min (decyzja recenzenta, 2026-12-06, 02:44; 8 l/min nie ma na skali). Lek w kroku 3: salbutamol (Ventolin) 2,5–5 mg (ChPL, pkt 4.2) z 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40). Monitoruj SpO₂, nie przedłużaj (BTS: do 6 min, P09-40), potem wróć do wąsów, cel 88–92%.",
-              "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44); zdjęcie pokrętła reduktora w karetce (Paweł Janowicz, 2026-12-06, 02:44); wartości na skali: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15 i 25 l/min (nie ma wszystkich liczb 0–15, nie ma 8); ChPL Ventolin, pkt 4.2; BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), praktyka dobra „Driving gas…” (do 6 min)",
+              "explanation": "Na pokrętle poprawny jest zakres 6–9 l/min (na pokrętle: 6, 7 i 9) (decyzja recenzenta, 2026-12-06, 02:44; 8 l/min nie ma na skali). Lek w kroku 3: salbutamol (Ventolin) 2,5–5 mg (ChPL, pkt 4.2) z 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40). Monitoruj SpO₂, potem wróć do wąsów, cel 88–92%. W tej karcie nie obowiązuje limit 6 minut z BTS jako reguła („limit 6 l” = przepływ, nie czas; decyzja recenzenta, 2026-12-06, 02:57–02:59; P09-40 zamknięty).",
+              "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44); zdjęcie pokrętła reduktora w karetce (Paweł Janowicz, 2026-12-06, 02:44); wartości na skali: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15 i 25 l/min (nie ma wszystkich liczb 0–15, nie ma 8); ChPL Ventolin, pkt 4.2; BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), praktyka dobra „Driving gas…” (sekcja 10.4, wzmianka źródłowa, nie reguła karty)",
               "values": [
                 6,
                 7,
@@ -2060,7 +2087,6 @@
               ],
               "openPoints": [
                 "P09-7",
-                "P09-40",
                 "P09-2"
               ],
               "paramsAfterVariantB": {
@@ -2124,7 +2150,7 @@
                 }
               },
               "explanation": "12, 15 albo 25 l/min: przepływ wyższy niż poprawny zakres 6, 7 i 9 l/min. Zgodnie z logiką karty nadmiar tlenu u chorej z POChP grozi przekroczeniem celu SpO₂ 88–92% i narastaniem hiperkapnii. [Ocena „niekrytyczny” = decyzja recenzenta, P09-25b zamknięty; `didacticChoice` przy liczbach parametrów, P09-2.]",
-              "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44): poprawne 6, 7 i 9 l/min; BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), rekomendacja G1 (cel 88–92%); GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114",
+              "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44): poprawny zakres 6–9 l/min (na pokrętle: 6, 7 i 9); BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), rekomendacja G1 (cel 88–92%); GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114",
               "values": [
                 12,
                 15,
@@ -2165,7 +2191,7 @@
               "didacticChoice": true
             }
           ],
-          "reviewNote": "Węzeł łączy tlenoterapię z krokiem 3: salbutamol 2,5–5 mg (ChPL) + 2–3 ml 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40). Przepływy nebulizacji 6, 7 i 9 l/min poprawne (P09-25b zamknięty, 2026-12-06, 02:44). Limit czasu 6 min – BTS, do potwierdzenia (P09-40).",
+          "reviewNote": "Węzeł łączy tlenoterapię z krokiem 3: salbutamol 2,5–5 mg (ChPL) + 2–3 ml 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40). Przepływy nebulizacji 6, 7 i 9 l/min poprawne (P09-25b zamknięty, 2026-12-06, 02:44; potwierdzenie 02:59: zakres 6–9 l/min = na pokrętle 6, 7 i 9, pasma bez zmian). Limit 6 minut z BTS nie jest regułą karty (P09-40 zamknięty, 02:57–02:59).",
           "deviceStageDelta": 0
         }
       ],
@@ -2174,7 +2200,12 @@
         "label": "Zatwierdź ustawienie",
         "next": "krok-3",
         "readjust": true,
-        "note": "Propozycja: gracz może zmieniać sposób i przepływ do zatwierdzenia lub końca czasu; ocenia się ustawienie ZATWIERDZONE (lub obowiązujące w chwili końca czasu). Monitor reaguje z opóźnieniem ok. 20 s (P09-26)."
+        "requireExtraConfirmationForZeroFlow": false,
+        "note": "Propozycja: gracz może zmieniać sposób i przepływ do zatwierdzenia lub końca czasu; ocenia się ustawienie ZATWIERDZONE (lub obowiązujące w chwili końca czasu). Monitor reaguje z opóźnieniem ok. 20 s (P09-26). Wartość 0 l/min można zatwierdzić bez dodatkowego potwierdzenia; karta ocenia ją jako błąd (wąsy i nebulizacja: niekrytyczny; przy rezerwuarze 0 l/min jest w paśmie bez oceny przepływu, a sam wybór maski pozostaje propozycją błędu krytycznego). Projektant (UX), 2026-12-06, 02:57–02:59."
+      },
+      "deviceOrder": {
+        "mode": "randomPerAttempt",
+        "note": "Kolejność kart sposobów podania jest losowana raz na podejście (Projektant, UX, 2026-12-06, 02:57–02:59)."
       },
       "scoring": {
         "rule": "Ocena = jedna ocena za krok: bierze się surowszą z dwóch: oceny sposobu podania (`deviceGrade`) oraz oceny pasma przepływu (`flowBands`) dla zatwierdzonego ustawienia. Pasma `bez oceny` nie liczą się. Stan parametrów po zatwierdzeniu = `paramsAfter` pasma; `paramsLater` po czasie. Zmiana ustawienia przed zatwierdzeniem nie jest karana (propozycja).",
@@ -2183,8 +2214,7 @@
           "P09-5",
           "P09-6",
           "P09-26",
-          "P09-37",
-          "P09-40"
+          "P09-37"
         ]
       },
       "deterioration": {
@@ -2221,8 +2251,8 @@
       "timeout": {
         "critical": false,
         "points": 0,
-        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: tlen kontrolowany wąsami donosowymi 1–2 l/min albo nebulizacja napędzana tlenem 6, 7 lub 9 l/min z salbutamolem (Ventolin) i 2–3 ml 0,9% NaCl, cel SpO₂ 88–92%.",
-        "source": "BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), sekcja 8.12 i tabela 4 (chorzy zagrożeni niewydolnością oddechową hiperkapniczną), rekomendacja G1; praktyka dobra „Immediate management of patients with known or suspected COPD” (kaniule 1–2 l/min); decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44) – nebulizacja na tlenie 6, 7 lub 9 l/min",
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: tlen kontrolowany wąsami donosowymi 1–2 l/min albo nebulizacja napędzana tlenem 6–9 l/min (na pokrętle: 6, 7 i 9) z salbutamolem (Ventolin) i 2–3 ml 0,9% NaCl, cel SpO₂ 88–92%.",
+        "source": "BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), sekcja 8.12 i tabela 4 (chorzy zagrożeni niewydolnością oddechową hiperkapniczną), rekomendacja G1; praktyka dobra „Immediate management of patients with known or suspected COPD” (kaniule 1–2 l/min); decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44) – nebulizacja na tlenie 6–9 l/min (na pokrętle: 6, 7 i 9)",
         "consequence": "Pacjentka pozostaje niedotleniona: SpO₂ spada, oddech i tętno przyspieszają. [liczby: PROPOZYCJA, P09-2]",
         "paramsAfter": {
           "spo2": {
@@ -2257,7 +2287,7 @@
         "criticalValueSource": "propozycja; nieustalone przez recenzenta",
         "stageDelta": -1
       },
-      "explanation": "Przy zaostrzeniu POChP tlen podaje się w sposób kontrolowany: miareczkuje do SpO₂ 88–92% (do czasu gazometrii) i monitoruje saturację. W tym scenariuszu poprawne są dwa sposoby: wąsy donosowe (kaniule) 1–2 l/min (BTS) oraz nebulizacja napędzana tlenem 6, 7 lub 9 l/min z salbutamolem (Ventolin 2,5–5 mg, ChPL) i 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:44; P09-25b zamknięty). Dąży się do 88–92%, a nie do 98–100%: nadmiar tlenu może nasilić hiperkapnię i kwasicę oddechową. Maska z rezerwuarem 15 albo 25 l/min daje pozorną poprawę SpO₂ i jest błędem krytycznym (propozycja, P09-6, `didacticChoice`). Przy nebulizacji na tlenie w POChP jest ryzyko hiperkapnii: monitorować SpO₂, nie przedłużać (BTS: do 6 min, P09-40), potem wrócić do wąsów z celem 88–92%. Maski Venturiego i maski prostej nie ma wśród opcji (decyzja Michała Janowicza, 2026-12-06). W karetce nie ma nebulizatora na sprężone powietrze (decyzja recenzenta, 2026-12-06).",
+      "explanation": "Przy zaostrzeniu POChP tlen podaje się w sposób kontrolowany: miareczkuje do SpO₂ 88–92% (do czasu gazometrii) i monitoruje saturację. W tym scenariuszu poprawne są dwa sposoby: wąsy donosowe (kaniule) 1–2 l/min (BTS) oraz nebulizacja napędzana tlenem 6–9 l/min (na pokrętle: 6, 7 i 9) z salbutamolem (Ventolin 2,5–5 mg, ChPL) i 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:44; P09-25b zamknięty). Dąży się do 88–92%, a nie do 98–100%: nadmiar tlenu może nasilić hiperkapnię i kwasicę oddechową. Maska z rezerwuarem 15 albo 25 l/min daje pozorną poprawę SpO₂ i jest błędem krytycznym (propozycja, P09-6, `didacticChoice`). Przy nebulizacji na tlenie w POChP jest ryzyko hiperkapnii: monitorować SpO₂, potem wrócić do wąsów z celem 88–92%. Limit 6 minut z BTS nie jest regułą tej karty (P09-40 zamknięty: „limit 6 l” = przepływ 6 l/min, nie czas). Maski Venturiego i maski prostej nie ma wśród opcji (decyzja Michała Janowicza, 2026-12-06). W karetce nie ma nebulizatora na sprężone powietrze (decyzja recenzenta, 2026-12-06).",
       "source": "BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), sekcja 8.12 i tabela 4 (chorzy zagrożeni niewydolnością oddechową hiperkapniczną), rekomendacja G1; praktyka dobra „Immediate management of patients with known or suspected COPD” (kaniule 1–2 l/min); GOLD 2025 Report, rozdz. 4, s. 118 (miareczkowanie tlenu, cel 88–92%); GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 112 (kontrolowana tlenoterapia, bez wartości liczbowej w rozdziale); decyzja recenzenta (Paweł Janowicz, 2026-12-06); ChPL Ventolin, pkt 4.2; BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), praktyka dobra „Driving gas…” (sekcja 10.4); Austin i in., BMJ 2010;341:c5462, doi:10.1136/bmj.c5462; Dz.U. 2025 poz. 576, Lp. 46 (tlen medyczny), zał. 1 pkt 7",
       "explanationOrigin": "derived",
       "proposal": true,
@@ -2266,7 +2296,6 @@
         "P09-6",
         "P09-26",
         "P09-37",
-        "P09-40",
         "P09-2",
         "P09-4"
       ],
@@ -2282,6 +2311,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 45,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4"
       ],
@@ -2324,6 +2355,14 @@
           "label": "Glikokortykosteroid (hydrokortyzon, deksametazon; budezonid w nebulizacji – alternatywa wg GOLD)",
           "required": true,
           "missingCritical": false
+        },
+        {
+          "id": "magnez",
+          "label": "Siarczan magnezu (opcjonalny)",
+          "required": false,
+          "missingCritical": false,
+          "omissionGrade": "bez błędu",
+          "note": "Podanie 2 g i.v. jest poprawne; pominięcie nie jest błędem (decyzja recenzenta, 2026-12-06, 02:57–02:59)."
         }
       ],
       "items": [
@@ -2582,6 +2621,9 @@
             "P09-10"
           ],
           "proposal": true,
+          "doseStepPending": true,
+          "doseStepMissingReason": "Budezonid jest opcją otwartą (P09-10): GOLD dopuszcza nebulizowany budezonid jako możliwą alternatywę, ale dawka i schemat nie są podane w źródłach. Podkrok dawki nie został dodany — nie zgadujemy dawki. Uznanie za opcję poprawną = PROPOZYCJA; Paweł może uznać za błędną.",
+          "reviewNote": "Budezonid jest opcją otwartą (P09-10): GOLD dopuszcza nebulizowany budezonid jako możliwą alternatywę, ale dawka i schemat nie są podane w źródłach. Podkrok dawki nie został dodany — nie zgadujemy dawki. Uznanie za opcję poprawną = PROPOZYCJA; Paweł może uznać za błędną.",
           "paramsAfterVariantB": {
             "spo2": {
               "value": "88",
@@ -2783,16 +2825,16 @@
         },
         {
           "id": "lp-11",
-          "label": "Deksametazonu fosforan, roztwór do wstrzykiwań",
-          "name": "Deksametazonu fosforan",
+          "label": "Deksametazon, roztwór do wstrzykiwań",
+          "name": "Deksametazon",
           "form": "roztwór do wstrzykiwań",
           "dzListLp": "11",
           "group": "przeciwzapalne",
           "correct": true,
           "errorSeverity": null,
-          "concentration": "4 mg/ml (ampułka; ChPL Dexaven, Deksametazon Accord)",
+          "concentration": "4 mg/ml",
           "concentrationConfirmed": true,
-          "explanation": "Glikokortykosteroid ogólnoustrojowy jest zalecany w zaostrzeniu umiarkowanym i ciężkim (GOLD: dawka referencyjna 40 mg ekwiwalentu prednizonu na dobę, 5 dni). Deksametazon jest w wykazie (Lp. 11). Dawka 8 mg (Dexaven) – decyzja recenzenta (Paweł Janowicz, 2026-12-06). Stężenie 4 mg/ml potwierdzone (ChPL). Droga podania (i.v. / i.m.) – do potwierdzenia przez Pawła (P09-10).",
+          "explanation": "Glikokortykosteroid ogólnoustrojowy jest zalecany w zaostrzeniu umiarkowanym i ciężkim (GOLD: dawka referencyjna 40 mg ekwiwalentu prednizonu na dobę, 5 dni). Deksametazon jest w wykazie (Lp. 11). Dawka 8 mg i.v. (Dexaven) – decyzja recenzenta (Paweł Janowicz, 2026-12-06), 02:57–02:59. Stężenie 4 mg/ml potwierdzone (ChPL). Droga podania: dożylna (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:57–02:59).",
           "source": "GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114 i s. 113 (rys. 4.7); ChPL Dexaven 4 mg/ml; decyzja recenzenta (Paweł Janowicz, 2026-12-06); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 11",
           "paramsAfter": {
             "spo2": {
@@ -2823,16 +2865,16 @@
           "explanationOrigin": "derived",
           "stageDelta": 0,
           "doseStep": {
-            "question": "Deksametazon (Dexaven): jaką dawką? (Droga podania: do potwierdzenia przez Pawła – i.v. / i.m.?)",
+            "question": "Deksametazon: jaką dawką? Droga podania: dożylna.",
             "options": [
               {
                 "id": "e1",
-                "label": "8 mg (Dexaven; droga podania: do potwierdzenia przez Pawła – i.v. / i.m.?)",
-                "next": "krok-4",
+                "label": "8 mg i.v.",
+                "next": "krok-3r",
                 "correct": true,
                 "critical": false,
-                "explanation": "Dawka 8 mg deksametazonu (Dexaven) jest dawką poprawną. Stężenie 4 mg/ml jest potwierdzone (ChPL). Droga podania (i.v. / i.m.) – do potwierdzenia przez Pawła (P09-10).",
-                "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06); ChPL Dexaven 4 mg/ml (stężenie, odczyt wcześniej: med-ulotka.pl, leksykon.com.pl, 2026-12-06)",
+                "explanation": "Dawka 8 mg deksametazonu (Dexaven) jest dawką poprawną. Stężenie 4 mg/ml jest potwierdzone (ChPL). Droga podania: dożylna (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:57–02:59).",
+                "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06), 02:57–02:59 (droga dożylna); ChPL Dexaven 4 mg/ml (stężenie, odczyt wcześniej: med-ulotka.pl, leksykon.com.pl, 2026-12-06)",
                 "grade": "poprawna",
                 "explanationOrigin": "derived",
                 "paramsAfter": {
@@ -2861,9 +2903,6 @@
                     "trend": "none"
                   }
                 },
-                "openPoints": [
-                  "P09-10"
-                ],
                 "stageDelta": 0,
                 "paramsAfterVariantB": {
                   "spo2": {
@@ -2895,7 +2934,7 @@
               {
                 "id": "e2",
                 "label": "40 mg jednorazowo",
-                "next": "krok-4",
+                "next": "krok-3r",
                 "correct": false,
                 "critical": false,
                 "explanation": "Dawki 40–100 mg i.v. ChPL wiąże ze wstrząsem anafilaktycznym i pourazowym, nie z zaostrzeniem POChP; ta dawka nie ma podstawy w źródłach dla POChP.",
@@ -2939,7 +2978,7 @@
               {
                 "id": "e3",
                 "label": "8 mg doustnie",
-                "next": "krok-4",
+                "next": "krok-3r",
                 "correct": false,
                 "critical": false,
                 "explanation": "W wykazie jest deksametazonu fosforan w postaci roztworu do wstrzykiwań (Lp. 11), nie postać doustna; chora z ciężką dusznością nie jest dobrą kandydatką do leczenia doustnego.",
@@ -3109,7 +3148,7 @@
           "group": null,
           "correct": false,
           "errorSeverity": "niekrytyczny",
-          "concentration": "1 mg/1 ml (ampułka w ZRM – decyzja Michała 2026-12-05, OP-9)",
+          "concentration": "1 mg/1 ml",
           "concentrationConfirmed": true,
           "explanation": "Adrenalina nie jest lekiem rozszerzającym oskrzela w zaostrzeniu POChP (GOLD zaleca SABA ± SAMA); działanie ogólnoustrojowe zwiększa ryzyko tachyarytmii u starszej chorej. [Uzasadnienie wyprowadzone; do potwierdzenia, P09-24.]",
           "source": "GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 14",
@@ -3496,7 +3535,7 @@
           "errorSeverity": null,
           "concentration": "stężenie niepotwierdzone – DO POTWIERDZENIA (ChPL/zaopatrzenie ZRM), P09-23",
           "concentrationConfirmed": false,
-          "explanation": "Glikokortykosteroid ogólnoustrojowy jest zalecany w zaostrzeniu umiarkowanym i ciężkim (GOLD, 5 dni). Hydrokortyzon jest w wykazie (Lp. 23). Dawka 200 mg (Corhydron) – decyzja recenzenta (Paweł Janowicz, 2026-12-06). Droga podania (i.v. / i.m.) – do potwierdzenia przez Pawła (P09-10). Stężenie ampułki niepotwierdzone (P09-23).",
+          "explanation": "Glikokortykosteroid ogólnoustrojowy jest zalecany w zaostrzeniu umiarkowanym i ciężkim (GOLD, 5 dni). Hydrokortyzon jest w wykazie (Lp. 23). Dawka 200 mg i.v. (Corhydron) – decyzja recenzenta (Paweł Janowicz, 2026-12-06), 02:57–02:59. Droga podania: dożylna (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:57–02:59). Stężenie ampułki niepotwierdzone (P09-23).",
           "source": "GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114; decyzja recenzenta (Paweł Janowicz, 2026-12-06); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 23",
           "paramsAfter": {
             "spo2": {
@@ -3527,16 +3566,16 @@
           "explanationOrigin": "derived",
           "stageDelta": 0,
           "doseStep": {
-            "question": "Hydrokortyzon (Corhydron): jaką dawką? (Droga podania: do potwierdzenia przez Pawła – i.v. / i.m.?)",
+            "question": "Hydrokortyzon: jaką dawką? Droga podania: dożylna.",
             "options": [
               {
                 "id": "h1",
-                "label": "200 mg (Corhydron; droga podania: do potwierdzenia przez Pawła – i.v. / i.m.?)",
-                "next": "krok-4",
+                "label": "200 mg i.v.",
+                "next": "krok-3r",
                 "correct": true,
                 "critical": false,
-                "explanation": "Dawka 200 mg hydrokortyzonu (Corhydron) jest dawką poprawną. Droga podania (i.v. / i.m.) – do potwierdzenia przez Pawła (P09-10).",
-                "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06)",
+                "explanation": "Dawka 200 mg hydrokortyzonu (Corhydron) jest dawką poprawną. Droga podania: dożylna (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:57–02:59).",
+                "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06), 02:57–02:59 (droga dożylna)",
                 "grade": "poprawna",
                 "explanationOrigin": "derived",
                 "paramsAfter": {
@@ -3565,9 +3604,6 @@
                     "trend": "none"
                   }
                 },
-                "openPoints": [
-                  "P09-10"
-                ],
                 "stageDelta": 0,
                 "paramsAfterVariantB": {
                   "spo2": {
@@ -3596,6 +3632,11 @@
                   }
                 }
               }
+            ],
+            "singleOption": true,
+            "reviewNote": "Jedyna opcja dawki to 200 mg i.v. (decyzja recenzenta). Nie dodano dystraktorów dawki, bo nie ma ich w źródłach karty — nie zgadujemy. Czy dodać dystraktory: P09-42 (propozycja: tylko ze źródłem albo jako `didacticChoice`).",
+            "openPoints": [
+              "P09-42"
             ]
           },
           "openPoints": [
@@ -3799,37 +3840,37 @@
         },
         {
           "id": "lp-28",
-          "label": "Magnezu siarczan, roztwór do wstrzykiwań",
-          "name": "Magnezu siarczan",
+          "label": "Siarczan magnezu, roztwór do wstrzykiwań",
+          "name": "Siarczan magnezu",
           "form": "roztwór do wstrzykiwań",
           "dzListLp": "28",
-          "group": null,
-          "correct": false,
-          "errorSeverity": "niekrytyczny",
-          "concentration": "stężenie niepotwierdzone – DO POTWIERDZENIA (ChPL/zaopatrzenie ZRM), P09-23",
-          "concentrationConfirmed": false,
-          "explanation": "Lek niewskazany w leczeniu zaostrzenia POChP: wytyczne GOLD (rozdz. 4, s. 114) wymieniają jako leczenie początkowe SABA (± krótko działające leki antycholinergiczne), glikokortykosteroidy ogólnoustrojowe i – wg wskazań – antybiotyki; wybór tego leku opóźnia leczenie i może pogorszyć stan. [Uzasadnienie ogólne wyprowadzone z wytycznych; do potwierdzenia, P09-24.]",
-          "source": "GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 28",
+          "group": "magnez",
+          "correct": true,
+          "errorSeverity": null,
+          "concentration": "200 mg/ml (20%)",
+          "concentrationConfirmed": true,
+          "explanation": "Podanie siarczanu magnezu 2 g i.v. jest poprawne; pominięcie nie jest błędem (decyzja recenzenta, 2026-12-06, 02:57–02:59). Czas wlewu 20 minut – ChPL, pkt 4.2 (ostry napad astmy: 1,2–2 g i.v. przez 20 minut). Rozcieńczenie: ChPL dopuszcza 5% glukozę lub 0,9% NaCl „w razie konieczności”, bez podanej objętości dla tego schematu (P09-41). Uwaga debriefingowa (neutralna): w POChP dowody są słabsze niż w astmie, a GOLD 2025 nie zaleca magnezu rutynowo (rozdz. 4 nie wymienia go wśród zaleceń leczenia zaostrzenia).",
+          "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:57–02:59); ChPL Inj. Magnesii Sulfurici 20% Polpharma, roztwór do wstrzykiwań, 200 mg/ml, pkt 4.2 (odczyt z lokalnej kopii PDF, chpl.com.pl/data_files/11_2016_Inj_Magnesii.pdf, 2026-12-06; nie z Rejestru Produktów Leczniczych); GOLD 2025 Report, rozdz. 4, s. 118, rozdz. 4, s. 109 i s. 114; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 28",
           "paramsAfter": {
             "spo2": {
-              "value": "86",
-              "trend": "down"
+              "value": "91",
+              "trend": "none"
             },
             "oddech": {
-              "value": "30",
-              "trend": "up"
+              "value": "24",
+              "trend": "none"
             },
             "tetno": {
-              "value": "116",
-              "trend": "up"
+              "value": "104",
+              "trend": "none"
             },
             "rr": {
-              "value": "135/80",
-              "trend": "down"
+              "value": "140/85",
+              "trend": "none"
             },
             "etco2": {
-              "value": "47",
-              "trend": "up"
+              "value": "45",
+              "trend": "none"
             },
             "avpu": {
               "value": "A",
@@ -3837,7 +3878,108 @@
             }
           },
           "explanationOrigin": "derived",
-          "stageDelta": -1
+          "stageDelta": 0,
+          "doseStep": {
+            "question": "Siarczan magnezu: jaką dawką i jak podajesz?",
+            "options": [
+              {
+                "id": "m1",
+                "label": "2 g i.v. w ciągu 20 minut",
+                "next": "krok-3r",
+                "correct": true,
+                "critical": false,
+                "explanation": "Dawka 2 g i.v. jest w tym scenariuszu poprawna; pominięcie tego leku nie jest błędem (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:57–02:59). Czas wlewu 20 minut pochodzi z ChPL, pkt 4.2, ze wskazania „leczenie ostrego napadu astmy”: od 1,2 g do 2 g siarczanu magnezu dożylnie przez 20 minut (najbliższy oznaczony schemat dla dawki 2 g i.v.). ChPL dopuszcza rozcieńczenie „w razie konieczności” w 5% roztworze glukozy lub 0,9% roztworze chlorku sodu, ale nie podaje objętości rozcieńczenia dla tego schematu (P09-41). Zalecenie ogólne ChPL: szybkość wstrzyknięcia nie powinna przekraczać 1,5 ml na minutę 10% roztworu lub jego odpowiednika. W debriefingu: w POChP dowody są słabsze niż w astmie, a GOLD 2025 nie zaleca magnezu rutynowo (rozdz. 4: nie wymieniony wśród zaleceń leczenia zaostrzenia).",
+                "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:57–02:59); ChPL Inj. Magnesii Sulfurici 20% Polpharma, roztwór do wstrzykiwań, 200 mg/ml, pkt 4.2 (odczyt z lokalnej kopii PDF, chpl.com.pl/data_files/11_2016_Inj_Magnesii.pdf, 2026-12-06; nie z Rejestru Produktów Leczniczych); GOLD 2025 Report, rozdz. 4, s. 118, rozdz. 4, s. 109 (kluczowe punkty) i s. 114 (opcje leczenia); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 28",
+                "grade": "poprawna",
+                "explanationOrigin": "derived",
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "91",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "24",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "104",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "140/85",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "45",
+                    "trend": "none"
+                  },
+                  "avpu": {
+                    "value": "A",
+                    "trend": "none"
+                  }
+                },
+                "openPoints": [
+                  "P09-41"
+                ],
+                "stageDelta": 0,
+                "paramsAfterVariantB": {
+                  "spo2": {
+                    "value": "88",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "30",
+                    "trend": "up"
+                  },
+                  "tetno": {
+                    "value": "114",
+                    "trend": "up"
+                  },
+                  "rr": {
+                    "value": "150/90",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "53",
+                    "trend": "up"
+                  },
+                  "avpu": {
+                    "value": "A",
+                    "trend": "none"
+                  }
+                }
+              }
+            ]
+          },
+          "openPoints": [
+            "P09-41"
+          ],
+          "paramsAfterVariantB": {
+            "spo2": {
+              "value": "88",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "30",
+              "trend": "up"
+            },
+            "tetno": {
+              "value": "114",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "150/90",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "53",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            }
+          }
         },
         {
           "id": "lp-29",
@@ -4016,7 +4158,7 @@
           "group": null,
           "correct": false,
           "errorSeverity": "krytyczny",
-          "concentration": "5 mg/ml (ChPL Midazolam B. Braun; inne stężenia istnieją – P09-23)",
+          "concentration": "5 mg/ml",
           "concentrationConfirmed": true,
           "explanation": "Midazolam grozi depresją oddechową; ChPL wymienia jako przeciwwskazanie sedację płytką u chorych z ciężką niewydolnością oddechową lub ostrą depresją oddechową. [Ocena „krytyczny” = PROPOZYCJA do decyzji Pawła, P09-24.]",
           "source": "ChPL Midazolam B. Braun 5 mg/ml, pkt 4.3 (kopia lokalna chpl_midazolam_bbraun.txt, akapit 4.3 „Przeciwwskazania”); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 33",
@@ -4487,7 +4629,7 @@
           "group": "rozszerzajace",
           "correct": true,
           "errorSeverity": null,
-          "concentration": "1 mg/ml (2,5 mg/2,5 ml) lub 2 mg/ml (5 mg/2,5 ml) – ChPL Ventolin, pkt 6.5",
+          "concentration": "1 mg/ml (2,5 mg/2,5 ml) lub 2 mg/ml (5 mg/2,5 ml)",
           "concentrationConfirmed": true,
           "explanation": "Krótko działający β₂-mimetyk wziewny to lek pierwszego wyboru w zaostrzeniu POChP (GOLD: SABA ± krótko działające leki antycholinergiczne, poziom dowodów C); nebulizacja bywa łatwiejsza u pacjentów w cięższym stanie. Dawkę i gaz napędowy wybierasz w podkroku.",
           "source": "GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114 i s. 113 (rys. 4.7); ChPL Ventolin 1 mg/ml i 2 mg/ml, roztwór do nebulizacji, pkt 4.2 i 6.5 (odczyt: farmacja.pl, leki.pl, leksykon.com.pl, 2026-12-06; nie z Rejestru Produktów Leczniczych); BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90): R2, „Driving gas for nebulised treatment in ambulances”; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 42",
@@ -4524,11 +4666,11 @@
             "options": [
               {
                 "id": "d1",
-                "label": "2,5 mg Ventolinu w nebulizacji napędzanej tlenem 6, 7 lub 9 l/min, z 2–3 ml jałowego 0,9% NaCl, z ciągłym pomiarem SpO₂",
-                "next": "krok-4",
+                "label": "2,5 mg salbutamolu w nebulizacji napędzanej tlenem 6–9 l/min (na pokrętle: 6, 7 i 9), z 2–3 ml jałowego 0,9% NaCl, z ciągłym pomiarem SpO₂",
+                "next": "krok-3r",
                 "correct": true,
                 "critical": false,
-                "explanation": "Dawka 2,5 mg mieści się w zakresie jednorazowym z ChPL (2,5–5 mg). W tym zespole nebulizacja jest tylko na tlenie, poprawny przepływ 6, 7 lub 9 l/min (decyzja recenzenta, 2026-12-06, 02:44; P09-25b zamknięty). Do Ventolinu dodaje się 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40). ChPL, pkt 4.2, dopuszcza rozcieńczenie 0,9% NaCl, gdy czas podania ma przekroczyć 10 min (standardowo bez rozcieńczania) i nie podaje objętości — objętość w karcie pochodzi od recenzenta. Nebulizacja na tlenie w POChP niesie ryzyko hiperkapnii: monitorować SpO₂, nie przedłużać (BTS: do 6 min, P09-40), potem wrócić do wąsów, cel 88–92%.",
+                "explanation": "Dawka 2,5 mg mieści się w zakresie jednorazowym z ChPL (2,5–5 mg). W tym zespole nebulizacja jest tylko na tlenie, poprawny przepływ 6–9 l/min (na pokrętle: 6, 7 i 9) (decyzja recenzenta, 2026-12-06, 02:44; P09-25b zamknięty). Do Ventolinu dodaje się 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40). ChPL, pkt 4.2, dopuszcza rozcieńczenie 0,9% NaCl, gdy czas podania ma przekroczyć 10 min (standardowo bez rozcieńczania) i nie podaje objętości — objętość w karcie pochodzi od recenzenta. Nebulizacja na tlenie w POChP niesie ryzyko hiperkapnii: monitorować SpO₂, potem wrócić do wąsów, cel 88–92%. Limit 6 minut z BTS nie jest regułą tej karty (P09-40 zamknięty: „limit 6 l” = przepływ, nie czas).",
                 "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:40): 2–3 ml 0,9% NaCl; ChPL Ventolin, roztwór do nebulizacji, pkt 4.2 (2,5–5 mg do 4 razy na dobę, pod nadzorem lekarza; standardowo bez rozcieńczania, 0,9% NaCl gdy czas > 10 min, bez podanej objętości; odczyt: leksykon.com.pl, 2026-12-06); decyzja recenzenta (Paweł Janowicz, 2026-12-06); BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), praktyka dobra „Driving gas for nebulised treatment in ambulances” (sekcja 10.4); GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114",
                 "grade": "poprawna",
                 "explanationOrigin": "derived",
@@ -4559,12 +4701,10 @@
                   }
                 },
                 "openPoints": [
-                  "P09-7",
-                  "P09-40"
+                  "P09-7"
                 ],
                 "proposal": true,
                 "stageDelta": 0,
-                "drivingGas": "tlen",
                 "paramsAfterVariantB": {
                   "spo2": {
                     "value": "88",
@@ -4594,11 +4734,11 @@
               },
               {
                 "id": "d2",
-                "label": "5 mg Ventolinu w nebulizacji napędzanej tlenem 6, 7 lub 9 l/min, z 2–3 ml jałowego 0,9% NaCl, z ciągłym pomiarem SpO₂",
-                "next": "krok-4",
+                "label": "5 mg salbutamolu w nebulizacji napędzanej tlenem 6–9 l/min (na pokrętle: 6, 7 i 9), z 2–3 ml jałowego 0,9% NaCl, z ciągłym pomiarem SpO₂",
+                "next": "krok-3r",
                 "correct": true,
                 "critical": false,
-                "explanation": "Dawka 5 mg też mieści się w zakresie z ChPL (2,5–5 mg); GOLD zaleca unikać dużych dawek SABA ze względu na działania niepożądane i podawać dawkę co godzinę (2–3 dawki). Dawka startowa w ZRM: P09-7. Gaz napędowy, przepływ 6, 7 lub 9 l/min, 2–3 ml 0,9% NaCl i postępowanie po nebulizacji – jak w opcji 2,5 mg (decyzja recenzenta; P09-40).",
+                "explanation": "Dawka 5 mg też mieści się w zakresie z ChPL (2,5–5 mg); GOLD zaleca unikać dużych dawek SABA ze względu na działania niepożądane i podawać dawkę co godzinę (2–3 dawki). Dawka startowa w ZRM: P09-7. Przepływ 6–9 l/min (na pokrętle: 6, 7 i 9), 2–3 ml 0,9% NaCl i postępowanie po nebulizacji – jak w opcji 2,5 mg (decyzja recenzenta; P09-40 zamknięty).",
                 "source": "ChPL Ventolin, pkt 4.2; decyzja recenzenta (Paweł Janowicz, 2026-12-06); GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114; BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), praktyka dobra „Driving gas…” (sekcja 10.4)",
                 "grade": "poprawna",
                 "explanationOrigin": "derived",
@@ -4629,12 +4769,10 @@
                   }
                 },
                 "openPoints": [
-                  "P09-7",
-                  "P09-40"
+                  "P09-7"
                 ],
                 "proposal": true,
                 "stageDelta": 0,
-                "drivingGas": "tlen",
                 "paramsAfterVariantB": {
                   "spo2": {
                     "value": "88",
@@ -4664,12 +4802,12 @@
               },
               {
                 "id": "d3",
-                "label": "5 mg w nebulizacji napędzanej tlenem, bez ograniczenia czasu i bez kontroli SpO₂",
-                "next": "krok-4",
+                "label": "5 mg w nebulizacji napędzanej tlenem 15 l/min, bez ograniczenia czasu i bez kontroli SpO₂",
+                "next": "krok-3r",
                 "correct": false,
                 "critical": false,
-                "explanation": "Przepływ 15 l/min przekracza poprawny zakres 6, 7 i 9 l/min, a brak limitu czasu i kontroli SpO₂ zwiększa u chorej z POChP ryzyko hiperkapnii. BTS ogranicza tlen jako gaz napędowy do 6 minut przy znanej POChP i wymaga monitorowania saturacji. [Ocena „niekrytyczny” = decyzja recenzenta, P09-25b zamknięty; P09-6; `didacticChoice`.]",
-                "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44): poprawny przepływ 6, 7 lub 9 l/min; BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), praktyka dobra „Driving gas for nebulised treatment in ambulances” (sekcja 10.4); GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114",
+                "explanation": "Przepływ 15 l/min przekracza poprawny zakres 6, 7 i 9 l/min, a brak limitu czasu i kontroli SpO₂ zwiększa u chorej z POChP ryzyko hiperkapnii. W tej karcie nie obowiązuje limit 6 minut z BTS (P09-40 zamknięty). Błąd dotyczy przepływu 15 l/min oraz braku kontroli SpO₂. [Ocena „niekrytyczny” = decyzja recenzenta, P09-25b zamknięty; P09-6; `didacticChoice`.]",
+                "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44): poprawny przepływ 6–9 l/min (na pokrętle: 6, 7 i 9); BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), praktyka dobra „Driving gas for nebulised treatment in ambulances” (sekcja 10.4); GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 114",
                 "grade": "błąd niekrytyczny",
                 "explanationOrigin": "derived",
                 "paramsAfter": {
@@ -4728,17 +4866,15 @@
                 "consequence": "SpO₂ rośnie, ale EtCO₂ rośnie, a pacjentka staje się senna (AVPU: V). [liczby: PROPOZYCJA, P09-2]",
                 "openPoints": [
                   "P09-6",
-                  "P09-40",
                   "P09-2"
                 ],
                 "proposal": true,
-                "stageDelta": -1,
-                "drivingGas": "tlen-bez-limitu"
+                "stageDelta": -1
               },
               {
                 "id": "d4",
                 "label": "10 mg w nebulizacji",
-                "next": "krok-4",
+                "next": "krok-3r",
                 "correct": false,
                 "critical": false,
                 "explanation": "Dawka przekracza jednorazowy zakres z ChPL (2,5–5 mg) i zwiększa ryzyko działań niepożądanych (GOLD: unikać dużych dawek SABA).",
@@ -4777,20 +4913,18 @@
                   "P09-2"
                 ],
                 "proposal": true,
-                "stageDelta": -1,
-                "drivingGas": "tlen"
+                "stageDelta": -1
               }
             ]
           },
           "openPoints": [
-            "P09-7",
-            "P09-40"
+            "P09-7"
           ],
           "proposal": true,
           "linkedOxygenDevice": {
             "node": "krok-2",
             "device": "nebulizator",
-            "note": "W kroku 2 ustawiany jest przepływ tlenu do nebulizacji (poprawny 6, 7 lub 9 l/min). W podkroku d1/d2 = salbutamol 2,5 lub 5 mg na tlenie 6, 7 lub 9 l/min z 2–3 ml 0,9% NaCl; d3 = tlen 15 l/min bez limitu czasu i bez kontroli SpO₂ (niekrytyczny). P09-26."
+            "note": "W kroku 2 ustawiany jest przepływ tlenu do nebulizacji (poprawny 6–9 l/min (na pokrętle: 6, 7 i 9)). W podkroku d1/d2 = salbutamol 2,5 lub 5 mg na tlenie 6–9 l/min (na pokrętle: 6, 7 i 9) z 2–3 ml 0,9% NaCl; d3 = tlen 15 l/min bez limitu czasu i bez kontroli SpO₂ (niekrytyczny). P09-26."
           },
           "paramsAfterVariantB": {
             "spo2": {
@@ -5100,17 +5234,18 @@
       },
       "next": "krok-3r",
       "selection": {
-        "maxItems": 3,
+        "maxItems": 4,
         "proposal": true,
-        "note": "Propozycja: maksymalnie 3 wybrane ampułki w kroku (po jednej z grup wymaganych + 1 zapas), kolejne kliknięcia ignorowane lub liczone jako błąd – do decyzji (P09-24)."
+        "note": "Propozycja: maksymalnie 4 wybrane ampułki w kroku (po jednej z dwóch grup wymaganych + opcjonalny siarczan magnezu + 1 zapas), kolejne kliknięcia ignorowane lub liczone jako błąd – do decyzji (P09-24)."
       },
       "scoring": {
-        "rule": "Błąd za każdą wybraną ampułkę z `correct: false` (raz na ampułkę): niekrytyczny lub krytyczny wg `errorSeverity`. Dla każdej grupy `required: true`, z której nie wybrano żadnej poprawnej ampułki do końca kroku: jeden błąd niekrytyczny (`missingCritical: false`). Błędy w podkroku (dawka/droga) liczone wg `grade` opcji podkroku. Tlen (Lp. 46) – kliknięcie neutralne.",
+        "rule": "Błąd za każdą wybraną ampułkę z `correct: false` (raz na ampułkę): niekrytyczny lub krytyczny wg `errorSeverity`. Pominięcie całego kroku (zakończenie bez leków albo timeout) = jeden błąd o wadze najsurowszego braku (tu: niekrytyczny, bo grupy wymagane mają `missingCritical: false`) — propozycja, P09-3. Nie nalicza się osobnego błędu za każdą pominiętą grupę. Grupa `magnez` nie jest wymagana: podanie siarczanu magnezu 2 g i.v. jest poprawne, pominięcie nie jest błędem (decyzja recenzenta, 2026-12-06, 02:57–02:59). Błędy w podkroku (dawka/droga) liczone wg `grade` opcji podkroku. Tlen (Lp. 46) – kliknięcie neutralne.",
         "proposal": true,
         "openPoints": [
           "P09-24",
           "P09-7",
-          "P09-10"
+          "P09-10",
+          "P09-41"
         ],
         "interimNote": "Reguła „jeden błąd na grupę/ampułkę” – ustalenie tymczasowe jak w kroku osłuchiwania."
       },
@@ -5130,9 +5265,53 @@
           }
         ],
         "concentrationRule": "Napisy na ampułkach: tylko potwierdzone postać i stężenie (Dz.U. + ChPL / decyzja ZRM). Niepotwierdzone: bez stężenia na rysunku (P09-23).",
-        "nebulisationLink": "Maska z nebulizatorem na tlenie 6, 7 lub 9 l/min (krok 2) + ampułka salbutamolu / Ventolin (Lp. 42) i 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40)."
+        "nebulisationLink": "Maska z nebulizatorem na tlenie 6–9 l/min (na pokrętle: 6, 7 i 9) (krok 2) + ampułka salbutamolu / Ventolin (Lp. 42) i 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40)."
       },
-      "paramsAfterRule": "Wybrane leki wpływają na parametry przez `paramsAfter` ampułki (poprawna) lub opcji podkroku. Propozycja łączenia: parametry stanu po ostatnio wybranej poprawnej ampułce; błędna ampułka lub błędna opcja podkroku – stan pogorszony (`paramsAfter` błędu) i przesunięcie etapu o `stageDelta`.",
+      "paramsAfterRule": "Łączenie parametrów po kilku lekach (zasada silnika, propozycja, P09-43): dla każdego parametru monitora bierze się wartość i trend z tej poprawnej ampułki (lub poprawnej opcji podkroku), która dała najkorzystniejszy trend kliniczny (trend inny niż `none` nie jest nadpisywany przez późniejszy lek z trendem `none`). Dzięki temu podanie hydrokortyzonu (efekt opóźniony, trendy `none`) nie kasuje efektu salbutamolu na monitorze. Błędna ampułka lub błędna opcja podkroku nadpisuje stan swoim `paramsAfter` i przesuwa etap o `stageDelta`. Jeśli gracz nie poda żadnego leku i zakończy krok: `noSelection.paramsAfter` (pogorszenie jak przy nieleczonej obturacji, zgodne z drabiną) i przesunięcie etapu o `noSelection.stageDelta`.",
+      "paramsAfterMerge": {
+        "mode": "bestFavorableTrend",
+        "proposal": true,
+        "openPoints": [
+          "P09-43"
+        ],
+        "rule": "Dla każdego parametru: jeśli którykolwiek poprawnie podany lek ma trend inny niż none, zachowaj najkorzystniejszy trend i wartość z tego leku; none nie nadpisuje wcześniejszej zmiany. Błąd (ampułka/opcja) stosuje swój paramsAfter."
+      },
+      "noSelection": {
+        "paramsAfter": {
+          "spo2": {
+            "value": "86",
+            "trend": "down"
+          },
+          "oddech": {
+            "value": "30",
+            "trend": "up"
+          },
+          "tetno": {
+            "value": "130",
+            "trend": "up"
+          },
+          "rr": {
+            "value": "150/90",
+            "trend": "up"
+          },
+          "etco2": {
+            "value": "47",
+            "trend": "up"
+          },
+          "avpu": {
+            "value": "A",
+            "trend": "none"
+          }
+        },
+        "stageDelta": -1,
+        "grade": "błąd niekrytyczny",
+        "proposal": true,
+        "openPoints": [
+          "P09-43",
+          "P09-2"
+        ],
+        "note": "Zakończenie kroku 3 bez żadnego leku: parametry jak przy nieleczonej obturacji (W3_AM, te same liczby co timeout; propozycja, P09-2) i jedno przesunięcie drabiny (−1) przy zamknięciu kroku."
+      },
       "deterioration": {
         "everySec": 15,
         "stepParamsAfter": {
@@ -5209,7 +5388,7 @@
         "P09-11",
         "P09-23",
         "P09-24",
-        "P09-40",
+        "P09-41",
         "P09-2",
         "P09-4"
       ],
@@ -5235,6 +5414,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 45,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4",
         "P09-34"
@@ -5284,7 +5465,7 @@
         "criticalValueSource": "propozycja; nieustalone przez recenzenta"
       },
       "monitorHidden": true,
-      "monitorHiddenNote": "Stan po leczeniu jest ukryty do czasu pomiaru. Wariant A: poprawa (S_A_OK). Wariant B: brak poprawy (S_B2). Przypisanie wariantu przed ujawnieniem – P09-28 / P09-34.",
+      "monitorHiddenNote": "Stan po leczeniu (parametry monitora) jest ukryty do czasu pomiaru. AVPU ujawnia się przez ponowną ocenę przytomności, nie jako parametr monitora. Wariant A: poprawa (S_A_OK). Wariant B: brak poprawy (S_B2). Przypisanie wariantu przed ujawnieniem – P09-28 / P09-34.",
       "params": {
         "spo2": {
           "value": "91",
@@ -5452,7 +5633,8 @@
           "delaySec": 3,
           "required": true,
           "group": "przytomnosc",
-          "delayProposal": true
+          "delayProposal": true,
+          "notMonitorParam": true
         }
       ],
       "finish": {
@@ -5465,7 +5647,7 @@
       "skipGrade": "błąd niekrytyczny",
       "skipGradeNote": "Pominięcie całej ponownej oceny (natychmiastowe zakończenie lub timeout bez pomiarów) = błąd niekrytyczny (propozycja, P09-34); przebieg i tak idzie dalej według przypisanego wariantu.",
       "scoring": {
-        "rule": "Wymagane są ponowne pomiary: SpO₂ i tętno, częstość oddechów, ciśnienie, EtCO₂ i AVPU (lista recenzenta). Każda niezaliczona grupa wymagana = jeden błąd NIEKRYTYCZNY (propozycja, P09-34). Brak jakiegokolwiek pomiaru (pominięcie kroku) = jeden błąd niekrytyczny za pominięcie ponownej oceny, plus braki grup – do potwierdzenia, czy łączyć w jeden błąd (P09-34). Żadna grupa nie jest oznaczona jako brak krytyczny: pierwsze badanie już się odbyło.",
+        "rule": "Wymagane są ponowne pomiary: SpO₂ i tętno, częstość oddechów, ciśnienie, EtCO₂ i AVPU (lista recenzenta). Pominięcie całego kroku (brak jakiegokolwiek pomiaru) = jeden błąd niekrytyczny, a nie błąd za każdą grupę (propozycja, P09-3 / P09-34). Częściowe wykonanie: propozycja tej samej zasady (jeden błąd za krok według najsurowszego braku), do zatwierdzenia. Żadna grupa nie jest oznaczona jako brak krytyczny: pierwsze badanie już się odbyło.",
         "missingRequired": "błąd niekrytyczny",
         "allMissingCritical": false,
         "proposal": true,
@@ -5552,6 +5734,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 45,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4",
         "P09-34",
@@ -6147,6 +6331,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 30,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4"
       ],
@@ -6298,10 +6484,10 @@
         {
           "id": "c",
           "label": "Transport w pozycji leżącej, bez ciągłego monitorowania",
-          "next": "koniec",
+          "next": "krok-5",
           "correct": false,
           "critical": false,
-          "explanation": "Chory po hipoksemii powinien możliwie długo utrzymywać pozycję wyprostowaną (najwygodniejszą), a w drodze wymaga ciągłego monitorowania SpO₂ i oddechu.",
+          "explanation": "Chory po hipoksemii powinien możliwie długo utrzymywać pozycję wyprostowaną (najwygodniejszą), a w drodze wymaga ciągłego monitorowania SpO₂ i oddechu. Błąd niekrytyczny nie kończy scenariusza — przebieg idzie dalej ścieżką transportu (krok-5).",
           "source": "BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90): rekomendacja A5, B2; Dz.U. 2025 poz. 576, zał. 1 pkt 14, 26",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -6341,10 +6527,10 @@
         {
           "id": "d",
           "label": "Dalsze leczenie na miejscu, decyzję o transporcie odłożyć",
-          "next": "koniec",
+          "next": "krok-5",
           "correct": false,
           "critical": false,
-          "explanation": "Jeśli wybierasz transport, nie zwlekaj z wyjazdem; leczenie kontynuuje się w drodze. Jeśli pacjentka zostaje w domu (przy spełnionych warunkach w tym kroku), ta zwłoka nie jest potrzebna.",
+          "explanation": "Jeśli wybierasz transport, nie zwlekaj z wyjazdem; leczenie kontynuuje się w drodze. Jeśli pacjentka zostaje w domu (przy spełnionych warunkach w tym kroku), ta zwłoka nie jest potrzebna. Błąd niekrytyczny nie kończy scenariusza — przebieg idzie dalej ścieżką transportu (krok-5).",
           "source": "GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 108 (rys. 4.4: ocena miejsca leczenia zaostrzenia – wskazania do hospitalizacji) i s. 104; GOLD 2025 Report, rozdz. 4, s. 118, s. 114 (tekst o rys. 4.4 i klasyfikacja szpitalna); NICE NG115 (Chronic obstructive pulmonary disease in over 16s, publ. 2018, akt. 2019), rozdz. 1.3 „Managing exacerbations of COPD”, pkt 1.3.1 i tabela 7 (czynniki wyboru „leczenie w domu / w szpitalu”: m.in. nasilona duszność, pogarszający się stan ogólny, SaO₂ < 90%, szybki początek, współchorobowość, brak radzenia sobie w domu) oraz pkt 1.3.6–1.3.7 (hospital-at-home/wczesny wypis wymagają braku czynników złego rokowania; uwzględnić preferencje pacjenta); decyzja recenzenta (Paweł Janowicz, 2026-12-06)",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -6441,6 +6627,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 30,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4"
       ],
@@ -6597,10 +6785,10 @@
         {
           "id": "c",
           "label": "Dalsze leczenie na miejscu, aż pojawi się poprawa; transport później",
-          "next": "koniec",
+          "next": "krok-5",
           "correct": false,
           "critical": false,
-          "explanation": "Przy braku poprawy po leczeniu początkowym i cechach niewydolności oddechowej nie zwleka się z transportem; leczenie i monitorowanie kontynuuje się w drodze.",
+          "explanation": "Przy braku poprawy po leczeniu początkowym i cechach niewydolności oddechowej nie zwleka się z transportem; leczenie i monitorowanie kontynuuje się w drodze. Błąd niekrytyczny nie kończy scenariusza — przebieg idzie dalej ścieżką transportu (krok-5).",
           "source": "GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 108 (rys. 4.4) i s. 104; NICE NG115, pkt 1.3.1 i tabela 7",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -6697,6 +6885,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 30,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4"
       ],
@@ -7297,6 +7487,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 30,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4"
       ],
@@ -7456,7 +7648,61 @@
           ],
           "proposal": true,
           "didacticChoice": true,
-          "stageDelta": 0
+          "stageDelta": 0,
+          "paramsAfterByVariant": {
+            "A": {
+              "spo2": {
+                "value": "91",
+                "trend": "none"
+              },
+              "oddech": {
+                "value": "18",
+                "trend": "none"
+              },
+              "tetno": {
+                "value": "88",
+                "trend": "none"
+              },
+              "rr": {
+                "value": "135/80",
+                "trend": "none"
+              },
+              "etco2": {
+                "value": "40",
+                "trend": "none"
+              },
+              "avpu": {
+                "value": "A",
+                "trend": "none"
+              }
+            },
+            "B": {
+              "spo2": {
+                "value": "88",
+                "trend": "none"
+              },
+              "oddech": {
+                "value": "30",
+                "trend": "up"
+              },
+              "tetno": {
+                "value": "114",
+                "trend": "up"
+              },
+              "rr": {
+                "value": "150/90",
+                "trend": "none"
+              },
+              "etco2": {
+                "value": "53",
+                "trend": "up"
+              },
+              "avpu": {
+                "value": "A",
+                "trend": "none"
+              }
+            }
+          }
         },
         {
           "id": "b",
@@ -7501,7 +7747,61 @@
           ],
           "proposal": true,
           "didacticChoice": true,
-          "stageDelta": -1
+          "stageDelta": -1,
+          "paramsAfterByVariant": {
+            "A": {
+              "spo2": {
+                "value": "82",
+                "trend": "down"
+              },
+              "oddech": {
+                "value": "34",
+                "trend": "up"
+              },
+              "tetno": {
+                "value": "126",
+                "trend": "up"
+              },
+              "rr": {
+                "value": "155/94",
+                "trend": "up"
+              },
+              "etco2": {
+                "value": "52",
+                "trend": "up"
+              },
+              "avpu": {
+                "value": "A",
+                "trend": "none"
+              }
+            },
+            "B": {
+              "spo2": {
+                "value": "85",
+                "trend": "down"
+              },
+              "oddech": {
+                "value": "32",
+                "trend": "up"
+              },
+              "tetno": {
+                "value": "120",
+                "trend": "up"
+              },
+              "rr": {
+                "value": "150/92",
+                "trend": "up"
+              },
+              "etco2": {
+                "value": "58",
+                "trend": "up"
+              },
+              "avpu": {
+                "value": "V",
+                "trend": "down"
+              }
+            }
+          }
         },
         {
           "id": "c",
@@ -7545,7 +7845,61 @@
             "P09-2"
           ],
           "proposal": true,
-          "stageDelta": -1
+          "stageDelta": -1,
+          "paramsAfterByVariant": {
+            "A": {
+              "spo2": {
+                "value": "86",
+                "trend": "down"
+              },
+              "oddech": {
+                "value": "28",
+                "trend": "up"
+              },
+              "tetno": {
+                "value": "112",
+                "trend": "up"
+              },
+              "rr": {
+                "value": "148/90",
+                "trend": "none"
+              },
+              "etco2": {
+                "value": "48",
+                "trend": "up"
+              },
+              "avpu": {
+                "value": "A",
+                "trend": "none"
+              }
+            },
+            "B": {
+              "spo2": {
+                "value": "85",
+                "trend": "down"
+              },
+              "oddech": {
+                "value": "32",
+                "trend": "up"
+              },
+              "tetno": {
+                "value": "120",
+                "trend": "up"
+              },
+              "rr": {
+                "value": "150/92",
+                "trend": "up"
+              },
+              "etco2": {
+                "value": "58",
+                "trend": "up"
+              },
+              "avpu": {
+                "value": "V",
+                "trend": "down"
+              }
+            }
+          }
         },
         {
           "id": "d",
@@ -7589,7 +7943,61 @@
             "P09-2"
           ],
           "proposal": true,
-          "stageDelta": -1
+          "stageDelta": -1,
+          "paramsAfterByVariant": {
+            "A": {
+              "spo2": {
+                "value": "84",
+                "trend": "down"
+              },
+              "oddech": {
+                "value": "30",
+                "trend": "up"
+              },
+              "tetno": {
+                "value": "118",
+                "trend": "up"
+              },
+              "rr": {
+                "value": "150/90",
+                "trend": "none"
+              },
+              "etco2": {
+                "value": "50",
+                "trend": "up"
+              },
+              "avpu": {
+                "value": "A",
+                "trend": "none"
+              }
+            },
+            "B": {
+              "spo2": {
+                "value": "85",
+                "trend": "down"
+              },
+              "oddech": {
+                "value": "32",
+                "trend": "up"
+              },
+              "tetno": {
+                "value": "120",
+                "trend": "up"
+              },
+              "rr": {
+                "value": "150/92",
+                "trend": "up"
+              },
+              "etco2": {
+                "value": "58",
+                "trend": "up"
+              },
+              "avpu": {
+                "value": "V",
+                "trend": "down"
+              }
+            }
+          }
         }
       ],
       "timeout": {
@@ -7629,8 +8037,63 @@
         ],
         "reviewNote": "timeout.critical = false: nieustalone przez recenzenta (P09-4).",
         "criticalValueSource": "propozycja; nieustalone przez recenzenta",
-        "stageDelta": -1
+        "stageDelta": -1,
+        "paramsAfterByVariant": {
+          "A": {
+            "spo2": {
+              "value": "82",
+              "trend": "down"
+            },
+            "oddech": {
+              "value": "34",
+              "trend": "up"
+            },
+            "tetno": {
+              "value": "126",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "155/94",
+              "trend": "up"
+            },
+            "etco2": {
+              "value": "52",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            }
+          },
+          "B": {
+            "spo2": {
+              "value": "85",
+              "trend": "down"
+            },
+            "oddech": {
+              "value": "32",
+              "trend": "up"
+            },
+            "tetno": {
+              "value": "120",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "150/92",
+              "trend": "up"
+            },
+            "etco2": {
+              "value": "58",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "V",
+              "trend": "down"
+            }
+          }
+        }
       },
+      "paramsAfterRule": "Wejściowe `params` = `paramsByVariant` (A: S_A_OK, B: S_B2). Po decyzji: `paramsAfterByVariant` opcji. W wariancie B nie stosuje się paramsAfter ze ścieżki A, gdy byłyby lepsze niż stan B. Liczby pogorszeń = PROPOZYCJA, P09-2.",
       "didacticChoice": true,
       "didacticChoiceNote": "Nie znaleziono źródła mówiącego wprost, że chorą z ciężką dusznością znosi się na krzesełku, a nie prowadzi po schodach. Opieramy się wnioskowaniem na BTS A5 (postawa wyprostowana), BTS (tlen i monitorowanie podczas transferów) i BTS U9 (hipoksemia po niewielkim wysiłku). Oznaczone jako wybór dydaktyczny do potwierdzenia przez Pawła (P09-31); podręcznik ratownictwa z zaleceniem – do wskazania.",
       "openPoints": [
@@ -7650,6 +8113,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 60,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4",
         "P09-36"
@@ -7852,7 +8317,7 @@
         },
         {
           "id": "h-param-in",
-          "label": "Parametry wyjściowe (SpO₂, oddech, tętno, ciśnienie, EtCO₂, AVPU)",
+          "label": "Parametry wyjściowe monitora (SpO₂, oddech, tętno, ciśnienie, EtCO₂) oraz ocena przytomności (AVPU)",
           "required": true,
           "distractor": false,
           "missingGrade": "błąd niekrytyczny",
@@ -7860,7 +8325,7 @@
           "openPoints": [
             "P09-36"
           ],
-          "note": "ATMIST: Signs – stan na wejściu."
+          "note": "ATMIST: Signs – stan na wejściu. AVPU to wynik oceny, nie parametr monitora."
         },
         {
           "id": "h-param-out",
@@ -7884,7 +8349,7 @@
           "openPoints": [
             "P09-36"
           ],
-          "note": "Godzina podania – pole do uzupełnienia w grze; nie ustalam godziny zegarowej. Droga GKS: do potwierdzenia (P09-10)."
+          "note": "Godzina podania – pole do uzupełnienia w grze; nie ustalam godziny zegarowej. Droga GKS: dożylna (decyzja recenzenta, 2026-12-06, 02:57–02:59)."
         },
         {
           "id": "h-tlen",
@@ -7942,7 +8407,8 @@
           "openPoints": [
             "P09-36"
           ],
-          "errorSeverity": "niekrytyczny"
+          "errorSeverity": null,
+          "penalty": "brak kary, jeśli raport jest kompletny"
         },
         {
           "id": "h-intubacja",
@@ -7966,11 +8432,12 @@
           "openPoints": [
             "P09-36"
           ],
-          "errorSeverity": "niekrytyczny"
+          "errorSeverity": null,
+          "penalty": "brak kary, jeśli raport jest kompletny"
         }
       ],
       "sampleReportByVariant": {
-        "A": "Kobieta, ok. 72 lat. Wezwanie z powodu narastającej od wczoraj duszności, dziś rano wyraźnie gorzej. W mieszkaniu siedziała pochylona do przodu; na stoliku inhalatory i papierosy. Wywiad: nie ma tlenu w domu, inhalatory brała dziś z niewielką poprawą, od dwóch dni więcej żółtawej plwociny, wcześniejsze hospitalizacje bez NIV i intubacji, nadciśnienie, pali tytoń. Na wejściu: SpO₂ 84% na powietrzu, 28 oddechów/min, tętno 112/min, 150/90 mmHg, EtCO₂ i AVPU według pomiaru; świsty wydechowe, wydłużony wydech. Leczenie: tlen kontrolowany (urządzenie i przepływ z kroku 2), cel SpO₂ 88–92% z uwagi na ryzyko hiperkapnii; salbutamol w nebulizacji (dawka z kroku 3) i glikokortykosteroid (dawka z kroku 3; droga do potwierdzenia); godziny podania – do wpisania. Po leczeniu: duszność ustąpiła, SpO₂ 91%, 18 oddechów/min, tętno 88/min, 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A, świsty wyraźnie słabsze. Prosimy o dalszą opiekę z utrzymaniem celu SpO₂ 88–92%.",
+        "A": "Kobieta, ok. 72 lat. Wezwanie z powodu narastającej od wczoraj duszności, dziś rano wyraźnie gorzej. W mieszkaniu siedziała pochylona do przodu; na stoliku inhalatory i papierosy. Wywiad: nie ma tlenu w domu, inhalatory brała dziś z niewielką poprawą, od dwóch dni więcej żółtawej plwociny, wcześniejsze hospitalizacje bez NIV i intubacji, nadciśnienie, pali tytoń. Na wejściu: SpO₂ 84% na powietrzu, 28 oddechów/min, tętno 112/min, 150/90 mmHg, EtCO₂ i AVPU według pomiaru; świsty wydechowe, wydłużony wydech. Leczenie: tlen kontrolowany (urządzenie i przepływ z kroku 2), cel SpO₂ 88–92% z uwagi na ryzyko hiperkapnii; salbutamol w nebulizacji (dawka z kroku 3) i glikokortykosteroid i.v. (dawka z kroku 3; hydrokortyzon 200 mg lub deksametazon 8 mg); w razie podania – siarczan magnezu 2 g i.v.; godziny podania – do wpisania. Po leczeniu: duszność ustąpiła, SpO₂ 91%, 18 oddechów/min, tętno 88/min, 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A, świsty wyraźnie słabsze. Prosimy o dalszą opiekę z utrzymaniem celu SpO₂ 88–92%.",
         "B": "Kobieta, ok. 72 lat. Wezwanie z powodu narastającej od wczoraj duszności. Znaleziska początkowe i wywiad jak wyżej. Leczenie: tlen kontrolowany do celu SpO₂ 88–92% (ryzyko hiperkapnii), salbutamol w nebulizacji i glikokortykosteroid – dawki i godziny z przebiegu. Po leczeniu BRAK poprawy: SpO₂ 88%, 30 oddechów/min, tętno 114/min, 150/90 mmHg, EtCO₂ 53 mmHg, AVPU A, świsty nadal rozsiane, wydech wydłużony. Prosimy o przyjęcie z uwzględnieniem ryzyka niewydolności oddechowej i celu SpO₂ 88–92%."
       },
       "sampleReportNote": "Przykłady własnymi słowami, bez kopiowania tabel ze źródeł; liczby parametrów = propozycja (P09-2).",
@@ -8013,6 +8480,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 45,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4",
         "P09-35"
@@ -8144,7 +8613,7 @@
             "P09-35"
           ],
           "errorSeverity": "niekrytyczny",
-          "harmful": false
+          "harmful": true
         },
         {
           "id": "z-odstaw",
@@ -8186,7 +8655,7 @@
             "P09-35"
           ],
           "errorSeverity": "niekrytyczny",
-          "harmful": false
+          "harmful": true
         }
       ],
       "requiredItemIds": [
@@ -8202,7 +8671,7 @@
       "branch": "dom",
       "legalNote": "W tym kroku nie ma twierdzeń prawnych o dokumentowaniu odmowy wyjazdu ani o skutkach prawnych pozostawienia w domu. Punkt P09-27 pozostaje otwarty.",
       "scoring": {
-        "rule": "Wymagane: kontrola w POZ, objawy alarmowe (kiedy ponownie wezwać pomoc) i kontynuacja inhalatorów. Każde pominięcie wymaganego zalecenia = błąd NIEKRYTYCZNY (propozycja, P09-35). Wybór zalecenia szkodliwego (odstawienie inhalatorów, maska z rezerwuarem 15 l/min) = błąd niekrytyczny. Informacja o paleniu jest pożądana, ale jej brak nie jest błędem. Nie oceniamy dokumentacji odmowy – brak twierdzeń prawnych.",
+        "rule": "Wymagane: kontrola w POZ, objawy alarmowe (kiedy ponownie wezwać pomoc) i kontynuacja inhalatorów. Każde pominięcie wymaganego zalecenia = błąd NIEKRYTYCZNY (propozycja, P09-35). Wybór zalecenia szkodliwego (odstawienie inhalatorów, maska z rezerwuarem 15 l/min, brak kontroli w POZ, czekanie tygodnia bez kontaktu z lekarzem) = błąd niekrytyczny. Informacja o paleniu jest pożądana, ale jej brak nie jest błędem. Nie oceniamy dokumentacji odmowy – brak twierdzeń prawnych.",
         "missingRequired": "błąd niekrytyczny",
         "harmfulAdvice": "błąd niekrytyczny",
         "proposal": true,
@@ -8233,6 +8702,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 10,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4",
         "P09-22"
@@ -8489,6 +8960,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 15,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4",
         "P09-22"
@@ -8745,6 +9218,8 @@
       "timeLimitSec": null,
       "timeLimitMissing": true,
       "timeLimitProposalSec": 15,
+      "timeLimitDidacticChoice": true,
+      "timeLimitNote": "Limit nie obowiązuje, dopóki recenzent go nie zatwierdzi (P09-4). Wartość w `timeLimitProposalSec` jest propozycją (`didacticChoice`).",
       "timeLimitOpenPoints": [
         "P09-4",
         "P09-22"
@@ -8993,7 +9468,7 @@
     "koniec": {
       "id": "koniec",
       "type": "end",
-      "description": "Koniec scenariusza. Postępowanie wzorcowe (propozycja): wywiad ukierunkowany; ocena oddechu i SpO₂ oraz osłuchanie płuc; tlen kontrolowany do SpO₂ 88–92% (wąsy 1–2 l/min albo nebulizacja na tlenie 6, 7 lub 9 l/min z Ventolinem i 2–3 ml 0,9% NaCl, potem powrót do wąsów); salbutamol w nebulizacji napędzanej tlenem (w karetce tylko tlen, nie przedłużać – BTS do 6 min) i glikokortykosteroid (dawka wg decyzji recenzenta; droga do potwierdzenia); ponowna ocena parametrów i osłuchanie po leczeniu; przy poprawie – transport albo pozostawienie w domu z zaleceniami i kontrolą POZ; przy braku poprawy – transport; kierunek: SOR lub szpital z NIV/OIT (uzgodnienie z dyspozytorem), w wariancie A także izba przyjęć z internistą (decyzja recenzenta); zniesienie na krzesełku w pozycji siedzącej z tlenem kontrolowanym; na miejscu przyjęcia – uporządkowany raport przekazania (ATMIST lub SBAR, wybór dydaktyczny).",
+      "description": "Koniec scenariusza. Postępowanie wzorcowe (propozycja): wywiad ukierunkowany; ocena oddechu i SpO₂ oraz osłuchanie płuc; tlen kontrolowany do SpO₂ 88–92% (wąsy 1–2 l/min albo nebulizacja na tlenie 6–9 l/min (na pokrętle: 6, 7 i 9) z salbutamolem (Ventolin) i 2–3 ml 0,9% NaCl, potem powrót do wąsów); salbutamol w nebulizacji napędzanej tlenem (w karetce tylko tlen) i glikokortykosteroid i.v. (hydrokortyzon 200 mg lub deksametazon 8 mg); opcjonalnie siarczan magnezu 2 g i.v. (pominięcie nie jest błędem); po nebulizacji powrót do wąsów, cel 88–92% (limit 6 minut z BTS nie jest regułą karty); ponowna ocena parametrów i osłuchanie po leczeniu; przy poprawie – transport albo pozostawienie w domu z zaleceniami i kontrolą POZ; przy braku poprawy – transport; kierunek: SOR lub szpital z NIV/OIT (uzgodnienie z dyspozytorem), w wariancie A także izba przyjęć z internistą (decyzja recenzenta); zniesienie na krzesełku w pozycji siedzącej z tlenem kontrolowanym; na miejscu przyjęcia – uporządkowany raport przekazania (ATMIST lub SBAR, wybór dydaktyczny).",
       "branchesIn": [
         "krok-7",
         "krok-z",
@@ -9020,8 +9495,8 @@
     "afterArrestFails": true
   },
   "debrief": {
-    "summary": "Zaostrzenie POChP leczy się tlenem kontrolowanym (cel SpO₂ 88–92%, nie 98–100%) – wąsami donosowymi 1–2 l/min albo nebulizacją napędzaną tlenem 6, 7 lub 9 l/min z salbutamolem (Ventolin) i 2–3 ml 0,9% NaCl – oraz glikokortykosteroidem ogólnoustrojowym. W karetce nebulizacja jest tylko na tlenie. Nebulizacja na tlenie w POChP niesie ryzyko hiperkapnii: należy monitorować SpO₂, nie przedłużać (BTS, praktyka dobra dla ambulansów: do 6 min) i po zakończeniu wrócić do wąsów z celem 88–92%. Pozorna poprawa SpO₂ po tlenie wysokoprzepływowym maskuje narastającą hiperkapnię (rosnące EtCO₂, senność). W wariancie A (duszność ustąpiła, parametry w normie, pacjentka nie chce jechać do szpitala) zarówno transport, jak i pozostawienie w domu z zaleceniem kontroli u lekarza POZ są decyzjami poprawnymi (decyzja recenzenta, 2026-12-06). Wytyczne GOLD 2027 (s. 108, rys. 4.4) i NICE NG115 (pkt 1.3.1) skłaniają się raczej ku hospitalizacji po ciężkim zaostrzeniu. W wariancie B (brak poprawy) pozostawienie w domu pozostaje błędem. Kierunek transportu ustala się z dyspozytorem (ustawa o PRM, art. 44 ust. 1: najbliższy SOR lub szpital wskazany przez dyspozytora). Izba przyjęć z internistą jest możliwym celem transportu ZRM (decyzja recenzenta, 2026-12-06); przy braku poprawy lub cechach niewydolności oddechowej właściwy jest SOR albo szpital z NIV/OIT (ocena izby przyjęć w wariancie B – P09-29, nadal otwarta). Chorą z ciężką dusznością znosi się na krzesełku w pozycji siedzącej, z tlenem kontrolowanym – wybór dydaktyczny (P09-31). Przed badaniami zbiera się wywiad ukierunkowany (tlen w domu, leki i inhalatory, plwocina, gorączka, wcześniejsze zaostrzenia i hospitalizacje, choroby współistniejące, palenie, czas duszności). Po leczeniu obowiązuje ponowna ocena parametrów i osłuchanie – wynik ustala wariant A albo B. Przy transporcie kończy się uporządkowanym raportem przekazania (ATMIST lub SBAR, wybór dydaktyczny); przy pozostawieniu w domu – zaleceniami i kontrolą POZ, bez twierdzeń prawnych o odmowie. Jeśli doszło do NZK, scenariusz pozostaje niezaliczony; osobno wyświetla się wynik ścieżki ALS.",
-    "source": "GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 108 (rys. 4.4) i s. 114; NICE NG115 (Chronic obstructive pulmonary disease in over 16s, publ. 2018, akt. 2019), rozdz. 1.3 „Managing exacerbations of COPD”, pkt 1.3.1 (tabela 7), 1.3.6–1.3.7; BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90); Austin i in., BMJ 2010;341:c5462, doi:10.1136/bmj.c5462; Dz.U. 2025 poz. 576. Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.",
+    "summary": "Zaostrzenie POChP leczy się tlenem kontrolowanym (cel SpO₂ 88–92%, nie 98–100%) – wąsami donosowymi 1–2 l/min albo nebulizacją napędzaną tlenem 6–9 l/min (na pokrętle: 6, 7 i 9) z salbutamolem (Ventolin) i 2–3 ml 0,9% NaCl – oraz glikokortykosteroidem ogólnoustrojowym. W karetce nebulizacja jest tylko na tlenie. Nebulizacja na tlenie w POChP niesie ryzyko hiperkapnii: należy monitorować SpO₂ i po zakończeniu wrócić do wąsów z celem 88–92%. W tej karcie nie obowiązuje limit 6 minut z BTS jako reguła: „limit 6 l” oznacza przepływ 6 l/min przy POChP, a nie czas (decyzja recenzenta, 2026-12-06, 02:57–02:59; P09-40 zamknięty). BTS (praktyka dobra, sekcja 10.4) wspomina o tlenie jako gazie napędowym do 6 min przy znanej POChP — to wzmianka źródłowa, nie reguła karty. Siarczan magnezu (Inj. Magnesii Sulfurici 20% Polpharma) 2 g i.v. jest opcją poprawną; pominięcie nie jest błędem (decyzja recenzenta, 2026-12-06, 02:57–02:59). Uwaga (neutralna): w zaostrzeniu POChP dowody na korzyść siarczanu magnezu są słabsze niż w astmie, a GOLD 2025 nie zaleca go rutynowo — w rozdziale 4 (kluczowe punkty, s. 109, oraz opcje leczenia od s. 114) wśród leków wymienia bronchodilatatory, glikokortykosteroidy systemowe i w wskazanych przypadkach antybiotyki; siarczanu magnezu nie ma na tej liście (GOLD 2025 Report, rozdz. 4). Czas wlewu 20 minut pochodzi z ChPL (wskazanie: ostry napad astmy, 1,2–2 g i.v. przez 20 minut); rozcieńczenie w 5% glukozie lub 0,9% NaCl jest dopuszczone „w razie konieczności”, ale ChPL nie podaje objętości dla tego schematu (P09-41). Pozorna poprawa SpO₂ po tlenie wysokoprzepływowym maskuje narastającą hiperkapnię (rosnące EtCO₂, senność). W wariancie A (duszność ustąpiła, parametry w normie, pacjentka nie chce jechać do szpitala) zarówno transport, jak i pozostawienie w domu z zaleceniem kontroli u lekarza POZ są decyzjami poprawnymi (decyzja recenzenta, 2026-12-06). Wytyczne GOLD 2027 (s. 108, rys. 4.4) i NICE NG115 (pkt 1.3.1) skłaniają się raczej ku hospitalizacji po ciężkim zaostrzeniu. W wariancie B (brak poprawy) pozostawienie w domu pozostaje błędem. Kierunek transportu ustala się z dyspozytorem (ustawa o PRM, art. 44 ust. 1: najbliższy SOR lub szpital wskazany przez dyspozytora). Izba przyjęć z internistą jest możliwym celem transportu ZRM (decyzja recenzenta, 2026-12-06); przy braku poprawy lub cechach niewydolności oddechowej właściwy jest SOR albo szpital z NIV/OIT (ocena izby przyjęć w wariancie B – P09-29, nadal otwarta). Chorą z ciężką dusznością znosi się na krzesełku w pozycji siedzącej, z tlenem kontrolowanym – wybór dydaktyczny (P09-31). Przed badaniami zbiera się wywiad ukierunkowany (tlen w domu, leki i inhalatory, plwocina, gorączka, wcześniejsze zaostrzenia i hospitalizacje, choroby współistniejące, palenie, czas duszności). Po leczeniu obowiązuje ponowna ocena parametrów i osłuchanie – wynik ustala wariant A albo B. Przy transporcie kończy się uporządkowanym raportem przekazania (ATMIST lub SBAR, wybór dydaktyczny); przy pozostawieniu w domu – zaleceniami i kontrolą POZ, bez twierdzeń prawnych o odmowie. Jeśli doszło do NZK, scenariusz pozostaje niezaliczony; osobno wyświetla się wynik ścieżki ALS.",
+    "source": "GOLD 2027 Report (GOLD, 20.11.2026), rozdz. 4, s. 108 (rys. 4.4) i s. 114; GOLD 2025 Report, rozdz. 4, s. 118, rozdz. 4, s. 109 i s. 114; NICE NG115 (Chronic obstructive pulmonary disease in over 16s, publ. 2018, akt. 2019), rozdz. 1.3 „Managing exacerbations of COPD”, pkt 1.3.1 (tabela 7), 1.3.6–1.3.7; BTS 2017 (O'Driscoll i in., Thorax 2017;72 Suppl 1:ii1–ii90), sekcja 10.4; Austin i in., BMJ 2010;341:c5462, doi:10.1136/bmj.c5462; Dz.U. 2025 poz. 576, Lp. 28; ChPL Inj. Magnesii Sulfurici 20% Polpharma, roztwór do wstrzykiwań, 200 mg/ml, pkt 4.2 (odczyt z lokalnej kopii PDF, chpl.com.pl/data_files/11_2016_Inj_Magnesii.pdf, 2026-12-06; nie z Rejestru Produktów Leczniczych). Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.",
     "criticalErrors": "Maska z rezerwuarem 15 albo 25 l/min i dążenie do SpO₂ 98–100% (propozycja, P09-6); pominięcie pulsoksymetru lub osłuchania płuc w kroku 1 (propozycja); leki depresyjne dla oddechu (midazolam, opioidy, benzodiazepiny – propozycja, P09-24); pozostawienie pacjentki w domu przy braku poprawy (wariant B) lub skierowanie do gabinetu POZ jako miejsca transportu (P09-30); w ścieżce ALS: brak RKO lub rezygnacja z wentylacji (propozycja, P09-22).",
     "alsResult": "Wynik ścieżki ALS (nzk-1…nzk-3) wyświetlany osobno; nie zmienia wyniku „niezaliczony” po NZK (decyzja Pawła 2026-12-06)."
   },
@@ -9038,11 +9513,12 @@
       "Lp. 11",
       "Lp. 14",
       "Lp. 23",
+      "Lp. 28",
       "Lp. 42",
       "Lp. 46"
     ],
-    "team": "DO UZUPEŁNIENIA PRZEZ RECENZENTA",
-    "teamRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+    "team": "zespół podstawowy (P) – propozycja, P09-44",
+    "teamRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu – propozycja, P09-44",
     "reviewers": [
       {
         "name": "Paweł Janowicz",
@@ -9056,9 +9532,10 @@
     "reviewDate": "— (przed recenzją)",
     "nextReviewDate": "DO UZUPEŁNIENIA",
     "unverified": [
-      "droga podania hydrokortyzonu i deksametazonu oraz budezonid (P09-10)",
+      "budezonid w nebulizacji – uznanie, dawka i schemat (P09-10)",
       "stężenia ampułek poza potwierdzonymi (P09-23)",
-      "wartości graniczne przepływów maski z rezerwuarem 0–12 l/min (P09-37); limit 6 min nebulizacji na tlenie (P09-40)",
+      "wartości graniczne przepływów maski z rezerwuarem 0–12 l/min (P09-37)",
+      "objętość rozcieńczenia siarczanu magnezu 2 g / 20 min (P09-41)",
       "progi EtCO₂ (P09-12)",
       "wszystkie liczby stanów (P09-2)",
       "limity czasu (P09-4)",
@@ -9086,7 +9563,7 @@
       "date": "2026-12-06",
       "topic": "nebulizacja przy POChP z hiperkapnią",
       "result": "ZGODNE (BTS R2; GOLD 2027 s. 114)",
-      "detail": "Decyzja recenzenta (2026-12-06): w karetce nebulizacja tylko na tlenie, poprawny przepływ 6, 7 i 9 l/min (decyzja recenzenta, 2026-12-06, 02:44; P09-25b zamknięty); opcja poprawna obok wąsów, z Ventolinem 2,5–5 mg (ChPL) i 2–3 ml 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40; P09-39 zamknięty). BTS R2 preferuje powietrze – w tym zespole niedostępne (P09-9, P09-25c zamknięte). Praktyka dobra BTS (sekcja 10.4): tlen jako gaz napędowy do 6 min przy znanej POChP, monitorowanie SpO₂, potem powrót do celu 88–92% (limit czasu – P09-40)."
+      "detail": "Decyzja recenzenta (2026-12-06): w karetce nebulizacja tylko na tlenie, poprawny przepływ 6, 7 i 9 l/min (decyzja recenzenta, 2026-12-06, 02:44; P09-25b zamknięty); opcja poprawna obok wąsów, z Ventolinem 2,5–5 mg (ChPL) i 2–3 ml 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40; P09-39 zamknięty). BTS R2 preferuje powietrze – w tym zespole niedostępne (P09-9, P09-25c zamknięte). Potwierdzenie 02:59: poprawny zakres 6–9 l/min = na pokrętle 6, 7 i 9; pasma bez zmian. Limit 6 minut z BTS (sekcja 10.4) nie jest regułą karty (P09-40 zamknięty, 02:57–02:59): „limit 6 l” = przepływ, nie czas. W debriefingu zostaje neutralna wzmianka ze źródłem. Monitorowanie SpO₂ i powrót do celu 88–92% pozostają."
     },
     {
       "date": "2026-12-06",
@@ -9098,7 +9575,7 @@
       "date": "2026-12-06",
       "topic": "drug list vs Dz.U. 2025 poz. 576",
       "result": "ZGODNE (lokalna kopia aktu)",
-      "detail": "Lp. 1–47 (w tym 37a, 41a, 46a): salbutamol Lp. 42 (nebulizacja i wstrzykiwanie), hydrokortyzon 23, deksametazonu fosforan 11, budezonid 6 (zawiesina do nebulizacji), tlen 46, adrenalina 14, furosemid 17, midazolam 33. Brak prednizonu, metyloprednizolonu, aminofiliny."
+      "detail": "Lp. 1–47 (w tym 37a, 41a, 46a): salbutamol Lp. 42 (nebulizacja i wstrzykiwanie), hydrokortyzon 23, deksametazonu fosforan 11, budezonid 6 (zawiesina do nebulizacji), magnezu siarczan (Magnesii sulfas) 28, tlen 46, adrenalina 14, furosemid 17, midazolam 33. Brak prednizonu, metyloprednizolonu, aminofiliny."
     },
     {
       "date": "2026-12-06",
@@ -9122,7 +9599,7 @@
       "date": "2026-12-06",
       "topic": "ChPL (odczyt z serwisów zewnętrznych)",
       "result": "OGRANICZONE",
-      "detail": "Ventolin do nebulizacji (2,5–5 mg; ampułki 2,5 ml z 2,5 mg lub 5 mg), Dexaven/Deksametazon Accord 4 mg/ml, Midazolam B. Braun 5 mg/ml (pkt 4.3: sedacja płytka u chorych z ciężką niewydolnością oddechową – przeciwwskazanie). Nie z Rejestru Produktów Leczniczych."
+      "detail": "Ventolin do nebulizacji (2,5–5 mg; ampułki 2,5 ml z 2,5 mg lub 5 mg), Dexaven/Deksametazon Accord 4 mg/ml, Inj. Magnesii Sulfurici 20% Polpharma 200 mg/ml (pkt 4.2: ostry napad astmy 1,2–2 g i.v. przez 20 minut; rozcieńczenie 5% glukoza lub 0,9% NaCl w razie konieczności, bez podanej objętości – P09-41), Midazolam B. Braun 5 mg/ml (pkt 4.3: sedacja płytka u chorych z ciężką niewydolnością oddechową – przeciwwskazanie). Nie z Rejestru Produktów Leczniczych."
     }
   ],
   "openPointsDetail": [
@@ -9140,15 +9617,15 @@
     },
     {
       "id": "P09-3",
-      "step": "krok-1 (assessment)",
+      "step": "krok-1 i pozostałe kroki z grupami",
       "status": "otwarty",
-      "question": "Wymagane grupy pomiarów: SpO₂ (brak = błąd krytyczny), oddech i ciśnienie (brak = niekrytyczny). Zasada „jeden błąd na grupę”: czy zostaje? Przy regule „najwyżej 1 błąd niekrytyczny” pominięcie dwóch grup = niezaliczony."
+      "question": "PROPOZYCJA zasady silnika: pominięcie kroku daje 1 błąd o wadze najsurowszego braku w tym kroku (np. krok-1: krytyczny z powodu braku SpO₂; krok-3: niekrytyczny), a nie osobny błąd za każdą grupę. Czy zatwierdzasz?"
     },
     {
       "id": "P09-4",
       "step": "wszystkie limity czasu",
       "status": "otwarty",
-      "question": "Limity czasu i `timeout.critical` nie są ustalone: podano propozycje (`timeLimitProposalSec`): krok-w 60 s, krok-1 60 s, krok-1b 45 s, krok-2 30 s, krok-3 45 s, krok-3r 45 s, krok-3s 45 s, krok-4 30 s, krok-5 30 s, krok-6 30 s, krok-7 60 s, krok-z 45 s, ALS 10–15 s."
+      "question": "Limity pozostają `timeLimitSec: null` do Twojej decyzji. Propozycje (`timeLimitProposalSec`, oznaczone `didacticChoice`): krok-w 60 s, krok-1 60 s, krok-1b 45 s, krok-2 30 s, krok-3 45 s, krok-3r 45 s, krok-3s 45 s, krok-4 30 s, krok-5 30 s, krok-6 30 s, krok-7 60 s, krok-z 45 s, ALS 10–15 s. Timeout.critical nieustalone."
     },
     {
       "id": "P09-5",
@@ -9187,7 +9664,8 @@
       "id": "P09-10",
       "step": "krok-3",
       "status": "otwarty",
-      "question": "Dawki rozstrzygnięte decyzją recenzenta (2026-12-06): hydrokortyzon (Corhydron) 200 mg, deksametazon (Dexaven) 8 mg. Droga podania obu (i.v. / i.m.?) – do potwierdzenia przez Pawła. Budezonid w nebulizacji (GOLD: możliwa alternatywa) – uznać za poprawny? Dawka i schemat budezonidu niepodane."
+      "question": "Droga podania hydrokortyzonu (Corhydron) 200 mg i deksametazonu (Dexaven) 8 mg: dożylna (decyzja recenzenta, 2026-12-06, 02:57–02:59). Otwarte pozostaje: budezonid w nebulizacji (GOLD: możliwa alternatywa) – uznać za poprawny? Dawka i schemat budezonidu niepodane.",
+      "decision": "Droga podania hydrokortyzonu (Corhydron) 200 mg i deksametazonu (Dexaven) 8 mg: dożylna (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:57–02:59). Otwarte pozostaje uznanie budezonidu w nebulizacji oraz jego dawka i schemat."
     },
     {
       "id": "P09-11",
@@ -9287,7 +9765,7 @@
       "step": "krok-2 (nebulizator)",
       "status": "rozstrzygnięty",
       "question": "Przepływy nebulizacji na tlenie, po dopasowaniu do pokrętła: 6, 7 i 9 l/min poprawne; 0–5 oraz 12–25 l/min niekrytyczne.",
-      "decision": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44): po dopasowaniu do pokrętła (0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min; nie ma 8) poprawne są 6, 7 i 9 l/min; 0–5 oraz 12–25 l/min = niekrytyczne."
+      "decision": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:44): po dopasowaniu do pokrętła (0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min; nie ma 8) poprawne są 6, 7 i 9 l/min; 0–5 oraz 12–25 l/min = niekrytyczne. Potwierdzenie (2026-12-06, 02:59): poprawny zakres 6–9 l/min, na pokrętle 6, 7 i 9; pasma oceny bez zmian."
     },
     {
       "id": "P09-25c",
@@ -9300,7 +9778,7 @@
       "id": "P09-26",
       "step": "krok-2",
       "status": "otwarty",
-      "question": "Reguły interakcji `oxygenTherapy`: ocena ustawienia zatwierdzonego, opóźnienie monitora (ok. 20 s), spójność z podkrokiem salbutamolu (d1/d2 = tlen 6, 7 lub 9 l/min z Ventolinem i NaCl; d3 = 15 l/min bez limitu i bez kontroli SpO₂)."
+      "question": "Opóźnienie reakcji monitora po zatwierdzeniu ustawienia tlenu: propozycja ok. 20 s (`didacticChoice`). Zatwierdzasz tę wartość? Reszta: ocena ustawienia zatwierdzonego; spójność z podkrokiem salbutamolu (d1/d2 = 6–9 l/min, na pokrętle 6, 7 i 9, z NaCl; d3 = 15 l/min bez limitu i bez kontroli SpO₂)."
     },
     {
       "id": "P09-27",
@@ -9378,8 +9856,33 @@
     {
       "id": "P09-40",
       "step": "krok-2, krok-3",
+      "status": "rozstrzygnięty",
+      "question": "Czas trwania nebulizacji na tlenie: BTS, praktyka dobra „Driving gas for nebulised treatment in ambulances” (sekcja 10.4) – do 6 min przy znanej POChP. Czy ten limit obowiązuje w tym scenariuszu?",
+      "decision": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:57–02:59): „Tak limit 6 l, a potem 6l” rozumiemy jako przepływ 6 l/min przy POChP, nie jako limit 6 minut. Limit 6 minut z BTS (sekcja 10.4) nie jest regułą tej karty; w debriefingu zostaje tylko neutralna wzmianka ze źródłem. Pasma oceny nebulizacji (6, 7 i 9 poprawne) bez zmian — potwierdzenie 02:59, że 6–9 l/min to na pokrętle 6, 7 i 9."
+    },
+    {
+      "id": "P09-41",
+      "step": "krok-3 (siarczan magnezu)",
       "status": "otwarty",
-      "question": "Czas trwania nebulizacji na tlenie: BTS, praktyka dobra „Driving gas for nebulised treatment in ambulances” (sekcja 10.4) – do 6 min przy znanej POChP. Czy ten limit obowiązuje w tym scenariuszu, skoro nebulizacja na tlenie 6–8 l/min jest poprawną tlenoterapią? PROPOZYCJA: tak, z monitorowaniem SpO₂ i powrotem do wąsów, cel 88–92%."
+      "question": "Objętość rozcieńczenia siarczanu magnezu 2 g i.v. w ciągu 20 minut: ChPL Inj. Magnesii Sulfurici 20% Polpharma, pkt 4.2, dopuszcza rozcieńczenie „w razie konieczności” w 5% glukozie lub 0,9% NaCl, ale nie podaje objętości dla schematu 1,2–2 g przez 20 minut (wskazanie: ostry napad astmy). Jaka objętość w tym zespole?"
+    },
+    {
+      "id": "P09-42",
+      "step": "krok-3 (hydrokortyzon)",
+      "status": "otwarty",
+      "question": "Hydrokortyzon ma tylko jedną opcję dawki: 200 mg i.v. (Twoja decyzja). Nie dodano dystraktorów dawki, bo nie ma ich w źródłach karty — nie zgadujemy. Czy dodać dystraktory? Propozycja: tylko ze źródłem albo jako `didacticChoice` z Twoim wskazaniem dawek."
+    },
+    {
+      "id": "P09-43",
+      "step": "krok-3 (łączenie parametrów)",
+      "status": "otwarty",
+      "question": "PROPOZYCJA zasady silnika: po kilku poprawnych lekach dla każdego parametru zachować najkorzystniejszy trend (trend inny niż `none` nie jest nadpisywany przez późniejszy lek z `none`) — żeby hydrokortyzon nie kasował efektu salbutamolu na monitorze. Gdy gracz nie poda żadnego leku: `noSelection.paramsAfter` = stan nieleczonej obturacji (W3_AM) i przesunięcie drabiny −1. Zatwierdzasz?"
+    },
+    {
+      "id": "P09-44",
+      "step": "metadane",
+      "status": "otwarty",
+      "question": "PROPOZYCJA roli gracza: ratownik medyczny w zespole podstawowym (P), kierownik zespołu. Zatwierdzasz?"
     }
   ],
   "changesAfterLegal": [],

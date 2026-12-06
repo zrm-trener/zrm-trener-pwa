@@ -245,31 +245,43 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
 - `skipGrade`: gdy nic nie zrobiono, jeden błąd tej wagi zamiast błędów za grupy.
 - `backgroundDrift`, `paramsAfterIfMissingRequired`, `deterioration.everySec`: zob. 7.8.
 
-### 7.3. `auscultation` — osłuchiwanie
-- `points: [{ id, label, view: "front"|"back", group, required, finding | findingByVariant, audio? }]`.
-- Grafika zastępcza SVG (strefy `id="ausk-<id>"`, podpis „grafika zastępcza”) + dostępna lista przycisków ≥48 px;
-  „Zakończ osłuchiwanie”. `audio` jest opcjonalne i na razie nic nie jest odtwarzane.
-- Grupa wykonana, gdy kliknięto wszystkie jej wymagane punkty. `scoring.allMissingCritical: true` → brak jakiegokolwiek
-  kliknięcia = jeden błąd krytyczny. `nextByVariant: { A, B }` — rozgałęzienie po wariancie przebiegu.
+### 7.3. `auscultation` — osłuchiwanie (bez podpowiedzi)
+- `points: [{ id, label, view: "front"|"back", group, required, anatomy?, finding | findingByVariant, audio? }]`, `views`, `scoring`.
+- **Ratownik nie widzi pól osłuchiwania ani ich nazw przed przyłożeniem.** UI pokazuje samą anatomię (`js/screens/anatomy-svg.js`: przód i tył,
+  przełącznik Przód/Tył), bez okręgów, numerów, podświetleń i listy punktów. Strefy trafień (`ausk-<id>`) są **niewidoczne** i leżą w `js/anatomy.js`
+  (JSON nie ma współrzędnych): promień 15 j. rysunku 200×200 ≈ 54 px przy 360 px szerokości (≥ 48 px). Punkt ≠ strefa w JSON: id muszą zgadzać się z `points`.
+- Dotyk (albo Enter/spacja przy kursorze sterowanym strzałkami: krok 10 j. viewBox 400, Shift = 30) → silnik `tapAt(view, x, y)` stawia
+  znacznik stetoskopu **dokładnie w miejscu dotyku** (36 dp; trafienie: pełna tarcza z ✓, poza strefą: kreskowana z ×; starsze przyłożenia mniejsze).
+  Trafienie = najbliższy środek w promieniu strefy → punkt osłuchany, na ekranie `finding` (w kroku 3s `findingByVariant`) + lista „Osłuchane:” (tylko osłuchane).
+  Poza strefą: znacznik bez opisu medycznego, **zbędne kliknięcie bez konsekwencji** (`extraClicksPenalty: 0`). Tekst dla chybienia ma dostarczyć lekarz (otwarte).
+- `clickPoint(id)` zostaje (testy silnika). Wynik kroku: `details.heardIds`, `details.taps[{view,x,y,id|null}]`, `details.extraTaps`.
+- Omówienie (dopiero po kroku): **mapa punktów** — osłuchane (koło ✓), pominięte wymagane (kwadrat !), pominięte nieobowiązkowe (koło kreskowane),
+  przyłożenia poza strefami (×) + legenda (kształt, ikona i kolor).
+- Dostępność: rysunek to jeden obszar `role="application"` z opisem (strzałki + Enter), nazwy dopiero po przyłożeniu w `aria-live`; **pełna dostępność dla czytnika ekranu bez podpowiedzi jest otwarta**.
+- Ocena: grupa wykonana, gdy trafiono wszystkie jej wymagane punkty (bez wymaganych: dowolny). Brak jakiegokolwiek trafienia = pominięcie kroku (jeden błąd, `scoring.allMissingCritical` → krytyczny);
+  `scoring.missingRequired` — częściowy brak = jeden błąd. `nextByVariant: { A, B }` — rozgałęzienie po wariancie.
+- Rysunek: własny (domyślnie) albo szkic Projektanta v4 w trybie dev `&rysunek=projektant` (`scenarios/dev/grafika/klatka-*-v4.svg`; strefy czytane z `circle.zk-hit` grup `ausk-*`,
+  `.zk-dot`/`.zk-num` ukryte klasą `zk-tryb-test`). Podmiana na v5 = podmiana plików (te same id i współrzędne).
 
-### 7.4. `oxygenTherapy` — tlen
-- `flowSelection.values` / `devices[].flowRange.values`: **dyskretna lista wartości pokrętła** (karta 09: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min).
-  UI buduje z niej segmenty (radiogroup, strzałki, ≥48 px) — wartości nigdy nie są wpisane w kod; brak suwaka.
-  Starszy zapis `min/max/step` jest nadal akceptowany.
-- `devices[]: { id, label, deviceGrade, deviceStageDelta, flowBands: [{ min, max, values?, severity, stageDelta, paramsAfter, paramsAfterVariantB?, paramsLater? }], drivingGas? }`.
-- Każda wartość pokrętła musi należeć do dokładnie jednego pasma (walidator). Ocena = gorsza z `deviceGrade` i pasma;
-  pasmo „bez oceny” nie zmienia wyniku. `stageDelta` = mniejsza z obu.
-- `confirm.label` — przycisk zatwierdzenia (aktywny po wyborze sposobu i przepływu); `confirm.readjust` — zmiana do zatwierdzenia.
+### 7.4. `oxygenTherapy` — tlen (pokrętło)
+- `flowSelection.values` / `devices[].flowRange.values`: dyskretna lista wartości pokrętła (karta 09: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min). Nigdy nie wpisana w kod.
+- UI (spec. Projektanta v2): **tarcza o N pozycjach** (0 u góry, zgodnie z ruchem wskazówek, odstęp co indeks), przyciski − (lewy) i + (prawy) 48 dp,
+  `role="slider"` (`aria-valuenow` = indeks, `aria-valuetext` „N litrów na minutę”), klawiatura (strzałki, Home/End), segment tarczy jako dodatkowy cel. Start na 0
+  po wyborze sposobu podania, zatwierdzenie przy 0 możliwe. Bez stref koloru, bez oznaczeń zakresów. Przy nebulizacji: „Lek wybierzesz w kroku 3.”
+- Nie ma `drivingGas`: parametry z pasma przepływu. `deviceOrder.mode: "randomPerAttempt"` — kolejność trzech sposobów losowana raz na podejście.
+- `devices[]: { id, label, deviceGrade, deviceStageDelta, flowBands: [{ min, max, values?, severity, stageDelta, paramsAfter, paramsAfterByVariant?, paramsLater? }] }`;
+  każda wartość pokrętła należy do dokładnie jednego pasma (walidator). Ocena = gorsza z `deviceGrade` i pasma.
+- `confirm.label`, `confirm.readjust`. Opóźnienie monitora po zmianie tlenu (≈20 s): `engineRules.monitorDelayAfterOxygenSec.value` — stosowane tylko, gdy pole istnieje.
 
 ### 7.5. `drugSelection` — leki
-- `items: [{ id, label, group?, correct, neutral?, errorSeverity?, stageDelta?, paramsAfter?, doseStep? }]`,
-  `doseStep: { question, options: [{ id, label, grade|correct, explanation, paramsAfter?, paramsLater? }] }`, `selection.maxItems`.
-- Wybór ampułki, potem podkrok dawki/drogi (opcje w kolejności losowej, stałej w obrębie sesji). Ampułka bez wybranej dawki
-  nie jest liczona jako podana. Wybory są ostateczne. `neutral` nie zabiera limitu.
-- `paramsAfterRule` (karta 09): parametry po ostatnim błędzie, a bez błędów — po ostatniej poprawnej ampułce.
+- `items: [{ id, label, group?, correct, neutral?, errorSeverity?, stageDelta?, paramsAfter?, doseStep?, doseStepPending?, doseStepMissingReason?, concentration?, concentrationConfirmed? }]`,
+  `noSelection: { grade, stageDelta, paramsAfter?, … }` (nic nie podano: jeden błąd + `paramsAfter`), `selection.maxItems`.
+- Wybór ampułki, potem podkrok dawki/drogi (opcje w kolejności losowej, stałej w obrębie podejścia). Lek bez wybranej dawki nie jest podany. Wybory ostateczne.
+- `doseStepPending: true` (+ `doseStepMissingReason`) — lek poprawny bez podkroku dawki (budezonid, P09-10). `doseStep.singleOption` (hydrokortyzon 200 mg) — jedna opcja, nadal wymagana.
+- **Parametry po lekach**: dla każdego parametru bierzemy najkorzystniejszy trend spośród podanych leków (`bestFavorableTrend`: skrajna wartość w kierunku trendu, trend `none` niczego nie nadpisuje, przy konflikcie wygrywa późniejszy);
+  po błędzie — `paramsAfter` ostatniego błędu. Dawka i krok-3 prowadzą do `krok-3r`.
+- **Stężenie**: pole `concentration` to czysty tekst; pokazujemy je tylko przy `concentrationConfirmed: true`, w przeciwnym razie „Stężenie: do potwierdzenia” (panel wybranego leku).
 - **UI (zasada prawnika):** na przyciskach i grafikach tylko nazwy substancji, bez nazw handlowych, logotypów i ®.
-  Etykiety z JSON pokazujemy 1:1 — nazwa handlowa w etykiecie to błąd treści do poprawy w karcie, nie w kodzie.
-  Stężenie nie jest wyświetlane (pole zawiera nazwy producentów; czeka na `concentrationConfirmed`).
 
 ### 7.6. `checklist` i `handover`
 - `checklist`: `items`, `requiredItemIds`, opcjonalny `subtype` (`history`, `homeAdvice`). Brak wymaganej pozycji = błąd
@@ -278,17 +290,19 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
 - Oba typy nie przesuwają drabiny pogorszenia.
 
 ### 7.7. `paramsAfter`, warianty i `paramsLater`
-- `paramsAfter` (opcji, pasma, dawki) nakłada się na parametry **następnego** kroku (strzałka i „wzrost/spadek” wg `trend`);
-  zmienia też parametry ukryte (wartość widać po pomiarze).
-- Wariant przebiegu `A|B` (`courseVariants`) jest przypisywany przy starcie (na tej gałęzi: A, w dev `&wariant=B`).
-  W wariancie B używane są `paramsAfterVariantB`, `paramsByVariant.B`, `gradeByVariant.B`, `findingByVariant.B`, `nextByVariant.B`.
-  Gdy poprawna opcja ma tylko ogólne `paramsAfter`, a następny węzeł ma `paramsByVariant.B`, wygrywa węzeł.
-- `paramsLater`: zmiana opóźniona — stosowana przy wejściu w krok po następnym.
+- `paramsAfter` nakłada się na parametry **następnego** kroku (strzałka i „wzrost/spadek” wg `trend`); zmienia też parametry ukryte.
+- **`paramsAfterByVariant: { A, B }`** działa w każdym kroku i opcji (pasmo, dawka, opcja decyzji, węzeł); `afterFor(obiekt, wariant)` wybiera mapę, gdy brak wariantu — `paramsAfter`.
+  Walidator (`validateAfterMaps`) sprawdza klucze wariantów i parametry.
+- **`assignmentMode: "randomAtStart"`** (`courseVariants`): wariant A/B losowany raz na starcie próby i zapisany w wyniku (`variantMode`); w dev `&wariant=A|B` wymusza.
+- `paramsLater`: zmiana opóźniona — przy wejściu w krok po następnym.
+- Parametry **oceny** (np. AVPU) są w `assessmentSchema` (osobno od `paramSchema`; nie jest to wartość na monitorze, tylko wynik oceny pokazany pod monitorem).
 
 ### 7.8. Drabina pogorszenia (`deteriorationLadder`) i ścieżka ALS
 - `stages: [{ id, label, params, node? }]`; etap z `node` (karta 09: etap 3 → `nzk-1`) = NZK.
 - `transitions: { bladKrytyczny, bladNiekrytyczny, timeout, bezczynnoscCoEverySec }` (liczby ≤ 0).
 - Na krok przypada jedno przesunięcie: najgorszy `stageDelta` z błędów kroku (`stageDelta` opcji ma pierwszeństwo).
+  Pominięcie całego kroku = jeden błąd o wadze najcięższego pominiętego wymagania (P09-3). NZK w trakcie kroku tylko po błędzie krytycznym (P09-21; teraz: wybór leku).
+  Niekrytyczne błędy w `krok-4`/`4b` prowadzą do `krok-5`; scenariusz kończy się tylko krytycznym pozostawieniem pacjentki w domu.
   Zwłoka: 3 okresy `everySec` = 1 etap, liczone przy zamknięciu kroku. Etap 1–2 nakłada swoje `params` na węzeł.
 - Po dojściu do etapu NZK silnik przechodzi do `nzk-1` → `nzk-2` → `nzk-3` (`branch: "nzk"`), które są oceniane jak decyzje.
   Po NZK scenariusz jest **niezaliczony** (`passRule.afterArrestFails`, domyślnie `true`).
@@ -303,3 +317,9 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
 `validateScenario` przyjmuje nowe typy i odrzuca złe dane czytelnym komunikatem z identyfikatorem węzła, np.
 „Węzeł „krok-2”, „nasal”: przepływ 0 należy do kilku pasm flowBands.”, „Węzeł „krok-1”, akcja „a-pulsoksymetr”: parametr „spo3” nie istnieje w paramSchema.”,
 „deteriorationLadder: etap 3 wskazuje nieistniejący węzeł „nzk-9”.” Testy: `testy/run-karta09.mjs`.
+
+### 7.11. Tryb dev (`?dev=09`), limity, testy
+- `?dev=09` (karta poza `index.json`, baner „makieta, niezatwierdzona klinicznie”), `&wariant=A|B`, `&limity=propozycja` (limity z `timeLimitProposalSec`; bez tej flagi kroki bez licznika), `&rysunek=projektant`, `?dev=0` — reset.
+  Wyniki dev nie trafiają do Postępów, recenzji ani licznika dziennego.
+- Rola gracza (`playerRole`) na briefingu. Monitor: zwarty, przyklejony pod paskiem czasu (`.ix-sticky`), parametry z `paramSchema` + wiersz wyników oceny.
+- `testy/run-v060.mjs` na dowolnym katalogu: `ZRM_REPO=/ścieżka/do/pwa PWA_URL=… node testy/run-v060.mjs`.

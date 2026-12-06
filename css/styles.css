@@ -437,7 +437,7 @@ button.chip { min-height: 48px; padding: 4px 14px; }
 .cred-reviewers summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; }
 
 /* ---------- kroki interaktywne (karta 09+, format rozszerzony) ---------- */
-.play-body.ix-body { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.play-body.ix-body { overflow: visible; }
 .monitor .mgrid-all { grid-template-columns: repeat(3, 1fr); row-gap: 6px; }
 .monitor .mgrid-all .mp:nth-child(3n + 1) { border-left: 0; }
 .monitor .mp[data-measured="0"] .mv { font-size: var(--fs-small); color: var(--mon-label); font-weight: 700; }
@@ -470,14 +470,113 @@ button.chip { min-height: 48px; padding: 4px 14px; }
 .warn-inline[hidden] { display: none; }
 .ix-finding:empty { display: none; }
 .ix-finding { background: var(--surface-container-high); border-radius: var(--r-m); padding: 8px 12px; }
-.ausk-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.ausk-fig { margin: 0; text-align: center; }
-.ausk-svg { width: 100%; max-width: 200px; height: auto; }
-.ausk-torso { fill: var(--surface-container-high); stroke: var(--outline); stroke-width: 1.5; }
-.ausk-line { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
-.ausk-lr { font-size: 11px; font-weight: 800; fill: var(--on-surface-variant); }
-.ausk-zone { fill: transparent; stroke: var(--secondary); stroke-width: 2; cursor: pointer; }
-.ausk-zone.on { fill: var(--secondary); }
 .ix-groups ul, .bad-box ul { margin: 4px 0 0; padding-left: 18px; }
 .ix-btn[role="radio"], .ix-btn[role="checkbox"] { flex-direction: row; align-items: center; gap: 10px; }
 .ix-btn[role="radio"]::before, .ix-btn[role="checkbox"]::before { flex: none; font-size: 1.125rem; }
+
+/* ---------- zwarty monitor przyklejony u góry kroku interaktywnego ---------- */
+.ix-sticky { position: sticky; top: calc(var(--timerbar-h, 62px) - 1px); z-index: 4; background: var(--surface); padding: 0 0 6px; margin: 0 0 4px; }
+.monitor.monitor-compact { padding: 6px 8px 6px; border-radius: var(--r-m); }
+.monitor-compact .mgrid-all { row-gap: 4px; }
+.monitor-compact .mp { padding: 1px 6px; }
+.monitor-compact .ml { font-size: 0.6875rem; }
+.monitor-compact .mrow { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 3px; line-height: 1.15; }
+.monitor-compact .mv { font-size: 1.125rem; }
+.monitor-compact .mu { font-size: 0.6875rem; }
+.monitor-compact .trend { font-size: 0.6875rem; width: 100%; min-height: 0.8em; }
+.monitor-compact .trend:empty { display: none; }
+.monitor-compact .mp[data-measured="0"] .mv { font-size: 0.75rem; }
+.ix-delay { margin: 4px 6px 0; font-size: 0.6875rem; color: var(--mon-warn); }
+.ix-delay[hidden] { display: none; }
+.ix-assess { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 5px 10px 0; font-size: var(--fs-small); color: var(--on-surface-variant); }
+.ix-assess b { color: var(--on-surface); }
+.ix-conc { color: var(--on-surface-variant); font-weight: 600; }
+.ix-btn[aria-pressed="true"] .ix-conc { color: inherit; }
+
+/* ---------- rysunek poglądowy klatki piersiowej (osłuchiwanie): kolory jasny / ciemny ---------- */
+.ausk-svg {
+  --ausk-skin: var(--surface-container-high); --ausk-skin-line: var(--outline);
+  --ausk-lung: #f4bcae; --ausk-lung-line: #c4837a; --ausk-fissure: #b3706a;
+  --ausk-heart: #cf7f87; --ausk-heart-line: #94505a; --ausk-diaph: #e8bfb0; --ausk-diaph-line: #bd887c;
+  --ausk-bone: #f0e4cd; --ausk-bone-line: #ad9a7e; --ausk-trachea: #d3c2a3;
+}
+:root[data-mode="dark"] .ausk-svg {
+  --ausk-lung: #b87d74; --ausk-lung-line: #e6ada1; --ausk-fissure: #ecc0b6;
+  --ausk-heart: #a95d69; --ausk-heart-line: #e0a0aa; --ausk-diaph: #8d625b; --ausk-diaph-line: #c99b92;
+  --ausk-bone: #d3c5a6; --ausk-bone-line: #6e6350; --ausk-trachea: #cbbd9e;
+}
+.ausk-skin { fill: var(--ausk-skin); stroke: var(--ausk-skin-line); stroke-width: 1.2; }
+.ausk-lung { fill: var(--ausk-lung); stroke: var(--ausk-lung-line); stroke-width: 1.1; }
+.ausk-fissure { fill: none; stroke: var(--ausk-fissure); stroke-width: 1; stroke-dasharray: 4 2.5; stroke-linecap: round; }
+.ausk-heart { fill: var(--ausk-heart); stroke: var(--ausk-heart-line); stroke-width: 1.1; opacity: 0.94; }
+.ausk-vessel { fill: none; stroke: var(--ausk-heart-line); stroke-width: 3.2; stroke-linecap: round; opacity: 0.8; }
+.ausk-diaph { fill: var(--ausk-diaph); stroke: var(--ausk-diaph-line); stroke-width: 1; }
+.ausk-trachea { fill: none; stroke: var(--ausk-trachea); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+.ausk-bone { fill: var(--ausk-bone); stroke: var(--ausk-bone-line); stroke-width: 0.9; }
+.ausk-bone-line { fill: none; stroke: var(--ausk-bone); stroke-linecap: round; }
+.ausk-bone-out { fill: none; stroke: var(--ausk-bone-line); stroke-linecap: round; }
+.ausk-scap { fill: var(--ausk-bone); fill-opacity: 0.78; stroke: var(--ausk-bone-line); stroke-width: 1; stroke-linejoin: round; }
+
+/* ---------- osłuchiwanie: rysunek bez podpowiedzi, znaczniki stetoskopu, mapa w omówieniu ---------- */
+.ausk-figs { display: block; }
+.ausk-fig { margin: 0; }
+.ausk-fig[hidden] { display: none; }
+.ausk-svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ausk-fig .ausk-svg { cursor: crosshair; }
+.ausk-svg:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; border-radius: var(--r-m); }
+.ausk-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 8px; }
+.ausk-tabs .ix-seg[aria-selected="true"] { background: var(--secondary-container, var(--surface-container-highest)); border-color: var(--secondary); font-weight: 800; }
+.ausk-cursor { display: none; pointer-events: none; }
+.ausk-svg:focus-visible .ausk-cursor { display: block; }
+.ausk-cursor-ring { fill: none; stroke: var(--secondary); stroke-width: 3; }
+.ausk-cursor-disc { fill: var(--surface); stroke: var(--on-surface); stroke-width: 2.5; }
+.ausk-cursor-arm { stroke: var(--on-surface); stroke-width: 3; stroke-linecap: round; }
+.ausk-marks { pointer-events: none; }
+.ausk-mark-disc { stroke-width: 2.5; }
+.ausk-mark.hit .ausk-mark-disc { fill: var(--primary); stroke: var(--on-primary); }
+.ausk-mark.hit .ausk-mark-arm { stroke: var(--primary); stroke-width: 5; stroke-linecap: round; }
+.ausk-mark.hit .ausk-mark-icon { stroke: var(--on-primary); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ausk-mark.miss .ausk-mark-disc { fill: none; stroke: var(--on-surface-variant); stroke-dasharray: 5 4; }
+.ausk-mark.miss .ausk-mark-icon { stroke: var(--on-surface-variant); stroke-width: 2.6; fill: none; stroke-linecap: round; }
+.ausk-mark.small .ausk-mark-disc { stroke-width: 2; }
+svg.zk.zk-tryb-test .zk-dot, svg.zk.zk-tryb-test .zk-num { display: none; }
+svg.zk.zk-tryb-test .zk-hit { fill: transparent; stroke: none; }
+.ausk-heard { margin: 6px 0; }
+.ix-heard-list { margin: 4px 0 0; padding-left: 18px; }
+.ausk-map-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ausk-map-fig { margin: 0; text-align: center; }
+.ausk-map-fig .ausk-svg { max-width: 220px; }
+.ausk-map-pt circle, .ausk-map-pt rect { stroke-width: 2.2; }
+.ausk-map-pt .ic { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ausk-map-pt.heard circle { fill: var(--secondary-container); stroke: var(--on-secondary-container); }
+.ausk-map-pt.heard .ic { stroke: var(--on-secondary-container); }
+.ausk-map-pt.missed rect { fill: var(--uwaga-container); stroke: var(--uwaga-main); }
+.ausk-map-pt.missed .ic { stroke: var(--uwaga-on-container); }
+.ausk-map-pt.optional circle { fill: none; stroke: var(--on-surface-variant); stroke-dasharray: 5 4; }
+.ausk-map-extra path, .ausk-map-extra-ic { fill: none; stroke: var(--on-surface-variant); stroke-width: 3; stroke-linecap: round; }
+.ausk-legend { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.ausk-legend li { display: flex; align-items: center; gap: 8px; }
+.ausk-legend-ic { flex: none; width: 24px; height: 24px; }
+
+/* ---------- pokrętło przepływu tlenu (spec. Projektanta v2): tarcza 12 pozycji, − / + 48 dp ---------- */
+.ix-dial { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 4px 0 8px; }
+.ix-dial .ix-flow-val { margin: 0; font-size: 1.75rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; text-align: center; }
+.ix-dial-row { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.ix-dial-btn { flex: none; width: 48px; height: 48px; min-width: 48px; border-radius: 50%; border: 2px solid var(--outline); background: var(--surface); color: var(--on-surface); font-size: 1.75rem; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.ix-dial-btn:disabled { opacity: 0.4; cursor: default; }
+.ix-dial-btn:focus-visible, .ix-dial-wrap:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+.ix-dial-wrap { width: 168px; height: 168px; border-radius: 50%; touch-action: manipulation; }
+.ix-dial-wrap[data-disabled="1"] { opacity: 0.5; }
+.ix-dial-svg { display: block; width: 100%; height: 100%; }
+.ix-dial-disc { fill: #fff; stroke: #727880; stroke-width: 2; }
+.ix-dial-seg { fill: transparent; cursor: pointer; }
+.ix-dial-seg.zero { fill: #d8e2ff; }
+.ix-dial-tick { stroke: #727880; stroke-width: 1.4; }
+.ix-dial-num { font-size: 15px; font-weight: 800; fill: #1a1c1e; pointer-events: none; font-variant-numeric: tabular-nums; }
+.ix-dial-seg.zero + .ix-dial-num { fill: #021a40; }
+.ix-dial-knob { transform-box: fill-box; transform-origin: center; transition: transform 160ms var(--ease); pointer-events: none; }
+:root[data-motion="reduce"] .ix-dial-knob { transition: none; }
+.ix-dial-knob-body { fill: #2b2f36; stroke: #14171c; stroke-width: 2; }
+.ix-dial-dot { fill: #fff; }
+.ix-dial-unit { font-size: 13px; font-weight: 800; fill: #fff; pointer-events: none; }
+.ausk-svg[data-pointer="1"]:focus-visible { outline: none; }
