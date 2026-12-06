@@ -111,9 +111,12 @@ export function validateScenario(scenario) {
       throw new ScenarioError(`Zduplikowane id parametru: ${p.id}.`);
     }
     if (p.favorable != null) {
-      const t = (p.favorable && typeof p.favorable === "object") ? p.favorable.toward : p.favorable;
-      const range = Array.isArray(t) && t.length === 2 && Number.isFinite(Number(t[0])) && Number.isFinite(Number(t[1]));
-      if (!(t === "up" || t === "down" || range)) throw new ScenarioError(`paramSchema „${p.id}”: favorable musi być { toward: [min, max] } albo { toward: "up"|"down" } (dopuszczalny skrót "up"/"down").`);
+      const fav = p.favorable;
+      const tv = (fav && typeof fav === "object") ? fav.toward : fav;
+      const range = Array.isArray(tv) && tv.length === 2 && Number.isFinite(Number(tv[0])) && Number.isFinite(Number(tv[1]));
+      if (!(tv === "up" || tv === "down" || range)) throw new ScenarioError(`paramSchema „${p.id}”: favorable musi być { toward: [min, max] } albo { toward: "up"|"down" } (dopuszczalny skrót "up"/"down").`);
+      const comp = (fav && typeof fav === "object" && fav.component) || p.component;
+      if (comp != null && comp !== "systolic" && comp !== "diastolic") throw new ScenarioError(`paramSchema „${p.id}”: favorable.component „${comp}” — dozwolone: systolic, diastolic.`);
     }
     paramIds.add(p.id);
   }
@@ -129,6 +132,13 @@ export function validateScenario(scenario) {
   if (mode != null && !["randomAtStart", "fixed"].includes(mode)) throw new ScenarioError(`courseVariants.assignmentMode „${mode}” — dozwolone: randomAtStart, fixed.`);
   const md = scenario.engineRules?.monitorDelayAfterOxygenSec;
   if (md != null && !(Number.isFinite(md.value) && md.value >= 0)) throw new ScenarioError("engineRules.monitorDelayAfterOxygenSec.value musi być liczbą ≥ 0 (sekundy).");
+  const pam = scenario.engineRules?.paramsAfterMerge;
+  if (pam?.mode != null && !["closestToFavorable", "bestFavorableTrend"].includes(pam.mode)) {
+    throw new ScenarioError(`engineRules.paramsAfterMerge.mode „${pam.mode}” — dozwolone: closestToFavorable, bestFavorableTrend.`);
+  }
+  if (pam?.tieBreak != null && !["laterDrug", "earlierDrug"].includes(pam.tieBreak)) {
+    throw new ScenarioError(`engineRules.paramsAfterMerge.tieBreak „${pam.tieBreak}” — dozwolone: laterDrug, earlierDrug.`);
+  }
   const nodes = scenario.nodes;
   if (typeof nodes !== "object" || Array.isArray(nodes)) {
     throw new ScenarioError("„nodes” musi być obiektem-mapą.");
@@ -408,7 +418,8 @@ export function createEngine(scenario, options = {}) {
     const arr = arrestStage(scenario);
     if (ladder && arr && !arrested && stage >= arr.id) { arrested = true; viaArrest = true; nextId = arr.node; }
     let delaySec = 0, holdParams = null;
-    if (node.type === "oxygenTherapy" && !res.incomplete && monitorDelaySec && !viaArrest) {
+    const spill = scenario.engineRules?.monitorDelayAfterOxygenSec?.spillToNextStepIfClosedEarly !== false;
+    if (node.type === "oxygenTherapy" && !res.incomplete && monitorDelaySec && !viaArrest && spill) {
       if (hold && el < hold.ms) { delaySec = (hold.ms - el) / 1000; holdParams = hold.params; }
     }
     enterNode(nextId, at, { paramsAfter: viaArrest ? null : res.paramsAfter, viaArrest, prevDisplay, genericAfter: variant === "B" && step.correct && !res.variantSpecific, monitorDelay: delaySec, holdParams });
@@ -497,7 +508,7 @@ export function createEngine(scenario, options = {}) {
   function finishInteractive(at, timedOut, flags = {}) {
     const node = currentNode();
     const el = timedOut ? (Number(node.timeLimitSec) || 0) * 1000 : elapsed(at);
-    const res = evaluateInteractive(node, work, { variant, el, transitions, timedOut, schema });
+    const res = evaluateInteractive(node, work, { variant, el, transitions, timedOut, schema, engineRules: scenario.engineRules });
     const t = node.timeout || {};
     const step = {
       nodeId: node.id,
@@ -537,9 +548,12 @@ export function createEngine(scenario, options = {}) {
   function midStepArrestCheck() {
     const node = currentNode();
     const arr = arrestStage(scenario);
+    const lad = scenario.engineRules?.deteriorationLadder || {};
     if (!ladder || !arr || arrested || !node || node.branch === "nzk" || node.type === "oxygenTherapy") return;
-    const res = evaluateInteractive(node, work, { variant, el: elapsed(nowFn()), transitions, timedOut: false, schema });
-    const committed = res.errors.filter((e) => e.severity === "krytyczny" && !["skip", "group", "missing"].includes(e.kind));
+    if (lad.nzkMidStepInEveryStep === false && node.type !== "drugSelection") return;
+    const res = evaluateInteractive(node, work, { variant, el: elapsed(nowFn()), transitions, timedOut: false, schema, engineRules: scenario.engineRules });
+    const onlyCrit = lad.nzkMidStepOnlyOnCritical !== false;
+    const committed = res.errors.filter((e) => !["skip", "group", "missing", "overLimit"].includes(e.kind) && (onlyCrit ? e.severity === "krytyczny" : (e.severity === "krytyczny" || e.severity === "niekrytyczny")));
     const worstCritical = Math.min(0, ...committed.map((e) => Number(e.stageDelta) || 0));
     if (worstCritical < 0 && stage - worstCritical >= arr.id) finishInteractive(nowFn(), false, { arrestMidStep: true });
   }
@@ -801,13 +815,13 @@ export function createEngine(scenario, options = {}) {
         work.flow = v;
       });
     },
-    /** drugSelection: wybór ampułki (podanego leku nie da się cofnąć). Zwraca snapshot; limit selection.maxItems. */
+    /** drugSelection: wybór ampułki (podanego leku nie da się cofnąć). Limit na ekranie tylko gdy selection.enforceOnScreen !== false i jest maxItems. */
     pickDrug(itemId) {
       return act("drugSelection", (node) => {
         const it = (node.items || []).find((x) => x.id === itemId);
         if (!it) throw new ScenarioError(`Nieznana ampułka „${itemId}”.`);
         if (work.drugs.some((d) => d.itemId === itemId)) return;
-        const max = node.selection?.maxItems;
+        const max = node.selection?.enforceOnScreen === false ? null : node.selection?.maxItems;
         const counted = work.drugs.filter((d) => !(node.items.find((x) => x.id === d.itemId)?.neutral)).length;
         if (!it.neutral && max && counted >= max) return;
         work.drugs.push({ itemId, doseId: null });

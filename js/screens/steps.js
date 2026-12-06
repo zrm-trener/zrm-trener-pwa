@@ -208,7 +208,7 @@ function renderAuscultation(node, snap, api) {
       const last = taps[taps.length - 1];
       if (last && taps.length > lastTaps && lastTaps >= 0) {
         const p = last.id ? points.find((q) => q.id === last.id) : null;
-        log.textContent = p ? `${p.label}: ${findingOf(p, s.variant)}` : "To nie jest typowe miejsce osłuchiwania płuc.";
+        log.textContent = p ? `${p.label}: ${findingOf(p, s.variant)}` : (node.ui?.missOutsidePoint || "To nie jest typowe miejsce osłuchiwania płuc.");
       }
       lastTaps = taps.length;
     }
@@ -387,7 +387,7 @@ function seededOrder(list, seed) {
   return list.map((o, i) => ({ o, k: ((x ^ (i + 1) * 2654435761) >>> 0) % 1000003 })).sort((a, b) => a.k - b.k).map((z) => z.o);
 }
 function renderDrugs(node, snap, api) {
-  const max = node.selection?.maxItems || null;
+  const max = node.selection?.enforceOnScreen === false ? null : (node.selection?.maxItems || null);
   const counter = h("p", { class: "small", "data-testid": "drug-counter", "aria-live": "polite" });
   const filter = h("input", { class: "ix-filter", type: "search", placeholder: "Szukaj leku w torbie…", "aria-label": "Szukaj leku w torbie", "data-testid": "drug-filter" });
   // Etykieta = tylko substancja i postać (pole label z JSON). Stężenie pokazujemy WYŁĄCZNIE gdy concentrationConfirmed: true;

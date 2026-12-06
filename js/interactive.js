@@ -104,6 +104,18 @@ export function afterFor(x, variant) {
 }
 export const hasVariantAfter = (x, variant) => Boolean(x?.paramsAfterByVariant?.[variant] || (variant === "B" && x?.paramsAfterVariantB));
 const firstNum = (v) => { const m = String(v ?? "").replace(",", ".").match(/-?\d+(?:\.\d+)?/); return m ? Number(m[0]) : NaN; };
+/** Liczba z wartości parametru: `favorable.component` / `parse` (ciśnienie: skurczowe = pierwsza liczba przed `/`). */
+export function paramNum(field, value) {
+  const fav = field?.favorable;
+  const component = (fav && typeof fav === "object" && fav.component) || field?.component || "";
+  const parse = String((fav && typeof fav === "object" && fav.parse) || field?.parse || "");
+  const s = String(value ?? "").replace(",", ".");
+  if (component === "diastolic" || /po znaku\s*\//i.test(parse)) {
+    const m = s.match(/\/\s*(-?\d+(?:\.\d+)?)/);
+    return m ? Number(m[1]) : firstNum(s);
+  }
+  return firstNum(s);
+}
 /** Odczyt pola `paramSchema[].favorable`: `{ toward: [min, max] }`, `{ toward: "up"|"down" }` albo skrót `"up"|"down"`. */
 export function favorableOf(field) {
   const v = field?.favorable;
@@ -116,21 +128,30 @@ export function favorableOf(field) {
   }
   return null;
 }
-const distToRange = (value, lo, hi) => {
-  const n = firstNum(value);
+const distToRange = (field, value, lo, hi) => {
+  const n = paramNum(field, value);
   if (!Number.isFinite(n)) return Infinity;
   if (n < lo) return lo - n;
   if (n > hi) return n - hi;
   return 0;
 };
+const pickByNum = (moving, field, better, laterWins) => moving.reduce((best, c) => {
+  const a = paramNum(field, c.value), b = paramNum(field, best.value);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return laterWins ? c : best;
+  if (a === b) return laterWins ? c : best;
+  return better(a, b) ? c : best;
+});
 /**
- * Łączenie parametrów po kilku poprawnych lekach (P09-43, `paramsAfterMerge.mode = bestFavorableTrend`):
- * trend `none` niczego nie nadpisuje. Gdy parametr ma `favorable.toward = [min, max]`, wygrywa wartość bliższa celowi
- * (w przedziale odległość 0); przy remisie — późniejszy lek. `favorable: "up"|"down"` (lub `{ toward: "up"|"down" }`)
- * wybiera skrajną wartość w tym kierunku. Bez pola zostaje reguła awaryjna: skrajna wartość w kierunku trendu,
- * a przy sprzecznych kierunkach — późniejszy lek.
+ * Łączenie parametrów po kilku poprawnych lekach (P09-43).
+ * Reguły z `engineRules.paramsAfterMerge` / `node.paramsAfterMerge`:
+ * `mode: "closestToFavorable"` (alias `"bestFavorableTrend"`): gdy jest `favorable.toward = [min, max]`,
+ * wygrywa wartość bliższa celowi (w przedziale odległość 0). `tieBreak: "laterDrug"` (domyślnie) —
+ * przy remisie późniejszy lek; `"earlierDrug"` — wcześniejszy. `favorable: "up"|"down"` (lub `{ toward: "up"|"down" }`)
+ * wybiera skrajną wartość w tym kierunku. Trend `none` niczego nie nadpisuje.
+ * Bez pola `favorable` zostaje reguła awaryjna: skrajna wartość w kierunku trendu, przy sprzecznych kierunkach — późniejszy lek.
  */
-export function mergeFavorable(list, schema) {
+export function mergeFavorable(list, schema, rules = {}) {
+  const laterWins = rules.tieBreak !== "earlierDrug";
   const out = {};
   for (const f of schema) {
     const cands = list.map((m) => m?.[f.id]).filter(Boolean).map(normParam);
@@ -139,23 +160,23 @@ export function mergeFavorable(list, schema) {
     if (!moving.length) { out[f.id] = cands[cands.length - 1]; continue; }
     const fav = favorableOf(f);
     if (fav && fav.lo != null) {
-      out[f.id] = moving.reduce((best, c) => distToRange(c.value, fav.lo, fav.hi) <= distToRange(best.value, fav.lo, fav.hi) ? c : best);
+      out[f.id] = moving.reduce((best, c) => {
+        const dc = distToRange(f, c.value, fav.lo, fav.hi);
+        const db = distToRange(f, best.value, fav.lo, fav.hi);
+        if (dc === db) return laterWins ? c : best;
+        return dc < db ? c : best;
+      });
       continue;
     }
     if (fav?.dir === "up" || fav?.dir === "down") {
       const up = fav.dir === "up";
-      out[f.id] = moving.reduce((best, c) => {
-        const a = firstNum(c.value), b = firstNum(best.value);
-        if (!Number.isFinite(a) || !Number.isFinite(b)) return c;
-        if (a === b) return c;
-        return (up ? a > b : a < b) ? c : best;
-      });
+      out[f.id] = pickByNum(moving, f, (a, b) => (up ? a > b : a < b), laterWins);
       continue;
     }
     const dirs = new Set(moving.map((c) => c.trend));
-    if (dirs.size > 1) { out[f.id] = moving[moving.length - 1]; continue; }
+    if (dirs.size > 1) { out[f.id] = laterWins ? moving[moving.length - 1] : moving[0]; continue; }
     const up = moving[0].trend === "up";
-    out[f.id] = moving.reduce((best, c) => { const a = firstNum(c.value), b = firstNum(best.value); if (!Number.isFinite(a) || !Number.isFinite(b)) return c; if (a === b) return c; return (up ? a > b : a < b) ? c : best; });
+    out[f.id] = pickByNum(moving, f, (a, b) => (up ? a > b : a < b), laterWins);
   }
   return out;
 }
@@ -233,8 +254,12 @@ function evalAssessment(node, work, ctx) {
   const groups = groupReport(node.groups, (g) => (node.actions || []).some((a) => a.group === g.id && doneIds.has(a.id)));
   let errors;
   const anyMissing = groups.some((g) => g.required && !g.done);
-  if (anyMissing && doneIds.size === 0) errors = [omissionError(groups, ctx.transitions, "Pominięty cały krok (żaden pomiar)", node.skipGrade)];
-  else if (anyMissing && node.scoring?.missingRequired) errors = [omissionError(groups, ctx.transitions, "Brak wymaganych pomiarów (jeden błąd za krok)", node.scoring.missingRequired)];
+  const oneErrPartial = node.scoring?.missingRequiredOneError === true || Boolean(node.scoring?.missingRequired);
+  const oneErrSkip = ctx.engineRules?.stepOmission?.oneErrorPerOmittedStep !== false;
+  if (anyMissing && doneIds.size === 0) errors = oneErrSkip
+    ? [omissionError(groups, ctx.transitions, "Pominięty cały krok (żaden pomiar)", node.skipGrade)]
+    : groupErrors(groups, ctx.transitions, "Pominięto");
+  else if (anyMissing && oneErrPartial) errors = [omissionError(groups, ctx.transitions, "Brak wymaganych pomiarów (jeden błąd za krok)", node.scoring.missingRequired)];
   else errors = groupErrors(groups, ctx.transitions, "Pominięto");
   const missingRequired = groups.some((g) => g.required && !g.done);
   const lost = st.actions.filter((a) => a.started && !a.done).map((a) => a.action.label);
@@ -364,9 +389,15 @@ function evalDrugs(node, work, ctx) {
     paramsAfter = afterFor(ns, ctx.variant);
   } else {
     errors.push(...groupErrors(groups, ctx.transitions, "Brak leku z grupy"));
-    // błąd (ampułka/opcja) stosuje swój paramsAfter; bez błędów — najkorzystniejszy trend spośród poprawnych leków (P09-43)
+    // błąd (ampułka/opcja) stosuje swój paramsAfter; bez błędów — merge wg engineRules.paramsAfterMerge (P09-43)
     const lastWrong = wrong[wrong.length - 1];
-    paramsAfter = lastWrong ? afterFor(lastWrong, ctx.variant) : okAfter.length ? mergeFavorable(okAfter, ctx.schema || []) : null;
+    const mergeRules = node.paramsAfterMerge || ctx.engineRules?.paramsAfterMerge || {};
+    paramsAfter = lastWrong ? afterFor(lastWrong, ctx.variant) : okAfter.length ? mergeFavorable(okAfter, ctx.schema || [], mergeRules) : null;
+    const cap = node.selection?.scoringMaxItems;
+    const counted = given.filter((d) => !d.item.neutral).length;
+    if (Number.isInteger(cap) && cap >= 1 && counted > cap) {
+      errors.push({ kind: "overLimit", severity: "niekrytyczny", label: `Przekroczono limit ampułek w ocenie (${cap})`, stageDelta: deltaFor("niekrytyczny", ctx.transitions) });
+    }
   }
   return {
     errors, groups,
@@ -549,6 +580,8 @@ export function validateInteractive(node, scenario) {
     }
     const mx = node.selection?.maxItems;
     if (mx != null && (!Number.isInteger(mx) || mx < 1)) errs.push(`Węzeł „${k}”: selection.maxItems musi być liczbą całkowitą ≥ 1.`);
+    const smx = node.selection?.scoringMaxItems;
+    if (smx != null && (!Number.isInteger(smx) || smx < 1)) errs.push(`Węzeł „${k}”: selection.scoringMaxItems musi być liczbą całkowitą ≥ 1.`);
   }
   if (node.type === "checklist") {
     if (!Array.isArray(node.items) || !node.items.length) errs.push(`Węzeł „${k}” (checklist) wymaga niepustej tablicy items.`);

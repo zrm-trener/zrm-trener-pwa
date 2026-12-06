@@ -253,7 +253,7 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
 - Dotyk (albo Enter/spacja przy kursorze sterowanym strzałkami: krok 10 j. viewBox 400, Shift = 30) → silnik `tapAt(view, x, y)` stawia
   znacznik stetoskopu **dokładnie w miejscu dotyku** (36 dp; trafienie: pełna tarcza z ✓, poza strefą: kreskowana z ×; starsze przyłożenia mniejsze).
   Trafienie = najbliższy środek w promieniu strefy → punkt osłuchany, na ekranie `finding` (w kroku 3s `findingByVariant`) + lista „Osłuchane:” (tylko osłuchane).
-  Poza strefą: znacznik bez opisu medycznego, **zbędne kliknięcie bez konsekwencji** (`extraClicksPenalty: 0`). Tekst dla chybienia ma dostarczyć lekarz (otwarte).
+  Poza strefą: znacznik bez opisu medycznego, **zbędne kliknięcie bez konsekwencji** (`extraClicksPenalty: 0`). Tekst chybienia: `node.ui.missOutsidePoint` (karta 09: „To nie jest typowe miejsce osłuchiwania płuc.”). Po trafieniu: nazwa punktu i `finding` / `findingByVariant` (`node.ui.onHit` to wskazówka redakcyjna).
 - `clickPoint(id)` zostaje (testy silnika). Wynik kroku: `details.heardIds`, `details.taps[{view,x,y,id|null}]`, `details.extraTaps`.
 - Omówienie (dopiero po kroku): **mapa punktów** — osłuchane (koło ✓), pominięte wymagane (kwadrat !), pominięte nieobowiązkowe (koło kreskowane),
   przyłożenia poza strefami (×) + legenda (kształt, ikona i kolor).
@@ -271,14 +271,14 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
 - Nie ma `drivingGas`: parametry z pasma przepływu. `deviceOrder.mode: "randomPerAttempt"` — kolejność trzech sposobów losowana raz na podejście.
 - `devices[]: { id, label, deviceGrade, deviceStageDelta, flowBands: [{ min, max, values?, severity, stageDelta, paramsAfter, paramsAfterByVariant?, paramsLater? }] }`;
   każda wartość pokrętła należy do dokładnie jednego pasma (walidator). Ocena = gorsza z `deviceGrade` i pasma.
-- `confirm.label`, `confirm.readjust`. Opóźnienie monitora po zmianie tlenu (≈20 s): `engineRules.monitorDelayAfterOxygenSec.value` — nowe wartości widać już w tym samym kroku po upływie czasu; jeśli krok zamknięto wcześniej, reszta opóźnienia przechodzi do następnego. Stosowane tylko, gdy pole istnieje.
+- `confirm.label`, `confirm.readjust`. Opóźnienie monitora po zmianie tlenu (≈20 s): `engineRules.monitorDelayAfterOxygenSec.value` — nowe wartości widać już w tym samym kroku po upływie czasu; reszta opóźnienia przechodzi do następnego kroku, gdy `spillToNextStepIfClosedEarly` nie jest `false`. Stosowane tylko, gdy pole `value` istnieje.
 
 ### 7.5. `drugSelection` — leki
 - `items: [{ id, label, group?, correct, neutral?, errorSeverity?, stageDelta?, paramsAfter?, doseStep?, doseStepPending?, doseStepMissingReason?, concentration?, concentrationConfirmed? }]`,
-  `noSelection: { grade, stageDelta, paramsAfter?, … }` (nic nie podano: jeden błąd + `paramsAfter`), `selection.maxItems`.
+  `noSelection: { grade, stageDelta, paramsAfter?, … }` (nic nie podano: jeden błąd + `paramsAfter`). `selection.enforceOnScreen: false` — brak limitu kliknięć na ekranie; `selection.scoringMaxItems` — limit tylko w ocenie (przekroczenie = jeden błąd niekrytyczny `overLimit`; waga otwarta, P09-24). Legacy: `selection.maxItems` blokuje wybór na ekranie, o ile `enforceOnScreen` nie jest `false`.
 - Wybór ampułki, potem podkrok dawki/drogi (opcje w kolejności losowej, stałej w obrębie podejścia). Lek bez wybranej dawki nie jest podany. Wybory ostateczne.
 - `doseStepPending: true` (+ `doseStepMissingReason`) — lek poprawny bez podkroku dawki (budezonid, P09-10). `doseStep.singleOption` (hydrokortyzon 200 mg) — jedna opcja, nadal wymagana.
-- **Parametry po lekach**: dla każdego parametru bierzemy najkorzystniejszy wynik spośród podanych leków (`bestFavorableTrend`). Gdy w `paramSchema` jest `favorable: { toward: [min, max] }` (albo `{ toward: "up"|"down" }` / skrót `"up"`/`"down"`), wygrywa wartość bliższa celowi (przy remisie — późniejszy lek). Bez pola zostaje reguła awaryjna: skrajna wartość w kierunku trendu, przy sprzecznych kierunkach — późniejszy. Trend `none` niczego nie nadpisuje. Wartości celu nie są wpisane w kod — podaje je karta;
+- **Parametry po lekach**: silnik czyta `engineRules.paramsAfterMerge` (albo `nodes.krok-3.paramsAfterMerge`). `mode: "closestToFavorable"` (alias `"bestFavorableTrend"`): gdy w `paramSchema` jest `favorable: { toward: [min, max] }` (albo `{ toward: "up"|"down" }` / skrót `"up"`/`"down"`), wygrywa wartość bliższa celowi. `tieBreak: "laterDrug"` — przy remisie późniejszy lek. Dla ciśnienia `favorable.component: "systolic"` / `parse` bierze pierwszą liczbę przed `/`. Bez pola `favorable` zostaje reguła awaryjna: skrajna wartość w kierunku trendu, przy sprzecznych kierunkach — późniejszy. Trend `none` niczego nie nadpisuje. Wartości celu podaje karta, nie kod;
   po błędzie — `paramsAfter` ostatniego błędu. Dawka i krok-3 prowadzą do `krok-3r`.
 - **Stężenie**: pole `concentration` to czysty tekst; pokazujemy je tylko przy `concentrationConfirmed: true`, w przeciwnym razie „Stężenie: do potwierdzenia” (panel wybranego leku).
 - **UI (zasada prawnika):** na przyciskach i grafikach tylko nazwy substancji, bez nazw handlowych, logotypów i ®.
@@ -301,7 +301,7 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
 - `stages: [{ id, label, params, node? }]`; etap z `node` (karta 09: etap 3 → `nzk-1`) = NZK.
 - `transitions: { bladKrytyczny, bladNiekrytyczny, timeout, bezczynnoscCoEverySec }` (liczby ≤ 0).
 - Na krok przypada jedno przesunięcie: najgorszy `stageDelta` z błędów kroku (`stageDelta` opcji ma pierwszeństwo).
-  Pominięcie całego kroku = jeden błąd o wadze najcięższego pominiętego wymagania (P09-3). NZK w trakcie kroku po błędzie krytycznym (już popełnionym, nie po pominięciu) w każdym typie kroku, gdy drabina dojdzie do NZK (P09-21).
+  Pominięcie całego kroku = jeden błąd o wadze najcięższego pominiętego wymagania (`engineRules.stepOmission.oneErrorPerOmittedStep`, P09-3); częściowy brak w krok-1/1b = jeden błąd na brakującą grupę wymaganą. NZK w trakcie kroku po błędzie krytycznym (już popełnionym, nie po pominięciu) w każdym typie kroku, gdy `engineRules.deteriorationLadder.nzkMidStepInEveryStep` nie jest `false` i `nzkMidStepOnlyOnCritical` nie jest `false` (P09-21).
   Niekrytyczne błędy w `krok-4`/`4b` prowadzą do `krok-5`; scenariusz kończy się tylko krytycznym pozostawieniem pacjentki w domu.
   Zwłoka: 3 okresy `everySec` = 1 etap, liczone przy zamknięciu kroku. Etap 1–2 nakłada swoje `params` na węzeł.
 - Po dojściu do etapu NZK silnik przechodzi do `nzk-1` → `nzk-2` → `nzk-3` (`branch: "nzk"`), które są oceniane jak decyzje.

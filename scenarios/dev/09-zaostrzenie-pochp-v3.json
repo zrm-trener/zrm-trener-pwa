@@ -87,29 +87,82 @@
       "id": "spo2",
       "label": "Saturacja (SpO₂)",
       "unit": "%",
-      "primary": true
+      "primary": true,
+      "favorable": {
+        "toward": [
+          88,
+          92
+        ],
+        "proposal": true,
+        "openPoints": [
+          "P09-43"
+        ],
+        "note": "Cel SpO₂ 88–92% (BTS/GOLD, już w karcie)."
+      }
     },
     {
       "id": "oddech",
       "label": "Częstość oddechów",
       "unit": "/min",
-      "primary": true
+      "primary": true,
+      "favorable": {
+        "toward": [
+          12,
+          20
+        ],
+        "proposal": true,
+        "openPoints": [
+          "P09-43"
+        ]
+      }
     },
     {
       "id": "tetno",
       "label": "Tętno",
       "unit": "/min",
-      "primary": true
+      "primary": true,
+      "favorable": {
+        "toward": [
+          60,
+          100
+        ],
+        "proposal": true,
+        "openPoints": [
+          "P09-43"
+        ]
+      }
     },
     {
       "id": "rr",
       "label": "Ciśnienie tętnicze",
-      "unit": "mmHg"
+      "unit": "mmHg",
+      "favorable": {
+        "toward": [
+          100,
+          140
+        ],
+        "component": "systolic",
+        "parse": "pierwsza liczba przed znakiem / (ciśnienie skurczowe)",
+        "proposal": true,
+        "openPoints": [
+          "P09-43"
+        ]
+      }
     },
     {
       "id": "etco2",
       "label": "EtCO₂ (kapnometria)",
-      "unit": "mmHg"
+      "unit": "mmHg",
+      "favorable": {
+        "toward": [
+          35,
+          45
+        ],
+        "proposal": true,
+        "openPoints": [
+          "P09-43"
+        ]
+      }
     }
   ],
   "assessmentSchema": [
@@ -241,7 +294,8 @@
       "oneShiftPerStep": true,
       "shiftBy": "najgorszy błąd w danym kroku (krytyczny −2, niekrytyczny lub timeout −1); nie sumuje się kilku błędów z tego samego kroku",
       "delayCountedAt": "zamknięcie kroku (timeout albo koniec czasu) – jedno przesunięcie, nie przy każdym takcie `deterioration.everySec`",
-      "nzkMidStep": "NZK w trakcie kroku tylko przy błędzie krytycznym, jeśli po przesunięciu etap osiąga 3. Zwłoka i błędy niekrytyczne nie powodują NZK w trakcie kroku.",
+      "nzkMidStep": "NZK w trakcie kroku po błędzie krytycznym, jeśli po przesunięciu etap osiąga 3. Dotyczy każdego kroku scenariusza, nie tylko kroku lekowego. Zwłoka i błędy niekrytyczne nie powodują NZK w trakcie kroku.",
+      "nzkMidStepInEveryStep": true,
       "note": "Zasada obowiązująca w tej karcie jako propozycja dla silnika, do zatwierdzenia przez Pawła (P09-21). Wagi przejść (krytyczny −2, niekrytyczny −1, timeout −1) bez zmian."
     }
   },
@@ -270,11 +324,13 @@
       "shiftByWorstErrorInStep": true,
       "delayCountedAtStepClose": true,
       "nzkMidStepOnlyOnCritical": true,
+      "nzkMidStepInEveryStep": true,
       "weightsUnchanged": {
         "bladKrytyczny": -2,
         "bladNiekrytyczny": -1,
         "timeout": -1
       },
+      "note": "NZK w trakcie kroku po błędzie krytycznym, jeśli po przesunięciu etap osiąga 3 — w każdym kroku, nie tylko lekowym (propozycja, P09-21).",
       "openPoints": [
         "P09-21"
       ]
@@ -282,12 +338,15 @@
     "stepOmission": {
       "oneErrorPerOmittedStep": true,
       "severity": "najsurowszy brak w tym kroku",
+      "appliesTo": "pominięcie całego kroku oraz missingRequired w krok-3r",
+      "partialMissingInKrok1And1b": "jeden błąd na każdą brakującą grupę wymaganą",
       "openPoints": [
         "P09-3"
       ]
     },
     "paramsAfterMerge": {
-      "mode": "bestFavorableTrend",
+      "mode": "closestToFavorable",
+      "tieBreak": "laterDrug",
       "noSelectionUses": "nodes.krok-3.noSelection",
       "openPoints": [
         "P09-43"
@@ -295,8 +354,10 @@
     },
     "monitorDelayAfterOxygenSec": {
       "value": 20,
+      "spillToNextStepIfClosedEarly": true,
       "proposal": true,
       "didacticChoice": true,
+      "note": "Monitor pokazuje nowe wartości ok. 20 s po zmianie; jeśli krok zamknie się wcześniej, nowe wartości pojawiają się w następnym kroku (propozycja, P09-26).",
       "openPoints": [
         "P09-26"
       ]
@@ -884,7 +945,7 @@
       },
       "next": "krok-1b",
       "scoring": {
-        "rule": "Pominięcie całego kroku = jeden błąd o wadze najsurowszego braku (tu: krytyczny, bo grupa SpO₂ ma `missingCritical: true`), a nie osobny błąd za każdą grupę (propozycja, P09-3). Pomiar w toku w chwili końca czasu przepada (P09-17(a)). Czynności nieobowiązkowe (`required: false`) nie są oceniane; ich wykonanie przed czynnościami wymaganymi opóźnia je, a ukryte parametry pogarszają się w tle (backgroundDrift).",
+        "rule": "Pominięcie całego kroku = jeden błąd o wadze najsurowszego braku (tu: krytyczny, bo grupa SpO₂ ma `missingCritical: true`) — propozycja, P09-3. Częściowy brak (krok rozpoczęty, ale nie ukończono wszystkich grup wymaganych): jeden błąd na każdą brakującą grupę wymaganą (grupa z `missingCritical: true` = krytyczny, pozostałe = niekrytyczny) — propozycja, P09-3. Pomiar w toku w chwili końca czasu przepada (P09-17(a)). Czynności nieobowiązkowe (`required: false`) nie są oceniane; ich wykonanie przed czynnościami wymaganymi opóźnia je, a ukryte parametry pogarszają się w tle (backgroundDrift).",
         "proposal": true,
         "openPoints": [
           "P09-3",
@@ -894,12 +955,20 @@
         "stepOmission": {
           "oneError": true,
           "severity": "najsurowszy brak w kroku",
+          "appliesTo": "pominięcie całego kroku",
           "proposal": true,
           "openPoints": [
             "P09-3"
           ]
         },
-        "interimNote": "Zasada „jeden błąd za pominięty krok, nie za każdą grupę” jest propozycją dla silnika (P09-3), do zatwierdzenia przez Pawła."
+        "partialMissing": {
+          "oneErrorPerMissingRequiredGroup": true,
+          "proposal": true,
+          "openPoints": [
+            "P09-3"
+          ]
+        },
+        "interimNote": "P09-3: pominięcie całego kroku = 1 błąd; częściowy brak w krok-1 = 1 błąd na każdą brakującą grupę (propozycja)."
       },
       "backgroundDrift": {
         "startsAfterSec": 30,
@@ -1090,6 +1159,11 @@
         ],
         "reviewNote": "timeout.critical = false: nieustalone przez recenzenta (P09-4).",
         "criticalValueSource": "propozycja; nieustalone przez recenzenta"
+      },
+      "ui": {
+        "missOutsidePoint": "To nie jest typowe miejsce osłuchiwania płuc.",
+        "onHit": "Po trafieniu w punkt widoczna jest nazwa punktu i opis.",
+        "proposal": true
       },
       "views": [
         "front",
@@ -1425,7 +1499,7 @@
       },
       "next": "krok-2",
       "scoring": {
-        "rule": "Grupa jest zaliczona, gdy kliknięto WSZYSTKIE wymagane punkty tej grupy po obu stronach (porównanie lewa–prawa). Każda niezaliczona grupa wymagana = jeden błąd NIEKRYTYCZNY (ustalenie tymczasowe). Brak jakiegokolwiek osłuchania (żaden punkt) = błąd KRYTYCZNY (propozycja, P09-19). Zbędne kliknięcia (punkty opcjonalne, powtórzenia) bez konsekwencji.",
+        "rule": "Grupa jest zaliczona, gdy kliknięto WSZYSTKIE wymagane punkty tej grupy po obu stronach (porównanie lewa–prawa). Częściowy brak: każda niezaliczona grupa wymagana = jeden błąd NIEKRYTYCZNY (propozycja, P09-3). Pominięcie całego kroku (żaden punkt) = jeden błąd KRYTYCZNY (propozycja, P09-19 / P09-3). Zbędne kliknięcia (punkty opcjonalne, powtórzenia) bez konsekwencji.",
         "allMissingCritical": true,
         "extraClicksPenalty": 0,
         "proposal": true,
@@ -2201,7 +2275,7 @@
         "next": "krok-3",
         "readjust": true,
         "requireExtraConfirmationForZeroFlow": false,
-        "note": "Propozycja: gracz może zmieniać sposób i przepływ do zatwierdzenia lub końca czasu; ocenia się ustawienie ZATWIERDZONE (lub obowiązujące w chwili końca czasu). Monitor reaguje z opóźnieniem ok. 20 s (P09-26). Wartość 0 l/min można zatwierdzić bez dodatkowego potwierdzenia; karta ocenia ją jako błąd (wąsy i nebulizacja: niekrytyczny; przy rezerwuarze 0 l/min jest w paśmie bez oceny przepływu, a sam wybór maski pozostaje propozycją błędu krytycznego). Projektant (UX), 2026-12-06, 02:57–02:59."
+        "note": "Propozycja: gracz może zmieniać sposób i przepływ do zatwierdzenia lub końca czasu; ocenia się ustawienie ZATWIERDZONE (lub obowiązujące w chwili końca czasu). Monitor pokazuje nowe wartości ok. 20 s po zmianie ustawienia; jeśli krok zamknie się wcześniej, nowe wartości pojawiają się w następnym kroku (propozycja, P09-26). Wartość 0 l/min można zatwierdzić bez dodatkowego potwierdzenia; karta ocenia ją jako błąd (wąsy i nebulizacja: niekrytyczny; przy rezerwuarze 0 l/min jest w paśmie bez oceny przepływu, a sam wybór maski pozostaje propozycją błędu krytycznego). Projektant (UX), 2026-12-06, 02:57–02:59."
       },
       "deviceOrder": {
         "mode": "randomPerAttempt",
@@ -3438,7 +3512,9 @@
             }
           },
           "explanationOrigin": "derived",
-          "stageDelta": -1
+          "stageDelta": -1,
+          "inAmbulance": true,
+          "inAmbulanceSource": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 03:51): glukoza 5% i 20% są w karetce"
         },
         {
           "id": "lp-21",
@@ -3480,7 +3556,9 @@
             }
           },
           "explanationOrigin": "derived",
-          "stageDelta": -1
+          "stageDelta": -1,
+          "inAmbulance": true,
+          "inAmbulanceSource": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 03:51): glukoza 5% i 20% są w karetce"
         },
         {
           "id": "lp-22",
@@ -5234,9 +5312,14 @@
       },
       "next": "krok-3r",
       "selection": {
-        "maxItems": 4,
-        "proposal": true,
-        "note": "Propozycja: maksymalnie 4 wybrane ampułki w kroku (po jednej z dwóch grup wymaganych + opcjonalny siarczan magnezu + 1 zapas), kolejne kliknięcia ignorowane lub liczone jako błąd – do decyzji (P09-24)."
+        "enforceOnScreen": false,
+        "scoringMaxItems": 4,
+        "scoringMaxItemsProposal": true,
+        "decisionBy": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 03:51): limit ampułek tylko w ocenie, nie na ekranie",
+        "openPoints": [
+          "P09-24"
+        ],
+        "note": "Na ekranie nie ma limitu kliknięć (decyzja recenzenta, 2026-12-06, 03:51). W ocenie obowiązuje limit (propozycja liczby: 4 ampułki — dwie grupy wymagane + opcjonalny siarczan magnezu + 1 zapas; liczba nadal w P09-24). Przekroczenie limitu liczy się w ocenie, nie blokuje wyboru na ekranie."
       },
       "scoring": {
         "rule": "Błąd za każdą wybraną ampułkę z `correct: false` (raz na ampułkę): niekrytyczny lub krytyczny wg `errorSeverity`. Pominięcie całego kroku (zakończenie bez leków albo timeout) = jeden błąd o wadze najsurowszego braku (tu: niekrytyczny, bo grupy wymagane mają `missingCritical: false`) — propozycja, P09-3. Nie nalicza się osobnego błędu za każdą pominiętą grupę. Grupa `magnez` nie jest wymagana: podanie siarczanu magnezu 2 g i.v. jest poprawne, pominięcie nie jest błędem (decyzja recenzenta, 2026-12-06, 02:57–02:59). Błędy w podkroku (dawka/droga) liczone wg `grade` opcji podkroku. Tlen (Lp. 46) – kliknięcie neutralne.",
@@ -5265,16 +5348,18 @@
           }
         ],
         "concentrationRule": "Napisy na ampułkach: tylko potwierdzone postać i stężenie (Dz.U. + ChPL / decyzja ZRM). Niepotwierdzone: bez stężenia na rysunku (P09-23).",
+        "inAmbulance": "Glukoza 5% (Lp. 20) i glukoza 20% (Lp. 21) są w tej karetce (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 03:51). W zaostrzeniu POChP pozostają dystraktorami (nie są leczeniem zaostrzenia).",
         "nebulisationLink": "Maska z nebulizatorem na tlenie 6–9 l/min (na pokrętle: 6, 7 i 9) (krok 2) + ampułka salbutamolu / Ventolin (Lp. 42) i 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40)."
       },
-      "paramsAfterRule": "Łączenie parametrów po kilku lekach (zasada silnika, propozycja, P09-43): dla każdego parametru monitora bierze się wartość i trend z tej poprawnej ampułki (lub poprawnej opcji podkroku), która dała najkorzystniejszy trend kliniczny (trend inny niż `none` nie jest nadpisywany przez późniejszy lek z trendem `none`). Dzięki temu podanie hydrokortyzonu (efekt opóźniony, trendy `none`) nie kasuje efektu salbutamolu na monitorze. Błędna ampułka lub błędna opcja podkroku nadpisuje stan swoim `paramsAfter` i przesuwa etap o `stageDelta`. Jeśli gracz nie poda żadnego leku i zakończy krok: `noSelection.paramsAfter` (pogorszenie jak przy nieleczonej obturacji, zgodne z drabiną) i przesunięcie etapu o `noSelection.stageDelta`.",
+      "paramsAfterRule": "Łączenie parametrów po kilku lekach (zasada silnika, propozycja, P09-43): dla każdego parametru monitora lepszy jest ten poprawnie podany lek, którego wartość jest bliżej celu `favorable` z `paramSchema` (odległość 0, gdy wartość leży w przedziale `toward`; poza przedziałem — odległość do bliższej granicy; dla ciśnienia bierze się skurczowe). Przy remisie (ta sama odległość) wygrywa lek podany później. Błędna ampułka lub błędna opcja podkroku nadpisuje stan swoim `paramsAfter` i przesuwa etap o `stageDelta`. Jeśli gracz nie poda żadnego leku i zakończy krok: `noSelection.paramsAfter` (pogorszenie jak przy nieleczonej obturacji, zgodne z drabiną) i przesunięcie etapu o `noSelection.stageDelta`.",
       "paramsAfterMerge": {
-        "mode": "bestFavorableTrend",
+        "mode": "closestToFavorable",
+        "tieBreak": "laterDrug",
         "proposal": true,
         "openPoints": [
           "P09-43"
         ],
-        "rule": "Dla każdego parametru: jeśli którykolwiek poprawnie podany lek ma trend inny niż none, zachowaj najkorzystniejszy trend i wartość z tego leku; none nie nadpisuje wcześniejszej zmiany. Błąd (ampułka/opcja) stosuje swój paramsAfter."
+        "rule": "Dla każdego parametru monitora: wybierz poprawnie podany lek, którego wartość jest bliżej `paramSchema[].favorable.toward`. Przy remisie wygrywa późniejszy. Błąd (ampułka/opcja) stosuje swój paramsAfter."
       },
       "noSelection": {
         "paramsAfter": {
@@ -5647,8 +5732,9 @@
       "skipGrade": "błąd niekrytyczny",
       "skipGradeNote": "Pominięcie całej ponownej oceny (natychmiastowe zakończenie lub timeout bez pomiarów) = błąd niekrytyczny (propozycja, P09-34); przebieg i tak idzie dalej według przypisanego wariantu.",
       "scoring": {
-        "rule": "Wymagane są ponowne pomiary: SpO₂ i tętno, częstość oddechów, ciśnienie, EtCO₂ i AVPU (lista recenzenta). Pominięcie całego kroku (brak jakiegokolwiek pomiaru) = jeden błąd niekrytyczny, a nie błąd za każdą grupę (propozycja, P09-3 / P09-34). Częściowe wykonanie: propozycja tej samej zasady (jeden błąd za krok według najsurowszego braku), do zatwierdzenia. Żadna grupa nie jest oznaczona jako brak krytyczny: pierwsze badanie już się odbyło.",
+        "rule": "Wymagane są ponowne pomiary: SpO₂ i tętno, częstość oddechów, ciśnienie, EtCO₂ i AVPU (lista recenzenta). Pominięcie całego kroku albo `missingRequired` (brak któregoś z wymaganych ponownych pomiarów) = jeden błąd niekrytyczny, a nie błąd za każdą grupę (propozycja, P09-3). Żadna grupa nie jest oznaczona jako brak krytyczny: pierwsze badanie już się odbyło.",
         "missingRequired": "błąd niekrytyczny",
+        "missingRequiredOneError": true,
         "allMissingCritical": false,
         "proposal": true,
         "openPoints": [
@@ -5727,6 +5813,11 @@
       "id": "krok-3s",
       "type": "auscultation",
       "subtype": "reassessment",
+      "ui": {
+        "missOutsidePoint": "To nie jest typowe miejsce osłuchiwania płuc.",
+        "onHit": "Po trafieniu w punkt widoczna jest nazwa punktu i opis.",
+        "proposal": true
+      },
       "stepTitle": "Krok 3b · Ponowne osłuchanie po leczeniu",
       "description": "Ponownie osłuchaj płuca, porównując z pierwszym badaniem. Dotykaj miejsc na rysunku (przód i tył).",
       "situation": "Pacjentka nadal siedzi. Masz dostęp do klatki z przodu i z tyłu. Porównaj ze znalezieniami z kroku 1b.",
@@ -6246,7 +6337,7 @@
       "setsCourseVariant": true,
       "skipGrade": "błąd niekrytyczny",
       "scoring": {
-        "rule": "Jak w kroku 1b: grupa zaliczona po kliknięciu wszystkich wymaganych punktów po obu stronach. Każda niezaliczona grupa wymagana = jeden błąd NIEKRYTYCZNY. Całkowite pominięcie ponownego osłuchania = błąd niekrytyczny (propozycja, P09-34), nie krytyczny. Zjawiska zależą od wariantu (`findingByVariant`).",
+        "rule": "Jak w kroku 1b: grupa zaliczona po kliknięciu wszystkich wymaganych punktów po obu stronach. Częściowy brak: każda niezaliczona grupa wymagana = jeden błąd NIEKRYTYCZNY (jak w krok-1b, propozycja, P09-3). Całkowite pominięcie ponownego osłuchania = jeden błąd niekrytyczny (propozycja, P09-34 / P09-3), nie krytyczny. Zjawiska zależą od wariantu (`findingByVariant`).",
         "allMissingCritical": false,
         "extraClicksPenalty": 0,
         "proposal": true,
@@ -9617,9 +9708,9 @@
     },
     {
       "id": "P09-3",
-      "step": "krok-1 i pozostałe kroki z grupami",
+      "step": "krok-1, krok-1b, krok-3, krok-3r",
       "status": "otwarty",
-      "question": "PROPOZYCJA zasady silnika: pominięcie kroku daje 1 błąd o wadze najsurowszego braku w tym kroku (np. krok-1: krytyczny z powodu braku SpO₂; krok-3: niekrytyczny), a nie osobny błąd za każdą grupę. Czy zatwierdzasz?"
+      "question": "PROPOZYCJA zasady silnika: (1) pominięcie całego kroku = 1 błąd o wadze najsurowszego braku (krok-1: krytyczny z powodu braku SpO₂; krok-3: niekrytyczny). (2) To samo dotyczy `missingRequired` w krok-3r (jeden błąd niekrytyczny, nie za każdą grupę). (3) Częściowy brak w krok-1 i krok-1b = jeden błąd na każdą brakującą grupę wymaganą. Czy zatwierdzasz?"
     },
     {
       "id": "P09-4",
@@ -9733,7 +9824,7 @@
       "id": "P09-21",
       "step": "drabina pogorszenia",
       "status": "otwarty",
-      "question": "Przejścia: błąd krytyczny −2 etapy, niekrytyczny −1, timeout −1; etap 3 = NZK. Czy te wagi i okresy `deterioration.everySec` zatwierdzasz?"
+      "question": "PROPOZYCJA zasady silnika (wagi bez zmian: krytyczny −2, niekrytyczny −1, timeout −1; etap 3 = NZK): w jednym kroku najwyżej jedno przesunięcie, według najgorszego błędu; zwłoka liczona przy zamknięciu kroku. NZK w trakcie kroku tylko po błędzie krytycznym, jeśli po przesunięciu etap osiąga 3 — w każdym kroku scenariusza, nie tylko w kroku lekowym. Czy zatwierdzasz?"
     },
     {
       "id": "P09-22",
@@ -9751,7 +9842,8 @@
       "id": "P09-24",
       "step": "krok-3 (torba)",
       "status": "otwarty",
-      "question": "Oceny błędów dla nietrafionych leków: opioidy i benzodiazepiny = krytyczne (propozycja; ChPL midazolamu pkt 4.3 potwierdzone, dla pozostałych brak ChPL), pozostałe = niekrytyczne; limit 3 ampułek; zasada „błąd za ampułkę”."
+      "question": "Oceny błędów dla nietrafionych leków: opioidy i benzodiazepiny = krytyczne (propozycja; ChPL midazolamu pkt 4.3 potwierdzone, dla pozostałych brak ChPL), pozostałe = niekrytyczne; zasada „błąd za ampułkę”. Limit ampułek tylko w ocenie, nie na ekranie (decyzja recenzenta, 2026-12-06, 03:51). Propozycja liczby w ocenie: 4 (dwie grupy wymagane + opcjonalny magnez + 1 zapas) — do zatwierdzenia.",
+      "decision": "Limit ampułek tylko w ocenie, nie na ekranie (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 03:51). Oceny błędów i liczba limitu w ocenie pozostają otwarte."
     },
     {
       "id": "P09-25",
@@ -9778,7 +9870,7 @@
       "id": "P09-26",
       "step": "krok-2",
       "status": "otwarty",
-      "question": "Opóźnienie reakcji monitora po zatwierdzeniu ustawienia tlenu: propozycja ok. 20 s (`didacticChoice`). Zatwierdzasz tę wartość? Reszta: ocena ustawienia zatwierdzonego; spójność z podkrokiem salbutamolu (d1/d2 = 6–9 l/min, na pokrętle 6, 7 i 9, z NaCl; d3 = 15 l/min bez limitu i bez kontroli SpO₂)."
+      "question": "PROPOZYCJA (`didacticChoice`): monitor pokazuje nowe wartości ok. 20 s po zmianie ustawienia tlenu; jeśli krok zamknie się wcześniej, nowe wartości pojawiają się w następnym kroku. Zatwierdzasz? Reszta: ocena ustawienia zatwierdzonego; spójność z podkrokiem salbutamolu (d1/d2 = 6–9 l/min, na pokrętle 6, 7 i 9, z NaCl; d3 = 15 l/min bez limitu i bez kontroli SpO₂)."
     },
     {
       "id": "P09-27",
@@ -9876,7 +9968,7 @@
       "id": "P09-43",
       "step": "krok-3 (łączenie parametrów)",
       "status": "otwarty",
-      "question": "PROPOZYCJA zasady silnika: po kilku poprawnych lekach dla każdego parametru zachować najkorzystniejszy trend (trend inny niż `none` nie jest nadpisywany przez późniejszy lek z `none`) — żeby hydrokortyzon nie kasował efektu salbutamolu na monitorze. Gdy gracz nie poda żadnego leku: `noSelection.paramsAfter` = stan nieleczonej obturacji (W3_AM) i przesunięcie drabiny −1. Zatwierdzasz?"
+      "question": "PROPOZYCJA zasady silnika: w `paramSchema` każdy parametr monitora ma pole `favorable.toward` (SpO₂ 88–92 — cel BTS/GOLD już w karcie; oddech 12–20; tętno 60–100; ciśnienie skurczowe 100–140; EtCO₂ 35–45). Po kilku poprawnych lekach lepszy jest ten, którego wartość jest bliżej celu `favorable`; przy remisie wygrywa późniejszy. Gdy gracz nie poda żadnego leku: `noSelection.paramsAfter` = stan nieleczonej obturacji (W3_AM) i przesunięcie drabiny −1. Zatwierdzasz?"
     },
     {
       "id": "P09-44",
