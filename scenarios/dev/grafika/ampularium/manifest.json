@@ -1,0 +1,14 @@
+{
+  "_opis": "Zestaw rysunków ampularium. Podmiana na inny styl (np. v3 realistyczny) = podmiana plików SVG/JSON i wpisów poniżej; kod aplikacji się nie zmienia. Pliki są względne wobec tego katalogu.",
+  "wersja": "v2",
+  "substancje": "ampularium-substancje-v2.json",
+  "style": null,
+  "wysokoscAmpulkiDp": 184,
+  "opakowania": {
+    "ampulka": { "plik": "ampularium-ampulka-v2.svg", "etykieta": { "dostepne": 88, "smax": 15, "smaxWiele": 14, "smin": 13, "przerwa": 2.5 } },
+    "ampulka10": { "plik": "ampularium-ampulka-10ml-v2.svg", "etykieta": { "dostepne": 96, "smax": 14, "smaxWiele": 14, "smin": 12.5, "przerwa": 2 } },
+    "fiolka": { "plik": "ampularium-fiolka-v2.svg", "etykieta": { "dostepne": 84, "smax": 15, "smaxWiele": 14, "smin": 13, "przerwa": 2.5 } },
+    "ampulkostrzykawka": { "plik": "ampularium-ampulkostrzykawka-v2.svg", "etykieta": { "dostepne": 76, "smax": 14, "smaxWiele": 14, "smin": 13, "przerwa": 2.5 } },
+    "tabletki": { "plik": "ampularium-tabletki-v2.svg", "etykieta": { "dostepne": 132, "smax": 17, "smaxWiele": 15, "smin": 14, "przerwa": 2 } }
+  }
+}

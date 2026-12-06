@@ -271,7 +271,8 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
 - Nie ma `drivingGas`: parametry z pasma przepływu. `deviceOrder.mode: "randomPerAttempt"` — kolejność trzech sposobów losowana raz na podejście.
 - `devices[]: { id, label, deviceGrade, deviceStageDelta, flowBands: [{ min, max, values?, severity, stageDelta, paramsAfter, paramsAfterByVariant?, paramsLater? }] }`;
   każda wartość pokrętła należy do dokładnie jednego pasma (walidator). Ocena = gorsza z `deviceGrade` i pasma.
-- `confirm.label`, `confirm.readjust`. Opóźnienie monitora po zmianie tlenu (≈20 s): `engineRules.monitorDelayAfterOxygenSec.value` — nowe wartości widać już w tym samym kroku po upływie czasu; reszta opóźnienia przechodzi do następnego kroku, gdy `spillToNextStepIfClosedEarly` nie jest `false`. Stosowane tylko, gdy pole `value` istnieje.
+- `confirm.label`, `confirm.readjust`. Opóźnienie monitora po zmianie tlenu (≈20 s): `engineRules.monitorDelayAfterOxygenSec.value` — nowe wartości widać już w tym samym kroku po upływie czasu; reszta opóźnienia przechodzi do następnego kroku, gdy `spillToNextStepIfClosedEarly` nie jest `false`. Stosowane tylko, gdy pole `value` istnieje. UI nie wyświetla komunikatu o opóźnieniu monitora (uwagi Projektanta v1): uczeń widzi tylko, że wartości na monitorze się zmieniają.
+- Karty sposobów podania: rysunki z `scenarios/dev/grafika/tlen/manifest.json` (klucz = `devices[].id`; patrz 7.12), `role="radio"`, ≥ 48 dp, bez wybranej karty na starcie. Pokrętło i „Zatwierdź ustawienie” są w stałej stopce u dołu ekranu.
 
 ### 7.5. `drugSelection` — leki
 - `items: [{ id, label, group?, correct, neutral?, errorSeverity?, stageDelta?, paramsAfter?, doseStep?, doseStepPending?, doseStepMissingReason?, concentration?, concentrationConfirmed? }]`,
@@ -281,6 +282,7 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
 - **Parametry po lekach**: silnik czyta `engineRules.paramsAfterMerge` (albo `nodes.krok-3.paramsAfterMerge`). `mode: "closestToFavorable"` (alias `"bestFavorableTrend"`): gdy w `paramSchema` jest `favorable: { toward: [min, max] }` (albo `{ toward: "up"|"down" }` / skrót `"up"`/`"down"`), wygrywa wartość bliższa celowi. `tieBreak: "laterDrug"` — przy remisie późniejszy lek. Dla ciśnienia `favorable.component: "systolic"` / `parse` bierze pierwszą liczbę przed `/`. Bez pola `favorable` zostaje reguła awaryjna: skrajna wartość w kierunku trendu, przy sprzecznych kierunkach — późniejszy. Trend `none` niczego nie nadpisuje. Wartości celu podaje karta, nie kod;
   po błędzie — `paramsAfter` ostatniego błędu. Dawka i krok-3 prowadzą do `krok-3r`.
 - **Stężenie**: pole `concentration` to czysty tekst; pokazujemy je tylko przy `concentrationConfirmed: true`, w przeciwnym razie „Stężenie: do potwierdzenia” (panel wybranego leku).
+- **UI (ampularium v2, spec. Projektanta):** torba z ampułkami w siatce 3 kolumn (opakowanie: ampułka / ampułka 10 ml / fiolka / ampułkostrzykawka), osobna zakładka „Kieszeń z tabletkami” (`kieszen: "tabletki"` w JSON). Pozycje z `items` bez rysunku (`rysowane_w_v2: false`) nie trafiają do torby. Kolejność losowana raz na podejście (ziarno `bag:<startedAt>`), salbutamol (`lp-42n`, `lp-42i`) zawsze sąsiaduje w jednym rzędzie (spec. §5). Na ekranie nie ma limitu, licznika „z N”, wyszukiwarki ani wskazania poprawnej pozycji; półka „Wybrane: N” i żetony (bez ×, bo wybory są ostateczne). Dalej: „Dalej: dawka i droga podania” → podkrok dawki z rozwijanym „Szczegóły” (z `szczegoly` w JSON) i „Wróć do wyboru ampułek”. Etykieta na ampułce = dosłownie `etykieta` z `ampularium-substancje-v2.json` (zatwierdzone przez Prawnika: „Glukoza 20%”, „Magnezu siarczan 20%, 2 g/10 ml”). Gdy manifestu brak: zwykła lista tekstowa (bez wyszukiwarki i licznika).
 - **UI (zasada prawnika):** na przyciskach i grafikach tylko nazwy substancji, bez nazw handlowych, logotypów i ®.
 
 ### 7.6. `checklist` i `handover`
@@ -295,7 +297,7 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
   Walidator (`validateAfterMaps`) sprawdza klucze wariantów i parametry.
 - **`assignmentMode: "randomAtStart"`** (`courseVariants`): wariant A/B losowany raz na starcie próby i zapisany w wyniku (`variantMode`); w dev `&wariant=A|B` wymusza.
 - `paramsLater`: zmiana opóźniona — przy wejściu w krok po następnym.
-- Parametry **oceny** (np. AVPU) są w `assessmentSchema` (osobno od `paramSchema`; nie jest to wartość na monitorze, tylko wynik oceny pokazany pod monitorem).
+- Parametry **oceny** (np. AVPU) są w `assessmentSchema` (osobno od `paramSchema`; nie jest to wartość na monitorze, tylko wynik oceny). W UI wynik AVPU jest żetonem (`assess-avpu`) w przycisku akcji „Ocena przytomności”, a nie wierszem pod monitorem.
 
 ### 7.8. Drabina pogorszenia (`deteriorationLadder`) i ścieżka ALS
 - `stages: [{ id, label, params, node? }]`; etap z `node` (karta 09: etap 3 → `nzk-1`) = NZK.
@@ -308,6 +310,7 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
   Po NZK scenariusz jest **niezaliczony** (`passRule.afterArrestFails`, domyślnie `true`).
 
 ### 7.9. Liczba kroków N („Krok X z N”)
+_Uwaga UI (uwagi Projektanta v1): w trybie gry numer i N nie są pokazywane — nagłówek ma tylko nazwę kroku z `stepTitle` (bez „Krok N ·” i „(wariant X)”). Silnik nadal je liczy (testy, eksport)._
 - Karty 01–08: liczba węzłów `decision` (bez zmian).
 - Format rozszerzony: N = kroki już zagrane + najdłuższa ścieżka z bieżącego węzła do `koniec` **bez** węzłów ALS.
   Na starcie karty 09: 11 (transport), na ścieżce domowej 9; po NZK: kroki do NZK + 3. Węzły ALS liczą się tylko po osiągnięciu.
@@ -321,5 +324,13 @@ krytyczny przy ≥1 błędzie krytycznym; `nonCriticalErrors` sumuje się do reg
 ### 7.11. Tryb dev (`?dev=09`), limity, testy
 - `?dev=09` (karta poza `index.json`, baner „makieta, niezatwierdzona klinicznie”), `&wariant=A|B`, `&limity=propozycja` (limity z `timeLimitProposalSec`; bez tej flagi kroki bez licznika), `&rysunek=projektant`, `?dev=0` — reset.
   Wyniki dev nie trafiają do Postępów, recenzji ani licznika dziennego.
-- Rola gracza (`playerRole`) na briefingu. Monitor: zwarty, przyklejony pod paskiem czasu (`.ix-sticky`), parametry z `paramSchema` + wiersz wyników oceny.
+- Rola gracza (`playerRole`) na briefingu. Teksty wewnętrzne (`description`, znaczniki `[PROPOZYCJA…]`, `P09-xx`, „limit ustali recenzent”, „wariant A/B”) są ukryte w widoku ucznia (`studentText`); baner dev zostaje. Wynik debriefu jest widokiem testowym i może je pokazywać.
+- **Monitor (zwarty, v1):** `js/screens/monitor.js`. Pasek przyklejony pod nagłówkiem węzła (~150 dp z linią informacji): wiersz 1 — HR, SpO₂, EtCO₂; wiersz 2 — RR i ciśnienie („sys/dia (MAP)”, MAP liczone w UI, tylko do wyświetlenia). Role pól wg `id` parametru w `paramSchema` (`tetno`, `spo2`, `etco2`, `oddech`, `rr`). Trend = strzałka + „było N”; nie samym kolorem. Dotknięcie otwiera pełny monitor (`role=dialog`, krzywe schematyczne `aria-hidden`, Esc i „Zwiń do paska”, fokus wraca na pasek). Zawsze widoczne: „SYMULACJA – wartości fikcyjne”; pod paskiem krótka informacja (`T.MON_SHORT`, zapasowa `T.MON_SHORT_ALT` na wąskim ekranie); pod rozwiniętym monitorem i w „Źródła i licencje” pełna klauzula (`T.MON_CLAUSE`).
+- Pasek jest `sticky` (statyczny przy wysokości okna < 640 dp lub rozmiarze tekstu ≥ 130%). Wysokość stopki i paska steruje `scroll-padding`.
 - `testy/run-v060.mjs` na dowolnym katalogu: `ZRM_REPO=/ścieżka/do/pwa PWA_URL=… node testy/run-v060.mjs`.
+
+### 7.12. Grafiki podmienne (`scenarios/dev/grafika/`)
+Rysunki są pobierane w czasie działania (nie są w precache SW) i wymieniane **samymi plikami** — kod nie zmienia się.
+- `ampularium/manifest.json`: `substancje` (JSON ze spec. Projektanta), `wysokoscAmpulkiDp`, `opakowania.<klucz>` → `plik` oraz `etykieta` (parametry pola napisu: `dostepne` szerokość w jednostkach rysunku, `smax`/`smaxWiele`/`smin` rozmiary czcionki, `przerwa`). Położenie pola napisu (`cx`, `cy`, pionowo) jest czytane z przykładowego `<text class="op-nazwa">` w każdym szablonie SVG, więc wersja v3 z innym viewBox/geometrią wymaga tylko nowych plików i nowych parametrów w manifeście. Napis jest mierzony i skalowany tak, by się mieścił (bez nazw handlowych, logo i ®).
+- `tlen/manifest.json`: `sposoby.<id urządzenia z karty>` → plik SVG; domyślnie v1 (płaskie, spójne z ampularium v2). Alternatywa realistyczna v2 w polu `alternatywa-realistyczna-v2` (zamiana = przeniesienie nazw do `sposoby`).
+- SVG są wstawiane inline z prefiksem id na instancję; `<style>` jest przenoszony raz do `<head>` (tryb ciemny: nadpisania `[data-mode="dark"] svg.op`).

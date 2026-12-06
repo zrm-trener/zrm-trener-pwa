@@ -7,105 +7,64 @@ import { h, icon } from "../ui.js";
 import { anatomySvg, stethoMark, stethoCursor } from "./anatomy-svg.js";
 import { drawingBox, zoneOf } from "../anatomy.js";
 import { flowValues, findingOf, needsDose } from "../interactive.js";
+import { renderBag, deviceSvg } from "./ampularium.js";
 
 const sec = (ms) => Math.max(0, Math.ceil(ms / 1000));
 const unitOf = (node) => node.flowSelection?.unit || "l/min";
 
+/* Teksty wewnętrzne karty (znaczniki PROPOZYCJA, numery punktów otwartych) nie trafiają do widoku ucznia. */
+const INTERNAL = /\s*\[[^\]]*(?:PROPOZYCJA|propozycja|P09|liczby|wynik:|przejście)[^\]]*\]/g;
+export const studentText = (s) => String(s ?? "").replace(INTERNAL, "").replace(/\s{2,}/g, " ").trim();
+/** Końcowy nawias w pytaniu (podpowiedź o kolejnym ekranie, „można zaznaczyć wiele”) → tekst pomocniczy pod pytaniem. */
+export function splitQuestion(raw) {
+  const s = studentText(raw);
+  const m = s.match(/^(.*?[.?!])\s*\(([^()]+)\)\s*$/s);
+  return m ? { q: m[1].trim(), hint: m[2].trim() } : { q: s, hint: "" };
+}
+/** Odnośnik do stałej stopki kroku (przycisk główny przyklejony u dołu, w strefie kciuka). */
+const root$ = () => document.documentElement;
+function stickyFoot(...children) {
+  const el = h("div", { class: "ix-foot", "data-testid": "ix-foot" }, children);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => root$().style.setProperty("--foot-h", `${el.offsetHeight}px`)).observe(el);
+  return el;
+}
 function finishBtn(label, onclick, testid = "finish-step") {
   return h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": testid, onclick }, label);
 }
+/** Sytuacja, pytanie i (opcjonalnie) tekst pomocniczy. Opis węzła („description”) jest notatką dla zespołu i nie jest pokazywany uczniowi. */
 function questionBlock(node) {
-  // W karcie 09 description = sytuacja + pytanie + dopisek. Bez powtórzeń: sytuacja, pytanie, reszta opisu.
-  const sit = node.situation || "";
-  const q = node.question || node.description || "";
-  let rest = node.description && node.question ? node.description : "";
-  if (rest && sit && rest.includes(sit)) rest = rest.replace(sit, "");
-  if (rest && node.question && rest.includes(node.question)) rest = rest.replace(node.question, "");
-  rest = rest.trim();
+  const sit = studentText(node.situation);
+  const { q, hint } = splitQuestion(node.question || node.description || "");
   return [
     sit && sit !== q ? h("p", { class: "small ix-situation" }, sit) : null,
     h("p", { class: "question", id: "q", tabindex: "-1" }, q),
-    rest && rest !== sit ? h("p", { class: "small muted" }, rest) : null,
+    hint ? h("p", { class: "xs muted", "data-testid": "q-hint" }, hint) : null,
   ];
 }
 
-/* ---------------- monitor z ukrytymi parametrami ---------------- */
-/**
- * Zwarty monitor przyklejony u góry ekranu kroku (position: sticky) — nie znika przy przewijaniu.
- * Parametry monitora (`paramSchema`) w siatce 3×2; wyniki oceny spoza monitora (`assessmentSchema`, np. AVPU) osobnym wierszem.
- * Zawiera region aria-live, który ogłasza nowe pomiary.
- */
-export function monitorView(sc) {
-  const tiles = new Map();
-  const live = h("div", { class: "sr-only", "aria-live": "polite", "data-testid": "monitor-live" });
-  const grid = h("div", { class: "mgrid mgrid-all" }, sc.paramSchema.map((p) => {
-    const v = h("span", { class: "mv" }), u = h("span", { class: "mu" }), tr = h("span", { class: "trend" });
-    const tile = h("div", { class: "mp", "data-testid": `mon-${p.id}` }, h("div", { class: "ml" }, p.label.replace(/\s*\(.*\)/, "")), h("div", { class: "mrow" }, v, u, tr));
-    tiles.set(p.id, { tile, v, u, tr, p, measured: null, value: null });
-    return tile;
-  }));
-  const assess = new Map();
-  const assessRow = (sc.assessmentSchema || []).length
-    ? h("div", { class: "ix-assess", "data-testid": "assess-results" }, (sc.assessmentSchema || []).map((a) => {
-      const val = h("b", { "data-testid": `assess-${a.id}` });
-      assess.set(a.id, { a, val, measured: null, value: null });
-      return h("span", { class: "ix-assess-item" }, `${a.label}: `, val);
-    }))
-    : null;
-  const delay = h("p", { class: "ix-delay", "data-testid": "monitor-delay", hidden: true });
-  const monitor = h("section", { class: "monitor monitor-compact", "aria-label": "Monitor" }, grid, delay, live);
-  const el = h("div", { class: "ix-sticky" }, monitor, assessRow);
-  let first = true;
-  function refresh(params, snap = null) {
-    const said = [];
-    for (const [id, t] of tiles) {
-      const x = params[id] || { value: "—", trend: "none", measured: true };
-      const measured = x.measured !== false;
-      if (t.value !== x.value || t.measured !== measured || t.stale !== Boolean(x.stale) || t.trend !== x.trend) {
-        t.v.textContent = measured ? x.value : "nie zmierzono";
-        t.tile.dataset.measured = measured ? "1" : "0";
-        t.tile.dataset.stale = x.stale ? "1" : "0";
-        t.u.textContent = measured ? (x.stale ? " (poprz.)" : ` ${t.p.unit || ""}`) : "";
-        t.tr.textContent = measured && !x.stale && x.trend !== "none" ? (x.trend === "up" ? "↑ wzrost" : "↓ spadek") : "";
-        if (!first && measured && !x.stale && (t.measured === false || t.stale)) said.push(`${t.p.label}: ${x.value}${t.p.unit ? ` ${t.p.unit}` : ""}`);
-        t.value = x.value; t.measured = measured; t.stale = Boolean(x.stale); t.trend = x.trend;
-      }
-    }
-    for (const [id, t] of assess) {
-      const x = params[id] || { value: "—", measured: false };
-      const measured = x.measured !== false;
-      if (t.value !== x.value || t.measured !== measured || t.stale !== Boolean(x.stale)) {
-        t.val.textContent = measured ? `${x.value}${x.stale ? " (poprzednia ocena)" : ""}` : "nie oceniono";
-        if (!first && measured && !x.stale && (t.measured === false || t.stale)) said.push(`${t.a.label}: ${x.value}`);
-        t.value = x.value; t.measured = measured; t.stale = Boolean(x.stale);
-      }
-    }
-    const d = snap?.monitorDelay;
-    delay.hidden = !d;
-    if (d) delay.textContent = `Monitor jeszcze reaguje na zmianę tlenu (ok. ${Math.ceil(d.remainingMs / 1000)} s).`;
-    if (said.length) live.textContent = `Zmierzono. ${said.join(", ")}.`;
-    first = false;
-  }
-  return { el, refresh };
-}
-
 /* ---------------- assessment ---------------- */
-function renderAssessment(node, snap, api) {
+/** Skrót z nawiasu etykiety: „Przytomność (AVPU)” → „AVPU”. */
+const shortOf = (label) => label.match(/\(([^)]+)\)/)?.[1] || label;
+function renderAssessment(node, snap, api, sc) {
+  const schema = new Map((sc?.assessmentSchema || []).map((a) => [a.id, a]));
   const rows = (node.actions || []).map((a) => {
     const status = h("span", { class: "xs ix-status", "data-testid": `act-status-${a.id}` });
     const fill = h("i", {});
     const bar = h("div", { class: "ix-prog", role: "progressbar", "aria-label": `Postęp: ${a.label}`, "aria-valuemin": "0", "aria-valuemax": "100", hidden: true }, fill);
+    // Wynik oceny spoza monitora (np. AVPU) pokazujemy jako chip przy samej akcji, nie przy monitorze.
+    const pid = a.notMonitorParam ? (a.reveals || []).find((id) => schema.has(id)) : null;
+    const chip = pid ? h("span", { class: "ix-chip", "data-testid": `assess-${pid}`, hidden: true }) : null;
     const btn = h("button", { class: "ix-btn", "data-testid": `act-${a.id}`, "aria-pressed": "false", onclick: () => api.act((e) => e.startAction(a.id)) },
-      h("span", { class: "ix-main" }, h("span", {}, a.label), status), bar);
-    return { a, btn, status, bar, fill };
+      h("span", { class: "ix-main" }, h("span", {}, a.label), status, chip), bar);
+    return { a, btn, status, bar, fill, chip, pid };
   });
   const warn = h("p", { class: "small warn-inline", "data-testid": "inprogress-warn", hidden: true }, icon("warn"), "Pomiar w toku: zakończenie kroku teraz przerwie go, a jego wynik przepadnie.");
   const el = h("div", { class: "ix", "data-ix": "assessment" },
     questionBlock(node),
-    h("p", { class: "xs muted" }, "Pomiary biegną równolegle. Zegar kroku biegnie dalej podczas pomiaru."),
+    h("p", { class: "xs muted" }, "Pomiary biegną równolegle, zegar kroku biegnie dalej."),
     h("div", { class: "ix-list", role: "group", "aria-labelledby": "q" }, rows.map((r) => r.btn)),
     warn,
-    finishBtn(node.finish?.label || "Zakończ badanie", () => api.finish()));
+    stickyFoot(finishBtn(node.finish?.label || "Zakończ badanie", () => api.finish())));
   function refresh(s) {
     const st = new Map((s.interactive?.actions || []).map((x) => [x.id, x]));
     for (const r of rows) {
@@ -116,7 +75,14 @@ function renderAssessment(node, snap, api) {
       const pct = Math.round((x.progress || 0) * 100);
       r.fill.style.transform = `scaleX(${x.progress || 0})`;
       r.bar.setAttribute("aria-valuenow", String(pct));
-      r.status.textContent = x.done ? `Zmierzono${r.a.result ? ` · ${r.a.result}` : ""}` : x.started ? `Pomiar… ${sec(x.remainingMs)} s` : "";
+      const res = r.a.result ? studentText(r.a.result) : "";
+      r.status.textContent = x.done ? `Zmierzono${res ? ` · ${res}` : ""}` : x.started ? `Pomiar… ${sec(x.remainingMs)} s` : "";
+      if (r.chip) {
+        const pv = s.params?.[r.pid];
+        const show = Boolean(x.done && pv && pv.measured !== false);
+        r.chip.hidden = !show;
+        r.chip.textContent = show ? `${shortOf(schema.get(r.pid).label)}: ${pv.value}` : "";
+      }
     }
     warn.hidden = !(s.interactive?.inProgress > 0);
   }
@@ -197,7 +163,7 @@ function renderAuscultation(node, snap, api) {
     h("div", { class: "ausk-figs" }, [...figs.values()].map((f) => f.fig)),
     h("p", { class: "xs muted", "data-testid": "ausk-placeholder" }, "Rysunek poglądowy · wersja robocza"),
     log, heard,
-    finishBtn(node.finish?.label || "Zakończ osłuchiwanie", () => api.finish()));
+    stickyFoot(finishBtn(node.finish?.label || "Zakończ osłuchiwanie", () => api.finish())));
   select(current);
   let lastTaps = -1;
   function refresh(s) {
@@ -208,7 +174,7 @@ function renderAuscultation(node, snap, api) {
       const last = taps[taps.length - 1];
       if (last && taps.length > lastTaps && lastTaps >= 0) {
         const p = last.id ? points.find((q) => q.id === last.id) : null;
-        log.textContent = p ? `${p.label}: ${findingOf(p, s.variant)}` : (node.ui?.missOutsidePoint || "To nie jest typowe miejsce osłuchiwania płuc.");
+        log.textContent = p ? `${p.label}: ${studentText(findingOf(p, s.variant))}` : (node.ui?.missOutsidePoint || "To nie jest typowe miejsce osłuchiwania płuc.");
       }
       lastTaps = taps.length;
     }
@@ -216,7 +182,7 @@ function renderAuscultation(node, snap, api) {
     heard.hidden = ids.length === 0;
     heard.replaceChildren(...(ids.length ? [h("p", { class: "overline" }, "Osłuchane:"),
       h("ul", { class: "small ix-heard-list" }, ids.map((id) => points.find((q) => q.id === id)).filter(Boolean).map((p) =>
-        h("li", { "data-testid": `heard-${p.id}` }, h("b", {}, `${p.label}: `), findingOf(p, s.variant))))] : []));
+        h("li", { "data-testid": `heard-${p.id}` }, h("b", {}, `${p.label}: `), studentText(findingOf(p, s.variant)))))] : []));
   }
   refresh(snap);
   return { el, refresh };
@@ -345,23 +311,44 @@ function flowDial({ vals, unit, onPick }) {
   }
   return { el, set };
 }
+/** Karty sposobów podania (rysunek + nazwa), radiogroup 3×1; rysunki z pliku (scenarios/dev/grafika/tlen/manifest.json), bez nich — sam napis. */
+function deviceCards({ items, onPick }) {
+  const btns = items.map((it, i) => {
+    const art = deviceSvg(it.id);
+    const b = h("button", { class: "dv-card", type: "button", role: "radio", "aria-checked": "false", tabindex: i === 0 ? "0" : "-1", "data-testid": `dev-${it.id}`, "data-value": it.id, onclick: () => onPick(it.id) },
+      h("span", { class: "dv-art", "aria-hidden": "true" }, art),
+      h("span", { class: "dv-label" }, it.label),
+      h("span", { class: "dv-check", "aria-hidden": "true" }, icon("check")));
+    return b;
+  });
+  const g = h("div", { class: "dv-cards", role: "radiogroup", "aria-label": "Sposób podania tlenu" }, btns);
+  g.addEventListener("keydown", (e) => {
+    const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    if (!(e.key in keys)) return;
+    e.preventDefault();
+    const cur = btns.findIndex((b) => b === document.activeElement);
+    const nx = btns[(Math.max(0, cur) + keys[e.key] + btns.length) % btns.length];
+    nx.focus(); nx.click();
+  });
+  const set = (id) => btns.forEach((b, i) => { const on = b.dataset.value === String(id); b.setAttribute("aria-checked", on ? "true" : "false"); b.tabIndex = on || (id == null && i === 0) ? 0 : -1; });
+  return { el: g, set };
+}
 function renderOxygen(node, snap, api) {
   const unit = unitOf(node);
   const devList = node.devices.map((d) => ({ id: d.id, label: d.label }));
   const ordered = node.deviceOrder?.mode === "randomPerAttempt" ? seededOrder(devList, `dev:${snap.startedAt ?? ""}`) : devList; // losowana raz na podejście (stała w jego trakcie)
   // Wybór sposobu podania ustawia pokrętło na pozycji startowej (0, a gdyby karta jej nie miała — pierwsza wartość).
   const startOf = (dev) => { const v = flowValues(node, dev); return v.includes(0) ? 0 : v[0]; };
-  const devices = radioGroup({ label: "Sposób podania tlenu", testid: "dev", items: ordered, onPick: (id) => api.act((e) => { e.setDevice(id); const w = e.getSnapshot().interactive?.work; if (w?.flow == null) e.setFlow(startOf(node.devices.find((d) => d.id === id))); }) });
+  const devices = deviceCards({ items: ordered, onPick: (id) => api.act((e) => { e.setDevice(id); const w = e.getSnapshot().interactive?.work; if (w?.flow == null) e.setFlow(startOf(node.devices.find((d) => d.id === id))); }) });
   const flowBox = h("div", {});
   const neb = h("p", { class: "xs muted", hidden: true, "data-testid": "neb-note" }, "Lek wybierzesz w kroku 3.");
   const confirm = finishBtn(node.confirm?.label || "Zatwierdź ustawienie", () => api.finish(), "confirm-oxygen");
   let dial = null, flowFor = undefined;
   const el = h("div", { class: "ix", "data-ix": "oxygenTherapy" },
     questionBlock(node),
-    h("p", { class: "overline" }, "Sposób podania"), devices.el,
-    h("p", { class: "overline", id: "flow-label" }, `Przepływ na reduktorze (${unit})`), flowBox, neb,
-    h("p", { class: "xs muted" }, node.confirm?.readjust ? "Ustawienie możesz zmieniać do zatwierdzenia." : ""),
-    confirm);
+    devices.el,
+    node.confirm?.readjust ? h("p", { class: "xs muted" }, "Ustawienie możesz zmieniać do zatwierdzenia.") : null,
+    stickyFoot(h("div", { class: "ix-flow", role: "group", "aria-label": `Przepływ na reduktorze (${unit})` }, flowBox, neb), confirm));
   function refresh(s) {
     const w = s.interactive?.work || {};
     devices.set(w.device);
@@ -387,53 +374,36 @@ function seededOrder(list, seed) {
   return list.map((o, i) => ({ o, k: ((x ^ (i + 1) * 2654435761) >>> 0) % 1000003 })).sort((a, b) => a.k - b.k).map((z) => z.o);
 }
 function renderDrugs(node, snap, api) {
-  const max = node.selection?.enforceOnScreen === false ? null : (node.selection?.maxItems || null);
-  const counter = h("p", { class: "small", "data-testid": "drug-counter", "aria-live": "polite" });
-  const filter = h("input", { class: "ix-filter", type: "search", placeholder: "Szukaj leku w torbie…", "aria-label": "Szukaj leku w torbie", "data-testid": "drug-filter" });
-  // Etykieta = tylko substancja i postać (pole label z JSON). Stężenie pokazujemy WYŁĄCZNIE gdy concentrationConfirmed: true;
-  // niepotwierdzone stężenie jest ukryte na liście, a w panelu wybranego leku — neutralne „stężenie do potwierdzenia”.
-  const concText = (it) => (it.concentrationConfirmed === true && it.concentration ? `Stężenie: ${it.concentration}` : null);
-  const btns = (node.items || []).map((it) => ({ it, b: h("button", { class: "ix-btn", "data-testid": `drug-${it.id}`, "aria-pressed": "false", onclick: () => api.act((e) => e.pickDrug(it.id)) }, h("span", {}, it.label), concText(it) ? h("span", { class: "xs ix-conc", "data-testid": `conc-${it.id}` }, concText(it)) : null) }));
-  filter.addEventListener("input", () => { const q = filter.value.trim().toLowerCase(); btns.forEach(({ it, b }) => { b.hidden = q && !it.label.toLowerCase().includes(q); }); });
+  const bag = renderBag(node, snap, api, { questionBlock, stickyFoot, finishBtn, seeded: seededOrder });
+  if (bag) return bag;
+  // Zapas, gdy plików rysunków nie ma (np. brak sieci przy pierwszym uruchomieniu): zwykła lista, bez wyszukiwarki i bez licznika limitu.
+  const btns = (node.items || []).filter((it) => !it.neutral).map((it) => ({ it, b: h("button", { class: "ix-btn", "data-testid": `drug-${it.id}`, "aria-pressed": "false", onclick: () => api.act((e) => e.pickDrug(it.id)) }, h("span", {}, it.label)) }));
   const given = h("div", { class: "stack", "data-testid": "drug-given" });
-  const finish = finishBtn(node.finish?.label || "Zakończ podawanie leków", () => api.finish());
   const pendingNote = h("p", { class: "xs muted", hidden: true, "data-testid": "dose-pending" }, "Wybierz dawkę dla każdego wybranego leku albo zakończ — lek bez wybranej dawki nie zostanie podany.");
   const el = h("div", { class: "ix", "data-ix": "drugSelection" },
     questionBlock(node),
-    h("section", { class: "card ix-given" }, h("p", { class: "overline" }, "Wybrane leki"), counter, given, pendingNote),
-    filter,
+    h("section", { class: "card ix-given" }, h("p", { class: "overline" }, "Wybrane"), given, pendingNote),
     h("div", { class: "ix-list", role: "group", "aria-label": "Torba z lekami" }, btns.map((x) => x.b)),
-    finish);
+    stickyFoot(finishBtn(node.finish?.label || "Zakończ podawanie leków", () => api.finish())));
   let sig = "";
   function refresh(s) {
     const drugs = s.interactive?.work?.drugs || [];
-    const counted = drugs.filter((d) => !node.items.find((i) => i.id === d.itemId)?.neutral).length;
-    counter.textContent = max ? `Wybrane ampułki: ${counted} z ${max}` : `Wybrane ampułki: ${counted}`;
-    for (const { it, b } of btns) {
-      const on = drugs.some((d) => d.itemId === it.id);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.disabled = on || (!it.neutral && max != null && counted >= max);
-    }
+    for (const { it, b } of btns) { const on = drugs.some((d) => d.itemId === it.id); b.setAttribute("aria-pressed", on ? "true" : "false"); b.disabled = on; }
     const nsig = JSON.stringify(drugs);
     if (nsig !== sig) {
       sig = nsig;
       given.replaceChildren(...(drugs.length ? drugs.map((d) => {
         const it = node.items.find((i) => i.id === d.itemId);
-        const conc = concText(it) || (it.neutral ? null : "Stężenie: do potwierdzenia");
-        if (!needsDose(it)) return h("div", { class: "ix-dose", "data-testid": `given-${it.id}` }, h("p", { class: "small" }, icon("check"), ` ${it.label}`), conc ? h("p", { class: "xs muted", "data-testid": `given-conc-${it.id}` }, conc) : null,
-          it.doseStepPending ? h("p", { class: "xs muted", "data-testid": `dose-pending-${it.id}` }, "Dawka i schemat tego leku nie są jeszcze ustalone — bez podkroku dawki.") : null);
+        if (!needsDose(it)) return h("div", { class: "ix-dose", "data-testid": `given-${it.id}` }, h("p", { class: "small" }, icon("check"), ` ${it.label}`));
         const chosen = it.doseStep.options.find((o) => o.id === d.doseId);
-        return h("div", { class: "ix-dose", "data-testid": `dose-${it.id}` },
-          h("p", { class: "small" }, h("b", {}, it.label)),
-          conc ? h("p", { class: "xs muted", "data-testid": `given-conc-${it.id}` }, conc) : null,
+        return h("div", { class: "ix-dose", "data-testid": `dose-${it.id}` }, h("p", { class: "small" }, h("b", {}, it.label)),
           chosen ? h("p", { class: "small" }, icon("check"), ` ${chosen.label}`)
             : [h("p", { class: "small", id: `dq-${it.id}` }, it.doseStep.question || "Dawka i droga podania"),
               h("div", { class: "ix-list", role: "group", "aria-labelledby": `dq-${it.id}` },
                 seededOrder(it.doseStep.options, `${it.id}:${s.startedAt ?? ""}`).map((o) => h("button", { class: "ix-btn", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, o.label)))]);
       }) : [h("p", { class: "xs muted" }, "Nie wybrano jeszcze żadnego leku.")]));
     }
-    const pending = drugs.some((d) => needsDose(node.items.find((i) => i.id === d.itemId)) && !d.doseId);
-    pendingNote.hidden = !pending;
+    pendingNote.hidden = !drugs.some((d) => needsDose(node.items.find((i) => i.id === d.itemId)) && !d.doseId);
   }
   refresh(snap);
   return { el, refresh };
@@ -450,7 +420,7 @@ function renderChecklist(node, snap, api) {
   const el = h("div", { class: "ix", "data-ix": "checklist" },
     questionBlock(node),
     h("div", { class: "ix-list", role: "group", "aria-labelledby": "q" }, rows.map((r) => r.b)),
-    finishBtn(node.finish?.label || "Zakończ", () => api.finish()));
+    stickyFoot(finishBtn(node.finish?.label || "Zakończ", () => api.finish())));
   function refresh(s) {
     const on = new Set(s.interactive?.work?.checked || []);
     for (const r of rows) {
@@ -471,7 +441,7 @@ function renderHandover(node, snap, api) {
     h("p", { class: "overline" }, "Schemat"), schema.el,
     h("p", { class: "overline", id: "ho-el" }, "Elementy raportu"),
     h("div", { class: "ix-list", role: "group", "aria-labelledby": "ho-el" }, rows.map((r) => r.b)),
-    finishBtn(node.finish?.label || "Przekaż raport", () => api.finish()));
+    stickyFoot(finishBtn(node.finish?.label || "Przekaż raport", () => api.finish())));
   function refresh(s) {
     const w = s.interactive?.work || {};
     schema.set(w.schema);
@@ -483,7 +453,7 @@ function renderHandover(node, snap, api) {
 }
 
 const RENDER = { assessment: renderAssessment, auscultation: renderAuscultation, oxygenTherapy: renderOxygen, drugSelection: renderDrugs, checklist: renderChecklist, handover: renderHandover };
-export const renderStep = (node, snap, api) => RENDER[node.type](node, snap, api);
+export const renderStep = (node, snap, api, sc) => RENDER[node.type](node, snap, api, sc);
 
 /* ---------------- omówienie kroku interaktywnego ---------------- */
 export function interactiveDebrief(s, node, sc) {

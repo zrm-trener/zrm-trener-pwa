@@ -31,6 +31,11 @@ export const T = {
   T17: (date, version) => `Wytyczne: ERC 2025 · Wykaz leków: Dz.U. 2025 poz. 576 · Aktualizacja treści: ${date} · Wersja scenariusza: ${version}`,
   ERC_LABEL: "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
   T18: "Cena teraz: [x] zł (z VAT). Najniższa cena z 30 dni przed obniżką: [y] zł. Promocja do [data].",
+  // Monitor wirtualny (karta 09 i kolejne): teksty uzgodnione z Prawnikiem. Pełna klauzula pod rozwiniętym monitorem i w „Źródła i licencje”.
+  MON_SIM: "SYMULACJA – wartości fikcyjne",
+  MON_CLAUSE: "Monitor wirtualny to uproszczony model edukacyjny. Nie odwzorowuje żadnego konkretnego urządzenia i nie jest powiązany z żadnym producentem sprzętu medycznego.",
+  MON_SHORT: "Uproszczony model edukacyjny. Nie odwzorowuje żadnego urządzenia.",
+  MON_SHORT_ALT: "Model edukacyjny, nie odwzorowuje urządzeń.",
   NOT_FOR_PATIENT: "Materiał edukacyjny, nie do użytku przy pacjencie.",
 };
 

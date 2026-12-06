@@ -27,6 +27,8 @@ const ASSETS = [
   "./js/screens/tabs.js",
   "./js/screens/scenario.js",
   "./js/screens/steps.js",
+  "./js/screens/monitor.js",
+  "./js/screens/ampularium.js",
   "./js/interactive.js",
   "./js/anatomy.js",
   "./js/screens/anatomy-svg.js",

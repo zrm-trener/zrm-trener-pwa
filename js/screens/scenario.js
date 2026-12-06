@@ -3,7 +3,9 @@ import { h, icon, catChip, openModal, snackbar, fmtSec, download } from "../ui.j
 import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSourceSheet, nDecyzji, vibrationSupported, scenarioLocked, contentLabel, isDevScenario, devInfo } from "../core.js";
 import { isPlayable, isExtended, hasHiddenMonitor } from "../interactive.js";
 import { countDecisionSteps } from "../scoring.js";
-import { renderStep, monitorView, interactiveDebrief } from "./steps.js";
+import { renderStep, interactiveDebrief, studentText, splitQuestion } from "./steps.js";
+import { monitorView, createMonitorTracker } from "./monitor.js";
+import { loadGrafika } from "./ampularium.js";
 import { loadDesigner } from "./anatomy-svg.js";
 import { verdict, ruleText } from "../scoring.js";
 import { sourceInfo, withDot } from "../sources.js";
@@ -17,6 +19,8 @@ const PHASE_ICON = { spokojnie: "clock", uwaga: "warn", krytycznie: "octagon" };
 
 const newRunId = () => (crypto.randomUUID ? crypto.randomUUID() : `run-${Date.now()}-${Math.random().toString(36).slice(2)}`);
 const NO_LIMIT = "bez limitu czasu (limit ustali recenzent)";
+/** Nazwa kroku dla ucznia: z „Krok 3a · Ponowna ocena…” zostaje „Ponowna ocena…” (numery i wariant to oznaczenia karty). */
+const stepName = (node) => (node?.stepTitle || "").replace(/^Krok\s+\w+(?:\s*\([^)]*\))?\s*·\s*/i, "").trim() || "Krok";
 const decisionNodes = (sc) => Object.values(sc.nodes).filter((n) => isPlayable(n) && n.branch !== "nzk");
 
 /** Baner trybu deweloperskiego (karta robocza spoza index.json). */
@@ -124,6 +128,8 @@ export async function briefingScreen(id, query) {
 /** Tryb dev ?rysunek=projektant: szkic rysunku klatki od Projektanta (v4) zamiast własnego; strefy czytane z pliku SVG. */
 async function ensureDrawing(sc) {
   if (sc && isDevScenario(sc.id) && devInfo()?.drawing === "projektant") await loadDesigner(new URL("./scenarios/dev/grafika/", document.baseURI).href).catch(() => false);
+  // rysunki ampularium i sposobów podania tlenu (pliki w scenarios/dev/grafika); bez nich kroki mają prostą listę zapasową
+  if (sc && isDevScenario(sc.id)) await loadGrafika(new URL("./scenarios/dev/grafika/", document.baseURI).href).catch(() => false);
 }
 export async function playScreen(id, query) {
   const sc = await loadScenario(id);
@@ -180,6 +186,7 @@ export async function playScreen(id, query) {
   const EXT = isExtended(sc);
   let stepView = null; // widok kroku interaktywnego { el, refresh }
   let monView = null; // monitor z ukrytymi parametrami (format rozszerzony)
+  const monTracker = createMonitorTracker(); // „było N” i „pomiar m:ss temu” przeżywają zmianę kroku
 
   let pendingTimeout = null;
   function persist() {
@@ -190,6 +197,7 @@ export async function playScreen(id, query) {
     const node = snap.node;
     renderedNode = snap.nodeId;
     stepView = null;
+    monView?.destroy?.();
     monView = null;
     if (EXT) return renderExtended(snap);
     const primary = sc.paramSchema.filter((p) => p.primary).slice(0, 3);
@@ -222,23 +230,24 @@ export async function playScreen(id, query) {
   /** Format rozszerzony (karta 09+): monitor z ukrytymi parametrami, kroki interaktywne, ścieżka ALS. */
   function renderExtended(snap) {
     const node = snap.node;
-    monView = monitorView(sc);
+    monView = monitorView(sc, monTracker);
     monView.refresh(snap.params, snap);
     const nzk = node.branch === "nzk";
+    // Widok ucznia: bez roli/kategorii, numeru kroku w treści i notatek roboczych (nazwa kroku jest w nagłówku); baner dev zostaje.
     const head = [
       devBanner(sc, snap),
-      h("div", { class: "role-row" }, catChip(sc.category), h("span", { class: "grow" }, sc.playerRole[0].toUpperCase() + sc.playerRole.slice(1))),
       monView.el,
       nzk ? h("div", { class: "crit-box", role: "alert", "data-testid": "nzk-banner" }, h("b", {}, "Nagłe zatrzymanie krążenia — ścieżka ALS."), h("p", { class: "xs" }, "Po NZK scenariusz jest niezaliczony; kroki ALS są oceniane i wliczane do wyniku.")) : null,
-      node.stepTitle ? h("p", { class: "overline", "data-testid": "step-title" }, node.stepTitle) : null,
-      snap.unlimited ? h("p", { class: "small no-limit-note", "data-testid": "no-limit-note" }, icon("clock"), `Krok ${NO_LIMIT}.`) : null,
     ];
     if (node.type === "decision") {
       const opts = node.options.map((o, i) => h("button", { class: "opt", "data-testid": `opt-${o.id}`, onclick: (e) => choose(o.id, e.currentTarget) },
         h("span", { class: "key", "aria-hidden": "true" }, "ABCD"[i]), h("span", { class: "opt-main" }, h("span", {}, o.label))));
+      const dq = splitQuestion(node.question || node.description);
+      const dsit = studentText(node.situation);
       body.replaceChildren(...head.filter(Boolean),
-        node.situation ? h("p", { class: "small ix-situation" }, node.situation) : null,
-        h("p", { class: "question", id: "q", tabindex: "-1" }, node.question || node.description),
+        dsit ? h("p", { class: "small ix-situation" }, dsit) : null,
+        h("p", { class: "question", id: "q", tabindex: "-1" }, dq.q),
+        dq.hint ? h("p", { class: "xs muted" }, dq.hint) : null,
         h("div", { class: "options", role: "group", "aria-labelledby": "q" }, opts));
       body.classList.add("ix-body");
       return;
@@ -246,7 +255,7 @@ export async function playScreen(id, query) {
     stepView = renderStep(node, snap, {
       act: (fn) => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return; fn(engine); persist(); const s2 = engine.getSnapshot(); if (s2.nodeId !== renderedNode || s2.finished) return update(); stepView?.refresh(s2); monView?.refresh(s2.params, s2); },
       finish: () => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return; engine.finishStep(); lastHistLen = engine.getSnapshot().history.length; persist(); afterStep(); },
-    });
+    }, sc);
     body.replaceChildren(...head.filter(Boolean), stepView.el);
     body.classList.add("ix-body");
   }
@@ -390,7 +399,9 @@ export async function playScreen(id, query) {
     clock.setAttribute("aria-label", unl ? "bez limitu czasu" : "");
     timerbar.dataset.unlimited = unl ? "1" : "0";
     const stepNo = snap.history.length + 1;
-    stepLabel.textContent = `Krok ${stepNo} z ${play.daily ? 1 : snap.totalSteps} · ${unl ? "bez limitu czasu" : `limit ${snap.timeLimitSec} s`}${snap.paused ? " · pauza" : ""}`;
+    // format rozszerzony: sama nazwa kroku (bez numeru „Krok N z M” i oznaczeń z karty); karty 01–08 bez zmian
+    const lead = EXT ? stepName(snap.node) : `Krok ${stepNo} z ${play.daily ? 1 : snap.totalSteps}`;
+    stepLabel.textContent = `${lead} · ${unl ? "bez limitu czasu" : `limit ${snap.timeLimitSec} s`}${snap.paused ? " · pauza" : ""}`;
     progI.style.transform = `scaleX(${!unl && snap.timeLimitSec ? Math.max(0, Math.min(1, snap.remainingMs / (snap.timeLimitSec * 1000))) : 0})`;
     if (ph !== lastPhase) {
       lastPhase = ph;
@@ -411,6 +422,7 @@ export async function playScreen(id, query) {
     }
   }
   function stop() {
+    monView?.destroy?.();
     clearInterval(timer);
     timer = null;
     document.removeEventListener("visibilitychange", onVis);

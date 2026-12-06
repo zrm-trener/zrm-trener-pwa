@@ -242,6 +242,8 @@ export async function zrodlaScreen() {
     infos.filter((x) => !x.src.erc).map(({ sc }) => h("section", { class: "card", "data-testid": `src-${sc.id}` }, h("b", {}, sc.title), sourceBlock(sc))),
     h("p", { class: "section-title" }, "Dźwięki (moduł osłuchiwania, później)"),
     h("section", { class: "card" }, h("div", { class: "row" }, icon("ear"), h("b", { class: "grow" }, "Przykład atrybucji przy klipie"), h("span", { class: "chip", style: { cursor: "default" } }, "ⓘ Źródło")), h("p", { class: "small", style: { marginTop: "6px" } }, T.T12)),
+    h("p", { class: "section-title" }, "Monitor wirtualny"),
+    h("section", { class: "card", "data-testid": "src-monitor" }, h("p", { class: "small", "data-testid": "monitor-clause-src" }, T.MON_CLAUSE)),
     h("p", { class: "section-title" }, "Czcionki i oprogramowanie"),
     h("div", { class: "list" },
       lic("Atkinson Hyperlegible Next", "AtkinsonHyperlegibleNext-OFL-1.1.txt", "Braille Institute · SIL Open Font License 1.1"),
