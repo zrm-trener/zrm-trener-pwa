@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.6.2";
-export const APP_BUILD = "22";
+export const APP_VERSION = "0.7.0";
+export const APP_BUILD = "23";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -54,6 +54,13 @@ export const CONSENT_TEXT_VERSION = "2026-12-05-v2";
 
 /** „Co nowego” (O aplikacji) — najnowsza wersja na górze. */
 export const CHANGELOG = [
+  {
+    version: "0.7.0",
+    items: [
+      "Nowy scenariusz testowy: karta 09 „Zaostrzenie POChP – duszność u starszej pacjentki” (osłuchiwanie bez podpowiedzi, tlenoterapia, torba z ampułkami, zwarty monitor). Treść czeka na recenzję medyczną i jest tak oznaczona.",
+      "Karta 09 działa offline po pierwszym otwarciu aplikacji.",
+    ],
+  },
   {
     version: "0.6.2",
     items: [
@@ -119,7 +126,7 @@ export const passRule = PASS_RULE;
  * Karta 09 jest robocza (przed recenzją ratownika) — nie może trafić na listę scenariuszy.
  */
 export const DEV_SCENARIOS = {
-  "09": { id: "pochp-01", file: "dev/09-zaostrzenie-pochp-v3.json", label: "karta 09 v3 — wersja robocza" },
+  "09": { id: "pochp-01", file: "09-zaostrzenie-pochp-v3.json", label: "karta 09 v3 — tryb deweloperski nad wersją testową" },
 };
 export const DEV_BANNER = "Tryb deweloperski · makieta, niezatwierdzona klinicznie";
 export const PRICE_PLACEHOLDER = "XX,XX zł";

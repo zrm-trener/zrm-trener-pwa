@@ -2,7 +2,7 @@
  * CACHE_VERSION podbija tools/bump-version.sh przy każdym wdrożeniu.
  * Nowy SW instaluje się w tle i CZEKA; aplikacja sama decyduje, kiedy go włączyć
  * (nigdy w trakcie scenariusza ani quizu) — wiadomość SKIP_WAITING. */
-const CACHE_VERSION = "zrm-trener-0.6.2-22";
+const CACHE_VERSION = "zrm-trener-0.7.0-23";
 const ASSETS = [
   "./",
   "./index.html",
@@ -49,6 +49,24 @@ const ASSETS = [
   "./scenarios/06-pediatria-nzk-vf.json",
   "./scenarios/07-wstrzas-krwotoczny.json",
   "./scenarios/08-przedawkowanie-opioidow.json",
+  // karta 09 (wersja testowa z banerem recenzji): karta, rysunki ampularium/tlenu, klatka v4 — offline
+  "./scenarios/09-zaostrzenie-pochp-v3.json",
+  "./scenarios/grafika/ampularium/manifest.json",
+  "./scenarios/grafika/ampularium/ampularium-substancje-v4.json",
+  "./scenarios/grafika/ampularium/ampularium-styl-v3.css",
+  "./scenarios/grafika/ampularium/ampularium-ampulka-v3.svg",
+  "./scenarios/grafika/ampularium/ampularium-ampulka-10ml-v3.svg",
+  "./scenarios/grafika/ampularium/ampularium-fiolka-v3.svg",
+  "./scenarios/grafika/ampularium/ampularium-ampulkostrzykawka-v3.svg",
+  "./scenarios/grafika/ampularium/ampularium-tabletki-v3.svg",
+  "./scenarios/grafika/ampularium/ampularium-neutralny-v3.svg",
+  "./scenarios/grafika/tlen/manifest.json",
+  "./scenarios/grafika/tlen/butla-reduktor-v3.svg",
+  "./scenarios/grafika/tlen/sposob-kaniule-v3.svg",
+  "./scenarios/grafika/tlen/sposob-maska-rezerwuar-v4.svg",
+  "./scenarios/grafika/tlen/sposob-nebulizator-v4.svg",
+  "./scenarios/grafika/klatka-przod-v4.svg",
+  "./scenarios/grafika/klatka-tyl-v4.svg",
   "./scenarios/als-makieta-01.json", // ukryta: karta wiarygodności linkowana z Wiedzy (makieta)
   "./content/quiz.json",
   "./content/nauka.json",

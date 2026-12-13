@@ -311,7 +311,7 @@ function flowDial({ vals, unit, onPick }) {
   }
   return { el, set };
 }
-/** Karty sposobów podania (rysunek + nazwa), radiogroup 3×1; rysunki z pliku (scenarios/dev/grafika/tlen/manifest.json), bez nich — sam napis. */
+/** Karty sposobów podania (rysunek + nazwa), radiogroup 3×1; rysunki z pliku (scenarios/grafika/tlen/manifest.json), bez nich — sam napis. */
 function deviceCards({ items, onPick }) {
   const btns = items.map((it, i) => {
     const art = deviceSvg(it.id);

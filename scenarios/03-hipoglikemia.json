@@ -33,7 +33,8 @@
     "OP-28",
     "OP-29",
     "OP-30",
-    "OP-31"
+    "OP-31",
+    "P03-1"
   ],
   "paramSchema": [
     {
@@ -263,7 +264,7 @@
         "critical": false,
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Glukagon 1 mg i.m..",
-        "source": "ChPL glukagonu (GlucaGen, leki.pl – źródło wtórne); Dz.U. 2025 poz. 576, Lp. 19; karta 03 §9",
+        "source": "decyzja recenzenta 2026-12-06 14:58; ChPL GlucaGen 1 mg HypoKit (Rejestr Produktów Leczniczych), pkt 4.1–4.2; Dz.U. 2025 poz. 576, Lp. 19; karta 03 §9",
         "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
         "openPoints": [
           "N9"
@@ -277,14 +278,14 @@
           "next": "koniec",
           "correct": true,
           "critical": false,
-          "explanation": "Bez dostępu żylnego podaje się glukagon 1 mg i.m. (dorośli wg ChPL); potem kontrola glikemii.",
-          "source": "ChPL glukagonu (GlucaGen, leki.pl – źródło wtórne); Dz.U. 2025 poz. 576, Lp. 19; karta 03 §9",
+          "explanation": "Przy braku dostępu dożylnego poprawne jest od razu podanie glukagonu 1 mg i.m., bez wcześniejszej próby dostępu doszpikowego (decyzja recenzenta, 2026-12-06 14:58). Według ChPL glukagon podaje się w ciężkiej hipoglikemii we wstrzyknięciu podskórnym lub domięśniowym; dorośli 1 mg; reakcja powinna wystąpić w ciągu 10 minut. Potem kontrola glikemii.",
+          "source": "decyzja recenzenta 2026-12-06 14:58; ChPL GlucaGen 1 mg HypoKit (Rejestr Produktów Leczniczych), pkt 4.1–4.2; Dz.U. 2025 poz. 576, Lp. 19; karta 03 §9",
           "grade": "poprawna",
           "explanationOrigin": "card",
           "openPoints": [
             "OP-29"
           ],
-          "reviewNote": "OP-29: wg wtórnego streszczenia ChPL droga s.c. lub i.m.; pełny ChPL nie otwarty."
+          "reviewNote": "OP-29: ChPL z Rejestru Produktów Leczniczych (plik lokalny rejestr_rpl/glucagen_hypokit_20559_characteristic) potwierdza drogę podskórną lub domięśniową u dorosłych; decyzja recenzenta wskazuje drogę domięśniową."
         },
         {
           "id": "b",
@@ -299,15 +300,14 @@
         },
         {
           "id": "c",
-          "label": "Czekać na dostęp",
+          "label": "Nie podawać leku do czasu założenia dojścia dożylnego",
           "next": "koniec",
           "correct": false,
           "critical": false,
-          "explanation": "[BRAK UZASADNIENIA W KARCIE — DO UZUPEŁNIENIA PRZEZ RECENZENTA] Poprawny wybór w tym kroku: glukagon 1 mg i.m.",
-          "source": "karta 03 §5",
+          "explanation": "Przy braku dostępu dożylnego nie czeka się na założenie dojścia: poprawne jest od razu podanie glukagonu 1 mg i.m., bez wcześniejszej próby dostępu doszpikowego.",
+          "source": "decyzja recenzenta 2026-12-06 14:58; ChPL GlucaGen 1 mg HypoKit (Rejestr Produktów Leczniczych), pkt 4.2; karta 03 §5",
           "grade": "błąd niekrytyczny",
-          "explanationOrigin": "missing",
-          "explanationMissing": true
+          "explanationOrigin": "derived"
         },
         {
           "id": "d",
@@ -327,7 +327,8 @@
         "OP-7"
       ],
       "openPoints": [
-        "OP-7"
+        "OP-7",
+        "P03-1"
       ]
     },
     "koniec": {
@@ -382,6 +383,17 @@
     ],
     "guidelinesFull": "Treści treningowe są własnym opracowaniem ZRM Trener, przygotowanym na podstawie publicznie dostępnych wytycznych ERC 2025 oraz wykazu leków z Dz.U. 2025 poz. 576. European Resuscitation Council ani Polska Rada Resuscytacji nie są powiązane z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść."
   },
+  "openPointsDetail": [
+    {
+      "id": "P03-1",
+      "step": "krok-3 (wariant: brak dostępu i.v.)",
+      "linkedTo": [
+        "OP-7"
+      ],
+      "status": "otwarty",
+      "question": "Krok 3 jest w materiale źródłowym wariantem „brak dostępu i.v.”, ale w scenariuszu następuje po kroku 2, w którym dostęp i.v. jest już założony (każda opcja kroku 2 prowadzi do kroku 3). Czy rozdzielić scenariusz na dwa warianty (z dostępem i bez dostępu, losowanie na starcie – wariant A), czy zostawić trzy kroki i przeredagować krok 3 (wariant B)? Pytanie 1 w testy/odpowiedz-doktor-house-v0.6.0.md. Struktury kroków nie zmieniono; decyzja recenzenta z 2026-12-06 14:58 dotyczy tylko treści kroku bez dostępu."
+    }
+  ],
   "legalOpinionRef": "prawnik/formuly-zrodel-scenariusze-v1.md §6.0 (bez zmian: formuła ERC)",
   "changesAfterLegal": [
     "dodano credibility.guidelinesFull (pełna formuła ERC wg §6.0); formuła krótka bez zmian"

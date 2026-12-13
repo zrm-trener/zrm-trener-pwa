@@ -13,7 +13,7 @@ export function dniLabel(n) { return `${n} ${n === 1 ? "dzień" : "dni"}`; }
 /** Scenariusz dnia (B9): obraca się co dzień wśród darmowych; limit i kategoria są prawdziwe. */
 export async function dailyPick() {
   const idx = await loadIndex();
-  const free = idx.scenarios.filter((x) => !x.hidden && x.free);
+  const free = idx.scenarios.filter((x) => !x.hidden && x.free && !x.noDaily);
   const day = Math.floor(new Date(`${todayKey()}T00:00:00Z`).getTime() / 86400000);
   const meta = free[((day % free.length) + free.length) % free.length] || idx.scenarios[0];
   const sc = await loadScenario(meta.id);
@@ -205,13 +205,13 @@ export async function scenarioListScreen() {
   return subScreen("scenariusze", "Scenariusze", [
     h("div", { class: "list" },
       idx.scenarios.filter((x) => !x.hidden).map((m) => {
-        const locked = !m.free && !purchased;
+        const locked = !m.free && !m.testAccess && !purchased;
         const last = results.find((r) => r.scenarioId === m.id);
         return listItem({
           href: locked ? "#/zakup" : `#/scenariusz/${m.id}`,
           lead: icon(locked ? "lock" : CAT_ICON[m.category]), leadClass: `cat-${m.category}`,
           title: m.title,
-          sub: `${m.level} · ok. ${m.estimatedMinutes} min${locked ? " · pełna wersja" : m.free ? " · za darmo" : ""}${last ? ` · ostatnio: ${verdict(last).passed ? "zaliczony" : "niezaliczony"}` : ""}`,
+          sub: `${m.level} · ok. ${m.estimatedMinutes} min${locked ? " · pełna wersja" : m.free ? " · za darmo" : m.testAccess ? " · wersja testowa" : ""}${last ? ` · ostatnio: ${verdict(last).passed ? "zaliczony" : "niezaliczony"}` : ""}`,
           testid: `sc-${m.id}`,
         });
       })),

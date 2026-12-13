@@ -132,6 +132,9 @@ export function validateScenario(scenario) {
   if (mode != null && !["randomAtStart", "fixed"].includes(mode)) throw new ScenarioError(`courseVariants.assignmentMode „${mode}” — dozwolone: randomAtStart, fixed.`);
   const md = scenario.engineRules?.monitorDelayAfterOxygenSec;
   if (md != null && !(Number.isFinite(md.value) && md.value >= 0)) throw new ScenarioError("engineRules.monitorDelayAfterOxygenSec.value musi być liczbą ≥ 0 (sekundy).");
+  // karta 09 v0.3.0 (2026-12-13): flaga jest logiczna; zdanie opisujące regułę jest osobno w partialMissingInKrok1And1bRule (tylko opis)
+  const pmf = scenario.engineRules?.stepOmission?.partialMissingInKrok1And1b;
+  if (pmf != null && typeof pmf !== "boolean") throw new ScenarioError("engineRules.stepOmission.partialMissingInKrok1And1b musi być wartością logiczną (true = jeden błąd na każdą brakującą grupę wymaganą, false = jeden błąd za krok).");
   const pam = scenario.engineRules?.paramsAfterMerge;
   if (pam?.mode != null && !["closestToFavorable", "bestFavorableTrend"].includes(pam.mode)) {
     throw new ScenarioError(`engineRules.paramsAfterMerge.mode „${pam.mode}” — dozwolone: closestToFavorable, bestFavorableTrend.`);

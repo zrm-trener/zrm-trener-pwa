@@ -89,6 +89,19 @@
       "file": "08-przedawkowanie-opioidow.json"
     },
     {
+      "id": "pochp-01",
+      "title": "Zaostrzenie POChP – duszność u starszej pacjentki",
+      "status": "testowy",
+      "category": "als",
+      "level": "Średniozaawansowany",
+      "estimatedMinutes": 12,
+      "free": false,
+      "testAccess": true,
+      "noDaily": true,
+      "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
+      "file": "09-zaostrzenie-pochp-v3.json"
+    },
+    {
       "id": "als-makieta-01",
       "title": "ALS · scenariusz-makieta 1",
       "status": "testowy",

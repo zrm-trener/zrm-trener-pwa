@@ -43,6 +43,9 @@
     "P04-2",
     "P04-3",
     "P04-4",
+    "P04-7",
+    "P04-8",
+    "P04-9",
     "P04-5",
     "P04-6"
   ],
@@ -126,7 +129,7 @@
           "next": "krok-2",
           "correct": true,
           "critical": false,
-          "explanation": "EKG 12-odprowadzeniowe w pierwszym kontakcie i teletransmisja do ośrodka kardiologicznego to podstawa rozpoznania i dalszego postępowania (konsultacja przed lekami P2Y12).",
+          "explanation": "EKG 12-odprowadzeniowe w pierwszym kontakcie i teletransmisja do ośrodka kardiologicznego to podstawa rozpoznania i dalszego postępowania (konsultacja przed podaniem klopidogrelu, np. Plavix, lub tikagreloru, np. Brilique).",
           "source": "ESC 2023 (ostre zespoły wieńcowe): EKG w ciągu 10 min od pierwszego kontaktu (numer rozdziału: DO UZUPEŁNIENIA); Dz.U. 2025 poz. 576, zał. 1 pkt 13",
           "grade": "poprawna",
           "explanationOrigin": "card"
@@ -335,9 +338,9 @@
     "krok-3": {
       "id": "krok-3",
       "type": "decision",
-      "stepTitle": "Krok 3 · Inhibitor P2Y12 (klopidogrel / prasugrel / tikagrelor)",
-      "description": "Rozważasz podanie inhibitora P2Y12. Kiedy możesz go podać?",
-      "situation": "Rozważasz podanie inhibitora P2Y12.",
+      "stepTitle": "Krok 3 · Klopidogrel lub tikagrelor",
+      "description": "Rozważasz podanie klopidogrelu lub tikagreloru. Kiedy możesz go podać?",
+      "situation": "Rozważasz podanie klopidogrelu lub tikagreloru.",
       "question": "Kiedy możesz go podać?",
       "timeLimitSec": null,
       "timeoutNext": "koniec",
@@ -345,7 +348,7 @@
         "critical": false,
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: Po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis.",
-        "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 10, 41a, 45 (warunek: po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG)",
+        "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 10, 41a, 45 (warunek: po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG); decyzje recenzenta 2026-12-06 14:59 i 15:02",
         "consequence": "Stan pacjenta się pogarsza (ogólna zasada silnika wg karty). Parametry po braku decyzji: DO UZUPEŁNIENIA (OP-8).",
         "openPoints": [
           "P04-4"
@@ -359,7 +362,7 @@
           "next": "koniec",
           "correct": false,
           "critical": true,
-          "explanation": "Wykaz leków dopuszcza klopidogrel, prasugrel i tikagrelor dopiero po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis; podanie bez tego warunku jest błędem krytycznym.",
+          "explanation": "Wykaz leków dopuszcza klopidogrel i tikagrelor dopiero po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis; podanie bez tego warunku jest błędem krytycznym.",
           "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 10, 41a, 45 (warunek: po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG)",
           "grade": "błąd krytyczny",
           "explanationOrigin": "card"
@@ -370,14 +373,14 @@
           "next": "koniec",
           "correct": true,
           "critical": false,
-          "explanation": "Tak stanowi wykaz leków MZ: inhibitor P2Y12 podaje się wyłącznie po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis. Scenariusz uczy jednocześnie wytycznych ESC i polskiego prawa.",
-          "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 10, 41a, 45 (warunek: po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG)",
+          "explanation": "Klopidogrel i tikagrelor podaje się wyłącznie po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis; oba są poprawne zgodnie ze zleceniem lekarza (decyzja recenzenta, 2026-12-06 15:02). Scenariusz uczy jednocześnie wytycznych ESC i polskiego prawa.",
+          "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 10, 41a, 45 (warunek: po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG); decyzje recenzenta 2026-12-06 14:59 i 15:02",
           "grade": "poprawna",
           "explanationOrigin": "card",
           "openPoints": [
             "OP-34"
           ],
-          "reviewNote": "Dawki P2Y12 i moment podania: nie sprawdzono (OP-34)."
+          "reviewNote": "Dawki klopidogrelu i tikagreloru oraz moment podania: nie sprawdzono (OP-34). W torbie ZRM: klopidogrel i tikagrelor; prasugrelu brak (decyzja recenzenta 2026-12-06 14:59)."
         },
         {
           "id": "c",
@@ -414,7 +417,7 @@
     "koniec": {
       "id": "koniec",
       "type": "end",
-      "description": "Koniec scenariusza. Postępowanie wzorcowe (wg karty): EKG 12-odprowadzeniowe, teletransmisja, ASA 150–300 mg p.o., tlen tylko przy SpO₂ < 90%, inhibitor P2Y12 wyłącznie po teletransmisji i konsultacji, transport do pracowni hemodynamiki; przy zawale ściany dolnej uwaga na ryzyko hipotensji po nitratach (zajęcie prawej komory)."
+      "description": "Koniec scenariusza. Postępowanie wzorcowe (wg karty): EKG 12-odprowadzeniowe, teletransmisja, ASA 150–300 mg p.o., tlen tylko przy SpO₂ < 90%, klopidogrel lub tikagrelor wyłącznie po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis, transport do pracowni hemodynamiki; przy zawale ściany dolnej uwaga na ryzyko hipotensji po nitratach (zajęcie prawej komory)."
     }
   },
   "passRule": {
@@ -424,9 +427,9 @@
     "note": "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego."
   },
   "debrief": {
-    "summary": "Scenariusz uczy jednocześnie wytycznych ESC i polskiego prawa: ratownik podaje klopidogrel, prasugrel lub tikagrelor dopiero po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis. Uwaga: oceny metoprololu i.v. (krok 2) oraz nitrogliceryny (krok 2a) to wybór dydaktyczny scenariusza (decyzje recenzenta OP-66, OP-67); ESC 2023 dopuszcza rozważenie i.v. beta-blokera u wybranych chorych, a przy zawale prawej komory nie zaleca nitratów.",
+    "summary": "Scenariusz uczy jednocześnie wytycznych ESC i polskiego prawa: ratownik podaje klopidogrel lub tikagrelor dopiero po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis; oba są poprawne zgodnie ze zleceniem lekarza. Uwaga: oceny metoprololu i.v. (krok 2) oraz nitrogliceryny (krok 2a) to wybór dydaktyczny scenariusza (decyzje recenzenta OP-66, OP-67); ESC 2023 dopuszcza rozważenie i.v. beta-blokera u wybranych chorych, a przy zawale prawej komory nie zaleca nitratów.",
     "source": "ESC 2023 (OZW); Dz.U. 2025 poz. 576 (karta 04 §10, [P] p.txt:817–825). Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.",
-    "criticalErrors": "Brak EKG / teletransmisji; P2Y12 bez konsultacji. Niekrytyczne (decyzje recenzenta): metoprolol i.v. rutynowo (na razie błąd), nitrogliceryna przy zawale prawej komory.",
+    "criticalErrors": "Brak EKG / teletransmisji; klopidogrel lub tikagrelor bez konsultacji. Niekrytyczne (decyzje recenzenta): metoprolol i.v. rutynowo (na razie błąd), nitrogliceryna przy zawale prawej komory.",
     "didacticChoices": [
       {
         "step": "krok-2",
@@ -472,7 +475,7 @@
     "reviewDate": "— (przed recenzją)",
     "nextReviewDate": "DO UZUPEŁNIENIA",
     "unverified": [
-      "dawki ASA, P2Y12, nitrogliceryny (OP-34, OP-35)",
+      "dawki ASA, klopidogrelu i tikagreloru, nitrogliceryny (OP-34, OP-35)",
       "klasa zalecenia dla beta-blokera",
       "wynik V4R w kroku 2a",
       "limity czasu kroków 2a i 3",
@@ -488,8 +491,34 @@
     "guidelinesConditionalNote": "W krokach 2 (metoprolol i.v.) i 2a (nitrogliceryna) ocena odpowiedzi jest wyborem dydaktycznym scenariusza i odbiega od zaleceń ESC 2023: wytyczne dopuszczają rozważenie dożylnego beta-blokera u wybranych chorych ze STEMI kierowanych na PPCI (rozdz. 4.2.2.4), a przy zawale prawej komory stwierdzają, że nitratów nie należy podawać (rozdz. 4.2.2.2), natomiast scenariusz ocenia nitroglicerynę jako błąd niekrytyczny.",
     "guidelinesConditionalNoteStatus": "projekt Prawnika (§6.1 dopisek warunkowy); treść do uzgodnienia z recenzentem; użyć tylko, jeśli ocena zostanie utrzymana (P04-5, P04-6)"
   },
-  "legalOpinionRef": "prawnik/formuly-zrodel-scenariusze-v1.md §6.1",
   "openPointsDetail": [
+    {
+      "id": "P04-7",
+      "step": "krok-2a / leczenie bólu",
+      "linkedTo": [
+        "OP-37"
+      ],
+      "status": "otwarty",
+      "question": "Tester (v0.6.0) chce w odpowiedziach leki przeciwbólowe (morfina lub paracetamol). Czy dodać krok z leczeniem bólu i jak ocenić morfinę i.v., paracetamol i.v. oraz fentanyl? Kroku nie dodano; propozycja w testy/odpowiedz-doktor-house-v0.6.0.md, pytanie 8. Decyzja Pawła."
+    },
+    {
+      "id": "P04-8",
+      "step": "parametr ekg / krok-1",
+      "linkedTo": [
+        "OP-33"
+      ],
+      "status": "otwarty",
+      "question": "Tester (v0.6.0) chce widzieć zapis EKG zamiast gotowego opisu zmian. Czy gracz ma sam rozpoznawać zapis (nowy krok „Co widzisz?”) i czy ten krok ma być oceniany? Zapisu ani kroku nie dodano (brak grafiki EKG); brief dla Projektanta w testy/odpowiedz-doktor-house-v0.6.0.md, pytania 10–11. Decyzja Pawła."
+    },
+    {
+      "id": "P04-9",
+      "step": "krok-3 (opcja a)",
+      "linkedTo": [
+        "OP-34"
+      ],
+      "status": "otwarty",
+      "question": "Decyzja recenzenta 2026-12-06 15:02: podanie klopidogrelu lub tikagreloru bez konsultacji – ocena do ustalenia. W eksporcie „Podać od razu, bez konsultacji” pozostaje błędem krytycznym (bez zmian)."
+    },
     {
       "id": "P04-5",
       "step": "krok-2 (opcja d)",
@@ -509,6 +538,7 @@
       "question": "Czy utrzymać ocenę „nitrogliceryna przy zawale prawej komory = błąd niekrytyczny” (OP-67), skoro ESC 2023 (rozdz. 4.2.2.2) stwierdza, że przy zawale prawej komory nitratów nie należy podawać (czyli ocena jest łagodniejsza niż wytyczne)? Jeśli tak: czy zgadzasz się na opis „wybór dydaktyczny scenariusza” w rozwiązaniu kroku? Jeśli nie: czy zmienić na błąd krytyczny?"
     }
   ],
+  "legalOpinionRef": "prawnik/formuly-zrodel-scenariusze-v1.md §6.1",
   "changesAfterLegal": [
     "formuła źródeł 04 wg §6.1 (krótka w credibility.guidelines, pełna w credibility.guidelinesFull); usunięto ERC/PRC",
     "opis „wybór dydaktyczny scenariusza” w rozwiązaniu kroku 2 (metoprolol) i 2a (nitrogliceryna) oraz w debriefie; oceny bez zmian (OP-66, OP-67)",

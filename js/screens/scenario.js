@@ -84,7 +84,7 @@ const TREND = { up: "↑", down: "↓" };
 export async function briefingScreen(id, query) {
   const sc = await loadScenario(id);
   runtime.currentScenarioId = sc.id;
-  if (!sc.free && !getState().purchased && !isDevScenario(sc.id)) return go("#/zakup");
+  if (await scenarioLocked(sc.id)) return go("#/zakup"); // blokada wg index.json (free / testAccess), nie wg pola free w karcie
   // Od otwarcia briefingu do debriefu: nowy SW nie przejmuje aplikacji (jak na ekranie decyzji).
   runtime.inSession = true;
   const first = sc.nodes[sc.startNodeId];
@@ -126,10 +126,13 @@ export async function briefingScreen(id, query) {
 
 /* ---------------- 12–14 decyzja ---------------- */
 /** Tryb dev ?rysunek=projektant: szkic rysunku klatki od Projektanta (v4) zamiast własnego; strefy czytane z pliku SVG. */
+const GRAFIKA_NODES = new Set(["oxygenTherapy", "drugSelection", "auscultation"]);
+const usesGrafika = (sc) => Object.values(sc?.nodes || {}).some((n) => GRAFIKA_NODES.has(n?.type));
 async function ensureDrawing(sc) {
-  if (sc && isDevScenario(sc.id) && devInfo()?.drawing === "projektant") await loadDesigner(new URL("./scenarios/dev/grafika/", document.baseURI).href).catch(() => false);
-  // rysunki ampularium i sposobów podania tlenu (pliki w scenarios/dev/grafika); bez nich kroki mają prostą listę zapasową
-  if (sc && isDevScenario(sc.id)) await loadGrafika(new URL("./scenarios/dev/grafika/", document.baseURI).href).catch(() => false);
+  if (sc && isDevScenario(sc.id) && devInfo()?.drawing === "projektant") await loadDesigner(new URL("./scenarios/grafika/", document.baseURI).href).catch(() => false);
+  // rysunki ampularium i sposobów podania tlenu (pliki w scenarios/grafika); bez nich kroki mają prostą listę zapasową
+  // karta 09 działa też bez ?dev=09: rysunki wczytujemy dla każdego scenariusza z krokami tlenu, leków albo osłuchiwania
+  if (sc && usesGrafika(sc)) await loadGrafika(new URL("./scenarios/grafika/", document.baseURI).href).catch(() => false);
 }
 export async function playScreen(id, query) {
   const sc = await loadScenario(id);

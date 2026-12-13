@@ -1,12 +1,12 @@
 /**
  * Ampularium (krok „Leki”, karta 09+) i rysunki sposobów podania tlenu.
- * Specyfikacja: projekt/07-tlenoterapia/ampularium-spec-v3.md (realistyczny v3; v2 i v1 zostają jako warianty w manifestach). Dane substancji i rysunki są PLIKAMI (scenarios/dev/grafika/ampularium/):
+ * Specyfikacja: projekt/07-tlenoterapia/ampularium-spec-v4.md (realistyczny v3, dane substancji v4; v2 i v1 zostają jako warianty w manifestach). Dane substancji i rysunki są PLIKAMI (scenarios/grafika/ampularium/):
  * zmiana stylu albo składu torby = podmiana plików i wpisów manifestu, bez zmian w kodzie.
  *  - każdy SVG wstawiany inline dostaje unikalny prefiks id (gradienty, maski, klipy kolidują w jednym dokumencie);
  *  - motyw (jasny/ciemny) ustala przodek `[data-mode]` z themes.css (arkusz rysunków obsługuje oba), nie atrybut na <svg>;
  *  - pozycje z karty bez rysunku w zestawie dostają neutralny rysunek zastępczy (manifest.neutralny), nigdy nie są pomijane.
  *  - na opakowaniu tylko nazwa substancji (pole `nazwa` z JSON-a) i postać, jeśli JSON podaje `rozroznienie_formy`; bez nazw handlowych, logo i ®; warunek z karty (np. „po teletransmisji EKG i konsultacji”) zostaje w karcie i w debriefie (`items[].label`), nie na opakowaniu;
- *  - procent (stężenie w rozumieniu concentrationRule) na etykiecie tylko przy `concentrationConfirmed` (kopia ampularium albo karta) albo przy nazwie standardowej „Sodu chlorek 0,9%” / „NaCl 0,9%”;
+ *  - procent (stężenie w rozumieniu concentrationRule) na etykiecie tylko przy `concentrationConfirmed` z karty (flaga w pliku ampularium tylko dla pozycji bez wpisu w karcie) albo przy nazwie standardowej „Sodu chlorek 0,9%” / „NaCl 0,9%”;
  *  - kolejność losowana raz na podejście (ziarno), osobno kieszeń z tabletkami; salbutamole (`blok`) zawsze obok siebie w jednym rzędzie;
  *  - brak wyszukiwarki, licznika i limitu na ekranie (limit tylko w ocenie).
  */
@@ -98,9 +98,30 @@ const STRIP_PCT = /\s+\d+(?:,\d+)?\s*%(?:\s*,\s*[^,]+)?\s*$/u;
  */
 export function etykietaOpakowania(s, cardItem = null) {
   let n = String(s?.nazwa ?? "").trim();
-  const confirmed = Boolean(s?.concentrationConfirmed || cardItem?.concentrationConfirmed);
+  // źródłem potwierdzenia jest karta (items[].concentrationConfirmed); flaga w pliku ampularium liczy się tylko dla pozycji bez wpisu w karcie
+  const confirmed = cardItem ? cardItem.concentrationConfirmed === true : Boolean(s?.concentrationConfirmed);
   if (!confirmed && !isStandardNacl(n)) n = n.replace(STRIP_PCT, "").trim() || n;
   return n;
+}
+
+/**
+ * Opakowanie z karty (items[].packaging: container, glass, pocket) — źródło prawdy dla postaci, koloru szkła i kieszeni.
+ * Plik ampularium podaje wygląd (np. ampulka10 = ta sama ampułka, większa pojemność); karta nadpisuje tylko to, z czym się nie zgadza.
+ * Zwraca poprawki dla wpisu ampularium (puste, gdy karta nic nie mówi albo plik jest zgodny).
+ */
+const CONTAINER_KIND = { "ampułka": ["ampulka", "ampulka10"], "ampułkostrzykawka": ["ampulkostrzykawka"], "fiolka": ["fiolka"], "tabletki (blister)": ["tabletki"] };
+const GLASS = { "bezbarwne": "bezbarwne", "brązowe": "brazowe" };
+export function packagingOverrides(s, cardItem) {
+  const p = cardItem?.packaging;
+  if (!p || !s) return {};
+  const out = {};
+  const kinds = CONTAINER_KIND[p.container];
+  if (kinds && !kinds.includes(s.opakowanie)) out.opakowanie = kinds[0];
+  const glass = GLASS[p.glass];
+  if (glass && glass !== s.szklo) out.szklo = glass;
+  if (p.container === "tabletki (blister)" && s.kieszen !== "tabletki") out.kieszen = "tabletki";
+  if (p.container && p.container !== "tabletki (blister)" && kinds && s.kieszen === "tabletki") out.kieszen = "torba";
+  return out;
 }
 
 /* ---------------- pomiar tekstu, żeby dopasować nazwę do etykiety ---------------- */
@@ -250,7 +271,8 @@ export function renderBag(node, snap, api, helpers) {
   const { questionBlock, stickyFoot, finishBtn } = helpers;
   const nodeItems = new Map((node.items || []).map((i) => [i.id, i]));
   const subst = new Map(G.subst); // kopia: dopisujemy pozycje z karty bez rysunku w zestawie (nie zmieniamy danych wczytanych z pliku)
-  const visible = (kieszen) => [...G.subst.values()].filter((s) => s.kieszen === kieszen && nodeItems.has(s.id) && G.tpl.has(s.opakowanie)).map((s) => s.id);
+  for (const [id, s] of subst) { const o = packagingOverrides(s, nodeItems.get(id)); if (Object.keys(o).length) subst.set(id, { ...s, ...o }); } // opakowanie z karty ma pierwszeństwo
+  const visible = (kieszen) => [...subst.values()].filter((s) => s.kieszen === kieszen && nodeItems.has(s.id) && G.tpl.has(s.opakowanie)).map((s) => s.id);
   const seed = `bag:${snap.startedAt ?? ""}`;
   const bagIds = kolejnosc(visible("torba"), subst, seed, 3);
   const pocketIds = kolejnosc(visible("tabletki"), subst, `${seed}+1`, 2);
@@ -265,7 +287,7 @@ export function renderBag(node, snap, api, helpers) {
   const restIds = kolejnosc(restItems.map((it) => it.id), subst, `${seed}+2`, 3);
   for (const [id, s] of subst) {
     const it = nodeItems.get(id);
-    subst.set(id, { ...s, nazwa: etykietaOpakowania(s, it), concentrationConfirmed: Boolean(s.concentrationConfirmed || it?.concentrationConfirmed) });
+    subst.set(id, { ...s, nazwa: etykietaOpakowania(s, it), concentrationConfirmed: it ? it.concentrationConfirmed === true : Boolean(s.concentrationConfirmed) });
   }
   const nameOf = (id) => { const s = subst.get(id); return s.rozroznienie_formy ? `${s.nazwa}, ${s.rozroznienie_formy}` : s.nazwa; };
 

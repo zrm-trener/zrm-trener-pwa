@@ -1,7 +1,7 @@
 {
   "_opis": "Zestaw rysunków ampularium (realistyczny v3, zatwierdzony przez Michała). Podmiana stylu = podmiana plików SVG/JSON/CSS i wpisów poniżej; kod aplikacji się nie zmienia. Pliki są względne wobec tego katalogu. Poprzedni, płaski zestaw v2: manifest-v2-plaski.json. `etykieta` = parametry pola napisu w jednostkach viewBox rysunku (dostepne = długość pola, smax/smaxWiele/smin = rozmiar czcionki, przerwa = odstęp linii); położenie pola czytane z przykładowego <text class=\"op-nazwa\"> w szablonie. `neutralny` = rysunek zastępczy dla pozycji z karty, których zestaw nie rysuje.",
-  "wersja": "v3",
-  "substancje": "ampularium-substancje-v3.json",
+  "wersja": "v3 (dane substancji v4)",
+  "substancje": "ampularium-substancje-v4.json",
   "style": "ampularium-styl-v3.css",
   "wysokoscAmpulkiDp": 184,
   "opakowania": {

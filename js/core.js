@@ -63,7 +63,7 @@ export async function scenarioLocked(id) {
   if (isDevScenario(id)) return false;
   const idx = await loadIndex();
   const m = idx.scenarios.find((s) => s.id === id);
-  return Boolean(m) && !m.free && !getState().purchased;
+  return Boolean(m) && !m.free && !m.testAccess && !getState().purchased; // testAccess: wersja testowa — otwarta dla testerów mimo free:false w karcie
 }
 
 export function go(hash) {
@@ -110,9 +110,9 @@ export async function loadJSON(path) {
 }
 export const loadIndex = () => loadJSON("./scenarios/index.json");
 export const loadScenario = async (id) => {
+  if (isDevScenario(id)) return loadDevScenario(); // ?dev=09: ta sama karta z index.json, ale z trybem deweloperskim (limity z propozycji)
   const idx = await loadIndex();
   const meta = idx.scenarios.find((s) => s.id === id);
-  if (!meta && isDevScenario(id)) return loadDevScenario();
   if (!meta) throw new Error("Nie ma takiego scenariusza.");
   // withheld: scenariusz w repo, ale niewydany w tej wersji (np. czeka na poprawioną kartę) — nie otwiera się nawet z bezpośredniego adresu
   if (meta.withheld) throw new Error("Ten scenariusz nie jest jeszcze dostępny w tej wersji aplikacji.");

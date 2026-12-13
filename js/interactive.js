@@ -248,6 +248,12 @@ function omissionError(report, transitions, label, floor = null) {
   return { kind: "skip", severity: s, label, missing: missing.map((g) => g.id), stageDelta: deltaFor(s, transitions) };
 }
 
+/**
+ * engineRules.stepOmission.partialMissingInKrok1And1b (boolean w karcie 09 v0.3.0): częściowy brak w krokach pomiarów/osłuchiwania.
+ * true albo brak pola = jeden błąd na każdą brakującą grupę wymaganą (dotychczasowe zachowanie); false = jeden błąd za cały krok.
+ */
+const partialPerGroup = (ctx) => ctx.engineRules?.stepOmission?.partialMissingInKrok1And1b !== false;
+
 function evalAssessment(node, work, ctx) {
   const st = assessmentState(node, work, ctx.el);
   const doneIds = new Set(st.actions.filter((a) => a.done).map((a) => a.id));
@@ -260,6 +266,7 @@ function evalAssessment(node, work, ctx) {
     ? [omissionError(groups, ctx.transitions, "Pominięty cały krok (żaden pomiar)", node.skipGrade)]
     : groupErrors(groups, ctx.transitions, "Pominięto");
   else if (anyMissing && oneErrPartial) errors = [omissionError(groups, ctx.transitions, "Brak wymaganych pomiarów (jeden błąd za krok)", node.scoring.missingRequired)];
+  else if (anyMissing && !partialPerGroup(ctx)) errors = [omissionError(groups, ctx.transitions, "Brak wymaganych pomiarów (jeden błąd za krok)", node.skipGrade)];
   else errors = groupErrors(groups, ctx.transitions, "Pominięto");
   const missingRequired = groups.some((g) => g.required && !g.done);
   const lost = st.actions.filter((a) => a.started && !a.done).map((a) => a.action.label);
@@ -292,7 +299,8 @@ function evalAuscultation(node, work, ctx) {
     errors = [{ kind: "skip", severity: "krytyczny", label: "Brak jakiegokolwiek osłuchiwania", missing: groups.filter((g) => g.required).map((g) => g.id), stageDelta: deltaFor("krytyczny", ctx.transitions) }];
   } else if (clicked.size === 0 && anyMissing) {
     errors = [omissionError(groups, ctx.transitions, "Pominięte całe osłuchiwanie", node.skipGrade)];
-  } else errors = groupErrors(groups, ctx.transitions, "Nie osłuchano");
+  } else if (anyMissing && !partialPerGroup(ctx)) errors = [omissionError(groups, ctx.transitions, "Niepełne osłuchiwanie (jeden błąd za krok)", node.skipGrade)];
+  else errors = groupErrors(groups, ctx.transitions, "Nie osłuchano");
   const order = work.clicked || [];
   return {
     errors, groups,
