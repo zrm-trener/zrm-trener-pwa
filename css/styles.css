@@ -522,6 +522,9 @@ button.chip { min-height: 48px; padding: 4px 14px; }
 svg.zk.zk-tryb-test .zk-dot, svg.zk.zk-tryb-test .zk-num { display: none; }
 svg.zk.zk-tryb-test .zk-hit { fill: transparent; stroke: none; }
 .ausk-heard { margin: 6px 0; }
+.ausk-audio:empty { display: none; }
+.ausk-audio { margin: 6px 0; }
+.ausk-audio-player .btn { gap: 8px; }
 .ix-heard-list { margin: 4px 0 0; padding-left: 18px; }
 .ausk-map-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ausk-map-fig { margin: 0; text-align: center; }

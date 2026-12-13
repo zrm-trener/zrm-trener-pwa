@@ -2,7 +2,7 @@
  * CACHE_VERSION podbija tools/bump-version.sh przy każdym wdrożeniu.
  * Nowy SW instaluje się w tle i CZEKA; aplikacja sama decyduje, kiedy go włączyć
  * (nigdy w trakcie scenariusza ani quizu) — wiadomość SKIP_WAITING. */
-const CACHE_VERSION = "zrm-trener-0.7.0-23";
+const CACHE_VERSION = "zrm-trener-0.7.1-24";
 const ASSETS = [
   "./",
   "./index.html",
@@ -29,6 +29,7 @@ const ASSETS = [
   "./js/screens/steps.js",
   "./js/screens/monitor.js",
   "./js/screens/ampularium.js",
+  "./js/audio.js",
   "./js/interactive.js",
   "./js/anatomy.js",
   "./js/screens/anatomy-svg.js",
@@ -65,6 +66,7 @@ const ASSETS = [
   "./scenarios/grafika/tlen/sposob-kaniule-v3.svg",
   "./scenarios/grafika/tlen/sposob-maska-rezerwuar-v4.svg",
   "./scenarios/grafika/tlen/sposob-nebulizator-v4.svg",
+  "./scenarios/audio/swisty-wydechowe.m4a", // etap 2: dźwięk osłuchowy (KAUH, CC BY 4.0), 28 punktów swisty-wydechowe
   "./scenarios/grafika/klatka-przod-v4.svg",
   "./scenarios/grafika/klatka-tyl-v4.svg",
   "./scenarios/als-makieta-01.json", // ukryta: karta wiarygodności linkowana z Wiedzy (makieta)

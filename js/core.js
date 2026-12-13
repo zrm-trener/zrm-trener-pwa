@@ -5,6 +5,7 @@ import { HUMOR } from "./humor.js";
 import { APP_NAME, CONTENT_LABEL, DEV_SCENARIOS } from "./config.js";
 import { LOGO_SVG } from "./logo.js";
 import { T } from "./legal.js";
+import { SOUND_SHORT, soundAttribution } from "./audio.js";
 
 export const runtime = {
   inSession: false, // briefing, scenariusz w toku albo quiz — wtedy NIGDY nie przeładowujemy aplikacji
@@ -208,9 +209,9 @@ export function soundSourceSheet() {
   const m = openModal(
     h("div", { class: "stack" },
       h("h2", { class: "h2" }, "ⓘ Źródło dźwięku"),
-      h("p", {}, T.T12),
-      h("p", { class: "small muted" }, T.T12sim),
-      h("p", { class: "small muted" }, "W prototypie scenariusze nie odtwarzają jeszcze dźwięków (moduł osłuchiwania — później)."),
+      h("p", { "data-testid": "sound-short" }, SOUND_SHORT),
+      h("p", { class: "small muted" }, "Dźwięk odtwarzamy tylko w karcie 09 (osłuchiwanie), po dotknięciu przycisku. Pozostałe scenariusze nie odtwarzają dźwięków."),
+      soundAttribution(),
       h("button", { class: "btn btn-filled btn-block", onclick: () => m.close() }, "Zamknij")),
     { sheet: true, label: "Źródło dźwięku" });
 }

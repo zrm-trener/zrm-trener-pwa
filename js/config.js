@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.7.0";
-export const APP_BUILD = "23";
+export const APP_VERSION = "0.7.1";
+export const APP_BUILD = "24";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -54,6 +54,13 @@ export const CONSENT_TEXT_VERSION = "2026-12-05-v2";
 
 /** „Co nowego” (O aplikacji) — najnowsza wersja na górze. */
 export const CHANGELOG = [
+  {
+    version: "0.7.1",
+    items: [
+      "Karta 09: dźwięk osłuchowy (świsty wydechowe) po dotknięciu przycisku „Odtwórz dźwięk” przy osłuchanym punkcie; działa offline. Klip jest wersją testową, jeszcze niezatwierdzoną przez recenzenta.",
+      "Ekran „Źródła i licencje”: sekcja „Dźwięki osłuchowe” z atrybucją zbioru KAUH (CC BY 4.0).",
+    ],
+  },
   {
     version: "0.7.0",
     items: [

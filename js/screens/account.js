@@ -3,6 +3,7 @@ import { h, icon, openModal, snackbar, download } from "../ui.js";
 import { subScreen, go, humor, initials, listItem, t15Footer, logo, runtime, openFeedback, setConsentFlag, nDecyzji, nScenariuszy, vibrationSupported, isIOS, isAndroid, loadIndex, loadScenario } from "../core.js";
 import { sourceInfo } from "../sources.js";
 import { sourceBlock } from "./scenario.js";
+import { soundAttribution } from "../audio.js";
 import { getState, updateState, exportAll, wipeAll } from "../storage.js";
 import { T, STATS_CONSENT, FEEDBACK_TEXTS, FEEDBACK_TYPES } from "../legal.js";
 import { APP_NAME, APP_NAME_TM, APP_SLOGAN, APP_VERSION, APP_BUILD, CONTENT_UPDATED, LEGAL_PLACEHOLDERS as P, PRICE_PLACEHOLDER, FREE_SCENARIOS, BACKEND_MODE, CHANGELOG } from "../config.js";
@@ -240,8 +241,8 @@ export async function zrodlaScreen() {
     // T16 per scenariusz: ERC/PRC tylko przy scenariuszach, które faktycznie na ERC się opierają; pozostałe mają własną formułę z pliku
     ercGroup.length ? h("section", { class: "card", "data-testid": "src-erc" }, h("b", {}, "ERC 2025 · Dz.U. 2025 poz. 576"), h("p", { class: "xs muted", style: { marginTop: "4px" } }, `Scenariusze: ${ercGroup.map((x) => x.sc.title).join("; ")}.`), h("p", { class: "small", style: { marginTop: "6px" }, "data-testid": "t16" }, T.T16), h("p", { class: "xs muted", style: { marginTop: "6px" } }, `${T.ERC_LABEL}.`)) : null,
     infos.filter((x) => !x.src.erc).map(({ sc }) => h("section", { class: "card", "data-testid": `src-${sc.id}` }, h("b", {}, sc.title), sourceBlock(sc))),
-    h("p", { class: "section-title" }, "Dźwięki (moduł osłuchiwania, później)"),
-    h("section", { class: "card" }, h("div", { class: "row" }, icon("ear"), h("b", { class: "grow" }, "Przykład atrybucji przy klipie"), h("span", { class: "chip", style: { cursor: "default" } }, "ⓘ Źródło")), h("p", { class: "small", style: { marginTop: "6px" } }, T.T12)),
+    h("p", { class: "section-title" }, "Dźwięki osłuchowe"),
+    h("section", { class: "card", "data-testid": "src-sounds" }, h("div", { class: "row" }, icon("ear"), h("b", { class: "grow" }, "Dźwięki osłuchowe")), soundAttribution()),
     h("p", { class: "section-title" }, "Monitor wirtualny"),
     h("section", { class: "card", "data-testid": "src-monitor" }, h("p", { class: "small", "data-testid": "monitor-clause-src" }, T.MON_CLAUSE)),
     h("p", { class: "section-title" }, "Czcionki i oprogramowanie"),

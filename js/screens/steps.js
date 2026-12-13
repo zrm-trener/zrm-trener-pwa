@@ -8,6 +8,7 @@ import { anatomySvg, stethoMark, stethoCursor } from "./anatomy-svg.js";
 import { drawingBox, zoneOf } from "../anatomy.js";
 import { flowValues, findingOf, needsDose } from "../interactive.js";
 import { renderBag, deviceSvg, butlaSvg } from "./ampularium.js";
+import { audioFileFor, audioPlayer, stopAudio, NO_RECORDING } from "../audio.js";
 
 const sec = (ms) => Math.max(0, Math.ceil(ms / 1000));
 const unitOf = (node) => node.flowSelection?.unit || "l/min";
@@ -113,6 +114,7 @@ function renderAuscultation(node, snap, api) {
   const tap = (view, x, y) => api.act((e) => e.tapAt(view, x, y));
   const figs = new Map();
   const log = h("p", { class: "small ix-finding", "aria-live": "polite", "data-testid": "ausk-finding" });
+  const audioSlot = h("div", { class: "ausk-audio", "data-testid": "ausk-audio" }); // odtwarzacz / „Nagranie w przygotowaniu.” dla ostatnio osłuchanego punktu
   let current = views[0];
   const tabs = new Map();
   const select = (v) => {
@@ -162,8 +164,8 @@ function renderAuscultation(node, snap, api) {
     tabBar,
     h("div", { class: "ausk-figs" }, [...figs.values()].map((f) => f.fig)),
     h("p", { class: "xs muted", "data-testid": "ausk-placeholder" }, "Rysunek poglądowy · wersja robocza"),
-    log, heard,
-    stickyFoot(finishBtn(node.finish?.label || "Zakończ osłuchiwanie", () => api.finish())));
+    log, audioSlot, heard,
+    stickyFoot(finishBtn(node.finish?.label || "Zakończ osłuchiwanie", () => { stopAudio(); api.finish(); })));
   select(current);
   let lastTaps = -1;
   function refresh(s) {
@@ -175,6 +177,10 @@ function renderAuscultation(node, snap, api) {
       if (last && taps.length > lastTaps && lastTaps >= 0) {
         const p = last.id ? points.find((q) => q.id === last.id) : null;
         log.textContent = p ? `${p.label}: ${studentText(findingOf(p, s.variant))}` : (node.ui?.missOutsidePoint || "To nie jest typowe miejsce osłuchiwania płuc.");
+        // dźwięk: tylko gdy identyfikator punktu jest w mapie plików (nie pole audioStatus); bez autoodtwarzania
+        stopAudio();
+        const file = audioFileFor(p);
+        audioSlot.replaceChildren(...(file ? [audioPlayer(file, p.label)] : p?.audio ? [h("p", { class: "small muted", "data-testid": "audio-missing" }, NO_RECORDING)] : []));
       }
       lastTaps = taps.length;
     }
