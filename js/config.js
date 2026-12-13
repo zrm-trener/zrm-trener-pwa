@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.7.1";
-export const APP_BUILD = "24";
+export const APP_VERSION = "0.7.2";
+export const APP_BUILD = "25";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -54,6 +54,12 @@ export const CONSENT_TEXT_VERSION = "2026-12-05-v2";
 
 /** „Co nowego” (O aplikacji) — najnowsza wersja na górze. */
 export const CHANGELOG = [
+  {
+    version: "0.7.2",
+    items: [
+      "Karta 09: nowy rysunek klatki piersiowej z przodu (anatomiczny, zaakceptowany) przy osłuchiwaniu i w mapie punktów po zakończeniu kroku. Tył bez zmian.",
+    ],
+  },
   {
     version: "0.7.1",
     items: [

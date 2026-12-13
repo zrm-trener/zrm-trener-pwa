@@ -49,14 +49,14 @@ export function initDevMode(search = location.search) {
     ss("zrm-dev", key);
     ss("zrm-dev-wariant", q.get("wariant") === "B" ? "B" : q.get("wariant") === "A" ? "A" : null); // brak ?wariant= → losowanie jak w grze (assignmentMode)
     ss("zrm-dev-limity", q.get("limity") === "propozycja" ? "propozycja" : null);
-    ss("zrm-dev-rysunek", q.get("rysunek") === "projektant" ? "projektant" : null); // szkic rysunku klatki od Projektanta (v4) zamiast własnego
+    ss("zrm-dev-rysunek", q.get("rysunek") === "wlasny" ? "wlasny" : null); // domyślnie rysunek Projektanta (przód v6b, tył v4); ?rysunek=wlasny = rysunek zapasowy
   }
   return devInfo();
 }
 export function devInfo() {
   const key = ss("zrm-dev");
   if (!key || !DEV_SCENARIOS[key]) return null;
-  return { key, ...DEV_SCENARIOS[key], variant: ss("zrm-dev-wariant") === "B" ? "B" : ss("zrm-dev-wariant") === "A" ? "A" : null, proposalLimits: ss("zrm-dev-limity") === "propozycja", drawing: ss("zrm-dev-rysunek") === "projektant" ? "projektant" : "własny" };
+  return { key, ...DEV_SCENARIOS[key], variant: ss("zrm-dev-wariant") === "B" ? "B" : ss("zrm-dev-wariant") === "A" ? "A" : null, proposalLimits: ss("zrm-dev-limity") === "propozycja", drawing: ss("zrm-dev-rysunek") === "wlasny" ? "własny" : "projektant" };
 }
 export const isDevScenario = (id) => { const d = devInfo(); return Boolean(d && d.id === id); };
 

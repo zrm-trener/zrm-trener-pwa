@@ -115,10 +115,10 @@ function back(svg) {
   return g;
 }
 
-/* ---------- szkic Projektanta (v4), tylko tryb dev ?rysunek=projektant ---------- */
+/* ---------- rysunek Projektanta: przód v6b (zaakceptowany przez Michała 13.12.2026), tył v4; domyślny dla karty 09 ---------- */
 let designer = null; // { front: <svg>, back: <svg> }
-const DESIGNER_FILES = { front: "klatka-przod-v4.svg", back: "klatka-tyl-v4.svg" };
-const DESIGNER_BOX = [0, 70, 400, 360]; // zalecane przycięcie z README Projektanta (skala bez zmian)
+const DESIGNER_FILES = { front: "klatka-przod-v6b.svg", back: "klatka-tyl-v4.svg" };
+const DESIGNER_BOX = [0, 50, 400, 480]; // przekazanie-dla-programisty-v2: viewBox przycięty do 0 50 400 480 (szerokość bez zmian, więc skala pól dotyku też)
 /** Wczytuje oba pliki SVG, czyta strefy trafienia (koła `.zk-hit` w grupach `ausk-<id>`) i podłącza je jako geometrię rysunku. */
 export async function loadDesigner(baseUrl) {
   if (designer) return true;
@@ -133,6 +133,8 @@ export async function loadDesigner(baseUrl) {
     }
     // Tryb próby (przekazanie Projektanta, pkt 4): strefy tylko jako przezroczyste warstwy trafień; .zk-dot i .zk-num ukryte stylem
     // (svg.zk.zk-tryb-test), grupa stref poza drzewem dostępności, bez <title>/aria-label z opisem. Linie orientacyjne (punkty kostne) zostają.
+    // data-label/order/group/required/state to metadane pliku: przed próbą nic z tego nie może być w DOM (żadnych podpowiedzi)
+    svg.querySelectorAll("[data-label],[data-order],[data-group],[data-required],[data-state]").forEach((e) => { for (const n of ["data-label", "data-order", "data-group", "data-required", "data-state"]) e.removeAttribute(n); });
     svg.classList.add("zk-tryb-test");
     svg.querySelector("#strefy")?.setAttribute("aria-hidden", "true");
     svg.querySelectorAll("title").forEach((t) => t.remove());
@@ -140,15 +142,33 @@ export async function loadDesigner(baseUrl) {
     out[view] = svg;
   }
   designer = out;
-  useDrawing({ name: "projektant-v4", viewBox: DESIGNER_BOX, zoneOf: (pt) => { const z = zones.get(pt.id); return z && z.view === pt.view ? z : null; } });
+  useDrawing({ name: "projektant-v6b-v4", viewBox: DESIGNER_BOX, zoneOf: (pt) => { const z = zones.get(pt.id); return z && z.view === pt.view ? z : null; } });
   return true;
 }
 export const designerLoaded = () => Boolean(designer);
+
+/** Unikalny prefiks id w jednym wstawieniu rysunku: przód v6b i tył v4 mają te same id (sylwetka, zebra, etykiety, strefy…), a oba widoki i mapa debriefu bywają w DOM naraz. */
+let uidN = 0;
+function prefixIds(svg) {
+  const pre = "r" + (++uidN) + "-";
+  const ids = new Set(); svg.querySelectorAll("[id]").forEach((e) => ids.add(e.id));
+  const fix = (v) => v.replace(/url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g, (m, q, id) => (ids.has(id) ? "url(#" + pre + id + ")" : m));
+  for (const e of [svg, ...svg.querySelectorAll("*")]) {
+    for (const at of [...e.attributes]) {
+      if (at.name === "id") continue;
+      if ((at.name === "href" || at.name === "xlink:href") && at.value.startsWith("#") && ids.has(at.value.slice(1))) e.setAttribute(at.name, "#" + pre + at.value.slice(1));
+      else if (at.value.includes("url(")) e.setAttribute(at.name, fix(at.value));
+    }
+  }
+  svg.querySelectorAll("[id]").forEach((e) => { e.id = pre + e.id; });
+  svg.querySelectorAll("style").forEach((s) => { s.textContent = s.textContent.replace(/url\(\s*#([^)\s]+)\s*\)/g, (m, id) => (ids.has(id) ? "url(#" + pre + id + ")" : m)); });
+}
 
 /** Cały rysunek (SVG) dla widoku `front` albo `back`. */
 export function anatomySvg(view) {
   if (designer) {
     const svg = document.importNode(designer[view], true);
+    prefixIds(svg);
     svg.setAttribute("viewBox", drawingBox().join(" "));
     svg.setAttribute("class", "zk zk-tryb-test ausk-svg ausk-designer");
     svg.setAttribute("data-view", view); svg.setAttribute("focusable", "false");

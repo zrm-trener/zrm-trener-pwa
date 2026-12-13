@@ -28,7 +28,7 @@ export function devBanner(sc, snap = null) {
   if (!sc || !isDevScenario(sc.id)) return null;
   const d = devInfo();
   return h("div", { class: "crit-box dev-banner", role: "note", "data-testid": "dev-banner" },
-    h("b", {}, DEV_BANNER), h("p", { class: "xs" }, `${d.label} · wariant przebiegu ${snap?.variant ? `${snap.variant} (${snap.variantMode === "forced" ? "wymuszony w adresie" : "wylosowany na starcie"})` : d.variant ? `${d.variant} (wymuszony w adresie)` : "losowany na starcie"}${d.proposalLimits ? " · limity czasu = propozycje karty (tylko próba)" : ""}${d.drawing === "projektant" ? " · rysunek klatki: szkic Projektanta v4" : ""}`));
+    h("b", {}, DEV_BANNER), h("p", { class: "xs" }, `${d.label} · wariant przebiegu ${snap?.variant ? `${snap.variant} (${snap.variantMode === "forced" ? "wymuszony w adresie" : "wylosowany na starcie"})` : d.variant ? `${d.variant} (wymuszony w adresie)` : "losowany na starcie"}${d.proposalLimits ? " · limity czasu = propozycje karty (tylko próba)" : ""}${d.drawing === "własny" ? " · rysunek klatki: zapasowy (własny)" : ""}`));
 }
 
 /** Opis limitów w briefingu. Tryb dzienny to jedna decyzja (pierwszy krok), nie cały scenariusz. */
@@ -129,7 +129,8 @@ export async function briefingScreen(id, query) {
 const GRAFIKA_NODES = new Set(["oxygenTherapy", "drugSelection", "auscultation"]);
 const usesGrafika = (sc) => Object.values(sc?.nodes || {}).some((n) => GRAFIKA_NODES.has(n?.type));
 async function ensureDrawing(sc) {
-  if (sc && isDevScenario(sc.id) && devInfo()?.drawing === "projektant") await loadDesigner(new URL("./scenarios/grafika/", document.baseURI).href).catch(() => false);
+  // domyślny rysunek klatki: przód v6b + tył v4 od Projektanta (strefy z plików SVG); tylko ?dev=09&rysunek=wlasny wraca do rysunku zapasowego własnego
+  if (sc && usesGrafika(sc) && devInfo()?.drawing !== "własny") await loadDesigner(new URL("./scenarios/grafika/", document.baseURI).href).catch(() => false);
   // rysunki ampularium i sposobów podania tlenu (pliki w scenarios/grafika); bez nich kroki mają prostą listę zapasową
   // karta 09 działa też bez ?dev=09: rysunki wczytujemy dla każdego scenariusza z krokami tlenu, leków albo osłuchiwania
   if (sc && usesGrafika(sc)) await loadGrafika(new URL("./scenarios/grafika/", document.baseURI).href).catch(() => false);
