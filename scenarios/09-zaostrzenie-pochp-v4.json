@@ -1,6 +1,6 @@
 {
   "id": "pochp-01",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "title": "Zaostrzenie POChP – duszność u starszej pacjentki",
   "status": "testowy",
   "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
@@ -19,7 +19,7 @@
   "level": "Średniozaawansowany",
   "estimatedMinutes": 12,
   "free": false,
-  "contentUpdated": "2026-12-13",
+  "contentUpdated": "2026-12-14",
   "disclaimer": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
   "startNodeId": "krok-w",
   "scene": {
@@ -30,8 +30,8 @@
     "text": "Starsza kobieta zgłasza złe samopoczucie, trudności w oddychaniu, duszność."
   },
   "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
-  "cardFile": "09-zaostrzenie-pochp-v3.md",
-  "cardVersion": "0.3 (v3)",
+  "cardFile": "09-zaostrzenie-pochp-v4.md",
+  "cardVersion": "0.4 (v4)",
   "categoryProposal": true,
   "categoryNote": "Kategoria 'als' – propozycja (scenariusz zawiera ścieżkę ALS po NZK); `free: false` – propozycja; do decyzji Michała.",
   "openPoints": [
@@ -835,12 +835,6 @@
           "missingCritical": false
         },
         {
-          "id": "kapnometria",
-          "label": "Kapnometria (EtCO₂)",
-          "required": false,
-          "missingCritical": false
-        },
-        {
           "id": "przytomnosc",
           "label": "Przytomność (AVPU)",
           "required": false,
@@ -886,17 +880,6 @@
           "delaySec": 25,
           "required": true,
           "group": "cisnienie",
-          "delayProposal": true
-        },
-        {
-          "id": "a-kapnometr",
-          "label": "Kapnometr (EtCO₂)",
-          "reveals": [
-            "etco2"
-          ],
-          "delaySec": 10,
-          "required": false,
-          "group": "kapnometria",
           "delayProposal": true
         },
         {
@@ -1374,7 +1357,7 @@
           "anatomy": {
             "side": "lewa strona pacjenta",
             "intercostalSpace": null,
-            "line": "nad grzebieniem łopatki",
+            "line": "na poziomie grzebienia łopatki",
             "order": 9
           },
           "finding": "Szmer pęcherzykowy z wydłużonym wydechem, pojedyncze świsty wydechowe. Obustronnie symetrycznie, bez trzeszczeń.",
@@ -1390,7 +1373,7 @@
           "anatomy": {
             "side": "prawa strona pacjenta",
             "intercostalSpace": null,
-            "line": "nad grzebieniem łopatki",
+            "line": "na poziomie grzebienia łopatki",
             "order": 10
           },
           "finding": "Szmer pęcherzykowy z wydłużonym wydechem, pojedyncze świsty wydechowe. Obustronnie symetrycznie, bez trzeszczeń.",
@@ -2274,7 +2257,7 @@
       ],
       "next": "krok-3",
       "confirm": {
-        "label": "Zatwierdź ustawienie",
+        "label": "Podaj tlen",
         "next": "krok-3",
         "readjust": true,
         "requireExtraConfirmationForZeroFlow": false,
@@ -5605,7 +5588,7 @@
       "timeout": {
         "critical": false,
         "points": 0,
-        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: ponowny pomiar SpO₂, częstości oddechów, tętna, ciśnienia, EtCO₂ i AVPU, a następnie ponowne osłuchanie.",
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: ponowny pomiar SpO₂, częstości oddechów, tętna, ciśnienia i AVPU, a następnie ponowne osłuchanie.",
         "source": "BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), rekomendacje dotyczące monitorowania SpO₂ i celu 88–92% po rozpoczęciu tlenoterapii; GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, rozdz. 4",
         "consequence": "Pominięcie ponownej oceny: nie wiesz, czy leczenie przyniosło poprawę. Przechodzisz dalej z błędem niekrytycznym (propozycja, P09-34).",
         "paramsAfter": {
@@ -5743,12 +5726,6 @@
           "missingCritical": false
         },
         {
-          "id": "kapnometria",
-          "label": "Kapnometria (EtCO₂)",
-          "required": true,
-          "missingCritical": false
-        },
-        {
           "id": "przytomnosc",
           "label": "Przytomność (AVPU)",
           "required": true,
@@ -5791,17 +5768,6 @@
           "delayProposal": true
         },
         {
-          "id": "r-kapnometr",
-          "label": "Ponowny pomiar EtCO₂",
-          "reveals": [
-            "etco2"
-          ],
-          "delaySec": 10,
-          "required": true,
-          "group": "kapnometria",
-          "delayProposal": true
-        },
-        {
           "id": "r-avpu",
           "label": "Ponowna ocena przytomności (AVPU)",
           "reveals": [
@@ -5824,7 +5790,7 @@
       "skipGrade": "błąd niekrytyczny",
       "skipGradeNote": "Pominięcie całej ponownej oceny (natychmiastowe zakończenie lub timeout bez pomiarów) = błąd niekrytyczny (propozycja, P09-34); przebieg i tak idzie dalej według przypisanego wariantu.",
       "scoring": {
-        "rule": "Wymagane są ponowne pomiary: SpO₂ i tętno, częstość oddechów, ciśnienie, EtCO₂ i AVPU (lista recenzenta). Pominięcie całego kroku albo `missingRequired` (brak któregoś z wymaganych ponownych pomiarów) = jeden błąd niekrytyczny, a nie błąd za każdą grupę (propozycja, P09-3). Żadna grupa nie jest oznaczona jako brak krytyczny: pierwsze badanie już się odbyło.",
+        "rule": "Wymagane są ponowne pomiary: SpO₂ i tętno, częstość oddechów, ciśnienie i AVPU (lista recenzenta; pomiar EtCO₂ pominięty – decyzja Michała Janowicza, 2026-12-14 14:16, czeka na recenzję Pawła). Pominięcie całego kroku albo `missingRequired` (brak któregoś z wymaganych ponownych pomiarów) = jeden błąd niekrytyczny, a nie błąd za każdą grupę (propozycja, P09-3). Żadna grupa nie jest oznaczona jako brak krytyczny: pierwsze badanie już się odbyło.",
         "missingRequired": "błąd niekrytyczny",
         "missingRequiredOneError": true,
         "allMissingCritical": false,
@@ -5888,7 +5854,7 @@
           }
         }
       },
-      "explanation": "Po rozpoczęciu tlenoterapii i podaniu leków trzeba sprawdzić, czy saturacja mieści się w celu 88–92%, czy częstość oddechów, tętno, ciśnienie, EtCO₂ i przytomność się poprawiły, czy też stan stoi w miejscu albo się pogarsza. Ten wynik – a nie sama poprawność wcześniejszych decyzji – ustala, czy dalszy przebieg to wariant A (poprawa), czy B (brak poprawy). W wariancie A: SpO₂ 91%, 18 oddechów/min, tętno 88/min, 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A. W wariancie B: SpO₂ 88%, 30 oddechów/min, tętno 114/min, 150/90 mmHg, EtCO₂ 53 mmHg, AVPU A. [liczby: PROPOZYCJA, P09-2 / P09-34]",
+      "explanation": "Po rozpoczęciu tlenoterapii i podaniu leków trzeba sprawdzić, czy saturacja mieści się w celu 88–92%, czy częstość oddechów, tętno, ciśnienie i przytomność się poprawiły, czy też stan stoi w miejscu albo się pogarsza. Ten wynik – a nie sama poprawność wcześniejszych decyzji – ustala, czy dalszy przebieg to wariant A (poprawa), czy B (brak poprawy). W wariancie A: SpO₂ 91%, 18 oddechów/min, tętno 88/min, 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A. W wariancie B: SpO₂ 88%, 30 oddechów/min, tętno 114/min, 150/90 mmHg, EtCO₂ 53 mmHg, AVPU A. [liczby: PROPOZYCJA, P09-2 / P09-34]",
       "source": "BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), m.in. monitorowanie SpO₂ i utrzymanie celu 88–92% po rozpoczęciu lub zmianie tlenoterapii (m.in. obserwacja po rozpoczęciu tlenu; ciągły pomiar do ustabilizowania lub do szpitala – parafraza, bez kopiowania tabel); GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, rozdz. 4 (ocena odpowiedzi na leczenie zaostrzenia).",
       "explanationOrigin": "derived",
       "proposal": true,
@@ -6259,7 +6225,7 @@
           "anatomy": {
             "side": "lewa strona pacjenta",
             "intercostalSpace": null,
-            "line": "nad grzebieniem łopatki",
+            "line": "na poziomie grzebienia łopatki",
             "order": 9
           },
           "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
@@ -6279,7 +6245,7 @@
           "anatomy": {
             "side": "prawa strona pacjenta",
             "intercostalSpace": null,
-            "line": "nad grzebieniem łopatki",
+            "line": "na poziomie grzebienia łopatki",
             "order": 10
           },
           "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
@@ -6580,11 +6546,11 @@
       "options": [
         {
           "id": "a",
-          "label": "Transport do szpitala (SOR) z ciągłym monitorowaniem SpO₂, EtCO₂ i przytomności; przy senności lub narastającym EtCO₂ – zmniejszenie tlenu do celu 88–92%, wspomaganie oddechu i wezwanie pomocy",
+          "label": "Transport do szpitala (SOR) z ciągłym monitorowaniem SpO₂ i przytomności; przy senności – zmniejszenie tlenu do celu 88–92%, wspomaganie oddechu i wezwanie pomocy",
           "next": "krok-5",
           "correct": true,
           "critical": false,
-          "explanation": "Transport pozostaje decyzją poprawną. Pacjentka miała ciężkie zaostrzenie (mowa pojedynczymi słowami, praca mięśni dodatkowych, hipoksemia); ocena szpitalna, dalsze leczenie i obserwacja są uzasadnione, nawet gdy po leczeniu duszność ustąpiła, a parametry wróciły do normy. W drodze monitoruje się SpO₂ (cel 88–92%), oddech, EtCO₂ i przytomność.",
+          "explanation": "Transport pozostaje decyzją poprawną. Pacjentka miała ciężkie zaostrzenie (mowa pojedynczymi słowami, praca mięśni dodatkowych, hipoksemia); ocena szpitalna, dalsze leczenie i obserwacja są uzasadnione, nawet gdy po leczeniu duszność ustąpiła, a parametry wróciły do normy. W drodze monitoruje się SpO₂ (cel 88–92%), oddech i przytomność.",
           "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 108 (rys. 4.4: ocena miejsca leczenia zaostrzenia – wskazania do hospitalizacji) i s. 104; GOLD 2025 Report, rozdz. 4, s. 118, s. 114 (tekst o rys. 4.4 i klasyfikacja szpitalna); BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), praktyka dobra „Management of hypercapnia or respiratory acidosis due to excessive oxygen therapy”; Dz.U. 2025 poz. 576, zał. 1 pkt 7, 14, 26; decyzja recenzenta (Paweł Janowicz, 2026-12-06) (transport pozostaje odpowiedzią poprawną, równolegle z pozostawieniem w domu przy spełnionych warunkach)",
           "grade": "poprawna",
           "explanationOrigin": "derived",
@@ -6876,11 +6842,11 @@
       "options": [
         {
           "id": "a",
-          "label": "Transport do szpitala z ciągłym monitorowaniem SpO₂, EtCO₂ i przytomności; wezwanie dodatkowej pomocy, gotowość do wspomagania oddechu",
+          "label": "Transport do szpitala z ciągłym monitorowaniem SpO₂ i przytomności; wezwanie dodatkowej pomocy, gotowość do wspomagania oddechu",
           "next": "krok-5",
           "correct": true,
           "critical": false,
-          "explanation": "Mimo poprawnego leczenia (tlen kontrolowany, salbutamol, glikokortykosteroid) nie ma poprawy: SpO₂ około 88%, oddechy 30/min, EtCO₂ rośnie – to brak odpowiedzi na leczenie początkowe i cechy niewydolności oddechowej, a więc jeszcze silniejsze wskazanie do hospitalizacji. W drodze: ciągły pomiar SpO₂ (cel 88–92%), EtCO₂ i przytomności; przy senności lub dalszym wzroście EtCO₂ – ograniczyć tlen do najmniejszego poziomu utrzymującego 88–92%, wspomagać oddech i prosić o pomoc.",
+          "explanation": "Mimo poprawnego leczenia (tlen kontrolowany, salbutamol, glikokortykosteroid) nie ma poprawy: SpO₂ około 88%, oddechy 30/min, EtCO₂ rośnie – to brak odpowiedzi na leczenie początkowe i cechy niewydolności oddechowej, a więc jeszcze silniejsze wskazanie do hospitalizacji. W drodze: ciągły pomiar SpO₂ (cel 88–92%) i przytomności; przy senności – ograniczyć tlen do najmniejszego poziomu utrzymującego 88–92%, wspomagać oddech i prosić o pomoc.",
           "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 108 (rys. 4.4: ocena miejsca leczenia, wskazania do hospitalizacji) i s. 104; BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), praktyka dobra „Management of hypercapnia or respiratory acidosis due to excessive oxygen therapy”",
           "grade": "poprawna",
           "explanationOrigin": "derived",
@@ -9691,7 +9657,7 @@
     "alsResult": "Wynik ścieżki ALS (nzk-1…nzk-3) wyświetlany osobno; nie zmienia wyniku „niezaliczony” po NZK (decyzja Pawła 2026-12-06)."
   },
   "credibility": {
-    "cardVersion": "0.3",
+    "cardVersion": "0.4",
     "cardStatus": "szkic, DO WERYFIKACJI MEDYCZNEJ",
     "guidelines": "Oparte na raporcie GOLD 2027 (zaostrzenia POChP; cel saturacji także wg GOLD 2025), brytyjskich wytycznych BTS dotyczących tlenu w stanach nagłych (2017), wytycznych ERC 2025 (ALS), badaniu klinicznym Austin i in. (BMJ 2010), ustawie o Państwowym Ratownictwie Medycznym i wykazie leków z Dz.U. 2025 poz. 576; to adaptacja dydaktyczna z uproszczeniami. Autorzy i wydawcy tych źródeł nie zatwierdzili tego materiału.",
     "guidelinesFull": "Treści tego scenariusza są własnym opracowaniem ZRM Trener, przygotowanym na podstawie następujących źródeł: (1) raportu Global Strategy for the Diagnosis, Management, and Prevention of Chronic Obstructive Pulmonary Disease – 2027 Report (Global Initiative for Chronic Obstructive Lung Disease, listopad 2026; rozdz. 4, zaostrzenia) oraz, w zakresie docelowej saturacji, edycji 2025 tego raportu (to międzynarodowy raport strategiczny, nie polskie wytyczne); (2) brytyjskich wytycznych BTS guideline for oxygen use in adults in healthcare and emergency settings (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90, doi:10.1136/thoraxjnl-2016-209729); (3) wytycznych European Resuscitation Council Guidelines 2025 Adult Advanced Life Support (Soar J. i in., Resuscitation 2025;215(Suppl 1):110769, doi:10.1016/j.resuscitation.2025.110769), wyłącznie w zakresie ścieżki po nagłym zatrzymaniu krążenia; (4) badania klinicznego, randomizowanego badania klastrowego (nie wytycznych): Austin M.A. i in., BMJ 2010;341:c5462, doi:10.1136/bmj.c5462; (5) ustawy z dnia 8 września 2006 r. o Państwowym Ratownictwie Medycznym (art. 41 ust. 4 pkt 3 i art. 44 ust. 1; tekst jednolity Dz.U. 2026 poz. 141; https://eli.sejm.gov.pl/eli/DU/2026/141/ogl); (6) rozporządzenia Ministra Zdrowia w sprawie medycznych czynności ratunkowych i świadczeń zdrowotnych innych niż medyczne czynności ratunkowe, które mogą być udzielane przez ratownika medycznego (tekst jednolity Dz.U. 2025 poz. 576, zał. 1 pkt 31); (7) charakterystyk produktów leczniczych z Rejestru Produktów Leczniczych (odczyt 13.12.2026): Ventolin 1 mg/ml i 2 mg/ml (GlaxoSmithKline Trading Services Limited; pkt 4.1, 4.2, 6.5); Dexaven 4 mg/ml (Bausch Health Ireland Ltd.; pkt 4.1, 4.2); Deksametazon Accord 4 mg/ml (Accord Healthcare Polska Sp. z o.o.; pkt 4.1, 4.2; wersja 16.08.2024); Corhydron 25 i 100 (Bausch Health Ireland Ltd.; pkt 4.1, 4.2); Inj. Magnesii Sulfurici 20% Polpharma (Zakłady Farmaceutyczne Polpharma S.A.; pkt 4.1–4.3); Midazolam B. Braun 5 mg/ml (B. Braun Melsungen AG; pkt 4.3); Adrenalina WZF 0,1% (Zakłady Farmaceutyczne Polpharma S.A.; pkt 4.1, 4.2); w punkcie otwartym P09-46 także Pulmicort (AstraZeneca AB) i Nebbud (Teva Pharmaceuticals Polska Sp. z o.o.). Numery pozwoleń i punkty ChPL podano przy cytowaniach w polach źródeł; w dokumentach z RPL poza Deksametazonem Accord data zatwierdzenia tekstu nie jest podana (daty plików z RPL w sourceFormula.chplVersions). Osłuchiwanie i przekazanie pacjenta opracowano pomocniczo na podstawie: Clinical Methods (Walker H.K., Hall W.D., Hurst J.W., red., 3. wyd., 1990, rozdz. 35), materiałów UW Foundations of Clinical Medicine („Chest Exam”) i Physiopedia („Auscultation”), UK NHS Ambulance Services and Emergency Department Pre-alert guideline (RCEM i AACE, lipiec 2025; ATMIST) oraz narzędzia SBAR (WHO); te źródła pomocnicze mają zostać zastąpione podręcznikiem (P09-15). Źródła zagraniczne opisują postępowanie w innych systemach ratownictwa i żadne z nich nie jest ścieżką obowiązkową dla ratownika medycznego w Polsce; zastosowanie ich w scenariuszu przedszpitalnym jest adaptacją dydaktyczną ZRM Trener, z uproszczeniami. Niektóre rozstrzygnięcia scenariusza (m.in. dawki leków, przepływy tlenu przy nebulizacji, wybór miejsca docelowego transportu) wynikają z praktyki zespołów ratownictwa i decyzji recenzenta medycznego, a nie wprost z wymienionych źródeł; odstępstwa opisano przy odpowiednich krokach. Autorzy i wydawcy tych źródeł oraz organizacje, które je opracowały, nie są powiązani z tą aplikacją, nie certyfikują jej, nie sponsorują i nie ponoszą odpowiedzialności za jej treść. Nie jest protokołem postępowania i nie służy do użycia przy pacjencie.",
@@ -10271,5 +10237,23 @@
       "text": "Zatwierdzam z poprawkami formułę źródeł karty 09 (wariant A: bez NICE i PTMR); formuły można stosować po recenzji merytorycznej i po wprowadzeniu poprawek.",
       "fullNoteRef": "prawnik/formuly-zrodel-karta-09-v1.md"
     }
-  }
+  },
+  "changeHistoryV4": [
+    {
+      "date": "2026-12-14 14:16",
+      "source": "decyzja Michała Janowicza 2026-12-14 14:16 („Pomiń pomiar EtCO₂”; doprecyzowanie: EtCO₂ zostaje w ścieżce NZK, kroki ALS 1–3)",
+      "change": "Pomiar EtCO₂ i kapnometria usunięte z odpowiedzi gracza poza ścieżką NZK: krok-1 – usunięta opcjonalna czynność a-kapnometr i grupa kapnometria; krok-3r (krok 3a) – usunięta wymagana czynność r-kapnometr i grupa kapnometria (wymaganych pomiarów 5 → 4), poprawione scoring.rule, explanation i timeout.explanation; krok-4 odp. A – „ciągłym monitorowaniem SpO₂ i przytomności” oraz „przy senności –” (drugie EtCO₂ w tej samej odpowiedzi); dodatkowo krok-4 odp. A explanation i krok-4b odp. A (label i explanation). Bez zmian: ścieżka NZK (nzk-1…nzk-3), parametry monitora (paramSchema, params), teksty pogorszenia stanu, opisy sytuacji, raporty przekazania (krok-7), debrief.",
+      "reviewStatus": "CZEKA NA RECENZJĘ PAWŁA JANOWICZA (w tym: czy na monitorze zostaje kafelek EtCO₂ i kapnografia; krok-7 h-param-in)"
+    },
+    {
+      "date": "2026-12-14 00:12",
+      "source": "decyzja Pawła Janowicza 2026-12-14 00:12 (wariant b: poziom grzebienia łopatki / Th2, bliżej kręgosłupa)",
+      "change": "tyl-01-l/-p (krok-1b i krok-3s): opis położenia anatomy.line „nad grzebieniem łopatki” → „na poziomie grzebienia łopatki”. Współrzędne SVG bez zmian (Projektant, tył v6e)."
+    },
+    {
+      "date": "2026-12-14 14:21",
+      "source": "decyzja Doktora House 2026-12-14 (tekst interfejsu z makiety Projektanta)",
+      "change": "krok-2 (tlenoterapia): confirm.label „Zatwierdź ustawienie” → „Podaj tlen”. Zmiana wyłącznie tekstu przycisku; ocena ustawienia, punktacja i pozostałe pola confirm bez zmian. Zdanie w krok-2.description „Zatwierdź ustawienie; saturację widzisz na monitorze.” pozostawione bez zmian (poza zakresem polecenia)."
+    }
+  ]
 }

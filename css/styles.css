@@ -804,3 +804,59 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .mon-c-full .mon-val { flex-wrap: wrap; row-gap: 0; }
 .mon-c-full:not(.mon-bp) .mon-tr { flex-basis: 100%; margin-left: 0; white-space: nowrap; }
 .mon-pair .mon-c-full .mon-val { flex-wrap: nowrap; }
+
+
+/* ======================================================================
+   0.8.2: poprawki z QA Projektanta (pkt 1–8) — czytelność, brak przycinania, klauzula zawsze widoczna
+   ====================================================================== */
+/* pkt 5, 6: teksty na monitorze ≥ 12 sp; „SYMULACJA” #e8e8eb / 800 */
+.mon-head { font-size: 0.8125rem; line-height: 16px; }
+.mon-sim { color: #e8e8eb; font-weight: 800; font-size: 0.8125rem; }
+.mon-top { font-size: 0.75rem; line-height: 14px; }
+.mon-u, .mon-ago, .mon-stale { font-size: 0.75rem; }
+.mon-tr { font-size: 0.75rem; line-height: 14px; overflow: visible; white-space: nowrap; }
+.mon-info { font-size: 0.75rem; line-height: 16px; white-space: normal; overflow: visible; margin: 2px 4px 0; min-height: 32px; }
+.mon-clause { font-size: 0.75rem; line-height: 16px; }
+.mon-strip-l { font-size: 0.75rem; line-height: 14px; }
+.mon-barecg .mon-strip-l { font-size: 0.75rem; line-height: 12px; }
+/* pkt 7: kafelek zwiniętego paska jak w makiecie — etykieta i jednostka po lewej, liczba 26 po prawej, strzałka na końcu; promień 20 dp */
+.mon-bar { border-radius: 20px; }
+.mon-device { border-radius: 20px; }
+.mon-bar .mon-cell { height: 42px; flex-direction: row; align-items: center; gap: 4px; padding: 0 24px 0 6px; }
+.mon-bar .mon-cell .mon-top { flex: none; display: block; line-height: 13px; }
+.mon-bar .mon-cell .mon-l { display: flex; flex-direction: column; line-height: 13px; }
+.mon-bar .mon-cell .mon-l .mon-u { display: block; }
+.mon-bar .mon-cell .mon-val { flex: 1; min-width: 0; justify-content: flex-end; }
+.mon-bar .mon-cell:not(.mon-bp) .mon-stale { display: none; }
+.mon-bar .mon-cell:not(.mon-bp) .mon-tr span { display: none; }
+.mon-bar .mon-bp { flex-direction: column; align-items: stretch; justify-content: center; gap: 0; padding: 0 24px 0 6px; }
+.mon-bar .mon-bp .mon-top { display: flex; justify-content: space-between; }
+.mon-bar .mon-bp .mon-l { flex-direction: row; gap: 4px; }
+.mon-bar .mon-bp .mon-val { justify-content: flex-start; }
+.mon-bar .mon-v { font-size: 1.625rem; line-height: 26px; }
+.mon-bar .mon-bp .mon-v { font-size: 1.5rem; line-height: 22px; }
+.mon-bar .mon-bp .mon-top { line-height: 13px; }
+.mon-bar .mon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* strzałka impulsu: stały narożnik (prawy środek), nie wchodzi na tekst — komórki mają zarezerwowane 24 dp z prawej */
+.mon-imp { top: 50%; bottom: auto; right: 4px; transform: translateY(-50%); }
+.mon-cell { overflow: visible; }
+.mon-full .mon-cell { padding-right: 26px; }
+.mon-full .mon-pair .mon-cell { padding-right: 24px; }
+/* pkt 7: rozwinięty — liczby 36 px (HR, SpO₂), NIBP 30 px */
+.mon-frow:not(.mon-frow-3) .mon-v { font-size: 2.25rem; line-height: 36px; }
+.mon-c-full.mon-bp .mon-v { font-size: 1.875rem; line-height: 32px; }
+.mon-full .mon-bp .mon-top { display: flex; justify-content: space-between; }
+.mon-c-full:not(.mon-bp) .mon-top { line-height: 14px; }
+/* pkt 3: odstęp i zanikanie pod przyklejonym monitorem — wiersz treści nie jest ucinany „na twardo” */
+.ix-sticky { padding-bottom: 6px; }
+.ix-sticky::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; pointer-events: none; background: linear-gradient(to bottom, var(--surface), transparent); }
+/* pkt 2: panel tlenu nigdy nie wchodzi na monitor z klauzulą; przycisk „Podaj tlen” zawsze na dole */
+.ox-sheet { display: flex; flex-direction: column; overflow: hidden; max-height: none; }
+.ox-sheet > * { flex: none; }
+.ox-sheet > .ox-full { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+.ox-sheet > .ox-confirm { margin-top: 6px; }
+/* pkt 8: etykiety skali w stanie nieaktywnym bez przezroczystości (#727880 jasny, #8b919a ciemny) */
+.ox-slider[data-disabled="1"] { opacity: 1; }
+.ox-slider[data-disabled="1"] .ox-lab { color: var(--op-suwak); }
+.ox-slider[data-disabled="1"] .ox-dot, .ox-slider[data-disabled="1"] .ox-track { background: var(--op-suwak); }
+.ox-slider[data-disabled="1"] .ox-thumb { background: var(--op-suwak); box-shadow: 0 0 0 3px var(--op-suwak); }

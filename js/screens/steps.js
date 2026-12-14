@@ -9,6 +9,7 @@ import { hitPoint } from "../anatomy.js";
 import { drawingBox, zoneOf } from "../anatomy.js";
 import { flowValues, findingOf, needsDose } from "../interactive.js";
 import { renderBag, deviceSvg, butlaSvg } from "./ampularium.js";
+import { openLayer, closeLayer } from "../backlayers.js";
 import { audioFileFor, audioPlayer, stopAudio, NO_RECORDING } from "../audio.js";
 
 const sec = (ms) => Math.max(0, Math.ceil(ms / 1000));
@@ -301,7 +302,10 @@ function litersText(v) {
  * Tor + kciuk + etykiety pod torem; dotknięcie lub przeciągnięcie przyciąga do najbliższego zatrzasku; role="slider" (aria-valuenow = indeks).
  * Wartości wyłącznie z karty. Bez stref kolorystycznych i oznaczeń zakresów — UI niczego nie ocenia.
  */
-function flowSlider({ vals, unit, onPick }) {
+/** Haptyka na zatrzaskach suwaka: navigator.vibrate(10), jeśli przeglądarka to obsługuje (bez błędów, gdy nie). */
+function buzz() { try { if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(10); } catch (e) { /* brak haptyki */ } }
+function flowSlider({ vals, unit, onPick: pickRaw }) {
+  const onPick = (v) => { buzz(); pickRaw(v); };
   const N = vals.length;
   let cur = null, enabled = false, dragging = false;
   const pos = (i) => "calc(14px + (100% - 28px) * " + (N > 1 ? i / (N - 1) : 0) + ")";
@@ -375,9 +379,10 @@ function renderOxygen(node, snap, api) {
   const butlaSub = butlaBox?.querySelector("[data-testid=butla-sub]");
   const confirm = h("button", { class: "btn btn-filled ox-confirm", type: "button", "data-testid": "confirm-oxygen", onclick: () => {
     const lab = devList.find((d) => d.id === lastDev)?.label || "", fl = lastFlow;
+    closeLayer("oxygen");
     if (api.finish() !== false) dispensedToast(lab, fl, unit);
-  } }, "Podaj tlen");
-  const mini = h("button", { class: "ox-mini", type: "button", "data-testid": "ox-mini", "aria-label": "Tlenoterapia, rozwiń panel (zwija monitor)", onclick: () => document.dispatchEvent(new CustomEvent("zrm:monitor-request", { detail: { expanded: false } })) }, "Tlenoterapia");
+  } }, node.confirm?.label || "Podaj tlen");
+  const mini = h("button", { class: "ox-mini", type: "button", "data-testid": "ox-mini", "aria-label": "Tlenoterapia, rozwiń panel", onclick: () => { if (monOpen) document.dispatchEvent(new CustomEvent("zrm:monitor-request", { detail: { expanded: false } })); else { userRow = false; render(); } } }, "Tlenoterapia");
   const full = h("div", { class: "ox-full" },
     h("h2", { class: "ox-title", id: "ox-title" }, "Tlenoterapia"),
     h("p", { class: "ox-sub" }, "Wybierz sposób podania i ustaw przepływ."),
@@ -389,12 +394,30 @@ function renderOxygen(node, snap, api) {
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { spacer.style.height = panel.offsetHeight + 12 + "px"; }).observe(panel);
   let slider = null, flowFor, lastDev = null, lastFlow = null;
   // monitor rozwinięty → panel zwija się do jednego wiersza („Tlenoterapia · X l/min” + „Podaj tlen”)
-  const setCollapsed = (on) => { panel.dataset.collapsed = on ? "1" : "0"; mini.hidden = !on; full.hidden = on; };
-  const sync = () => setCollapsed(Boolean(document.querySelector("[data-testid=monitor-full]")));
-  const onState = (e) => { if (!el.isConnected) { document.removeEventListener("zrm:monitor-state", onState); return; } setCollapsed(Boolean(e.detail?.expanded)); };
+  // panel nigdy nie wchodzi na monitor z klauzulą (QA pkt 2): wysokość maksymalna = od dołu ekranu do dolnej krawędzi monitora
+  const fit = () => {
+    if (!el.isConnected) return;
+    const m = document.querySelector("[data-testid=monitor-sticky]"); if (!m) return;
+    const bottom = m.getBoundingClientRect().bottom;
+    panel.style.maxHeight = Math.max(200, Math.floor(window.innerHeight - bottom - 6)) + "px";
+  };
+  const onWin = () => { if (!el.isConnected) { window.removeEventListener("scroll", onWin); window.removeEventListener("resize", onWin); return; } fit(); };
+  window.addEventListener("scroll", onWin, { passive: true }); window.addEventListener("resize", onWin);
+  const fitTimer = setInterval(() => { if (!el.isConnected) { clearInterval(fitTimer); return; } fit(); }, 250);
+  let monOpen = false, userRow = false, shown = null;
+  const render = () => {
+    const on = monOpen || userRow;
+    panel.dataset.collapsed = on ? "1" : "0"; mini.hidden = !on; full.hidden = on;
+    requestAnimationFrame(fit);
+    if (shown === on) return;
+    shown = on;
+    if (!on) openLayer("oxygen", () => { userRow = true; render(); }, () => el.isConnected && panel.dataset.collapsed !== "1"); // Wstecz zamyka panel do jednego wiersza
+    else closeLayer("oxygen");
+  };
+  const onState = (e) => { if (!el.isConnected) { document.removeEventListener("zrm:monitor-state", onState); return; } monOpen = Boolean(e.detail?.expanded); render(); };
   document.addEventListener("zrm:monitor-state", onState);
-  requestAnimationFrame(sync);
-  setCollapsed(false);
+  requestAnimationFrame(() => { monOpen = Boolean(document.querySelector("[data-testid=monitor-full]")); shown = null; render(); });
+  render();
   function refresh(s) {
     const w = s.interactive?.work || {};
     chips.forEach((b, i) => { const on = b.dataset.value === String(w.device); b.setAttribute("aria-checked", on ? "true" : "false"); b.tabIndex = on || (w.device == null && i === 0) ? 0 : -1; });

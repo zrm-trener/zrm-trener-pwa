@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.8.1";
-export const APP_BUILD = "27";
+export const APP_VERSION = "0.8.2";
+export const APP_BUILD = "28";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -54,6 +54,15 @@ export const CONSENT_TEXT_VERSION = "2026-12-05-v2";
 
 /** „Co nowego” (O aplikacji) — najnowsza wersja na górze. */
 export const CHANGELOG = [
+  {
+    version: "0.8.2",
+    items: [
+      "Monitor: po podaniu tlenu wszystkie parametry dochodzą do nowych wartości stopniowo (5–10 s), ciśnienie co 3 s.",
+      "Przycisk Wstecz najpierw zwija monitor albo panel tlenu, a dopiero potem wraca do poprzedniego ekranu.",
+      "Suwak przepływu tlenu delikatnie wibruje na każdej pozycji (gdy telefon to obsługuje).",
+      "Karta 09 w wersji 4: bez pomiaru EtCO₂ w odpowiedziach poza NZK; przycisk „Podaj tlen” bierze tekst z karty.",
+    ],
+  },
   {
     version: "0.8.1",
     items: [
@@ -155,7 +164,7 @@ export const passRule = PASS_RULE;
  * Karta 09 jest robocza (przed recenzją ratownika) — nie może trafić na listę scenariuszy.
  */
 export const DEV_SCENARIOS = {
-  "09": { id: "pochp-01", file: "09-zaostrzenie-pochp-v3.json", label: "karta 09 v3 — tryb deweloperski nad wersją testową" },
+  "09": { id: "pochp-01", file: "09-zaostrzenie-pochp-v4.json", label: "karta 09 v4 — tryb deweloperski nad wersją testową" },
   "10": { id: "kolka-01", file: "10-kolka-nerkowa.json", label: "karta 10 — tryb deweloperski nad wersją testową" },
 };
 export const DEV_BANNER = "Tryb deweloperski · makieta, niezatwierdzona klinicznie";

@@ -1,5 +1,12 @@
 /** Pomocniki DOM, ikony, okna dialogowe i snackbar. Bez zależności. */
 
+/* zrmSafeReplace: replaceChildren(null) wstawiałoby tekst „null” — pomijamy null/undefined/false (QA 0.8.1, pkt 4). */
+if (typeof Element !== "undefined" && !Element.prototype.zrmSafeReplace) {
+  const rc = Element.prototype.replaceChildren;
+  Element.prototype.zrmSafeReplace = true;
+  Element.prototype.replaceChildren = function (...nodes) { return rc.apply(this, nodes.filter((n) => n != null && n !== false)); };
+  for (const name of ["append", "prepend"]) { const orig = Element.prototype[name]; Element.prototype[name] = function (...nodes) { return orig.apply(this, nodes.filter((n) => n != null && n !== false)); }; }
+}
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {

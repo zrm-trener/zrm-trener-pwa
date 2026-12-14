@@ -8,6 +8,7 @@
  */
 import { h } from "../ui.js";
 import { T } from "../legal.js";
+import { openLayer, closeLayer } from "../backlayers.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const svgEl = (tag, attrs = {}, parent = null) => { const e = document.createElementNS(SVG_NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent?.append(e); return e; };
@@ -18,7 +19,7 @@ const ROLES = [
   { id: "spo2", short: "SpO₂", unit: "%", aid: "sat.", acc: "spo2", speech: "Saturacja SpO₂", speechUnit: "procent", curve: "pleth", row: 1 },
   { id: "etco2", short: "EtCO₂", unit: "mmHg", aid: "", acc: "co2", speech: "EtCO₂", speechUnit: "milimetrów słupa rtęci", curve: "capno", row: 1 },
   { id: "oddech", short: "RR", unit: "/min", aid: "", acc: "co2", speech: "Częstość oddechów", speechUnit: "na minutę", row: 2 },
-  { id: "rr", short: "Ciśnienie", unit: "mmHg", aid: "", acc: "nibp", speech: "Ciśnienie tętnicze", speechUnit: "milimetrów słupa rtęci", bp: true, row: 2 },
+  { id: "rr", short: "NIBP", unit: "mmHg", aid: "", acc: "nibp", speech: "Ciśnienie tętnicze", speechUnit: "milimetrów słupa rtęci", bp: true, row: 2 },
 ];
 
 /* ---------- krzywe schematyczne (generowane, bez śladu żadnego urządzenia) ---------- */
@@ -104,7 +105,7 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
     const ago = h("span", { class: "mon-ago" });
     const stale = h("span", { class: "mon-stale" });
     const imp = h("span", { class: "mon-imp", "aria-hidden": "true" });
-    const label = h("span", { class: "mon-l" }, h("b", {}, role.short), " ", h("span", { class: "mon-u" }, [variant === "full" ? role.aid : "", role.unit].filter(Boolean).join(" ")));
+    const label = h("span", { class: "mon-l" }, h("b", {}, role.short), " ", h("span", { class: "mon-u" }, [role.unit].filter(Boolean).join(" ")));
     const top = h("div", { class: "mon-top" }, label, role.bp ? ago : stale);
     const valRow = h("div", { class: "mon-val" }, v, mapEl, tr);
     const cell = h("div", { class: "mon-cell mon-c-" + variant + (role.bp ? " mon-bp" : ""), "data-acc": role.acc, "data-testid": variant === "bar" ? "mon-" + role.id : "monfull-" + role.id, "data-measured": "0" }, top, valRow, imp);
@@ -150,11 +151,11 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
     const R = (id) => roles.find((r) => r.id === id);
     const cellFor = (id) => (R(id) ? makeCell(R(id), "full", full) : null);
     const winH = window.innerHeight || 800;
-    const k = Math.max(0.72, Math.min(1, (winH * 0.48 - 56) / 286));
+    const k = Math.max(0.72, Math.min(1, (winH * 0.48 - 56) / 294));
     const hh = (n, min) => Math.max(min, Math.round(n * k));
-    const hEcg = hh(64, 48), hPl = hh(60, 44), hCa = hh(80, 64);
+    const hEcg = hh(70, 52), hPl = hh(70, 52), hCa = hh(68, 56);
     const mkStrip = (kind, hgt, label) => { const s = curveStrip({ kind, w: 240, hgt, label, top: 16 }); strips[kind] = s; return s; };
-    const sEcg = mkStrip("ecg", hEcg, "EKG II"), sPl = mkStrip("pleth", hPl, "SpO₂"), sCa = mkStrip("capno", hCa, "EtCO₂");
+    const sEcg = mkStrip("ecg", hEcg, "EKG · odprowadzenie II"), sPl = mkStrip("pleth", hPl, "Pletyzmografia (SpO₂)"), sCa = mkStrip("capno", hCa, "Kapnografia");
     const row = (cls, hgt, ...kids) => h("div", { class: "mon-frow " + cls, style: { height: hgt + "px" } }, ...kids);
     const body = h("div", { class: "mon-fullbody" },
       row("", hEcg, sEcg.el, cellFor("tetno")),
@@ -172,6 +173,7 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
     expandBtn.setAttribute("aria-expanded", "true");
     dlg.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeDlg(); } });
     tracker.expanded = true;
+    openLayer("monitor", () => closeDlg(), () => Boolean(dlg && dlg.isConnected));
     document.dispatchEvent(new CustomEvent("zrm:monitor-state", { detail: { expanded: true } }));
     if (user) closeBtn.focus();
     paint(lastParams);
@@ -185,6 +187,7 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
     expandBtn.hidden = false; info.hidden = false;
     expandBtn.setAttribute("aria-expanded", "false");
     tracker.expanded = false;
+    closeLayer("monitor");
     document.dispatchEvent(new CustomEvent("zrm:monitor-state", { detail: { expanded: false } }));
     if (!silent) (opener && document.contains(opener) && opener !== document.body ? opener : expandBtn).focus?.();
   }
@@ -242,8 +245,10 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
   /** Wartości wyświetlane: w trakcie stopniowej zmiany SpO₂ (1 pkt co ~0,7 s) pokazujemy wartość pośrednią i bez strzałki trendu. */
   function effective(params) {
     const tw = tracker.tw;
-    if (!tw || !params.spo2 || params.spo2.measured === false) return params;
-    return Object.assign({}, params, { spo2: Object.assign({}, params.spo2, { value: String(tw.cur), trend: "none" }) });
+    if (!tw) return params;
+    const out = Object.assign({}, params), t = now() - tw.t0;
+    for (const id of Object.keys(tw.items)) if (out[id] && out[id].measured !== false) out[id] = Object.assign({}, out[id], { value: itemValue(tw.items[id], t, tw.D), trend: "none" });
+    return out;
   }
   function paint(params) {
     const eff = effective(params);
@@ -251,16 +256,16 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
       for (const [id, c] of store.cells) {
         const tr = tracker.p[id];
         fillCell(c, eff[id] || { value: "—", trend: "none", measured: false }, tr);
-        if (id === "spo2") { c.cell.dataset.tween = tracker.tw ? "1" : "0"; if (tracker.tw) c.cell.dataset.final = String(tracker.tw.to); else c.cell.removeAttribute("data-final"); }
+        { const it = tracker.tw?.items[id]; c.cell.dataset.tween = it ? "1" : "0"; if (it) c.cell.dataset.final = String(it.raw); else c.cell.removeAttribute("data-final"); }
         if (tr && tr.flashUntil > now() && !clearTimers.has(id)) schedClear(id, tr.flashUntil - now());
       }
     }
     const val = (id) => (eff[id] && eff[id].measured !== false ? num(eff[id].value) : NaN);
     const meas = (id) => eff[id] && eff[id].measured !== false;
     barEcg.set(val("tetno"), meas("tetno"));
-    if (strips.ecg) { strips.ecg.set(val("tetno"), meas("tetno")); strips.ecg.lab.textContent = meas("tetno") ? "EKG II" : "EKG II · brak sygnału"; }
-    if (strips.pleth) { strips.pleth.set(val("tetno"), meas("spo2")); strips.pleth.lab.textContent = meas("spo2") ? "SpO₂" + (meas("tetno") ? " · tętno " + eff.tetno.value : "") : "SpO₂ · brak sygnału"; }
-    if (strips.capno) { strips.capno.set(val("oddech"), meas("etco2")); strips.capno.lab.textContent = meas("etco2") ? "EtCO₂" : "EtCO₂ · brak sygnału"; }
+    if (strips.ecg) { strips.ecg.set(val("tetno"), meas("tetno")); strips.ecg.lab.textContent = meas("tetno") ? "EKG · odprowadzenie II" : "EKG · odprowadzenie II · brak sygnału"; }
+    if (strips.pleth) { strips.pleth.set(val("tetno"), meas("spo2")); strips.pleth.lab.textContent = meas("spo2") ? "Pletyzmografia (SpO₂)" : "Pletyzmografia (SpO₂) · brak sygnału"; }
+    if (strips.capno) { strips.capno.set(val("oddech"), meas("etco2")); strips.capno.lab.textContent = meas("etco2") ? "Kapnografia" : "Kapnografia · brak sygnału"; }
     if (reduceMotion()) frame();
   }
   function say(t) { live.textContent = t; }
@@ -269,30 +274,48 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
     summary.textContent = roles.map((r) => { const x = eff[r.id]; if (!x || x.measured === false) return r.speech + ": brak pomiaru"; const t = tracker.p[r.id]; return r.speech + " " + x.value + " " + r.speechUnit + (x.stale ? ", poprzedni pomiar" : x.trend === "up" ? ", wzrost" : x.trend === "down" ? ", spadek" : "") + (!x.stale && x.trend !== "none" && t?.prev != null && t.prev !== x.value ? ", było " + t.prev : ""); }).join(". ");
   }
 
-  /* --- stopniowa zmiana SpO₂ po „Podaj tlen” (spec. Projektanta p. 6): 1 punkt co ~0,7 s, całość nie dłużej niż ~10 s --- */
+  /* --- stopniowe dochodzenie WSZYSTKICH zmienionych parametrów po „Podaj tlen” (Projektant 14.12): łącznie 5–10 s, krok proporcjonalny do różnicy, NIBP skacze co 3 s --- */
+  const ease = (x) => 1 - (1 - x) * (1 - x);
+  const fmtLike = (target, v) => { const s = String(target); const m = s.match(/[.,](\d+)/); const out = v.toFixed(m ? m[1].length : 0); return s.indexOf(",") >= 0 ? out.replace(".", ",") : out; };
+  function itemValue(it, t, D) {
+    if (t >= D) return it.raw;
+    if (it.bp) {
+      const steps = Math.max(1, Math.ceil(D / 3000)), f = Math.min(steps, Math.floor(t / 3000)) / steps;
+      return Math.round(it.from.sys + (it.to.sys - it.from.sys) * f) + "/" + Math.round(it.from.dia + (it.to.dia - it.from.dia) * f);
+    }
+    return fmtLike(it.raw, it.from + (it.to - it.from) * ease(t / D));
+  }
   function stopTween() { if (tracker.tw) { clearInterval(tracker.tw.iv); tracker.tw = null; } }
-  function startTween(from, to) {
-    const n = Math.abs(to - from), dt = Math.min(700, Math.round(10000 / n)), dir = to > from ? 1 : -1;
+  function startTween(items) {
     tracker.tweenUntil = 0;
-    const tw = { from, to, cur: from, iv: 0 };
+    const diffs = Object.values(items).map((it) => (it.bp ? Math.abs(it.to.sys - it.from.sys) : Math.abs(it.to - it.from)));
+    const D = Math.min(10000, Math.max(5000, Math.round(Math.max(...diffs) * 700)));
+    const tw = { items, D, t0: now(), iv: 0, last: "" };
     tw.iv = setInterval(() => {
-      tw.cur += dir;
-      const done = tw.cur === to;
+      const t = now() - tw.t0, done = t >= D;
+      const sig = Object.keys(items).map((k) => itemValue(items[k], t, D)).join("|");
       if (done) { clearInterval(tw.iv); tracker.tw = null; }
-      tracker.view?.repaint();
-      if (done) tracker.view?.say("Saturacja stabilizuje się, " + to + " procent");
-    }, dt);
+      if (done || sig !== tw.last) { tw.last = sig; tracker.view?.repaint(); }
+      if (done) tracker.view?.say(items.spo2 ? "Saturacja stabilizuje się, " + items.spo2.raw + " procent" : "Parametry stabilizują się.");
+    }, 100);
     tracker.tw = tw;
+  }
+  /** Zmienione parametry liczbowe (poprzednio wyświetlana → nowa wartość z karty); „big” = któraś zmiana ≥ 2. */
+  function collectChanges(params) {
+    const items = {}; let big = false;
+    for (const r of roles) {
+      const x = params[r.id], tr = tracker.p[r.id];
+      if (!x || x.measured === false || x.stale || !tr || !tr.measured || tr.stale || tr.value == null || tr.value === x.value) continue;
+      if (r.bp) { const a = bpParts(tr.value), b = bpParts(x.value); if (!a || !b) continue; items[r.id] = { bp: true, from: a, to: b, raw: x.value }; if (Math.abs(a.sys - b.sys) >= 2) big = true; }
+      else { const a = num(tr.value), b = num(x.value); if (!Number.isFinite(a) || !Number.isFinite(b)) continue; items[r.id] = { from: a, to: b, raw: x.value }; if (Math.abs(a - b) >= 2) big = true; }
+    }
+    return big ? items : null;
   }
 
   function refresh(params, snap = null) {
     tracker.tick(snap);
-    const sp = params.spo2;
-    if (sp && sp.measured !== false && !sp.stale) {
-      const to = num(sp.value), trs = tracker.p.spo2, was = trs && trs.value != null ? num(trs.value) : NaN;
-      if (tracker.tw && tracker.tw.to !== to) stopTween();
-      if (!tracker.tw && tracker.tweenUntil > tracker.activeMs && trs && trs.measured && !trs.stale && Number.isFinite(was) && Number.isFinite(to) && Math.abs(to - was) >= 2) startTween(was, to);
-    }
+    if (tracker.tw) { for (const id of Object.keys(tracker.tw.items)) { const x = params[id]; if (!x || x.value !== tracker.tw.items[id].raw) { stopTween(); break; } } }
+    else if (tracker.tweenUntil > tracker.activeMs) { const items = collectChanges(params); if (items) startTween(items); }
     const said = [];
     for (const r of roles) {
       const x = params[r.id] || { value: "—", trend: "none", measured: false };
@@ -309,7 +332,7 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
           tr.dir = dir;
           tr.flashUntil = now() + pulseMs();
           schedClear(r.id, pulseMs());
-          if (!(r.id === "spo2" && tracker.tw)) said.push(r.speech + " " + x.value + " " + r.speechUnit + (x.trend === "up" ? ", wzrost" : x.trend === "down" ? ", spadek" : ""));
+          if (!(tracker.tw && tracker.tw.items[r.id])) said.push(r.speech + " " + x.value + " " + r.speechUnit + (x.trend === "up" ? ", wzrost" : x.trend === "down" ? ", spadek" : ""));
         }
         tr.value = x.value;
       }
@@ -324,10 +347,7 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
   const repaint = () => { paint(lastParams); writeSummary(); };
 
   /* --- krótka informacja: pierwszy tekst, a gdy się nie mieści w jednej linii — zapasowy (uzgodniony z Prawnikiem) --- */
-  function fitInfo() {
-    info.textContent = T.MON_SHORT;
-    if (info.scrollWidth > info.clientWidth + 1) info.textContent = T.MON_SHORT_ALT;
-  }
+  function fitInfo() { info.textContent = T.MON_SHORT; }
 
   /* --- wysokość przyklejonego monitora: padding przy fokusie (WCAG 2.4.11) i cień po przewinięciu --- */
   const root = document.documentElement;
@@ -336,7 +356,7 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
   let ro = null;
   const measure = () => {
     const tb = document.querySelector(".timerbar");
-    const total = (tb?.offsetHeight || 0) + el.offsetHeight + 8;
+    const total = (tb?.offsetHeight || 0) + el.offsetHeight + 14;
     root.style.setProperty("--sticky-total", total + "px");
     fitInfo();
   };
