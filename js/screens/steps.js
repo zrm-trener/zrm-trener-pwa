@@ -109,7 +109,7 @@ function toDrawing(svg, clientX, clientY) {
  * Dotyk (albo Enter, gdy kursor przesuwany strzałkami) stawia znacznik stetoskopu dokładnie w tym miejscu;
  * po trafieniu w strefę pokazujemy opis punktu i oznaczamy go jako osłuchany.
  */
-function renderAuscultation(node, snap, api) {
+function renderAuscultation(node, snap, api, sc) {
   selectForNode(node);
   const PALP = node.subtype === "palpation"; // karta 10: badanie brzucha (S1: okolica → menu „Jak badasz?”)
   const views = node.views || ["front", "back"];
@@ -205,7 +205,7 @@ function renderAuscultation(node, snap, api) {
       const last = taps[taps.length - 1];
       if (last && taps.length > lastTaps && lastTaps >= 0) {
         const p = last.id ? points.find((q) => q.id === last.id) : null;
-        log.textContent = p ? `${p.label}: ${studentText(findingOf(p, s.variant))}` : (node.ui?.missOutsidePoint || (PALP ? "W tym miejscu nie badasz żadnej z okolic brzucha." : "To nie jest typowe miejsce osłuchiwania płuc."));
+        log.textContent = p ? `${p.label}: ${studentText(findingOf(p, s.variant))}` : (node.ui?.missOutsidePoint || sc?.ui?.missOutsidePoint || (PALP ? "W tym miejscu nie badasz żadnej z okolic brzucha." : "To nie jest typowe miejsce osłuchiwania płuc."));
         const rx = p?.patientReaction ? studentText(p.patientReaction) : "";
         reaction.hidden = !rx;
         reaction.replaceChildren(...(rx ? [h("span", { class: "patient-bubble-who" }, "Pacjent: "), h("span", { "data-testid": "patient-reaction-text" }, rx)] : []));
@@ -297,129 +297,138 @@ function litersText(v) {
   return `${String(n).replace(".", ",")} ${w} na minutę`;
 }
 /**
- * Pokrętło przepływu (spec. Projektanta v2): tarcza o N równych pozycjach (0 u góry, zgodnie z ruchem wskazówek),
- * odstęp co INDEKS (360°/N), nie co wartość; przyciski − (po lewej) i + (po prawej) 48 dp; role="slider" (aria-valuenow = indeks).
- * Wartości wyłącznie z karty. Bez stref kolorystycznych i oznaczeń zakresów. Segment tarczy jest dodatkowym celem dotyku.
+ * Suwak skokowy przepływu (makieta-monitor-tlen v1, p. 5): N równych zatrzasków (N z karty), ta sama skala dla każdego sposobu podania.
+ * Tor + kciuk + etykiety pod torem; dotknięcie lub przeciągnięcie przyciąga do najbliższego zatrzasku; role="slider" (aria-valuenow = indeks).
+ * Wartości wyłącznie z karty. Bez stref kolorystycznych i oznaczeń zakresów — UI niczego nie ocenia.
  */
-function flowDial({ vals, unit, onPick }) {
-  const N = vals.length, step = 360 / N;
-  const pol = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [100 + r * Math.cos(a), 100 + r * Math.sin(a)]; };
-  const svg = svgEl("svg", { viewBox: "0 0 200 200", class: "ix-dial-svg", focusable: "false", "aria-hidden": "true" });
-  svgEl("circle", { cx: 100, cy: 100, r: 96, class: "ix-dial-disc" }, svg);
-  const wedges = [];
-  vals.forEach((v, i) => {
-    const a0 = i * step - step / 2, a1 = i * step + step / 2;
-    const [x0, y0] = pol(a0, 96), [x1, y1] = pol(a1, 96), [x2, y2] = pol(a1, 52), [x3, y3] = pol(a0, 52);
-    const w = svgEl("path", { d: `M${x0} ${y0} A96 96 0 0 1 ${x1} ${y1} L${x2} ${y2} A52 52 0 0 0 ${x3} ${y3} Z`, class: `ix-dial-seg${i === 0 ? " zero" : ""}`, "data-testid": `flow-${v}`, "data-value": String(v) }, svg);
-    w.addEventListener("click", () => onPick(v));
-    wedges.push(w);
-    const [tx, ty] = pol(i * step, 74);
-    const t = svgEl("text", { x: tx, y: ty + 5, "text-anchor": "middle", class: "ix-dial-num" }, svg); t.textContent = String(v);
-  });
-  for (let i = 0; i < N; i++) { const a = i * step - step / 2; const [x0, y0] = pol(a, 96), [x1, y1] = pol(a, 52); svgEl("path", { d: `M${x0} ${y0} L${x1} ${y1}`, class: "ix-dial-tick" }, svg); }
-  const knob = svgEl("g", { class: "ix-dial-knob" }, svg);
-  svgEl("circle", { cx: 100, cy: 100, r: 44, class: "ix-dial-knob-body" }, knob);
-  svgEl("circle", { cx: 100, cy: 66, r: 5.5, class: "ix-dial-dot" }, knob);
-  const u = svgEl("text", { x: 100, y: 105, "text-anchor": "middle", class: "ix-dial-unit", transform: "rotate(0)" }, svg); u.textContent = "O₂";
-  const knobBase = { cls: knob };
-  const value = h("p", { class: "ix-flow-val", "aria-live": "polite", "data-testid": "flow-value" });
-  const bar = (sign, label, testid, dir) => h("button", { class: "ix-dial-btn", type: "button", "aria-label": label, "data-testid": testid, onclick: () => cur != null && vals[cur + dir] != null && onPick(vals[cur + dir]) }, sign);
-  let cur = null;
-  const minus = bar("−", "Zmniejsz przepływ", "flow-minus", -1), plus = bar("+", "Zwiększ przepływ", "flow-plus", 1);
-  const dial = h("div", { class: "ix-dial-wrap", role: "slider", tabindex: "0", "data-testid": "flow-dial", "aria-label": `Przepływ tlenu, ${unit}`, "aria-valuemin": "0", "aria-valuemax": String(N - 1), "aria-valuenow": "0", "aria-valuetext": "nie ustawiono", "aria-disabled": "true" }, svg);
-  dial.addEventListener("keydown", (e) => {
+function flowSlider({ vals, unit, onPick }) {
+  const N = vals.length;
+  let cur = null, enabled = false, dragging = false;
+  const pos = (i) => "calc(14px + (100% - 28px) * " + (N > 1 ? i / (N - 1) : 0) + ")";
+  const stops = vals.map((v, i) => h("span", { class: "ox-stop", "aria-hidden": "true", "data-testid": "flow-" + v, "data-value": String(v), style: { left: pos(i) } }, h("span", { class: "ox-dot" }), h("span", { class: "ox-lab" }, String(v))));
+  const fill = h("span", { class: "ox-fill", "aria-hidden": "true" });
+  const thumb = h("span", { class: "ox-thumb", "aria-hidden": "true" });
+  const track = h("span", { class: "ox-track", "aria-hidden": "true" });
+  const slider = h("div", { class: "ox-slider", role: "slider", tabindex: "0", "data-testid": "flow-dial", "aria-label": "Przepływ tlenu, " + unit, "aria-valuemin": "0", "aria-valuemax": String(N - 1), "aria-valuenow": "0", "aria-valuetext": "nie ustawiono", "aria-disabled": "true" }, track, fill, stops, thumb);
+  const idxAt = (clientX) => { const r = slider.getBoundingClientRect(); const x = Math.min(Math.max(clientX - r.left - 14, 0), r.width - 28); return Math.round((x / (r.width - 28)) * (N - 1)); };
+  const pick = (e) => { const i = idxAt(e.clientX); if (i !== cur) onPick(vals[i]); };
+  slider.addEventListener("pointerdown", (e) => { if (!enabled) return; dragging = true; slider.setPointerCapture?.(e.pointerId); pick(e); });
+  slider.addEventListener("pointermove", (e) => { if (dragging) pick(e); });
+  const end = () => { dragging = false; };
+  slider.addEventListener("pointerup", end); slider.addEventListener("pointercancel", end);
+  slider.addEventListener("keydown", (e) => {
     const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
     const jump = e.key === "Home" ? 0 : e.key === "End" ? N - 1 : null;
-    if (cur == null || (d == null && jump == null)) return;
+    if (!enabled || cur == null || (d == null && jump == null)) return;
     e.preventDefault();
     const nx = jump != null ? jump : cur + d;
     if (vals[nx] != null) onPick(vals[nx]);
   });
-  const el = h("div", { class: "ix-dial", "data-testid": "flow-control" }, value, h("div", { class: "ix-dial-row" }, minus, dial, plus));
-  function set(flow, enabled) {
+  const num = h("span", { class: "ox-num" }), un = h("span", { class: "ox-unit" }, unit);
+  const value = h("p", { class: "ix-flow-val ox-readout", "aria-live": "polite", "data-testid": "flow-value" }, num, " ", un);
+  const mkBtn = (sign, label, testid, dir) => h("button", { class: "ox-step", type: "button", "aria-label": label, "data-testid": testid, onclick: () => cur != null && vals[cur + dir] != null && onPick(vals[cur + dir]) }, sign);
+  const minus = mkBtn("−", "Zmniejsz przepływ", "flow-minus", -1), plus = mkBtn("+", "Zwiększ przepływ", "flow-plus", 1);
+  function set(flow, on) {
+    enabled = on;
     cur = flow == null ? null : vals.indexOf(Number(flow));
     if (cur < 0) cur = null;
-    const on = enabled && cur != null;
-    dial.setAttribute("aria-disabled", enabled ? "false" : "true");
-    dial.tabIndex = enabled ? 0 : -1;
-    dial.dataset.disabled = enabled ? "0" : "1";
-    knobBase.cls.style.transform = `rotate(${(cur ?? 0) * step}deg)`;
-    dial.setAttribute("aria-valuenow", String(cur ?? 0));
-    dial.setAttribute("aria-valuetext", cur == null ? "nie ustawiono" : litersText(vals[cur]));
-    wedges.forEach((w, i) => w.setAttribute("aria-hidden", "true"));
-    minus.disabled = !on || cur <= 0; plus.disabled = !on || cur >= N - 1;
-    value.textContent = cur == null ? (enabled ? "—" : "Najpierw wybierz sposób podania") : `${String(vals[cur]).replace(".", ",")} ${unit}`;
+    const i = cur ?? 0, pct = N > 1 ? i / (N - 1) : 0;
+    slider.setAttribute("aria-disabled", on ? "false" : "true");
+    slider.tabIndex = on ? 0 : -1;
+    slider.dataset.disabled = on ? "0" : "1";
+    slider.setAttribute("aria-valuenow", String(i));
+    slider.setAttribute("aria-valuetext", cur == null ? "nie ustawiono" : litersText(vals[cur]));
+    thumb.style.left = pos(i); fill.style.width = "calc((100% - 28px) * " + pct + ")";
+    stops.forEach((s, k) => { s.dataset.on = k <= i && cur != null ? "1" : "0"; s.dataset.sel = k === cur ? "1" : "0"; });
+    minus.disabled = !on || cur == null || cur <= 0; plus.disabled = !on || cur == null || cur >= N - 1;
+    num.textContent = String(vals[i]).replace(".", ",");
     value.dataset.flow = cur == null ? "" : String(vals[cur]);
+    value.dataset.disabled = on ? "0" : "1";
   }
-  return { el, set };
+  return { slider, value, minus, plus, set };
 }
-/** Karty sposobów podania (rysunek + nazwa), radiogroup 3×1; rysunki z pliku (scenarios/grafika/tlen/manifest.json), bez nich — sam napis. */
-function deviceCards({ items, onPick }) {
-  const btns = items.map((it, i) => {
-    const art = deviceSvg(it.id);
-    const b = h("button", { class: "dv-card", type: "button", role: "radio", "aria-checked": "false", tabindex: i === 0 ? "0" : "-1", "data-testid": `dev-${it.id}`, "data-value": it.id, onclick: () => onPick(it.id) },
-      h("span", { class: "dv-art", "aria-hidden": "true" }, art),
-      h("span", { class: "dv-label" }, it.label),
-      h("span", { class: "dv-check", "aria-hidden": "true" }, icon("check")));
-    return b;
-  });
-  const g = h("div", { class: "dv-cards", role: "radiogroup", "aria-label": "Sposób podania tlenu" }, btns);
-  g.addEventListener("keydown", (e) => {
+/** Panel tlenu: niemodalny bottom sheet (monitor zostaje widoczny), chipy sposobów podania, butla z reduktorem, suwak skokowy, „Podaj tlen” (56 dp). */
+function renderOxygen(node, snap, api) {
+  const unit = unitOf(node);
+  const devList = node.devices.map((d) => ({ id: d.id, label: d.label.replace(/\s*\([^)]*\)\s*$/, "") }));
+  const ordered = node.deviceOrder?.mode === "randomPerAttempt" ? seededOrder(devList, "dev:" + (snap.startedAt ?? "")) : devList; // losowana raz na podejście (stała w jego trakcie)
+  // Wybór sposobu podania ustawia suwak na pozycji startowej (0, a gdyby karta jej nie miała — pierwsza wartość).
+  const startOf = (dev) => { const v = flowValues(node, dev); return v.includes(0) ? 0 : v[0]; };
+  const onDev = (id) => api.act((e) => { e.setDevice(id); const w = e.getSnapshot().interactive?.work; if (w?.flow == null) e.setFlow(startOf(node.devices.find((d) => d.id === id))); });
+  const chips = ordered.map((it, i) => h("button", { class: "ox-chip", type: "button", role: "radio", "aria-checked": "false", tabindex: i === 0 ? "0" : "-1", "data-testid": "dev-" + it.id, "data-value": it.id, onclick: () => onDev(it.id) },
+    h("span", { class: "ox-chip-t" }, it.label), h("span", { class: "ox-chip-ok", "aria-hidden": "true" }, icon("check"))));
+  const chipGroup = h("div", { class: "ox-chips dv-cards", role: "radiogroup", "aria-label": "Sposób podania tlenu" }, chips);
+  chipGroup.addEventListener("keydown", (e) => {
     const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
     if (!(e.key in keys)) return;
     e.preventDefault();
-    const cur = btns.findIndex((b) => b === document.activeElement);
-    const nx = btns[(Math.max(0, cur) + keys[e.key] + btns.length) % btns.length];
+    const c = chips.findIndex((b) => b === document.activeElement);
+    const nx = chips[(Math.max(0, c) + keys[e.key] + chips.length) % chips.length];
     nx.focus(); nx.click();
   });
-  const set = (id) => btns.forEach((b, i) => { const on = b.dataset.value === String(id); b.setAttribute("aria-checked", on ? "true" : "false"); b.tabIndex = on || (id == null && i === 0) ? 0 : -1; });
-  return { el: g, set };
-}
-function renderOxygen(node, snap, api) {
-  const unit = unitOf(node);
-  const devList = node.devices.map((d) => ({ id: d.id, label: d.label }));
-  const ordered = node.deviceOrder?.mode === "randomPerAttempt" ? seededOrder(devList, `dev:${snap.startedAt ?? ""}`) : devList; // losowana raz na podejście (stała w jego trakcie)
-  // Wybór sposobu podania ustawia pokrętło na pozycji startowej (0, a gdyby karta jej nie miała — pierwsza wartość).
-  const startOf = (dev) => { const v = flowValues(node, dev); return v.includes(0) ? 0 : v[0]; };
-  const devices = deviceCards({ items: ordered, onPick: (id) => api.act((e) => { e.setDevice(id); const w = e.getSnapshot().interactive?.work; if (w?.flow == null) e.setFlow(startOf(node.devices.find((d) => d.id === id))); }) });
-  const flowBox = h("div", {});
+  const hint = h("p", { class: "ox-hint", "data-testid": "ox-hint" }, "Najpierw wybierz sposób podania");
   const neb = h("p", { class: "xs muted", hidden: true, "data-testid": "neb-note" }, "Lek wybierzesz w kroku 3.");
-  const confirm = finishBtn(node.confirm?.label || "Zatwierdź ustawienie", () => api.finish(), "confirm-oxygen");
-  let dial = null, flowFor = undefined;
-  // Butla z reduktorem (rysunek z pliku, viewBox 260×440): pokazana po wyborze sposobu podania, pokrętło na rysunku odzwierciedla ustawienie.
+  const flowBox = h("div", { class: "ox-flowbox" });
+  const sliderBox = h("div", { class: "ox-sliderbox" });
   const butla = butlaSvg();
-  const butlaHead = h("p", { class: "ix-butla-h", id: "butla-h" }, "Ustaw przepływ");
-  const butlaSub = h("p", { class: "xs muted ix-butla-sub", "data-testid": "butla-sub" });
-  const butlaBox = butla ? h("figure", { class: "ix-butla", hidden: true, "aria-labelledby": "butla-h", "data-testid": "butla" }, butlaHead, butlaSub, h("div", { class: "ix-butla-art", "aria-hidden": "true" }, butla.svg)) : null;
-  const el = h("div", { class: "ix", "data-ix": "oxygenTherapy" },
-    questionBlock(node),
-    devices.el,
-    node.confirm?.readjust ? h("p", { class: "xs muted" }, "Ustawienie możesz zmieniać do zatwierdzenia.") : null,
-    butlaBox,
-    stickyFoot(h("div", { class: "ix-flow", role: "group", "aria-label": `Przepływ na reduktorze (${unit})` }, flowBox, neb), confirm));
+  const butlaBox = butla ? h("figure", { class: "ix-butla ox-butla", "data-testid": "butla" }, h("p", { class: "sr-only", id: "butla-h" }, "Butla z reduktorem"), h("p", { class: "sr-only", "data-testid": "butla-sub" }), h("div", { class: "ix-butla-art", "aria-hidden": "true" }, butla.svg)) : null;
+  const butlaSub = butlaBox?.querySelector("[data-testid=butla-sub]");
+  const confirm = h("button", { class: "btn btn-filled ox-confirm", type: "button", "data-testid": "confirm-oxygen", onclick: () => {
+    const lab = devList.find((d) => d.id === lastDev)?.label || "", fl = lastFlow;
+    if (api.finish() !== false) dispensedToast(lab, fl, unit);
+  } }, "Podaj tlen");
+  const mini = h("button", { class: "ox-mini", type: "button", "data-testid": "ox-mini", "aria-label": "Tlenoterapia, rozwiń panel (zwija monitor)", onclick: () => document.dispatchEvent(new CustomEvent("zrm:monitor-request", { detail: { expanded: false } })) }, "Tlenoterapia");
+  const full = h("div", { class: "ox-full" },
+    h("h2", { class: "ox-title", id: "ox-title" }, "Tlenoterapia"),
+    h("p", { class: "ox-sub" }, "Wybierz sposób podania i ustaw przepływ."),
+    chipGroup, hint,
+    h("div", { role: "group", "aria-label": "Przepływ na reduktorze (" + unit + ")", "data-testid": "flow-control" }, h("div", { class: "ox-row" }, butlaBox, flowBox), sliderBox), neb);
+  const panel = h("section", { class: "ox-sheet", "aria-labelledby": "ox-title", "data-testid": "oxygen-panel", "data-state": "idle" }, h("span", { class: "ox-grab", "aria-hidden": "true" }), mini, full, confirm);
+  const spacer = h("div", { class: "ox-spacer", "aria-hidden": "true" });
+  const el = h("div", { class: "ix", "data-ix": "oxygenTherapy" }, questionBlock(node), node.confirm?.readjust ? h("p", { class: "xs muted" }, "Ustawienie możesz zmieniać do zatwierdzenia.") : null, spacer, panel);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { spacer.style.height = panel.offsetHeight + 12 + "px"; }).observe(panel);
+  let slider = null, flowFor, lastDev = null, lastFlow = null;
+  // monitor rozwinięty → panel zwija się do jednego wiersza („Tlenoterapia · X l/min” + „Podaj tlen”)
+  const setCollapsed = (on) => { panel.dataset.collapsed = on ? "1" : "0"; mini.hidden = !on; full.hidden = on; };
+  const sync = () => setCollapsed(Boolean(document.querySelector("[data-testid=monitor-full]")));
+  const onState = (e) => { if (!el.isConnected) { document.removeEventListener("zrm:monitor-state", onState); return; } setCollapsed(Boolean(e.detail?.expanded)); };
+  document.addEventListener("zrm:monitor-state", onState);
+  requestAnimationFrame(sync);
+  setCollapsed(false);
   function refresh(s) {
     const w = s.interactive?.work || {};
-    devices.set(w.device);
+    chips.forEach((b, i) => { const on = b.dataset.value === String(w.device); b.setAttribute("aria-checked", on ? "true" : "false"); b.tabIndex = on || (w.device == null && i === 0) ? 0 : -1; });
     const dev = node.devices.find((d) => d.id === w.device) || null;
-    if (flowFor !== (dev?.id ?? null) || !dial) {
+    lastDev = dev?.id ?? null; lastFlow = w.flow;
+    if (flowFor !== (dev?.id ?? null) || !slider) {
       flowFor = dev?.id ?? null;
-      const vals = flowValues(node, dev); // wartości pokrętła — wyłącznie z pliku scenariusza
-      dial = flowDial({ vals, unit, onPick: (v) => api.act((e) => e.setFlow(v)) });
-      flowBox.replaceChildren(dial.el);
+      const vals = flowValues(node, dev); // wartości suwaka — wyłącznie z pliku scenariusza
+      slider = flowSlider({ vals, unit, onPick: (v) => api.act((e) => e.setFlow(v)) });
+      flowBox.replaceChildren(slider.value, h("div", { class: "ox-stepbtns" }, slider.minus, slider.plus));
+      sliderBox.replaceChildren(slider.slider);
     }
-    dial.set(w.flow, Boolean(w.device));
+    slider.set(w.flow, Boolean(w.device));
     if (butla) {
       const vals = flowValues(node, dev);
-      butlaBox.hidden = !dev;
-      butlaSub.textContent = dev ? `${dev.label}. Pokrętło ma ${vals.length} pozycji.` : "";
+      butlaSub.textContent = dev ? dev.label + ". Pokrętło ma " + vals.length + " pozycji." : "";
       const ix = w.flow == null ? 0 : Math.max(0, vals.indexOf(Number(w.flow)));
       butla.set(ix, w.flow == null ? 0 : w.flow, vals.length);
+      butlaBox.style.setProperty("--to-przeplyw-index", String(ix));
     }
-    neb.hidden = !(dev && /nebuliz/i.test(`${dev.id} ${dev.label}`));
+    hint.hidden = Boolean(dev);
+    panel.dataset.state = dev ? "ready" : "idle";
+    mini.textContent = "Tlenoterapia" + (dev && w.flow != null ? " · " + String(w.flow).replace(".", ",") + " " + unit : "");
+    neb.hidden = !(dev && /nebuliz/i.test(dev.id + " " + dev.label));
     confirm.disabled = !w.device || w.flow == null;
   }
   refresh(snap);
   return { el, refresh };
+}
+/** „Podano tlen”: krótki komunikat po zatwierdzeniu (panel zamyka się od razu, krok przechodzi dalej zgodnie z kartą). */
+function dispensedToast(label, flow, unit) {
+  const t = h("div", { class: "ox-toast", role: "status", "data-testid": "oxygen-given" }, h("span", { class: "ox-toast-ic", "aria-hidden": "true" }, icon("check")), h("div", {}, h("b", {}, "Podano tlen"), h("p", { class: "xs" }, [label, flow != null ? String(flow).replace(".", ",") + " " + unit : ""].filter(Boolean).join(" · "))));
+  document.body.append(t);
+  setTimeout(() => t.remove(), 1600);
 }
 
 /* ---------------- drugSelection ---------------- */

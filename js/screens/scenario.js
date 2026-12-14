@@ -5,6 +5,8 @@ import { isPlayable, isExtended, hasHiddenMonitor } from "../interactive.js";
 import { countDecisionSteps } from "../scoring.js";
 import { renderStep, interactiveDebrief, studentText, splitQuestion } from "./steps.js";
 import { monitorView, createMonitorTracker } from "./monitor.js";
+/** Rola gracza z karty; placeholder w nawiasie kwadratowym („[… DO UZUPEŁNIENIA …]”) nie jest pokazywany uczniowi. */
+const roleOk = (sc) => typeof sc.playerRole === "string" && sc.playerRole.trim() !== "" && !sc.playerRole.trim().startsWith("[");
 import { loadGrafika } from "./ampularium.js";
 import { loadDesigner, setChestKey, selectDrawing } from "./anatomy-svg.js";
 import { verdict, ruleText } from "../scoring.js";
@@ -95,10 +97,10 @@ export async function briefingScreen(id, query) {
   const session = loadSession();
   const hasSession = session && session.scenarioId === sc.id;
   const el = subScreen("briefing", "", [
-    h("div", { class: "row" }, catChip(sc.category), sc.simplified ? h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-simplified" }, "wersja uproszczona") : null, h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-role" }, `Rola: ${sc.playerRole}`)),
+    h("div", { class: "row" }, catChip(sc.category), sc.simplified ? h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-simplified" }, "wersja uproszczona") : null, roleOk(sc) ? h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-role" }, `Rola: ${sc.playerRole}`) : null),
     devBanner(sc),
     h("h1", { class: "h1" }, sc.title),
-    sc.playerRole ? h("p", { class: "small", "data-testid": "brief-role" }, h("b", {}, "Twoja rola: "), sc.playerRole, sc.team ? ` · ${sc.team}` : "", sc.playerRoleProposal ? " (propozycja roli, do zatwierdzenia)" : "") : null,
+    roleOk(sc) ? h("p", { class: "small", "data-testid": "brief-role" }, h("b", {}, "Twoja rola: "), sc.playerRole, sc.team ? ` · ${sc.team}` : "", sc.playerRoleProposal ? " (propozycja roli, do zatwierdzenia)" : "") : null,
     h("p", { class: "small muted", "data-testid": "brief-limits" }, `${sc.level} · ok. ${sc.estimatedMinutes} min · ${limitText(sc, daily)}${daily ? " · tryb: jedna decyzja dziennie" : ""}`),
     reviewBanner(sc) || (sc.status === "testowy" ? h("div", { class: "warn-box" }, icon("warn"), h("span", {}, sc.banner || "Scenariusz-makieta")) : null),
     simplifiedBlock(sc),
@@ -226,7 +228,7 @@ export async function playScreen(id, query) {
     });
     const nodeMarks = markChips(node);
     body.replaceChildren(
-      h("div", { class: "role-row" }, catChip(sc.category), h("span", { class: "grow" }, sc.playerRole[0].toUpperCase() + sc.playerRole.slice(1)),
+      h("div", { class: "role-row" }, catChip(sc.category), h("span", { class: "grow" }, roleOk(sc) ? sc.playerRole[0].toUpperCase() + sc.playerRole.slice(1) : ""),
         h("button", { class: "icon-btn", "aria-label": "Telefon do lekarza (SBAR)", onclick: sbarSheet, "data-testid": "sbar" }, icon("phone")),
         h("button", { class: "icon-btn", "aria-label": "ⓘ Źródło dźwięku", onclick: soundSourceSheet }, icon("volume"))),
       h("section", { class: "monitor", "aria-label": "Monitor" },
@@ -265,7 +267,7 @@ export async function playScreen(id, query) {
     }
     stepView = renderStep(node, snap, {
       act: (fn) => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return; fn(engine); persist(); const s2 = engine.getSnapshot(); if (s2.nodeId !== renderedNode || s2.finished) return update(); stepView?.refresh(s2); monView?.refresh(s2.params, s2); },
-      finish: () => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return; engine.finishStep(); lastHistLen = engine.getSnapshot().history.length; persist(); afterStep(); },
+      finish: () => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return false; if (s.node?.type === "oxygenTherapy") monTracker.tweenUntil = monTracker.activeMs + 45000; engine.finishStep(); lastHistLen = engine.getSnapshot().history.length; persist(); afterStep(); return true; },
     }, sc);
     body.replaceChildren(...head.filter(Boolean), stepView.el);
     body.classList.add("ix-body");

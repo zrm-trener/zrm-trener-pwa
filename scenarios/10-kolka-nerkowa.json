@@ -187,7 +187,8 @@
             "value": "9",
             "trend": "none"
           }
-        }
+        },
+        "onlyVariant": "B"
       },
       {
         "id": 3,
@@ -221,7 +222,9 @@
             "value": "—",
             "trend": "none"
           }
-        }
+        },
+        "node": "nzk-1",
+        "onlyVariant": "B"
       }
     ],
     "transitions": {
@@ -237,7 +240,11 @@
       "P10-2"
     ],
     "afterArrest": "Po NZK scenariusz idzie do końca (ścieżka ALS: nzk-1…nzk-3, oceniana osobno) i pozostaje niezaliczony.",
-    "decisionBy": "Paweł Janowicz (2026-12-06, 02:53–02:56): gałąź anafilaksji po metamizolu zatwierdzona (zostaje); stopnie błędów w niej (P10-10, P10-25) pozostają otwarte. Pozostałe pogorszenia – propozycje (P10-26)."
+    "decisionBy": "Paweł Janowicz (2026-12-06, 02:53–02:56): gałąź anafilaksji po metamizolu zatwierdzona (zostaje); stopnie błędów w niej (P10-10, P10-25) pozostają otwarte. Pozostałe pogorszenia – propozycje (P10-26).",
+    "maxStageByVariant": {
+      "A": 1,
+      "B": 3
+    }
   },
   "courseVariants": {
     "A": "bez metamizolu: leczenie bólu → krok-2r → krok-3 (transport albo dom)",

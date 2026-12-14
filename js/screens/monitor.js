@@ -33,10 +33,10 @@ const PPS = 50; // dp/s — własny wybór, nie prędkość sprzętowa
 const GAP = 10; // „łuk kasujący” przy kursorze
 const reduceMotion = () => document.documentElement.dataset.motion === "reduce" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-function curveStrip({ kind, w, hgt, label, right }) {
+function curveStrip({ kind, w, hgt, label, right, top = 16 }) {
   const [mn, mx] = range(FN[kind]);
-  const top = 16, pad = 3, sc = (hgt - top - pad) / (mx - mn);
-  const svg = svgEl("svg", { width: String(w), height: String(hgt), viewBox: `0 0 ${w} ${hgt}`, class: "mon-wave", "aria-hidden": "true", focusable: "false" });
+  const pad = 3, sc = (hgt - top - pad) / (mx - mn);
+  const svg = svgEl("svg", { width: String(w), height: String(hgt), viewBox: `0 0 ${w} ${hgt}`, preserveAspectRatio: "none", class: "mon-wave", "aria-hidden": "true", focusable: "false" });
   const path = svgEl("path", { class: "mon-wave-line", fill: "none", "stroke-width": "2", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
   const lab = h("span", { class: "mon-strip-l" }, label);
   const rt = h("span", { class: "mon-strip-r" }, right || "");
@@ -64,7 +64,7 @@ function curveStrip({ kind, w, hgt, label, right }) {
 /* ---------- ślad czasu i poprzednich wartości (między krokami) ---------- */
 /** Tracker żyje przez całe podejście (tworzony w ekranie scenariusza): „było N” i „pomiar m:ss temu” przetrwają zmianę kroku. */
 export function createMonitorTracker() {
-  const t = { activeMs: 0, last: null, p: {}, started: false };
+  const t = { activeMs: 0, last: null, p: {}, started: false, expanded: false, tw: null, tweenUntil: 0, view: null };
   t.tick = (snap) => { const now = performance.now(); if (t.last != null && !snap?.paused) t.activeMs += Math.min(3000, now - t.last); t.last = now; };
   return t;
 }
@@ -91,124 +91,225 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
   const bar = mk(), full = mk();
   const live = h("div", { class: "sr-only", role: "status", "aria-live": "polite", "data-testid": "monitor-live" });
   const summary = h("span", { class: "sr-only", id: "mon-summary" });
+  const now = () => performance.now();
+  const pulseMs = () => (reduceMotion() ? 3000 : 1600); // impuls zmiany ~1,6 s (spec. Projektanta); przy ograniczonym ruchu statycznie 3 s
+  const arrow18 = (dir) => { const s = svgEl("svg", { viewBox: "0 0 24 24", width: "18", height: "18", "aria-hidden": "true", focusable: "false", class: "mon-arrow" }); svgEl("path", { d: ARROW[dir], fill: "none", stroke: "currentColor", "stroke-width": "3", "stroke-linecap": "round", "stroke-linejoin": "round" }, s); return s; };
+  const chev = (up) => { const s = svgEl("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true", focusable: "false" }); svgEl("path", { d: up ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6", fill: "none", stroke: "currentColor", "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round" }, s); return s; };
 
-  /** Komórka: etykieta + (opcjonalnie) wartość z trendem. variant: "bar" (46 dp) albo "full" (52 dp). */
+  /** Komórka: etykieta + wartość z trendem + miejsce na strzałkę impulsu zmiany. variant: "bar" (zwinięty) albo "full" (rozwinięty). */
   function makeCell(role, variant, store) {
     const v = h("span", { class: "mon-v" });
     const mapEl = h("span", { class: "mon-map" });
     const tr = h("span", { class: "mon-tr" });
     const ago = h("span", { class: "mon-ago" });
     const stale = h("span", { class: "mon-stale" });
+    const imp = h("span", { class: "mon-imp", "aria-hidden": "true" });
     const label = h("span", { class: "mon-l" }, h("b", {}, role.short), " ", h("span", { class: "mon-u" }, [variant === "full" ? role.aid : "", role.unit].filter(Boolean).join(" ")));
     const top = h("div", { class: "mon-top" }, label, role.bp ? ago : stale);
     const valRow = h("div", { class: "mon-val" }, v, mapEl, tr);
-    const cell = h("div", { class: `mon-cell mon-c-${variant}${role.bp ? " mon-bp" : ""}`, "data-acc": role.acc, "data-testid": variant === "bar" ? `mon-${role.id}` : `monfull-${role.id}`, "data-measured": "0" }, top, valRow);
-    store.cells.set(role.id, { role, cell, v, mapEl, tr, ago, stale });
+    const cell = h("div", { class: "mon-cell mon-c-" + variant + (role.bp ? " mon-bp" : ""), "data-acc": role.acc, "data-testid": variant === "bar" ? "mon-" + role.id : "monfull-" + role.id, "data-measured": "0" }, top, valRow, imp);
+    store.cells.set(role.id, { role, cell, v, mapEl, tr, ago, stale, imp });
     return cell;
   }
 
-  /* --- pasek zwarty --- */
+  /* --- pasek zwinięty (~154 dp): etykieta, HR · SpO₂ · EtCO₂, RR · NIBP, cienki pasek EKG II, uchwyt --- */
+  const barEcg = curveStrip({ kind: "ecg", w: 340, hgt: 22, label: "EKG II", top: 2 });
+  barEcg.el.classList.add("mon-barecg");
   const rows = [roles.filter((r) => r.row === 1), roles.filter((r) => r.row === 2)];
   const grid = h("div", { class: "mon-grid" }, rows.flat().map((r) => makeCell(r, "bar", bar)));
   const expandBtn = h("button", { class: "mon-bar", type: "button", "aria-expanded": "false", "aria-controls": "mon-dialog", "aria-describedby": "mon-summary", "data-testid": "monitor-open",
-    "aria-label": "Monitor parametrów, symulacja, wartości fikcyjne. Dotknij, aby rozwinąć pełny monitor.", onclick: () => open() },
-    h("span", { class: "mon-head" }, h("span", { class: "mon-sim" }, T.MON_SIM), h("span", { class: "mon-more" }, "Pełny monitor", chev())),
-    grid);
-  function chev() { const s = svgEl("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true", focusable: "false" }); svgEl("path", { d: "M6 9l6 6 6-6", fill: "none", stroke: "currentColor", "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round" }, s); return s; }
+    "aria-label": "Monitor parametrów, symulacja, wartości fikcyjne. Dotknij, aby rozwinąć pełny monitor.", onclick: () => { if (!justDragged) open(true); } },
+    h("span", { class: "mon-head" }, h("span", { class: "mon-sim" }, T.MON_SIM), h("span", { class: "mon-more" }, "Pełny monitor", chev(false))),
+    grid, barEcg.el, h("span", { class: "mon-grip", "aria-hidden": "true" }));
   const info = h("p", { class: "mon-info", "data-testid": "monitor-info" }, T.MON_SHORT);
   const el = h("div", { class: "ix-sticky", "data-testid": "monitor-sticky" }, expandBtn, info, live, summary);
 
-  /* --- pełny monitor (nakładka) --- */
-  let dlg = null, backdrop = null, raf = 0, t0 = 0, opener = null;
+  /* przeciągnięcie: w dół > 48 dp rozwija, w górę zwija (alternatywa dla przeciągania: dotknięcie i przycisk „Zwiń monitor”) */
+  let dragFrom = null, justDragged = false;
+  function attachDrag(node, dir) {
+    node.addEventListener("pointerdown", (e) => {
+      dragFrom = e.clientY;
+      const end = (ev) => {
+        document.removeEventListener("pointerup", end); document.removeEventListener("pointercancel", end);
+        if (dragFrom == null) return;
+        const dy = ev.type === "pointerup" ? ev.clientY - dragFrom : 0; dragFrom = null;
+        if (dir > 0 ? dy > 48 : dy < -48) { justDragged = true; setTimeout(() => { justDragged = false; }, 400); if (dir > 0) open(true); else closeDlg(); }
+      };
+      document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+    });
+  }
+  attachDrag(expandBtn, 1);
+
+  /* --- pasek rozwinięty (~48% ekranu), w układzie strony, bez przyciemnienia --- */
+  let dlg = null, opener = null;
   const strips = {};
-  function open() {
+  function open(user) {
     if (dlg) return;
     opener = document.activeElement;
     full.cells.clear();
     const R = (id) => roles.find((r) => r.id === id);
     const cellFor = (id) => (R(id) ? makeCell(R(id), "full", full) : null);
-    const mkStrip = (kind, hgt, label) => { const s = curveStrip({ kind, w: 162, hgt, label }); strips[kind] = s; return s; };
-    const sEcg = mkStrip("ecg", 52, "EKG"), sPl = mkStrip("pleth", 52, "SpO₂"), sCa = mkStrip("capno", 68, "EtCO₂");
+    const winH = window.innerHeight || 800;
+    const k = Math.max(0.72, Math.min(1, (winH * 0.48 - 56) / 286));
+    const hh = (n, min) => Math.max(min, Math.round(n * k));
+    const hEcg = hh(64, 48), hPl = hh(60, 44), hCa = hh(80, 64);
+    const mkStrip = (kind, hgt, label) => { const s = curveStrip({ kind, w: 240, hgt, label, top: 16 }); strips[kind] = s; return s; };
+    const sEcg = mkStrip("ecg", hEcg, "EKG II"), sPl = mkStrip("pleth", hPl, "SpO₂"), sCa = mkStrip("capno", hCa, "EtCO₂");
+    const row = (cls, hgt, ...kids) => h("div", { class: "mon-frow " + cls, style: { height: hgt + "px" } }, ...kids);
     const body = h("div", { class: "mon-fullbody" },
-      h("div", { class: "mon-frow" }, sEcg.el, cellFor("tetno")),
-      h("div", { class: "mon-frow" }, sPl.el, cellFor("spo2")),
-      h("div", { class: "mon-frow mon-frow-3" }, sCa.el, h("div", { class: "mon-pair" }, cellFor("etco2"), cellFor("oddech"))),
+      row("", hEcg, sEcg.el, cellFor("tetno")),
+      row("", hPl, sPl.el, cellFor("spo2")),
+      row("mon-frow-3", hCa, sCa.el, h("div", { class: "mon-pair" }, cellFor("etco2"), cellFor("oddech"))),
       cellFor("rr"));
-    const close = h("button", { class: "btn mon-close", type: "button", "data-testid": "monitor-close", onclick: () => closeDlg() }, chev(), "Zwiń do paska");
-    dlg = h("div", { class: "mon-dialog", id: "mon-dialog", role: "dialog", "aria-modal": "true", "aria-label": "Pełny monitor, symulacja, wartości fikcyjne", "data-testid": "monitor-full" },
-      h("section", { class: "mon-device", role: "group", "aria-label": "Monitor parametrów, symulacja, wartości fikcyjne" }, h("div", { class: "mon-head" }, h("span", { class: "mon-sim" }, T.MON_SIM)), body),
-      h("p", { class: "mon-clause", "data-testid": "monitor-clause" }, T.MON_CLAUSE),
-      close);
-    backdrop = h("div", { class: "mon-backdrop", onclick: () => closeDlg() });
-    const host = document.querySelector(".play") || document.body;
-    host.append(backdrop, dlg);
+    const closeBtn = h("button", { class: "mon-close", type: "button", "data-testid": "monitor-close", onclick: () => closeDlg() }, chev(true), "Zwiń monitor");
+    const handle = h("div", { class: "mon-handlerow" }, h("span", { class: "mon-grip", "aria-hidden": "true" }), closeBtn);
+    attachDrag(handle, -1);
+    dlg = h("section", { class: "mon-full", id: "mon-dialog", role: "region", "aria-label": "Monitor parametrów, rozwinięty, symulacja, wartości fikcyjne", "data-testid": "monitor-full" },
+      h("div", { class: "mon-device" }, h("div", { class: "mon-head" }, h("span", { class: "mon-sim" }, T.MON_SIM), h("span", { class: "mon-more" }, chev(true))), body, handle),
+      h("p", { class: "mon-clause", "data-testid": "monitor-clause" }, T.MON_CLAUSE));
+    el.insertBefore(dlg, expandBtn);
+    expandBtn.hidden = true; info.hidden = true;
     expandBtn.setAttribute("aria-expanded", "true");
-    dlg.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeDlg(); } if (e.key === "Tab") { e.preventDefault(); close.focus(); } });
-    close.focus();
-    paint(lastParams, true);
-    t0 = performance.now();
-    const loop = () => { const s = (performance.now() - t0) / 1000; for (const k of Object.keys(strips)) strips[k].draw(s); raf = reduceMotion() ? 0 : requestAnimationFrame(loop); };
-    loop();
+    dlg.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeDlg(); } });
+    tracker.expanded = true;
+    document.dispatchEvent(new CustomEvent("zrm:monitor-state", { detail: { expanded: true } }));
+    if (user) closeBtn.focus();
+    paint(lastParams);
+    frame();
   }
-  function closeDlg() {
+  function closeDlg(silent) {
     if (!dlg) return;
-    cancelAnimationFrame(raf); raf = 0;
-    dlg.remove(); backdrop.remove(); dlg = backdrop = null;
+    dlg.remove(); dlg = null;
     for (const k of Object.keys(strips)) delete strips[k];
     full.cells.clear();
+    expandBtn.hidden = false; info.hidden = false;
     expandBtn.setAttribute("aria-expanded", "false");
-    (opener && document.contains(opener) ? opener : expandBtn).focus?.();
+    tracker.expanded = false;
+    document.dispatchEvent(new CustomEvent("zrm:monitor-state", { detail: { expanded: false } }));
+    if (!silent) (opener && document.contains(opener) && opener !== document.body ? opener : expandBtn).focus?.();
   }
+  const onReq = (e) => { if (e.detail?.expanded === false) closeDlg(); };
+  document.addEventListener("zrm:monitor-request", onReq);
+
+  /* --- pętla animacji krzywych (zawsze dla paska EKG II; w rozwiniętym także trzy krzywe) --- */
+  let raf = 0, alive = true;
+  const t0 = now();
+  function frame() {
+    if (!alive) return;
+    cancelAnimationFrame(raf);
+    const s = (now() - t0) / 1000;
+    barEcg.draw(s);
+    for (const k of Object.keys(strips)) strips[k].draw(s);
+    raf = reduceMotion() ? 0 : requestAnimationFrame(frame);
+  }
+
+  /* --- impuls zmiany: ramka + poświata + strzałka ↑/↓ przez ~1,6 s (kolor nie jest jedynym nośnikiem) --- */
+  const clearTimers = new Map();
+  function clearPulse(id) {
+    clearTimers.delete(id);
+    for (const store of [bar, full]) { const c = store.cells.get(id); if (c) { c.cell.removeAttribute("data-changed"); c.imp.replaceChildren(); } }
+  }
+  function schedClear(id, ms) { clearTimeout(clearTimers.get(id)); clearTimers.set(id, setTimeout(() => clearPulse(id), ms + 20)); }
 
   /* --- wypełnianie wartości --- */
   let lastParams = {};
-  const flashTimers = new Map();
-  function fillCell(c, x, tr, flash) {
+  function trendText(variant, x, tr) {
+    const word = x.trend === "up" ? "wzrost" : "spadek";
+    const hasPrev = tr?.prev != null && tr.prev !== x.value;
+    if (variant === "full") return word + (hasPrev ? " · było " + tr.prev : "");
+    return hasPrev ? "było " + tr.prev : word;
+  }
+  function fillCell(c, x, tr) {
+    const variant = c.cell.classList.contains("mon-c-full") ? "full" : "bar";
     const measured = x.measured !== false;
     const stale = measured && Boolean(x.stale);
     c.cell.dataset.measured = measured ? "1" : "0";
     c.cell.dataset.stale = stale ? "1" : "0";
-    if (!measured) { c.v.textContent = "– –"; c.mapEl.textContent = ""; c.tr.replaceChildren(); c.stale.textContent = ""; c.ago.textContent = ""; c.cell.removeAttribute("data-trend"); return; }
+    if (!measured) { c.v.textContent = "– –"; c.mapEl.textContent = ""; c.tr.replaceChildren(); c.stale.textContent = ""; c.ago.textContent = ""; c.cell.removeAttribute("data-trend"); c.cell.removeAttribute("data-changed"); c.imp.replaceChildren(); return; }
     c.v.textContent = c.role.bp ? String(x.value).replace(/\s+/g, "") : x.value;
     const mp = c.role.bp ? mapOf(x.value) : null;
-    c.mapEl.textContent = mp != null ? ` (${mp})` : "";
+    c.mapEl.textContent = mp != null ? " (" + mp + ")" : "";
     c.stale.textContent = stale ? "poprz. pomiar" : "";
-    if (c.role.bp) c.ago.textContent = tr?.measuredAt != null ? `pomiar ${mmss(tracker.activeMs - tr.measuredAt)} temu` : "";
+    if (c.role.bp) c.ago.textContent = tr?.measuredAt != null ? "pomiar " + mmss(tracker.activeMs - tr.measuredAt) + " temu" : "";
     const showTrend = !stale && x.trend && x.trend !== "none";
     c.cell.dataset.trend = showTrend ? x.trend : "";
     c.tr.replaceChildren();
-    if (showTrend) {
-      c.tr.append(arrowSvg(x.trend), h("span", {}, tr?.prev != null && tr.prev !== x.value ? `było ${tr.prev}` : x.trend === "up" ? "wzrost" : "spadek"));
-    }
-    if (flash) c.cell.dataset.changed = "1"; else if (!flash && c.cell.dataset.changed && !flashTimers.has(c.role.id)) c.cell.removeAttribute("data-changed");
+    if (showTrend) c.tr.append(arrowSvg(x.trend), h("span", {}, trendText(variant, x, tr)));
+    const flash = Boolean(tr && tr.flashUntil > now());
+    if (flash) { c.cell.dataset.changed = "1"; c.imp.replaceChildren(arrow18(tr.dir || "up")); }
+    else { c.cell.removeAttribute("data-changed"); c.imp.replaceChildren(); }
   }
-  function paint(params, onlyFull = false) {
-    for (const store of onlyFull ? [full] : [bar, full]) {
-      for (const [id, c] of store.cells) fillCell(c, params[id] || { value: "—", trend: "none", measured: false }, tracker.p[id], Boolean(tracker.p[id]?.flashUntil > tracker.activeMs));
+  /** Wartości wyświetlane: w trakcie stopniowej zmiany SpO₂ (1 pkt co ~0,7 s) pokazujemy wartość pośrednią i bez strzałki trendu. */
+  function effective(params) {
+    const tw = tracker.tw;
+    if (!tw || !params.spo2 || params.spo2.measured === false) return params;
+    return Object.assign({}, params, { spo2: Object.assign({}, params.spo2, { value: String(tw.cur), trend: "none" }) });
+  }
+  function paint(params) {
+    const eff = effective(params);
+    for (const store of [bar, full]) {
+      for (const [id, c] of store.cells) {
+        const tr = tracker.p[id];
+        fillCell(c, eff[id] || { value: "—", trend: "none", measured: false }, tr);
+        if (id === "spo2") { c.cell.dataset.tween = tracker.tw ? "1" : "0"; if (tracker.tw) c.cell.dataset.final = String(tracker.tw.to); else c.cell.removeAttribute("data-final"); }
+        if (tr && tr.flashUntil > now() && !clearTimers.has(id)) schedClear(id, tr.flashUntil - now());
+      }
     }
-    // krzywe: tylko gdy parametr jest zmierzony (inaczej linia kropkowana i „brak sygnału”)
-    const val = (id) => params[id]?.measured !== false && !params[id]?.stale ? num(params[id]?.value) : (params[id]?.measured !== false ? num(params[id]?.value) : NaN);
-    const meas = (id) => params[id] && params[id].measured !== false;
-    if (strips.ecg) { strips.ecg.set(val("tetno"), meas("tetno")); strips.ecg.lab.textContent = meas("tetno") ? "EKG" : "EKG · brak sygnału"; }
-    if (strips.pleth) { strips.pleth.set(val("tetno"), meas("spo2")); strips.pleth.lab.textContent = meas("spo2") ? `SpO₂${meas("tetno") ? ` · tętno ${params.tetno.value}` : ""}` : "SpO₂ · brak sygnału"; }
+    const val = (id) => (eff[id] && eff[id].measured !== false ? num(eff[id].value) : NaN);
+    const meas = (id) => eff[id] && eff[id].measured !== false;
+    barEcg.set(val("tetno"), meas("tetno"));
+    if (strips.ecg) { strips.ecg.set(val("tetno"), meas("tetno")); strips.ecg.lab.textContent = meas("tetno") ? "EKG II" : "EKG II · brak sygnału"; }
+    if (strips.pleth) { strips.pleth.set(val("tetno"), meas("spo2")); strips.pleth.lab.textContent = meas("spo2") ? "SpO₂" + (meas("tetno") ? " · tętno " + eff.tetno.value : "") : "SpO₂ · brak sygnału"; }
     if (strips.capno) { strips.capno.set(val("oddech"), meas("etco2")); strips.capno.lab.textContent = meas("etco2") ? "EtCO₂" : "EtCO₂ · brak sygnału"; }
+    if (reduceMotion()) frame();
+  }
+  function say(t) { live.textContent = t; }
+  function writeSummary() {
+    const eff = effective(lastParams);
+    summary.textContent = roles.map((r) => { const x = eff[r.id]; if (!x || x.measured === false) return r.speech + ": brak pomiaru"; const t = tracker.p[r.id]; return r.speech + " " + x.value + " " + r.speechUnit + (x.stale ? ", poprzedni pomiar" : x.trend === "up" ? ", wzrost" : x.trend === "down" ? ", spadek" : "") + (!x.stale && x.trend !== "none" && t?.prev != null && t.prev !== x.value ? ", było " + t.prev : ""); }).join(". ");
+  }
+
+  /* --- stopniowa zmiana SpO₂ po „Podaj tlen” (spec. Projektanta p. 6): 1 punkt co ~0,7 s, całość nie dłużej niż ~10 s --- */
+  function stopTween() { if (tracker.tw) { clearInterval(tracker.tw.iv); tracker.tw = null; } }
+  function startTween(from, to) {
+    const n = Math.abs(to - from), dt = Math.min(700, Math.round(10000 / n)), dir = to > from ? 1 : -1;
+    tracker.tweenUntil = 0;
+    const tw = { from, to, cur: from, iv: 0 };
+    tw.iv = setInterval(() => {
+      tw.cur += dir;
+      const done = tw.cur === to;
+      if (done) { clearInterval(tw.iv); tracker.tw = null; }
+      tracker.view?.repaint();
+      if (done) tracker.view?.say("Saturacja stabilizuje się, " + to + " procent");
+    }, dt);
+    tracker.tw = tw;
   }
 
   function refresh(params, snap = null) {
     tracker.tick(snap);
+    const sp = params.spo2;
+    if (sp && sp.measured !== false && !sp.stale) {
+      const to = num(sp.value), trs = tracker.p.spo2, was = trs && trs.value != null ? num(trs.value) : NaN;
+      if (tracker.tw && tracker.tw.to !== to) stopTween();
+      if (!tracker.tw && tracker.tweenUntil > tracker.activeMs && trs && trs.measured && !trs.stale && Number.isFinite(was) && Number.isFinite(to) && Math.abs(to - was) >= 2) startTween(was, to);
+    }
     const said = [];
     for (const r of roles) {
       const x = params[r.id] || { value: "—", trend: "none", measured: false };
       const measured = x.measured !== false;
-      const tr = (tracker.p[r.id] ||= { value: null, measured: false, stale: false, prev: null, measuredAt: null, flashUntil: 0 });
+      const tr = (tracker.p[r.id] ||= { value: null, measured: false, stale: false, prev: null, measuredAt: null, flashUntil: 0, dir: "up" });
       if (measured) {
         const changed = tr.value != null && tr.value !== x.value;
         const fresh = !x.stale && (!tr.measured || tr.stale);
         if (changed) tr.prev = tr.value;
         if (fresh) tr.measuredAt = tracker.activeMs;
         if (!x.stale && (changed || fresh) && tracker.started) {
-          tr.flashUntil = tracker.activeMs + (reduceMotion() ? 4000 : 3000);
-          said.push(`${r.speech} ${x.value} ${r.speechUnit}${x.trend === "up" ? ", wzrost" : x.trend === "down" ? ", spadek" : ""}`);
+          let dir = x.trend === "down" ? "down" : "up";
+          if (changed) { const a = r.bp ? bpParts(tr.value)?.sys : num(tr.value), b = r.bp ? bpParts(x.value)?.sys : num(x.value); if (Number.isFinite(a) && Number.isFinite(b) && a !== b) dir = b > a ? "up" : "down"; }
+          tr.dir = dir;
+          tr.flashUntil = now() + pulseMs();
+          schedClear(r.id, pulseMs());
+          if (!(r.id === "spo2" && tracker.tw)) said.push(r.speech + " " + x.value + " " + r.speechUnit + (x.trend === "up" ? ", wzrost" : x.trend === "down" ? ", spadek" : ""));
         }
         tr.value = x.value;
       }
@@ -216,10 +317,11 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
     }
     lastParams = params;
     paint(params);
-    summary.textContent = roles.map((r) => { const x = params[r.id]; if (!x || x.measured === false) return `${r.speech}: brak pomiaru`; const t = tracker.p[r.id]; return `${r.speech} ${x.value} ${r.speechUnit}${x.stale ? ", poprzedni pomiar" : x.trend === "up" ? ", wzrost" : x.trend === "down" ? ", spadek" : ""}${!x.stale && x.trend !== "none" && t?.prev != null && t.prev !== x.value ? `, było ${t.prev}` : ""}`; }).join(". ");
-    if (said.length) live.textContent = `Zmierzono. ${said.join(". ")}.`;
+    writeSummary();
+    if (said.length) live.textContent = "Zmierzono. " + said.join(". ") + ".";
     tracker.started = true;
   }
+  const repaint = () => { paint(lastParams); writeSummary(); };
 
   /* --- krótka informacja: pierwszy tekst, a gdy się nie mieści w jednej linii — zapasowy (uzgodniony z Prawnikiem) --- */
   function fitInfo() {
@@ -227,7 +329,7 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
     if (info.scrollWidth > info.clientWidth + 1) info.textContent = T.MON_SHORT_ALT;
   }
 
-  /* --- wysokość przyklejonego paska: padding przy fokusie (WCAG 2.4.11) i cień po przewinięciu --- */
+  /* --- wysokość przyklejonego monitora: padding przy fokusie (WCAG 2.4.11) i cień po przewinięciu --- */
   const root = document.documentElement;
   const onScroll = () => { el.dataset.scrolled = window.scrollY > 4 ? "1" : "0"; };
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -235,7 +337,7 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
   const measure = () => {
     const tb = document.querySelector(".timerbar");
     const total = (tb?.offsetHeight || 0) + el.offsetHeight + 8;
-    root.style.setProperty("--sticky-total", `${total}px`);
+    root.style.setProperty("--sticky-total", total + "px");
     fitInfo();
   };
   if (typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(measure); ro.observe(el); }
@@ -244,10 +346,20 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
   window.addEventListener("resize", onRs);
 
   function destroy() {
-    closeDlg();
+    alive = false;
+    cancelAnimationFrame(raf);
+    for (const t of clearTimers.values()) clearTimeout(t);
+    clearTimers.clear();
+    if (dlg) { dlg.remove(); dlg = null; }
+    document.removeEventListener("zrm:monitor-request", onReq);
+    if (tracker.view === api) tracker.view = null;
     ro?.disconnect();
     window.removeEventListener("scroll", onScroll);
     window.removeEventListener("resize", onRs);
   }
-  return { el, refresh, destroy, open, close: closeDlg };
+  const api = { el, refresh, destroy, open, close: closeDlg, repaint, say };
+  tracker.view = api;
+  frame();
+  if (tracker.expanded) open(false); // stan (zwinięty/rozwinięty) pamiętany na czas scenariusza; start zawsze zwinięty
+  return api;
 }
