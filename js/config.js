@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.8.2";
-export const APP_BUILD = "28";
+export const APP_VERSION = "0.8.3";
+export const APP_BUILD = "29";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -54,6 +54,14 @@ export const CONSENT_TEXT_VERSION = "2026-12-05-v2";
 
 /** „Co nowego” (O aplikacji) — najnowsza wersja na górze. */
 export const CHANGELOG = [
+  {
+    version: "0.8.3",
+    items: [
+      "Panel tlenu: cały panel (tytuł, sposoby podania, butla, suwak ze skalą, „Podaj tlen”) mieści się bez przewijania, a tytuł „Tlenoterapia” jest zawsze widoczny.",
+      "Monitor: w karcie z temperaturą etykieta „Temp.” nie nachodzi na wartość; w czasie zmiany wartości widać jedną strzałkę.",
+      "Treść kroku ma dolny odstęp, więc nie chowa się pod stopką.",
+    ],
+  },
   {
     version: "0.8.2",
     items: [

@@ -383,12 +383,12 @@ function renderOxygen(node, snap, api) {
     if (api.finish() !== false) dispensedToast(lab, fl, unit);
   } }, node.confirm?.label || "Podaj tlen");
   const mini = h("button", { class: "ox-mini", type: "button", "data-testid": "ox-mini", "aria-label": "Tlenoterapia, rozwiń panel", onclick: () => { if (monOpen) document.dispatchEvent(new CustomEvent("zrm:monitor-request", { detail: { expanded: false } })); else { userRow = false; render(); } } }, "Tlenoterapia");
+  const title = h("h2", { class: "ox-title", id: "ox-title" }, "Tlenoterapia");
   const full = h("div", { class: "ox-full" },
-    h("h2", { class: "ox-title", id: "ox-title" }, "Tlenoterapia"),
     h("p", { class: "ox-sub" }, "Wybierz sposób podania i ustaw przepływ."),
     chipGroup, hint,
     h("div", { role: "group", "aria-label": "Przepływ na reduktorze (" + unit + ")", "data-testid": "flow-control" }, h("div", { class: "ox-row" }, butlaBox, flowBox), sliderBox), neb);
-  const panel = h("section", { class: "ox-sheet", "aria-labelledby": "ox-title", "data-testid": "oxygen-panel", "data-state": "idle" }, h("span", { class: "ox-grab", "aria-hidden": "true" }), mini, full, confirm);
+  const panel = h("section", { class: "ox-sheet", "aria-labelledby": "ox-title", "data-testid": "oxygen-panel", "data-state": "idle" }, h("span", { class: "ox-grab", "aria-hidden": "true" }), mini, title, full, confirm);
   const spacer = h("div", { class: "ox-spacer", "aria-hidden": "true" });
   const el = h("div", { class: "ix", "data-ix": "oxygenTherapy" }, questionBlock(node), node.confirm?.readjust ? h("p", { class: "xs muted" }, "Ustawienie możesz zmieniać do zatwierdzenia.") : null, spacer, panel);
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { spacer.style.height = panel.offsetHeight + 12 + "px"; }).observe(panel);

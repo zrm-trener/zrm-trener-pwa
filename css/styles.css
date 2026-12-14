@@ -860,3 +860,33 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .ox-slider[data-disabled="1"] .ox-lab { color: var(--op-suwak); }
 .ox-slider[data-disabled="1"] .ox-dot, .ox-slider[data-disabled="1"] .ox-track { background: var(--op-suwak); }
 .ox-slider[data-disabled="1"] .ox-thumb { background: var(--op-suwak); box-shadow: 0 0 0 3px var(--op-suwak); }
+
+
+/* ======================================================================
+   0.8.3: QA Projektanta 0.8.2 — panel tlenu bez przewijania (N1), stały tytuł (N2), stopka nie zasłania treści (N6)
+   ====================================================================== */
+/* N2: tytuł „Tlenoterapia” poza przewijanym obszarem — zawsze widoczny */
+.ox-sheet > .ox-title { flex: none; }
+.ox-sheet[data-collapsed="1"] > .ox-title { display: none; }
+/* N1: zwarty układ panelu — mniejsze odstępy i mniejsza butla, żeby całość zmieściła się bez przewijania na 390×844 (także z banerem deweloperskim) */
+.ox-sheet .ox-grab { margin: 8px auto 4px; }
+.ox-sheet .ox-sub { margin: 0 0 6px; }
+.ox-sheet .ox-hint { margin-top: 4px; }
+.ox-sheet .ox-row { margin-top: 4px; }
+.ox-sheet .ox-butla .ix-butla-art { width: 76px; }
+.ox-sheet .ox-num { font-size: 3.25rem; line-height: 56px; }
+.ox-sheet .ox-step { height: 56px; }
+.ox-sheet .ox-stepbtns { margin: 2px 0 4px; }
+.ox-sheet .ox-slider { height: 66px; }
+.ox-sheet .ox-stop { height: 66px; }
+.ox-sheet > .ox-confirm { margin-top: 4px; }
+/* N6: treść kroku ma dolny odstęp, żeby ostatnia linia dała się przewinąć nad przyklejoną stopkę */
+.ix:has(> .ix-foot:not([hidden])) { padding-bottom: 16px; }
+.ix:has(> .ix-foot:not([hidden]))::after { content: ""; display: block; flex: none; height: var(--foot-h, 120px); pointer-events: none; }
+/* N3: dodatkowy parametr z karty (np. temperatura w karcie 10) — etykieta nad wartością, bez nachodzenia */
+.mon-bar .mon-extra { flex-direction: column; align-items: stretch; justify-content: center; gap: 0; padding-top: 1px; padding-bottom: 1px; }
+.mon-bar .mon-extra .mon-l { flex-direction: row; gap: 4px; line-height: 12px; }
+.mon-bar .mon-extra .mon-top { line-height: 12px; }
+.mon-bar .mon-extra .mon-val { justify-content: flex-start; }
+.mon-bar .mon-extra .mon-v { font-size: 1.375rem; line-height: 22px; }
+.mon-bar .mon-extra .mon-val { margin-top: 3px; }

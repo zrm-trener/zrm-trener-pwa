@@ -86,7 +86,7 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
   const schemaIds = new Set(sc.paramSchema.map((p) => p.id));
   const roles = ROLES.filter((r) => schemaIds.has(r.id));
   // parametr spoza znanych ról (inna karta) — zwykłe pole w drugim rzędzie
-  for (const p of sc.paramSchema) if (!ROLES.some((r) => r.id === p.id)) roles.push({ id: p.id, short: p.label.replace(/\s*\(.*\)/, ""), unit: p.unit || "", aid: "", acc: "co2", speech: p.label, speechUnit: p.unit || "", row: 2 });
+  for (const p of sc.paramSchema) if (!ROLES.some((r) => r.id === p.id)) roles.push({ id: p.id, short: p.id === "temp" ? "Temp." : p.label.replace(/\s*\(.*\)/, ""), unit: p.unit || "", aid: "", acc: "co2", speech: p.label, speechUnit: p.unit || "", row: 2, extra: true });
 
   const mk = () => ({ cells: new Map() });
   const bar = mk(), full = mk();
@@ -108,7 +108,7 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
     const label = h("span", { class: "mon-l" }, h("b", {}, role.short), " ", h("span", { class: "mon-u" }, [role.unit].filter(Boolean).join(" ")));
     const top = h("div", { class: "mon-top" }, label, role.bp ? ago : stale);
     const valRow = h("div", { class: "mon-val" }, v, mapEl, tr);
-    const cell = h("div", { class: "mon-cell mon-c-" + variant + (role.bp ? " mon-bp" : ""), "data-acc": role.acc, "data-testid": variant === "bar" ? "mon-" + role.id : "monfull-" + role.id, "data-measured": "0" }, top, valRow, imp);
+    const cell = h("div", { class: "mon-cell mon-c-" + variant + (role.bp ? " mon-bp" : "") + (role.extra ? " mon-extra" : ""), "data-acc": role.acc, "data-testid": variant === "bar" ? "mon-" + role.id : "monfull-" + role.id, "data-measured": "0" }, top, valRow, imp);
     store.cells.set(role.id, { role, cell, v, mapEl, tr, ago, stale, imp });
     return cell;
   }
@@ -239,7 +239,7 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
     c.tr.replaceChildren();
     if (showTrend) c.tr.append(arrowSvg(x.trend), h("span", {}, trendText(variant, x, tr)));
     const flash = Boolean(tr && tr.flashUntil > now());
-    if (flash) { c.cell.dataset.changed = "1"; c.imp.replaceChildren(arrow18(tr.dir || "up")); }
+    if (flash) { c.cell.dataset.changed = "1"; if (showTrend) c.imp.replaceChildren(); else c.imp.replaceChildren(arrow18(tr.dir || "up")); } // jedna strzałka: gdy jest strzałka trendu, strzałka impulsu się nie pokazuje
     else { c.cell.removeAttribute("data-changed"); c.imp.replaceChildren(); }
   }
   /** Wartości wyświetlane: w trakcie stopniowej zmiany SpO₂ (1 pkt co ~0,7 s) pokazujemy wartość pośrednią i bez strzałki trendu. */
