@@ -102,6 +102,19 @@
       "file": "09-zaostrzenie-pochp-v3.json"
     },
     {
+      "id": "kolka-01",
+      "title": "Kolka nerkowa – silny ból brzucha u młodego mężczyzny",
+      "status": "testowy",
+      "category": "als",
+      "level": "Średniozaawansowany",
+      "estimatedMinutes": 12,
+      "free": false,
+      "testAccess": true,
+      "noDaily": true,
+      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
+      "file": "10-kolka-nerkowa.json"
+    },
+    {
       "id": "als-makieta-01",
       "title": "ALS · scenariusz-makieta 1",
       "status": "testowy",

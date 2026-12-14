@@ -116,14 +116,38 @@ function back(svg) {
 }
 
 /* ---------- rysunek Projektanta: przód v6b (zaakceptowany przez Michała 13.12.2026), tył v4; domyślny dla karty 09 ---------- */
-let designer = null; // { front: <svg>, back: <svg> }
-const DESIGNER_FILES = { front: "klatka-przod-v6b.svg", back: "klatka-tyl-v4.svg" };
-const DESIGNER_BOX = [0, 50, 400, 480]; // przekazanie-dla-programisty-v2: viewBox przycięty do 0 50 400 480 (szerokość bez zmian, więc skala pól dotyku też)
-/** Wczytuje oba pliki SVG, czyta strefy trafienia (koła `.zk-hit` w grupach `ausk-<id>`) i podłącza je jako geometrię rysunku. */
-export async function loadDesigner(baseUrl) {
-  if (designer) return true;
+let designer = null; // aktywny zestaw: { front: <svg>, back: <svg> }
+/**
+ * Zestawy rysunków: klatka (osłuchiwanie, karta 09: przód v6b + tył v6c; ?rysunek=tylv4 → awaryjny tył v4) i brzuch (palpacja, karta 10, S1).
+ * Kadry: klatka 0 50 400 480 (przekazanie v4), brzuch 0 50 400 500 (strefy-brzuch-v3).
+ */
+export const DRAWING_SETS = {
+  chest: { name: "projektant-v6b-v6c", files: { front: "klatka-przod-v6b.svg", back: "klatka-tyl-v6c.svg" }, box: [0, 50, 400, 480] },
+  chestV4: { name: "projektant-v6b-v4", files: { front: "klatka-przod-v6b.svg", back: "klatka-tyl-v4.svg" }, box: [0, 50, 400, 480] },
+  abdomen: { name: "projektant-brzuch-v3", files: { front: "brzuch-przod-v3.svg", back: "brzuch-tyl-v3.svg" }, box: [0, 50, 400, 500] },
+};
+const loaded = new Map(); // klucz zestawu → { svgs, provider }
+let DESIGNER_BOX = DRAWING_SETS.chest.box;
+let CHEST = "chest";
+/** Zestaw klatki dla osłuchiwania: "chest" (tył v6c) albo "chestV4" (awaryjny tył v4, ?dev=09&rysunek=tylv4). */
+export function setChestKey(k) { CHEST = DRAWING_SETS[k] ? k : "chest"; }
+export const drawingKeyFor = (node) => (node?.subtype === "palpation" ? "abdomen" : CHEST);
+/** Ustawia rysunek dla węzła (palpacja → brzuch, osłuchiwanie → klatka). */
+export function selectForNode(node) { return selectDrawing(drawingKeyFor(node)); }
+/** Przełącza aktywny zestaw (musi być wczytany). Zwraca false, gdy brak — wtedy zostaje rysunek własny. */
+export function selectDrawing(key) {
+  const L = loaded.get(key);
+  if (!L) { designer = null; useDrawing(null); return false; }
+  designer = L.svgs; DESIGNER_BOX = L.box; useDrawing(L.provider);
+  return true;
+}
+/** Wczytuje oba pliki SVG zestawu, czyta strefy trafienia (koła .zk-hit w grupach ausk-<id>) i podłącza je jako geometrię rysunku. */
+export async function loadDesigner(baseUrl, key = "chest") {
+  if (loaded.has(key)) return selectDrawing(key);
+  const set = DRAWING_SETS[key];
+  if (!set) return false;
   const out = {}; const zones = new Map();
-  for (const [view, file] of Object.entries(DESIGNER_FILES)) {
+  for (const [view, file] of Object.entries(set.files)) {
     const r = await fetch(`${baseUrl}${file}`);
     if (!r.ok) return false;
     const svg = new DOMParser().parseFromString(await r.text(), "image/svg+xml").documentElement;
@@ -141,9 +165,8 @@ export async function loadDesigner(baseUrl) {
     svg.removeAttribute("aria-label"); svg.removeAttribute("role");
     out[view] = svg;
   }
-  designer = out;
-  useDrawing({ name: "projektant-v6b-v4", viewBox: DESIGNER_BOX, zoneOf: (pt) => { const z = zones.get(pt.id); return z && z.view === pt.view ? z : null; } });
-  return true;
+  loaded.set(key, { svgs: out, box: set.box, provider: { name: set.name, viewBox: set.box, zoneOf: (pt) => { const z = zones.get(pt.id); return z && z.view === pt.view ? z : null; } } });
+  return selectDrawing(key);
 }
 export const designerLoaded = () => Boolean(designer);
 

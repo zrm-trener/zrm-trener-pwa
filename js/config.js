@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.7.2";
-export const APP_BUILD = "25";
+export const APP_VERSION = "0.8.0";
+export const APP_BUILD = "26";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -54,6 +54,14 @@ export const CONSENT_TEXT_VERSION = "2026-12-05-v2";
 
 /** „Co nowego” (O aplikacji) — najnowsza wersja na górze. */
 export const CHANGELOG = [
+  {
+    version: "0.8.0",
+    items: [
+      "Nowa karta 10 (wersja testowa, do weryfikacji medycznej): kolka nerkowa, z badaniem brzucha na rysunku i reakcjami pacjenta.",
+      "Karta 09: nowy rysunek pleców przy osłuchiwaniu.",
+      "Źródła i licencje: poprawiony opis zmian w nagraniach.",
+    ],
+  },
   {
     version: "0.7.2",
     items: [
@@ -140,6 +148,7 @@ export const passRule = PASS_RULE;
  */
 export const DEV_SCENARIOS = {
   "09": { id: "pochp-01", file: "09-zaostrzenie-pochp-v3.json", label: "karta 09 v3 — tryb deweloperski nad wersją testową" },
+  "10": { id: "kolka-01", file: "10-kolka-nerkowa.json", label: "karta 10 — tryb deweloperski nad wersją testową" },
 };
 export const DEV_BANNER = "Tryb deweloperski · makieta, niezatwierdzona klinicznie";
 export const PRICE_PLACEHOLDER = "XX,XX zł";

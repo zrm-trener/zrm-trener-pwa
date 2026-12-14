@@ -2,7 +2,7 @@
  * CACHE_VERSION podbija tools/bump-version.sh przy każdym wdrożeniu.
  * Nowy SW instaluje się w tle i CZEKA; aplikacja sama decyduje, kiedy go włączyć
  * (nigdy w trakcie scenariusza ani quizu) — wiadomość SKIP_WAITING. */
-const CACHE_VERSION = "zrm-trener-0.7.2-25";
+const CACHE_VERSION = "zrm-trener-0.8.0-26";
 const ASSETS = [
   "./",
   "./index.html",
@@ -52,6 +52,7 @@ const ASSETS = [
   "./scenarios/08-przedawkowanie-opioidow.json",
   // karta 09 (wersja testowa z banerem recenzji): karta, rysunki ampularium/tlenu, klatka v4 — offline
   "./scenarios/09-zaostrzenie-pochp-v3.json",
+  "./scenarios/10-kolka-nerkowa.json",
   "./scenarios/grafika/ampularium/manifest.json",
   "./scenarios/grafika/ampularium/ampularium-substancje-v4.json",
   "./scenarios/grafika/ampularium/ampularium-styl-v3.css",
@@ -68,7 +69,10 @@ const ASSETS = [
   "./scenarios/grafika/tlen/sposob-nebulizator-v4.svg",
   "./scenarios/audio/swisty-wydechowe.m4a", // etap 2: dźwięk osłuchowy (KAUH, CC BY 4.0), 28 punktów swisty-wydechowe
   "./scenarios/grafika/klatka-przod-v6b.svg", // przód v6b (zaakceptowany 13.12), tył v4 poniżej
-  "./scenarios/grafika/klatka-tyl-v4.svg",
+  "./scenarios/grafika/klatka-tyl-v4.svg", // awaryjny tył (?dev=09&rysunek=tylv4)
+  "./scenarios/grafika/klatka-tyl-v6c.svg",
+  "./scenarios/grafika/brzuch-przod-v3.svg",
+  "./scenarios/grafika/brzuch-tyl-v3.svg",
   "./scenarios/als-makieta-01.json", // ukryta: karta wiarygodności linkowana z Wiedzy (makieta)
   "./content/quiz.json",
   "./content/nauka.json",

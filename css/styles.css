@@ -704,3 +704,11 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .ap-rest-h { margin: 0 0 6px; font-size: var(--fs-body, 1rem); font-weight: 800; }
 .ap-fallback { align-self: center; padding: 0 6px; font-weight: 800; text-align: center; overflow-wrap: anywhere; }
 @media (max-height: 639px) { .ix-butla-art { width: min(150px, 44%); } }
+
+/* karta 10: badanie brzucha — menu „Jak badasz?” i dymek reakcji pacjenta */
+.palp-menu { margin: 12px 0; padding: 12px; border-radius: 16px; background: var(--surface-container-high, #eceef4); color: var(--on-surface, #1a1c1e); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.palp-opts { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+.palp-opt { min-height: 48px; width: 100%; text-align: left; justify-content: flex-start; white-space: normal; }
+.palp-menu .btn-text { min-height: 48px; }
+.patient-bubble { position: relative; margin: 10px 0 4px; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: var(--secondary-container, #dae2f9); color: var(--on-secondary-container, #131c2b); font-size: 1rem; max-width: 92%; }
+.patient-bubble-who { font-weight: 600; }

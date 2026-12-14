@@ -87,6 +87,30 @@ function normalizeParam(raw) {
  * Waliduje scenariusz i rzuca ScenarioError przy błędach uniemożliwiających start.
  * @param {object} scenario
  */
+/** Wezwanie: obiekt {title, text} (karta 09+) albo sam tekst (wtedy tytuł „Wezwanie”). */
+export function dispatchOf(sc) {
+  const d = sc?.dispatch;
+  return typeof d === "string" ? { title: "Wezwanie", text: d } : { title: d?.title || "Wezwanie", text: d?.text || "" };
+}
+
+/**
+ * Reguły kart, których karta nie zapisuje jeszcze w polach maszynowych (tylko w tekście reguły). Do czasu dopisania pola
+ * w JSON przez Doktora House'a silnik bierze je stąd. Karta 10: „W wariancie A pogorszenie zatrzymuje się na etapie 1”
+ * (deteriorationLadder.rule, P10-26) → maxStageByVariant { A: 1 }; „Etap 3 – NZK (tylko gałąź ANA) → nzk-1” (etap bez pola node) → arrestStage { id: 3, node: "nzk-1" }.
+ */
+export const CARD_RULES = { "kolka-01": { maxStageByVariant: { A: 1 }, arrestStage: { id: 3, node: "nzk-1" } } };
+/** Najwyższy etap drabiny dla wariantu: deteriorationLadder.maxStageByVariant → stages[].onlyVariant → CARD_RULES → bez limitu. */
+export function maxStageFor(scenario, variant) {
+  const L = scenario?.deteriorationLadder;
+  if (!L) return null;
+  const m = L.maxStageByVariant?.[variant];
+  if (Number.isFinite(m)) return m;
+  const st = L.stages || [];
+  if (st.some((s) => s.onlyVariant)) { let top = 0; for (const s of st) if (!s.onlyVariant || s.onlyVariant === variant) top = Math.max(top, Number(s.id) || 0); else break; return top; }
+  const r = CARD_RULES[scenario.id]?.maxStageByVariant?.[variant];
+  return Number.isFinite(r) ? r : null;
+}
+
 export function validateScenario(scenario) {
   if (!scenario || typeof scenario !== "object") {
     throw new ScenarioError("Plik scenariusza jest pusty albo nie jest obiektem JSON.");
@@ -96,7 +120,7 @@ export function validateScenario(scenario) {
       throw new ScenarioError(`Brak wymaganego pola „${key}”.`);
     }
   }
-  if (!scenario.dispatch?.title || !scenario.dispatch?.text) {
+  if (!(typeof scenario.dispatch === "string" && scenario.dispatch.trim()) && (!scenario.dispatch?.title || !scenario.dispatch?.text)) {
     throw new ScenarioError("Pole „dispatch” musi mieć title i text.");
   }
   if (!Array.isArray(scenario.paramSchema) || scenario.paramSchema.length === 0) {
@@ -239,7 +263,10 @@ export function validateScenario(scenario) {
 /** Ostatni etap drabiny z węzłem (NZK). */
 function arrestStage(scenario) {
   const st = scenario.deteriorationLadder?.stages || [];
-  return [...st].reverse().find((x) => x.node) || null;
+  const f = [...st].reverse().find((x) => x.node);
+  if (f) return f;
+  const r = CARD_RULES[scenario?.id]?.arrestStage;
+  return r && st.some((x) => Number(x.id) === r.id) && scenario.nodes?.[r.node] ? { ...st.find((x) => Number(x.id) === r.id), node: r.node } : null;
 }
 
 /**
@@ -412,6 +439,8 @@ export function createEngine(scenario, options = {}) {
     if (!ladder || arrested || node.branch === "nzk") delta = 0;
     const stageBefore = stage;
     if (delta < 0) stage = Math.min(arrestStage(scenario)?.id ?? 3, stage - delta);
+    const cap = maxStageFor(scenario, variant); // karta 10: etapy 2–3 (wstrząs, NZK) tylko w wariancie B
+    if (cap != null && stage > cap) stage = Math.max(stageBefore, cap);
     Object.assign(step, { als: node.branch === "nzk", stageBefore, stageAfter: stage, stageDelta: delta, driftTicks: ticks, variant, ...(flags.arrestMidStep ? { arrestMidStep: true } : {}) });
     history = [...history, step];
     if (step.critical) hadCritical = true;
@@ -507,9 +536,23 @@ export function createEngine(scenario, options = {}) {
     goTo(nextId, at);
   }
 
+  /** drugSelection: podana pozycja z setsVariant (karta 10: lp-30 metamizol → B) ustawia wariant przebiegu PRZED wyznaczeniem następnego węzła. */
+  function applyVariantChoice(node) {
+    if (node?.type !== "drugSelection") return null;
+    for (const d of work.drugs || []) {
+      const it = (node.items || []).find((i) => i.id === d.itemId);
+      if (!it || !(it.setsVariant === "A" || it.setsVariant === "B")) continue;
+      if (needsDose(it) && !d.doseId) continue;
+      variant = it.setsVariant; variantMode = "choice";
+      return it;
+    }
+    return null;
+  }
+
   /** Zakończenie kroku interaktywnego (przycisk „Zakończ …” albo koniec czasu). */
   function finishInteractive(at, timedOut, flags = {}) {
     const node = currentNode();
+    const chosen = applyVariantChoice(node);
     const el = timedOut ? (Number(node.timeLimitSec) || 0) * 1000 : elapsed(at);
     const res = evaluateInteractive(node, work, { variant, el, transitions, timedOut, schema, engineRules: scenario.engineRules });
     const t = node.timeout || {};
@@ -533,6 +576,7 @@ export function createEngine(scenario, options = {}) {
       source: (timedOut && t.source) || node.source || "",
       params: displayParams(at),
       maxPoints: 0,
+      ...(chosen ? { variantSetBy: chosen.id, variantSet: variant } : {}),
     };
     let paramsAfter = res.paramsAfter;
     let stageDelta = res.stageDelta;
@@ -558,6 +602,8 @@ export function createEngine(scenario, options = {}) {
     const onlyCrit = lad.nzkMidStepOnlyOnCritical !== false;
     const committed = res.errors.filter((e) => !["skip", "group", "missing", "overLimit"].includes(e.kind) && (onlyCrit ? e.severity === "krytyczny" : (e.severity === "krytyczny" || e.severity === "niekrytyczny")));
     const worstCritical = Math.min(0, ...committed.map((e) => Number(e.stageDelta) || 0));
+    const capM = maxStageFor(scenario, variant);
+    if (capM != null && capM < arr.id) return; // wariant bez NZK (karta 10, A)
     if (worstCritical < 0 && stage - worstCritical >= arr.id) finishInteractive(nowFn(), false, { arrestMidStep: true });
   }
 
@@ -784,6 +830,23 @@ export function createEngine(scenario, options = {}) {
         if (p && !work.clicked.includes(p.id)) work.clicked.push(p.id);
       });
     },
+    /**
+     * auscultation z subtype "palpation" (karta 10, wariant S1): dotknięcie (x, y) trafia w okolicę (najbliższy środek),
+     * a gracz wybiera w menu „Jak badasz?” próbę pointId (sama okolica = palpacja, albo próba ob-* z karty).
+     * Próba bez trafionej okolicy nie jest zapisywana.
+     */
+    examine(view, x, y, pointId) {
+      return act("auscultation", (node) => {
+        const fx = Number(x), fy = Number(y);
+        if (!Number.isFinite(fx) || !Number.isFinite(fy)) throw new ScenarioError("Współrzędne dotknięcia muszą być liczbami.");
+        const region = hitPoint(node.points, view, fx, fy);
+        const p = (node.points || []).find((q) => q.id === pointId);
+        if (!p) throw new ScenarioError("Nieznany punkt „" + pointId + "” w węźle „" + node.id + "”.");
+        if (!region || p.view !== view) return;
+        if (work.taps.length < 300) work.taps.push({ view, x: Math.round(fx * 10) / 10, y: Math.round(fy * 10) / 10, id: p.id, at: region.id });
+        if (!work.clicked.includes(p.id)) work.clicked.push(p.id);
+      });
+    },
     /** checklist / handover: zaznacz albo odznacz pozycję (do zakończenia kroku). */
     toggleItem(itemId) {
       maybeTimeout();
@@ -820,7 +883,7 @@ export function createEngine(scenario, options = {}) {
     },
     /** drugSelection: wybór ampułki (podanego leku nie da się cofnąć). Limit na ekranie tylko gdy selection.enforceOnScreen !== false i jest maxItems. */
     pickDrug(itemId) {
-      return act("drugSelection", (node) => {
+      act("drugSelection", (node) => {
         const it = (node.items || []).find((x) => x.id === itemId);
         if (!it) throw new ScenarioError(`Nieznana ampułka „${itemId}”.`);
         if (work.drugs.some((d) => d.itemId === itemId)) return;
@@ -829,6 +892,15 @@ export function createEngine(scenario, options = {}) {
         if (!it.neutral && max && counted >= max) return;
         work.drugs.push({ itemId, doseId: null });
       });
+      // pozycja ustawiająca wariant (karta 10: metamizol) = natychmiastowe przejście do gałęzi, bez dalszego wyboru leków (krok-2.scoring)
+      const node = currentNode();
+      const it = node?.type === "drugSelection" ? (node.items || []).find((x) => x.id === itemId) : null;
+      if (phase === "decision" && pausedAt == null && it && (it.setsVariant === "A" || it.setsVariant === "B") && !needsDose(it) && work.drugs.some((d) => d.itemId === itemId)) {
+        const at = nowFn();
+        finishInteractive(at, false);
+        return snapshot(at);
+      }
+      return snapshot();
     },
     pickDose(itemId, doseId) {
       return act("drugSelection", (node) => {

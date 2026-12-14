@@ -31,7 +31,7 @@ export function soundAttribution() {
   const ids = SOUND_IDS.join(", ");
   return h("div", { class: "stack", "data-testid": "src-sounds-text" },
     h("p", { class: "small" }, "Nagranie osłuchowe " + ids + " (świsty wydechowe) pochodzi ze zbioru »A dataset of lung sounds recorded from the chest wall using an electronic stethoscope«. Autorzy: Mohammad Fraiwan, Luay Fraiwan, Basheer Khassawneh, Ali Ibnian (2021). Źródło: Mendeley Data, v3, ", ext(DOI_URL), ". Licencja: CC BY 4.0, ", ext(LICENSE_URL), "."),
-    h("p", { class: "small" }, "Zmiany wprowadzone przez ZRM Trener: z każdego nagrania wycięto fragment 8 s, znormalizowano głośność (ok. −23 LUFS), zmieniono częstotliwość próbkowania na 16 kHz, przekonwertowano do AAC 48 kb/s mono, zmieniono nazwy plików i usunięto metadane."),
+    h("p", { class: "small" }, "Zmiany wprowadzone przez ZRM Trener: wycięto fragment 8 s, znormalizowano głośność (ok. −23 LUFS), zmieniono częstotliwość próbkowania na 16 kHz, przekonwertowano do AAC 48 kb/s mono, zmieniono nazwy plików i usunięto metadane."),
     h("p", { class: "small" }, "Autorzy zbioru nie są powiązani z ZRM Trener i nie zatwierdzili tego materiału."));
 }
 

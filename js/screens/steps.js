@@ -4,7 +4,8 @@
  * Zasady: nie zdradzamy w trakcie gry, co jest wymagane/poprawne; cele dotyku ≥ 48 px; nazwy leków tylko z pola label.
  */
 import { h, icon } from "../ui.js";
-import { anatomySvg, stethoMark, stethoCursor } from "./anatomy-svg.js";
+import { anatomySvg, stethoMark, stethoCursor, selectForNode } from "./anatomy-svg.js";
+import { hitPoint } from "../anatomy.js";
 import { drawingBox, zoneOf } from "../anatomy.js";
 import { flowValues, findingOf, needsDose } from "../interactive.js";
 import { renderBag, deviceSvg, butlaSvg } from "./ampularium.js";
@@ -109,9 +110,35 @@ function toDrawing(svg, clientX, clientY) {
  * po trafieniu w strefę pokazujemy opis punktu i oznaczamy go jako osłuchany.
  */
 function renderAuscultation(node, snap, api) {
+  selectForNode(node);
+  const PALP = node.subtype === "palpation"; // karta 10: badanie brzucha (S1: okolica → menu „Jak badasz?”)
   const views = node.views || ["front", "back"];
   const points = node.points || [];
-  const tap = (view, x, y) => api.act((e) => e.tapAt(view, x, y));
+  const probes = points.filter((p) => p.kind === "maneuver" && !zoneOf(p)); // próby ob-* (bez własnej strefy na rysunku, wariant S1)
+  const menu = h("div", { class: "palp-menu", "data-testid": "palp-menu", role: "dialog", "aria-modal": "false", "aria-labelledby": "palp-menu-title", hidden: true });
+  function openMenu(view, x, y, region) {
+    const opts = [{ id: region.id, label: "Palpacja tej okolicy" }, ...probes.filter((p) => p.view === view).map((p) => ({ id: p.id, label: p.label }))];
+    const close = () => { menu.hidden = true; menu.replaceChildren(); figs.get(view)?.svg.focus(); };
+    const btns = opts.map((o, i) => h("button", { class: "btn btn-tonal palp-opt", "data-testid": "palp-opt-" + o.id, type: "button", onclick: () => { close(); api.act((e) => e.examine(view, x, y, o.id)); } }, o.label));
+    menu.replaceChildren(
+      h("p", { class: "title-sm", id: "palp-menu-title" }, "Jak badasz?"),
+      h("div", { class: "palp-opts", role: "group", "aria-labelledby": "palp-menu-title" }, btns),
+      h("button", { class: "btn btn-text", type: "button", "data-testid": "palp-cancel", onclick: close }, "Anuluj"));
+    menu.hidden = false;
+    menu.onkeydown = (ev) => {
+      if (ev.key === "Escape") { ev.preventDefault(); close(); return; }
+      if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); const i = btns.indexOf(document.activeElement); const n = (i + (ev.key === "ArrowDown" ? 1 : -1) + btns.length) % btns.length; btns[n].focus(); }
+    };
+    menu.scrollIntoView?.({ block: "nearest" });
+    btns[0].focus();
+  }
+  const tap = (view, x, y) => {
+    if (PALP && view === "front") {
+      const region = hitPoint(points, view, x, y);
+      if (region) { openMenu(view, x, y, region); return; }
+    }
+    api.act((e) => e.tapAt(view, x, y));
+  };
   const figs = new Map();
   const log = h("p", { class: "small ix-finding", "aria-live": "polite", "data-testid": "ausk-finding" });
   const audioSlot = h("div", { class: "ausk-audio", "data-testid": "ausk-audio" }); // odtwarzacz / „Nagranie w przygotowaniu.” dla ostatnio osłuchanego punktu
@@ -127,7 +154,7 @@ function renderAuscultation(node, snap, api) {
     svg.setAttribute("data-testid", `ausk-svg-${v}`);
     svg.setAttribute("tabindex", "0");
     svg.setAttribute("role", "application");
-    svg.setAttribute("aria-label", `Rysunek poglądowy klatki piersiowej, widok ${VIEW_ARIA[v] || v}. Strzałkami przesuwasz stetoskop (Shift: większy krok), Enter przykłada go w tym miejscu.`);
+    svg.setAttribute("aria-label", PALP ? "Rysunek poglądowy brzucha, widok " + (VIEW_ARIA[v] || v) + ". Strzałkami przesuwasz dłoń (Shift: większy krok), Enter bada w tym miejscu." : `Rysunek poglądowy klatki piersiowej, widok ${VIEW_ARIA[v] || v}. Strzałkami przesuwasz stetoskop (Shift: większy krok), Enter przykłada go w tym miejscu.`);
     const marks = svgEl("g", { class: "ausk-marks" }, svg);
     const [bx, by, bw, bh] = drawingBox(); const k = bw / 360; // 1 dp = bw/360 jednostek rysunku (kadr 360 dp szerokości)
     const { g: cursor, inner: cursorInner } = stethoCursor(k);
@@ -158,13 +185,15 @@ function renderAuscultation(node, snap, api) {
     select(views[i]); tabs.get(views[i]).focus();
   });
   const heard = h("div", { class: "ausk-heard", "data-testid": "ausk-heard", hidden: true });
+  // reakcja pacjenta (patientReaction) jako dymek z tekstem, bez głosu (karta 10)
+  const reaction = h("div", { class: "patient-bubble", "data-testid": "patient-reaction", role: "status", "aria-live": "polite", hidden: true });
   const el = h("div", { class: "ix", "data-ix": "auscultation" },
     questionBlock(node),
-    h("p", { class: "small" }, "Dotknij rysunku w miejscu, w którym przykładasz stetoskop."),
+    h("p", { class: "small" }, PALP ? "Dotknij okolicy, którą badasz. Z tyłu: okolice lędźwiowe." : "Dotknij rysunku w miejscu, w którym przykładasz stetoskop."),
     tabBar,
     h("div", { class: "ausk-figs" }, [...figs.values()].map((f) => f.fig)),
     h("p", { class: "xs muted", "data-testid": "ausk-placeholder" }, "Rysunek poglądowy · wersja robocza"),
-    log, audioSlot, heard,
+    menu, reaction, log, audioSlot, heard,
     stickyFoot(finishBtn(node.finish?.label || "Zakończ osłuchiwanie", () => { stopAudio(); api.finish(); })));
   select(current);
   let lastTaps = -1;
@@ -176,7 +205,10 @@ function renderAuscultation(node, snap, api) {
       const last = taps[taps.length - 1];
       if (last && taps.length > lastTaps && lastTaps >= 0) {
         const p = last.id ? points.find((q) => q.id === last.id) : null;
-        log.textContent = p ? `${p.label}: ${studentText(findingOf(p, s.variant))}` : (node.ui?.missOutsidePoint || "To nie jest typowe miejsce osłuchiwania płuc.");
+        log.textContent = p ? `${p.label}: ${studentText(findingOf(p, s.variant))}` : (node.ui?.missOutsidePoint || (PALP ? "W tym miejscu nie badasz żadnej z okolic brzucha." : "To nie jest typowe miejsce osłuchiwania płuc."));
+        const rx = p?.patientReaction ? studentText(p.patientReaction) : "";
+        reaction.hidden = !rx;
+        reaction.replaceChildren(...(rx ? [h("span", { class: "patient-bubble-who" }, "Pacjent: "), h("span", { "data-testid": "patient-reaction-text" }, rx)] : []));
         // dźwięk: tylko gdy identyfikator punktu jest w mapie plików (nie pole audioStatus); bez autoodtwarzania
         stopAudio();
         const file = audioFileFor(p);
@@ -186,7 +218,7 @@ function renderAuscultation(node, snap, api) {
     }
     const ids = work.clicked || [];
     heard.hidden = ids.length === 0;
-    heard.replaceChildren(...(ids.length ? [h("p", { class: "overline" }, "Osłuchane:"),
+    heard.replaceChildren(...(ids.length ? [h("p", { class: "overline" }, PALP ? "Zbadane:" : "Osłuchane:"),
       h("ul", { class: "small ix-heard-list" }, ids.map((id) => points.find((q) => q.id === id)).filter(Boolean).map((p) =>
         h("li", { "data-testid": `heard-${p.id}` }, h("b", {}, `${p.label}: `), studentText(findingOf(p, s.variant)))))] : []));
   }
@@ -209,17 +241,21 @@ function auscultationMap(node, d) {
   const heardIds = new Set(d.heardIds || []);
   const taps = d.taps || [];
   const views = node.views || ["front", "back"];
+  selectForNode(node);
+  const PALP = node.subtype === "palpation";
   const k = drawingBox()[2] / 360;
   const figs = views.map((v) => {
     const svg = anatomySvg(v);
     svg.setAttribute("data-testid", `ausk-map-${v}`);
+    // brzuch: wielokąty okolic (#debrief-okolice) tylko jako ukryta warstwa mapy w omówieniu — nie służą do trafień
+    if (PALP) svg.style.setProperty("--zk-debrief-display", "inline");
     svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", `Mapa punktów osłuchiwania, widok ${VIEW_ARIA[v] || v}`);
+    svg.setAttribute("aria-label", (PALP ? "Mapa badania brzucha, widok " : "Mapa punktów osłuchiwania, widok ") + (VIEW_ARIA[v] || v));
     for (const p of (node.points || []).filter((q) => q.view === v)) {
       const z = zoneOf(p);
       if (!z) continue;
       const state = heardIds.has(p.id) ? "heard" : p.required ? "missed" : "optional";
-      const g = mapGlyph(svg, state, z.cx, z.cy, k, `${p.label} — ${STATE_TXT[state]}`);
+      const g = mapGlyph(svg, state, z.cx, z.cy, k, p.label + " — " + (PALP && state === "heard" ? "zbadane" : STATE_TXT[state]));
       g.setAttribute("data-testid", `map-${p.id}`); g.setAttribute("data-state", state);
     }
     for (const t of taps.filter((q) => q.view === v && !q.id)) {
@@ -232,11 +268,11 @@ function auscultationMap(node, d) {
   const sw = (state) => { const s = svgEl("svg", { viewBox: "-16 -16 32 32", class: "ausk-legend-ic", "aria-hidden": "true", focusable: "false" }); if (state === "extra") svgEl("path", { d: "M-6 -6 L6 6 M6 -6 L-6 6", class: "ausk-map-extra-ic" }, s); else mapGlyph(s, state, 0, 0, 1); return s; };
   const li = (state, txt) => h("li", { "data-legend": state }, sw(state), h("span", {}, txt));
   return h("div", { class: "ausk-map", "data-testid": "ausk-map" },
-    h("p", { class: "small" }, h("b", {}, "Mapa punktów osłuchiwania")),
+    h("p", { class: "small" }, h("b", {}, PALP ? "Mapa badania brzucha" : "Mapa punktów osłuchiwania")),
     h("div", { class: "ausk-map-figs" }, figs),
     h("ul", { class: "ausk-legend xs", "data-testid": "ausk-map-legend" },
-      li("heard", "osłuchane (✓)"), li("missed", "pominięte wymagane (!)"), li("optional", "pominięte nieobowiązkowe"),
-      li("extra", `dodatkowe przyłożenia poza punktami (${extra}) — bez konsekwencji punktowych`)));
+      li("heard", PALP ? "zbadane (✓)" : "osłuchane (✓)"), li("missed", "pominięte wymagane (!)"), li("optional", "pominięte nieobowiązkowe"),
+      li("extra", (PALP ? "dodatkowe dotknięcia poza okolicami (" : "dodatkowe przyłożenia poza punktami (") + extra + ") — bez konsekwencji punktowych")));
 }
 
 /* ---------------- oxygenTherapy ---------------- */

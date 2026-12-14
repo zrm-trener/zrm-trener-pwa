@@ -6,10 +6,10 @@ import { countDecisionSteps } from "../scoring.js";
 import { renderStep, interactiveDebrief, studentText, splitQuestion } from "./steps.js";
 import { monitorView, createMonitorTracker } from "./monitor.js";
 import { loadGrafika } from "./ampularium.js";
-import { loadDesigner } from "./anatomy-svg.js";
+import { loadDesigner, setChestKey, selectDrawing } from "./anatomy-svg.js";
 import { verdict, ruleText } from "../scoring.js";
 import { sourceInfo, withDot } from "../sources.js";
-import { createEngine } from "../engine.js";
+import { dispatchOf, createEngine } from "../engine.js";
 import { getState, updateState, saveResult, resultFromSnapshot, saveSession, loadSession, clearSession, loadResults, addReview, markActiveToday, todayKey } from "../storage.js";
 import { T } from "../legal.js";
 import { APP_NAME, CONTENT_LABEL, APP_VERSION, PASS_RULE, DEV_BANNER } from "../config.js";
@@ -104,8 +104,8 @@ export async function briefingScreen(id, query) {
     simplifiedBlock(sc),
     reviewNotes(sc),
     h("section", { class: "card" },
-      h("p", { class: "overline" }, sc.dispatch.title),
-      h("p", { style: { fontStyle: "italic", margin: "6px 0 10px" } }, sc.dispatch.text),
+      h("p", { class: "overline", "data-testid": "dispatch-title" }, dispatchOf(sc).title),
+      h("p", { style: { fontStyle: "italic", margin: "6px 0 10px" }, "data-testid": "dispatch-text" }, dispatchOf(sc).text),
       params),
     h("div", { class: "row small" }, h("span", { style: { color: "var(--spokojnie-main)" } }, icon("clock")), h("span", {}, h("b", {}, "Zegar ruszy po dotknięciu Start. "), "Limit liczy tylko czas decyzji, nie czytanie.")),
     h("p", { class: "small muted", "data-testid": "t9" }, T.T9),
@@ -129,8 +129,15 @@ export async function briefingScreen(id, query) {
 const GRAFIKA_NODES = new Set(["oxygenTherapy", "drugSelection", "auscultation"]);
 const usesGrafika = (sc) => Object.values(sc?.nodes || {}).some((n) => GRAFIKA_NODES.has(n?.type));
 async function ensureDrawing(sc) {
-  // domyślny rysunek klatki: przód v6b + tył v4 od Projektanta (strefy z plików SVG); tylko ?dev=09&rysunek=wlasny wraca do rysunku zapasowego własnego
-  if (sc && usesGrafika(sc) && devInfo()?.drawing !== "własny") await loadDesigner(new URL("./scenarios/grafika/", document.baseURI).href).catch(() => false);
+  // domyślny rysunek klatki: przód v6b + tył v6c od Projektanta (?dev=09&rysunek=tylv4 → awaryjny tył v4) (strefy z plików SVG); tylko ?dev=09&rysunek=wlasny wraca do rysunku zapasowego własnego
+  const base = new URL("./scenarios/grafika/", document.baseURI).href;
+  const own = devInfo()?.drawing === "własny";
+  setChestKey(devInfo()?.drawing === "tylv4" ? "chestV4" : "chest");
+  const nodes = Object.values(sc?.nodes || {});
+  if (sc && !own && nodes.some((n) => n?.type === "auscultation" && n.subtype !== "palpation")) await loadDesigner(base, devInfo()?.drawing === "tylv4" ? "chestV4" : "chest").catch(() => false);
+  // karta 10: badanie brzucha (palpation) — rysunek brzucha v3 (zawsze z pliku; rysunku zapasowego brzucha nie ma)
+  if (sc && nodes.some((n) => n?.type === "auscultation" && n.subtype === "palpation")) await loadDesigner(base, "abdomen").catch(() => false);
+  selectDrawing(own ? "brak" : devInfo()?.drawing === "tylv4" ? "chestV4" : "chest");
   // rysunki ampularium i sposobów podania tlenu (pliki w scenarios/grafika); bez nich kroki mają prostą listę zapasową
   // karta 09 działa też bez ?dev=09: rysunki wczytujemy dla każdego scenariusza z krokami tlenu, leków albo osłuchiwania
   if (sc && usesGrafika(sc)) await loadGrafika(new URL("./scenarios/grafika/", document.baseURI).href).catch(() => false);

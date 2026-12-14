@@ -353,6 +353,22 @@ function evalOxygen(node, work, ctx) {
 }
 
 /* ---------------- drugSelection ---------------- */
+/**
+ * painRule (karta 10, P10-14): ból = start + suma delt poprawnie podanych leków (każdy raz), nie mniej niż min — niezależnie od kolejności.
+ * Pozostałe parametry: stan po poprawnej pozycji leżącej najdalej w kolejności kluczy painRule.deltas.
+ */
+export function painRuleAfter(rule, okItems, fallback) {
+  const order = Object.keys(rule.deltas || {});
+  const ids = [...new Set(okItems.map((o) => o.id))];
+  const start = Number(rule.start);
+  if (!Number.isFinite(start)) return fallback;
+  const sum = ids.reduce((a, id) => a + (Number(rule.deltas?.[id]) || 0), 0);
+  const val = Math.max(Number.isFinite(Number(rule.min)) ? Number(rule.min) : 0, start + sum);
+  const ranked = okItems.filter((o) => order.includes(o.id)).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  const base = ranked.length ? ranked[ranked.length - 1].after : fallback;
+  const key = rule.param || "bol";
+  return { ...(base || fallback || {}), [key]: { value: String(val), trend: val < start ? "down" : val > start ? "up" : "none" } };
+}
 /** Podkrok dawki jest wymagany, gdy ampułka ma `doseStep` z opcjami. `doseStepPending` (np. budezonid, P09-10) = brak podkroku. */
 export const needsDose = (item) => !item?.doseStepPending && Boolean(item?.doseStep?.options?.length);
 function evalDrugs(node, work, ctx) {
@@ -362,6 +378,7 @@ function evalDrugs(node, work, ctx) {
   const errors = [];
   const wrong = []; // elementy z błędem (ampułka albo dawka) w kolejności wyboru
   const okAfter = []; // paramsAfter poprawnych leków (ampułka, a przy podkroku — wybrana dawka)
+  const okItems = []; // { id, after } — do painRule (karta 10)
   let later = null;
   for (const d of given) {
     const it = d.item;
@@ -384,7 +401,8 @@ function evalDrugs(node, work, ctx) {
         continue;
       }
       okAfter.push(afterFor(dose, ctx.variant) || afterFor(it, ctx.variant));
-    } else okAfter.push(afterFor(it, ctx.variant));
+      okItems.push({ id: it.id, after: okAfter[okAfter.length - 1] });
+    } else { okAfter.push(afterFor(it, ctx.variant)); okItems.push({ id: it.id, after: okAfter[okAfter.length - 1] }); }
   }
   const groups = groupReport(node.groups, (g) => given.some((d) => d.item.correct && d.item.group === g.id));
   const noneGiven = !given.some((d) => !d.item.neutral);
@@ -401,6 +419,7 @@ function evalDrugs(node, work, ctx) {
     const lastWrong = wrong[wrong.length - 1];
     const mergeRules = node.paramsAfterMerge || ctx.engineRules?.paramsAfterMerge || {};
     paramsAfter = lastWrong ? afterFor(lastWrong, ctx.variant) : okAfter.length ? mergeFavorable(okAfter, ctx.schema || [], mergeRules) : null;
+    if (!lastWrong && node.painRule && okItems.length) paramsAfter = painRuleAfter(node.painRule, okItems, paramsAfter);
     const cap = node.selection?.scoringMaxItems;
     const counted = given.filter((d) => !d.item.neutral).length;
     if (Number.isInteger(cap) && cap >= 1 && counted > cap) {
@@ -585,6 +604,23 @@ export function validateInteractive(node, scenario) {
         if (ns.grade != null && !["krytyczny", "niekrytyczny"].includes(sev(ns.grade))) errs.push(`Węzeł „${k}”: noSelection.grade „${ns.grade}” — dozwolone: błąd krytyczny / błąd niekrytyczny.`);
         if (ns.stageDelta != null && !(Number.isFinite(ns.stageDelta) && ns.stageDelta <= 0)) errs.push(`Węzeł „${k}”: noSelection.stageDelta musi być liczbą ≤ 0.`);
       }
+    }
+    for (const it of node.items || []) {
+      if (it.setsVariant == null) continue;
+      const tgt = node.nextByVariant?.[it.setsVariant] || node.finish?.nextByVariant?.[it.setsVariant];
+      if (!["A", "B"].includes(it.setsVariant)) errs.push("Węzeł „" + k + "”, ampułka „" + it.id + "”: setsVariant musi być „A” albo „B” (jest „" + it.setsVariant + "”).");
+      else if (!tgt) errs.push("Węzeł „" + k + "”, ampułka „" + it.id + "”: setsVariant „" + it.setsVariant + "” wymaga klucza w nextByVariant albo finish.nextByVariant.");
+      else if (!exists(tgt)) errs.push("Węzeł „" + k + "”, ampułka „" + it.id + "”: setsVariant prowadzi do nieistniejącego węzła „" + tgt + "”.");
+      if (it.setsVariant != null && needsDose(it)) errs.push("Węzeł „" + k + "”, ampułka „" + it.id + "”: setsVariant przy ampułce z podkrokiem dawki nie jest obsługiwany (przejście natychmiastowe).");
+    }
+    if (node.painRule != null) {
+      const pr = node.painRule;
+      if (!Number.isFinite(Number(pr.start)) || typeof pr.deltas !== "object" || !pr.deltas) errs.push("Węzeł „" + k + "”: painRule wymaga start (liczba) i deltas (obiekt).");
+      else for (const [id, d] of Object.entries(pr.deltas)) {
+        if (!Number.isFinite(Number(d))) errs.push("Węzeł „" + k + "”: painRule.deltas." + id + " musi być liczbą.");
+        if (!(node.items || []).some((i) => i.id === id && i.correct)) errs.push("Węzeł „" + k + "”: painRule.deltas." + id + " — brak poprawnej ampułki o tym id.");
+      }
+      if (!paramIds.has(pr.param || "bol")) errs.push("Węzeł „" + k + "”: painRule — parametr „" + (pr.param || "bol") + "” nie istnieje w paramSchema/assessmentSchema.");
     }
     const mx = node.selection?.maxItems;
     if (mx != null && (!Number.isInteger(mx) || mx < 1)) errs.push(`Węzeł „${k}”: selection.maxItems musi być liczbą całkowitą ≥ 1.`);
