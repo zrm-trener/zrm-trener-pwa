@@ -9,8 +9,8 @@ export const APP_NAME_TM = "ZRM Trener™";
 export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
-export const APP_VERSION = "0.8.3";
-export const APP_BUILD = "29";
+export const APP_VERSION = "0.8.4";
+export const APP_BUILD = "30";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -54,6 +54,15 @@ export const CONSENT_TEXT_VERSION = "2026-12-05-v2";
 
 /** „Co nowego” (O aplikacji) — najnowsza wersja na górze. */
 export const CHANGELOG = [
+  {
+    version: "0.8.4",
+    items: [
+      "Odpowiedzi do wyboru (decyzje, wywiad, zalecenia, pomiary, przekazanie pacjenta, menu „Jak badasz?”, dawki i quiz) pokazują się w losowej kolejności przy każdym wyświetleniu kroku, więc poprawne nie stoją jedna po drugiej. Ocena nie zależy od miejsca na ekranie.",
+      "Karta 09: zaktualizowane teksty (wersja karty 0.4.1); sytuacja pacjentki nie powtarza się w pytaniu kroku.",
+      "Omówienie i uwagi recenzji pokazują nazwy kroków zamiast technicznych oznaczeń.",
+      "Komunikat „Podano tlen” nie ucina się przy dolnej krawędzi ekranu.",
+    ],
+  },
   {
     version: "0.8.3",
     items: [

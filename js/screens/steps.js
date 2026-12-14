@@ -11,6 +11,7 @@ import { flowValues, findingOf, needsDose } from "../interactive.js";
 import { renderBag, deviceSvg, butlaSvg } from "./ampularium.js";
 import { openLayer, closeLayer } from "../backlayers.js";
 import { audioFileFor, audioPlayer, stopAudio, NO_RECORDING } from "../audio.js";
+import { displayOrder, orderMemo } from "../shuffle.js";
 
 const sec = (ms) => Math.max(0, Math.ceil(ms / 1000));
 const unitOf = (node) => node.flowSelection?.unit || "l/min";
@@ -34,12 +35,24 @@ function stickyFoot(...children) {
 function finishBtn(label, onclick, testid = "finish-step") {
   return h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": testid, onclick }, label);
 }
-/** Sytuacja, pytanie i (opcjonalnie) tekst pomocniczy. Opis węzła („description”) jest notatką dla zespołu i nie jest pokazywany uczniowi. */
+/**
+ * Sytuacja i pytanie kroku. Gdy tekst pytania (albo opisu, jeśli karta nie ma pola „question”) zaczyna się od pełnego tekstu „situation”
+ * (po przycięciu białych znaków), sytuacja pokazuje się RAZ, a pod nią zostaje tylko reszta tekstu. Gdy tekst = sytuacja, jest pokazany raz.
+ */
+export function situationAndQuestion(node) {
+  let sit = studentText(node?.situation);
+  const full = studentText(node?.question || node?.description || "");
+  let text = full;
+  if (sit && full === sit) sit = "";
+  else if (sit && full.startsWith(sit)) text = full.slice(sit.length).replace(/^[\s\-–—:·]+/, "").trim() || full;
+  const { q, hint } = splitQuestion(text);
+  return { sit, q, hint };
+}
+/** Sytuacja, pytanie i (opcjonalnie) tekst pomocniczy. Opis węzła („description”) jest notatką dla zespołu i nie jest pokazywany uczniowi (poza zapasem, gdy brak „question”). */
 function questionBlock(node) {
-  const sit = studentText(node.situation);
-  const { q, hint } = splitQuestion(node.question || node.description || "");
+  const { sit, q, hint } = situationAndQuestion(node);
   return [
-    sit && sit !== q ? h("p", { class: "small ix-situation" }, sit) : null,
+    sit ? h("p", { class: "small ix-situation" }, sit) : null,
     h("p", { class: "question", id: "q", tabindex: "-1" }, q),
     hint ? h("p", { class: "xs muted", "data-testid": "q-hint" }, hint) : null,
   ];
@@ -50,7 +63,7 @@ function questionBlock(node) {
 const shortOf = (label) => label.match(/\(([^)]+)\)/)?.[1] || label;
 function renderAssessment(node, snap, api, sc) {
   const schema = new Map((sc?.assessmentSchema || []).map((a) => [a.id, a]));
-  const rows = (node.actions || []).map((a) => {
+  const rows = displayOrder(node.actions, node).map((a) => { // kolejność pomiarów: losowa przy każdym wyświetleniu kroku (nie zdradza, które są wymagane)
     const status = h("span", { class: "xs ix-status", "data-testid": `act-status-${a.id}` });
     const fill = h("i", {});
     const bar = h("div", { class: "ix-prog", role: "progressbar", "aria-label": `Postęp: ${a.label}`, "aria-valuemin": "0", "aria-valuemax": "100", hidden: true }, fill);
@@ -120,7 +133,7 @@ function renderAuscultation(node, snap, api, sc) {
   function openMenu(view, x, y, region) {
     const opts = [{ id: region.id, label: "Palpacja tej okolicy" }, ...probes.filter((p) => p.view === view).map((p) => ({ id: p.id, label: p.label }))];
     const close = () => { menu.hidden = true; menu.replaceChildren(); figs.get(view)?.svg.focus(); };
-    const btns = opts.map((o, i) => h("button", { class: "btn btn-tonal palp-opt", "data-testid": "palp-opt-" + o.id, type: "button", onclick: () => { close(); api.act((e) => e.examine(view, x, y, o.id)); } }, o.label));
+    const btns = displayOrder(opts, node).map((o, i) => h("button", { class: "btn btn-tonal palp-opt", "data-testid": "palp-opt-" + o.id, type: "button", onclick: () => { close(); api.act((e) => e.examine(view, x, y, o.id)); } }, o.label));
     menu.replaceChildren(
       h("p", { class: "title-sm", id: "palp-menu-title" }, "Jak badasz?"),
       h("div", { class: "palp-opts", role: "group", "aria-labelledby": "palp-menu-title" }, btns),
@@ -131,7 +144,7 @@ function renderAuscultation(node, snap, api, sc) {
       if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); const i = btns.indexOf(document.activeElement); const n = (i + (ev.key === "ArrowDown" ? 1 : -1) + btns.length) % btns.length; btns[n].focus(); }
     };
     menu.scrollIntoView?.({ block: "nearest" });
-    btns[0].focus();
+    (btns.find((b) => b.dataset.testid === "palp-opt-" + region.id) || btns[0]).focus(); // fokus zostaje na domyślnej „Palpacji tej okolicy” (Enter), reszta menu jest losowa
   }
   const tap = (view, x, y) => {
     if (PALP && view === "front") {
@@ -461,7 +474,8 @@ function seededOrder(list, seed) {
   return list.map((o, i) => ({ o, k: ((x ^ (i + 1) * 2654435761) >>> 0) % 1000003 })).sort((a, b) => a.k - b.k).map((z) => z.o);
 }
 function renderDrugs(node, snap, api) {
-  const bag = renderBag(node, snap, api, { questionBlock, stickyFoot, finishBtn, seeded: seededOrder, studentText });
+  const memo = orderMemo(); // kolejność opcji dawki: losowana przy każdym wyświetleniu kroku, stała do jego zamknięcia (odświeżenie nie tasuje przycisków)
+  const bag = renderBag(node, snap, api, { questionBlock, stickyFoot, finishBtn, seeded: seededOrder, order: memo, studentText });
   if (bag) return bag;
   // Zapas, gdy plików rysunków nie ma (np. brak sieci przy pierwszym uruchomieniu): zwykła lista, bez wyszukiwarki i bez licznika limitu.
   const btns = (node.items || []).filter((it) => !it.neutral).map((it) => ({ it, b: h("button", { class: "ix-btn", "data-testid": `drug-${it.id}`, "aria-pressed": "false", onclick: () => api.act((e) => e.pickDrug(it.id)) }, h("span", {}, it.label)) }));
@@ -487,7 +501,7 @@ function renderDrugs(node, snap, api) {
           chosen ? h("p", { class: "small" }, icon("check"), ` ${chosen.label}`)
             : [h("p", { class: "small", id: `dq-${it.id}` }, it.doseStep.question || "Dawka i droga podania"),
               h("div", { class: "ix-list", role: "group", "aria-labelledby": `dq-${it.id}` },
-                seededOrder(it.doseStep.options, `${it.id}:${s.startedAt ?? ""}`).map((o) => h("button", { class: "ix-btn", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, o.label)))]);
+                memo(`dose:${it.id}`, it.doseStep.options, it.doseStep).map((o) => h("button", { class: "ix-btn", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, o.label)))]);
       }) : [h("p", { class: "xs muted" }, "Nie wybrano jeszcze żadnego leku.")]));
     }
     pendingNote.hidden = !drugs.some((d) => needsDose(node.items.find((i) => i.id === d.itemId)) && !d.doseId);
@@ -499,7 +513,7 @@ function renderDrugs(node, snap, api) {
 /* ---------------- checklist ---------------- */
 function renderChecklist(node, snap, api) {
   const showAnswers = node.subtype === "history";
-  const rows = (node.items || []).map((it) => {
+  const rows = displayOrder(node.items, node).map((it) => { // wywiad i zalecenia: losowa kolejność przy każdym wyświetleniu (wymagane nie stoją po kolei)
     const ans = h("span", { class: "xs ix-status" });
     const b = h("button", { class: "ix-btn", role: "checkbox", "aria-checked": "false", "data-testid": `item-${it.id}`, onclick: () => api.act((e) => e.toggleItem(it.id)) }, h("span", { class: "ix-main" }, h("span", {}, it.label), ans));
     return { it, b, ans };
@@ -521,8 +535,8 @@ function renderChecklist(node, snap, api) {
 
 /* ---------------- handover ---------------- */
 function renderHandover(node, snap, api) {
-  const schema = radioGroup({ label: "Schemat raportu", testid: "schema", items: node.schemaOptions.map((s) => ({ id: s.id, label: s.label })), onPick: (id) => api.act((e) => e.setSchema(id)) });
-  const rows = (node.elements || []).map((it) => ({ it, b: h("button", { class: "ix-btn", role: "checkbox", "aria-checked": "false", "data-testid": `el-${it.id}`, onclick: () => api.act((e) => e.toggleItem(it.id)) }, it.label) }));
+  const schema = radioGroup({ label: "Schemat raportu", testid: "schema", items: displayOrder(node.schemaOptions, node).map((s) => ({ id: s.id, label: s.label })), onPick: (id) => api.act((e) => e.setSchema(id)) });
+  const rows = displayOrder(node.elements, node).map((it) => ({ it, b: h("button", { class: "ix-btn", role: "checkbox", "aria-checked": "false", "data-testid": `el-${it.id}`, onclick: () => api.act((e) => e.toggleItem(it.id)) }, it.label) }));
   const el = h("div", { class: "ix", "data-ix": "handover" },
     questionBlock(node),
     h("p", { class: "overline" }, "Schemat"), schema.el,

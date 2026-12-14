@@ -273,7 +273,7 @@ export function renderBag(node, snap, api, helpers) {
   const subst = new Map(G.subst); // kopia: dopisujemy pozycje z karty bez rysunku w zestawie (nie zmieniamy danych wczytanych z pliku)
   for (const [id, s] of subst) { const o = packagingOverrides(s, nodeItems.get(id)); if (Object.keys(o).length) subst.set(id, { ...s, ...o }); } // opakowanie z karty ma pierwszeństwo
   const visible = (kieszen) => [...subst.values()].filter((s) => s.kieszen === kieszen && nodeItems.has(s.id) && G.tpl.has(s.opakowanie)).map((s) => s.id);
-  const seed = `bag:${snap.startedAt ?? ""}`;
+  const seed = `bag:${snap.startedAt ?? ""}:${Math.random().toString(36).slice(2)}`; // układ torby: nowy przy każdym wyświetleniu kroku (zasady blokowe z kolejnosc() bez zmian)
   const bagIds = kolejnosc(visible("torba"), subst, seed, 3);
   const pocketIds = kolejnosc(visible("tabletki"), subst, `${seed}+1`, 2);
   // Pozycje karty bez rysunku w zestawie (np. płyny do wlewu, aerozol, butelka; wpis poza_v2 albo brak w JSON) NIE znikają: dostają neutralny rysunek
@@ -392,7 +392,7 @@ export function renderBag(node, snap, api, helpers) {
           chosen ? h("p", { class: "small" }, icon("check"), ` ${chosen.label}`)
             : [h("p", { class: "small", id: `dq-${it.id}` }, it.doseStep.question || "Dawka i droga podania"),
               h("div", { class: "ix-list", role: "group", "aria-labelledby": `dq-${it.id}` },
-                helpers.seeded(it.doseStep.options, `${it.id}:${s.startedAt ?? ""}`).map((o) => h("button", { class: "ix-btn", type: "button", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, o.label)))]);
+                (helpers.order ? helpers.order(`dose:${it.id}`, it.doseStep.options, it.doseStep) : helpers.seeded(it.doseStep.options, `${it.id}:${s.startedAt ?? ""}`)).map((o) => h("button", { class: "ix-btn", type: "button", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, o.label)))]);
       }) : [h("p", { class: "xs muted" }, "Nie wybrano jeszcze żadnego leku.")]));
     }
     pendingNote.hidden = !drugs.some((d) => needsDose(nodeItems.get(d.itemId)) && !d.doseId);

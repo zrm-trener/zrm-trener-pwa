@@ -2,6 +2,7 @@
 import { h, icon, catChip, CAT_LABEL } from "../ui.js";
 import { subScreen, go, humor, loadJSON, runtime, mockFooter, openFeedback } from "../core.js";
 import { dailyPick } from "./tabs.js";
+import { shuffle } from "../shuffle.js";
 import { getState, updateState, addReview, answerReview, REVIEW_TARGET, markActiveToday, todayKey } from "../storage.js";
 
 /* ---------------- quiz ---------------- */
@@ -25,10 +26,12 @@ export async function quizScreen() {
     const q = qs[i];
     const next = h("button", { class: "btn btn-filled btn-big btn-block", style: { display: "none" }, "data-testid": "quiz-next", onclick: () => { i += 1; draw(); } }, i + 1 < qs.length ? "Następne pytanie" : "Zobacz wynik");
     const fb = h("div", { "aria-live": "polite" });
-    const opts = q.options.map((o, k) =>
-      h("button", { class: "qopt", "data-testid": `qopt-${k}`, onclick: (e) => {
+    // Prawda/Fałsz zostaje w stałej kolejności; pytania z wyborem: losowa kolejność przy każdym wyświetleniu. Ocena po oryginalnym indeksie opcji (k), nie po pozycji na ekranie.
+    const order = q.kind === "tf" ? q.options.map((_, k) => k) : shuffle(q.options.map((_, k) => k));
+    const opts = order.map((k, pos) =>
+      h("button", { class: "qopt", "data-qk": String(k), "data-testid": `qopt-${k}`, onclick: (e) => {
         const ok = k === q.correct;
-        opts.forEach((b, j) => { b.disabled = true; if (j === q.correct) b.classList.add("correct"); });
+        opts.forEach((b) => { b.disabled = true; if (Number(b.dataset.qk) === q.correct) b.classList.add("correct"); });
         if (!ok) e.currentTarget.classList.add("wrong");
         e.currentTarget.append(h("span", { class: "xs", style: { marginLeft: "auto" } }, "Twoja odpowiedź"));
         if (ok) correct += 1;
@@ -41,7 +44,7 @@ export async function quizScreen() {
           h("div", { class: "row" }, h("span", { class: "src-chip" }, icon("doc"), `ⓘ Źródło: ${q.source}`)),
           h("button", { class: "btn btn-text", style: { alignSelf: "flex-start" }, onclick: () => openFeedback({ type: "watpliwosc", screen: "quiz" }) }, icon("flag"), "Zgłoś wątpliwość")));
         next.style.display = "";
-      } }, h("span", { class: "key", style: { width: "32px", height: "32px", borderRadius: "8px", display: "grid", placeItems: "center", background: "var(--surface-container-highest)" } }, q.kind === "tf" ? "PF"[k] : "ABCD"[k]), h("span", {}, o)));
+      } }, h("span", { class: "key", style: { width: "32px", height: "32px", borderRadius: "8px", display: "grid", placeItems: "center", background: "var(--surface-container-highest)" } }, q.kind === "tf" ? "PF"[k] : "ABCD"[pos]), h("span", {}, q.options[k])));
     body.replaceChildren(
       h("div", { class: "row" }, h("b", { class: "grow" }, `Pytanie ${i + 1} z ${qs.length}`), catChip(q.category)),
       h("div", { class: "progress-line" }, h("i", { style: { width: `${(i / qs.length) * 100}%` } })),

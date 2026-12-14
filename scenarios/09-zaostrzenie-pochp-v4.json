@@ -1,6 +1,6 @@
 {
   "id": "pochp-01",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "title": "Zaostrzenie POChP – duszność u starszej pacjentki",
   "status": "testowy",
   "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
@@ -1570,7 +1570,7 @@
       "type": "oxygenTherapy",
       "stepTitle": "Krok 2 · Tlenoterapia",
       "situation": "Wyniki: SpO₂ 84% na powietrzu, 28 oddechów/min, tętno 112/min, ciśnienie 150/90 mmHg, przytomna, mówi pojedynczymi słowami. Nad płucami rozsiane świsty wydechowe i wydłużony wydech. Obok leży butla z tlenem z reduktorem. [liczby: PROPOZYCJA, P09-2]",
-      "description": "Wybierz sposób podania tlenu, a następnie ustaw przepływ na pokrętle reduktora (wartości: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min). Zatwierdź ustawienie; saturację widzisz na monitorze.",
+      "description": "Wybierz sposób podania tlenu, a następnie ustaw przepływ na pokrętle reduktora (wartości: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min). Podaj tlen; saturację widzisz na monitorze.",
       "question": "Jak prowadzisz tlenoterapię? Wybierz sposób podania i ustaw przepływ.",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -5865,7 +5865,7 @@
         "P09-4",
         "P09-12"
       ],
-      "reviewNote": "Limity czasu, czy brak EtCO₂ jest nadal niekrytyczny, oraz czy kilka braków składa się w jeden błąd – P09-34."
+      "reviewNote": "Limity czasu oraz czy kilka braków składa się w jeden błąd – P09-34. Pomiar EtCO₂ został usunięty z odpowiedzi gracza w tym kroku (decyzja Michała Janowicza, 2026-12-14 14:16; EtCO₂ zostaje tylko w ścieżce NZK), więc pytanie o ocenę braku EtCO₂ w tym kroku jest bezprzedmiotowe do czasu recenzji tej decyzji. Otwarte pytanie do Pawła: czy poza NZK na monitorze zostaje kafelek EtCO₂ i kapnografia."
     },
     "krok-3s": {
       "id": "krok-3s",
@@ -6585,7 +6585,7 @@
             "P09-13",
             "P09-2"
           ],
-          "reviewNote": "Progi EtCO₂ nie mają źródła (P09-12); CPAP/NIV w uprawnieniach ratownika – P09-13.",
+          "reviewNote": "Z etykiety odpowiedzi A usunięto EtCO₂ (decyzja Michała Janowicza, 2026-12-14 14:16; EtCO₂ zostaje tylko w ścieżce NZK). P09-12 (progi EtCO₂) pozostaje otwarty dla opisów stanu i parametrów monitora. CPAP/NIV w uprawnieniach ratownika – P09-13. Otwarte pytanie do Pawła: czy poza NZK na monitorze zostaje kafelek EtCO₂ i kapnografia.",
           "stageDelta": 0
         },
         {
@@ -10254,6 +10254,12 @@
       "date": "2026-12-14 14:21",
       "source": "decyzja Doktora House 2026-12-14 (tekst interfejsu z makiety Projektanta)",
       "change": "krok-2 (tlenoterapia): confirm.label „Zatwierdź ustawienie” → „Podaj tlen”. Zmiana wyłącznie tekstu przycisku; ocena ustawienia, punktacja i pozostałe pola confirm bez zmian. Zdanie w krok-2.description „Zatwierdź ustawienie; saturację widzisz na monitorze.” pozostawione bez zmian (poza zakresem polecenia)."
+    },
+    {
+      "date": "2026-12-14 20:28",
+      "source": "lista niespójności Projektanta (scenariusz-09-niespojnosci-v1.md), pkt 11–13; decyzje już podjęte",
+      "change": "JSON 0.4.1 (poprawka redakcyjna, bez zmiany wersji głównej v4). krok-2.description: „Zatwierdź ustawienie; saturację widzisz na monitorze.” → „Podaj tlen; saturację widzisz na monitorze.” (zgodnie z confirm.label „Podaj tlen”). Notatki recenzenta uspójnione z decyzją Michała o usunięciu pomiaru EtCO₂ z odpowiedzi gracza poza NZK: krok-3r.reviewNote (pytanie o brak EtCO₂ zastąpione informacją o usunięciu pomiaru) i krok-4 odp. A reviewNote (EtCO₂ usunięte z etykiety; P09-12 pozostaje dla opisów stanu i monitora). W obu notatkach zostawione otwarte pytanie do Pawła o kafelek EtCO₂ i kapnografię poza NZK. Punktacja, oceny, limity czasu i przejścia bez zmian.",
+      "reviewStatus": "Zmiany redakcyjne; treść medyczna v4 nadal czeka na recenzję Pawła Janowicza"
     }
   ]
 }

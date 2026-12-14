@@ -3,7 +3,8 @@ import { h, icon, catChip, openModal, snackbar, fmtSec, download } from "../ui.j
 import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSourceSheet, nDecyzji, vibrationSupported, scenarioLocked, contentLabel, isDevScenario, devInfo } from "../core.js";
 import { isPlayable, isExtended, hasHiddenMonitor } from "../interactive.js";
 import { countDecisionSteps } from "../scoring.js";
-import { renderStep, interactiveDebrief, studentText, splitQuestion } from "./steps.js";
+import { renderStep, interactiveDebrief, studentText, splitQuestion, situationAndQuestion } from "./steps.js";
+import { displayOrder } from "../shuffle.js";
 import { monitorView, createMonitorTracker } from "./monitor.js";
 /** Rola gracza z karty; placeholder w nawiasie kwadratowym („[… DO UZUPEŁNIENIA …]”) nie jest pokazywany uczniowi. */
 const roleOk = (sc) => typeof sc.playerRole === "string" && sc.playerRole.trim() !== "" && !sc.playerRole.trim().startsWith("[");
@@ -23,6 +24,19 @@ const newRunId = () => (crypto.randomUUID ? crypto.randomUUID() : `run-${Date.no
 const NO_LIMIT = "bez limitu czasu (limit ustali recenzent)";
 /** Nazwa kroku dla ucznia: z „Krok 3a · Ponowna ocena…” zostaje „Ponowna ocena…” (numery i wariant to oznaczenia karty). */
 const stepName = (node) => (node?.stepTitle || "").replace(/^Krok\s+\w+(?:\s*\([^)]*\))?\s*·\s*/i, "").trim() || "Krok";
+/**
+ * Techniczne id kroków (krok-3r, krok-3s, krok-z, nzk-1, ana-2…) nie trafiają do UI. Teksty z karty (uwagi recenzji, punkty otwarte), które się na nie powołują,
+ * pokazują zamiast id tytuł kroku w cudzysłowie. Mapa jest ustawiana przy wejściu na ekran scenariusza (briefing, gra, omówienie, karta wiarygodności).
+ */
+let ID_NAMES = { re: null, map: new Map() };
+function setIdNames(sc) {
+  const map = new Map();
+  for (const [id, n] of Object.entries(sc?.nodes || {})) if (/^[a-z]+-[0-9a-z]+$/i.test(id)) map.set(id.toLowerCase(), stepName(n) === "Krok" ? "krok scenariusza" : `„${stepName(n)}”`);
+  const ids = [...map.keys()].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  ID_NAMES = { re: ids.length ? new RegExp(`(?<![\\w-])(?:${ids.join("|")})(?![\\w-])`, "gi") : null, map };
+}
+const stepNameOf = stepName;
+export const deId = (t) => (typeof t === "string" && ID_NAMES.re ? t.replace(ID_NAMES.re, (m) => ID_NAMES.map.get(m.toLowerCase()) ?? m) : t);
 const decisionNodes = (sc) => Object.values(sc.nodes).filter((n) => isPlayable(n) && n.branch !== "nzk");
 
 /** Baner trybu deweloperskiego (karta robocza spoza index.json). */
@@ -76,7 +90,7 @@ const stripPassSentence = (s) => {
 function markChips(x) {
   const out = [];
   if (x?.proposal) out.push(h("span", { class: "rv rv-prop", "data-mark": "proposal" }, "PROPOZYCJA"));
-  for (const op of x?.openPoints || []) out.push(h("span", { class: "rv", "data-mark": "open" }, op));
+  for (const op of x?.openPoints || []) out.push(h("span", { class: "rv", "data-mark": "open" }, deId(op)));
   return out;
 }
 const ORIGIN = { card: "uzasadnienie z karty", derived: "uzasadnienie wyprowadzone z faktów karty — do potwierdzenia", missing: "brak uzasadnienia w karcie" };
@@ -85,6 +99,7 @@ const TREND = { up: "↑", down: "↓" };
 /* ---------------- 11 briefing ---------------- */
 export async function briefingScreen(id, query) {
   const sc = await loadScenario(id);
+  setIdNames(sc);
   runtime.currentScenarioId = sc.id;
   if (await scenarioLocked(sc.id)) return go("#/zakup"); // blokada wg index.json (free / testAccess), nie wg pola free w karcie
   // Od otwarcia briefingu do debriefu: nowy SW nie przejmuje aplikacji (jak na ekranie decyzji).
@@ -146,6 +161,7 @@ async function ensureDrawing(sc) {
 }
 export async function playScreen(id, query) {
   const sc = await loadScenario(id);
+  setIdNames(sc);
   await ensureDrawing(sc);
   runtime.currentScenarioId = sc.id;
   if (await scenarioLocked(sc.id)) { runtime.inSession = false; go("#/zakup"); return null; } // B10: płatne także z bezpośredniego adresu
@@ -220,7 +236,7 @@ export async function playScreen(id, query) {
       return h("div", { class: "mp" }, h("div", { class: "ml" }, p.label.replace(/\s*\(.*\)/, "")), h("div", { class: "mv" }, v.value), h("div", { class: "mu" }, p.unit || (p.label.match(/\((.*)\)/)?.[1] ?? "")),
         v.trend !== "none" ? h("div", { class: "trend" }, v.trend === "up" ? "↑ wzrost" : "↓ spadek") : null, v.example ? h("div", { class: "mu" }, "przykład") : null);
     };
-    const opts = node.options.map((o, i) => {
+    const opts = displayOrder(node.options, node).map((o, i) => { // kolejność odpowiedzi: losowa przy każdym wyświetleniu; litera A–D to tylko pozycja na ekranie, ocena idzie po o.id
       const marks = markChips(o); // tryb testowy: PROPOZYCJA i otwarte punkty; uwagi i ocena dopiero w omówieniu
       return h("button", { class: "opt", "data-testid": `opt-${o.id}`, onclick: (e) => choose(o.id, e.currentTarget) },
         h("span", { class: "key", "aria-hidden": "true" }, "ABCD"[i]),
@@ -253,10 +269,10 @@ export async function playScreen(id, query) {
       nzk ? h("div", { class: "crit-box", role: "alert", "data-testid": "nzk-banner" }, h("b", {}, "Nagłe zatrzymanie krążenia — ścieżka ALS."), h("p", { class: "xs" }, "Po NZK scenariusz jest niezaliczony; kroki ALS są oceniane i wliczane do wyniku.")) : null,
     ];
     if (node.type === "decision") {
-      const opts = node.options.map((o, i) => h("button", { class: "opt", "data-testid": `opt-${o.id}`, onclick: (e) => choose(o.id, e.currentTarget) },
+      const opts = displayOrder(node.options, node).map((o, i) => h("button", { class: "opt", "data-testid": `opt-${o.id}`, onclick: (e) => choose(o.id, e.currentTarget) },
         h("span", { class: "key", "aria-hidden": "true" }, "ABCD"[i]), h("span", { class: "opt-main" }, h("span", {}, o.label))));
-      const dq = splitQuestion(node.question || node.description);
-      const dsit = studentText(node.situation);
+      const { sit: dsit, q: dqq, hint: dhint } = situationAndQuestion(node);
+      const dq = { q: dqq, hint: dhint };
       body.replaceChildren(...head.filter(Boolean),
         dsit ? h("p", { class: "small ix-situation" }, dsit) : null,
         h("p", { class: "question", id: "q", tabindex: "-1" }, dq.q),
@@ -333,7 +349,7 @@ export async function playScreen(id, query) {
     // błędne kroki wracają w powtórkach
     if (!dev) snap.history.filter((s) => !s.correct).forEach((s, i) => addReview({
       id: `sc-${sc.id}-${s.nodeId}`, kind: "scenariusz", category: sc.category,
-      title: `${sc.title} · ${sc.nodes[s.nodeId]?.stepTitle || s.nodeId}`,
+      title: `${sc.title} · ${stepName(sc.nodes[s.nodeId]) === "Krok" ? `krok ${snap.history.indexOf(s) + 1}` : stepName(sc.nodes[s.nodeId])}`, // nazwa kroku albo jego numer w przebiegu, nigdy techniczne id
       question: s.nodeDescription,
       answer: correctOptionLabel(sc, s.nodeId),
       source: s.source, reason: "Błąd w scenariuszu",
@@ -502,10 +518,10 @@ function reviewNotes(sc) {
   if (!ops.length && !props.length && !sc.estimatedMinutesNote && !sc.categoryNote) return null;
   return h("details", { class: "rv-details", "data-testid": "review-notes" },
     h("summary", {}, `Uwagi recenzji: ${ops.length} otwartych punktów${props.length ? `, ${props.length} propozycji` : ""}`),
-    ops.length ? h("div", { class: "rvrow" }, ops.map((o) => h("span", { class: "rv", "data-mark": "open" }, o))) : null,
-    props.length ? h("ul", { class: "small" }, props.map((x) => h("li", {}, h("b", {}, "PROPOZYCJA: "), x))) : null,
-    sc.estimatedMinutesNote ? h("p", { class: "small" }, sc.estimatedMinutesNote) : null,
-    sc.categoryNote ? h("p", { class: "small" }, sc.categoryNote) : null);
+    ops.length ? h("div", { class: "rvrow" }, ops.map((o) => h("span", { class: "rv", "data-mark": "open" }, deId(o)))) : null,
+    props.length ? h("ul", { class: "small" }, props.map((x) => h("li", {}, h("b", {}, "PROPOZYCJA: "), deId(x)))) : null,
+    sc.estimatedMinutesNote ? h("p", { class: "small" }, deId(sc.estimatedMinutesNote)) : null,
+    sc.categoryNote ? h("p", { class: "small" }, deId(sc.categoryNote)) : null);
 }
 
 function correctOptionLabel(sc, nodeId) {
@@ -541,6 +557,7 @@ export async function debriefScreen(resultId) {
   const r = loadResults().find((x) => x.id === resultId) || runtime.lastResult;
   if (!r) return go("#/postepy");
   const sc = await loadScenario(r.scenarioId).catch(() => null);
+  setIdNames(sc);
   await ensureDrawing(sc);
   runtime.currentScenarioId = r.scenarioId;
   const sum = resultSummary(r);
@@ -551,14 +568,14 @@ export async function debriefScreen(resultId) {
     const node = sc?.nodes[s.nodeId];
     const co = sc ? correctOption(sc, s.nodeId) : null;
     const chosen = node?.options?.find((o) => o.id === s.optionId) || null;
-    const title = node?.stepTitle || `Krok ${i + 1}`;
+    const title = node?.stepTitle ? stepName(node) : "";
     const wrong = !s.correct;
     const srcs = [...new Set([s.source, wrong ? co?.source : null].filter(Boolean))];
     // tryb testowy: znaczniki recenzji przy kroku i przy opcjach
     const optNote = (o, who) => o ? h("div", { class: "rv-opt", "data-testid": `rv-opt-${o.id}` },
       h("p", { class: "xs" }, h("b", {}, `${who} (opcja ${o.id.toUpperCase()}): `), [o.grade, ORIGIN[o.explanationOrigin]].filter(Boolean).join(" · ")),
       markChips(o).length ? h("div", { class: "rvrow" }, markChips(o)) : null,
-      o.reviewNote ? h("p", { class: "xs" }, o.reviewNote) : null,
+      o.reviewNote ? h("p", { class: "xs" }, deId(o.reviewNote)) : null,
       o.effect ? h("p", { class: "xs" }, `Skutek tej decyzji (kierunek, informacyjnie): ${Object.entries(o.effect).filter(([k]) => k !== "valuesMissing").map(([k, v]) => `${sc.paramSchema.find((p) => p.id === k)?.label.replace(/\s*\(.*\)/, "") || k} ${TREND[v.trend] || ""}`).join(", ")}${o.effect.valuesMissing ? " — wartości liczbowe do uzupełnienia" : ""}.`) : null) : null;
     const nodeHas = node && (node.proposal || node.openPoints?.length || node.reviewNote || node.timeLimitMissing || node.missingOptions?.length);
     const notes = sc && (nodeHas || chosen || co) ? h("details", { class: "rv-details", "data-testid": `rv-notes-${i + 1}` },
@@ -567,10 +584,10 @@ export async function debriefScreen(resultId) {
         markChips(node).length ? h("div", { class: "rvrow" }, markChips(node)) : null,
         node.timeLimitMissing ? h("p", { class: "xs" }, `Limit czasu tego kroku: brak w karcie${node.timeLimitProposalSec ? ` (propozycja karty ${node.timeLimitProposalSec} s — nie stosowana)` : ""}.`) : null,
         node.missingOptions?.length ? h("p", { class: "xs" }, `Brak w karcie opcji: ${node.missingOptions.map((x) => x.toUpperCase()).join(", ")}.`) : null,
-        node.reviewNote ? h("p", { class: "xs" }, node.reviewNote) : null) : null,
+        node.reviewNote ? h("p", { class: "xs" }, deId(node.reviewNote)) : null) : null,
       optNote(chosen, "Twój wybór"), wrong && co && co !== chosen ? optNote(co, "Poprawna") : null) : null;
     return h("article", { class: "step-card", "data-testid": `step-${i + 1}` },
-      h("div", { class: "row" }, h("span", { style: { color: s.correct ? "var(--poprawna-main)" : "var(--krytycznie-main)" } }, icon(s.critical ? "octagon" : s.correct ? "checkCircle" : "xSquare")), h("b", {}, `Krok ${i + 1} · ${title.replace(/^Krok [\w]+ · /, "")}`)),
+      h("div", { class: "row" }, h("span", { style: { color: s.correct ? "var(--poprawna-main)" : "var(--krytycznie-main)" } }, icon(s.critical ? "octagon" : s.correct ? "checkCircle" : "xSquare")), h("b", {}, title ? `Krok ${i + 1} · ${title}` : `Krok ${i + 1}`)),
       h("div", { class: s.correct ? "ok-box" : "bad-box" }, h("p", { class: "small box-title" }, icon(s.correct ? "checkCircle" : s.critical ? "octagon" : "xSquare"), h("span", {}, s.correct ? "Twoja decyzja: poprawna" : s.timedOut ? "Twoja decyzja: brak w limicie czasu" : "Twoja decyzja (błędna)")), h("p", { class: "small" }, s.optionLabel), h("p", { class: "xs" }, `Czas: ${(s.decisionMs / 1000).toFixed(1).replace(".", ",")} s${s.critical ? " · błąd krytyczny" : ""}`)),
       wrong && co ? h("div", { class: "ok-box" }, h("p", { class: "small box-title" }, icon("checkCircle"), h("span", {}, "Poprawne postępowanie")), h("p", { class: "small" }, co.label)) : null,
       s.nodeType ? interactiveDebrief(s, node, sc) : null,
@@ -643,7 +660,7 @@ export async function debriefScreen(resultId) {
 function cardDebrief(sc) {
   const d = sc?.debrief;
   if (!d) return null;
-  const stepName = (id) => { const n = sc.nodes?.[id]; return n?.stepTitle?.replace(/^Krok [\w]+ · /, "") || id; };
+  const stepName = (id) => { const n = sc.nodes?.[id]; return n?.stepTitle ? stepNameOf(n) : "krok scenariusza"; }; // nigdy surowe id kroku
   const src = stripPassSentence(d.source);
   return h("section", { class: "card", "data-testid": "card-debrief" },
     h("p", { class: "overline" }, "Podsumowanie scenariusza (wg karty)"),
@@ -690,6 +707,7 @@ function debriefText(r, sc, sum) {
 /* ---------------- 20 karta wiarygodności ---------------- */
 export async function credibilityScreen(id) {
   const sc = await loadScenario(id);
+  setIdNames(sc);
   runtime.currentScenarioId = sc.id;
   const c = sc.credibility || {};
   const kv = (k, v, testid) => h("div", { class: "kv", "data-testid": testid }, h("dt", {}, k), h("dd", {}, v));

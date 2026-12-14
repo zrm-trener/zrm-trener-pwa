@@ -64,6 +64,9 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- powłoka ---------- */
 #app { min-height: 100dvh; }
 .screen { min-height: 100dvh; display: flex; flex-direction: column; max-width: 600px; margin: 0 auto; position: relative; }
+/* Przejście enter-fwd/back przesuwa ekran w poziomie (translateX); bez przycięcia strona na chwilę robi się szersza od ekranu, układ się zmniejsza, a komunikaty
+   position:fixed (np. „Podano tlen”) lądują poniżej widocznego okna. overflow: clip nie tworzy kontenera przewijania, więc sticky i fixed działają jak dotąd. */
+#app { overflow-x: clip; }
 .screen.has-nav { padding-bottom: calc(80px + var(--safe-b)); }
 .topbar { display: flex; align-items: center; gap: 4px; min-height: 64px; padding: calc(8px + var(--safe-t)) 8px 8px 16px; position: sticky; top: 0; z-index: 5; background: var(--surface); }
 .topbar.back { padding-left: 4px; }
@@ -796,7 +799,7 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .ox-mini { all: unset; box-sizing: border-box; display: flex; align-items: center; min-height: 48px; width: 100%; font-size: 1rem; font-weight: 750; cursor: pointer; }
 .ox-mini[hidden], .ox-full[hidden] { display: none; }
 .ox-sheet[data-collapsed="1"] { padding-bottom: calc(8px + var(--safe-b, 0px)); }
-.ox-toast { position: fixed; left: 12px; right: 12px; bottom: calc(12px + var(--safe-b, 0px)); margin: 0 auto; max-width: 576px; z-index: 40; display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 20px; background: var(--secondary-container); color: var(--on-secondary-container); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); font-size: 1.0625rem; }
+.ox-toast { position: fixed; left: 12px; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; max-width: 576px; z-index: 40; display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 20px; background: var(--secondary-container); color: var(--on-secondary-container); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); font-size: 1.0625rem; }
 .ox-toast p { margin: 0; }
 .ox-toast-ic { display: inline-flex; width: 32px; height: 32px; border-radius: 16px; background: var(--secondary); color: var(--on-secondary); align-items: center; justify-content: center; flex: none; }
 .ox-toast-ic svg { width: 20px; height: 20px; }
