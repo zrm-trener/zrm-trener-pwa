@@ -890,3 +890,76 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .mon-bar .mon-extra .mon-val { justify-content: flex-start; }
 .mon-bar .mon-extra .mon-v { font-size: 1.375rem; line-height: 22px; }
 .mon-bar .mon-extra .mon-val { margin-top: 3px; }
+
+/* ---------- Wiedza → Leki (0.8.5-wiedza, makieta v2) ---------- */
+.lek-search { background: var(--surface-container-high); border-radius: 28px; padding: 0 16px; min-height: 56px; color: var(--on-surface-variant); }
+.lek-search input { border: 0; background: transparent; flex: 1; min-width: 0; min-height: 48px; outline: none; font: inherit; color: var(--on-surface); }
+.lek-search input::placeholder { color: var(--on-surface-variant); opacity: 1; }
+.lek-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+.lek-chips::-webkit-scrollbar { display: none; }
+.lek-chips .chip { flex: none; min-height: 40px; position: relative; }
+.lek-chips .chip::after { content: ""; position: absolute; inset: -4px 0; }
+.lek-chips .chip svg { width: 18px; height: 18px; }
+.lek-mark-row { display: flex; justify-content: flex-end; }
+.vf-mark { display: inline-flex; align-items: center; border: 1px dashed var(--outline); border-radius: 8px; padding: 2px 8px; font-size: var(--fs-xs); line-height: 16px; font-weight: 600; color: var(--on-surface-variant); background: transparent; }
+.lek-sh { display: flex; align-items: center; gap: 12px; padding: 4px 4px 0; }
+.lek-sh-ico { width: 44px; height: 44px; border-radius: 14px; display: inline-grid; place-items: center; background: var(--secondary-container); color: var(--on-secondary-container); flex: none; }
+.lek-sh-t { font-size: 1.125rem; font-weight: 800; line-height: 1.2; color: var(--on-surface); }
+.lek-sh-s { font-size: var(--fs-small); color: var(--on-surface-variant); }
+.lek-count { min-width: 32px; height: 28px; padding: 0 8px; border-radius: 14px; display: inline-grid; place-items: center; background: var(--surface-container-highest); color: var(--on-surface); font-weight: 800; font-size: var(--fs-small); }
+.lek-list { margin-top: -2px; }
+.lek-row { display: flex; align-items: center; gap: 14px; min-height: 80px; padding: 8px 12px; text-decoration: none; color: var(--on-surface); }
+.lek-row + .lek-row { border-top: 1px solid var(--outline-variant); }
+.lek-row:hover { background: color-mix(in srgb, var(--on-surface) 5%, transparent); }
+.lek-art { width: 60px; height: 64px; border-radius: var(--r-m); background: var(--surface-container-highest); display: grid; place-items: center; flex: none; overflow: hidden; padding: 4px; }
+.lek-art > svg { display: block; max-width: 100%; max-height: 100%; }
+.lek-ph { display: grid; place-items: center; color: var(--on-surface-variant); }
+.lek-ph svg { width: 26px; height: 26px; }
+.lek-main { display: flex; flex-direction: column; gap: 4px; }
+.lek-name { font-weight: 700; font-size: 1.0625rem; line-height: 1.25; overflow-wrap: anywhere; }
+.lek-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: var(--fs-small); color: var(--on-surface-variant); }
+.lek-badge { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--outline); font-size: var(--fs-xs); font-weight: 700; color: var(--on-surface-variant); }
+.lek-badge.on { background: var(--secondary-container); color: var(--on-secondary-container); border-color: transparent; }
+.lek-badge svg { width: 14px; height: 14px; }
+.chev { color: var(--on-surface-variant); display: inline-grid; flex: none; }
+/* karta leku */
+.lek-hero { display: flex; flex-direction: column; gap: 12px; background: var(--surface-container-low); border-radius: 28px; padding: 16px; }
+.lek-hero-top { display: flex; gap: 16px; align-items: center; }
+.lek-art-big { width: 108px; height: 168px; border-radius: 20px; padding: 8px; }
+.lek-hero-tx { display: flex; flex-direction: column; gap: 2px; }
+.lek-over { font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-surface-variant); margin-top: 8px; }
+.lek-over:first-child { margin-top: 0; }
+.lek-hero-name { font-size: var(--fs-h1); line-height: 1.15; font-weight: 800; overflow-wrap: anywhere; }
+.lek-form { font-weight: 700; }
+.lek-chiprow { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.lek-lpchip { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 12px; border-radius: 8px; background: var(--primary-container); color: var(--on-primary-container); font-weight: 800; font-size: var(--fs-small); }
+.lek-lpchip svg { width: 18px; height: 18px; }
+.lek-sec { display: flex; flex-direction: column; gap: 8px; }
+.lek-sec-t { font-size: 1.125rem; font-weight: 800; line-height: 1.3; color: var(--on-surface); scroll-margin-top: 76px; outline: none; }
+.lek-body { font-size: var(--fs-body); line-height: 1.5; color: var(--on-surface); }
+.lek-source { font-size: var(--fs-xs); line-height: 1.4; color: var(--on-surface-variant); border-top: 1px solid var(--outline-variant); padding-top: 8px; margin-top: 4px; }
+.lek-cond { display: flex; gap: 12px; align-items: center; }
+.lek-cond b { display: block; font-weight: 800; }
+.lek-cond-s { display: block; font-size: var(--fs-small); color: var(--on-surface-variant); }
+.lek-scenlist { display: flex; flex-direction: column; }
+.lek-scen { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 0; text-decoration: none; color: var(--on-surface); }
+.lek-scen + .lek-scen { border-top: 1px solid var(--outline-variant); }
+.lek-scen .grow { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.lek-scen-t { font-weight: 700; line-height: 1.3; }
+.lek-none { display: flex; align-items: center; gap: 12px; font-weight: 650; color: var(--on-surface); }
+.lek-none .lek-sh-ico { background: var(--surface-container-highest); color: var(--on-surface); }
+.lek-cap { font-size: var(--fs-small); color: var(--on-surface-variant); }
+.lek-actions-row { align-items: center; }
+.lek-flag { width: 56px; height: 56px; border: 1px solid var(--outline); border-radius: 50%; color: var(--on-surface); }
+.lek-legal { font-size: var(--fs-xs); line-height: 1.35; color: var(--on-surface-variant); text-align: center; }
+.lek-actions .btn svg { width: 22px; height: 22px; }
+.topbar h1.lek-bar-title { opacity: 0; transition: opacity 150ms; }
+.topbar h1.lek-bar-title.shown { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .topbar h1.lek-bar-title { transition: none; } }
+
+.seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.seg button svg { width: 20px; height: 20px; }
+.topbar.lek-scrolled { background: var(--surface-container); }
+.card.lek-sec .lek-sec-t { font-size: 1.125rem; line-height: 1.333; font-weight: 800; }
+.lek-sh-t { font-size: 1.0625rem; }
+.lek-chips .chip[aria-pressed="false"] { border-color: var(--outline); }

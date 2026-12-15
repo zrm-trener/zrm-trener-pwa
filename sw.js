@@ -2,7 +2,7 @@
  * CACHE_VERSION podbija tools/bump-version.sh przy każdym wdrożeniu.
  * Nowy SW instaluje się w tle i CZEKA; aplikacja sama decyduje, kiedy go włączyć
  * (nigdy w trakcie scenariusza ani quizu) — wiadomość SKIP_WAITING. */
-const CACHE_VERSION = "zrm-trener-0.8.3-29";
+const CACHE_VERSION = "zrm-trener-0.8.5-wiedza-31";
 const ASSETS = [
   "./",
   "./index.html",
@@ -25,6 +25,7 @@ const ASSETS = [
   "./js/backend.js",
   "./js/screens/onboarding.js",
   "./js/screens/tabs.js",
+  "./js/screens/wiedza.js",
   "./js/screens/scenario.js",
   "./js/screens/steps.js",
   "./js/screens/monitor.js",
@@ -78,6 +79,7 @@ const ASSETS = [
   "./content/quiz.json",
   "./content/nauka.json",
   "./content/wiedza.json",
+  "./content/leki-wiedza.json",
   "./icons/adaptive-background-432.png",
   "./icons/adaptive-background-432.svg",
   "./icons/adaptive-foreground-432.png",
