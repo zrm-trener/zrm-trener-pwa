@@ -1,6 +1,6 @@
 {
   "id": "kolka-01",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "Kolka nerkowa – silny ból brzucha u młodego mężczyzny",
   "status": "testowy",
   "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
@@ -12,7 +12,7 @@
   "level": "Średniozaawansowany",
   "estimatedMinutes": 12,
   "free": false,
-  "contentUpdated": "2026-12-06",
+  "contentUpdated": "2026-12-15",
   "startNodeId": "krok-w",
   "scene": {
     "firstImpression": "Wchodzicie do mieszkania. Mężczyzna, na oko około 35 lat, leży na podłodze w pokoju i zwija się z bólu. Co chwilę zmienia pozycję, nie może znaleźć ułożenia, które przyniosłoby ulgę. Trzyma się za prawy bok pod żebrami. Jest blady i spocony, mówi, że go mdli; przy was raz wymiotuje. Pokazuje, że ból schodzi mu do prawej pachwiny."
@@ -22,8 +22,8 @@
     "text": "Mężczyzna zgłasza silny ból brzucha, narastający od około godziny."
   },
   "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
-  "cardFile": "10-kolka-nerkowa-v1.md",
-  "cardVersion": "0.1 (v1)",
+  "cardFile": "10-kolka-nerkowa-v2.md",
+  "cardVersion": "0.2 (v2)",
   "categoryProposal": true,
   "categoryNote": "Kategoria 'als' – propozycja (gałąź anafilaksji może prowadzić do ścieżki ALS); `free: false` – propozycja; do decyzji Michała (P10-28).",
   "openPoints": [
@@ -60,7 +60,8 @@
     "P10-36",
     "P10-37",
     "P10-38",
-    "P10-39"
+    "P10-39",
+    "P10-40"
   ],
   "guidelinesBasis": "EAU Urolithiasis 2026 (pełne wytyczne; kolka), ChPL i ulotki użytych leków (Rejestr Produktów Leczniczych), Cochrane 2013 (przegląd systematyczny: opioidy w ostrym zapaleniu trzustki), ERC 2025 Special Circumstances (anafilaksja) i ALS; pomocniczo RCUK 2021 (obserwacja po anafilaksji), Macaluso 2012 (artykuł poglądowy), Soleimanpour 2012 (jedno badanie RCT), Knoph 2025 (przegląd narracyjny)",
   "paramSchema": [
@@ -790,7 +791,8 @@
           "required": true,
           "group": "bol",
           "delayProposal": true,
-          "note": "Jeśli pytanie o natężenie padło już w wywiadzie (w-nasilenie), grupa jest zaliczona (propozycja, P10-18)."
+          "note": "Jeśli pytanie o natężenie padło już w wywiadzie (w-nasilenie), grupa jest zaliczona (propozycja, P10-18).",
+          "notMonitorParam": true
         },
         {
           "id": "a-termometr",
@@ -813,7 +815,8 @@
           "delaySec": 3,
           "required": false,
           "group": "przytomnosc",
-          "delayProposal": true
+          "delayProposal": true,
+          "notMonitorParam": true
         },
         {
           "id": "a-ekg",
@@ -5551,7 +5554,7 @@
             "trend": "none"
           },
           "avpu": {
-            "value": "A",
+            "value": "V",
             "trend": "none"
           },
           "bol": {
@@ -5608,7 +5611,8 @@
           "delaySec": 3,
           "required": true,
           "group": "bol",
-          "delayProposal": true
+          "delayProposal": true,
+          "notMonitorParam": true
         },
         {
           "id": "r-pulsoksymetr",
@@ -5641,7 +5645,11 @@
           "required": true,
           "group": "skora",
           "delayProposal": true,
-          "result": "Wariant A: skóra bez wysypki, bez obrzęków, oddech bez świstów. Wariant ANA: pokrzywka blednie, obrzęk warg mniejszy. [wynik: PROPOZYCJA, P10-2]"
+          "result": "Wariant A: skóra bez wysypki, bez obrzęków, oddech bez świstów. Wariant ANA: pokrzywka blednie, obrzęk warg mniejszy. [wynik: PROPOZYCJA, P10-2]",
+          "resultByVariant": {
+            "A": "Skóra bez wysypki, bez obrzęków, oddech bez świstów.",
+            "B": "Pokrzywka blednie, obrzęk warg mniejszy."
+          }
         },
         {
           "id": "r-oddech",
@@ -5663,7 +5671,8 @@
           "delaySec": 3,
           "required": false,
           "group": "przytomnosc",
-          "delayProposal": true
+          "delayProposal": true,
+          "notMonitorParam": true
         }
       ],
       "finish": {
@@ -9318,6 +9327,12 @@
       "topic": "ChPL i ulotki – Rejestr Produktów Leczniczych",
       "result": "ZGODNE z wcześniejszym odczytem; różnice niżej",
       "detail": "Dokumenty ChPL i ulotek pobrano z Rejestru (rejestrymedyczne.ezdrowie.gov.pl, 2026-12-06): drotaweryna 20 mg/ml inj., ketoprofen 50 mg/ml inj., metamizol 500 mg/ml inj., lidokaina 20 mg/ml inj., paracetamol 10 mg/ml inf. oraz tabletki OTC (drotaweryna 40 mg, paracetamol 500 mg, ibuprofen 200 mg, metamizol 500 mg). Dawkowanie, przeciwwskazania, stężenia i opakowania zgodne z wcześniejszym odczytem z serwisów wtórnych. Różnice: (1) lidokaina – pkt 4.1 obejmuje też ból okołooperacyjny i neuropatyczny; kolka nadal poza wskazaniami; (2) drotaweryna inj. – pkt 6.2 „nie dotyczy” (wcześniej opisano jako brak stwierdzonej niezgodności), ampułka zawiera pirosiarczyn sodu i etanol; (3) ketoprofen – w Rejestrze jest też wpis importu równoległego bez dostępnej ChPL (nie sprawdzono); użyto ChPL produktu referencyjnego; (4) daty zatwierdzenia tekstów nie wynikają z wyciągu tekstowego dokumentów."
+    },
+    {
+      "date": "2026-12-15",
+      "topic": "v2: NRS i AVPU – widoczność wyniku w grze i omówieniu (P10-40)",
+      "result": "DECYZJE RECENZENTA wdrożone w danych",
+      "detail": "decyzje recenzenta (Paweł Janowicz, 2026-12-15, 17:26–20:52); zgłoszenie z aplikacji 22bc5989-6bca-40b3-b318-85b0b6e7b980 (15.12.2026, 13:47). Zmiany: notMonitorParam: true przy a-nrs, a-avpu, r-nrs, r-avpu; r-skora resultByVariant A/B (obecny wynik rozdzielony na warianty, bez zmian treści); krok-2r.paramsByVariant.B.avpu A → V. Punkty (2), (4) i (5) dotyczą silnika/UI (0.8.4, commit 36cd567 i następne), bez zmian danych poza powyższymi. Oznaczenia PROPOZYCJA przy liczbach stanów pozostają (P10-2 otwarty)."
     }
   ],
   "openPointsDetail": [
@@ -9565,6 +9580,13 @@
       "step": "krok-w (EAU 2025 i 2026, 3.4.1)",
       "status": "otwarty",
       "question": "EAU: wybór NLPZ zależy od ryzyka sercowo-naczyniowego (zalecenie silne), a NLPZ mogą pogorszyć czynność nerek przy obniżonym GFR. W wywiadzie pacjent mówi tylko, że poza kamieniem sprzed trzech lat jest zdrowy, i nie ma osobnego pytania o choroby serca i nerek. Propozycja: dodać opcjonalne pytanie o choroby serca, nerek i krwawienia z przewodu pokarmowego (odpowiedź: nie; brak pytania bez oceny). Dodać?"
+    },
+    {
+      "id": "P10-40",
+      "step": "krok-1, krok-2r, omówienie",
+      "status": "rozstrzygnięty",
+      "question": "Wyświetlanie wyniku NRS i AVPU (zgłoszenie 22bc5989): wynik obok przycisku w grze, wartości w omówieniu, NRS i AVPU w ponownej ocenie wariantu B, opis skóry zależny od wariantu, brzmienie wyniku.",
+      "decision": "rozstrzygnięty (Paweł Janowicz, 2026-12-15, 17:26–20:52): (1) notMonitorParam: true przy a-nrs, a-avpu, r-nrs, r-avpu; (2) w omówieniu wartość z każdego kroku; (3) wariant B, ponowna ocena po metamizolu: NRS 6/10, AVPU V; (4) wariant A po niepełnym leczeniu: krok 3 zostaje NRS 3/10; (5) brzmienie „NRS: 3/10”; (6) r-skora: tylko opis skóry dla rozgrywanego wariantu (resultByVariant)."
     }
   ],
   "changesAfterLegal": [

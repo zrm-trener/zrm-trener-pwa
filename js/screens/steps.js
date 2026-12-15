@@ -98,7 +98,9 @@ function renderAssessment(node, snap, api, sc) {
         const pv = s.params?.[r.pid];
         const show = Boolean(x.done && pv && pv.measured !== false);
         r.chip.hidden = !show;
-        r.chip.textContent = show ? `${shortOf(schema.get(r.pid).label)}: ${pv.value}` : "";
+        // Krótka forma jak w omówieniu (decyzja Pawła, pytanie 5): „NRS: 3/10”, „AVPU: A”. Inne parametry bez zmian.
+        const meta = schema.get(r.pid);
+        r.chip.textContent = show ? (SHORT_RESULT[r.pid] ? studentText(`${SHORT_RESULT[r.pid]}: ${pv.value}${meta.unit || ""}`) : `${shortOf(meta.label)}: ${pv.value}`) : "";
       }
     }
     warn.hidden = !(s.interactive?.inProgress > 0);
