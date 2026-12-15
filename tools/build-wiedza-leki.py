@@ -11,6 +11,9 @@ root = pathlib.Path(__file__).resolve().parent.parent
 src = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/workspace/zrm-trener/tresci-medyczne/leki-wiedza-v3.json")
 raw = src.read_bytes()
 d = json.loads(raw)
+# Nadpisania tytułów scenariuszy widocznych w zakładce Wiedza (tylko Wiedza; plik karty 06 się nie zmienia).
+# decyzja House'a 15.12, tytuł w karcie 06 zmieni House po zgodzie Pawła.
+TYTULY_WIEDZA = {"06": "Pediatria – NZK u dziecka, VF"}
 CONC = {"20": "Glukoza", "21": "Glukoza", "36": "Sodu chlorek", "37": "Sodu wodorowęglan"}
 def display(x):
     if x["lp"] in CONC:
@@ -28,7 +31,7 @@ out = {
     "version": d["version"], "date": d["date"], "source": d["source"],
     "zrodlo_plik": "tresci-medyczne/leki-wiedza-v3.json", "zrodlo_md5": hashlib.md5(raw).hexdigest(),
     "uwaga": "Kopia pól karty leku z pliku Doktora House. Bez dawek i pól redakcyjnych. Treść do weryfikacji przez Pawła.",
-    "karty": {k: {"scenariusz_id": v["scenariusz_id"], "tytul": v["tytul"]} for k, v in d["karty"].items()},
+    "karty": {k: {"scenariusz_id": v["scenariusz_id"], "tytul": TYTULY_WIEDZA.get(k, v["tytul"])} for k, v in d["karty"].items()},
     "drugs": drugs,
 }
 (root / "content/leki-wiedza.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
