@@ -250,6 +250,7 @@ export async function zrodlaScreen() {
       lic("Atkinson Hyperlegible Next", "AtkinsonHyperlegibleNext-OFL-1.1.txt", "Braille Institute · SIL Open Font License 1.1"),
       lic("Inter (znaki ₂, µ, →, ✓)", "Inter-OFL-1.1.txt", "The Inter Project Authors · SIL Open Font License 1.1 · podzbiór glifów")),
     h("p", { class: "small muted" }, "Ikony interfejsu i znak k1 „Sekunda”: opracowanie własne ZRM Trener. Bez zewnętrznych bibliotek JavaScript."),
+    h("p", { class: "small muted", "data-testid": "src-material-symbols" }, "Ikony „air” i „medication” (rysunki zastępcze tlenu i aerozolu w zakładce Wiedza → Leki): Material Symbols, Google, licencja Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)."),
   ], { backTo: "#/profil" });
 }
 

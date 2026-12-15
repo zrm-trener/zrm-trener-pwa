@@ -17,6 +17,7 @@ export const VERIFY_LABEL = "Treść do weryfikacji";
 export const KONS_LABEL = "Po konsultacji lub teletransmisji EKG";
 export const LEGAL_LINE = "Materiał edukacyjny. Dawek nie podajemy poza omówieniem scenariusza. Nie do użytku przy pacjencie.";
 export const NO_SCEN_TEXT = "Ten lek pojawi się w kolejnych scenariuszach";
+export const EMPTY_PRACTICED = "Nie ćwiczyłeś jeszcze żadnego leku w scenariuszu.";
 
 /* ---------------- dane ---------------- */
 let cached = null;
@@ -60,12 +61,39 @@ function ampEntry(d) {
   const s = G.subst.get(id);
   return s && s.kieszen !== "poza_v2" ? s : null;
 }
+/* Placeholdery wg postaci leku (QA Projektanta 0.8.5, pkt 2): płyny do wlewu, butelka i paracetamol — neutralny pojemnik
+ * ampularium-neutralny-v3.svg z PUSTĄ etykietą (bez nazwy i bez stężenia); tlen (Lp. 46) — ikona Material Symbols air;
+ * aerozol (Lp. 18) — ikona Material Symbols medication. Tło kafla zostaje. */
+const PH_NEUTRAL = new Set(["20", "29", "36", "39", "40", "41", "43"]);
+const MS_PATH = {
+  air: "M460-160q-32 0-59.5-16T356-220q-11-20-.5-40t32.5-20q13 0 23 8t18 18q5 7 13.5 10.5T460-240q17 0 28.5-11.5T500-280q0-17-11.5-28.5T460-320H120q-17 0-28.5-11.5T80-360q0-17 11.5-28.5T120-400h340q50 0 85 35t35 85q0 50-35 85t-85 35ZM120-560q-17 0-28.5-11.5T80-600q0-17 11.5-28.5T120-640h500q25 0 42.5-17.5T680-700q0-25-17.5-42.5T620-760q-16 0-30 7.5T568-731q-7 12-17 21.5t-24 9.5q-20 0-32.5-15t-6.5-32q14-42 50.5-67.5T620-840q58 0 99 41t41 99q0 58-41 99t-99 41H120Zm678 308q-20 9-39-2.5T740-288q0-14 9.5-23.5T771-328q14-8 21.5-22t7.5-30q0-25-17.5-42.5T740-440H120q-17 0-28.5-11.5T80-480q0-17 11.5-28.5T120-520h620q58 0 99 41t41 99q0 42-22 76.5T798-252Z",
+  medication: "M420-360v40q0 25 17.5 42.5T480-260q25 0 42.5-17.5T540-320v-40h40q25 0 42.5-17.5T640-420q0-25-17.5-42.5T580-480h-40v-40q0-25-17.5-42.5T480-580q-25 0-42.5 17.5T420-520v40h-40q-25 0-42.5 17.5T320-420q0 25 17.5 42.5T380-360h40ZM280-120q-33 0-56.5-23.5T200-200v-440q0-33 23.5-56.5T280-720h400q33 0 56.5 23.5T760-640v440q0 33-23.5 56.5T680-120H280Zm0-80h400v-440H280v440Zm0-560q-17 0-28.5-11.5T240-800q0-17 11.5-28.5T280-840h400q17 0 28.5 11.5T720-800q0 17-11.5 28.5T680-760H280Zm0 120v440-440Z",
+};
+function msIcon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 -960 960 960"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+  svg.setAttribute("data-ms", name); svg.classList.add("lek-ms");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", MS_PATH[name]); path.setAttribute("fill", "currentColor");
+  svg.append(path);
+  return svg;
+}
+function placeholder(d) {
+  const lp = String(d.lp);
+  if (PH_NEUTRAL.has(lp)) {
+    const svg = substanceSvg({ opakowanie: "neutralny", etykieta: [""], grupa: null, szklo: null });
+    if (svg) { svg.style.height = "100%"; svg.style.width = "100%"; svg.setAttribute("data-ph", "neutralny"); return h("span", { class: "lek-ph lek-ph-neutral" }, svg); }
+  }
+  if (lp === "46") return h("span", { class: "lek-ph lek-ph-ms", "data-ph": "air" }, msIcon("air"));
+  if (lp === "18") return h("span", { class: "lek-ph lek-ph-ms", "data-ph": "medication" }, msIcon("medication"));
+  return h("span", { class: "lek-ph", "data-ph": "pill" }, icon("pill"));
+}
 export function artwork(d, big = false) {
   const wrap = h("span", { class: big ? "lek-art lek-art-big" : "lek-art", "aria-hidden": "true" });
   const s = ampEntry(d);
   const svg = s ? substanceSvg(s) : null;
   if (svg) { svg.style.height = "100%"; svg.style.width = "100%"; wrap.append(svg); }
-  else wrap.append(h("span", { class: "lek-ph" }, icon("pill")));
+  else wrap.append(placeholder(d));
   return wrap;
 }
 const loadArt = () => loadGrafika(new URL("./scenarios/grafika/", document.baseURI).href).catch(() => false);
@@ -108,7 +136,7 @@ export async function lekiPanel() {
       ...(items.length
         ? [...sec(sam, sectionHead("user", "Podajesz samodzielnie", "Wg wykazu, bez dodatkowego warunku.", sam.length)),
            ...sec(kons, sectionHead("phone", KONS_LABEL, "Tylko po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis.", kons.length))]
-        : [h("p", { class: "muted", style: { textAlign: "center", padding: "24px" } }, "Nic nie znaleziono. Spróbuj innego słowa.")]));
+        : [h("p", { class: "muted", "data-testid": "leki-pusto", style: { textAlign: "center", padding: "24px" } }, filter === "cwiczone" && !q ? EMPTY_PRACTICED : "Nic nie znaleziono. Spróbuj innego słowa.")]));
   };
   const FILTERS = [["wszystkie", "Wszystkie"], ["samodzielnie", "Samodzielnie"], ["konsultacja", "Po konsultacji"], ["cwiczone", "Ćwiczone"]];
   const chips = FILTERS.map(([k, label]) => h("button", { class: "chip", type: "button", "data-f": k, "data-testid": `leki-chip-${k}`, "aria-pressed": String(k === filter), onclick: () => {
@@ -122,7 +150,7 @@ export async function lekiPanel() {
   return h("div", { class: "stack", "data-testid": "leki-panel" },
     h("label", { class: "row lek-search" }, icon("search"), h("span", { class: "sr-only" }, "Szukaj leku po nazwie"),
       h("input", { type: "search", "data-testid": "leki-szukaj", placeholder: "Szukaj leku po nazwie", autocomplete: "off", oninput: (e) => { q = norm(e.target.value); draw(); } })),
-    h("div", { class: "chips lek-chips", role: "group", "aria-label": "Filtry leków" }, chips),
+    h("div", { class: "lek-chips-wrap" }, h("div", { class: "chips lek-chips", role: "group", "aria-label": "Filtry leków" }, chips)),
     listBox,
     h("p", { class: "small muted row", "data-testid": "leki-offline", style: { justifyContent: "center" } }, icon("download"), "Wszystko dostępne offline"));
 }
