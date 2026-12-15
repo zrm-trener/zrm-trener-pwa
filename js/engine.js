@@ -247,6 +247,12 @@ export function validateScenario(scenario) {
       }
     }
   }
+  for (const [key, node] of Object.entries(nodes)) {
+    if (node?.variantParamsOverStage == null) continue;
+    const v = node.variantParamsOverStage;
+    if (!Array.isArray(v) || !v.length || !v.every((k) => typeof k === "string" && k)) throw new ScenarioError("Węzeł „" + key + "”: variantParamsOverStage musi być niepustą listą nazw parametrów.");
+    if (!node.paramsByVariant || typeof node.paramsByVariant !== "object") throw new ScenarioError("Węzeł „" + key + "”: variantParamsOverStage wymaga pola paramsByVariant.");
+  }
   const lad = scenario.deteriorationLadder;
   if (lad != null) {
     if (!Array.isArray(lad.stages) || !lad.stages.length) throw new ScenarioError("deteriorationLadder.stages musi być niepustą tablicą.");
@@ -428,8 +434,15 @@ export function createEngine(scenario, options = {}) {
       patient = overlay(patient, node.paramsByVariant?.[variant] ?? node.params, schema);
       const st = ladderStage(stage);
       if (stage >= 1 && !arrested && node.branch !== "nzk" && st && typeof st.params === "object") patient = overlay(patient, st.params, schema);
-      // Decyzja Pawła (pytanie 3, 15.12): karta 10, wariant B, ponowna ocena po leczeniu anafilaksji (krok-2r) — NRS z paramsByVariant.B.bol tego kroku (6), a nie ze stanu etapu 2 drabiny (9). Tylko pole bol; AVPU i pozostałe parametry bez zmian (AVPU otwarte).
-      if (scenario.id === "kolka-01" && variant === "B" && node.id === "krok-2r" && stage >= 1 && node.paramsByVariant?.B?.bol) patient = overlay(patient, { bol: node.paramsByVariant.B.bol }, schema);
+      // Ogólny mechanizm (sterowany JSON): pole kroku variantParamsOverStage: ["bol", ...] — po nałożeniu parametrów etapu drabiny
+      // wymienione parametry wracają do wartości paramsByVariant[wariant] tego kroku (tylko gdy krok ma je dla tego wariantu). Bez tego pola zachowanie bez zmian.
+      const vp = node.paramsByVariant?.[variant];
+      const overStage = Array.isArray(node.variantParamsOverStage) && stage >= 1 && !arrested && node.branch !== "nzk" && vp;
+      if (overStage) { const pick = {}; for (const k of node.variantParamsOverStage) if (vp[k] != null) pick[k] = vp[k]; if (Object.keys(pick).length) patient = overlay(patient, pick, schema); }
+      // TODO(po scaleniu JSON karty 10 z "variantParamsOverStage": ["bol"] w krok-2r): usunąć poniższy tymczasowy wyjątek.
+      // TYMCZASOWY fallback — decyzja Pawła (pytanie 3, 15.12): karta 10, wariant B, krok-2r — NRS z paramsByVariant.B.bol (6), a nie z etapu 2 (9). Tylko bol; AVPU otwarte.
+      // Działa tylko, dopóki krok nie ma pola variantParamsOverStage (wtedy decyduje wyłącznie pole).
+      if (!Array.isArray(node.variantParamsOverStage) && scenario.id === "kolka-01" && variant === "B" && node.id === "krok-2r" && stage >= 1 && node.paramsByVariant?.B?.bol) patient = overlay(patient, { bol: node.paramsByVariant.B.bol }, schema);
       // wariant B: parametry poprawnej opcji bez wersji dla B (paramsAfterVariantB / gradeByVariant) nie nadpisują paramsByVariant.B węzła
       const afterApplied = !(genericAfter && node.paramsByVariant?.[variant]);
       if (afterApplied) patient = overlay(patient, paramsAfter, schema);
