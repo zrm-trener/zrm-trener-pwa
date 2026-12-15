@@ -971,7 +971,6 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .lek-chips-wrap::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 0; width: 24px; pointer-events: none; background: linear-gradient(to right, transparent, var(--surface)); }
 .lek-chips { gap: 4px; }
 .lek-chips .chip { padding-left: 6px; padding-right: 6px; }
-@media (max-width: 370px) { .lek-chips { gap: 4px; } .lek-chips .chip { padding-left: 4px; padding-right: 4px; } }
 /* 2. placeholdery */
 .lek-ph-neutral { display: grid; place-items: center; width: 100%; height: 100%; }
 .lek-ph-neutral > svg { display: block; max-width: 100%; max-height: 100%; }
@@ -981,3 +980,12 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .lek-badge { white-space: nowrap; flex: none; }
 .lek-lp { white-space: nowrap; }
 .lek-badge { padding-left: 4px; padding-right: 4px; }
+/* ---------- QA2 0.8.5-wiedza ---------- */
+/* 1. neutralny pojemnik skalowany jak inne opakowania: wypełnia kafel (z jego paddingiem), SVG zachowuje proporcje (domyślne preserveAspectRatio = meet) */
+.lek-ph.lek-ph-neutral { width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.lek-ph-neutral > svg { width: 100% !important; height: 100% !important; max-width: 100%; max-height: 100%; object-fit: contain; }
+/* 2. chipy: padding M3 — 16 px po bokach, 8 px przed ikoną ✓ przy zaznaczonym; odstęp 8 px */
+.lek-chips { gap: 8px; }
+.lek-chips .chip { padding-left: 16px; padding-right: 16px; }
+.lek-chips .chip[aria-pressed="true"] { padding-left: 8px; }
+.lek-chips .chip { gap: 8px; }

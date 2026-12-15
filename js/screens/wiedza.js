@@ -146,11 +146,30 @@ export async function lekiPanel() {
   } }, k === filter ? icon("check") : null, label));
   const refreshIcons = () => chips.forEach((c) => { const on = c.getAttribute("aria-pressed") === "true"; const ic = c.querySelector("svg"); if (on && !ic) c.prepend(icon("check")); if (!on && ic) ic.remove(); });
   chips.forEach((c) => c.addEventListener("click", refreshIcons));
+  // QA2 pkt 3: po wybraniu chipu przewiń rząd tak, żeby zaznaczony chip był cały widoczny (tylko w poziomie, bez przewijania strony)
+  const chipsRow = h("div", { class: "chips lek-chips", role: "group", "aria-label": "Filtry leków" }, chips);
+  const revealChip = (chip) => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const x = window.scrollX, y = window.scrollY;
+    chip.scrollIntoView({ inline: "nearest", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+    // rząd ma padding 16 px: jeśli chip stoi w strefie paddingu (przy krawędzi), dosuń go o tę różnicę
+    const fix = () => {
+      const rr = chipsRow.getBoundingClientRect(), cr = chip.getBoundingClientRect();
+      const padL = parseFloat(getComputedStyle(chipsRow).paddingLeft) || 0, padR = parseFloat(getComputedStyle(chipsRow).paddingRight) || 0;
+      let dx = 0;
+      if (cr.left < rr.left + padL) dx = cr.left - (rr.left + padL);
+      else if (cr.right > rr.right - padR) dx = cr.right - (rr.right - padR);
+      if (Math.abs(dx) > 0.5) chipsRow.scrollBy({ left: dx, behavior: reduce ? "auto" : "smooth" });
+      if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y); // strona nie przewija się w pionie
+    };
+    if (reduce) fix(); else setTimeout(fix, 450);
+  };
+  chips.forEach((c) => c.addEventListener("click", () => revealChip(c)));
   draw();
   return h("div", { class: "stack", "data-testid": "leki-panel" },
     h("label", { class: "row lek-search" }, icon("search"), h("span", { class: "sr-only" }, "Szukaj leku po nazwie"),
       h("input", { type: "search", "data-testid": "leki-szukaj", placeholder: "Szukaj leku po nazwie", autocomplete: "off", oninput: (e) => { q = norm(e.target.value); draw(); } })),
-    h("div", { class: "lek-chips-wrap" }, h("div", { class: "chips lek-chips", role: "group", "aria-label": "Filtry leków" }, chips)),
+    h("div", { class: "lek-chips-wrap" }, chipsRow),
     listBox,
     h("p", { class: "small muted row", "data-testid": "leki-offline", style: { justifyContent: "center" } }, icon("download"), "Wszystko dostępne offline"));
 }
