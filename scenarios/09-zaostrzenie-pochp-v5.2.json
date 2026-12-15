@@ -1,6 +1,6 @@
 {
   "id": "pochp-01",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "title": "Zaostrzenie POChP – duszność u starszej pacjentki",
   "status": "testowy",
   "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
@@ -30,8 +30,8 @@
     "text": "Starsza kobieta zgłasza złe samopoczucie, trudności w oddychaniu, duszność."
   },
   "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
-  "cardFile": "09-zaostrzenie-pochp-v5.1.md",
-  "cardVersion": "0.5.1 (v5.1)",
+  "cardFile": "09-zaostrzenie-pochp-v5.2.md",
+  "cardVersion": "0.5.2 (v5.2)",
   "categoryProposal": true,
   "categoryNote": "Kategoria 'als' – propozycja (scenariusz zawiera ścieżkę ALS po NZK); `free: false` – propozycja; do decyzji Michała.",
   "openPoints": [
@@ -90,7 +90,9 @@
     "P09-55",
     "P09-56",
     "P09-57",
-    "P09-58"
+    "P09-58",
+    "P09-59",
+    "P09-60"
   ],
   "guidelinesBasis": "Raport GOLD 2027/2025 (zaostrzenia); wytyczne BTS 2017 (tlen); wytyczne ERC 2025 (ALS); pomocniczo badanie Austin 2010",
   "paramSchema": [
@@ -331,7 +333,9 @@
       "P09-26",
       "P09-54",
       "P09-57",
-      "P09-58"
+      "P09-58",
+      "P09-59",
+      "P09-60"
     ],
     "deteriorationLadder": {
       "oneShiftPerStep": true,
@@ -382,14 +386,19 @@
     "paramsAfterCombos": {
       "node": "krok-3",
       "requiresEngineRule": true,
-      "spec": "eksport-dla-defibrylatora/2026-12-15/spec-regula-paramsAfterCombos-v5.1.md",
+      "spec": "eksport-dla-defibrylatora/2026-12-15/spec-regula-paramsAfterCombos-v5.2.md",
       "proposal": true,
       "didacticChoice": true,
-      "note": "Reguła silnika (v5.1): po zbiorczym wyliczeniu parametrów (paramsAfterMerge) i tylko bez błędnej ampułki/dawki – pierwsza pasująca kombinacja z allOf nadpisuje parametry (paramsAfterByVariant) i może dodać komunikat (message → statusText kroku). Kombinacje w kolejności priorytetu: salbutamol + oba sterydy, oba sterydy bez salbutamolu, salbutamol + jeden steryd. Starszy silnik ignoruje pole.",
+      "note": "Reguła silnika (v5.1): po zbiorczym wyliczeniu parametrów (paramsAfterMerge) i tylko bez błędnej ampułki/dawki – pierwsza pasująca kombinacja z allOf nadpisuje parametry (paramsAfterByVariant) i może dodać komunikat (message → statusText kroku). Kombinacje w kolejności priorytetu: salbutamol + oba sterydy, oba sterydy bez salbutamolu, salbutamol + jeden steryd. Starszy silnik ignoruje pole. v5.2: opcjonalne pole kombinacji carryForward (lista parametrów, np. [\"spo2\"]) – wartość z wyniku kombinacji utrzymuje się w kolejnych węzłach do zdarzenia klinicznego (spec v5.2).",
       "openPoints": [
         "P09-54",
         "P09-57",
-        "P09-58"
+        "P09-58",
+        "P09-59",
+        "P09-60"
+      ],
+      "carryForwardUsedBy": [
+        "salbutamol-oba-sterydy"
       ]
     }
   },
@@ -5429,7 +5438,7 @@
         "inAmbulance": "Glukoza 5% (Lp. 20) i glukoza 20% (Lp. 21) są w tej karetce (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 03:51). W zaostrzeniu POChP pozostają dystraktorami (nie są leczeniem zaostrzenia).",
         "nebulisationLink": "Maska z nebulizatorem na tlenie 6–9 l/min (na pokrętle: 6, 7 i 9) (krok 2) + ampułka salbutamolu (Lp. 42) i 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40)."
       },
-      "paramsAfterRule": "Łączenie parametrów po kilku lekach (zasada silnika, propozycja, P09-43): dla każdego parametru monitora lepszy jest ten poprawnie podany lek, którego wartość jest bliżej celu `favorable` z `paramSchema` (odległość 0, gdy wartość leży w przedziale `toward`; poza przedziałem — odległość do bliższej granicy; dla ciśnienia bierze się skurczowe). Przy remisie (ta sama odległość) wygrywa lek podany później. Błędna ampułka lub błędna opcja podkroku nadpisuje stan swoim `paramsAfter` i przesuwa etap o `stageDelta`. Jeśli gracz nie poda żadnego leku i zakończy krok: `noSelection.paramsAfter` (pogorszenie jak przy nieleczonej obturacji, zgodne z drabiną) i przesunięcie etapu o `noSelection.stageDelta`. Po tym wyliczeniu (tylko gdy w kroku nie ma błędnej ampułki ani błędnej dawki) działa reguła paramsAfterCombos: pierwsza pasująca kombinacja (salbutamol + oba sterydy; oba sterydy bez salbutamolu; salbutamol + jeden steryd) nadpisuje parametry wartościami kombinacji, a salbutamol + oba sterydy dodatkowo pokazuje komunikat „Pacjentka czuje się znacznie lepiej, oddycha wyraźnie łatwiej.” (dydaktyczne przyspieszenie, decyzje recenzenta 2026-12-15, P09-50 / P09-54 / P09-57 / P09-58). Sam steryd bez kombinacji używa paramsAfter swojej ampułki (lekka poprawa).",
+      "paramsAfterRule": "Łączenie parametrów po kilku lekach (zasada silnika, propozycja, P09-43): dla każdego parametru monitora lepszy jest ten poprawnie podany lek, którego wartość jest bliżej celu `favorable` z `paramSchema` (odległość 0, gdy wartość leży w przedziale `toward`; poza przedziałem — odległość do bliższej granicy; dla ciśnienia bierze się skurczowe). Przy remisie (ta sama odległość) wygrywa lek podany później. Błędna ampułka lub błędna opcja podkroku nadpisuje stan swoim `paramsAfter` i przesuwa etap o `stageDelta`. Jeśli gracz nie poda żadnego leku i zakończy krok: `noSelection.paramsAfter` (pogorszenie jak przy nieleczonej obturacji, zgodne z drabiną) i przesunięcie etapu o `noSelection.stageDelta`. Po tym wyliczeniu (tylko gdy w kroku nie ma błędnej ampułki ani błędnej dawki) działa reguła paramsAfterCombos: pierwsza pasująca kombinacja (salbutamol + oba sterydy; oba sterydy bez salbutamolu; salbutamol + jeden steryd) nadpisuje parametry wartościami kombinacji, a salbutamol + oba sterydy dodatkowo pokazuje komunikat „Pacjentka czuje się znacznie lepiej, oddycha wyraźnie łatwiej.” (dydaktyczne przyspieszenie, decyzje recenzenta 2026-12-15, P09-50 / P09-54 / P09-57 / P09-58). Sam steryd bez kombinacji używa paramsAfter swojej ampułki (lekka poprawa). v5.2 (carryForward): kombinacja salbutamol + oba sterydy utrzymuje SpO₂ osiągnięte po lekach (A 97, B 94) w kolejnych krokach do zdarzenia klinicznego (spec v5.2; decyzja recenzenta (Paweł Janowicz, 2026-12-15, rozmowa telefoniczna, ok. 13:49), P09-57).",
       "paramsAfterMerge": {
         "mode": "closestToFavorable",
         "tieBreak": "laterDrug",
@@ -5558,7 +5567,9 @@
         "P09-51",
         "P09-54",
         "P09-57",
-        "P09-58"
+        "P09-58",
+        "P09-59",
+        "P09-60"
       ],
       "proposal": true,
       "reviewNote": "Węzeł `drugSelection` – format do wdrożenia przez Defibrylatora Kodu; liczby i oceny = PROPOZYCJA.",
@@ -5641,14 +5652,18 @@
           "proposal": true,
           "decisionBy": "decyzje recenzenta (Paweł Janowicz, 2026-12-15): wariant B (steryd + nebulizacja = większa poprawa, dydaktyczne przyspieszenie); 11:21 – sam steryd lekka poprawa, salbutamol + oba sterydy „znacznie lepiej”, hierarchia efektów; 11:22 – SpO₂ +3 na każdy steryd, sumowanie, górny limit 98",
           "valuesNote": "Liczby = didacticChoice Doktora House, do weryfikacji Pawła (P09-54, P09-57).",
-          "engineSpec": "eksport-dla-defibrylatora/2026-12-15/spec-regula-paramsAfterCombos-v5.1.md",
+          "engineSpec": "eksport-dla-defibrylatora/2026-12-15/spec-regula-paramsAfterCombos-v5.2.md",
           "fallbackWithoutRule": "silnik bez reguły ignoruje pole: kombinacje pokazują wartości z merge pojedynczych leków (steryd + salbutamol: salbutamol; dwa sterydy: wartość bliższa celowi SpO₂), bez komunikatu",
           "openPoints": [
             "P09-50",
             "P09-54",
             "P09-57",
             "P09-58"
-          ]
+          ],
+          "carryForward": [
+            "spo2"
+          ],
+          "carryForwardNote": "Po zakończeniu kroku 3 SpO₂ osiągnięte po lekach (A 97%, B 94%) utrzymuje się w kolejnych węzłach aż do końca (krok 3b–7, krok-z), zamiast wracać do stałych wartości węzłów (A 91, B 88). Kończy je zdarzenie kliniczne: wybór/timeout ze zmianą stanu (paramsAfter różne od bazy węzła), wzrost etapu drabiny pogorszenia, NZK. Oddechy, tętno, ciśnienie, EtCO₂ – jak w węzłach. decyzja recenzenta (Paweł Janowicz, 2026-12-15, rozmowa telefoniczna, ok. 13:49); didacticChoice, P09-57."
         },
         {
           "id": "oba-sterydy-bez-salbutamolu",
@@ -5712,7 +5727,7 @@
           "proposal": true,
           "decisionBy": "decyzje recenzenta (Paweł Janowicz, 2026-12-15): wariant B (steryd + nebulizacja = większa poprawa, dydaktyczne przyspieszenie); 11:21 – sam steryd lekka poprawa, salbutamol + oba sterydy „znacznie lepiej”, hierarchia efektów; 11:22 – SpO₂ +3 na każdy steryd, sumowanie, górny limit 98",
           "valuesNote": "Liczby = didacticChoice Doktora House, do weryfikacji Pawła (P09-54, P09-57).",
-          "engineSpec": "eksport-dla-defibrylatora/2026-12-15/spec-regula-paramsAfterCombos-v5.1.md",
+          "engineSpec": "eksport-dla-defibrylatora/2026-12-15/spec-regula-paramsAfterCombos-v5.2.md",
           "fallbackWithoutRule": "silnik bez reguły ignoruje pole: kombinacje pokazują wartości z merge pojedynczych leków (steryd + salbutamol: salbutamol; dwa sterydy: wartość bliższa celowi SpO₂), bez komunikatu",
           "openPoints": [
             "P09-50",
@@ -5784,7 +5799,7 @@
           "proposal": true,
           "decisionBy": "decyzje recenzenta (Paweł Janowicz, 2026-12-15): wariant B (steryd + nebulizacja = większa poprawa, dydaktyczne przyspieszenie); 11:21 – sam steryd lekka poprawa, salbutamol + oba sterydy „znacznie lepiej”, hierarchia efektów; 11:22 – SpO₂ +3 na każdy steryd, sumowanie, górny limit 98",
           "valuesNote": "Liczby = didacticChoice Doktora House, do weryfikacji Pawła (P09-54, P09-57).",
-          "engineSpec": "eksport-dla-defibrylatora/2026-12-15/spec-regula-paramsAfterCombos-v5.1.md",
+          "engineSpec": "eksport-dla-defibrylatora/2026-12-15/spec-regula-paramsAfterCombos-v5.2.md",
           "fallbackWithoutRule": "silnik bez reguły ignoruje pole: kombinacje pokazują wartości z merge pojedynczych leków (steryd + salbutamol: salbutamol; dwa sterydy: wartość bliższa celowi SpO₂), bez komunikatu",
           "openPoints": [
             "P09-50",
@@ -6086,7 +6101,7 @@
           }
         }
       },
-      "explanation": "Po rozpoczęciu tlenoterapii i podaniu leków trzeba sprawdzić, czy saturacja mieści się w celu 88–92%, czy częstość oddechów, tętno, ciśnienie i przytomność się poprawiły, czy też stan stoi w miejscu albo się pogarsza. Ten wynik – a nie sama poprawność wcześniejszych decyzji – ustala, czy dalszy przebieg to wariant A (wyraźna poprawa), czy B (poprawa niepełna, niewystarczająca). Pomiar zależy od zestawu leków z kroku 3 (SpO₂ / oddechy na minutę / tętno na minutę, ciśnienie; AVPU A). Salbutamol w nebulizacji + oba glikokortykosteroidy: wariant A 97% / 20 / 96, 136/82; wariant B 94% / 25 / 106, 144/86 (komunikat: „Pacjentka czuje się znacznie lepiej, oddycha wyraźnie łatwiej.”). Salbutamol + jeden glikokortykosteroid: A 94% / 23 / 102, 138/84; B 91% / 27 / 110, 148/88. Sam salbutamol: A 91% / 24 / 104, 140/85; B 88% / 28 / 112, 150/90. Oba glikokortykosteroidy bez salbutamolu: A 96% / 25 / 105, 142/86; B 94% / 29 / 111, 150/90. Jeden glikokortykosteroid bez salbutamolu: A 93% / 25 / 106, 143/87; B 91% / 29 / 112, 150/90. Każdy glikokortykosteroid podnosi SpO₂ o 3 punkty (efekty się sumują, górny limit 98%). Szybką poprawę daje głównie salbutamol w nebulizacji i tlen kontrolowany. W rzeczywistości glikokortykosteroid ogólnoustrojowy działa po kilku godzinach; w scenariuszu jego efekt jest dydaktycznie przyspieszony. W POChP celem jest SpO₂ 88–92%. Jeśli saturacja przekracza 92% (w scenariuszu możliwe po glikokortykosteroidzie i salbutamolu), należy zmniejszyć przepływ tlenu (do najmniejszego, który utrzymuje 88–92%), bo nadmiar tlenu grozi hiperkapnią. [didacticChoice, decyzja recenzenta 2026-12-15 11:22, P09-57; ocenianie tlenu w kroku 2 bez zmian; BTS 2017, rekomendacja G1 – miareczkowanie do zakresu 88–92%; dokładne miejsce zdania „zmniejszyć przepływ” w źródle do potwierdzenia] W wariancie A stan poprawia się dalej w kolejnych minutach (krok 3b i 4: 91% / 18 / 88, 135/80). W wariancie B w krokach 3b–7 obowiązuje stan niepełnej poprawy (88% / 27 / 110, 148/88; P09-57). [liczby: PROPOZYCJA, didacticChoice, P09-2 / P09-34 / P09-50 / P09-53 / P09-54 / P09-57 / P09-58; decyzje recenzenta 2026-12-15]",
+      "explanation": "Po rozpoczęciu tlenoterapii i podaniu leków trzeba sprawdzić, czy saturacja mieści się w celu 88–92%, czy częstość oddechów, tętno, ciśnienie i przytomność się poprawiły, czy też stan stoi w miejscu albo się pogarsza. Ten wynik – a nie sama poprawność wcześniejszych decyzji – ustala, czy dalszy przebieg to wariant A (wyraźna poprawa), czy B (poprawa niepełna, niewystarczająca). Pomiar zależy od zestawu leków z kroku 3 (SpO₂ / oddechy na minutę / tętno na minutę, ciśnienie; AVPU A). Salbutamol w nebulizacji + oba glikokortykosteroidy: wariant A 97% / 20 / 96, 136/82; wariant B 94% / 25 / 106, 144/86 (komunikat: „Pacjentka czuje się znacznie lepiej, oddycha wyraźnie łatwiej.”). Salbutamol + jeden glikokortykosteroid: A 94% / 23 / 102, 138/84; B 91% / 27 / 110, 148/88. Sam salbutamol: A 91% / 24 / 104, 140/85; B 88% / 28 / 112, 150/90. Oba glikokortykosteroidy bez salbutamolu: A 96% / 25 / 105, 142/86; B 94% / 29 / 111, 150/90. Jeden glikokortykosteroid bez salbutamolu: A 93% / 25 / 106, 143/87; B 91% / 29 / 112, 150/90. Każdy glikokortykosteroid podnosi SpO₂ o 3 punkty (efekty się sumują, górny limit 98%). Szybką poprawę daje głównie salbutamol w nebulizacji i tlen kontrolowany. W rzeczywistości glikokortykosteroid ogólnoustrojowy działa po kilku godzinach; w scenariuszu jego efekt jest dydaktycznie przyspieszony. W POChP celem jest SpO₂ 88–92%. Jeśli saturacja przekracza 92% (w scenariuszu możliwe po glikokortykosteroidzie i salbutamolu), należy zmniejszyć przepływ tlenu (do najmniejszego, który utrzymuje 88–92%), bo nadmiar tlenu grozi hiperkapnią. [didacticChoice, decyzja recenzenta 2026-12-15 11:22, P09-57; ocenianie tlenu w kroku 2 bez zmian; BTS 2017, rekomendacja G1 – miareczkowanie do zakresu 88–92%; dokładne miejsce zdania „zmniejszyć przepływ” w źródle do potwierdzenia] W krokach 3b–7 oddechy, tętno i ciśnienie są ustalone przez węzły (A 18 / 88, 135/80; B 27 / 110, 148/88; P09-56, P09-60). SpO₂: po salbutamolu z obydwoma glikokortykosteroidami zostaje na poziomie osiągniętym po lekach (A 97%, B 94%) do końca scenariusza, o ile nie nastąpi nowe zdarzenie kliniczne zmieniające stan (np. wybór pogarszający stan albo zwłoka, wzrost etapu pogorszenia, NZK; carryForward, spec v5.2); na pozostałych ścieżkach – jak w węzłach (A 91%, B 88%; P09-59). Jeśli saturacja nadal przekracza 92%, w omówieniu kroków 4/4b jest zdanie o zmniejszeniu przepływu tlenu. [didacticChoice, decyzja recenzenta (Paweł Janowicz, 2026-12-15, rozmowa telefoniczna, ok. 13:49), P09-57] [liczby: PROPOZYCJA, didacticChoice, P09-2 / P09-34 / P09-50 / P09-53 / P09-54 / P09-57 / P09-58; decyzje recenzenta 2026-12-15]",
       "source": "BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), m.in. monitorowanie SpO₂ i utrzymanie celu 88–92% po rozpoczęciu lub zmianie tlenoterapii (m.in. obserwacja po rozpoczęciu tlenu; ciągły pomiar do ustabilizowania lub do szpitala – parafraza, bez kopiowania tabel); GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, rozdz. 4 (ocena odpowiedzi na leczenie zaostrzenia).",
       "explanationOrigin": "derived",
       "proposal": true,
@@ -6100,7 +6115,9 @@
         "P09-53",
         "P09-54",
         "P09-57",
-        "P09-58"
+        "P09-58",
+        "P09-59",
+        "P09-60"
       ],
       "reviewNote": "Limity czasu oraz czy kilka braków składa się w jeden błąd – P09-34. Pomiar EtCO₂ został usunięty z odpowiedzi gracza w tym kroku (decyzja Michała Janowicza, 2026-12-14 14:16; EtCO₂ zostaje tylko w ścieżce NZK), więc pytanie o ocenę braku EtCO₂ w tym kroku jest bezprzedmiotowe do czasu recenzji tej decyzji. Otwarte pytanie do Pawła: czy poza NZK na monitorze zostaje kafelek EtCO₂ i kapnografia."
     },
@@ -6712,7 +6729,7 @@
       "id": "krok-4",
       "type": "decision",
       "stepTitle": "Krok 4 · Transport do szpitala czy pozostawienie w domu",
-      "situation": "Po leczeniu duszność ustąpiła. Pacjentka jest przytomna, mówi pełnymi zdaniami, nie pracują mięśnie dodatkowe. Parametry w normie: SpO₂ 91% na tlenie kontrolowanym, 18 oddechów/min, tętno 88/min, ciśnienie 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A. Pacjentka mówi, że czuje się lepiej i nie chce jechać do szpitala. Prosi o pozostawienie w domu z zaleceniem kontroli u lekarza POZ. [liczby parametrów: PROPOZYCJA, P09-2]",
+      "situation": "Po leczeniu duszność ustąpiła. Pacjentka jest przytomna, mówi pełnymi zdaniami, nie pracują mięśnie dodatkowe. Parametry dobre: SpO₂ wg monitora (91–97%, zależnie od leczenia w kroku 3; cel 88–92%) na tlenie kontrolowanym, 18 oddechów/min, tętno 88/min, ciśnienie 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A. Pacjentka mówi, że czuje się lepiej i nie chce jechać do szpitala. Prosi o pozostawienie w domu z zaleceniem kontroli u lekarza POZ. [liczby parametrów: PROPOZYCJA, P09-2]",
       "question": "Jaką decyzję podejmujesz?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -6787,7 +6804,7 @@
           "next": "krok-5",
           "correct": true,
           "critical": false,
-          "explanation": "Transport pozostaje decyzją poprawną. Pacjentka miała ciężkie zaostrzenie (mowa pojedynczymi słowami, praca mięśni dodatkowych, hipoksemia); ocena szpitalna, dalsze leczenie i obserwacja są uzasadnione, nawet gdy po leczeniu duszność ustąpiła, a parametry wróciły do normy. W drodze monitoruje się SpO₂ (cel 88–92%), oddech i przytomność.",
+          "explanation": "Transport pozostaje decyzją poprawną. Pacjentka miała ciężkie zaostrzenie (mowa pojedynczymi słowami, praca mięśni dodatkowych, hipoksemia); ocena szpitalna, dalsze leczenie i obserwacja są uzasadnione, nawet gdy po leczeniu duszność ustąpiła, a parametry wróciły do normy. W drodze monitoruje się SpO₂ (cel 88–92%), oddech i przytomność. Jeśli saturacja nadal przekracza 92% (w scenariuszu możliwe po salbutamolu z obydwoma glikokortykosteroidami: A 97%, B 94%), zmniejsza się przepływ tlenu do najmniejszego, który utrzymuje 88–92%. [didacticChoice, decyzja recenzenta (Paweł Janowicz, 2026-12-15, rozmowa telefoniczna, ok. 13:49), P09-57]",
           "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 108 (rys. 4.4: ocena miejsca leczenia zaostrzenia – wskazania do hospitalizacji) i s. 104; GOLD 2025 Report, rozdz. 4, s. 118, s. 114 (tekst o rys. 4.4 i klasyfikacja szpitalna); BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), praktyka dobra „Management of hypercapnia or respiratory acidosis due to excessive oxygen therapy”; Dz.U. 2025 poz. 576, zał. 1 pkt 7, 14, 26; decyzja recenzenta (Paweł Janowicz, 2026-12-06) (transport pozostaje odpowiedzią poprawną, równolegle z pozostawieniem w domu przy spełnionych warunkach)",
           "grade": "poprawna",
           "explanationOrigin": "derived",
@@ -7008,7 +7025,7 @@
       "type": "decision",
       "branch": "wariant-B",
       "stepTitle": "Krok 4 (wariant B) · Transport mimo braku poprawy",
-      "situation": "Po tlenie kontrolowanym, salbutamolu i glikokortykosteroidzie poprawa niepełna: SpO₂ 88%, oddechy 27/min, tętno 110/min, ciśnienie 148/88 mmHg, przytomna (A), nadal zmęczona; nadal pracują mięśnie dodatkowe, mówi krótkimi zdaniami z przerwami na oddech. [liczby: PROPOZYCJA, didacticChoice, P09-2 / P09-28 / P09-54]",
+      "situation": "Po tlenie kontrolowanym, salbutamolu i glikokortykosteroidzie poprawa niepełna: SpO₂ wg monitora (88–94%, zależnie od leczenia w kroku 3; cel 88–92%), oddechy 27/min, tętno 110/min, ciśnienie 148/88 mmHg, przytomna (A), nadal zmęczona; nadal pracują mięśnie dodatkowe, mówi krótkimi zdaniami z przerwami na oddech. [liczby: PROPOZYCJA, didacticChoice, P09-2 / P09-28 / P09-54]",
       "question": "Jaką decyzję podejmujesz?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -7083,7 +7100,7 @@
           "next": "krok-5",
           "correct": true,
           "critical": false,
-          "explanation": "Mimo poprawnego leczenia (tlen kontrolowany, salbutamol, glikokortykosteroid) poprawa jest niepełna: SpO₂ około 88%, oddechy 27/min, tętno 110/min, nadal pracują mięśnie dodatkowe i mowa jest urywana – to niewystarczająca odpowiedź na leczenie początkowe przy ciężkim zaostrzeniu i ryzyko niewydolności oddechowej, a więc silne wskazanie do hospitalizacji; subiektywna poprawa samopoczucia (np. po salbutamolu z obydwoma glikokortykosteroidami) nie wystarcza, gdy parametry i praca oddechowa nadal wskazują na ciężki stan. W drodze: ciągły pomiar SpO₂ (cel 88–92%) i przytomności; przy senności – ograniczyć tlen do najmniejszego poziomu utrzymującego 88–92%, wspomagać oddech i prosić o pomoc.",
+          "explanation": "Mimo poprawnego leczenia (tlen kontrolowany, salbutamol, glikokortykosteroid) poprawa jest niepełna: SpO₂ wg monitora 88–94% (zależnie od leczenia; sama saturacja nie przesądza o odpowiedzi na leczenie), oddechy 27/min, tętno 110/min, nadal pracują mięśnie dodatkowe i mowa jest urywana – to niewystarczająca odpowiedź na leczenie początkowe przy ciężkim zaostrzeniu i ryzyko niewydolności oddechowej, a więc silne wskazanie do hospitalizacji; subiektywna poprawa samopoczucia (np. po salbutamolu z obydwoma glikokortykosteroidami) nie wystarcza, gdy parametry i praca oddechowa nadal wskazują na ciężki stan. W drodze: ciągły pomiar SpO₂ (cel 88–92%) i przytomności; przy senności – ograniczyć tlen do najmniejszego poziomu utrzymującego 88–92%, wspomagać oddech i prosić o pomoc. Jeśli SpO₂ przekracza 92% (w scenariuszu możliwe: 94% po salbutamolu z obydwoma glikokortykosteroidami), zmniejsza się przepływ tlenu do najmniejszego, który utrzymuje 88–92%. [didacticChoice, decyzja recenzenta (Paweł Janowicz, 2026-12-15, rozmowa telefoniczna, ok. 13:49), P09-57]",
           "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 108 (rys. 4.4: ocena miejsca leczenia, wskazania do hospitalizacji) i s. 104; BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), praktyka dobra „Management of hypercapnia or respiratory acidosis due to excessive oxygen therapy”",
           "grade": "poprawna",
           "explanationOrigin": "derived",
@@ -7266,7 +7283,7 @@
       "id": "krok-5",
       "type": "decision",
       "stepTitle": "Krok 5 · Miejsce docelowe transportu",
-      "situation": "Zdecydowałeś o transporcie. Wariant A: duszność ustąpiła, stan stabilny (SpO₂ 91%, 18 oddechów/min, tętno 88/min, EtCO₂ 40 mmHg). Wariant B: poprawa niepełna, niewystarczająca – SpO₂ 88%, 27 oddechów/min, tętno 110/min, nadal wyraźna duszność. Ustalasz z dyspozytorem kierunek transportu.",
+      "situation": "Zdecydowałeś o transporcie. Wariant A: duszność ustąpiła, stan stabilny (SpO₂ wg monitora 91–97%, 18 oddechów/min, tętno 88/min, EtCO₂ 40 mmHg). Wariant B: poprawa niepełna, niewystarczająca – SpO₂ wg monitora 88–94%, 27 oddechów/min, tętno 110/min, nadal wyraźna duszność. Ustalasz z dyspozytorem kierunek transportu.",
       "question": "Do jakiego ośrodka transportujesz pacjentkę?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -8295,7 +8312,7 @@
           "next": "krok-7",
           "correct": false,
           "critical": false,
-          "explanation": "Pozycja jest właściwa, ale przerwa w tlenoterapii u chorej z SpO₂ około 91% na tlenie powoduje spadek saturacji; tlen trzeba kontynuować (przenośna butla) i monitorować SpO₂ także podczas transferu.",
+          "explanation": "Pozycja jest właściwa, ale przerwa w tlenoterapii u chorej utrzymującej saturację dzięki tlenowi powoduje spadek saturacji; tlen trzeba kontynuować (przenośna butla) i monitorować SpO₂ także podczas transferu.",
           "source": "BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), rekomendacja A5 (przytomny chory z hipoksemią powinien możliwie długo utrzymywać najbardziej wyprostowaną lub najwygodniejszą postawę); praktyka dobra „Good practice points related to administration of oxygen therapy” (tlen odpowiedni podczas transferów; ciągły pomiar SpO₂ u ciężko chorych przy transferach z eskortą)",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -8825,8 +8842,8 @@
         }
       ],
       "sampleReportByVariant": {
-        "A": "Kobieta, ok. 72 lat. Wezwanie z powodu narastającej od wczoraj duszności, dziś rano wyraźnie gorzej. W mieszkaniu siedziała pochylona do przodu; na stoliku inhalatory i papierosy. Wywiad: nie ma tlenu w domu, inhalatory brała dziś z niewielką poprawą, od dwóch dni więcej żółtawej plwociny, wcześniejsze hospitalizacje bez NIV i intubacji, nadciśnienie, pali tytoń. Na wejściu: SpO₂ 84% na powietrzu, 28 oddechów/min, tętno 112/min, 150/90 mmHg, EtCO₂ i AVPU według pomiaru; świsty wydechowe, wydłużony wydech. Leczenie: tlen kontrolowany (urządzenie i przepływ z kroku 2), cel SpO₂ 88–92% z uwagi na ryzyko hiperkapnii; salbutamol w nebulizacji (dawka z kroku 3) i glikokortykosteroid i.v. (dawka z kroku 3; hydrokortyzon 200 mg lub deksametazon (np. Dexaven) 8 mg); w razie podania – siarczan magnezu 2 g i.v.; godziny podania – do wpisania. Po leczeniu: duszność ustąpiła, SpO₂ 91%, 18 oddechów/min, tętno 88/min, 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A, świsty wyraźnie słabsze. Prosimy o dalszą opiekę z utrzymaniem celu SpO₂ 88–92%.",
-        "B": "Kobieta, ok. 72 lat. Wezwanie z powodu narastającej od wczoraj duszności. Znaleziska początkowe i wywiad jak wyżej. Leczenie: tlen kontrolowany do celu SpO₂ 88–92% (ryzyko hiperkapnii), salbutamol w nebulizacji i glikokortykosteroid – dawki i godziny z przebiegu. Po leczeniu poprawa niepełna, niewystarczająca: SpO₂ 88%, 27 oddechów/min, tętno 110/min, 148/88 mmHg, AVPU A, świsty nadal rozsiane, wydech wydłużony. Prosimy o przyjęcie z uwzględnieniem ryzyka niewydolności oddechowej i celu SpO₂ 88–92%."
+        "A": "Kobieta, ok. 72 lat. Wezwanie z powodu narastającej od wczoraj duszności, dziś rano wyraźnie gorzej. W mieszkaniu siedziała pochylona do przodu; na stoliku inhalatory i papierosy. Wywiad: nie ma tlenu w domu, inhalatory brała dziś z niewielką poprawą, od dwóch dni więcej żółtawej plwociny, wcześniejsze hospitalizacje bez NIV i intubacji, nadciśnienie, pali tytoń. Na wejściu: SpO₂ 84% na powietrzu, 28 oddechów/min, tętno 112/min, 150/90 mmHg, EtCO₂ i AVPU według pomiaru; świsty wydechowe, wydłużony wydech. Leczenie: tlen kontrolowany (urządzenie i przepływ z kroku 2), cel SpO₂ 88–92% z uwagi na ryzyko hiperkapnii; salbutamol w nebulizacji (dawka z kroku 3) i glikokortykosteroid i.v. (dawka z kroku 3; hydrokortyzon 200 mg lub deksametazon (np. Dexaven) 8 mg); w razie podania – siarczan magnezu 2 g i.v.; godziny podania – do wpisania. Po leczeniu: duszność ustąpiła, SpO₂ 91–97% wg pomiaru po leczeniu (jeśli powyżej 92% – przepływ tlenu zmniejszono do celu 88–92%), 18 oddechów/min, tętno 88/min, 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A, świsty wyraźnie słabsze. Prosimy o dalszą opiekę z utrzymaniem celu SpO₂ 88–92%.",
+        "B": "Kobieta, ok. 72 lat. Wezwanie z powodu narastającej od wczoraj duszności. Znaleziska początkowe i wywiad jak wyżej. Leczenie: tlen kontrolowany do celu SpO₂ 88–92% (ryzyko hiperkapnii), salbutamol w nebulizacji i glikokortykosteroid – dawki i godziny z przebiegu. Po leczeniu poprawa niepełna, niewystarczająca: SpO₂ 88–94% wg pomiaru po leczeniu (jeśli powyżej 92% – przepływ tlenu zmniejszono do celu 88–92%), 27 oddechów/min, tętno 110/min, 148/88 mmHg, AVPU A, świsty nadal rozsiane, wydech wydłużony. Prosimy o przyjęcie z uwzględnieniem ryzyka niewydolności oddechowej i celu SpO₂ 88–92%."
       },
       "sampleReportNote": "Przykłady własnymi słowami, bez kopiowania tabel ze źródeł; liczby parametrów = propozycja (P09-2).",
       "finish": {
@@ -8844,7 +8861,7 @@
           "P09-36"
         ]
       },
-      "explanation": "Raport przekazania powinien zebrać: kim jest pacjentka, dlaczego wezwano zespół, co znaleziono, jakie były parametry na starcie i po leczeniu, co podano (lek, dawka, tlen – urządzenie i przepływ, godzina), jak pacjentka odpowiedziała na leczenie oraz że celem SpO₂ pozostaje 88–92% z powodu ryzyka hiperkapnii. Układ ATMIST pochodzi z wytycznej pre-alertu RCEM/AACE (lipiec 2025); SBAR – z narzędzia WHO. Żadnego z tych schematów nie przepisujemy tabelą; mapowanie na przekazanie internistyczne jest wyborem dydaktycznym.",
+      "explanation": "Raport przekazania powinien zebrać: kim jest pacjentka, dlaczego wezwano zespół, co znaleziono, jakie były parametry na starcie i po leczeniu, co podano (lek, dawka, tlen – urządzenie i przepływ, godzina), jak pacjentka odpowiedziała na leczenie oraz że celem SpO₂ pozostaje 88–92% z powodu ryzyka hiperkapnii (jeśli saturacja po leczeniu przekraczała 92%, w raporcie zaznacza się zmniejszenie przepływu tlenu do celu). [didacticChoice, decyzja recenzenta (Paweł Janowicz, 2026-12-15, rozmowa telefoniczna, ok. 13:49), P09-57] Układ ATMIST pochodzi z wytycznej pre-alertu RCEM/AACE (lipiec 2025); SBAR – z narzędzia WHO. Żadnego z tych schematów nie przepisujemy tabelą; mapowanie na przekazanie internistyczne jest wyborem dydaktycznym.",
       "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (Royal College of Emergency Medicine i Association of Ambulance Chief Executives, lipiec 2025): pre-alert w formacie ATMIST (Age, Time, Mechanism, Injuries, Signs, Treatment); WHO, Patient Safety – SBAR (Situation, Background, Assessment, Recommendation): narzędzie komunikacji klinicznej, częściej stosowane w szpitalu niż w przekazaniu przedszpitalnym; cel SpO₂ 88–92% i ryzyko hiperkapnii: BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90); GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, rozdz. 4. Adaptacja internistyczna i punktacja = didacticChoice / P09-36. Bez kopiowania tabel i przykładów ze źródeł.; ChPL Dexaven 4 mg/ml, roztwór do wstrzykiwań (Bausch Health Ireland Ltd.; pozwolenie nr 01077), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13 (marka w przykładzie raportu)",
       "explanationOrigin": "derived",
       "didacticChoice": true,
@@ -8863,7 +8880,7 @@
       "subtype": "homeAdvice",
       "stepTitle": "Krok 4a · Zalecenia dla pacjentki (pozostawienie w domu)",
       "description": "Pacjentka zostaje w domu (wariant A: duszność ustąpiła, parametry w normie, nie chce jechać do szpitala). Wybierz zalecenia, które jej przekazujesz. Bez twierdzeń prawnych o odmowie transportu (P09-27 pozostaje otwarty).",
-      "situation": "Duszność ustąpiła, pacjentka mówi pełnymi zdaniami, parametry są stabilne (SpO₂ 91% przy tlenie kontrolowanym, 18 oddechów/min, tętno 88/min, 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A). Nie chce jechać do szpitala i prosi o pozostawienie w domu z kontrolą u lekarza POZ.",
+      "situation": "Duszność ustąpiła, pacjentka mówi pełnymi zdaniami, parametry są stabilne (SpO₂ wg monitora 91–97% przy tlenie kontrolowanym, 18 oddechów/min, tętno 88/min, 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A). Nie chce jechać do szpitala i prosi o pozostawienie w domu z kontrolą u lekarza POZ.",
       "question": "Jakie zalecenia przekazujesz pacjentce?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -10362,7 +10379,7 @@
       "id": "P09-56",
       "step": "krok-3s, krok-4 (dwustopniowa poprawa w wariancie A) i osłuchiwanie w wariancie B",
       "status": "otwarty",
-      "question": "Po kroku 3a monitor w wariancie A w krokach 3b i 4 nadal pokazuje 91/18/88, 135/80 (dalsza poprawa; opis kroku 4 „parametry w normie” bez zmian). Osłuchiwanie w wariancie B po leczeniu: „poprawa niewielka względem pierwszego osłuchania” (v5.1; w v5 „bez poprawy”). Czy zostaje? [PROPOZYCJA, do Pawła]",
+      "question": "Po kroku 3a monitor w wariancie A w krokach 3b i 4 nadal pokazuje 91/18/88, 135/80 (dalsza poprawa; opis kroku 4 „parametry w normie” bez zmian). Osłuchiwanie w wariancie B po leczeniu: „poprawa niewielka względem pierwszego osłuchania” (v5.1; w v5 „bez poprawy”). Czy zostaje? [PROPOZYCJA, do Pawła] v5.2: na ścieżce salbutamol + oba sterydy SpO₂ w krokach 3b–7 zostaje A 97%, B 94% (carryForward), reszta parametrów jak w węzłach.",
       "source": "analiza wdrożenia karty 09 v5 (Doktor House, 2026-12-15)"
     },
     {
@@ -10370,7 +10387,8 @@
       "step": "krok-2, krok-3, krok-3r, krok-3b…krok-7, debrief (SpO₂ powyżej 92%)",
       "status": "otwarty",
       "question": "Reguła „SpO₂ +3 na steryd” daje SpO₂ powyżej celu 88–92%: w wariancie A – jeden steryd 93, salbutamol + jeden steryd 94, oba sterydy bez salbutamolu 96, salbutamol + oba 97; w wariancie B – oba sterydy bez salbutamolu 94, salbutamol + oba 94. Dopisano zdanie w omówieniu tlenu (krok 2, krok 3a, debrief): w POChP cel 88–92%, przy wyższej saturacji zmniejszyć przepływ tlenu (didacticChoice; ocenianie tlenu bez zmian; miejsce zdania w BTS do potwierdzenia). Trzy kwestie do Pawła: (a) czy takie wartości SpO₂ są akceptowalne (w scenariuszu gracz nie ma kroku „zmniejsz tlen” po leku); (b) po kroku 3a stan w następnych krokach jest ustalony przez węzeł (A 91/18/88; B 88/27/110), więc np. SpO₂ 97 w 3a → 91 w 3b (A) i 94 → 88 (B); (c) sam steryd ma SpO₂ wyższe niż sam salbutamol (A 93 vs 91; B 91 vs 88). [PROPOZYCJA, do Pawła]",
-      "source": "analiza wdrożenia karty 09 v5.1 (Doktor House, 2026-12-15)"
+      "source": "analiza wdrożenia karty 09 v5.1 (Doktor House, 2026-12-15)",
+      "decisionV52": "decyzja recenzenta (Paweł Janowicz, 2026-12-15, rozmowa telefoniczna, ok. 13:49): na ścieżce salbutamol + oba sterydy (z komunikatem „znacznie lepiej”) SpO₂ po kroku 3a nie wraca do wartości węzłów, tylko zostaje A 97%, B 94% do końca scenariusza (poza zdarzeniami klinicznymi zmieniającymi stan). Rozstrzyga punkt (b) pytania. Oddechy i tętno zostają jak w węzłach (bez dostosowań – nic w tekstach nie opisuje pogorszenia przy tych SpO₂). Zasady nośne: carryForward w paramsAfterCombos (spec v5.2). Punkty (a) i (c) bez zmian."
     },
     {
       "id": "P09-58",
@@ -10378,6 +10396,20 @@
       "status": "otwarty",
       "question": "Komunikat „Pacjentka czuje się znacznie lepiej, oddycha wyraźnie łatwiej.” po salbutamolu z obydwoma glikokortykosteroidami (A i B) wymaga rozszerzenia silnika/UI (pole message kombinacji → statusText kroku; spec v5.1) – 0.8.4 go nie pokaże. W wariancie B teksty późniejszych kroków opisują poprawę „niepełną, niewystarczającą” (88/27/110, 148/88; mowa „krótkimi zdaniami z przerwami”) i dopisano, że subiektywna poprawa nie wystarcza – żeby nie przeczyły komunikatowi. Czy tak ma zostać? Czy podobne komunikaty mają dotyczyć innych ścieżek? [PROPOZYCJA, do Pawła]",
       "source": "analiza wdrożenia karty 09 v5.1 (Doktor House, 2026-12-15)"
+    },
+    {
+      "id": "P09-59",
+      "step": "krok-3 (kombinacje poza salbutamol + oba sterydy), krok-3b…krok-7",
+      "status": "otwarty",
+      "question": "carryForward objęło tylko salbutamol + oba sterydy (decyzja telefoniczna). Pozostałe ścieżki z SpO₂ powyżej 92% (A: jeden steryd 93, oba sterydy bez salbutamolu 96, salbutamol + jeden steryd 94; B: oba sterydy bez salbutamolu 94) po kroku 3a nadal wracają do wartości węzłów (A 91, B 88). Czy przenieść SpO₂ także na te ścieżki (jedno pole carryForward na kombinację; w JSON wystarczy dopisać) czy zostawić? [PROPOZYCJA, do Pawła]",
+      "source": "analiza wdrożenia karty 09 v5.2 (Doktor House, 2026-12-15)"
+    },
+    {
+      "id": "P09-60",
+      "step": "krok-4b, krok-5, krok-7 (wariant B po salbutamolu z obydwoma sterydami)",
+      "status": "otwarty",
+      "question": "W wariancie B po komunikacie „znacznie lepiej” SpO₂ zostaje 94%, ale oddechy i tętno w krokach 3b–7 wracają do wartości węzła B (27/min, 110/min) – nieco gorsze niż w pomiarze 3a (25/min, 106/min), a teksty nadal mówią o „poprawie niepełnej, niewystarczającej” (dopisano, że sama saturacja nie przesądza o odpowiedzi). Czy tak ma zostać, czy w B dostosować oddechy/tętno w 4b+ do 25/106 (wtedy zmiana opisu B)? Dodatkowo: gracz nie ma kroku „zmniejsz tlen” przy SpO₂ >92% – tylko zdanie w omówieniu (P09-57a). [PROPOZYCJA, do Pawła]",
+      "source": "analiza wdrożenia karty 09 v5.2 (Doktor House, 2026-12-15)"
     }
   ],
   "changesAfterLegal": [
@@ -10592,6 +10624,14 @@
       "source": "decyzje recenzenta Pawła Janowicza, bezpośrednio w czacie Doktora House (11:21) i dodatkowa decyzja o SpO₂ (11:22, przekazana przez agenta nadrzędnego)",
       "change": "Nowa wersja (v5.1, JSON 0.5.1) na bazie v5 (0.5.0). (1) Każdy steryd podany sam daje lekką poprawę, SpO₂ +3 punkty na steryd (sumują się, limit 98) – A 93/25/106, 143/87; B 91/29/112, 150/90; oba sterydy bez salbutamolu A 96/25/105, 142/86; B 94/29/111, 150/90 (nowa kombinacja). (2) Salbutamol + jeden steryd: A 94/23/102, 138/84; B 91/27/110, 148/88 (SpO₂ +3). (3) Salbutamol + oba sterydy: A 97/20/96, 136/82; B 94/25/106, 144/86 oraz komunikat „Pacjentka czuje się znacznie lepiej, oddycha wyraźnie łatwiej.” (nowe pole message kombinacji; spec v5.1). (4) Oba sterydy bez kary, zdanie o działaniu po kilku godzinach zostaje. (5) Zdanie o zmniejszeniu przepływu tlenu przy SpO₂ >92% w omówieniu tlenu (krok 2, krok 3a, debrief), ocenianie tlenu bez zmian. (6) Teksty wariantu B (krok 3a/3b, 4b, 5, raport, courseVariants, debrief) „poprawa niepełna, niewystarczająca”, osłuchiwanie B „poprawa niewielka”. Nowe punkty otwarte P09-57, P09-58; P09-54 i P09-56 zaktualizowane. Dawki, oceny (w tym tlenu), limity czasu i przejścia bez zmian.",
       "reviewStatus": "decyzje naniesione; liczby (P09-54) i SpO₂ >92% (P09-57) czekają na weryfikację Pawła; wersja testowa 0.8.4 – decyzja Michała; bez live"
+    }
+  ],
+  "changeHistoryV52": [
+    {
+      "date": "2026-12-15 ok. 13:49",
+      "source": "Paweł Janowicz, 2026-12-15, rozmowa telefoniczna (decyzja przekazana przez agenta nadrzędnego), P09-57",
+      "change": "Nowa wersja (v5.2, JSON 0.5.2) na bazie v5.1 (0.5.1). (1) Na ścieżce salbutamol + oba sterydy (komunikat „znacznie lepiej”) SpO₂ po kroku 3a zostaje na poziomie po lekach (A 97%, B 94%) w krokach 3b–7 i krok-z, zamiast wracać do wartości węzłów (A 91, B 88). Mechanizm: nowe opcjonalne pole carryForward: [\"spo2\"] w kombinacji paramsAfterCombos (spec v5.2; silnik: kończy je zdarzenie kliniczne – paramsAfter różne od bazy węzła, wzrost etapu drabiny, NZK). (2) Oddechy, tętno, ciśnienie, EtCO₂ bez zmian (jak w węzłach). (3) Teksty bez sztywnych 91/88: krok-4, 4b, 5, 6 (opcja 3), 7 (raport wzorcowy A i B), krok-z – wartości „wg monitora” z zakresem zależnym od leczenia; zdanie o zmniejszeniu przepływu tlenu przy SpO₂ >92% także w krok-4, 4b i raporcie (didacticChoice). (4) krok-3r: opis utrzymania SpO₂. Nowe punkty otwarte P09-59, P09-60; P09-57 i P09-56 uzupełnione. Dawki, oceny (w tym tlenu), limity czasu i przejścia bez zmian.",
+      "reviewStatus": "decyzja naniesiona; P09-57 (a, c), P09-59, P09-60 czekają na weryfikację Pawła; wymaga rozszerzenia silnika (carryForward) – 0.8.4 bez rozszerzenia pokaże stare wartości (91/88) po kroku 3a; bez live"
     }
   ]
 }

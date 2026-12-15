@@ -309,6 +309,7 @@ export function createEngine(scenario, options = {}) {
   let frozen = {}; // ponowna ocena: ostatni pomiar widoczny, nowy stan ukryty do ponownego pomiaru
   let work = emptyWork(); // interakcje w bieżącym kroku
   let pendingLater = null; // { params, due } — efekt opóźniony (paramsLater)
+  let carry = null; // v5.2: { stage, values: { pole: {value, trend} } } — wartości z paramsAfterCombos[].carryForward utrzymywane w kolejnych węzłach (zapisywane w ext)
 
   function emptyWork() {
     return { started: {}, clicked: [], taps: [], checked: [], schema: null, device: null, flow: null, drugs: [], firstActiveMs: null };
@@ -392,7 +393,22 @@ export function createEngine(scenario, options = {}) {
     return out;
   }
 
-  function enterNode(nextId, at, { paramsAfter = null, viaArrest = false, prevDisplay = null, genericAfter = false, monitorDelay = 0, holdParams = null } = {}) {
+  /** v5.2: nakłada utrzymywane wartości (carry) na stan wchodzący do węzła. Zdarzenie kliniczne = paramsAfter poprzedniego kroku, FAKTYCZNIE nałożone na ten węzeł, ma dla pola wartość INNĄ niż baza
+   *  węzła, z którego wychodzimy (paramsByVariant[wariant] ?? params) — wtedy pole wypada z carry i obowiązuje wartość zdarzenia. Gdy carry nie zostaje żadnego pola, carry = null. */
+  function applyCarry(p, pa, src) {
+    if (!carry) return p;
+    const baseP = src ? (src.paramsByVariant?.[variant] ?? src.params) : null;
+    let out = p;
+    for (const f of Object.keys(carry.values)) {
+      const ev = pa && pa[f] && String(normalizeParam(pa[f]).value) !== String(baseP?.[f] ? normalizeParam(baseP[f]).value : "");
+      if (ev) delete carry.values[f]; else out = overlay(out, { [f]: carry.values[f] }, schema);
+    }
+    if (!Object.keys(carry.values).length) carry = null;
+    return out;
+  }
+
+  function enterNode(nextId, at, { paramsAfter = null, viaArrest = false, prevDisplay = null, genericAfter = false, monitorDelay = 0, holdParams = null, carryCheck = false } = {}) {
+    const srcNode = currentNode(); // węzeł, z którego wychodzimy (baza do wykrycia zdarzenia w applyCarry)
     nodeId = nextId;
     work = emptyWork();
     frozen = {};
@@ -413,9 +429,11 @@ export function createEngine(scenario, options = {}) {
       const st = ladderStage(stage);
       if (stage >= 1 && !arrested && node.branch !== "nzk" && st && typeof st.params === "object") patient = overlay(patient, st.params, schema);
       // wariant B: parametry poprawnej opcji bez wersji dla B (paramsAfterVariantB / gradeByVariant) nie nadpisują paramsByVariant.B węzła
-      if (!(genericAfter && node.paramsByVariant?.[variant])) patient = overlay(patient, paramsAfter, schema);
+      const afterApplied = !(genericAfter && node.paramsByVariant?.[variant]);
+      if (afterApplied) patient = overlay(patient, paramsAfter, schema);
       // P09-26 (engineRules.monitorDelayAfterOxygenSec): efekt ustawienia tlenu widać na monitorze dopiero po opóźnieniu
       if (monitorDelay > 0 && paramsAfter) hold = { ms: monitorDelay * 1000, params: holdParams || prevPatient, after: paramsAfter, totalSec: monitorDelay };
+      if (carryCheck) patient = applyCarry(patient, afterApplied ? paramsAfter : null, srcNode); // v5.2: po paramsAfter, PRZED paramsLater (efekt opóźniony jest zdarzeniem i wygrywa)
       if (pendingLater && history.length >= pendingLater.due) { patient = overlay(patient, pendingLater.params, schema); pendingLater = null; }
     }
     if (HIDDEN && node.monitorHidden && prevDisplay) {
@@ -449,12 +467,17 @@ export function createEngine(scenario, options = {}) {
     let viaArrest = false;
     const arr = arrestStage(scenario);
     if (ladder && arr && !arrested && stage >= arr.id) { arrested = true; viaArrest = true; nextId = arr.node; }
+    // v5.2 carryForward: nowy carry tworzy tylko krok z pasującą kombinacją (res.carryForward = null przy timeout/błędzie/braku decyzji) i bez NZK;
+    // wzrost etapu drabiny albo NZK kasuje istniejący carry; w pozostałych przypadkach węzeł sprawdza zdarzenie (carryCheck)
+    let carryCheck = false;
+    if (res.carryForward && !viaArrest && !arrested) carry = { stage, values: { ...res.carryForward } };
+    else if (carry) { if (viaArrest || arrested || stage > carry.stage) carry = null; else carryCheck = true; }
     let delaySec = 0, holdParams = null;
     const spill = scenario.engineRules?.monitorDelayAfterOxygenSec?.spillToNextStepIfClosedEarly !== false;
     if (node.type === "oxygenTherapy" && !res.incomplete && monitorDelaySec && !viaArrest && spill) {
       if (hold && el < hold.ms) { delaySec = (hold.ms - el) / 1000; holdParams = hold.params; }
     }
-    enterNode(nextId, at, { paramsAfter: viaArrest ? null : res.paramsAfter, viaArrest, prevDisplay, genericAfter: variant === "B" && step.correct && !res.variantSpecific, monitorDelay: delaySec, holdParams });
+    enterNode(nextId, at, { carryCheck, paramsAfter: viaArrest ? null : res.paramsAfter, viaArrest, prevDisplay, genericAfter: variant === "B" && step.correct && !res.variantSpecific, monitorDelay: delaySec, holdParams });
   }
 
   function gradeVariant(opt) {
@@ -585,7 +608,7 @@ export function createEngine(scenario, options = {}) {
       if (!(node.type === "oxygenTherapy" && !res.incomplete)) paramsAfter = afterFor(t, variant) ?? paramsAfter;
       stageDelta = Math.min(stageDelta, Number.isFinite(t.stageDelta) ? t.stageDelta : transitions.timeout);
     }
-    completeExtended(step, { next: nextOf(node, variant, timedOut), stageDelta, paramsAfter, paramsLater: res.paramsLater || null, variantSpecific: true, incomplete: res.incomplete }, at, flags);
+    completeExtended(step, { next: nextOf(node, variant, timedOut), stageDelta, paramsAfter, paramsLater: res.paramsLater || null, variantSpecific: true, incomplete: res.incomplete, carryForward: timedOut || res.incomplete ? null : res.carryForward || null }, at, flags);
   }
 
   /**
@@ -702,6 +725,7 @@ export function createEngine(scenario, options = {}) {
       variantMode,
       monitorDelay: hold && phase === "decision" && elapsed(at) < hold.ms ? { remainingMs: hold.ms - elapsed(at), totalSec: hold.totalSec ?? monitorDelaySec } : null,
       stage,
+      carryForward: carry ? Object.fromEntries(Object.entries(carry.values).map(([k, v]) => [k, v.value])) : null,
       arrested,
       interactive: interactiveView(at),
       driftTicks: phase === "decision" && EXT ? driftTicks(node, elapsed(at)) : 0,
@@ -716,6 +740,7 @@ export function createEngine(scenario, options = {}) {
     stage = 0;
     arrested = false;
     pendingLater = null;
+    carry = null; // v5.2: restart kasuje utrzymywane wartości
     enteredAt = at;
   }
 
@@ -742,6 +767,7 @@ export function createEngine(scenario, options = {}) {
       frozen = r.ext.frozen || {};
       work = { ...emptyWork(), ...(r.ext.work || {}) };
       pendingLater = r.ext.pendingLater || null;
+      carry = r.ext.carry && typeof r.ext.carry === "object" && r.ext.carry.values ? { stage: Number(r.ext.carry.stage) || 0, values: { ...r.ext.carry.values } } : null;
     }
     if (phase === "decision") {
       // Wznowiona sesja startuje zatrzymana — użytkownik sam wznawia zegar.
@@ -989,7 +1015,7 @@ export function createEngine(scenario, options = {}) {
         aborted,
         lastParams,
         pauses,
-        ...(EXT ? { ext: { variant, variantMode, stage, arrested, patient, revealed: [...revealed], frozen, work, pendingLater, hold } } : {}),
+        ...(EXT ? { ext: { variant, variantMode, stage, arrested, patient, revealed: [...revealed], frozen, work, pendingLater, hold, carry } } : {}),
       };
     },
 

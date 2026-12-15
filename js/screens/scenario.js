@@ -291,14 +291,15 @@ export async function playScreen(id, query) {
   }
 
   /** statusText zapisu poprzedniego kroku (np. komunikat kombinacji leków, paramsAfterCombos[].message): istniejący dymek stanu pacjenta (.patient-bubble, role=status, aria-live=polite)
-   *  w treści kolejnego kroku, zaraz pod pytaniem — nie pod monitorem, nie w banerze, nie przy stopce. Tekst z karty bez zmian; znika po zamknięciu tego kroku. */
+   *  w treści kolejnego kroku, zaraz pod tekstem sytuacji, NAD pytaniem (kolejność: sytuacja → dymek pacjentki → pytanie → podpowiedzi → lista pomiarów) — nie pod monitorem, nie w banerze,
+   *  nie przy stopce. Gdy krok nie ma osobnego tekstu sytuacji, dymek stoi przed pytaniem. Tekst z karty bez zmian; znika po zamknięciu tego kroku. */
   function placeStatusText(snap, stepEl) {
     const last = snap.history?.[snap.history.length - 1];
     const text = typeof last?.statusText === "string" ? last.statusText.trim() : "";
     if (!text) return;
     const live = h("div", { class: "patient-bubble step-status", role: "status", "aria-live": "polite", "data-testid": "step-status-text" });
-    const anchor = stepEl.querySelector("[data-testid=q-hint]") || stepEl.querySelector("#q");
-    if (anchor) anchor.after(live); else stepEl.prepend(live);
+    const sit = stepEl.querySelector(".ix-situation"), q = stepEl.querySelector("#q");
+    if (sit) sit.after(live); else if (q) q.before(live); else stepEl.prepend(live);
     setTimeout(() => { live.textContent = text; }, 60); // tekst po wstawieniu kontenera do DOM — czytnik ekranu zgłasza zmianę regionu aria-live
   }
 

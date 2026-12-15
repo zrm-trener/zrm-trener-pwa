@@ -53,7 +53,7 @@ const ASSETS = [
   "./scenarios/07-wstrzas-krwotoczny.json",
   "./scenarios/08-przedawkowanie-opioidow.json",
   // karta 09 (wersja testowa z banerem recenzji): karta, rysunki ampularium/tlenu, klatka v4 — offline
-  "./scenarios/09-zaostrzenie-pochp-v5.1.json",
+  "./scenarios/09-zaostrzenie-pochp-v5.2.json",
   "./scenarios/10-kolka-nerkowa.json",
   "./scenarios/grafika/ampularium/manifest.json",
   "./scenarios/grafika/ampularium/ampularium-substancje-v4.json",

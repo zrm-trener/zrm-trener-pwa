@@ -394,6 +394,7 @@ function evalDrugs(node, work, ctx) {
   const okItems = []; // { id, after } — do painRule (karta 10)
   let later = null;
   let comboMessage = null; // paramsAfterCombos[].message (v5.1) → statusText zapisu kroku
+  let carryForward = null; // paramsAfterCombos[].carryForward (v5.2) → wartości z końcowego paramsAfter utrzymywane w kolejnych węzłach
   for (const d of given) {
     const it = d.item;
     const dose = needsDose(it) ? it.doseStep.options.find((o) => o.id === d.doseId) : null;
@@ -440,6 +441,11 @@ function evalDrugs(node, work, ctx) {
       paramsAfter = applyParamsAfterCombos(node, okItems, paramsAfter, ctx.variant);
       const mc = matchParamsCombo(node, okItems); // komunikat tylko bez błędnej ampułki/dawki; tekst z JSON bez zmian, niezależny od wariantu
       if (typeof mc?.message === "string" && mc.message.trim()) comboMessage = mc.message;
+      if (Array.isArray(mc?.carryForward) && mc.carryForward.length) { // wartość z KOŃCOWEGO paramsAfter (po kombinacji), trend "none" (po pierwszym pomiarze)
+        const vals = {};
+        for (const f of mc.carryForward) if (paramsAfter?.[f]) vals[f] = { value: String(paramsAfter[f].value), trend: "none" };
+        if (Object.keys(vals).length) carryForward = vals;
+      }
     }
     if (!lastWrong && node.painRule && okItems.length) paramsAfter = painRuleAfter(node.painRule, okItems, paramsAfter);
     const cap = node.selection?.scoringMaxItems;
@@ -452,6 +458,7 @@ function evalDrugs(node, work, ctx) {
     errors, groups,
     paramsAfter,
     message: comboMessage,
+    carryForward,
     paramsLater: later,
     summary: given.length ? `Podane: ${given.map((d) => d.item.label + (d.doseId ? ` (${d.item.doseStep.options.find((o) => o.id === d.doseId)?.label})` : "")).join("; ")}` : "Nie podano żadnego leku",
     details: { given: given.map((d) => ({ id: d.item.id, label: d.item.label, dose: d.doseId ? d.item.doseStep.options.find((o) => o.id === d.doseId)?.label : null, doseNote: d.item.doseStepPending ? "dawka do ustalenia (P09-10) — bez podkroku" : null, neutral: Boolean(d.item.neutral) })) },
@@ -563,6 +570,13 @@ export function validateInteractive(node, scenario) {
       }
       const maps = [c.paramsAfter, ...Object.values(c.paramsAfterByVariant || {}), c.paramsAfterVariantB].filter(Boolean);
       if (c.message != null && (typeof c.message !== "string" || !c.message.trim())) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: message musi być niepustym tekstem.`);
+      if (c.carryForward != null) { // v5.2: id parametrów z paramSchema (nie assessmentSchema), bez powtórzeń, obecne we WSZYSTKICH mapach paramsAfter kombinacji
+        if (!Array.isArray(c.carryForward) || !c.carryForward.length || new Set(c.carryForward).size !== c.carryForward.length) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: carryForward musi być niepustą tablicą bez powtórzeń (id parametrów z paramSchema).`);
+        else for (const f of c.carryForward) {
+          if (!(scenario?.paramSchema || []).some((p) => p.id === f)) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: carryForward – parametr „${f}” nie istnieje w paramSchema.`);
+          else if (!maps.length || !maps.every((m) => m && Object.prototype.hasOwnProperty.call(m, f))) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: carryForward – parametr „${f}” musi być we wszystkich mapach paramsAfter kombinacji.`);
+        }
+      }
       if (!maps.length) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: brak paramsAfter / paramsAfterByVariant / paramsAfterVariantB.`);
       for (const m of maps) for (const key of Object.keys(m)) if (!paramIds.has(key)) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: parametr „${key}” nie istnieje w paramSchema ani assessmentSchema.`);
     }
