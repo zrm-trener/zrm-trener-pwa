@@ -285,8 +285,21 @@ export async function playScreen(id, query) {
       act: (fn) => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return; fn(engine); persist(); const s2 = engine.getSnapshot(); if (s2.nodeId !== renderedNode || s2.finished) return update(); stepView?.refresh(s2); monView?.refresh(s2.params, s2); },
       finish: () => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return false; if (s.node?.type === "oxygenTherapy") monTracker.tweenUntil = monTracker.activeMs + 45000; engine.finishStep(); lastHistLen = engine.getSnapshot().history.length; persist(); afterStep(); return true; },
     }, sc);
+    placeStatusText(snap, stepView.el);
     body.replaceChildren(...head.filter(Boolean), stepView.el);
     body.classList.add("ix-body");
+  }
+
+  /** statusText zapisu poprzedniego kroku (np. komunikat kombinacji leków, paramsAfterCombos[].message): istniejący dymek stanu pacjenta (.patient-bubble, role=status, aria-live=polite)
+   *  w treści kolejnego kroku, zaraz pod pytaniem — nie pod monitorem, nie w banerze, nie przy stopce. Tekst z karty bez zmian; znika po zamknięciu tego kroku. */
+  function placeStatusText(snap, stepEl) {
+    const last = snap.history?.[snap.history.length - 1];
+    const text = typeof last?.statusText === "string" ? last.statusText.trim() : "";
+    if (!text) return;
+    const live = h("div", { class: "patient-bubble step-status", role: "status", "aria-live": "polite", "data-testid": "step-status-text" });
+    const anchor = stepEl.querySelector("[data-testid=q-hint]") || stepEl.querySelector("#q");
+    if (anchor) anchor.after(live); else stepEl.prepend(live);
+    setTimeout(() => { live.textContent = text; }, 60); // tekst po wstawieniu kontenera do DOM — czytnik ekranu zgłasza zmianę regionu aria-live
   }
 
   function allParams(snap) {

@@ -1,6 +1,6 @@
 {
   "id": "pochp-01",
-  "version": "0.4.1",
+  "version": "0.5.1",
   "title": "Zaostrzenie POChP – duszność u starszej pacjentki",
   "status": "testowy",
   "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
@@ -19,7 +19,7 @@
   "level": "Średniozaawansowany",
   "estimatedMinutes": 12,
   "free": false,
-  "contentUpdated": "2026-12-14",
+  "contentUpdated": "2026-12-15",
   "disclaimer": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
   "startNodeId": "krok-w",
   "scene": {
@@ -30,8 +30,8 @@
     "text": "Starsza kobieta zgłasza złe samopoczucie, trudności w oddychaniu, duszność."
   },
   "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
-  "cardFile": "09-zaostrzenie-pochp-v4.md",
-  "cardVersion": "0.4 (v4)",
+  "cardFile": "09-zaostrzenie-pochp-v5.1.md",
+  "cardVersion": "0.5.1 (v5.1)",
   "categoryProposal": true,
   "categoryNote": "Kategoria 'als' – propozycja (scenariusz zawiera ścieżkę ALS po NZK); `free: false` – propozycja; do decyzji Michała.",
   "openPoints": [
@@ -81,7 +81,16 @@
     "P09-43",
     "P09-44",
     "P09-45",
-    "P09-46"
+    "P09-46",
+    "P09-50",
+    "P09-51",
+    "P09-52",
+    "P09-53",
+    "P09-54",
+    "P09-55",
+    "P09-56",
+    "P09-57",
+    "P09-58"
   ],
   "guidelinesBasis": "Raport GOLD 2027/2025 (zaostrzenia); wytyczne BTS 2017 (tlen); wytyczne ERC 2025 (ALS); pomocniczo badanie Austin 2010",
   "paramSchema": [
@@ -303,7 +312,7 @@
   },
   "courseVariants": {
     "A": "poprawa ujawniona w ponownej ocenie (krok-3r/3s) → krok-4",
-    "B": "brak poprawy ujawniony w ponownej ocenie → krok-4b",
+    "B": "poprawa niepełna, niewystarczająca (po poprawnym leczeniu poprawa jest ograniczona, także gdy pacjentka subiektywnie czuje się lepiej – decyzje recenzenta 2026-12-15, P09-28) ujawniony w ponownej ocenie → krok-4b",
     "selection": "wariant ujawniany wynikiem ponownej oceny",
     "assignmentProposal": "losowanie raz na start podejścia (A albo B z jednakowym prawdopodobieństwem); wynik ukryty do krok-3r/3s",
     "assignmentMode": "randomAtStart",
@@ -319,7 +328,10 @@
       "P09-21",
       "P09-3",
       "P09-43",
-      "P09-26"
+      "P09-26",
+      "P09-54",
+      "P09-57",
+      "P09-58"
     ],
     "deteriorationLadder": {
       "oneShiftPerStep": true,
@@ -366,7 +378,20 @@
       ]
     },
     "nebulizerTimeLimitSec": null,
-    "nebulizerTimeLimitNote": "Limitu 360 s / 6 min nie ma: P09-40 zamknięty (6 l/min, nie 6 minut)."
+    "nebulizerTimeLimitNote": "Limitu 360 s / 6 min nie ma: P09-40 zamknięty (6 l/min, nie 6 minut).",
+    "paramsAfterCombos": {
+      "node": "krok-3",
+      "requiresEngineRule": true,
+      "spec": "eksport-dla-defibrylatora/2026-12-15/spec-regula-paramsAfterCombos-v5.1.md",
+      "proposal": true,
+      "didacticChoice": true,
+      "note": "Reguła silnika (v5.1): po zbiorczym wyliczeniu parametrów (paramsAfterMerge) i tylko bez błędnej ampułki/dawki – pierwsza pasująca kombinacja z allOf nadpisuje parametry (paramsAfterByVariant) i może dodać komunikat (message → statusText kroku). Kombinacje w kolejności priorytetu: salbutamol + oba sterydy, oba sterydy bez salbutamolu, salbutamol + jeden steryd. Starszy silnik ignoruje pole.",
+      "openPoints": [
+        "P09-54",
+        "P09-57",
+        "P09-58"
+      ]
+    }
   },
   "interactiveNodeTypes": {
     "checklist": [
@@ -2347,7 +2372,7 @@
         "criticalValueSource": "propozycja; nieustalone przez recenzenta",
         "stageDelta": -1
       },
-      "explanation": "Przy zaostrzeniu POChP tlen podaje się w sposób kontrolowany: miareczkuje do SpO₂ 88–92% (do czasu gazometrii) i monitoruje saturację. W tym scenariuszu poprawne są dwa sposoby: wąsy donosowe (kaniule) 1–2 l/min (BTS) oraz nebulizacja napędzana tlenem 6–9 l/min (na pokrętle: 6, 7 i 9) z salbutamolem (2,5–5 mg, ChPL) i 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:44; P09-25b zamknięty). Dąży się do 88–92%, a nie do 98–100%: nadmiar tlenu może nasilić hiperkapnię i kwasicę oddechową. Maska z rezerwuarem 15 albo 25 l/min daje pozorną poprawę SpO₂ i jest błędem krytycznym (propozycja, P09-6, `didacticChoice`). Przy nebulizacji na tlenie w POChP jest ryzyko hiperkapnii: monitorować SpO₂, potem wrócić do wąsów z celem 88–92%. Limit 6 minut z BTS nie jest regułą tej karty (P09-40 zamknięty: „limit 6 l” = przepływ 6 l/min, nie czas). Maski Venturiego i maski prostej nie ma wśród opcji (decyzja Michała Janowicza, 2026-12-06). W karetce nie ma nebulizatora na sprężone powietrze (decyzja recenzenta, 2026-12-06).",
+      "explanation": "Przy zaostrzeniu POChP tlen podaje się w sposób kontrolowany: miareczkuje do SpO₂ 88–92% (do czasu gazometrii) i monitoruje saturację. W tym scenariuszu poprawne są dwa sposoby: wąsy donosowe (kaniule) 1–2 l/min (BTS) oraz nebulizacja napędzana tlenem 6–9 l/min (na pokrętle: 6, 7 i 9) z salbutamolem (2,5–5 mg, ChPL) i 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:44; P09-25b zamknięty). Dąży się do 88–92%, a nie do 98–100%: nadmiar tlenu może nasilić hiperkapnię i kwasicę oddechową. Maska z rezerwuarem 15 albo 25 l/min daje pozorną poprawę SpO₂ i jest błędem krytycznym (propozycja, P09-6, `didacticChoice`). Przy nebulizacji na tlenie w POChP jest ryzyko hiperkapnii: monitorować SpO₂, potem wrócić do wąsów z celem 88–92%. Limit 6 minut z BTS nie jest regułą tej karty (P09-40 zamknięty: „limit 6 l” = przepływ 6 l/min, nie czas). Maski Venturiego i maski prostej nie ma wśród opcji (decyzja Michała Janowicza, 2026-12-06). W karetce nie ma nebulizatora na sprężone powietrze (decyzja recenzenta, 2026-12-06). W POChP celem jest SpO₂ 88–92%. Jeśli saturacja przekracza 92% (w scenariuszu możliwe po glikokortykosteroidzie i salbutamolu), należy zmniejszyć przepływ tlenu (do najmniejszego, który utrzymuje 88–92%), bo nadmiar tlenu grozi hiperkapnią. [didacticChoice, decyzja recenzenta 2026-12-15 11:22, P09-57; ocenianie tlenu w kroku 2 bez zmian; BTS 2017, rekomendacja G1 – miareczkowanie do zakresu 88–92%; dokładne miejsce zdania „zmniejszyć przepływ” w źródle do potwierdzenia]",
       "source": "BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), sekcja 8.12 i tabela 4 (chorzy zagrożeni niewydolnością oddechową hiperkapniczną), rekomendacja G1; praktyka dobra „Immediate management of patients with known or suspected COPD” (kaniule 1–2 l/min); GOLD 2025 Report, rozdz. 4, s. 118 (miareczkowanie tlenu, cel 88–92%); GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 112 (kontrolowana tlenoterapia, bez wartości liczbowej w rozdziale); decyzja recenzenta (Paweł Janowicz, 2026-12-06); ChPL Ventolin 1 mg/ml i 2 mg/ml, roztwór do nebulizacji (GlaxoSmithKline Trading Services Limited; pozwolenia nr 04540 i 04541), pkt 4.1, 4.2, 6.5; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13; data zatwierdzenia tekstu w dokumencie niepodana (metadane pliku z RPL: 2025-01-13); BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), praktyka dobra „Driving gas…” (sekcja 10.4); Austin i in., BMJ 2010;341:c5462, doi:10.1136/bmj.c5462; Dz.U. 2025 poz. 576, Lp. 46 (tlen medyczny), zał. 1 pkt 7",
       "explanationOrigin": "derived",
       "proposal": true,
@@ -2702,20 +2727,20 @@
               "trend": "none"
             },
             "oddech": {
-              "value": "30",
-              "trend": "up"
+              "value": "28",
+              "trend": "down"
             },
             "tetno": {
-              "value": "114",
-              "trend": "up"
+              "value": "112",
+              "trend": "down"
             },
             "rr": {
               "value": "150/90",
               "trend": "none"
             },
             "etco2": {
-              "value": "53",
-              "trend": "up"
+              "value": "49",
+              "trend": "none"
             },
             "avpu": {
               "value": "A",
@@ -2916,31 +2941,27 @@
           "errorSeverity": null,
           "concentration": "4 mg/ml",
           "concentrationConfirmed": true,
-          "explanation": "Glikokortykosteroid ogólnoustrojowy jest zalecany w zaostrzeniu umiarkowanym i ciężkim (GOLD: dawka referencyjna 40 mg ekwiwalentu prednizonu na dobę, 5 dni). Deksametazon jest w wykazie (Lp. 11). Dawka 8 mg i.v. – decyzja recenzenta (Paweł Janowicz, 2026-12-06), 02:57–02:59. Stężenie 4 mg/ml potwierdzone (ChPL). Droga podania: dożylna (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:57–02:59).",
-          "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 114 i s. 113 (rys. 4.7); ChPL Dexaven 4 mg/ml, roztwór do wstrzykiwań (Bausch Health Ireland Ltd.; pozwolenie nr 01077), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13; data zatwierdzenia tekstu w dokumencie niepodana (metadane pliku z RPL: 2025-10-30); decyzja recenzenta (Paweł Janowicz, 2026-12-06); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 11",
+          "explanation": "Glikokortykosteroid ogólnoustrojowy jest zalecany w zaostrzeniu umiarkowanym i ciężkim (GOLD: dawka referencyjna 40 mg ekwiwalentu prednizonu na dobę, 5 dni). Deksametazon (np. Dexaven) jest w wykazie (Lp. 11). Dawka 8 mg i.v. – decyzja recenzenta (Paweł Janowicz, 2026-12-06), 02:57–02:59. Stężenie 4 mg/ml potwierdzone (ChPL). Droga podania: dożylna (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:57–02:59). W rzeczywistości glikokortykosteroid ogólnoustrojowy zaczyna działać klinicznie dopiero po kilku godzinach, a nie w minutach opieki przedszpitalnej (decyzja recenzenta, Paweł Janowicz, 2026-12-15; GOLD opisuje jego korzyści – krótszy czas powrotu do zdrowia, lepszą czynność płuc i utlenowanie – na podstawie badań głównie szpitalnych i kuracji 5-dniowej). W scenariuszu każdy glikokortykosteroid daje już od razu lekką poprawę (SpO₂ +3 punkty na każdy steryd, efekty się sumują; górny limit 98), a podany razem z salbutamolem w nebulizacji – wyraźniejszą niż sama nebulizacja (przy salbutamolu i obu sterydach pacjentka czuje się znacznie lepiej). To dydaktyczne przyspieszenie efektu, nie obraz rzeczywistego czasu działania. W POChP celem jest SpO₂ 88–92%: gdy saturacja przekracza 92%, należy zmniejszyć przepływ tlenu. [didacticChoice, decyzje recenzenta 2026-12-15 (11:21–11:22), P09-50 / P09-57; liczby do weryfikacji: P09-54]",
+          "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 114 i s. 113 (rys. 4.7); ChPL Dexaven 4 mg/ml, roztwór do wstrzykiwań (Bausch Health Ireland Ltd.; pozwolenie nr 01077), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13; data zatwierdzenia tekstu w dokumencie niepodana (metadane pliku z RPL: 2025-10-30); decyzja recenzenta (Paweł Janowicz, 2026-12-06); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 11; GOLD 2025 Report, rozdz. 4, sekcja „Glucocorticoids” (skrócenie czasu powrotu do zdrowia, poprawa FEV1 i utlenowania; dane głównie szpitalne; numer strony do potwierdzenia, P09-50); decyzja recenzenta (Paweł Janowicz, 2026-12-15): steryd działa w rzeczywistości po kilku godzinach, w scenariuszu razem z nebulizacją efekt dydaktycznie przyspieszony (P09-50, wariant B); podanie obu sterydów bez kary (P09-51); decyzje recenzenta (Paweł Janowicz, 2026-12-15, 11:21–11:22): każdy steryd sam daje lekką poprawę, SpO₂ +3 punkty na steryd, salbutamol + oba sterydy – komunikat „znacznie lepiej” (P09-50, P09-57, P09-58)",
           "paramsAfter": {
             "spo2": {
-              "value": "91",
-              "trend": "none"
+              "value": "93",
+              "trend": "up"
             },
             "oddech": {
-              "value": "24",
-              "trend": "none"
+              "value": "25",
+              "trend": "down"
             },
             "tetno": {
-              "value": "104",
-              "trend": "none"
+              "value": "106",
+              "trend": "down"
             },
             "rr": {
-              "value": "140/85",
-              "trend": "none"
+              "value": "143/87",
+              "trend": "down"
             },
             "etco2": {
-              "value": "45",
-              "trend": "none"
-            },
-            "avpu": {
-              "value": "A",
+              "value": "46",
               "trend": "none"
             }
           },
@@ -2961,54 +2982,46 @@
                 "explanationOrigin": "derived",
                 "paramsAfter": {
                   "spo2": {
-                    "value": "91",
-                    "trend": "none"
+                    "value": "93",
+                    "trend": "up"
                   },
                   "oddech": {
-                    "value": "24",
-                    "trend": "none"
+                    "value": "25",
+                    "trend": "down"
                   },
                   "tetno": {
-                    "value": "104",
-                    "trend": "none"
+                    "value": "106",
+                    "trend": "down"
                   },
                   "rr": {
-                    "value": "140/85",
-                    "trend": "none"
+                    "value": "143/87",
+                    "trend": "down"
                   },
                   "etco2": {
-                    "value": "45",
-                    "trend": "none"
-                  },
-                  "avpu": {
-                    "value": "A",
+                    "value": "46",
                     "trend": "none"
                   }
                 },
                 "stageDelta": 0,
                 "paramsAfterVariantB": {
                   "spo2": {
-                    "value": "88",
-                    "trend": "none"
+                    "value": "91",
+                    "trend": "up"
                   },
                   "oddech": {
-                    "value": "30",
-                    "trend": "up"
+                    "value": "29",
+                    "trend": "none"
                   },
                   "tetno": {
-                    "value": "114",
-                    "trend": "up"
+                    "value": "112",
+                    "trend": "down"
                   },
                   "rr": {
                     "value": "150/90",
                     "trend": "none"
                   },
                   "etco2": {
-                    "value": "53",
-                    "trend": "up"
-                  },
-                  "avpu": {
-                    "value": "A",
+                    "value": "49",
                     "trend": "none"
                   }
                 }
@@ -3063,8 +3076,8 @@
                 "next": "krok-3r",
                 "correct": false,
                 "critical": false,
-                "explanation": "W wykazie jest deksametazonu fosforan w postaci roztworu do wstrzykiwań (Lp. 11), nie postać doustna; chora z ciężką dusznością nie jest dobrą kandydatką do leczenia doustnego.",
-                "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 11 (roztwór do wstrzykiwań)",
+                "explanation": "W wykazie jest deksametazonu fosforan (np. Dexaven) w postaci roztworu do wstrzykiwań (Lp. 11), nie postać doustna; chora z ciężką dusznością nie jest dobrą kandydatką do leczenia doustnego.",
+                "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31, Lp. 11 (roztwór do wstrzykiwań); ChPL Dexaven 4 mg/ml, roztwór do wstrzykiwań (Bausch Health Ireland Ltd.; pozwolenie nr 01077), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13 (marka podana w opisie)",
                 "grade": "błąd niekrytyczny",
                 "explanationOrigin": "derived",
                 "paramsAfter": {
@@ -3104,34 +3117,36 @@
           },
           "openPoints": [
             "P09-10",
-            "P09-23"
+            "P09-23",
+            "P09-50",
+            "P09-51",
+            "P09-54",
+            "P09-57"
           ],
           "paramsAfterVariantB": {
             "spo2": {
-              "value": "88",
-              "trend": "none"
+              "value": "91",
+              "trend": "up"
             },
             "oddech": {
-              "value": "30",
-              "trend": "up"
+              "value": "29",
+              "trend": "none"
             },
             "tetno": {
-              "value": "114",
-              "trend": "up"
+              "value": "112",
+              "trend": "down"
             },
             "rr": {
               "value": "150/90",
               "trend": "none"
             },
             "etco2": {
-              "value": "53",
-              "trend": "up"
-            },
-            "avpu": {
-              "value": "A",
+              "value": "49",
               "trend": "none"
             }
-          }
+          },
+          "paramsAfterNote": "Samo podanie glikokortykosteroidu (bez salbutamolu) daje lekką poprawę: SpO₂ +3 punkty na każdy steryd (decyzja recenzenta 2026-12-15, 11:22; górny limit 98), pozostałe parametry nieco lepsze niż po tlenie, ale słabsze niż po salbutamolu. Wartości A: 93 / 25 / 106, 143/87; B: 91 / 29 / 112, 150/90. Dwa sterydy bez salbutamolu, salbutamol + steryd i salbutamol + oba sterydy – reguła paramsAfterCombos kroku 3. [didacticChoice, P09-50 / P09-54 / P09-57]",
+          "didacticChoice": true
         },
         {
           "id": "lp-12",
@@ -3647,31 +3662,27 @@
           "errorSeverity": null,
           "concentration": "stężenie niepotwierdzone – DO POTWIERDZENIA (ChPL/zaopatrzenie ZRM), P09-23",
           "concentrationConfirmed": false,
-          "explanation": "Glikokortykosteroid ogólnoustrojowy jest zalecany w zaostrzeniu umiarkowanym i ciężkim (GOLD, 5 dni). Hydrokortyzon jest w wykazie (Lp. 23). Dawka 200 mg i.v. – decyzja recenzenta (Paweł Janowicz, 2026-12-06), 02:57–02:59. Droga podania: dożylna (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:57–02:59). Stężenie ampułki niepotwierdzone (P09-23).",
-          "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 114; decyzja recenzenta (Paweł Janowicz, 2026-12-06); ChPL Corhydron 25 i Corhydron 100, proszek i rozpuszczalnik do sporządzania roztworu do wstrzykiwań lub do infuzji (Bausch Health Ireland Ltd.; pozwolenia nr 10476 i 10477), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13; data zatwierdzenia tekstu w dokumencie niepodana (metadane pliku z RPL: 2025-09-29); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 23",
+          "explanation": "Glikokortykosteroid ogólnoustrojowy jest zalecany w zaostrzeniu umiarkowanym i ciężkim (GOLD, 5 dni). Hydrokortyzon jest w wykazie (Lp. 23). Dawka 200 mg i.v. – decyzja recenzenta (Paweł Janowicz, 2026-12-06), 02:57–02:59. Droga podania: dożylna (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:57–02:59). Stężenie ampułki niepotwierdzone (P09-23). W rzeczywistości glikokortykosteroid ogólnoustrojowy zaczyna działać klinicznie dopiero po kilku godzinach, a nie w minutach opieki przedszpitalnej (decyzja recenzenta, Paweł Janowicz, 2026-12-15; GOLD opisuje jego korzyści – krótszy czas powrotu do zdrowia, lepszą czynność płuc i utlenowanie – na podstawie badań głównie szpitalnych i kuracji 5-dniowej). W scenariuszu każdy glikokortykosteroid daje już od razu lekką poprawę (SpO₂ +3 punkty na każdy steryd, efekty się sumują; górny limit 98), a podany razem z salbutamolem w nebulizacji – wyraźniejszą niż sama nebulizacja (przy salbutamolu i obu sterydach pacjentka czuje się znacznie lepiej). To dydaktyczne przyspieszenie efektu, nie obraz rzeczywistego czasu działania. W POChP celem jest SpO₂ 88–92%: gdy saturacja przekracza 92%, należy zmniejszyć przepływ tlenu. [didacticChoice, decyzje recenzenta 2026-12-15 (11:21–11:22), P09-50 / P09-57; liczby do weryfikacji: P09-54]",
+          "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 114; decyzja recenzenta (Paweł Janowicz, 2026-12-06); ChPL Corhydron 25 i Corhydron 100, proszek i rozpuszczalnik do sporządzania roztworu do wstrzykiwań lub do infuzji (Bausch Health Ireland Ltd.; pozwolenia nr 10476 i 10477), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13; data zatwierdzenia tekstu w dokumencie niepodana (metadane pliku z RPL: 2025-09-29); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 23; GOLD 2025 Report, rozdz. 4, sekcja „Glucocorticoids” (skrócenie czasu powrotu do zdrowia, poprawa FEV1 i utlenowania; dane głównie szpitalne; numer strony do potwierdzenia, P09-50); decyzja recenzenta (Paweł Janowicz, 2026-12-15): steryd działa w rzeczywistości po kilku godzinach, w scenariuszu razem z nebulizacją efekt dydaktycznie przyspieszony (P09-50, wariant B); podanie obu sterydów bez kary (P09-51); decyzje recenzenta (Paweł Janowicz, 2026-12-15, 11:21–11:22): każdy steryd sam daje lekką poprawę, SpO₂ +3 punkty na steryd, salbutamol + oba sterydy – komunikat „znacznie lepiej” (P09-50, P09-57, P09-58)",
           "paramsAfter": {
             "spo2": {
-              "value": "91",
-              "trend": "none"
+              "value": "93",
+              "trend": "up"
             },
             "oddech": {
-              "value": "24",
-              "trend": "none"
+              "value": "25",
+              "trend": "down"
             },
             "tetno": {
-              "value": "104",
-              "trend": "none"
+              "value": "106",
+              "trend": "down"
             },
             "rr": {
-              "value": "140/85",
-              "trend": "none"
+              "value": "143/87",
+              "trend": "down"
             },
             "etco2": {
-              "value": "45",
-              "trend": "none"
-            },
-            "avpu": {
-              "value": "A",
+              "value": "46",
               "trend": "none"
             }
           },
@@ -3692,54 +3703,46 @@
                 "explanationOrigin": "derived",
                 "paramsAfter": {
                   "spo2": {
-                    "value": "91",
-                    "trend": "none"
+                    "value": "93",
+                    "trend": "up"
                   },
                   "oddech": {
-                    "value": "24",
-                    "trend": "none"
+                    "value": "25",
+                    "trend": "down"
                   },
                   "tetno": {
-                    "value": "104",
-                    "trend": "none"
+                    "value": "106",
+                    "trend": "down"
                   },
                   "rr": {
-                    "value": "140/85",
-                    "trend": "none"
+                    "value": "143/87",
+                    "trend": "down"
                   },
                   "etco2": {
-                    "value": "45",
-                    "trend": "none"
-                  },
-                  "avpu": {
-                    "value": "A",
+                    "value": "46",
                     "trend": "none"
                   }
                 },
                 "stageDelta": 0,
                 "paramsAfterVariantB": {
                   "spo2": {
-                    "value": "88",
-                    "trend": "none"
+                    "value": "91",
+                    "trend": "up"
                   },
                   "oddech": {
-                    "value": "30",
-                    "trend": "up"
+                    "value": "29",
+                    "trend": "none"
                   },
                   "tetno": {
-                    "value": "114",
-                    "trend": "up"
+                    "value": "112",
+                    "trend": "down"
                   },
                   "rr": {
                     "value": "150/90",
                     "trend": "none"
                   },
                   "etco2": {
-                    "value": "53",
-                    "trend": "up"
-                  },
-                  "avpu": {
-                    "value": "A",
+                    "value": "49",
                     "trend": "none"
                   }
                 }
@@ -3753,7 +3756,11 @@
           },
           "openPoints": [
             "P09-10",
-            "P09-23"
+            "P09-23",
+            "P09-50",
+            "P09-51",
+            "P09-54",
+            "P09-57"
           ],
           "packaging": {
             "container": "fiolka",
@@ -3763,30 +3770,28 @@
           },
           "paramsAfterVariantB": {
             "spo2": {
-              "value": "88",
-              "trend": "none"
+              "value": "91",
+              "trend": "up"
             },
             "oddech": {
-              "value": "30",
-              "trend": "up"
+              "value": "29",
+              "trend": "none"
             },
             "tetno": {
-              "value": "114",
-              "trend": "up"
+              "value": "112",
+              "trend": "down"
             },
             "rr": {
               "value": "150/90",
               "trend": "none"
             },
             "etco2": {
-              "value": "53",
-              "trend": "up"
-            },
-            "avpu": {
-              "value": "A",
+              "value": "49",
               "trend": "none"
             }
-          }
+          },
+          "paramsAfterNote": "Samo podanie glikokortykosteroidu (bez salbutamolu) daje lekką poprawę: SpO₂ +3 punkty na każdy steryd (decyzja recenzenta 2026-12-15, 11:22; górny limit 98), pozostałe parametry nieco lepsze niż po tlenie, ale słabsze niż po salbutamolu. Wartości A: 93 / 25 / 106, 143/87; B: 91 / 29 / 112, 150/90. Dwa sterydy bez salbutamolu, salbutamol + steryd i salbutamol + oba sterydy – reguła paramsAfterCombos kroku 3. [didacticChoice, P09-50 / P09-54 / P09-57]",
+          "didacticChoice": true
         },
         {
           "id": "lp-24",
@@ -4051,20 +4056,20 @@
                     "trend": "none"
                   },
                   "oddech": {
-                    "value": "30",
-                    "trend": "up"
+                    "value": "28",
+                    "trend": "down"
                   },
                   "tetno": {
-                    "value": "114",
-                    "trend": "up"
+                    "value": "112",
+                    "trend": "down"
                   },
                   "rr": {
                     "value": "150/90",
                     "trend": "none"
                   },
                   "etco2": {
-                    "value": "53",
-                    "trend": "up"
+                    "value": "49",
+                    "trend": "none"
                   },
                   "avpu": {
                     "value": "A",
@@ -4083,20 +4088,20 @@
               "trend": "none"
             },
             "oddech": {
-              "value": "30",
-              "trend": "up"
+              "value": "28",
+              "trend": "down"
             },
             "tetno": {
-              "value": "114",
-              "trend": "up"
+              "value": "112",
+              "trend": "down"
             },
             "rr": {
               "value": "150/90",
               "trend": "none"
             },
             "etco2": {
-              "value": "53",
-              "trend": "up"
+              "value": "49",
+              "trend": "none"
             },
             "avpu": {
               "value": "A",
@@ -4857,20 +4862,20 @@
                     "trend": "none"
                   },
                   "oddech": {
-                    "value": "30",
-                    "trend": "up"
+                    "value": "28",
+                    "trend": "down"
                   },
                   "tetno": {
-                    "value": "114",
-                    "trend": "up"
+                    "value": "112",
+                    "trend": "down"
                   },
                   "rr": {
                     "value": "150/90",
                     "trend": "none"
                   },
                   "etco2": {
-                    "value": "53",
-                    "trend": "up"
+                    "value": "49",
+                    "trend": "none"
                   },
                   "avpu": {
                     "value": "A",
@@ -4925,20 +4930,20 @@
                     "trend": "none"
                   },
                   "oddech": {
-                    "value": "30",
-                    "trend": "up"
+                    "value": "28",
+                    "trend": "down"
                   },
                   "tetno": {
-                    "value": "114",
-                    "trend": "up"
+                    "value": "112",
+                    "trend": "down"
                   },
                   "rr": {
                     "value": "150/90",
                     "trend": "none"
                   },
                   "etco2": {
-                    "value": "53",
-                    "trend": "up"
+                    "value": "49",
+                    "trend": "none"
                   },
                   "avpu": {
                     "value": "A",
@@ -5078,20 +5083,20 @@
               "trend": "none"
             },
             "oddech": {
-              "value": "30",
-              "trend": "up"
+              "value": "28",
+              "trend": "down"
             },
             "tetno": {
-              "value": "114",
-              "trend": "up"
+              "value": "112",
+              "trend": "down"
             },
             "rr": {
               "value": "150/90",
               "trend": "none"
             },
             "etco2": {
-              "value": "53",
-              "trend": "up"
+              "value": "49",
+              "trend": "none"
             },
             "avpu": {
               "value": "A",
@@ -5424,7 +5429,7 @@
         "inAmbulance": "Glukoza 5% (Lp. 20) i glukoza 20% (Lp. 21) są w tej karetce (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 03:51). W zaostrzeniu POChP pozostają dystraktorami (nie są leczeniem zaostrzenia).",
         "nebulisationLink": "Maska z nebulizatorem na tlenie 6–9 l/min (na pokrętle: 6, 7 i 9) (krok 2) + ampułka salbutamolu (Lp. 42) i 2–3 ml jałowego 0,9% NaCl (decyzja recenzenta, 2026-12-06, 02:40)."
       },
-      "paramsAfterRule": "Łączenie parametrów po kilku lekach (zasada silnika, propozycja, P09-43): dla każdego parametru monitora lepszy jest ten poprawnie podany lek, którego wartość jest bliżej celu `favorable` z `paramSchema` (odległość 0, gdy wartość leży w przedziale `toward`; poza przedziałem — odległość do bliższej granicy; dla ciśnienia bierze się skurczowe). Przy remisie (ta sama odległość) wygrywa lek podany później. Błędna ampułka lub błędna opcja podkroku nadpisuje stan swoim `paramsAfter` i przesuwa etap o `stageDelta`. Jeśli gracz nie poda żadnego leku i zakończy krok: `noSelection.paramsAfter` (pogorszenie jak przy nieleczonej obturacji, zgodne z drabiną) i przesunięcie etapu o `noSelection.stageDelta`.",
+      "paramsAfterRule": "Łączenie parametrów po kilku lekach (zasada silnika, propozycja, P09-43): dla każdego parametru monitora lepszy jest ten poprawnie podany lek, którego wartość jest bliżej celu `favorable` z `paramSchema` (odległość 0, gdy wartość leży w przedziale `toward`; poza przedziałem — odległość do bliższej granicy; dla ciśnienia bierze się skurczowe). Przy remisie (ta sama odległość) wygrywa lek podany później. Błędna ampułka lub błędna opcja podkroku nadpisuje stan swoim `paramsAfter` i przesuwa etap o `stageDelta`. Jeśli gracz nie poda żadnego leku i zakończy krok: `noSelection.paramsAfter` (pogorszenie jak przy nieleczonej obturacji, zgodne z drabiną) i przesunięcie etapu o `noSelection.stageDelta`. Po tym wyliczeniu (tylko gdy w kroku nie ma błędnej ampułki ani błędnej dawki) działa reguła paramsAfterCombos: pierwsza pasująca kombinacja (salbutamol + oba sterydy; oba sterydy bez salbutamolu; salbutamol + jeden steryd) nadpisuje parametry wartościami kombinacji, a salbutamol + oba sterydy dodatkowo pokazuje komunikat „Pacjentka czuje się znacznie lepiej, oddycha wyraźnie łatwiej.” (dydaktyczne przyspieszenie, decyzje recenzenta 2026-12-15, P09-50 / P09-54 / P09-57 / P09-58). Sam steryd bez kombinacji używa paramsAfter swojej ampułki (lekka poprawa).",
       "paramsAfterMerge": {
         "mode": "closestToFavorable",
         "tieBreak": "laterDrug",
@@ -5504,8 +5509,8 @@
       "timeout": {
         "critical": false,
         "points": 0,
-        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: salbutamol w nebulizacji i glikokortykosteroid (hydrokortyzon lub deksametazon).",
-        "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 114",
+        "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: salbutamol w nebulizacji i glikokortykosteroid – hydrokortyzon albo deksametazon (np. Dexaven).",
+        "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 114; ChPL Dexaven 4 mg/ml, roztwór do wstrzykiwań (Bausch Health Ireland Ltd.; pozwolenie nr 01077), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13 (marka podana w opisie)",
         "consequence": "Obturacja nieleczona: SpO₂ spada, oddech i tętno przyspieszają. [liczby: PROPOZYCJA, P09-2]",
         "paramsAfter": {
           "spo2": {
@@ -5548,7 +5553,12 @@
         "P09-24",
         "P09-41",
         "P09-2",
-        "P09-4"
+        "P09-4",
+        "P09-50",
+        "P09-51",
+        "P09-54",
+        "P09-57",
+        "P09-58"
       ],
       "proposal": true,
       "reviewNote": "Węzeł `drugSelection` – format do wdrożenia przez Defibrylatora Kodu; liczby i oceny = PROPOZYCJA.",
@@ -5561,14 +5571,236 @@
         "B": "krok-3r"
       },
       "sourceDeviationNote": "Siarczan magnezu jest w scenariuszu opcją dopuszczalną (decyzja recenzenta medycznego). Charakterystyka produktu leczniczego wymienia go we wskazaniu „ostry napad astmy”, a raport GOLD nie wymienia go wśród leków zalecanych w zaostrzeniu POChP.",
-      "sourceDeviationRef": "D2"
+      "sourceDeviationRef": "D2",
+      "steroidEffectNote": "Model parametrów po leczeniu (decyzje recenzenta, Paweł Janowicz, 2026-12-15, w tym 11:21–11:22; P09-50, P09-28, P09-51, P09-57, P09-58). Format: SpO₂ / oddechy / tętno, ciśnienie. (1) Jeden steryd bez salbutamolu (hydrokortyzon albo deksametazon): lekka poprawa, SpO₂ +3 – A 93/25/106, 143/87; B 91/29/112, 150/90. (2) Oba sterydy bez salbutamolu: SpO₂ +6 – A 96/25/105, 142/86; B 94/29/111, 150/90. (3) Sam salbutamol (bez zmian względem v5): A 91/24/104, 140/85; B 88/28/112, 150/90. (4) Salbutamol + jeden steryd (SpO₂ +3 względem salbutamolu): A 94/23/102, 138/84; B 91/27/110, 148/88. (5) Salbutamol + oba sterydy (SpO₂ +6): A 97/20/96, 136/82; B 94/25/106, 144/86 oraz komunikat „Pacjentka czuje się znacznie lepiej, oddycha wyraźnie łatwiej.”. (6) Oba sterydy naraz bez kary (P09-51). Hierarchia poza SpO₂: sam steryd ≤ sam salbutamol < salbutamol + steryd < salbutamol + oba sterydy. Wyjątek SpO₂ wynika z reguły „+3 na steryd”: sam steryd ma SpO₂ wyższe niż sam salbutamol (A 93 vs 91; B 91 vs 88). SpO₂ powyżej 92% w A: wszystkie ścieżki ze sterydem (93, 94, 96, 97); w B: oba sterydy bez salbutamolu (94) i salbutamol + oba sterydy (94). W omówieniu: w POChP cel 88–92%, przy wyższej saturacji zmniejszyć przepływ tlenu; ocena tlenu w kroku 2 bez zmian. Liczby = didacticChoice, do weryfikacji Pawła (P09-54, P09-57). Silnik bez reguły paramsAfterCombos ignoruje pole.",
+      "paramsAfterCombos": [
+        {
+          "id": "salbutamol-oba-sterydy",
+          "label": "Salbutamol w nebulizacji + hydrokortyzon + deksametazon (oba glikokortykosteroidy)",
+          "allOf": [
+            [
+              "lp-42n"
+            ],
+            [
+              "lp-23"
+            ],
+            [
+              "lp-11"
+            ]
+          ],
+          "condition": "wszystkie trzy listy mają pozycję podaną poprawnie (ampułka poprawna i poprawna dawka); brak błędnej ampułki i dawki w kroku",
+          "paramsAfterByVariant": {
+            "A": {
+              "spo2": {
+                "value": "97",
+                "trend": "up"
+              },
+              "oddech": {
+                "value": "20",
+                "trend": "down"
+              },
+              "tetno": {
+                "value": "96",
+                "trend": "down"
+              },
+              "rr": {
+                "value": "136/82",
+                "trend": "down"
+              },
+              "etco2": {
+                "value": "42",
+                "trend": "down"
+              }
+            },
+            "B": {
+              "spo2": {
+                "value": "94",
+                "trend": "up"
+              },
+              "oddech": {
+                "value": "25",
+                "trend": "down"
+              },
+              "tetno": {
+                "value": "106",
+                "trend": "down"
+              },
+              "rr": {
+                "value": "144/86",
+                "trend": "down"
+              },
+              "etco2": {
+                "value": "46",
+                "trend": "down"
+              }
+            }
+          },
+          "message": "Pacjentka czuje się znacznie lepiej, oddycha wyraźnie łatwiej.",
+          "messageNote": "Komunikat dla gracza po zakończeniu kroku 3 (przebieg A i B), brzmienie z decyzji recenzenta 2026-12-15 11:21. Silnik: pole statusText w zapisie kroku (spec v5.1). Parametry spójne z komunikatem: wyraźniejsza poprawa niż salbutamol + jeden steryd; SpO₂ A 97, B 94 (+6 do salbutamolu 91/88).",
+          "didacticChoice": true,
+          "proposal": true,
+          "decisionBy": "decyzje recenzenta (Paweł Janowicz, 2026-12-15): wariant B (steryd + nebulizacja = większa poprawa, dydaktyczne przyspieszenie); 11:21 – sam steryd lekka poprawa, salbutamol + oba sterydy „znacznie lepiej”, hierarchia efektów; 11:22 – SpO₂ +3 na każdy steryd, sumowanie, górny limit 98",
+          "valuesNote": "Liczby = didacticChoice Doktora House, do weryfikacji Pawła (P09-54, P09-57).",
+          "engineSpec": "eksport-dla-defibrylatora/2026-12-15/spec-regula-paramsAfterCombos-v5.1.md",
+          "fallbackWithoutRule": "silnik bez reguły ignoruje pole: kombinacje pokazują wartości z merge pojedynczych leków (steryd + salbutamol: salbutamol; dwa sterydy: wartość bliższa celowi SpO₂), bez komunikatu",
+          "openPoints": [
+            "P09-50",
+            "P09-54",
+            "P09-57",
+            "P09-58"
+          ]
+        },
+        {
+          "id": "oba-sterydy-bez-salbutamolu",
+          "label": "Hydrokortyzon + deksametazon bez salbutamolu",
+          "allOf": [
+            [
+              "lp-23"
+            ],
+            [
+              "lp-11"
+            ]
+          ],
+          "condition": "obie ampułki podane poprawnie (z poprawną dawką); salbutamolu w nebulizacji nie podano poprawnie (inaczej wygrywa kombinacja wcześniejsza)",
+          "paramsAfterByVariant": {
+            "A": {
+              "spo2": {
+                "value": "96",
+                "trend": "up"
+              },
+              "oddech": {
+                "value": "25",
+                "trend": "down"
+              },
+              "tetno": {
+                "value": "105",
+                "trend": "down"
+              },
+              "rr": {
+                "value": "142/86",
+                "trend": "down"
+              },
+              "etco2": {
+                "value": "46",
+                "trend": "none"
+              }
+            },
+            "B": {
+              "spo2": {
+                "value": "94",
+                "trend": "up"
+              },
+              "oddech": {
+                "value": "29",
+                "trend": "none"
+              },
+              "tetno": {
+                "value": "111",
+                "trend": "down"
+              },
+              "rr": {
+                "value": "150/90",
+                "trend": "none"
+              },
+              "etco2": {
+                "value": "49",
+                "trend": "none"
+              }
+            }
+          },
+          "didacticChoice": true,
+          "proposal": true,
+          "decisionBy": "decyzje recenzenta (Paweł Janowicz, 2026-12-15): wariant B (steryd + nebulizacja = większa poprawa, dydaktyczne przyspieszenie); 11:21 – sam steryd lekka poprawa, salbutamol + oba sterydy „znacznie lepiej”, hierarchia efektów; 11:22 – SpO₂ +3 na każdy steryd, sumowanie, górny limit 98",
+          "valuesNote": "Liczby = didacticChoice Doktora House, do weryfikacji Pawła (P09-54, P09-57).",
+          "engineSpec": "eksport-dla-defibrylatora/2026-12-15/spec-regula-paramsAfterCombos-v5.1.md",
+          "fallbackWithoutRule": "silnik bez reguły ignoruje pole: kombinacje pokazują wartości z merge pojedynczych leków (steryd + salbutamol: salbutamol; dwa sterydy: wartość bliższa celowi SpO₂), bez komunikatu",
+          "openPoints": [
+            "P09-50",
+            "P09-54",
+            "P09-57",
+            "P09-58"
+          ]
+        },
+        {
+          "id": "steryd-z-nebulizacja",
+          "label": "Salbutamol w nebulizacji + jeden glikokortykosteroid (hydrokortyzon albo deksametazon)",
+          "allOf": [
+            [
+              "lp-42n"
+            ],
+            [
+              "lp-23",
+              "lp-11"
+            ]
+          ],
+          "condition": "każda lista ma co najmniej jedną pozycję podaną poprawnie; w kroku nie ma błędnej ampułki ani dawki",
+          "paramsAfterByVariant": {
+            "A": {
+              "spo2": {
+                "value": "94",
+                "trend": "up"
+              },
+              "oddech": {
+                "value": "23",
+                "trend": "down"
+              },
+              "tetno": {
+                "value": "102",
+                "trend": "down"
+              },
+              "rr": {
+                "value": "138/84",
+                "trend": "down"
+              },
+              "etco2": {
+                "value": "44",
+                "trend": "down"
+              }
+            },
+            "B": {
+              "spo2": {
+                "value": "91",
+                "trend": "up"
+              },
+              "oddech": {
+                "value": "27",
+                "trend": "down"
+              },
+              "tetno": {
+                "value": "110",
+                "trend": "down"
+              },
+              "rr": {
+                "value": "148/88",
+                "trend": "down"
+              },
+              "etco2": {
+                "value": "48",
+                "trend": "down"
+              }
+            }
+          },
+          "didacticChoice": true,
+          "proposal": true,
+          "decisionBy": "decyzje recenzenta (Paweł Janowicz, 2026-12-15): wariant B (steryd + nebulizacja = większa poprawa, dydaktyczne przyspieszenie); 11:21 – sam steryd lekka poprawa, salbutamol + oba sterydy „znacznie lepiej”, hierarchia efektów; 11:22 – SpO₂ +3 na każdy steryd, sumowanie, górny limit 98",
+          "valuesNote": "Liczby = didacticChoice Doktora House, do weryfikacji Pawła (P09-54, P09-57).",
+          "engineSpec": "eksport-dla-defibrylatora/2026-12-15/spec-regula-paramsAfterCombos-v5.1.md",
+          "fallbackWithoutRule": "silnik bez reguły ignoruje pole: kombinacje pokazują wartości z merge pojedynczych leków (steryd + salbutamol: salbutamol; dwa sterydy: wartość bliższa celowi SpO₂), bez komunikatu",
+          "openPoints": [
+            "P09-50",
+            "P09-54",
+            "P09-57",
+            "P09-58"
+          ]
+        }
+      ]
     },
     "krok-3r": {
       "id": "krok-3r",
       "type": "assessment",
       "subtype": "reassessment",
       "stepTitle": "Krok 3a · Ponowna ocena po leczeniu",
-      "description": "Po tlenoterapii i lekach ponownie mierzysz parametry. Wartości na monitorze pojawiają się dopiero po pomiarze. Wynik (poprawa albo brak poprawy) ustala wariant A albo B dalszego przebiegu.",
+      "description": "Po tlenoterapii i lekach ponownie mierzysz parametry. Wartości na monitorze pojawiają się dopiero po pomiarze. Wynik (wyraźna poprawa albo poprawa niepełna, niewystarczająca) ustala wariant A albo B dalszego przebiegu.",
       "situation": "Podano tlen kontrolowany oraz leki z torby. Czas ocenić odpowiedź na leczenie, zanim zdecydujesz o transporcie.",
       "question": "Jakie pomiary powtarzasz teraz? (Zaraz potem – ponowne osłuchanie płuc.)",
       "timeLimitSec": null,
@@ -5625,7 +5857,7 @@
         "criticalValueSource": "propozycja; nieustalone przez recenzenta"
       },
       "monitorHidden": true,
-      "monitorHiddenNote": "Stan po leczeniu (parametry monitora) jest ukryty do czasu pomiaru. AVPU ujawnia się przez ponowną ocenę przytomności, nie jako parametr monitora. Wariant A: poprawa (S_A_OK). Wariant B: brak poprawy (S_B2). Przypisanie wariantu przed ujawnieniem – P09-28 / P09-34.",
+      "monitorHiddenNote": "Stan po leczeniu (parametry monitora) jest ukryty do czasu pomiaru. AVPU ujawnia się przez ponowną ocenę przytomności, nie jako parametr monitora. Wariant A: poprawa (S_A_OK). Wariant B: po poprawnym leczeniu poprawa niepełna, niewystarczająca (S_B2; P09-28, decyzja recenzenta 2026-12-15). Przypisanie wariantu przed ujawnieniem – P09-28 / P09-34.",
       "params": {
         "spo2": {
           "value": "91",
@@ -5685,20 +5917,20 @@
             "trend": "none"
           },
           "oddech": {
-            "value": "30",
-            "trend": "up"
+            "value": "27",
+            "trend": "none"
           },
           "tetno": {
-            "value": "114",
-            "trend": "up"
+            "value": "110",
+            "trend": "none"
           },
           "rr": {
-            "value": "150/90",
+            "value": "148/88",
             "trend": "none"
           },
           "etco2": {
-            "value": "53",
-            "trend": "up"
+            "value": "48",
+            "trend": "none"
           },
           "avpu": {
             "value": "A",
@@ -5786,7 +6018,7 @@
       },
       "next": "krok-3s",
       "setsCourseVariant": true,
-      "setsCourseVariantNote": "Wynik pomiarów (i następnego osłuchania) ujawnia wariant A (poprawa) albo B (brak poprawy). Sposób przypisania wariantu przed tym krokiem (losowo na starcie albo flaga scenariusza) – do Defibrylatora, P09-28 / P09-34.",
+      "setsCourseVariantNote": "Wynik pomiarów (i następnego osłuchania) ujawnia wariant A (poprawa) albo B (brak wystarczającej poprawy). Sposób przypisania wariantu przed tym krokiem (losowo na starcie albo flaga scenariusza) – do Defibrylatora, P09-28 / P09-34.",
       "skipGrade": "błąd niekrytyczny",
       "skipGradeNote": "Pominięcie całej ponownej oceny (natychmiastowe zakończenie lub timeout bez pomiarów) = błąd niekrytyczny (propozycja, P09-34); przebieg i tak idzie dalej według przypisanego wariantu.",
       "scoring": {
@@ -5833,20 +6065,20 @@
             "trend": "none"
           },
           "oddech": {
-            "value": "30",
-            "trend": "up"
+            "value": "27",
+            "trend": "none"
           },
           "tetno": {
-            "value": "114",
-            "trend": "up"
+            "value": "110",
+            "trend": "none"
           },
           "rr": {
-            "value": "150/90",
+            "value": "148/88",
             "trend": "none"
           },
           "etco2": {
-            "value": "53",
-            "trend": "up"
+            "value": "48",
+            "trend": "none"
           },
           "avpu": {
             "value": "A",
@@ -5854,7 +6086,7 @@
           }
         }
       },
-      "explanation": "Po rozpoczęciu tlenoterapii i podaniu leków trzeba sprawdzić, czy saturacja mieści się w celu 88–92%, czy częstość oddechów, tętno, ciśnienie i przytomność się poprawiły, czy też stan stoi w miejscu albo się pogarsza. Ten wynik – a nie sama poprawność wcześniejszych decyzji – ustala, czy dalszy przebieg to wariant A (poprawa), czy B (brak poprawy). W wariancie A: SpO₂ 91%, 18 oddechów/min, tętno 88/min, 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A. W wariancie B: SpO₂ 88%, 30 oddechów/min, tętno 114/min, 150/90 mmHg, EtCO₂ 53 mmHg, AVPU A. [liczby: PROPOZYCJA, P09-2 / P09-34]",
+      "explanation": "Po rozpoczęciu tlenoterapii i podaniu leków trzeba sprawdzić, czy saturacja mieści się w celu 88–92%, czy częstość oddechów, tętno, ciśnienie i przytomność się poprawiły, czy też stan stoi w miejscu albo się pogarsza. Ten wynik – a nie sama poprawność wcześniejszych decyzji – ustala, czy dalszy przebieg to wariant A (wyraźna poprawa), czy B (poprawa niepełna, niewystarczająca). Pomiar zależy od zestawu leków z kroku 3 (SpO₂ / oddechy na minutę / tętno na minutę, ciśnienie; AVPU A). Salbutamol w nebulizacji + oba glikokortykosteroidy: wariant A 97% / 20 / 96, 136/82; wariant B 94% / 25 / 106, 144/86 (komunikat: „Pacjentka czuje się znacznie lepiej, oddycha wyraźnie łatwiej.”). Salbutamol + jeden glikokortykosteroid: A 94% / 23 / 102, 138/84; B 91% / 27 / 110, 148/88. Sam salbutamol: A 91% / 24 / 104, 140/85; B 88% / 28 / 112, 150/90. Oba glikokortykosteroidy bez salbutamolu: A 96% / 25 / 105, 142/86; B 94% / 29 / 111, 150/90. Jeden glikokortykosteroid bez salbutamolu: A 93% / 25 / 106, 143/87; B 91% / 29 / 112, 150/90. Każdy glikokortykosteroid podnosi SpO₂ o 3 punkty (efekty się sumują, górny limit 98%). Szybką poprawę daje głównie salbutamol w nebulizacji i tlen kontrolowany. W rzeczywistości glikokortykosteroid ogólnoustrojowy działa po kilku godzinach; w scenariuszu jego efekt jest dydaktycznie przyspieszony. W POChP celem jest SpO₂ 88–92%. Jeśli saturacja przekracza 92% (w scenariuszu możliwe po glikokortykosteroidzie i salbutamolu), należy zmniejszyć przepływ tlenu (do najmniejszego, który utrzymuje 88–92%), bo nadmiar tlenu grozi hiperkapnią. [didacticChoice, decyzja recenzenta 2026-12-15 11:22, P09-57; ocenianie tlenu w kroku 2 bez zmian; BTS 2017, rekomendacja G1 – miareczkowanie do zakresu 88–92%; dokładne miejsce zdania „zmniejszyć przepływ” w źródle do potwierdzenia] W wariancie A stan poprawia się dalej w kolejnych minutach (krok 3b i 4: 91% / 18 / 88, 135/80). W wariancie B w krokach 3b–7 obowiązuje stan niepełnej poprawy (88% / 27 / 110, 148/88; P09-57). [liczby: PROPOZYCJA, didacticChoice, P09-2 / P09-34 / P09-50 / P09-53 / P09-54 / P09-57 / P09-58; decyzje recenzenta 2026-12-15]",
       "source": "BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), m.in. monitorowanie SpO₂ i utrzymanie celu 88–92% po rozpoczęciu lub zmianie tlenoterapii (m.in. obserwacja po rozpoczęciu tlenu; ciągły pomiar do ustabilizowania lub do szpitala – parafraza, bez kopiowania tabel); GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, rozdz. 4 (ocena odpowiedzi na leczenie zaostrzenia).",
       "explanationOrigin": "derived",
       "proposal": true,
@@ -5863,7 +6095,12 @@
         "P09-28",
         "P09-2",
         "P09-4",
-        "P09-12"
+        "P09-12",
+        "P09-50",
+        "P09-53",
+        "P09-54",
+        "P09-57",
+        "P09-58"
       ],
       "reviewNote": "Limity czasu oraz czy kilka braków składa się w jeden błąd – P09-34. Pomiar EtCO₂ został usunięty z odpowiedzi gracza w tym kroku (decyzja Michała Janowicza, 2026-12-14 14:16; EtCO₂ zostaje tylko w ścieżce NZK), więc pytanie o ocenę braku EtCO₂ w tym kroku jest bezprzedmiotowe do czasu recenzji tej decyzji. Otwarte pytanie do Pawła: czy poza NZK na monitorze zostaje kafelek EtCO₂ i kapnografia."
     },
@@ -5998,20 +6235,20 @@
             "trend": "none"
           },
           "oddech": {
-            "value": "30",
-            "trend": "up"
+            "value": "27",
+            "trend": "none"
           },
           "tetno": {
-            "value": "114",
-            "trend": "up"
+            "value": "110",
+            "trend": "none"
           },
           "rr": {
-            "value": "150/90",
+            "value": "148/88",
             "trend": "none"
           },
           "etco2": {
-            "value": "53",
-            "trend": "up"
+            "value": "48",
+            "trend": "none"
           },
           "avpu": {
             "value": "A",
@@ -6068,14 +6305,14 @@
             "line": "w dole nadobojczykowym, nad obojczykiem",
             "order": 1
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": false,
           "group": "szczyty",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6088,14 +6325,14 @@
             "line": "w dole nadobojczykowym, nad obojczykiem",
             "order": 2
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": false,
           "group": "szczyty",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6108,14 +6345,14 @@
             "line": "II przestrzeń międzyżebrowa, linia środkowoobojczykowa",
             "order": 3
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": true,
           "group": "pola-gorne",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6128,14 +6365,14 @@
             "line": "II przestrzeń międzyżebrowa, linia środkowoobojczykowa",
             "order": 4
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": true,
           "group": "pola-gorne",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6148,14 +6385,14 @@
             "line": "IV przestrzeń międzyżebrowa, linia środkowoobojczykowa (po prawej płat środkowy, po lewej język płuca)",
             "order": 5
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": false,
           "group": "pola-srodkowe",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6168,14 +6405,14 @@
             "line": "IV przestrzeń międzyżebrowa, linia środkowoobojczykowa (po prawej płat środkowy, po lewej język płuca)",
             "order": 6
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": false,
           "group": "pola-srodkowe",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6188,14 +6425,14 @@
             "line": "VI przestrzeń międzyżebrowa, linia pachowa środkowa",
             "order": 7
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": true,
           "group": "pachy",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6208,14 +6445,14 @@
             "line": "VI przestrzeń międzyżebrowa, linia pachowa środkowa",
             "order": 8
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": true,
           "group": "pachy",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6228,14 +6465,14 @@
             "line": "na poziomie grzebienia łopatki",
             "order": 9
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": false,
           "group": "szczyty",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6248,14 +6485,14 @@
             "line": "na poziomie grzebienia łopatki",
             "order": 10
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": false,
           "group": "szczyty",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6268,14 +6505,14 @@
             "line": "przestrzeń międzyłopatkowa na wysokości ok. Th3, linia przykręgosłupowa",
             "order": 11
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": true,
           "group": "plecy",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6288,14 +6525,14 @@
             "line": "przestrzeń międzyłopatkowa na wysokości ok. Th3, linia przykręgosłupowa",
             "order": 12
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": true,
           "group": "plecy",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6308,14 +6545,14 @@
             "line": "przestrzeń międzyłopatkowa (między przyśrodkowym brzegiem łopatki a kręgosłupem), na wysokości ok. Th5–Th6",
             "order": 13
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": false,
           "group": "plecy",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6328,14 +6565,14 @@
             "line": "przestrzeń międzyłopatkowa (między przyśrodkowym brzegiem łopatki a kręgosłupem), na wysokości ok. Th5–Th6",
             "order": 14
           },
-          "finding": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": false,
           "group": "plecy",
           "audio": "swisty-wydechowe",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Świsty wydechowe wyraźnie słabsze niż na początku, wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
-            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Bez poprawy względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
+            "A": "Rodzaj dźwięku jak w nagraniu, ale świsty słabsze i rzadsze niż na początku; wydech mniej wydłużony, szmer pęcherzykowy lepiej słyszalny. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "B": "Świsty wydechowe rozsiane, wydech wydłużony, szmer pęcherzykowy osłabiony. Obustronnie, bez trzeszczeń. Poprawa niewielka względem pierwszego osłuchania. [PROPOZYCJA, P09-34]"
           }
         },
         {
@@ -6348,13 +6585,13 @@
             "line": "ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa",
             "order": 15
           },
-          "finding": "Szmer pęcherzykowy nadal nieco ściszony na podstawach, świsty niemal ustąpiły, wydech prawie prawidłowy. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Szmer pęcherzykowy nadal nieco ściszony na podstawach, świsty słabsze i rzadsze, wydech prawie prawidłowy. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": true,
           "group": "podstawy",
           "audio": "szmer-pecherzykowy-sciszony",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Szmer pęcherzykowy nadal nieco ściszony na podstawach, świsty niemal ustąpiły, wydech prawie prawidłowy. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "A": "Szmer pęcherzykowy nadal nieco ściszony na podstawach, świsty słabsze i rzadsze, wydech prawie prawidłowy. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
             "B": "Szmer pęcherzykowy wyraźnie ściszony, wydech wydłużony, pojedyncze świsty wydechowe. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]"
           }
         },
@@ -6368,13 +6605,13 @@
             "line": "ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa",
             "order": 16
           },
-          "finding": "Szmer pęcherzykowy nadal nieco ściszony na podstawach, świsty niemal ustąpiły, wydech prawie prawidłowy. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+          "finding": "Szmer pęcherzykowy nadal nieco ściszony na podstawach, świsty słabsze i rzadsze, wydech prawie prawidłowy. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
           "required": true,
           "group": "podstawy",
           "audio": "szmer-pecherzykowy-sciszony",
           "audioStatus": "do pozyskania",
           "findingByVariant": {
-            "A": "Szmer pęcherzykowy nadal nieco ściszony na podstawach, świsty niemal ustąpiły, wydech prawie prawidłowy. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
+            "A": "Szmer pęcherzykowy nadal nieco ściszony na podstawach, świsty słabsze i rzadsze, wydech prawie prawidłowy. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]",
             "B": "Szmer pęcherzykowy wyraźnie ściszony, wydech wydłużony, pojedyncze świsty wydechowe. Obustronnie, bez trzeszczeń. [PROPOZYCJA, P09-34]"
           }
         }
@@ -6437,20 +6674,20 @@
             "trend": "none"
           },
           "oddech": {
-            "value": "30",
-            "trend": "up"
+            "value": "27",
+            "trend": "none"
           },
           "tetno": {
-            "value": "114",
-            "trend": "up"
+            "value": "110",
+            "trend": "none"
           },
           "rr": {
-            "value": "150/90",
+            "value": "148/88",
             "trend": "none"
           },
           "etco2": {
-            "value": "53",
-            "trend": "up"
+            "value": "48",
+            "trend": "none"
           },
           "avpu": {
             "value": "A",
@@ -6458,7 +6695,7 @@
           }
         }
       },
-      "explanation": "Ponowne osłuchanie pokazuje, czy obturacja zmalała. Wariant A: świsty wyraźnie słabsze, wydech mniej wydłużony, szmer lepiej słyszalny. Wariant B: świsty nadal rozsiane, wydech wydłużony, na podstawach szmer ściszony – bez poprawy. Obraz ustala, którą gałąź (A czy B) widzi gracz w krokach 4 i dalej.",
+      "explanation": "Ponowne osłuchanie pokazuje, czy obturacja zmalała. Wariant A: świsty słabsze i rzadsze, wydech mniej wydłużony, szmer lepiej słyszalny. Wariant B: świsty nadal rozsiane, wydech wydłużony, na podstawach szmer ściszony – poprawa osłuchowa niewielka, mimo poprawy parametrów. Obraz ustala, którą gałąź (A czy B) widzi gracz w krokach 4 i dalej. Po leczeniu rozszerzającym oskrzela i tlenie świsty słabną, ale szmer na podstawach pozostaje nieco ściszony (dla tego punktu jest tylko opis tekstowy, bez nagrania; nie zastępujemy go prawidłowym szmerem). Poprawa osłuchowa nie jest zasługą samego sterydu, którego efekt kliniczny pojawia się w rzeczywistości dopiero po kilku godzinach. [PROPOZYCJA, didacticChoice, P09-50 / P09-34]",
       "source": "Walker, Hall, Hurst (red.), Clinical Methods, 3. wyd. 1990, rozdz. 35 „An Overview of the Pulmonary System” (NCBI Bookshelf NBK356), rozdz. 35 (badanie klatki, porównywanie stron); GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, rozdz. 4 (ocena odpowiedzi na leczenie); BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90) (kontrola stanu po rozpoczęciu tlenoterapii). Zjawiska osłuchowe po leczeniu = PROPOZYCJA, P09-34.",
       "explanationOrigin": "derived",
       "proposal": true,
@@ -6771,7 +7008,7 @@
       "type": "decision",
       "branch": "wariant-B",
       "stepTitle": "Krok 4 (wariant B) · Transport mimo braku poprawy",
-      "situation": "Po tlenie kontrolowanym, salbutamolu i glikokortykosteroidzie: SpO₂ 88%, oddechy 30/min, tętno 114/min, ciśnienie 150/90 mmHg, EtCO₂ 53 mmHg i rośnie, przytomna (A), coraz bardziej zmęczona; nadal pracują mięśnie dodatkowe, mówi pojedynczymi słowami. [liczby: PROPOZYCJA, P09-2]",
+      "situation": "Po tlenie kontrolowanym, salbutamolu i glikokortykosteroidzie poprawa niepełna: SpO₂ 88%, oddechy 27/min, tętno 110/min, ciśnienie 148/88 mmHg, przytomna (A), nadal zmęczona; nadal pracują mięśnie dodatkowe, mówi krótkimi zdaniami z przerwami na oddech. [liczby: PROPOZYCJA, didacticChoice, P09-2 / P09-28 / P09-54]",
       "question": "Jaką decyzję podejmujesz?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -6788,20 +7025,20 @@
           "trend": "none"
         },
         "oddech": {
-          "value": "30",
-          "trend": "up"
+          "value": "27",
+          "trend": "none"
         },
         "tetno": {
-          "value": "114",
-          "trend": "up"
+          "value": "110",
+          "trend": "none"
         },
         "rr": {
-          "value": "150/90",
+          "value": "148/88",
           "trend": "none"
         },
         "etco2": {
-          "value": "53",
-          "trend": "up"
+          "value": "48",
+          "trend": "none"
         },
         "avpu": {
           "value": "A",
@@ -6846,7 +7083,7 @@
           "next": "krok-5",
           "correct": true,
           "critical": false,
-          "explanation": "Mimo poprawnego leczenia (tlen kontrolowany, salbutamol, glikokortykosteroid) nie ma poprawy: SpO₂ około 88%, oddechy 30/min, EtCO₂ rośnie – to brak odpowiedzi na leczenie początkowe i cechy niewydolności oddechowej, a więc jeszcze silniejsze wskazanie do hospitalizacji. W drodze: ciągły pomiar SpO₂ (cel 88–92%) i przytomności; przy senności – ograniczyć tlen do najmniejszego poziomu utrzymującego 88–92%, wspomagać oddech i prosić o pomoc.",
+          "explanation": "Mimo poprawnego leczenia (tlen kontrolowany, salbutamol, glikokortykosteroid) poprawa jest niepełna: SpO₂ około 88%, oddechy 27/min, tętno 110/min, nadal pracują mięśnie dodatkowe i mowa jest urywana – to niewystarczająca odpowiedź na leczenie początkowe przy ciężkim zaostrzeniu i ryzyko niewydolności oddechowej, a więc silne wskazanie do hospitalizacji; subiektywna poprawa samopoczucia (np. po salbutamolu z obydwoma glikokortykosteroidami) nie wystarcza, gdy parametry i praca oddechowa nadal wskazują na ciężki stan. W drodze: ciągły pomiar SpO₂ (cel 88–92%) i przytomności; przy senności – ograniczyć tlen do najmniejszego poziomu utrzymującego 88–92%, wspomagać oddech i prosić o pomoc.",
           "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 108 (rys. 4.4: ocena miejsca leczenia, wskazania do hospitalizacji) i s. 104; BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), praktyka dobra „Management of hypercapnia or respiratory acidosis due to excessive oxygen therapy”",
           "grade": "poprawna",
           "explanationOrigin": "derived",
@@ -6856,20 +7093,20 @@
               "trend": "none"
             },
             "oddech": {
-              "value": "30",
-              "trend": "up"
+              "value": "27",
+              "trend": "none"
             },
             "tetno": {
-              "value": "114",
-              "trend": "up"
+              "value": "110",
+              "trend": "none"
             },
             "rr": {
-              "value": "150/90",
+              "value": "148/88",
               "trend": "none"
             },
             "etco2": {
-              "value": "53",
-              "trend": "up"
+              "value": "48",
+              "trend": "none"
             },
             "avpu": {
               "value": "A",
@@ -6882,7 +7119,7 @@
             "P09-14",
             "P09-2"
           ],
-          "reviewNote": "Wariant B – brak poprawy mimo właściwego leczenia (P09-28).",
+          "reviewNote": "Wariant B – poprawa niepełna, niewystarczająca mimo właściwego leczenia (P09-28, decyzje recenzenta 2026-12-15; zgodność z komunikatem „znacznie lepiej”: P09-57 / P09-58).",
           "stageDelta": 0
         },
         {
@@ -6891,7 +7128,7 @@
           "next": "koniec",
           "correct": false,
           "critical": true,
-          "explanation": "Brak poprawy po właściwym leczeniu przy ciężkim zaostrzeniu to jedno z najsilniejszych wskazań do szpitala; pozostawienie w domu grozi dalszym narastaniem niewydolności i hiperkapnii. [Stopień „krytyczny” = PROPOZYCJA, P09-14.]",
+          "explanation": "Niepełna poprawa po właściwym leczeniu przy ciężkim zaostrzeniu to jedno z najsilniejszych wskazań do szpitala; pozostawienie w domu grozi dalszym narastaniem niewydolności i hiperkapnii. [Stopień „krytyczny” = PROPOZYCJA, P09-14.]",
           "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 108 (rys. 4.4: ocena miejsca leczenia, wskazania do hospitalizacji) i s. 104",
           "grade": "błąd krytyczny",
           "explanationOrigin": "derived",
@@ -7029,7 +7266,7 @@
       "id": "krok-5",
       "type": "decision",
       "stepTitle": "Krok 5 · Miejsce docelowe transportu",
-      "situation": "Zdecydowałeś o transporcie. Wariant A: duszność ustąpiła, stan stabilny (SpO₂ 91%, 18 oddechów/min, tętno 88/min, EtCO₂ 40 mmHg). Wariant B: brak poprawy, SpO₂ 88%, oddechy 30/min, EtCO₂ 53 mmHg i rośnie. Ustalasz z dyspozytorem kierunek transportu.",
+      "situation": "Zdecydowałeś o transporcie. Wariant A: duszność ustąpiła, stan stabilny (SpO₂ 91%, 18 oddechów/min, tętno 88/min, EtCO₂ 40 mmHg). Wariant B: poprawa niepełna, niewystarczająca – SpO₂ 88%, 27 oddechów/min, tętno 110/min, nadal wyraźna duszność. Ustalasz z dyspozytorem kierunek transportu.",
       "question": "Do jakiego ośrodka transportujesz pacjentkę?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -7099,20 +7336,20 @@
             "trend": "none"
           },
           "oddech": {
-            "value": "30",
-            "trend": "up"
+            "value": "27",
+            "trend": "none"
           },
           "tetno": {
-            "value": "114",
-            "trend": "up"
+            "value": "110",
+            "trend": "none"
           },
           "rr": {
-            "value": "150/90",
+            "value": "148/88",
             "trend": "none"
           },
           "etco2": {
-            "value": "53",
-            "trend": "up"
+            "value": "48",
+            "trend": "none"
           },
           "avpu": {
             "value": "A",
@@ -7234,20 +7471,20 @@
                   "trend": "none"
                 },
                 "oddech": {
-                  "value": "30",
-                  "trend": "up"
+                  "value": "27",
+                  "trend": "none"
                 },
                 "tetno": {
-                  "value": "114",
-                  "trend": "up"
+                  "value": "110",
+                  "trend": "none"
                 },
                 "rr": {
-                  "value": "150/90",
+                  "value": "148/88",
                   "trend": "none"
                 },
                 "etco2": {
-                  "value": "53",
-                  "trend": "up"
+                  "value": "48",
+                  "trend": "none"
                 },
                 "avpu": {
                   "value": "A",
@@ -7703,20 +7940,20 @@
             "trend": "none"
           },
           "oddech": {
-            "value": "30",
-            "trend": "up"
+            "value": "27",
+            "trend": "none"
           },
           "tetno": {
-            "value": "114",
-            "trend": "up"
+            "value": "110",
+            "trend": "none"
           },
           "rr": {
-            "value": "150/90",
+            "value": "148/88",
             "trend": "none"
           },
           "etco2": {
-            "value": "53",
-            "trend": "up"
+            "value": "48",
+            "trend": "none"
           },
           "avpu": {
             "value": "A",
@@ -7833,20 +8070,20 @@
                 "trend": "none"
               },
               "oddech": {
-                "value": "30",
-                "trend": "up"
+                "value": "27",
+                "trend": "none"
               },
               "tetno": {
-                "value": "114",
-                "trend": "up"
+                "value": "110",
+                "trend": "none"
               },
               "rr": {
-                "value": "150/90",
+                "value": "148/88",
                 "trend": "none"
               },
               "etco2": {
-                "value": "53",
-                "trend": "up"
+                "value": "48",
+                "trend": "none"
               },
               "avpu": {
                 "value": "A",
@@ -8369,20 +8606,20 @@
             "trend": "none"
           },
           "oddech": {
-            "value": "30",
-            "trend": "up"
+            "value": "27",
+            "trend": "none"
           },
           "tetno": {
-            "value": "114",
-            "trend": "up"
+            "value": "110",
+            "trend": "none"
           },
           "rr": {
-            "value": "150/90",
+            "value": "148/88",
             "trend": "none"
           },
           "etco2": {
-            "value": "53",
-            "trend": "up"
+            "value": "48",
+            "trend": "none"
           },
           "avpu": {
             "value": "A",
@@ -8488,7 +8725,7 @@
           "openPoints": [
             "P09-36"
           ],
-          "note": "ATMIST: Signs – stan po interwencji; w A poprawa, w B brak poprawy."
+          "note": "ATMIST: Signs – stan po interwencji; w A poprawa, w B poprawa niepełna, niewystarczająca."
         },
         {
           "id": "h-leki",
@@ -8588,8 +8825,8 @@
         }
       ],
       "sampleReportByVariant": {
-        "A": "Kobieta, ok. 72 lat. Wezwanie z powodu narastającej od wczoraj duszności, dziś rano wyraźnie gorzej. W mieszkaniu siedziała pochylona do przodu; na stoliku inhalatory i papierosy. Wywiad: nie ma tlenu w domu, inhalatory brała dziś z niewielką poprawą, od dwóch dni więcej żółtawej plwociny, wcześniejsze hospitalizacje bez NIV i intubacji, nadciśnienie, pali tytoń. Na wejściu: SpO₂ 84% na powietrzu, 28 oddechów/min, tętno 112/min, 150/90 mmHg, EtCO₂ i AVPU według pomiaru; świsty wydechowe, wydłużony wydech. Leczenie: tlen kontrolowany (urządzenie i przepływ z kroku 2), cel SpO₂ 88–92% z uwagi na ryzyko hiperkapnii; salbutamol w nebulizacji (dawka z kroku 3) i glikokortykosteroid i.v. (dawka z kroku 3; hydrokortyzon 200 mg lub deksametazon 8 mg); w razie podania – siarczan magnezu 2 g i.v.; godziny podania – do wpisania. Po leczeniu: duszność ustąpiła, SpO₂ 91%, 18 oddechów/min, tętno 88/min, 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A, świsty wyraźnie słabsze. Prosimy o dalszą opiekę z utrzymaniem celu SpO₂ 88–92%.",
-        "B": "Kobieta, ok. 72 lat. Wezwanie z powodu narastającej od wczoraj duszności. Znaleziska początkowe i wywiad jak wyżej. Leczenie: tlen kontrolowany do celu SpO₂ 88–92% (ryzyko hiperkapnii), salbutamol w nebulizacji i glikokortykosteroid – dawki i godziny z przebiegu. Po leczeniu BRAK poprawy: SpO₂ 88%, 30 oddechów/min, tętno 114/min, 150/90 mmHg, EtCO₂ 53 mmHg, AVPU A, świsty nadal rozsiane, wydech wydłużony. Prosimy o przyjęcie z uwzględnieniem ryzyka niewydolności oddechowej i celu SpO₂ 88–92%."
+        "A": "Kobieta, ok. 72 lat. Wezwanie z powodu narastającej od wczoraj duszności, dziś rano wyraźnie gorzej. W mieszkaniu siedziała pochylona do przodu; na stoliku inhalatory i papierosy. Wywiad: nie ma tlenu w domu, inhalatory brała dziś z niewielką poprawą, od dwóch dni więcej żółtawej plwociny, wcześniejsze hospitalizacje bez NIV i intubacji, nadciśnienie, pali tytoń. Na wejściu: SpO₂ 84% na powietrzu, 28 oddechów/min, tętno 112/min, 150/90 mmHg, EtCO₂ i AVPU według pomiaru; świsty wydechowe, wydłużony wydech. Leczenie: tlen kontrolowany (urządzenie i przepływ z kroku 2), cel SpO₂ 88–92% z uwagi na ryzyko hiperkapnii; salbutamol w nebulizacji (dawka z kroku 3) i glikokortykosteroid i.v. (dawka z kroku 3; hydrokortyzon 200 mg lub deksametazon (np. Dexaven) 8 mg); w razie podania – siarczan magnezu 2 g i.v.; godziny podania – do wpisania. Po leczeniu: duszność ustąpiła, SpO₂ 91%, 18 oddechów/min, tętno 88/min, 135/80 mmHg, EtCO₂ 40 mmHg, AVPU A, świsty wyraźnie słabsze. Prosimy o dalszą opiekę z utrzymaniem celu SpO₂ 88–92%.",
+        "B": "Kobieta, ok. 72 lat. Wezwanie z powodu narastającej od wczoraj duszności. Znaleziska początkowe i wywiad jak wyżej. Leczenie: tlen kontrolowany do celu SpO₂ 88–92% (ryzyko hiperkapnii), salbutamol w nebulizacji i glikokortykosteroid – dawki i godziny z przebiegu. Po leczeniu poprawa niepełna, niewystarczająca: SpO₂ 88%, 27 oddechów/min, tętno 110/min, 148/88 mmHg, AVPU A, świsty nadal rozsiane, wydech wydłużony. Prosimy o przyjęcie z uwzględnieniem ryzyka niewydolności oddechowej i celu SpO₂ 88–92%."
       },
       "sampleReportNote": "Przykłady własnymi słowami, bez kopiowania tabel ze źródeł; liczby parametrów = propozycja (P09-2).",
       "finish": {
@@ -8608,7 +8845,7 @@
         ]
       },
       "explanation": "Raport przekazania powinien zebrać: kim jest pacjentka, dlaczego wezwano zespół, co znaleziono, jakie były parametry na starcie i po leczeniu, co podano (lek, dawka, tlen – urządzenie i przepływ, godzina), jak pacjentka odpowiedziała na leczenie oraz że celem SpO₂ pozostaje 88–92% z powodu ryzyka hiperkapnii. Układ ATMIST pochodzi z wytycznej pre-alertu RCEM/AACE (lipiec 2025); SBAR – z narzędzia WHO. Żadnego z tych schematów nie przepisujemy tabelą; mapowanie na przekazanie internistyczne jest wyborem dydaktycznym.",
-      "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (Royal College of Emergency Medicine i Association of Ambulance Chief Executives, lipiec 2025): pre-alert w formacie ATMIST (Age, Time, Mechanism, Injuries, Signs, Treatment); WHO, Patient Safety – SBAR (Situation, Background, Assessment, Recommendation): narzędzie komunikacji klinicznej, częściej stosowane w szpitalu niż w przekazaniu przedszpitalnym; cel SpO₂ 88–92% i ryzyko hiperkapnii: BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90); GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, rozdz. 4. Adaptacja internistyczna i punktacja = didacticChoice / P09-36. Bez kopiowania tabel i przykładów ze źródeł.",
+      "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (Royal College of Emergency Medicine i Association of Ambulance Chief Executives, lipiec 2025): pre-alert w formacie ATMIST (Age, Time, Mechanism, Injuries, Signs, Treatment); WHO, Patient Safety – SBAR (Situation, Background, Assessment, Recommendation): narzędzie komunikacji klinicznej, częściej stosowane w szpitalu niż w przekazaniu przedszpitalnym; cel SpO₂ 88–92% i ryzyko hiperkapnii: BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90); GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, rozdz. 4. Adaptacja internistyczna i punktacja = didacticChoice / P09-36. Bez kopiowania tabel i przykładów ze źródeł.; ChPL Dexaven 4 mg/ml, roztwór do wstrzykiwań (Bausch Health Ireland Ltd.; pozwolenie nr 01077), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13 (marka w przykładzie raportu)",
       "explanationOrigin": "derived",
       "didacticChoice": true,
       "proposal": true,
@@ -9619,7 +9856,7 @@
     "koniec": {
       "id": "koniec",
       "type": "end",
-      "description": "Koniec scenariusza. Postępowanie wzorcowe (propozycja): wywiad ukierunkowany; ocena oddechu i SpO₂ oraz osłuchanie płuc; tlen kontrolowany do SpO₂ 88–92% (wąsy 1–2 l/min albo nebulizacja na tlenie 6–9 l/min (na pokrętle: 6, 7 i 9) z salbutamolem i 2–3 ml 0,9% NaCl, potem powrót do wąsów); salbutamol w nebulizacji napędzanej tlenem (w karetce tylko tlen) i glikokortykosteroid i.v. (hydrokortyzon 200 mg lub deksametazon 8 mg); opcjonalnie siarczan magnezu 2 g i.v. (pominięcie nie jest błędem); po nebulizacji powrót do wąsów, cel 88–92% (limit 6 minut z BTS nie jest regułą karty); ponowna ocena parametrów i osłuchanie po leczeniu; przy poprawie – transport albo pozostawienie w domu z zaleceniami i kontrolą POZ; przy braku poprawy – transport; kierunek: SOR lub szpital z NIV/OIT (uzgodnienie z dyspozytorem), w wariancie A także izba przyjęć z internistą (decyzja recenzenta); zniesienie na krzesełku w pozycji siedzącej z tlenem kontrolowanym; na miejscu przyjęcia – uporządkowany raport przekazania (ATMIST lub SBAR, wybór dydaktyczny).",
+      "description": "Koniec scenariusza. Postępowanie wzorcowe (propozycja): wywiad ukierunkowany; ocena oddechu i SpO₂ oraz osłuchanie płuc; tlen kontrolowany do SpO₂ 88–92% (wąsy 1–2 l/min albo nebulizacja na tlenie 6–9 l/min (na pokrętle: 6, 7 i 9) z salbutamolem i 2–3 ml 0,9% NaCl, potem powrót do wąsów); salbutamol w nebulizacji napędzanej tlenem (w karetce tylko tlen) i glikokortykosteroid i.v. (hydrokortyzon 200 mg lub deksametazon (np. Dexaven) 8 mg); opcjonalnie siarczan magnezu 2 g i.v. (pominięcie nie jest błędem); po nebulizacji powrót do wąsów, cel 88–92% (limit 6 minut z BTS nie jest regułą karty); ponowna ocena parametrów i osłuchanie po leczeniu; przy poprawie – transport albo pozostawienie w domu z zaleceniami i kontrolą POZ; przy braku poprawy – transport; kierunek: SOR lub szpital z NIV/OIT (uzgodnienie z dyspozytorem), w wariancie A także izba przyjęć z internistą (decyzja recenzenta); zniesienie na krzesełku w pozycji siedzącej z tlenem kontrolowanym; na miejscu przyjęcia – uporządkowany raport przekazania (ATMIST lub SBAR, wybór dydaktyczny).",
       "branchesIn": [
         "krok-7",
         "krok-z",
@@ -9634,7 +9871,8 @@
         "goodPathHomeA": 9,
         "alsPathNote": "kroki główne do momentu NZK (zależnie od drabiny) + 3 kroki ALS (nzk-1, nzk-2, nzk-3); scenariusz pozostaje niezaliczony",
         "proposal": true
-      }
+      },
+      "source": "ChPL Dexaven 4 mg/ml, roztwór do wstrzykiwań (Bausch Health Ireland Ltd.; pozwolenie nr 01077), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13 (marka podana w opisie postępowania wzorcowego)"
     }
   },
   "passRule": {
@@ -9646,14 +9884,15 @@
     "afterArrestFails": true
   },
   "debrief": {
-    "summary": "W scenariuszu przyjęto, że zaostrzenie POChP prowadzi się tlenem kontrolowanym (cel SpO₂ 88–92%, nie 98–100%) – wąsami donosowymi 1–2 l/min albo nebulizacją napędzaną tlenem 6–9 l/min (na pokrętle: 6, 7 i 9) z salbutamolem (np. Ventolin) i 2–3 ml 0,9% NaCl – oraz glikokortykosteroidem ogólnoustrojowym. W karetce nebulizacja jest tylko na tlenie. Nebulizacja na tlenie w POChP niesie ryzyko hiperkapnii: monitoruje się SpO₂ i po zakończeniu wraca do wąsów z celem 88–92%. Wybór dydaktyczny scenariusza: BTS zaleca przy hiperkapnii nebulizację napędzaną sprężonym powietrzem; w zespole bez nebulizatora powietrznego dopuszcza napęd tlenem u chorych z POChP, ograniczając go do 6 minut. W tym scenariuszu przyjęto przepływ 6–9 l/min i nie oceniamy czasu nebulizacji (decyzja recenzenta medycznego). Po nebulizacji wracamy do wąsów z celem SpO₂ 88–92%. W tej karcie nie obowiązuje limit 6 minut z BTS jako reguła: „limit 6 l” oznacza przepływ 6 l/min przy POChP, a nie czas (decyzja recenzenta, 2026-12-06, 02:57–02:59; P09-40 zamknięty). Siarczan magnezu 20% (200 mg/ml) w dawce 2 g i.v. jest w scenariuszu opcją poprawną; pominięcie nie jest błędem (decyzja recenzenta, 2026-12-06, 02:57–02:59). Siarczan magnezu jest w scenariuszu opcją dopuszczalną (decyzja recenzenta medycznego). Charakterystyka produktu leczniczego wymienia go we wskazaniu „ostry napad astmy”, a raport GOLD nie wymienia go wśród leków zalecanych w zaostrzeniu POChP. Czas wlewu 20 minut pochodzi z ChPL (wskazanie: ostry napad astmy, 1,2–2 g i.v. przez 20 minut); rozcieńczenie w 5% glukozie lub 0,9% NaCl jest dopuszczone „w razie konieczności”, ale ChPL nie podaje objętości dla tego schematu (P09-41). Pozorna poprawa SpO₂ po tlenie wysokoprzepływowym maskuje narastającą hiperkapnię (rosnące EtCO₂, senność). W wariancie A (duszność ustąpiła, parametry w normie, pacjentka nie chce jechać do szpitala) zarówno transport, jak i pozostawienie w domu z zaleceniem kontroli u lekarza POZ są w scenariuszu decyzjami poprawnymi (decyzja recenzenta, 2026-12-06). Raport GOLD 2027 (s. 108, rys. 4.4: miejsce leczenia zaostrzenia) skłania raczej ku hospitalizacji po ciężkim zaostrzeniu. W wariancie B (brak poprawy) pozostawienie w domu pozostaje błędem. W scenariuszu przyjęto, że przy braku poprawy lub cechach niewydolności oddechowej właściwy jest SOR albo szpital z NIV/OIT (ocena izby przyjęć w wariancie B – P09-29, nadal otwarta). Wybór miejsca docelowego (w tym izby przyjęć w wariancie A) wynika z praktyki zespołów i decyzji recenzenta. Ustawa o PRM (art. 44 ust. 1) wskazuje najbliższy szpitalny oddział ratunkowy lub szpital wskazany przez dyspozytora medycznego. W scenariuszu przyjęto zniesienie chorej z ciężką dusznością na krzesełku w pozycji siedzącej, z tlenem kontrolowanym – wybór dydaktyczny (P09-31). W scenariuszu przyjęto też wywiad ukierunkowany przed badaniami (tlen w domu, leki i inhalatory, plwocina, gorączka, wcześniejsze zaostrzenia i hospitalizacje, choroby współistniejące, palenie, czas duszności) oraz ponowną ocenę parametrów i osłuchanie po leczeniu – wynik ustala wariant A albo B. Przy transporcie scenariusz kończy się uporządkowanym raportem przekazania (ATMIST lub SBAR, wybór dydaktyczny); przy pozostawieniu w domu – zaleceniami i kontrolą POZ, bez twierdzeń prawnych o odmowie. Jeśli doszło do NZK, scenariusz pozostaje niezaliczony; osobno wyświetla się wynik ścieżki ALS.",
+    "summary": "W scenariuszu przyjęto, że zaostrzenie POChP prowadzi się tlenem kontrolowanym (cel SpO₂ 88–92%, nie 98–100%) – wąsami donosowymi 1–2 l/min albo nebulizacją napędzaną tlenem 6–9 l/min (na pokrętle: 6, 7 i 9) z salbutamolem (np. Ventolin) i 2–3 ml 0,9% NaCl – oraz glikokortykosteroidem ogólnoustrojowym. W karetce nebulizacja jest tylko na tlenie. Nebulizacja na tlenie w POChP niesie ryzyko hiperkapnii: monitoruje się SpO₂ i po zakończeniu wraca do wąsów z celem 88–92%. Wybór dydaktyczny scenariusza: BTS zaleca przy hiperkapnii nebulizację napędzaną sprężonym powietrzem; w zespole bez nebulizatora powietrznego dopuszcza napęd tlenem u chorych z POChP, ograniczając go do 6 minut. W tym scenariuszu przyjęto przepływ 6–9 l/min i nie oceniamy czasu nebulizacji (decyzja recenzenta medycznego). Po nebulizacji wracamy do wąsów z celem SpO₂ 88–92%. W tej karcie nie obowiązuje limit 6 minut z BTS jako reguła: „limit 6 l” oznacza przepływ 6 l/min przy POChP, a nie czas (decyzja recenzenta, 2026-12-06, 02:57–02:59; P09-40 zamknięty). Siarczan magnezu 20% (200 mg/ml) w dawce 2 g i.v. jest w scenariuszu opcją poprawną; pominięcie nie jest błędem (decyzja recenzenta, 2026-12-06, 02:57–02:59). Siarczan magnezu jest w scenariuszu opcją dopuszczalną (decyzja recenzenta medycznego). Charakterystyka produktu leczniczego wymienia go we wskazaniu „ostry napad astmy”, a raport GOLD nie wymienia go wśród leków zalecanych w zaostrzeniu POChP. Czas wlewu 20 minut pochodzi z ChPL (wskazanie: ostry napad astmy, 1,2–2 g i.v. przez 20 minut); rozcieńczenie w 5% glukozie lub 0,9% NaCl jest dopuszczone „w razie konieczności”, ale ChPL nie podaje objętości dla tego schematu (P09-41). Pozorna poprawa SpO₂ po tlenie wysokoprzepływowym maskuje narastającą hiperkapnię (rosnące EtCO₂, senność). W wariancie A (duszność ustąpiła, parametry w normie, pacjentka nie chce jechać do szpitala) zarówno transport, jak i pozostawienie w domu z zaleceniem kontroli u lekarza POZ są w scenariuszu decyzjami poprawnymi (decyzja recenzenta, 2026-12-06). Raport GOLD 2027 (s. 108, rys. 4.4: miejsce leczenia zaostrzenia) skłania raczej ku hospitalizacji po ciężkim zaostrzeniu. W wariancie B (po poprawnym leczeniu poprawa niepełna, niewystarczająca) pozostawienie w domu pozostaje błędem. W scenariuszu przyjęto, że przy braku poprawy lub cechach niewydolności oddechowej właściwy jest SOR albo szpital z NIV/OIT (ocena izby przyjęć w wariancie B – P09-29, nadal otwarta). Wybór miejsca docelowego (w tym izby przyjęć w wariancie A) wynika z praktyki zespołów i decyzji recenzenta. Ustawa o PRM (art. 44 ust. 1) wskazuje najbliższy szpitalny oddział ratunkowy lub szpital wskazany przez dyspozytora medycznego. W scenariuszu przyjęto zniesienie chorej z ciężką dusznością na krzesełku w pozycji siedzącej, z tlenem kontrolowanym – wybór dydaktyczny (P09-31). W scenariuszu przyjęto też wywiad ukierunkowany przed badaniami (tlen w domu, leki i inhalatory, plwocina, gorączka, wcześniejsze zaostrzenia i hospitalizacje, choroby współistniejące, palenie, czas duszności) oraz ponowną ocenę parametrów i osłuchanie po leczeniu – wynik ustala wariant A albo B. Przy transporcie scenariusz kończy się uporządkowanym raportem przekazania (ATMIST lub SBAR, wybór dydaktyczny); przy pozostawieniu w domu – zaleceniami i kontrolą POZ, bez twierdzeń prawnych o odmowie. Jeśli doszło do NZK, scenariusz pozostaje niezaliczony; osobno wyświetla się wynik ścieżki ALS. Glikokortykosteroid ogólnoustrojowy (hydrokortyzon albo deksametazon (np. Dexaven)) jest zalecany w zaostrzeniu POChP. W rzeczywistości działa po kilku godzinach; w scenariuszu każdy glikokortykosteroid daje już przy ponownej ocenie lekką poprawę (SpO₂ +3 punkty na każdy steryd), a podany razem z salbutamolem w nebulizacji – wyraźniejszą (przy salbutamolu i obu glikokortykosteroidach pacjentka czuje się znacznie lepiej) – to dydaktyczne przyspieszenie (didacticChoice, decyzje recenzenta 2026-12-15, P09-50). Podanie obu glikokortykosteroidów naraz nie jest w scenariuszu oceniane jako błąd (P09-51). W POChP celem jest SpO₂ 88–92%. Jeśli saturacja przekracza 92% (w scenariuszu możliwe po glikokortykosteroidzie i salbutamolu), należy zmniejszyć przepływ tlenu (do najmniejszego, który utrzymuje 88–92%), bo nadmiar tlenu grozi hiperkapnią. [didacticChoice, decyzja recenzenta 2026-12-15 11:22, P09-57; ocenianie tlenu w kroku 2 bez zmian; BTS 2017, rekomendacja G1 – miareczkowanie do zakresu 88–92%; dokładne miejsce zdania „zmniejszyć przepływ” w źródle do potwierdzenia]",
     "sourceDeviations": [
       "Wybór dydaktyczny scenariusza: BTS zaleca przy hiperkapnii nebulizację napędzaną sprężonym powietrzem; w zespole bez nebulizatora powietrznego dopuszcza napęd tlenem u chorych z POChP, ograniczając go do 6 minut. W tym scenariuszu przyjęto przepływ 6–9 l/min i nie oceniamy czasu nebulizacji (decyzja recenzenta medycznego). Po nebulizacji wracamy do wąsów z celem SpO₂ 88–92%.",
       "Siarczan magnezu jest w scenariuszu opcją dopuszczalną (decyzja recenzenta medycznego). Charakterystyka produktu leczniczego wymienia go we wskazaniu „ostry napad astmy”, a raport GOLD nie wymienia go wśród leków zalecanych w zaostrzeniu POChP.",
-      "Wybór miejsca docelowego (w tym izby przyjęć w wariancie A) wynika z praktyki zespołów i decyzji recenzenta. Ustawa o PRM (art. 44 ust. 1) wskazuje najbliższy szpitalny oddział ratunkowy lub szpital wskazany przez dyspozytora medycznego."
+      "Wybór miejsca docelowego (w tym izby przyjęć w wariancie A) wynika z praktyki zespołów i decyzji recenzenta. Ustawa o PRM (art. 44 ust. 1) wskazuje najbliższy szpitalny oddział ratunkowy lub szpital wskazany przez dyspozytora medycznego.",
+      "Wybór dydaktyczny scenariusza: glikokortykosteroid ogólnoustrojowy działa w rzeczywistości po kilku godzinach. W scenariuszu każdy glikokortykosteroid daje już przy ponownej ocenie lekką poprawę (SpO₂ +3 punkty na każdy steryd, górny limit 98), a podany razem z salbutamolem w nebulizacji – wyraźniejszą niż sama nebulizacja; efekt jest przyspieszony dla celów szkoleniowych (decyzje recenzenta medycznego, 2026-12-15)."
     ],
-    "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 108 (rys. 4.4) i s. 114; GOLD 2025 Report, rozdz. 4, s. 118, rozdz. 4, s. 109 i s. 114; BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), sekcja 10.4; Austin i in., BMJ 2010;341:c5462, doi:10.1136/bmj.c5462; ustawa z dnia 8 września 2006 r. o Państwowym Ratownictwie Medycznym (tekst jednolity Dz.U. 2026 poz. 141; tekst urzędowy: https://eli.sejm.gov.pl/eli/DU/2026/141/ogl, odczyt 2026-12-13), art. 44 ust. 1 i art. 41 ust. 4 pkt 3; Dz.U. 2025 poz. 576, Lp. 28; ChPL Inj. Magnesii Sulfurici 20% Polpharma, 200 mg/ml, roztwór do wstrzykiwań (Zakłady Farmaceutyczne Polpharma S.A.; pozwolenie nr 00445), pkt 4.1–4.3; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13; data zatwierdzenia tekstu w dokumencie niepodana (metadane pliku z RPL: 2021-02-15). Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.",
-    "criticalErrors": "Maska z rezerwuarem 15 albo 25 l/min i dążenie do SpO₂ 98–100% (propozycja, P09-6); pominięcie pulsoksymetru lub osłuchania płuc w kroku 1 (propozycja); leki depresyjne dla oddechu (midazolam, opioidy, benzodiazepiny – propozycja, P09-24); pozostawienie pacjentki w domu przy braku poprawy (wariant B) lub skierowanie do gabinetu POZ jako miejsca transportu (P09-30); w ścieżce ALS: brak RKO lub rezygnacja z wentylacji (propozycja, P09-22).",
+    "source": "GOLD 2027 Report (GOLD, listopad 2026), rozdz. 4, s. 108 (rys. 4.4) i s. 114; GOLD 2025 Report, rozdz. 4, s. 118, rozdz. 4, s. 109 i s. 114; BTS 2017 (O'Driscoll B.R. i in., Thorax 2017;72(Suppl 1):ii1–ii90), sekcja 10.4; Austin i in., BMJ 2010;341:c5462, doi:10.1136/bmj.c5462; ustawa z dnia 8 września 2006 r. o Państwowym Ratownictwie Medycznym (tekst jednolity Dz.U. 2026 poz. 141; tekst urzędowy: https://eli.sejm.gov.pl/eli/DU/2026/141/ogl, odczyt 2026-12-13), art. 44 ust. 1 i art. 41 ust. 4 pkt 3; Dz.U. 2025 poz. 576, Lp. 28; ChPL Inj. Magnesii Sulfurici 20% Polpharma, 200 mg/ml, roztwór do wstrzykiwań (Zakłady Farmaceutyczne Polpharma S.A.; pozwolenie nr 00445), pkt 4.1–4.3; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13; data zatwierdzenia tekstu w dokumencie niepodana (metadane pliku z RPL: 2021-02-15). Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.; ChPL Dexaven 4 mg/ml, roztwór do wstrzykiwań (Bausch Health Ireland Ltd.; pozwolenie nr 01077), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13 (marka w omówieniu); GOLD 2025 Report, rozdz. 4, sekcja „Glucocorticoids” (numer strony do potwierdzenia, P09-50); decyzje recenzenta (Paweł Janowicz, 2026-12-15): wariant B efektu sterydu (P09-50), lekka poprawa w wariancie B po poprawnym leczeniu (P09-28), oba sterydy bez kary (P09-51), opis kroku 3a zgodny z pomiarem (P09-53); decyzje recenzenta (Paweł Janowicz, 2026-12-15, 11:21–11:22): sam steryd – lekka poprawa, SpO₂ +3 na steryd, salbutamol + oba sterydy – komunikat „znacznie lepiej”, zdanie o zmniejszeniu przepływu tlenu przy SpO₂ >92% (P09-50, P09-57, P09-58)",
+    "criticalErrors": "Maska z rezerwuarem 15 albo 25 l/min i dążenie do SpO₂ 98–100% (propozycja, P09-6); pominięcie pulsoksymetru lub osłuchania płuc w kroku 1 (propozycja); leki depresyjne dla oddechu (midazolam, opioidy, benzodiazepiny – propozycja, P09-24); pozostawienie pacjentki w domu przy niepełnej, niewystarczającej poprawie (wariant B) lub skierowanie do gabinetu POZ jako miejsca transportu (P09-30); w ścieżce ALS: brak RKO lub rezygnacja z wentylacji (propozycja, P09-22).",
     "alsResult": "Wynik ścieżki ALS (nzk-1…nzk-3) wyświetlany osobno; nie zmienia wyniku „niezaliczony” po NZK (decyzja Pawła 2026-12-06)."
   },
   "credibility": {
@@ -9962,7 +10201,8 @@
       "id": "P09-28",
       "step": "krok-3r, krok-3s, krok-4 / 4b",
       "status": "otwarty",
-      "question": "Mechanizm ujawnienia wariantu: wynik ponownej oceny po leczeniu (parametry i osłuchanie w krok-3r/3s) wyznacza wariant A (poprawa) albo B (brak poprawy). Sposób przypisania wariantu PRZED tym ujawnieniem (losowo przy starcie, stała flaga scenariusza) – do Defibrylatora. Otwarte pozostaje też, czy zaostrzenie POChP w scenariuszu to „stan nagłego zagrożenia zdrowotnego” w rozumieniu ustawy o PRM (art. 44 ust. 1)."
+      "question": "Mechanizm ujawnienia wariantu: wynik ponownej oceny po leczeniu (parametry i osłuchanie w krok-3r/3s) wyznacza wariant A (poprawa) albo B (brak poprawy). Sposób przypisania wariantu PRZED tym ujawnieniem (losowo przy starcie, stała flaga scenariusza) – do Defibrylatora. Otwarte pozostaje też, czy zaostrzenie POChP w scenariuszu to „stan nagłego zagrożenia zdrowotnego” w rozumieniu ustawy o PRM (art. 44 ust. 1).",
+      "decisionPartial": "decyzja recenzenta (Paweł Janowicz, 2026-12-15, przekazana przez Ordynatora): w wariancie B po POPRAWNYM leczeniu lekka poprawa zamiast pogorszenia (v5: sam salbutamol 88/28/112, 150/90; salbutamol + steryd 88/27/110, 148/88; dalsze kroki wariantu B 88/27/110, 148/88). Pozostała część punktu (sposób przypisania wariantu, art. 44 ust. 1 ustawy o PRM) bez zmian."
     },
     {
       "id": "P09-29",
@@ -10069,6 +10309,75 @@
       "status": "otwarty",
       "question": "PROPOZYCJA do P09-10, z ChPL z Rejestru Produktów Leczniczych: ChPL budezonidu w zawiesinie do nebulizacji wymienia w pkt 4.1 m.in. „zaostrzenie POChP”; dawkowanie w pkt 4.2 (wg odczytu): 4–8 mg na dobę w 2–4 podaniach, do 10 dni. Czy uznać budezonid w nebulizacji za opcję poprawną i czy przyjąć ten schemat? Do decyzji recenzenta; w karcie dawka niedodana.",
       "source": "ChPL budezonidu, zawiesina do nebulizacji: Pulmicort 0,25 mg/ml i 0,5 mg/ml (AstraZeneca AB; pozwolenia nr 04457 i 04458; metadane pliku z RPL: 2024-02-21) oraz Nebbud 0,5 mg/ml (Teva Pharmaceuticals Polska Sp. z o.o.; pozwolenie nr 20516; metadane pliku z RPL: 2024-06-19), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13; daty zatwierdzenia tekstu w dokumentach niepodane"
+    },
+    {
+      "id": "P09-50",
+      "step": "krok-3, krok-3r, krok-3s (efekt sterydu)",
+      "status": "rozstrzygnięty",
+      "question": "Czy zatwierdzasz model: po samym hydrokortyzonie/deksametazonie parametry w kroku 3 się nie zmieniają (stan jak po tlenie: SpO₂ 90, 26 odd./min, tętno 108, 145/88 mmHg, EtCO₂ 46), a poprawę daje salbutamol w nebulizacji i tlen? W karcie dopisano zdanie o opóźnionym (godziny) działaniu sterydu; GOLD potwierdza korzyść (krótszy czas powrotu do zdrowia, lepsze FEV1 i utlenowanie), ale nie podaje czasu początku działania, więc „godziny” wymaga źródła lub Twojego potwierdzenia. [PROPOZYCJA, do Pawła]",
+      "source": "analiza karty 09 v4 i silnika 0.8.3 (2026-12-14); GOLD 2025 Report, rozdz. 4, sekcja „Glucocorticoids”",
+      "decision": "decyzja recenzenta (Paweł Janowicz, 2026-12-15, przekazana przez Ordynatora): wariant B – sam steryd nie poprawia parametrów od razu; steryd razem z nebulizacją daje trochę większą poprawę jako dydaktyczne przyspieszenie (reguła paramsAfterCombos); w omówieniu zdanie, że w rzeczywistości steryd działa po kilku godzinach. Liczby: P09-54.",
+      "decisionV51": "decyzje recenzenta (Paweł Janowicz, 2026-12-15, 11:21–11:22, bezpośrednio w czacie Doktora House): (1) każdy steryd podany sam daje lekką poprawę parametrów (A i B) – zastępuje „sam steryd nie zmienia parametrów” z v5; (2) hierarchia: sam steryd ≤ sam salbutamol < salbutamol + jeden steryd < salbutamol + oba; (3) SpO₂ +3 punkty na każdy steryd, efekty się sumują, górny limit 98, bez ograniczenia do 88–92 w A."
+    },
+    {
+      "id": "P09-51",
+      "step": "krok-3 (dwa sterydy naraz)",
+      "status": "rozstrzygnięty",
+      "question": "Gracz może podać i hydrokortyzon, i deksametazon (obie ampułki poprawne, bez błędu). Czy podanie dwóch glikokortykosteroidów ogólnoustrojowych naraz ma być błędem (dublowanie), czy zostaje bez oceny? [PROPOZYCJA, do Pawła]",
+      "source": "analiza karty 09 v4 i silnika 0.8.3 (2026-12-14); GOLD 2025 Report, rozdz. 4, sekcja „Glucocorticoids”",
+      "decision": "decyzja recenzenta (Paweł Janowicz, 2026-12-15, przekazana przez Ordynatora): podanie obu sterydów naraz bez kary (bez błędu, reguła kombinacji działa tak samo jak przy jednym sterydzie). Limit ampułek w ocenie (P09-24, 4 ampułki) nadal obowiązuje.",
+      "decisionV51": "decyzje recenzenta (Paweł Janowicz, 2026-12-15, 11:21–11:22, bezpośrednio w czacie Doktora House): oba sterydy naraz nadal bez kary; zdanie o działaniu po kilku godzinach i dydaktycznym przyspieszeniu zostaje (didacticChoice)."
+    },
+    {
+      "id": "P09-52",
+      "step": "krok-3 (steryd + nebulizacja, wariant B propozycji)",
+      "status": "rozstrzygnięty",
+      "question": "Czy po sterydzie i nebulizacji razem poprawa w kolejnym kroku ma być nieco większa (dydaktyczne skrócenie czasu, didacticChoice)? Wymaga reguły silnika (łączenie leków), której JSON dziś nie obsługuje; liczby w propozycji roboczej. [PROPOZYCJA, do Pawła]",
+      "source": "analiza karty 09 v4 i silnika 0.8.3 (2026-12-14); GOLD 2025 Report, rozdz. 4, sekcja „Glucocorticoids”",
+      "decision": "decyzja recenzenta (Paweł Janowicz, 2026-12-15, przekazana przez Ordynatora): tak (wariant B) – wdrożone w v5 jako reguła silnika paramsAfterCombos (spec dla Defibrylatora 2026-12-15). Liczby: P09-54."
+    },
+    {
+      "id": "P09-53",
+      "step": "krok-3r (spójność wartości wariantu A)",
+      "status": "rozstrzygnięty",
+      "question": "Pierwszy pomiar w kroku 3a po lekach pokazuje 91/24/104 (paramsAfter), a opis kroku i krok 4 podają 91/18/88. Czy zostawić dwustopniową poprawę (91/24/104 → 91/18/88), czy ujednolicić? [PROPOZYCJA, do Pawła]",
+      "source": "analiza karty 09 v4 i silnika 0.8.3 (2026-12-14); GOLD 2025 Report, rozdz. 4, sekcja „Glucocorticoids”",
+      "decision": "decyzja (Paweł Janowicz, 2026-12-15, przekazana przez Ordynatora): ujednolicić opis po kroku 3a z wartościami z pomiaru. W v5 omówienie kroku 3a podaje wartości pomiaru po poprawnym leczeniu (A 91/23/102, 138/84; B 88/27/110, 148/88) oraz wartości po samej nebulizacji i po samym sterydzie. Dalsze kroki (3b, 4) w wariancie A bez zmian (91/18/88) – patrz P09-56."
+    },
+    {
+      "id": "P09-54",
+      "step": "krok-3, krok-3r, krok-3s, krok-4b–krok-7 (wartości liczbowe v5)",
+      "status": "otwarty",
+      "question": "Liczby po poprawie (didacticChoice Doktora House) do weryfikacji (SpO₂ / oddechy / tętno, ciśnienie, EtCO₂): jeden steryd sam – A 93/25/106, 143/87, 46; B 91/29/112, 150/90, 49; oba sterydy bez salbutamolu – A 96/25/105, 142/86, 46; B 94/29/111, 150/90, 49; sam salbutamol (także budezonid, magnez) – A 91/24/104, 140/85, 45; B 88/28/112, 150/90, 49 (bez zmian względem v5); salbutamol + jeden steryd – A 94/23/102, 138/84, 44; B 91/27/110, 148/88, 48; salbutamol + oba sterydy – A 97/20/96, 136/82, 42; B 94/25/106, 144/86, 46. SpO₂ wynika z reguły Pawła (+3 na steryd, górny limit 98); pozostałe parametry to wybór konserwatywny. Czy zatwierdzasz? [PROPOZYCJA, do Pawła]",
+      "source": "analiza wdrożenia karty 09 v5 (Doktor House, 2026-12-15)"
+    },
+    {
+      "id": "P09-55",
+      "step": "krok-3 (budezonid w nebulizacji)",
+      "status": "otwarty",
+      "question": "Budezonid (lp-06, nebulizacja, grupa glikokortykosteroidów) nie jest w regule kombinacji (decyzja dotyczyła hydrokortyzonu i deksametazonu). Sam budezonid daje w wariancie A poprawę jak salbutamol (91/24/104, bez zmian od v4), w B lekką poprawę. Czy budezonid ma działać jak hydrokortyzon i deksametazon (sam bez poprawy, z salbutamolem – kombinacja)? [PROPOZYCJA, do Pawła]",
+      "source": "analiza wdrożenia karty 09 v5 (Doktor House, 2026-12-15)"
+    },
+    {
+      "id": "P09-56",
+      "step": "krok-3s, krok-4 (dwustopniowa poprawa w wariancie A) i osłuchiwanie w wariancie B",
+      "status": "otwarty",
+      "question": "Po kroku 3a monitor w wariancie A w krokach 3b i 4 nadal pokazuje 91/18/88, 135/80 (dalsza poprawa; opis kroku 4 „parametry w normie” bez zmian). Osłuchiwanie w wariancie B po leczeniu: „poprawa niewielka względem pierwszego osłuchania” (v5.1; w v5 „bez poprawy”). Czy zostaje? [PROPOZYCJA, do Pawła]",
+      "source": "analiza wdrożenia karty 09 v5 (Doktor House, 2026-12-15)"
+    },
+    {
+      "id": "P09-57",
+      "step": "krok-2, krok-3, krok-3r, krok-3b…krok-7, debrief (SpO₂ powyżej 92%)",
+      "status": "otwarty",
+      "question": "Reguła „SpO₂ +3 na steryd” daje SpO₂ powyżej celu 88–92%: w wariancie A – jeden steryd 93, salbutamol + jeden steryd 94, oba sterydy bez salbutamolu 96, salbutamol + oba 97; w wariancie B – oba sterydy bez salbutamolu 94, salbutamol + oba 94. Dopisano zdanie w omówieniu tlenu (krok 2, krok 3a, debrief): w POChP cel 88–92%, przy wyższej saturacji zmniejszyć przepływ tlenu (didacticChoice; ocenianie tlenu bez zmian; miejsce zdania w BTS do potwierdzenia). Trzy kwestie do Pawła: (a) czy takie wartości SpO₂ są akceptowalne (w scenariuszu gracz nie ma kroku „zmniejsz tlen” po leku); (b) po kroku 3a stan w następnych krokach jest ustalony przez węzeł (A 91/18/88; B 88/27/110), więc np. SpO₂ 97 w 3a → 91 w 3b (A) i 94 → 88 (B); (c) sam steryd ma SpO₂ wyższe niż sam salbutamol (A 93 vs 91; B 91 vs 88). [PROPOZYCJA, do Pawła]",
+      "source": "analiza wdrożenia karty 09 v5.1 (Doktor House, 2026-12-15)"
+    },
+    {
+      "id": "P09-58",
+      "step": "krok-3 (komunikat dla kombinacji salbutamol + oba sterydy), krok-4b–krok-7 (wariant B)",
+      "status": "otwarty",
+      "question": "Komunikat „Pacjentka czuje się znacznie lepiej, oddycha wyraźnie łatwiej.” po salbutamolu z obydwoma glikokortykosteroidami (A i B) wymaga rozszerzenia silnika/UI (pole message kombinacji → statusText kroku; spec v5.1) – 0.8.4 go nie pokaże. W wariancie B teksty późniejszych kroków opisują poprawę „niepełną, niewystarczającą” (88/27/110, 148/88; mowa „krótkimi zdaniami z przerwami”) i dopisano, że subiektywna poprawa nie wystarcza – żeby nie przeczyły komunikatowi. Czy tak ma zostać? Czy podobne komunikaty mają dotyczyć innych ścieżek? [PROPOZYCJA, do Pawła]",
+      "source": "analiza wdrożenia karty 09 v5.1 (Doktor House, 2026-12-15)"
     }
   ],
   "changesAfterLegal": [
@@ -10260,6 +10569,29 @@
       "source": "lista niespójności Projektanta (scenariusz-09-niespojnosci-v1.md), pkt 11–13; decyzje już podjęte",
       "change": "JSON 0.4.1 (poprawka redakcyjna, bez zmiany wersji głównej v4). krok-2.description: „Zatwierdź ustawienie; saturację widzisz na monitorze.” → „Podaj tlen; saturację widzisz na monitorze.” (zgodnie z confirm.label „Podaj tlen”). Notatki recenzenta uspójnione z decyzją Michała o usunięciu pomiaru EtCO₂ z odpowiedzi gracza poza NZK: krok-3r.reviewNote (pytanie o brak EtCO₂ zastąpione informacją o usunięciu pomiaru) i krok-4 odp. A reviewNote (EtCO₂ usunięte z etykiety; P09-12 pozostaje dla opisów stanu i monitora). W obu notatkach zostawione otwarte pytanie do Pawła o kafelek EtCO₂ i kapnografię poza NZK. Punktacja, oceny, limity czasu i przejścia bez zmian.",
       "reviewStatus": "Zmiany redakcyjne; treść medyczna v4 nadal czeka na recenzję Pawła Janowicza"
+    },
+    {
+      "date": "2026-12-14 22:00",
+      "source": "propozycja Doktora House (analiza efektu sterydów, uwaga użytkownika z wersji live 0.8.3) + decyzja Pawła o nazwie deksametazonu (2026-12-14 ok. 21:52: „deksametazon (np. Dexaven)” w tekście, „deksametazon” w UI)",
+      "change": "PROPOZYCJA, NIE WDROŻONA: hydrokortyzon i deksametazon (wariant A) nie zmieniają parametrów w kroku 3; zdanie o opóźnionym działaniu sterydu w omówieniu (ampułki, krok 3a, 3b, debrief); tekst osłuchiwania po leczeniu (klip = rodzaj dźwięku); nazwa „deksametazon (np. Dexaven)” w opisach i omówieniu, marka i producent w source; nowe punkty otwarte P09-50…P09-53. Dawki bez zmian.",
+      "reviewStatus": "CZEKA NA DECYZJĘ PAWŁA JANOWICZA (P09-50…P09-53) i Michała (co idzie do wersji testowej)",
+      "implementedIn": "v5 (JSON 0.5.0, 2026-12-15) – wdrożone w wariancie B decyzji recenzenta (zob. changeHistoryV5)"
+    }
+  ],
+  "changeHistoryV5": [
+    {
+      "date": "2026-12-15",
+      "source": "decyzje recenzenta Pawła Janowicza z 2026-12-15 (przekazane przez Ordynatora, potwierdzone na karcie pytań w czacie Ordynatora)",
+      "change": "Nowa wersja karty (v5, JSON 0.5.0) na bazie v4 (0.4.1) + propozycji z 2026-12-14. (1) P09-50 wariant B: sam hydrokortyzon/deksametazon nie zmienia parametrów; razem z salbutamolem w nebulizacji – nieco większa poprawa (nowa reguła silnika paramsAfterCombos w krok-3, didacticChoice); zdanie o działaniu sterydu po kilku godzinach w omówieniu ampułek, kroku 3a, 3b i debriefie, wpis w sourceDeviations. (2) P09-28: wariant B po poprawnym leczeniu – lekka poprawa zamiast pogorszenia (ampułki salbutamolu, budezonidu, siarczanu magnezu; stany B w krok-3r…krok-7; teksty krok-3r, 4b, 5, 7, courseVariants, debrief). (3) P09-51: oba sterydy bez kary. (4) P09-53: omówienie kroku 3a z wartościami pomiaru. (5) Nazwa „deksametazon (np. Dexaven)” w opisach i omówieniu, „deksametazon” w UI, marka w source (z propozycji 2026-12-14). (6) Osłuchiwanie po leczeniu w wariancie A: „świsty słabsze i rzadsze”. Nowe punkty otwarte P09-54…P09-56. Dawki, oceny, limity czasu i przejścia bez zmian.",
+      "reviewStatus": "decyzje recenzenta naniesione; liczby po poprawie (P09-54) czekają na weryfikację Pawła; wersja testowa 0.8.4 (gałąź feature/losowe-odpowiedzi) – decyzja Michała; bez live"
+    }
+  ],
+  "changeHistoryV51": [
+    {
+      "date": "2026-12-15 11:21–11:22",
+      "source": "decyzje recenzenta Pawła Janowicza, bezpośrednio w czacie Doktora House (11:21) i dodatkowa decyzja o SpO₂ (11:22, przekazana przez agenta nadrzędnego)",
+      "change": "Nowa wersja (v5.1, JSON 0.5.1) na bazie v5 (0.5.0). (1) Każdy steryd podany sam daje lekką poprawę, SpO₂ +3 punkty na steryd (sumują się, limit 98) – A 93/25/106, 143/87; B 91/29/112, 150/90; oba sterydy bez salbutamolu A 96/25/105, 142/86; B 94/29/111, 150/90 (nowa kombinacja). (2) Salbutamol + jeden steryd: A 94/23/102, 138/84; B 91/27/110, 148/88 (SpO₂ +3). (3) Salbutamol + oba sterydy: A 97/20/96, 136/82; B 94/25/106, 144/86 oraz komunikat „Pacjentka czuje się znacznie lepiej, oddycha wyraźnie łatwiej.” (nowe pole message kombinacji; spec v5.1). (4) Oba sterydy bez kary, zdanie o działaniu po kilku godzinach zostaje. (5) Zdanie o zmniejszeniu przepływu tlenu przy SpO₂ >92% w omówieniu tlenu (krok 2, krok 3a, debrief), ocenianie tlenu bez zmian. (6) Teksty wariantu B (krok 3a/3b, 4b, 5, raport, courseVariants, debrief) „poprawa niepełna, niewystarczająca”, osłuchiwanie B „poprawa niewielka”. Nowe punkty otwarte P09-57, P09-58; P09-54 i P09-56 zaktualizowane. Dawki, oceny (w tym tlenu), limity czasu i przejścia bez zmian.",
+      "reviewStatus": "decyzje naniesione; liczby (P09-54) i SpO₂ >92% (P09-57) czekają na weryfikację Pawła; wersja testowa 0.8.4 – decyzja Michała; bez live"
     }
   ]
 }

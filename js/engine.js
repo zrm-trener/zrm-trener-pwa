@@ -577,6 +577,7 @@ export function createEngine(scenario, options = {}) {
       params: displayParams(at),
       maxPoints: 0,
       ...(chosen ? { variantSetBy: chosen.id, variantSet: variant } : {}),
+      ...(res.message && !timedOut ? { statusText: res.message } : {}),
     };
     let paramsAfter = res.paramsAfter;
     let stageDelta = res.stageDelta;

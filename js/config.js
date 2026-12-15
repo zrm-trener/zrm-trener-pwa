@@ -58,7 +58,7 @@ export const CHANGELOG = [
     version: "0.8.4",
     items: [
       "Odpowiedzi do wyboru (decyzje, wywiad, zalecenia, pomiary, przekazanie pacjenta, menu „Jak badasz?”, dawki i quiz) pokazują się w losowej kolejności przy każdym wyświetleniu kroku, więc poprawne nie stoją jedna po drugiej. Ocena nie zależy od miejsca na ekranie.",
-      "Karta 09: zaktualizowane teksty (wersja karty 0.4.1); sytuacja pacjentki nie powtarza się w pytaniu kroku.",
+      "Karta 09: nowa wersja karty (0.5.1). Silnik rozumie kombinacje leków: salbutamol w nebulizacji podany razem z glikokortykosteroidem (albo z dwoma) daje na monitorze inne wartości niż sam salbutamol, a przy salbutamolu z obydwoma sterydami po kroku leków pojawia się krótki komunikat o stanie pacjentki (wg decyzji recenzenta z 15.12; wartości do weryfikacji). Sytuacja pacjentki nie powtarza się w pytaniu kroku.",
       "Omówienie i uwagi recenzji pokazują nazwy kroków zamiast technicznych oznaczeń.",
       "Komunikat „Podano tlen” nie ucina się przy dolnej krawędzi ekranu.",
     ],
@@ -181,7 +181,7 @@ export const passRule = PASS_RULE;
  * Karta 09 jest robocza (przed recenzją ratownika) — nie może trafić na listę scenariuszy.
  */
 export const DEV_SCENARIOS = {
-  "09": { id: "pochp-01", file: "09-zaostrzenie-pochp-v4.json", label: "karta 09 v4 — tryb deweloperski nad wersją testową" },
+  "09": { id: "pochp-01", file: "09-zaostrzenie-pochp-v5.1.json", label: "karta 09 v5.1 — tryb deweloperski nad wersją testową" },
   "10": { id: "kolka-01", file: "10-kolka-nerkowa.json", label: "karta 10 — tryb deweloperski nad wersją testową" },
 };
 export const DEV_BANNER = "Tryb deweloperski · makieta, niezatwierdzona klinicznie";

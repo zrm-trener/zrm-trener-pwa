@@ -371,6 +371,19 @@ export function painRuleAfter(rule, okItems, fallback) {
 }
 /** Podkrok dawki jest wymagany, gdy ampułka ma `doseStep` z opcjami. `doseStepPending` (np. budezonid, P09-10) = brak podkroku. */
 export const needsDose = (item) => !item?.doseStepPending && Boolean(item?.doseStep?.options?.length);
+/** Pierwsza pasująca kombinacja paramsAfterCombos (kolejność w tablicy = priorytet) albo null; wspólne dopasowanie dla parametrów i komunikatu (message). */
+export function matchParamsCombo(node, okItems) {
+  const combos = node?.paramsAfterCombos;
+  if (!Array.isArray(combos) || !okItems?.length) return null;
+  const okIds = new Set(okItems.map((o) => o.id));
+  return combos.find((c) => Array.isArray(c?.allOf) && c.allOf.length && c.allOf.every((g) => (Array.isArray(g) ? g : [g]).some((id) => okIds.has(id)))) || null;
+}
+/** Reguła paramsAfterCombos: zwraca parametry po nałożeniu pierwszej pasującej kombinacji (albo wejściowe, gdy nic nie pasuje / brak pola). */
+export function applyParamsAfterCombos(node, okItems, paramsAfter, variant) {
+  const hit = matchParamsCombo(node, okItems);
+  const ca = hit ? afterFor(hit, variant) : null;
+  return ca ? { ...(paramsAfter || {}), ...ca } : paramsAfter;
+}
 function evalDrugs(node, work, ctx) {
   const items = node.items || [];
   const given = (work.drugs || []).map((d) => ({ ...d, item: items.find((i) => i.id === d.itemId) }))
@@ -380,6 +393,7 @@ function evalDrugs(node, work, ctx) {
   const okAfter = []; // paramsAfter poprawnych leków (ampułka, a przy podkroku — wybrana dawka)
   const okItems = []; // { id, after } — do painRule (karta 10)
   let later = null;
+  let comboMessage = null; // paramsAfterCombos[].message (v5.1) → statusText zapisu kroku
   for (const d of given) {
     const it = d.item;
     const dose = needsDose(it) ? it.doseStep.options.find((o) => o.id === d.doseId) : null;
@@ -419,6 +433,14 @@ function evalDrugs(node, work, ctx) {
     const lastWrong = wrong[wrong.length - 1];
     const mergeRules = node.paramsAfterMerge || ctx.engineRules?.paramsAfterMerge || {};
     paramsAfter = lastWrong ? afterFor(lastWrong, ctx.variant) : okAfter.length ? mergeFavorable(okAfter, ctx.schema || [], mergeRules) : null;
+    // paramsAfterCombos (karta 09 v5, P09-50 wariant B; spec-regula-paramsAfterCombos.md): po zwykłym łączeniu, tylko gdy w kroku nie ma błędnej ampułki ani dawki
+    // i podano co najmniej jeden lek poprawnie. Kombinacja pasuje, gdy z KAŻDEJ listy allOf podano poprawnie co najmniej jedną pozycję (dowolna kolejność,
+    // dwa leki z jednej listy = jak jeden). Wygrywa pierwsza pasująca. Wartości kombinacji dla wariantu nadpisują wynik pole po polu.
+    if (!lastWrong && okItems.length) {
+      paramsAfter = applyParamsAfterCombos(node, okItems, paramsAfter, ctx.variant);
+      const mc = matchParamsCombo(node, okItems); // komunikat tylko bez błędnej ampułki/dawki; tekst z JSON bez zmian, niezależny od wariantu
+      if (typeof mc?.message === "string" && mc.message.trim()) comboMessage = mc.message;
+    }
     if (!lastWrong && node.painRule && okItems.length) paramsAfter = painRuleAfter(node.painRule, okItems, paramsAfter);
     const cap = node.selection?.scoringMaxItems;
     const counted = given.filter((d) => !d.item.neutral).length;
@@ -429,6 +451,7 @@ function evalDrugs(node, work, ctx) {
   return {
     errors, groups,
     paramsAfter,
+    message: comboMessage,
     paramsLater: later,
     summary: given.length ? `Podane: ${given.map((d) => d.item.label + (d.doseId ? ` (${d.item.doseStep.options.find((o) => o.id === d.doseId)?.label})` : "")).join("; ")}` : "Nie podano żadnego leku",
     details: { given: given.map((d) => ({ id: d.item.id, label: d.item.label, dose: d.doseId ? d.item.doseStep.options.find((o) => o.id === d.doseId)?.label : null, doseNote: d.item.doseStepPending ? "dawka do ustalenia (P09-10) — bez podkroku" : null, neutral: Boolean(d.item.neutral) })) },
@@ -526,6 +549,24 @@ export function validateInteractive(node, scenario) {
     for (const x of list) { if (!isStr(x?.id)) errs.push(`Węzeł „${k}”: ${what} wymaga id.`); else if (s.has(x.id)) errs.push(`Węzeł „${k}”: zduplikowane id ${what} „${x.id}”.`); s.add(x?.id); }
   };
   const groupRef = (x, what) => { if (x.group != null && !groupIds.has(x.group)) errs.push(`Węzeł „${k}”, ${what} „${x.id}”: grupa „${x.group}” nie istnieje w groups.`); };
+  if (node.paramsAfterCombos != null) {
+    if (node.type !== "drugSelection" || !Array.isArray(node.paramsAfterCombos)) errs.push(`Węzeł „${k}”: paramsAfterCombos jest dozwolone tylko jako tablica w węźle drugSelection.`);
+    else for (const c of node.paramsAfterCombos) {
+      if (!isStr(c?.id) || !Array.isArray(c.allOf) || c.allOf.length < 2) { errs.push(`Węzeł „${k}”: kombinacja w paramsAfterCombos wymaga id i allOf z co najmniej 2 listami.`); continue; }
+      for (const g of c.allOf) {
+        if (!(Array.isArray(g) ? g : [g]).length) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: pusta lista w allOf.`);
+        for (const id of (Array.isArray(g) ? g : [g])) {
+          const it = (node.items || []).find((i) => i.id === id);
+          if (!it) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: pozycja „${id}” nie istnieje w items.`);
+          else if (it.correct !== true) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: pozycja „${id}” nie jest poprawna (correct: true).`);
+        }
+      }
+      const maps = [c.paramsAfter, ...Object.values(c.paramsAfterByVariant || {}), c.paramsAfterVariantB].filter(Boolean);
+      if (c.message != null && (typeof c.message !== "string" || !c.message.trim())) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: message musi być niepustym tekstem.`);
+      if (!maps.length) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: brak paramsAfter / paramsAfterByVariant / paramsAfterVariantB.`);
+      for (const m of maps) for (const key of Object.keys(m)) if (!paramIds.has(key)) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: parametr „${key}” nie istnieje w paramSchema ani assessmentSchema.`);
+    }
+  }
   if (node.type === "assessment") {
     if (!Array.isArray(node.actions) || !node.actions.length) errs.push(`Węzeł „${k}” (assessment) wymaga niepustej tablicy actions.`);
     else {
