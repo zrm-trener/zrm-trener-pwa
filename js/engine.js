@@ -470,7 +470,9 @@ export function createEngine(scenario, options = {}) {
     // v5.2 carryForward: nowy carry tworzy tylko krok z pasującą kombinacją (res.carryForward = null przy timeout/błędzie/braku decyzji) i bez NZK;
     // wzrost etapu drabiny albo NZK kasuje istniejący carry; w pozostałych przypadkach węzeł sprawdza zdarzenie (carryCheck)
     let carryCheck = false;
-    if (res.carryForward && !viaArrest && !arrested) carry = { stage, values: { ...res.carryForward } };
+    // P09-61 (odpowiedź House'a, 15.12): carry powstaje tylko, gdy w chwili rozliczenia kroku etap pogorszenia = 0; przy etapie >= 1 pacjentka dostaje zwykłe wartości etapu
+    if (res.carryForward && !viaArrest && !arrested && stage === 0) carry = { stage, values: { ...res.carryForward } };
+    else if (res.carryForward && stage !== 0) carry = null;
     else if (carry) { if (viaArrest || arrested || stage > carry.stage) carry = null; else carryCheck = true; }
     let delaySec = 0, holdParams = null;
     const spill = scenario.engineRules?.monitorDelayAfterOxygenSec?.spillToNextStepIfClosedEarly !== false;
