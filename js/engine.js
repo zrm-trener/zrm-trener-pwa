@@ -428,6 +428,8 @@ export function createEngine(scenario, options = {}) {
       patient = overlay(patient, node.paramsByVariant?.[variant] ?? node.params, schema);
       const st = ladderStage(stage);
       if (stage >= 1 && !arrested && node.branch !== "nzk" && st && typeof st.params === "object") patient = overlay(patient, st.params, schema);
+      // Decyzja Pawła (pytanie 3, 15.12): karta 10, wariant B, ponowna ocena po leczeniu anafilaksji (krok-2r) — NRS z paramsByVariant.B.bol tego kroku (6), a nie ze stanu etapu 2 drabiny (9). Tylko pole bol; AVPU i pozostałe parametry bez zmian (AVPU otwarte).
+      if (scenario.id === "kolka-01" && variant === "B" && node.id === "krok-2r" && stage >= 1 && node.paramsByVariant?.B?.bol) patient = overlay(patient, { bol: node.paramsByVariant.B.bol }, schema);
       // wariant B: parametry poprawnej opcji bez wersji dla B (paramsAfterVariantB / gradeByVariant) nie nadpisują paramsByVariant.B węzła
       const afterApplied = !(genericAfter && node.paramsByVariant?.[variant]);
       if (afterApplied) patient = overlay(patient, paramsAfter, schema);

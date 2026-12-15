@@ -7,7 +7,7 @@ import { h, icon } from "../ui.js";
 import { anatomySvg, stethoMark, stethoCursor, selectForNode } from "./anatomy-svg.js";
 import { hitPoint } from "../anatomy.js";
 import { drawingBox, zoneOf } from "../anatomy.js";
-import { flowValues, findingOf, needsDose } from "../interactive.js";
+import { flowValues, findingOf, needsDose, resultOf } from "../interactive.js";
 import { renderBag, deviceSvg, butlaSvg } from "./ampularium.js";
 import { openLayer, closeLayer } from "../backlayers.js";
 import { audioFileFor, audioPlayer, stopAudio, NO_RECORDING } from "../audio.js";
@@ -91,7 +91,8 @@ function renderAssessment(node, snap, api, sc) {
       const pct = Math.round((x.progress || 0) * 100);
       r.fill.style.transform = `scaleX(${x.progress || 0})`;
       r.bar.setAttribute("aria-valuenow", String(pct));
-      const res = r.a.result ? studentText(r.a.result) : "";
+      const rv = resultOf(r.a, s.variant);
+      const res = rv ? studentText(rv) : "";
       r.status.textContent = x.done ? `Zmierzono${res ? ` · ${res}` : ""}` : x.started ? `Pomiar… ${sec(x.remainingMs)} s` : "";
       if (r.chip) {
         const pv = s.params?.[r.pid];
@@ -557,6 +558,29 @@ const RENDER = { assessment: renderAssessment, auscultation: renderAuscultation,
 export const renderStep = (node, snap, api, sc) => RENDER[node.type](node, snap, api, sc);
 
 /* ---------------- omówienie kroku interaktywnego ---------------- */
+/**
+ * Omówienie kroku assessment: wyniki ocen spoza monitora (assessmentSchema, np. AVPU, NRS) dla wykonanych akcji
+ * z `notMonitorParam: true`. Wartość z zapisu kroku (`s.params` = stan na koniec kroku), tylko gdy parametr był odsłonięty.
+ * Akcję uznajemy za wykonaną, gdy jej etykieta jest w podsumowaniu kroku („Wykonane: …”), bo zapis nie przechowuje listy id akcji.
+ * Bez flagi `notMonitorParam` w karcie funkcja nic nie dopisuje (zachowanie jak dotąd).
+ */
+const SHORT_RESULT = { bol: "NRS", avpu: "AVPU" }; // krótka nazwa wyniku w omówieniu (decyzja Pawła, pytanie 5)
+function assessResults(s, node, sc) {
+  if (node?.type !== "assessment" || !s?.params || s.timedOut) return [];
+  const schema = new Map((sc?.assessmentSchema || []).map((a) => [a.id, a]));
+  const summary = String(s.optionLabel || "");
+  const out = [];
+  for (const a of node.actions || []) {
+    if (!a.notMonitorParam || !summary.includes(a.label)) continue;
+    const pid = (a.reveals || []).find((id) => schema.has(id));
+    const pv = pid ? s.params[pid] : null;
+    if (!pv || pv.measured === false || pv.value == null || pv.value === "—" || pv.value === "nie zmierzono") continue;
+    const meta = schema.get(pid);
+    out.push({ label: a.label, text: studentText(`${SHORT_RESULT[pid] || shortOf(meta.label)}: ${pv.value}${meta.unit || ""}`) });
+  }
+  return out;
+}
+
 export function interactiveDebrief(s, node, sc) {
   const gr = s.groups || [];
   const errs = s.errors || [];
@@ -572,7 +596,8 @@ export function interactiveDebrief(s, node, sc) {
       h("ul", { class: "small" }, errs.map((e) => h("li", {}, h("b", {}, e.severity === "krytyczny" ? "Błąd krytyczny: " : "Błąd niekrytyczny: "), e.label, e.explanation ? ` — ${e.explanation}` : "")))) : null,
     d.given?.length ? h("p", { class: "small", "data-testid": "given-report" }, h("b", {}, "Podane leki: "), d.given.map((g) => `${g.label}${g.dose ? ` — ${g.dose}` : ""}${g.doseNote ? ` (${g.doseNote})` : ""}`).join("; ")) : null,
     d.lost?.length ? h("p", { class: "small", "data-testid": "lost-measurements" }, h("b", {}, "Pomiary przerwane (bez wyniku): "), d.lost.join("; ")) : null,
-    d.results?.length ? h("ul", { class: "small" }, d.results.map((r) => h("li", {}, h("b", {}, `${r.label}: `), r.result))) : null,
+    d.results?.length ? h("ul", { class: "small" }, d.results.map((r) => h("li", {}, h("b", {}, `${r.label}: `), studentText(r.result)))) : null,
+    assessResults(s, node, sc).length ? h("ul", { class: "small", "data-testid": "assess-results" }, assessResults(s, node, sc).map((r) => h("li", {}, h("b", {}, `${r.label}: `), r.text))) : null,
     node?.type === "auscultation" ? auscultationMap(node, d) : null,
     d.findings?.length ? h("details", { class: "rv-details" }, h("summary", {}, `Osłuchane miejsca (${d.findings.length})`), h("ul", { class: "small" }, d.findings.map((f) => h("li", {}, h("b", {}, `${f.label}: `), f.finding)))) : null,
     d.answers?.length ? h("details", { class: "rv-details" }, h("summary", {}, `Odpowiedzi (${d.answers.length})`), h("ul", { class: "small" }, d.answers.map((a) => h("li", {}, h("b", {}, `${a.label} `), a.answer)))) : null,

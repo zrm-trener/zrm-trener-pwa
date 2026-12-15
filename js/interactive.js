@@ -210,6 +210,9 @@ export function applyDrift(state, det, ticks) {
   return out;
 }
 
+/** Wynik akcji assessment: `resultByVariant`[wariant] (propozycja House'a, karta 10 r-skora) albo wspólny `result`. Bez pola w karcie działa jak dotąd. */
+export const resultOf = (a, variant) => a?.resultByVariant?.[variant] ?? a?.result ?? "";
+
 /* ---------------- assessment ---------------- */
 /** Stan pomiarów w chwili `el` (ms od wejścia w krok). Pomiar w toku w chwili końca kroku przepada. */
 export function assessmentState(node, work, el) {
@@ -277,7 +280,7 @@ function evalAssessment(node, work, ctx) {
     summary: done.length ? `Wykonane: ${done.join("; ")}` : "Nie wykonano żadnego pomiaru",
     details: {
       lost,
-      results: st.actions.filter((a) => a.done && a.action.result).map((a) => ({ label: a.action.label, result: a.action.result })),
+      results: st.actions.filter((a) => a.done && resultOf(a.action, ctx.variant)).map((a) => ({ label: a.action.label, result: resultOf(a.action, ctx.variant) })),
     },
     revealedKeys: st.revealedKeys,
   };
