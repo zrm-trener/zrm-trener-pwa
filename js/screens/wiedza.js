@@ -144,7 +144,7 @@ export async function lekiPanel() {
     chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.f === filter)));
     draw();
   } }, k === filter ? icon("check") : null, label));
-  const refreshIcons = () => chips.forEach((c) => { const on = c.getAttribute("aria-pressed") === "true"; const ic = c.querySelector("svg"); if (on && !ic) c.prepend(icon("check")); if (!on && ic) ic.remove(); });
+  const refreshIcons = () => chips.forEach((c) => { const on = c.getAttribute("aria-pressed") === "true"; const ic = c.querySelector(".mark"); if (on && !ic) c.prepend(icon("check")); if (!on && ic) ic.remove(); });
   chips.forEach((c) => c.addEventListener("click", refreshIcons));
   // QA2 pkt 3: po wybraniu chipu przewiń rząd tak, żeby zaznaczony chip był cały widoczny (tylko w poziomie, bez przewijania strony)
   const chipsRow = h("div", { class: "chips lek-chips", role: "group", "aria-label": "Filtry leków" }, chips);
