@@ -372,7 +372,8 @@ export async function playScreen(id, query) {
     if (!dev) updateState((st) => { st.dailyDone[todayKey()] = (st.dailyDone[todayKey()] || 0) + snap.history.length; });
     markActiveToday();
     runtime.lastResult = result;
-    go(`#/omowienie/${result.id}`);
+    // B1 (test iOS 16.12): wpis #/gra/... zastępujemy omówieniem — Wstecz z omówienia nie otwiera od nowa ukończonego scenariusza
+    go(`#/omowienie/${result.id}`, { replace: location.hash.startsWith("#/gra/") });
   }
 
   function showTimeout(step) {

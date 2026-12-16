@@ -54,17 +54,35 @@ let current = null;
 let renderToken = 0;
 let prevTab = null;
 
+// B4 (test iOS 16.12): komunikat błędu po polsku, bez surowego tekstu wyjątku (np. „Load failed”, „Failed to fetch”)
+function loadErrorText(e) {
+  const m = String(e?.message || e || "");
+  if (/nie ma takiego scenariusza/i.test(m)) return m;
+  if (!navigator.onLine || /load failed|failed to fetch|networkerror|network error|interne/i.test(m)) return "Nie udało się wczytać treści. Sprawdź połączenie i spróbuj ponownie.";
+  return "Nie udało się wczytać treści. Spróbuj ponownie.";
+}
+let poppedFrom = null; // ekran, z którego przyszło Wstecz/Dalej przeglądarki (popstate)
+window.addEventListener("popstate", () => { poppedFrom = runtime.currentScreen === "omowienie" ? "/omowienie/" + (runtime.lastResult?.daily ? "?dzienna=1" : "") : null; });
+
 async function render() {
   const token = ++renderToken;
-  const raw = location.hash.replace(/^#/, "") || "/start";
+  let raw = location.hash.replace(/^#/, "") || "/start";
+  // B1 (test iOS 16.12): Wstecz przeglądarki z omówienia prowadzi do listy scenariuszy (albo do Testów w trybie dziennym), nigdy do gry
+  if (poppedFrom && poppedFrom.startsWith("/omowienie/") && !raw.startsWith("/omowienie/")) {
+    const target = poppedFrom.includes("dzienna=1") || runtime.lastResult?.daily ? "#/testy" : "#/scenariusze";
+    poppedFrom = null;
+    history.replaceState(history.state, "", location.pathname + location.search + target);
+    raw = target.slice(1);
+  }
+  poppedFrom = null;
   const [path, qs] = raw.split("?");
   const query = new URLSearchParams(qs || "");
   let route = ROUTES.find(([re]) => re.test(path));
   const s = getState();
   if (!s.onboarded && !(route && route[2]?.public)) {
-    if (path !== "/onboarding/1") return go("#/onboarding/1");
+    if (path !== "/onboarding/1") return go("#/onboarding/1", { replace: true });
   }
-  if (!route) return go("#/start");
+  if (!route) return go("#/start", { replace: true });
   if (path !== "/admin") document.title = APP_NAME;
   // B7: kontekst scenariusza nie przecieka do zgłoszeń z Wiedzy, lekcji, quizu itd.
   if (!/^\/(scenariusz|gra|omowienie|karta)\//.test(path)) runtime.currentScenarioId = null;
@@ -78,7 +96,7 @@ async function render() {
     console.warn(e);
     el = h("div", { class: "screen", "data-screen": "blad" }, h("main", { class: "content", id: "main" },
       h("h1", { class: "h1", style: { marginTop: "48px" } }, "Coś poszło nie tak"),
-      h("p", {}, String(e.message || e)),
+      h("p", { "data-testid": "blad-opis" }, loadErrorText(e)),
       h("button", { class: "btn btn-filled", onclick: () => go("#/start") }, "Wróć na Start")));
   }
   if (token !== renderToken || !el) return; // w międzyczasie nastąpiła inna nawigacja

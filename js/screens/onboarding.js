@@ -25,7 +25,7 @@ function obScreen(n, children, { backTo, skip, skipLabel = "Pomiń" } = {}) {
     h("header", { class: "topbar back" },
       backTo ? h("button", { class: "icon-btn", "aria-label": "Wstecz", onclick: () => go(backTo) }, icon("back")) : h("span", { style: { width: "48px" } }),
       h("span", { class: "grow" }),
-      skip ? h("button", { class: "btn btn-text", "data-testid": "ob-skip", onclick: () => go(skip) }, skipLabel) : null),
+      skip ? h("button", { class: "btn btn-text", "data-testid": "ob-skip", onclick: () => go(skip, { replace: true }) }, skipLabel) : null),
     h("main", { id: "main", class: "content", tabindex: "-1" }, children));
 }
 
@@ -58,7 +58,7 @@ export function onboarding(step) {
         h("div", { class: "row" }, icon("wifiOff"), h("span", {}, "Działa offline po instalacji"))),
       h("div", { class: "spacer" }),
       dots(1),
-      h("button", { class: "btn btn-filled btn-big btn-block", onclick: () => go("#/onboarding/2"), "data-testid": "ob-next" }, "Dalej"),
+      h("button", { class: "btn btn-filled btn-big btn-block", onclick: () => go("#/onboarding/2", { replace: true }), "data-testid": "ob-next" }, "Dalej"),
     ], { skip: "#/onboarding/2", skipLabel: "Pomiń wprowadzenie" }); // B12: pomija tylko wprowadzenie; zastrzeżenie (krok 2) i zgody są obowiązkowe
   if (n === 2)
     return obScreen(2, [
@@ -69,7 +69,7 @@ export function onboarding(step) {
       h("div", { class: "row" }, h("span", { class: "lead" }, icon("user")), h("div", {}, h("b", {}, "Bez konta"), h("p", { class: "small muted" }, "Wyniki zostają na tym telefonie. Konto i synchronizacja: później."))),
       h("div", { class: "spacer" }),
       dots(2),
-      h("button", { class: "btn btn-filled btn-big btn-block", onclick: () => go("#/onboarding/3"), "data-testid": "ob-next" }, "Rozumiem"),
+      h("button", { class: "btn btn-filled btn-big btn-block", onclick: () => go("#/onboarding/3", { replace: true }), "data-testid": "ob-next" }, "Rozumiem"),
     ], { backTo: "#/onboarding/1" });
   if (n === 3) {
     // B12: zaznaczenia zostają po cofnięciu z ekranu statystyk (stan formularza, nie nowy tekst)
@@ -79,7 +79,7 @@ export function onboarding(step) {
       updateState((s) => {
         s.consents = { ...(s.consents || {}), textVersion: CONSENT_TEXT_VERSION, at: new Date().toISOString(), t3: true, t4: true, t5: true, t6: st.t6, t6At: st.t6 ? new Date().toISOString() : null };
       });
-      go("#/onboarding/4");
+      go("#/onboarding/4", { replace: true });
     } }, "Dalej");
     const upd = () => { nextBtn.disabled = !(st.t3 && st.t4 && st.t5); };
     const cb = (key, content, required) =>
@@ -107,7 +107,7 @@ export function onboarding(step) {
     const decide = (yes) => {
       setConsentFlag("stats", yes);
       if (yes) onStatsConsentGranted();
-      go("#/onboarding/5");
+      go("#/onboarding/5", { replace: true });
     };
     return obScreen(4, [
       h("p", { class: "overline" }, "Dobrowolnie"),
@@ -154,7 +154,7 @@ export function onboarding(step) {
         st.profile = { ...st.profile, role, dailyGoal: goal, name: nameInput.value.trim().slice(0, 30) };
         st.onboarded = true;
       });
-      go("#/start");
+      go("#/start", { replace: true }); // B7: Start zastępuje ostatni krok onboardingu — Wstecz ze Startu nie wraca do onboardingu
     } }, "Zaczynamy"),
   ], { backTo: "#/onboarding/4" });
 }

@@ -85,8 +85,9 @@ export async function scenarioLocked(id) {
   return Boolean(m) && !m.free && !m.testAccess && !getState().purchased; // testAccess: wersja testowa — otwarta dla testerów mimo free:false w karcie
 }
 
-export function go(hash) {
+export function go(hash, { replace = false } = {}) {
   if (location.hash === hash) window.dispatchEvent(new HashChangeEvent("hashchange"));
+  else if (replace) { history.replaceState(history.state, "", location.pathname + location.search + hash); window.dispatchEvent(new HashChangeEvent("hashchange")); }
   else location.hash = hash;
 }
 /** Wstecz = przejście do ekranu nadrzędnego (przewidywalne, bez zależności od historii). */

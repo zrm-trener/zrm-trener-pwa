@@ -130,6 +130,7 @@ export function openModal(content, { sheet = false, label = "Okno", dismissible 
   const scrim = h("div", { class: `scrim${sheet ? "" : " center"}` }, box);
   const close = () => {
     scrim.remove();
+    unlockScroll();
     onClose && onClose();
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
   };
@@ -139,6 +140,7 @@ export function openModal(content, { sheet = false, label = "Okno", dismissible 
     });
   trapFocus(box, dismissible ? close : null);
   document.body.append(scrim);
+  lockScroll(); // B6 (test iOS 16.12): tło pod otwartym arkuszem/oknem się nie przewija
   requestAnimationFrame(() => {
     const f = box.querySelector("[data-autofocus]") || box.querySelector("button, a[href], input, textarea");
     f && f.focus();
@@ -171,4 +173,25 @@ export function download(filename, text, type = "text/plain;charset=utf-8") {
     URL.revokeObjectURL(a.href);
     a.remove();
   }, 500);
+}
+
+/* B6 (test iOS 16.12): blokada przewijania tła pod arkuszem lub oknem. Body dostaje position: fixed z zapamiętanym scrollY;
+   gdy okno znika inaczej niż przez close() (np. nawigacja usuwa .scrim), blokadę zdejmuje MutationObserver. */
+let scrollLocks = 0, lockedY = 0, lockObserver = null;
+function lockScroll() {
+  if (scrollLocks++ > 0) return;
+  lockedY = window.scrollY;
+  const b = document.body;
+  b.style.position = "fixed"; b.style.top = "-" + lockedY + "px"; b.style.left = "0"; b.style.right = "0"; b.style.width = "100%";
+  b.dataset.scrollLocked = "1";
+  lockObserver = new MutationObserver(() => { if (scrollLocks > 0 && !document.querySelector(".scrim")) { scrollLocks = 1; unlockScroll(); } });
+  lockObserver.observe(document.body, { childList: true });
+}
+function unlockScroll() {
+  if (scrollLocks === 0 || --scrollLocks > 0) return;
+  const b = document.body;
+  b.style.position = ""; b.style.top = ""; b.style.left = ""; b.style.right = ""; b.style.width = "";
+  delete b.dataset.scrollLocked;
+  lockObserver?.disconnect(); lockObserver = null;
+  window.scrollTo(0, lockedY);
 }

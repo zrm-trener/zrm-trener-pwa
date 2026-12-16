@@ -316,7 +316,22 @@ export function zglosScreen() {
   const chips = FEEDBACK_TYPES.map((t) => h("button", { class: "chip", type: "button", "aria-pressed": String(t.id === type), "data-testid": `fb-type-${t.id}`, onclick: () => { type = t.id; apply(); }, "data-id": t.id }, t.label));
   const title = h("input", { class: "input", id: "fb-title", maxlength: "120", required: true, "data-testid": "fb-title", placeholder: "Krótki tytuł" });
   const desc = h("textarea", { class: "input", id: "fb-desc", maxlength: "4000", required: true, "data-testid": "fb-desc", "aria-describedby": "fb-warn", placeholder: placeholderFor(type) });
+  // B2 (test iOS 16.12): przy otwartej klawiaturze pole z fokusem (zwłaszcza „Opis”) ma być nad przyklejonym paskiem „Wyślij zgłoszenie”
+  const keepAboveBar = (el) => {
+    const run = () => {
+      const bar = form.querySelector(".actionbar"); if (!bar || document.activeElement !== el) return;
+      const vv = window.visualViewport;
+      const visibleBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+      const limit = Math.min(visibleBottom, bar.getBoundingClientRect().top) - 12;
+      const r = el.getBoundingClientRect();
+      if (r.bottom > limit) window.scrollBy(0, r.bottom - limit);
+      else if (r.top < 72) window.scrollBy(0, r.top - 72);
+    };
+    setTimeout(run, 350); // po wysunięciu klawiatury
+  };
+  desc.addEventListener("focus", () => keepAboveBar(desc));
   const contact = h("input", { class: "input", id: "fb-contact", maxlength: "200", autocomplete: "email", "data-testid": "fb-contact", "aria-describedby": "fb-contact-note", placeholder: "e-mail lub telefon (opcjonalnie)" });
+  contact.addEventListener("focus", () => keepAboveBar(contact));
   const err = h("p", { class: "small", role: "alert", style: { color: "var(--error)" } });
   const meta = { app: APP_VERSION, screen: ctx.screen || "—", scenario: ctx.scenarioId || "—" };
   const sendBtn = h("button", { class: "btn btn-filled btn-big btn-block", type: "submit", "data-testid": "fb-send" }, "Wyślij zgłoszenie");
