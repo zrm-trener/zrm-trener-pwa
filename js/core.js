@@ -2,7 +2,7 @@
 import { h, icon, openModal } from "./ui.js";
 import { getState, updateState } from "./storage.js";
 import { HUMOR } from "./humor.js";
-import { APP_NAME, CONTENT_LABEL, DEV_SCENARIOS } from "./config.js";
+import { APP_NAME, CONTENT_LABEL, DEV_SCENARIOS, REVIEW_NOTES_DEFAULT, REVIEW_NOTES_KEY } from "./config.js";
 import { LOGO_SVG } from "./logo.js";
 import { T } from "./legal.js";
 import { SOUND_SHORT, soundAttribution } from "./audio.js";
@@ -53,6 +53,24 @@ export function initDevMode(search = location.search) {
   }
   return devInfo();
 }
+/* ---------- tryb recenzenta (?recenzja=1 / ?recenzja=0) ---------- */
+/** Odczyt ?recenzja=1|0 z adresu; zapamiętane w localStorage (zostaje po zamknięciu przeglądarki, aż do ?recenzja=0). */
+export function initReviewMode(search = location.search) {
+  const v = new URLSearchParams(search || "").get("recenzja");
+  try {
+    if (v === "1") localStorage.setItem(REVIEW_NOTES_KEY, "1");
+    else if (v === "0") localStorage.removeItem(REVIEW_NOTES_KEY);
+  } catch { /* brak localStorage: zostaje wartość domyślna */ }
+  return reviewModeOn();
+}
+/** Czy pokazywać uwagi recenzji (sekcja „Uwagi recenzji do tego kroku” w omówieniu). */
+export function reviewModeOn() {
+  let saved = null;
+  try { saved = localStorage.getItem(REVIEW_NOTES_KEY); } catch { saved = null; }
+  if (saved === "1") return true;
+  return REVIEW_NOTES_DEFAULT;
+}
+
 export function devInfo() {
   const key = ss("zrm-dev");
   if (!key || !DEV_SCENARIOS[key]) return null;

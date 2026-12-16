@@ -1,6 +1,6 @@
 /** Scenariusz: briefing → decyzje z timerem → pauza / koniec czasu → omówienie → karta wiarygodności. */
 import { h, icon, catChip, openModal, snackbar, fmtSec, download } from "../ui.js";
-import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSourceSheet, nDecyzji, vibrationSupported, scenarioLocked, contentLabel, isDevScenario, devInfo } from "../core.js";
+import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSourceSheet, nDecyzji, vibrationSupported, scenarioLocked, contentLabel, isDevScenario, devInfo, reviewModeOn } from "../core.js";
 import { isPlayable, isExtended, hasHiddenMonitor } from "../interactive.js";
 import { countDecisionSteps } from "../scoring.js";
 import { renderStep, interactiveDebrief, studentText, splitQuestion, situationAndQuestion } from "./steps.js";
@@ -89,6 +89,7 @@ const stripPassSentence = (s) => {
 /** Znaczniki recenzji (proposal, openPoints) — tryb testowy. */
 function markChips(x) {
   const out = [];
+  if (!reviewModeOn()) return out; // poza trybem recenzenta (?recenzja=1) chipy recenzji nie trafiają do DOM
   if (x?.proposal) out.push(h("span", { class: "rv rv-prop", "data-mark": "proposal" }, "PROPOZYCJA"));
   for (const op of x?.openPoints || []) out.push(h("span", { class: "rv", "data-mark": "open" }, deId(op)));
   return out;
@@ -528,6 +529,7 @@ function sourceSection(sc) {
 
 /** Uwagi recenzji na poziomie scenariusza (otwarte punkty, propozycje) — rozwijane. */
 function reviewNotes(sc) {
+  if (!reviewModeOn()) return null; // sekcja „Uwagi recenzji: N otwartych punktów” (briefing, karta wiarygodności) tylko w trybie recenzenta
   const ops = sc.openPoints || [], props = sc.proposalItems || [];
   if (!ops.length && !props.length && !sc.estimatedMinutesNote && !sc.categoryNote) return null;
   return h("details", { class: "rv-details", "data-testid": "review-notes" },
@@ -592,7 +594,8 @@ export async function debriefScreen(resultId) {
       o.reviewNote ? h("p", { class: "xs" }, deId(o.reviewNote)) : null,
       o.effect ? h("p", { class: "xs" }, `Skutek tej decyzji (kierunek, informacyjnie): ${Object.entries(o.effect).filter(([k]) => k !== "valuesMissing").map(([k, v]) => `${sc.paramSchema.find((p) => p.id === k)?.label.replace(/\s*\(.*\)/, "") || k} ${TREND[v.trend] || ""}`).join(", ")}${o.effect.valuesMissing ? " — wartości liczbowe do uzupełnienia" : ""}.`) : null) : null;
     const nodeHas = node && (node.proposal || node.openPoints?.length || node.reviewNote || node.timeLimitMissing || node.missingOptions?.length);
-    const notes = sc && (nodeHas || chosen || co) ? h("details", { class: "rv-details", "data-testid": `rv-notes-${i + 1}` },
+    // uwagi recenzji do kroku tylko w trybie recenzenta (?recenzja=1); poza nim sekcja w ogóle nie trafia do DOM
+    const notes = reviewModeOn() && sc && (nodeHas || chosen || co) ? h("details", { class: "rv-details", "data-testid": `rv-notes-${i + 1}` },
       h("summary", {}, "Uwagi recenzji do tego kroku"),
       nodeHas ? h("div", { class: "rv-opt" },
         markChips(node).length ? h("div", { class: "rvrow" }, markChips(node)) : null,

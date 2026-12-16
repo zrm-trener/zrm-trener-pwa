@@ -1,6 +1,6 @@
 /** ZRM Trener — start aplikacji, router (hash), aktualizacje SW, stan sieci. */
 import { h, icon, snackbar } from "./ui.js";
-import { runtime, go, initDevMode } from "./core.js";
+import { runtime, go, initDevMode, initReviewMode } from "./core.js";
 import { getState } from "./storage.js";
 import { applyTheme } from "./theme.js";
 import { initBackend, bindConsent, flush, consumeAuthRedirect, pendingRecovery } from "./backend.js";
@@ -234,6 +234,8 @@ function initSW() {
 cleanReloadParam();
 // tryb deweloperski: ?dev=09 otwiera roboczą kartę 09 (tylko gałąź feature/karta-09-silnik)
 const DEV = initDevMode();
+// tryb recenzenta: ?recenzja=1 pokazuje w omówieniu sekcję „Uwagi recenzji do tego kroku”, ?recenzja=0 ją wyłącza
+initReviewMode();
 if (DEV && !location.hash) history.replaceState(null, "", `${location.pathname}${location.search}#/scenariusz/${DEV.id}`);
 async function boot() {
   await consumeAuthRedirect(); // zanim router zobaczy #access_token=… z listu odzyskiwania

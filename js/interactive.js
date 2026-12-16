@@ -471,7 +471,7 @@ function evalDrugs(node, work, ctx) {
     carryForward,
     paramsLater: later,
     summary: given.length ? `Podane: ${given.map((d) => d.item.label + (d.doseId ? ` (${d.item.doseStep.options.find((o) => o.id === d.doseId)?.label})` : "")).join("; ")}` : "Nie podano żadnego leku",
-    details: { given: given.map((d) => ({ id: d.item.id, label: d.item.label, dose: d.doseId ? d.item.doseStep.options.find((o) => o.id === d.doseId)?.label : null, doseNote: d.item.doseStepPending ? "dawka do ustalenia (P09-10) — bez podkroku" : null, neutral: Boolean(d.item.neutral) })) },
+    details: { given: given.map((d) => ({ id: d.item.id, label: d.item.label, dose: d.doseId ? d.item.doseStep.options.find((o) => o.id === d.doseId)?.label : null, doseNote: d.item.doseStepPending ? "dawka do ustalenia — bez podkroku" : null, neutral: Boolean(d.item.neutral) })) },
   };
 }
 

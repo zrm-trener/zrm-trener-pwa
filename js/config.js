@@ -184,5 +184,9 @@ export const DEV_SCENARIOS = {
   "09": { id: "pochp-01", file: "09-zaostrzenie-pochp-v5.5.json", label: "karta 09 v5.5 — tryb deweloperski nad wersją testową" },
   "10": { id: "kolka-01", file: "10-kolka-nerkowa.json", label: "karta 10 — tryb deweloperski nad wersją testową" },
 };
+// Tryb recenzenta: rozwijana sekcja „Uwagi recenzji do tego kroku” w omówieniu (chipy P09-xx, reviewNote).
+// Domyślnie wyłączona (zwykły użytkownik jej nie widzi). Włącza ją adres ?recenzja=1 (zapamiętany w localStorage), wyłącza ?recenzja=0.
+export const REVIEW_NOTES_DEFAULT = false;
+export const REVIEW_NOTES_KEY = "zrm-trener-recenzja";
 export const DEV_BANNER = "Tryb deweloperski · makieta, niezatwierdzona klinicznie";
 export const PRICE_PLACEHOLDER = "XX,XX zł";
