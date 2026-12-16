@@ -55,6 +55,12 @@ export const CONSENT_TEXT_VERSION = "2026-12-05-v2";
 /** „Co nowego” (O aplikacji) — najnowsza wersja na górze. */
 export const CHANGELOG = [
   {
+    version: "0.8.5",
+    items: [
+      "Wiedza → Leki: lista leków z wykazu dla ratownika medycznego (Dz.U. 2025 poz. 576) z wyszukiwarką i filtrami oraz karta leku (warunek podania, wskazania, przeciwwskazania, gdzie ćwiczysz). Bez dawkowania; treść do weryfikacji.",
+    ],
+  },
+  {
     version: "0.8.4",
     items: [
       "Odpowiedzi do wyboru (decyzje, wywiad, zalecenia, pomiary, przekazanie pacjenta, menu „Jak badasz?”, dawki i quiz) pokazują się w losowej kolejności przy każdym wyświetleniu kroku, więc poprawne nie stoją jedna po drugiej. Ocena nie zależy od miejsca na ekranie.",
