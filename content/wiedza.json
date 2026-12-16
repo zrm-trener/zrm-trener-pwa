@@ -18,33 +18,6 @@
       "icon": "algo"
     },
     {
-      "id": "lek-wykaz",
-      "group": "Leki",
-      "filter": "leki",
-      "title": "Wykaz leków ratownika",
-      "subtitle": "Dz.U. 2025 poz. 576 · zał. 1 pkt 31 · z Lp.",
-      "icon": "pill",
-      "drug": true
-    },
-    {
-      "id": "lek-1",
-      "group": "Leki",
-      "filter": "leki",
-      "title": "[Nazwa międzynarodowa leku]",
-      "subtitle": "Dz.U. 2025 poz. 576 · Lp. [x] · karta-makieta",
-      "icon": "pill",
-      "drug": true
-    },
-    {
-      "id": "lek-konsult",
-      "group": "Leki",
-      "filter": "leki",
-      "title": "Leki wymagające konsultacji",
-      "subtitle": "[lista po recenzji]",
-      "icon": "lock",
-      "drug": true
-    },
-    {
       "id": "druk-alg",
       "group": "Do druku",
       "filter": "druk",

@@ -5,6 +5,7 @@ import { verdict } from "../scoring.js";
 import { getState, updateState, loadResults, loadSession, currentStreak, todayKey, addReview, markActiveToday } from "../storage.js";
 import { FREE_SCENARIOS } from "../config.js";
 import { installEntry } from "./install.js";
+import { lekiPanel, lekCardScreen, loadLeki } from "./wiedza.js";
 
 /* ---------------- Start ---------------- */
 /** Odmiana „dzień / dni” — jedna funkcja dla Startu i Postępów. */
@@ -231,66 +232,46 @@ export function examScreen() {
 }
 
 /* ---------------- Wiedza ---------------- */
+const WIEDZA_SEGMENTS = [["algorytmy", "Algorytmy"], ["leki", "Leki"], ["druk", "Do druku"]];
 export async function wiedzaScreen() {
   const w = await loadJSON("./content/wiedza.json");
-  let filter = sessionStorage.getItem("zrm-wiedza-filter") || "wszystko";
-  let q = "";
-  const listBox = h("div", { class: "stack" });
-  const draw = () => {
-    const items = w.items.filter((i) => (filter === "wszystko" || i.filter === filter) && (!q || i.title.toLowerCase().includes(q) || i.subtitle.toLowerCase().includes(q)));
+  let seg = sessionStorage.getItem("zrm-wiedza-seg");
+  if (!WIEDZA_SEGMENTS.some(([k]) => k === seg)) seg = "leki";
+  const body = h("div", { class: "stack", "data-testid": "wiedza-body" });
+  const staticPanel = (k) => {
+    const items = w.items.filter((i) => i.filter === k);
     const groups = [...new Set(items.map((i) => i.group))];
-    listBox.replaceChildren(
-      ...(items.length ? groups.map((g) => [h("p", { class: "section-title" }, g), h("div", { class: "list" }, items.filter((i) => i.group === g).map((i) => listItem({ href: i.route || `#/wiedza/${i.id}`, lead: icon(i.icon), title: i.title, sub: i.subtitle, testid: `w-${i.id}` })))]).flat()
-        : [h("p", { class: "muted", style: { textAlign: "center", padding: "24px" } }, "Nic nie znaleziono. Spróbuj innego słowa.")]));
+    return h("div", { class: "stack" },
+      ...groups.map((g) => [h("p", { class: "section-title" }, g), h("div", { class: "list" }, items.filter((i) => i.group === g).map((i) => listItem({ href: i.route || "#/wiedza/" + i.id, lead: icon(i.icon), title: i.title, sub: i.subtitle, testid: "w-" + i.id })))]).flat(),
+      h("p", { class: "small muted row", style: { justifyContent: "center" } }, icon("download"), "Wszystko dostępne offline · treści z 2026-12-05"),
+      mockFooter());
   };
-  const chips = ["wszystko", "algorytmy", "leki", "druk"].map((f) =>
-    h("button", { class: "chip", "aria-pressed": String(f === filter), onclick: () => {
-      filter = f;
-      sessionStorage.setItem("zrm-wiedza-filter", f);
-      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.f === filter)));
-      draw();
-    }, "data-f": f }, f[0].toUpperCase() + f.slice(1)));
-  draw();
+  const btns = WIEDZA_SEGMENTS.map(([k, label]) => h("button", { type: "button", "data-seg": k, "data-testid": "seg-" + k, "aria-pressed": String(k === seg), onclick: async () => {
+    seg = k; sessionStorage.setItem("zrm-wiedza-seg", k);
+    btns.forEach((b) => { const on = b.dataset.seg === seg; b.setAttribute("aria-pressed", String(on)); b.querySelector("svg")?.remove(); if (on) b.prepend(icon("check")); });
+    await show();
+  } }, k === seg ? icon("check") : null, label));
+  const show = async () => { body.replaceChildren(seg === "leki" ? await lekiPanel() : staticPanel(seg)); };
+  await show();
   return tabScreen("wiedza", "Wiedza", [
-    h("label", { class: "row", style: { background: "var(--surface-container-high)", borderRadius: "28px", padding: "0 16px", minHeight: "56px" } },
-      icon("search"), h("span", { class: "sr-only" }, "Szukaj"),
-      h("input", { type: "search", placeholder: "Szukaj: lek, algorytm, objaw", style: { border: 0, background: "transparent", flex: 1, minHeight: "48px", outline: "none" }, oninput: (e) => { q = e.target.value.trim().toLowerCase(); draw(); } })),
-    h("div", { class: "chips", role: "group", "aria-label": "Filtry" }, chips),
-    listBox,
-    h("p", { class: "small muted row", style: { justifyContent: "center" } }, icon("download"), "Wszystko dostępne offline · treści z 2026-12-05"),
-    mockFooter(),
+    h("div", { class: "seg", role: "group", "aria-label": "Dział wiedzy" }, btns),
+    body,
   ]);
 }
 
 export async function wiedzaItemScreen(id) {
+  if ((await loadLeki()).byId.has(id)) return lekCardScreen(id);
   const w = await loadJSON("./content/wiedza.json");
   const i = w.items.find((x) => x.id === id);
   if (!i) return go("#/wiedza");
   const printBtn = h("button", { class: "icon-btn", "aria-label": "Drukuj", onclick: () => window.print() }, icon("print"));
-  if (i.drug)
-    return subScreen("wiedza-lek", "", [
-      h("div", { class: "row" }, h("span", { class: "lead cat-torba", style: { width: "56px", height: "56px", borderRadius: "16px" } }, icon("pill")), h("div", {}, h("h2", { class: "h2" }, i.title), h("p", { class: "small muted" }, "nazwa międzynarodowa"))),
-      h("div", { class: "chips" }, h("span", { class: "tag tag-free" }, "Dz.U. 2025 poz. 576 · Lp. [x]"), h("span", { class: "tag tag-mock" }, "zał. 1 pkt 31")),
-      h("dl", { class: "card" },
-        kv("Postać wg wykazu", "[po recenzji]"),
-        kv("Warunek w wykazie", "[samodzielnie / po konsultacji — po recenzji]"),
-        kv("Dawka i droga", "wg ChPL i aktualnej wiedzy — w treningu pokazujemy po recenzji"),
-        kv("W scenariuszach", "[lista po recenzji]")),
-      listItem({ href: "#/karta/als-makieta-01", lead: icon("doc"), title: "Karta wiarygodności", sub: "mapa leków v0.1 · do weryfikacji medycznej" }),
-      h("div", { class: "row" },
-        h("a", { class: "btn btn-filled btn-big grow", href: "#/nauka/torba" }, "Ćwicz w Torbie ZRM"),
-        h("button", { class: "icon-btn", style: { border: "1px solid var(--outline)" }, "aria-label": "Zgłoś wątpliwość", onclick: () => openFeedback({ type: "watpliwosc", screen: `wiedza/${id}` }) }, icon("flag"))),
-      h("p", { class: "small muted" }, "Bez kalkulatora dawek. Materiał edukacyjny, nie do użytku przy pacjencie."),
-      mockFooter(),
-    ], { backTo: "#/wiedza", actions: [printBtn] });
   return subScreen("wiedza-pozycja", i.title, [
     h("p", { class: "small muted" }, i.subtitle),
     h("div", { class: "card" }, h("p", { class: "overline" }, "Opracowanie własne"), h("p", {}, "[Treść opracowania — po recenzji klinicznej]"), h("p", { class: "small muted", style: { marginTop: "8px" } }, "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.")),
-    h("div", { class: "row" }, h("button", { class: "btn btn-outline grow", onclick: () => window.print() }, icon("print"), "Drukuj"), h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "watpliwosc", screen: `wiedza/${id}` }) }, icon("flag"), "Zgłoś wątpliwość")),
+    h("div", { class: "row" }, h("button", { class: "btn btn-outline grow", onclick: () => window.print() }, icon("print"), "Drukuj"), h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "watpliwosc", screen: "wiedza/" + id }) }, icon("flag"), "Zgłoś wątpliwość")),
     mockFooter(),
   ], { backTo: "#/wiedza", actions: [printBtn] });
 }
-function kv(k, v) { return h("div", { class: "kv" }, h("dt", {}, k), h("dd", {}, v)); }
 
 /* ---------------- Postępy ---------------- */
 export function postepyScreen() {

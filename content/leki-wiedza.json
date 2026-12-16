@@ -1,0 +1,967 @@
+{
+ "version": "3.0.0",
+ "date": "2026-12-15",
+ "source": "Dz.U. 2025 poz. 576",
+ "zrodlo_plik": "tresci-medyczne/leki-wiedza-v3.json",
+ "zrodlo_md5": "2de96e1ab7fb353b29134739489467c0",
+ "uwaga": "Kopia pól karty leku z pliku Doktora House. Bez dawek i pól redakcyjnych. Treść do weryfikacji przez Pawła.",
+ "karty": {
+  "10": {
+   "scenariusz_id": "kolka-01",
+   "tytul": "Kolka nerkowa – silny ból brzucha u młodego mężczyzny"
+  },
+  "01": {
+   "scenariusz_id": "nzk-vf-01",
+   "tytul": "NZK w karetce – migotanie komór (VF)"
+  },
+  "02": {
+   "scenariusz_id": "anafilaksja-01",
+   "tytul": "Anafilaksja po użądleniu"
+  },
+  "03": {
+   "scenariusz_id": "hipoglikemia-01",
+   "tytul": "Nieprzytomny pacjent z cukrzycą – hipoglikemia"
+  },
+  "04": {
+   "scenariusz_id": "stemi-dolny-01",
+   "tytul": "Ból w klatce piersiowej – STEMI ściany dolnej"
+  },
+  "05": {
+   "scenariusz_id": "stan-padaczkowy-01",
+   "tytul": "Drgawki trwające ponad 5 minut – stan padaczkowy"
+  },
+  "06": {
+   "scenariusz_id": "pediatria-nzk-vf-01",
+   "tytul": "Pediatria – NZK u dziecka, VF"
+  },
+  "07": {
+   "scenariusz_id": "wstrzas-krwotoczny-01",
+   "tytul": "Uraz – wstrząs krwotoczny po wypadku motocyklowym"
+  },
+  "08": {
+   "scenariusz_id": "opioidy-01",
+   "tytul": "Przedawkowanie opioidów – depresja oddechowa"
+  },
+  "09": {
+   "scenariusz_id": "pochp-01",
+   "tytul": "Zaostrzenie POChP – duszność u starszej pacjentki"
+  }
+ },
+ "drugs": [
+  {
+   "id": "kwas-acetylosalicylowy",
+   "lp": "1",
+   "nazwa_pl": "kwas acetylosalicylowy",
+   "postac": "tabletki",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "04"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Zawał mięśnia sercowego lub jego podejrzenie.",
+   "przeciwwskazania": "Nadwrażliwość na kwas acetylosalicylowy lub inne NLPZ (np. ze skurczem oskrzeli, nieżytem nosa, wstrząsem); czynna choroba wrzodowa oraz zapalenie lub krwawienie z przewodu pokarmowego albo innych narządów (np. w OUN); ciężka niewydolność wątroby, nerek lub serca; zaburzenia krzepnięcia (np. hemofilia, małopłytkowość); jednoczesne leczenie metotreksatem w dużych dawkach; duże dawki w trzecim trymestrze ciąży; dzieci i młodzież z zakażeniem wirusowym (ryzyko zespołu Reye'a).",
+   "source_public": "ChPL kwas acetylosalicylowy, tabletki, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Kwas acetylosalicylowy"
+  },
+  {
+   "id": "adenozyna",
+   "lp": "2",
+   "nazwa_pl": "adenozyna",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Szybkie przywracanie rytmu zatokowego w napadowym częstoskurczu nadkomorowym, także przy dodatkowej drodze przewodzenia (zespół WPW); pomoc w różnicowaniu częstoskurczów z wąskimi i szerokimi zespołami QRS (lek nie przerywa trzepotania ani migotania przedsionków ani częstoskurczu komorowego, ale ułatwia ocenę rytmu przedsionków). Wskazany również u dzieci i młodzieży z napadowym częstoskurczem nadkomorowym.",
+   "przeciwwskazania": "Nadwrażliwość; blok przedsionkowo-komorowy drugiego lub trzeciego stopnia i zespół chorego węzła zatokowego (chyba że pacjent ma wszczepiony stymulator); zespół długiego QT; ciężkie niedociśnienie; niewyrównana niewydolność serca; POChP lub astma ze skurczem oskrzeli.",
+   "source_public": "ChPL adenozyna, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Adenozyna"
+  },
+  {
+   "id": "amiodaron",
+   "lp": "3",
+   "nazwa_pl": "amiodaron",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "01",
+    "06",
+    "09",
+    "10"
+   ],
+   "torba_wyboru": [],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Groźne dla życia zaburzenia rytmu serca, gdy potrzebne jest szybkie działanie albo podanie doustne nie jest możliwe: arytmie w zespole WPW; migotanie i trzepotanie przedsionków oraz napadowe częstoskurcze nadkomorowe, gdy nie można użyć innych leków; komorowe zaburzenia rytmu (częstoskurcz komorowy, migotanie komór), gdy inne leki przeciwarytmiczne zawiodły.",
+   "przeciwwskazania": "Nadwrażliwość na jod lub amiodaron; bradykardia zatokowa, blok zatokowo-przedsionkowy, zespół chorego węzła, blok przedsionkowo-komorowy drugiego lub trzeciego stopnia oraz blok dwu- lub trójwiązkowy (bez stymulatora); jednoczesne leki wywołujące torsade de pointes; choroby tarczycy; ciąża i karmienie piersią; zapaść i ciężkie niedociśnienie; dla podania dożylnego także niedociśnienie, ciężka niewydolność oddechowa, kardiomiopatia zastoinowa lub niewydolność serca; małe dzieci (alkohol benzylowy). Według ChPL przeciwwskazania te nie obowiązują m.in. podczas resuscytacji w migotaniu komór opornym na defibrylację.",
+   "source_public": "ChPL amiodaron, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15); ERC 2025 ALS.",
+   "nazwa_wyswietlana": "Amiodaron"
+  },
+  {
+   "id": "atropina",
+   "lp": "4",
+   "nazwa_pl": "atropina",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "01",
+    "06"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Bradykardia zatokowa i inne zaburzenia rytmu; premedykacja przed znieczuleniem ogólnym; zatrucie związkami fosforoorganicznymi, lekami cholinomimetycznymi i grzybami zawierającymi muskarynę; odwracanie blokady nerwowo-mięśniowej; pomocniczo w kolce wątrobowej lub nerkowej; diagnostyka radiologiczna wymagająca rozkurczu mięśni gładkich.",
+   "przeciwwskazania": "W stanach zagrożenia życia (np. zatrzymanie krążenia) poniższe przeciwwskazania nie obowiązują. Poza nimi: nadwrażliwość; utrudniony odpływ moczu z pęcherza (np. rozrost prostaty); refluksowe zapalenie przełyku; miastenia (poza leczeniem objawów nadmiaru leków cholinomimetycznych); porażenna niedrożność jelit i inne stany niedrożności przewodu pokarmowego; ciężkie wrzodziejące zapalenie jelita grubego; jaskra z wąskim kątem.",
+   "source_public": "ChPL atropina, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Atropina"
+  },
+  {
+   "id": "izosorbidu-monoazotan",
+   "lp": "5",
+   "nazwa_pl": "izosorbidu monoazotan",
+   "postac": "tabletki",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Zapobieganie napadom dławicy piersiowej.",
+   "przeciwwskazania": "Nadwrażliwość na azotany; wstrząs kardiogenny (chyba że ciśnienie napełniania lewej komory jest odpowiednio utrzymane); kardiomiopatia przerostowa z zawężeniem; zaciskające zapalenie osierdzia; tamponada serca; ostra niewydolność krążenia (wstrząs, zapaść); znaczne niedociśnienie; ciężka hipowolemia; jednoczesne inhibitory fosfodiesterazy typu 5 (np. syldenafil) lub riocyguat; ciężka niedokrwistość.",
+   "source_public": "ChPL izosorbidu monoazotan, tabletki o przedłużonym uwalnianiu, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Izosorbidu monoazotan"
+  },
+  {
+   "id": "budezonid",
+   "lp": "6",
+   "nazwa_pl": "budezonid",
+   "postac": "zawiesina do nebulizacji",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "09"
+   ],
+   "torba_wyboru": [
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Astma oskrzelowa wymagająca długotrwałego steroidu wziewnego, gdy inhalatory nie wystarczają; krup (ostre zapalenie krtani, tchawicy i oskrzeli) z istotnym zwężeniem górnych dróg oddechowych; zaostrzenie POChP, gdy nebulizacja budezonidu jest uzasadniona.",
+   "przeciwwskazania": "Nadwrażliwość na budezonid lub składniki produktu.",
+   "source_public": "ChPL budezonid, zawiesina do nebulizacji, Rejestr Produktów Leczniczych (dostęp 2026-12-15); GOLD 2025.",
+   "nazwa_wyswietlana": "Budezonid"
+  },
+  {
+   "id": "kaptopryl",
+   "lp": "7",
+   "nazwa_pl": "kaptopryl",
+   "postac": "tabletki",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Nadciśnienie tętnicze; przewlekła niewydolność serca z upośledzoną czynnością skurczową (razem z innymi lekami); bezobjawowa dysfunkcja lewej komory po zawale u pacjentów w stabilnym stanie; nefropatia cukrzycowa.",
+   "przeciwwskazania": "Nadwrażliwość na kaptopryl lub inny inhibitor konwertazy angiotensyny; obrzęk naczynioruchowy po inhibitorach konwertazy w wywiadzie; wrodzony lub samoistny obrzęk naczynioruchowy; drugi i trzeci trymestr ciąży; karmienie piersią; łączenie z aliskirenem u chorych z cukrzycą lub zaburzoną czynnością nerek.",
+   "source_public": "ChPL kaptopryl, tabletki, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Kaptopryl"
+  },
+  {
+   "id": "klemastyna",
+   "lp": "8",
+   "nazwa_pl": "klemastyna",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "02",
+    "10"
+   ],
+   "torba_wyboru": [
+    "09"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Leczenie wspomagające we wstrząsie anafilaktycznym i obrzęku naczynioruchowym; zapobiegawczo przed zabiegiem, który może uwolnić histaminę.",
+   "przeciwwskazania": "Nadwrażliwość na klemastynę lub leki o podobnej budowie (np. difenhydramina); jednoczesne stosowanie inhibitorów MAO.",
+   "source_public": "ChPL klemastyna, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15); ERC 2025 Special Circumstances.",
+   "nazwa_wyswietlana": "Klemastyna"
+  },
+  {
+   "id": "klonazepam",
+   "lp": "9",
+   "nazwa_pl": "klonazepam",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "09"
+   ],
+   "torba_wyboru": [
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Przerywanie wszystkich postaci stanu padaczkowego.",
+   "przeciwwskazania": "Nadwrażliwość na benzodiazepiny; ostra niewydolność płuc; ciężka niewydolność oddechowa; zespół bezdechu sennego; miastenia; noworodki, zwłaszcza wcześniaki (alkohol benzylowy).",
+   "source_public": "ChPL klonazepam, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Klonazepam"
+  },
+  {
+   "id": "klopidogrel",
+   "lp": "10",
+   "nazwa_pl": "klopidogrel",
+   "postac": "tabletki",
+   "warunek": "po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG",
+   "scenariusze": [
+    "04"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Wtórne zapobieganie powikłaniom zakrzepowym miażdżycy u dorosłych, m.in.: po niedawnym zawale serca lub udarze niedokrwiennym, w chorobie tętnic obwodowych oraz w ostrym zespole wieńcowym bez uniesienia i z uniesieniem odcinka ST – razem z kwasem acetylosalicylowym (przy przezskórnej interwencji wieńcowej lub leczeniu zachowawczym).",
+   "przeciwwskazania": "Nadwrażliwość (także na olej sojowy lub arachidowy, jeśli produkt je zawiera); ciężkie zaburzenia czynności wątroby; czynne krwawienie patologiczne, np. z wrzodu trawiennego lub wewnątrzczaszkowe.",
+   "source_public": "ChPL klopidogrel, tabletki powlekane, Rejestr Produktów Leczniczych (dostęp 2026-12-15); wykaz leków, Dz.U. 2025 poz. 576.",
+   "nazwa_wyswietlana": "Klopidogrel"
+  },
+  {
+   "id": "deksametazon",
+   "lp": "11",
+   "nazwa_pl": "deksametazon",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "09"
+   ],
+   "torba_wyboru": [
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Ostre stany zagrożenia życia wymagające glikokortykosteroidu, m.in. wstrząs różnego pochodzenia, obrzęk mózgu, obrzęk krtani, ostre reakcje alergiczne, ciężki skurcz oskrzeli (stan astmatyczny, zaostrzenia przewlekłych chorób oskrzeli), przełom nadnerczowy; inne choroby wymagające steroidu; zapobieganie nudnościom i wymiotom po chemio- lub radioterapii.",
+   "przeciwwskazania": "W ostrych stanach zagrożenia życia przy krótkim stosowaniu ChPL nie podaje przeciwwskazań. W innych sytuacjach: nadwrażliwość na deksametazon lub inne kortykosteroidy; zakażenia uogólnione bez leczenia przeciwzakaźnego; podanie domięśniowe przy samoistnej plamicy małopłytkowej; przeciwwskazania do wstrzyknięcia dostawowego.",
+   "source_public": "ChPL deksametazon, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Deksametazon"
+  },
+  {
+   "id": "diazepam",
+   "lp": "12",
+   "nazwa_pl": "diazepam",
+   "postac": "tabletki, roztwór do wstrzykiwań, wlewka doodbytnicza",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "09"
+   ],
+   "torba_wyboru": [
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Roztwór do wstrzykiwań i wlewka doodbytnicza: ostre drgawki, w tym stan padaczkowy, drgawki w zatruciach i drgawki gorączkowe; ostry lęk lub pobudzenie, majaczenie alkoholowe (wstrzyknięcia); stany wzmożonego napięcia mięśni i tężec; premedykacja i sedacja; wlewka także rzucawka. Tabletki: stany lękowe i związana z nimi bezsenność, skurcze mięśni (także spastyczność), premedykacja, objawy odstawienia alkoholu.",
+   "przeciwwskazania": "Nadwrażliwość na benzodiazepiny; miastenia; ciężka niewydolność oddechowa lub depresja oddechowa; zespół bezdechu sennego; ciężka niewydolność wątroby. Dla wstrzyknięć i wlewki także fobie i natręctwa; dla wstrzyknięć przewlekłe psychozy oraz noworodki i wcześniaki; dla wlewki leczenie samej depresji.",
+   "source_public": "ChPL diazepam, tabletki / roztwór do wstrzykiwań / mikrowlewka doodbytnicza, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Diazepam"
+  },
+  {
+   "id": "drotaweryna",
+   "lp": "13",
+   "nazwa_pl": "drotaweryna",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "10"
+   ],
+   "torba_wyboru": [
+    "09"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Stany skurczowe mięśni gładkich dróg żółciowych (kamica, zapalenie pęcherzyka żółciowego) i dróg moczowych (kamica nerkowa, odmiedniczkowe zapalenie nerek, zapalenie pęcherza); wspomagająco w skurczach przewodu pokarmowego i w bolesnym miesiączkowaniu.",
+   "przeciwwskazania": "Nadwrażliwość (zwłaszcza na pirosiarczyn sodu); ciężka niewydolność nerek i wątroby; ciężka niewydolność serca (zespół małego rzutu); dzieci.",
+   "source_public": "ChPL drotaweryna, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Drotaweryna"
+  },
+  {
+   "id": "adrenalina",
+   "lp": "14",
+   "nazwa_pl": "adrenalina (epinefryna)",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "01",
+    "02",
+    "06",
+    "09",
+    "10"
+   ],
+   "torba_wyboru": [],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Nagłe zatrzymanie krążenia; wstrząs anafilaktyczny i inne ostre reakcje alergiczne; napad astmy (przerwanie skurczu oskrzeli); ciężka bradykardia; wstrząs kardiogenny (jako lek wazopresyjny).",
+   "przeciwwskazania": "W stanach zagrożenia życia brak bezwzględnych przeciwwskazań. Poza nimi: nadwrażliwość na substancję lub składniki produktu.",
+   "source_public": "ChPL adrenalina, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15); ERC 2025 ALS i Special Circumstances.",
+   "nazwa_wyswietlana": "Adrenalina (epinefryna)"
+  },
+  {
+   "id": "fentanyl",
+   "lp": "15",
+   "nazwa_pl": "fentanyl",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "09"
+   ],
+   "torba_wyboru": [
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Silny ból, np. pourazowy lub w zawale serca; zniesienie bólu podczas zabiegów i w znieczuleniu ogólnym; neuroleptoanalgezja i analgosedacja; u pacjentów z oddechem wspomaganym także jako lek hamujący oddech.",
+   "przeciwwskazania": "Nadwrażliwość na fentanyl lub inne opioidy; depresja oddechowa (poza sytuacjami ze wspomaganym oddechem); obturacyjne choroby płuc; inhibitory MAO stosowane jednocześnie lub w ciągu dwóch tygodni od ich odstawienia; przy podaniu zewnątrzoponowym lub podpajęczynówkowym – przeciwwskazania do tych dróg.",
+   "source_public": "ChPL fentanyl, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Fentanyl"
+  },
+  {
+   "id": "flumazenil",
+   "lp": "16",
+   "nazwa_pl": "flumazenil",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "03",
+    "05",
+    "08"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Całkowite lub częściowe odwrócenie działania uspokajającego benzodiazepin: po znieczuleniu ogólnym i krótkich zabiegach (także u dzieci po pierwszym roku życia) oraz w intensywnej terapii (szczegółowe sytuacje wymienia ChPL).",
+   "przeciwwskazania": "Nadwrażliwość; pacjent dostaje benzodiazepinę dla opanowania stanu zagrażającego życiu (np. ciśnienia śródczaszkowego, stanu padaczkowego); mieszane zatrucie benzodiazepinami i trój- lub czteropierścieniowymi lekami przeciwdepresyjnymi; objawy ciężkiego zatrucia lekami przeciwdepresyjnymi (autonomiczne, neurologiczne, sercowo-naczyniowe).",
+   "source_public": "ChPL flumazenil, roztwór do wstrzykiwań / koncentrat do sporządzania roztworu do infuzji, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Flumazenil"
+  },
+  {
+   "id": "furosemid",
+   "lp": "17",
+   "nazwa_pl": "furosemid",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "02"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Obrzęki w niewydolności serca, marskości wątroby i chorobach nerek, w tym obrzęk płuc, gdy potrzebny jest silny i szybko działający lek moczopędny; przełom nadciśnieniowy z obrzękiem płuc lub niewydolnością nerek (z innymi lekami); hiperkalcemia (razem z izotonicznym roztworem chlorku sodu).",
+   "przeciwwskazania": "Nadwrażliwość na furosemid lub sulfonamidy; bezmocz niereagujący na furosemid; hipowolemia lub odwodnienie; niewydolność nerek po zatruciu substancjami nefro- lub hepatotoksycznymi albo w śpiączce wątrobowej; ciężka hipokaliemia i hiponatremia; stan przedśpiączkowy i śpiączka w encefalopatii wątrobowej; karmienie piersią.",
+   "source_public": "ChPL furosemid, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Furosemid"
+  },
+  {
+   "id": "gliceroli-trinitras",
+   "lp": "18",
+   "nazwa_pl": "gliceroli trinitras (nitrogliceryna)",
+   "postac": "tabletki, aerozol do stosowania podjęzykowego",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "04"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Ostry napad dławicy piersiowej; zapobieganie napadom przed spodziewanym wysiłkiem; wspomagająco w nagłej niewydolności lewokomorowej.",
+   "przeciwwskazania": "Nadwrażliwość na azotany; dławica w kardiomiopatii przerostowej z zawężeniem drogi odpływu; jednoczesne inhibitory fosfodiesterazy typu 5 lub riocyguat; możliwe zwiększone ciśnienie śródczaszkowe (np. krwotok mózgowy, uraz głowy).",
+   "source_public": "ChPL nitrogliceryna, aerozol podjęzykowy, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Gliceroli trinitras (nitrogliceryna)"
+  },
+  {
+   "id": "glukagon",
+   "lp": "19",
+   "nazwa_pl": "glukagon",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "03"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Ciężka hipoglikemia u dzieci i dorosłych z cukrzycą leczonych insuliną; diagnostycznie – zahamowanie ruchów przewodu pokarmowego podczas badań.",
+   "przeciwwskazania": "Nadwrażliwość; guz chromochłonny nadnerczy.",
+   "source_public": "ChPL glukagon, proszek i rozpuszczalnik do sporządzania roztworu do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Glukagon"
+  },
+  {
+   "id": "glukoza-5",
+   "lp": "20",
+   "nazwa_pl": "glukoza, roztwór do wlewu",
+   "postac": "roztwór do wlewu dożylnego",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Pozajelitowe uzupełnianie płynów i węglowodanów; rozcieńczanie i rozpuszczanie innych leków i koncentratów elektrolitów.",
+   "przeciwwskazania": "Hiperglikemia; hipokaliemia; kwasica; przewodnienie; odwodnienie hipotoniczne.",
+   "source_public": "ChPL glukoza 5%, roztwór do infuzji, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Glukoza 5%"
+  },
+  {
+   "id": "glukoza-20",
+   "lp": "21",
+   "nazwa_pl": "glukoza, roztwór stężony",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "03"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Hipoglikemia; niedobór węglowodanów i energii; żywienie pozajelitowe; odwodnienie hiper- i izoosmotyczne; objawowo w stanach ze zwiększonym ciśnieniem śródczaszkowym.",
+   "przeciwwskazania": "Cukrzyca; śpiączka hiperglikemiczna; bezmocz; krwawienie do OUN; nietolerancja glukozy i galaktozy; odwodnienie hipotoniczne; przewodnienie; majaczenie alkoholowe u odwodnionych; stan po ostrym niedokrwieniu mózgu; hipokaliemia; uczulenie na zboża.",
+   "source_public": "ChPL glukoza 20%, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Glukoza 20%"
+  },
+  {
+   "id": "heparyna-sodowa",
+   "lp": "22",
+   "nazwa_pl": "heparyna sodowa",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "04"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Zakrzepica żył głębokich, zatorowość płucna, niestabilna dławica piersiowa, ostre zatory tętnic obwodowych; krążenie pozaustrojowe i hemodializa; koagulopatia ze zużycia (DIC); utrzymywanie drożności cewników i kaniul.",
+   "przeciwwskazania": "Nadwrażliwość (także na alkohol benzylowy). Przy podaniu dożylnym m.in.: niekontrolowane krwawienia, krwotok wewnątrzczaszkowy, zakrzepica naczyń mózgowych, zagrażające poronienie, bakteryjne zapalenie wsierdzia, retinopatie, hemofilia i skazy krwotoczne (poza DIC), obecna lub przebyta małopłytkowość, ciężkie choroby wątroby, plamica, czynna gruźlica, ciężkie nadciśnienie.",
+   "source_public": "ChPL heparyna sodowa, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Heparyna sodowa"
+  },
+  {
+   "id": "hydrokortyzon",
+   "lp": "23",
+   "nazwa_pl": "hydrokortyzon",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "02",
+    "03",
+    "09",
+    "10"
+   ],
+   "torba_wyboru": [],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Ciężkie stany wymagające szybkiego podania glikokortykosteroidu, m.in.: niewydolność kory nadnerczy, wstrząs (pourazowy, kardiogenny, anafilaktyczny i inne), posocznica i wstrząs septyczny, stan astmatyczny, ostre stany alergiczne (obrzęk Quinckego), ciężkie reakcje skórne, ostre choroby autoimmunologiczne, ostra nadwrażliwość na leki; także zapobiegawczo, np. przed ostrą niewydolnością nadnerczy.",
+   "przeciwwskazania": "Nadwrażliwość na hydrokortyzon lub inne kortykosteroidy; grzybice układowe. W ostrych stanach zagrożenia życia przy krótkim stosowaniu brak przeciwwskazań.",
+   "source_public": "ChPL hydrokortyzon, proszek i rozpuszczalnik do sporządzania roztworu do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15); ERC 2025 Special Circumstances.",
+   "nazwa_wyswietlana": "Hydrokortyzon"
+  },
+  {
+   "id": "hydroksyzyna",
+   "lp": "24",
+   "nazwa_pl": "hydroksyzyna",
+   "postac": "tabletki, roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "05"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Tabletki: objawowe leczenie lęku u dorosłych; świąd; premedykacja przed zabiegami.",
+   "przeciwwskazania": "M.in.: nadwrażliwość na hydroksyzynę, cetyryzynę, inne pochodne piperazyny, aminofilinę lub etylenodiaminę; porfiria; wydłużony odstęp QT albo czynniki ryzyka jego wydłużenia (m.in. choroby serca, hipokaliemia, hipomagnezemia, znaczna bradykardia, leki wydłużające QT).",
+   "source_public": "ChPL hydroksyzyna, tabletki powlekane, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Hydroksyzyna"
+  },
+  {
+   "id": "ibuprofen",
+   "lp": "25",
+   "nazwa_pl": "ibuprofen",
+   "postac": "tabletki",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "10"
+   ],
+   "torba_wyboru": [
+    "09"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Ból słaby i umiarkowany (głowy, zębów, mięśni, okolicy lędźwiowo-krzyżowej, kości i stawów); bolesne miesiączkowanie; gorączka.",
+   "przeciwwskazania": "M.in.: nadwrażliwość na ibuprofen; katar, pokrzywka lub astma po kwasie acetylosalicylowym lub innych NLPZ; choroba wrzodowa, perforacja lub krwawienie z przewodu pokarmowego (obecnie lub w wywiadzie); skaza krwotoczna; ciężka niewydolność wątroby, nerek lub serca; trzeci trymestr ciąży.",
+   "source_public": "ChPL ibuprofen, tabletki powlekane, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Ibuprofen"
+  },
+  {
+   "id": "ketoprofen",
+   "lp": "26",
+   "nazwa_pl": "ketoprofen",
+   "postac": "tabletki, roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "10"
+   ],
+   "torba_wyboru": [
+    "09"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Tabletki: objawowo w zapalnych i zwyrodnieniowych chorobach reumatycznych, w bólu umiarkowanym i bolesnym miesiączkowaniu. Roztwór: domięśniowo w tych samych chorobach i w bólu umiarkowanym, dożylnie w bólu pooperacyjnym.",
+   "przeciwwskazania": "M.in.: nadwrażliwość na ketoprofen; reakcje alergiczne (skurcz oskrzeli, astma, nieżyt nosa, pokrzywka) po ketoprofenie, kwasie acetylosalicylowym lub innych NLPZ; trzeci trymestr ciąży; ciężka niewydolność serca; czynna lub nawracająca choroba wrzodowa albo krwawienie z przewodu pokarmowego.",
+   "source_public": "ChPL ketoprofen, tabletki powlekane / roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Ketoprofen"
+  },
+  {
+   "id": "lidokaina",
+   "lp": "27",
+   "nazwa_pl": "lidokaina",
+   "postac": "roztwór do wstrzykiwań, żel",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "01",
+    "10"
+   ],
+   "torba_wyboru": [
+    "09"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Roztwór do wstrzykiwań: znieczulenie regionalne (nasiękowe, blokady, podpajęczynówkowe, zewnątrzoponowe); komorowe zaburzenia rytmu (pobudzenia przedwczesne, częstoskurcz komorowy), zwłaszcza w ostrym zawale lub po przedawkowaniu glikozydów naparstnicy; ból okołooperacyjny i neuropatyczny (lek drugiego rzutu). Żel: znieczulenie powierzchniowe błon śluzowych oraz pokrywanie rurek, sond i cewników.",
+   "przeciwwskazania": "Nadwrażliwość na lidokainę lub inne leki miejscowo znieczulające o budowie amidowej. Przy znieczuleniu podpajęczynówkowym i zewnątrzoponowym ogólne przeciwwskazania do tych metod (m.in. ostre choroby OUN, choroby i urazy kręgosłupa, posocznica, zakażenie w miejscu wkłucia, wstrząs, zaburzenia krzepnięcia).",
+   "source_public": "ChPL lidokaina, roztwór do wstrzykiwań / żel, Rejestr Produktów Leczniczych (dostęp 2026-12-15); ERC 2025 ALS.",
+   "nazwa_wyswietlana": "Lidokaina"
+  },
+  {
+   "id": "magnezu-siarczan",
+   "lp": "28",
+   "nazwa_pl": "magnezu siarczan",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "09"
+   ],
+   "torba_wyboru": [
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Nadciśnienie ciążowe od stanu przedrzucawkowego po rzucawkę (zapobieganie i leczenie); ostry niedobór magnezu (np. zaburzenia wchłaniania, alkoholizm, marskość, ostre zapalenie trzustki, długie podawanie płynów bez magnezu); zapobieganie niedoborowi przy żywieniu pozajelitowym; drgawki z niedoboru magnezu; napadowy częstoskurcz przedsionkowy, gdy inne metody zawiodły; torsade de pointes; łagodne i średnio ciężkie napady astmy.",
+   "przeciwwskazania": "Nadwrażliwość na magnez i jego sole; blok serca lub uszkodzenie mięśnia sercowego; miastenia; niewydolność nerek.",
+   "source_public": "ChPL magnezu siarczan, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Magnezu siarczan"
+  },
+  {
+   "id": "mannitol",
+   "lp": "29",
+   "nazwa_pl": "mannitol",
+   "postac": "roztwór do wlewu dożylnego",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Osmotyczny lek moczopędny: pobudzanie diurezy w skąpomoczowej fazie ostrej niewydolności nerek (zanim się utrwali); obniżanie ciśnienia śródczaszkowego i obrzęku mózgu przy nieuszkodzonej barierze krew-mózg; obniżanie ciśnienia śródgałkowego; przyspieszanie wydalania substancji toksycznych z moczem.",
+   "przeciwwskazania": "Hiperosmolarność osocza; ciężkie odwodnienie; utrwalony bezmocz; ciężka niewydolność serca; ciężki zastój w płucach lub obrzęk płuc; czynne krwawienie śródczaszkowe (poza kraniotomią); uszkodzona bariera krew-mózg; nadwrażliwość; brak odpowiedzi na dawkę próbną; narastające uszkodzenie nerek w trakcie leczenia.",
+   "source_public": "ChPL mannitol, roztwór do infuzji, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Mannitol"
+  },
+  {
+   "id": "metamizol-sodowy",
+   "lp": "30",
+   "nazwa_pl": "metamizol sodowy",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "10"
+   ],
+   "torba_wyboru": [
+    "09"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Silny ból różnego pochodzenia; gorączka, gdy inne metody zawiodły. Postać do wstrzykiwań tylko wtedy, gdy podanie doustne nie jest wskazane.",
+   "przeciwwskazania": "M.in.: agranulocytoza po metamizolu lub innych pirazolonach w wywiadzie; zaburzenia czynności szpiku lub choroby układu krwiotwórczego; nadwrażliwość na pochodne pirazolonu i pirazolidyny; astma analgetyczna lub nietolerancja leków przeciwbólowych (pokrzywka, obrzęk naczynioruchowy, skurcz oskrzeli).",
+   "source_public": "ChPL metamizol, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Metamizol sodowy"
+  },
+  {
+   "id": "metoklopramid",
+   "lp": "31",
+   "nazwa_pl": "metoklopramid",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Dorośli: zapobieganie nudnościom i wymiotom pooperacyjnym; objawowe leczenie nudności i wymiotów, także w ostrym napadzie migreny; zapobieganie nudnościom i wymiotom po radioterapii. U dzieci i młodzieży wskazania są węższe.",
+   "przeciwwskazania": "M.in.: nadwrażliwość; krwawienie, niedrożność lub perforacja przewodu pokarmowego; guz chromochłonny; późne dyskinezy po neuroleptykach lub metoklopramidzie w wywiadzie; padaczka; choroba Parkinsona; jednoczesne stosowanie lewodopy lub agonistów dopaminy.",
+   "source_public": "ChPL metoklopramid, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Metoklopramid"
+  },
+  {
+   "id": "metoprolol",
+   "lp": "32",
+   "nazwa_pl": "metoprolol",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "04"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Częstoskurcze, zwłaszcza nadkomorowe; wczesne podanie dożylne w ostrym zawale serca (mniejszy obszar zawału, mniejsze ryzyko migotania komór i śmiertelność).",
+   "przeciwwskazania": "M.in.: nadwrażliwość na metoprolol lub inne beta-adrenolityki; wstrząs kardiogenny; zespół chorego węzła (bez stymulatora); blok przedsionkowo-komorowy drugiego lub trzeciego stopnia; niewyrównana niewydolność serca; istotna bradykardia zatokowa; ciężkie choroby tętnic obwodowych; kwasica metaboliczna; nieleczony guz chromochłonny; podejrzenie świeżego zawału z wolną czynnością serca lub innymi niekorzystnymi parametrami wymienionymi w ChPL.",
+   "source_public": "ChPL metoprolol, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Metoprolol"
+  },
+  {
+   "id": "midazolam",
+   "lp": "33",
+   "nazwa_pl": "midazolam",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "05",
+    "08",
+    "09"
+   ],
+   "torba_wyboru": [
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Dorośli: sedacja płytka przy zabiegach diagnostycznych i leczniczych; premedykacja, wprowadzenie i składnik znieczulenia ogólnego; sedacja w intensywnej terapii.",
+   "przeciwwskazania": "Nadwrażliwość na midazolam lub benzodiazepiny; sedacja płytka u chorych z ciężką niewydolnością oddechową lub ostrą depresją oddechową.",
+   "source_public": "ChPL midazolam, roztwór do wstrzykiwań / do infuzji, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Midazolam"
+  },
+  {
+   "id": "morfiny-siarczan",
+   "lp": "34",
+   "nazwa_pl": "morfiny siarczan",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "09",
+    "10"
+   ],
+   "torba_wyboru": [],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Ból ostry i przewlekły o nasileniu umiarkowanym do silnego, niereagujący na leki nieopioidowe (m.in. pooperacyjny i nowotworowy), z wyjątkiem bólu z kurczu mięśni gładkich, np. dróg żółciowych.",
+   "przeciwwskazania": "Nadwrażliwość; upośledzenie oddychania lub obturacja górnych dróg oddechowych; kolka wątrobowa; ostre zatrucie alkoholem; inhibitory MAO (także do dwóch tygodni po odstawieniu); stany z drgawkami; urazy głowy i podwyższone ciśnienie śródczaszkowe; ostry brzuch; guz chromochłonny; śpiączka.",
+   "source_public": "ChPL morfiny siarczan, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Morfiny siarczan"
+  },
+  {
+   "id": "nalokson",
+   "lp": "35",
+   "nazwa_pl": "nalokson",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "03",
+    "08"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Zatrucie opioidami i jego różnicowanie; odwracanie działania opioidów po znieczuleniu; depresja oddechowa u noworodka po opioidach podanych rodzącej.",
+   "przeciwwskazania": "Nadwrażliwość na nalokson lub składniki produktu.",
+   "source_public": "ChPL nalokson, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Nalokson"
+  },
+  {
+   "id": "sodu-chlorek",
+   "lp": "36",
+   "nazwa_pl": "sodu chlorek, roztwór izotoniczny",
+   "postac": "roztwór do wlewu dożylnego",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "09",
+    "10"
+   ],
+   "torba_wyboru": [],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Pozajelitowe uzupełnianie płynów i elektrolitów (sód, chlorki); rozcieńczanie i rozpuszczanie leków; duże opakowania także do płukania i kontroli aparatury do dializ.",
+   "przeciwwskazania": "Nadwrażliwość na lek rozpuszczany w roztworze; przewodnienie. ChPL wymienia też sytuacje, w których podanie może być niewskazane: hipernatremia, hipokaliemia, hiperchloremia, kwasica, stany wymagające ograniczenia sodu (np. niewydolność serca, obrzęki, obrzęk płuc, nadciśnienie, rzucawka, ciężka niewydolność nerek).",
+   "source_public": "ChPL sodu chlorek 0,9%, roztwór do infuzji, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Sodu chlorek 0,9%"
+  },
+  {
+   "id": "sodu-wodoroweglan",
+   "lp": "37",
+   "nazwa_pl": "sodu wodorowęglan",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Kwasica metaboliczna (m.in. w chorobach nerek, niewydolności krążenia, wstrząsie, odwodnieniu, chorobie alkoholowej, po niektórych lekach); kwasica mleczanowa; szybka alkalizacja moczu, np. w zatruciu salicylanami lub barbituranami.",
+   "przeciwwskazania": "Nadwrażliwość; zasadowica metaboliczna lub oddechowa; hipowentylacja; hipernatremia i stany wymagające ograniczenia sodu (np. niewydolność krążenia, obrzęki, nadciśnienie, rzucawka, niewydolność nerek); hipokalcemia; duża utrata chlorków (np. wymioty); ryzyko zasadowicy po lekach moczopędnych.",
+   "source_public": "ChPL sodu wodorowęglan 8,4%, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Sodu wodorowęglan 8,4%"
+  },
+  {
+   "id": "noradrenalina",
+   "lp": "37a",
+   "nazwa_pl": "noradrenalina",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "U młodzieży i dorosłych groźne niedociśnienie tętnicze – przywracanie prawidłowego ciśnienia; u dzieci wstrząs septyczny hiperdynamiczny i, jako lek drugiego rzutu, wstrząs oporny na płyny przy niskim oporze naczyniowym.",
+   "przeciwwskazania": "W stanach zagrożenia życia brak bezwzględnych przeciwwskazań. Poza nimi: nadwrażliwość; niedociśnienie po zawale serca; dławica Prinzmetala; choroby zakrzepowe (zwłaszcza naczyń wieńcowych, krezkowych i obwodowych); niektóre anestetyki wziewne i inne leki uwrażliwiające serce; znaczna hipoksja lub hiperkapnia.",
+   "source_public": "ChPL noradrenalina, koncentrat do sporządzania roztworu do infuzji, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Noradrenalina"
+  },
+  {
+   "id": "papaweryna",
+   "lp": "38",
+   "nazwa_pl": "papaweryna",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Stany skurczowe mięśni gładkich: kolka żółciowa i jelitowa, skurcz dróg żółciowych; kolka nerkowa, bolesne parcie na mocz.",
+   "przeciwwskazania": "Nadwrażliwość; zaburzenia przewodzenia w mięśniu sercowym.",
+   "source_public": "ChPL papaweryna, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Papaweryna"
+  },
+  {
+   "id": "paracetamol",
+   "lp": "39",
+   "nazwa_pl": "paracetamol",
+   "postac": "czopki, tabletki, roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "10"
+   ],
+   "torba_wyboru": [
+    "09"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Czopki i tabletki: ból różnego pochodzenia i gorączka. Roztwór do infuzji: krótkotrwałe leczenie bólu umiarkowanego (zwłaszcza pooperacyjnego) i gorączki, gdy podanie dożylne jest klinicznie uzasadnione albo inna droga jest niemożliwa.",
+   "przeciwwskazania": "Nadwrażliwość na paracetamol; ciężka niewydolność wątroby. Dla tabletek także ciężka niewydolność nerek, wrodzony niedobór dehydrogenazy glukozo-6-fosforanowej lub reduktazy methemoglobinowej i dzieci poniżej wieku podanego w ChPL; dla czopków także wirusowe zapalenie wątroby, choroba alkoholowa, ciężka niewydolność nerek, krwawienie z odbytu.",
+   "source_public": "ChPL paracetamol, czopki doodbytnicze / tabletki powlekane / roztwór do infuzji, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Paracetamol"
+  },
+  {
+   "id": "plyn-wieloelektrolitowy-izotoniczny",
+   "lp": "40",
+   "nazwa_pl": "płyn wieloelektrolitowy izotoniczny",
+   "postac": "roztwór do wlewu dożylnego",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Pozajelitowe wyrównanie zaburzeń wodno-elektrolitowych przy utracie płynów (np. wymioty, biegunka, przetoki) lub zbyt małym przyjmowaniu płynów doustnie; nawadnianie w okresie okołooperacyjnym.",
+   "przeciwwskazania": "Nadwrażliwość; ostra niewydolność nerek; hiperwolemia; hipernatremia; hiperkaliemia; hiperkalcemia; hipermagnezemia; obrzęk płuc.",
+   "source_public": "ChPL płyn wieloelektrolitowy, roztwór do infuzji, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Płyn wieloelektrolitowy izotoniczny"
+  },
+  {
+   "id": "plyny-koloidowe",
+   "lp": "41",
+   "nazwa_pl": "płyny koloidowe (skrobia hydroksyetylowana, żelatyna modyfikowana)",
+   "postac": "roztwór do wlewu dożylnego",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "07"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Skrobia hydroksyetylowana: hipowolemia po nagłej utracie krwi, gdy same krystaloidy nie wystarczają. Żelatyna modyfikowana: hipowolemia względna lub bezwzględna i wstrząs; zapobieganie niedociśnieniu (np. przy znieczuleniu przewodowym lub dużej utracie krwi w czasie zabiegu).",
+   "przeciwwskazania": "Skrobia hydroksyetylowana, m.in.: nadwrażliwość, posocznica, oparzenia, zaburzenia czynności nerek lub leczenie nerkozastępcze, krwotok wewnątrzczaszkowy, pacjenci w stanie krytycznym, przewodnienie, obrzęk płuc, odwodnienie, ciężka hipernatremia lub hiperchloremia, ciężkie choroby wątroby, zastoinowa niewydolność serca, ciężkie zaburzenia krzepnięcia, stan po przeszczepie narządu. Żelatyna modyfikowana: nadwrażliwość na żelatynę, uczulenie na alfa-gal lub czerwone mięso, hiperwolemia, przewodnienie, ostra zastoinowa niewydolność serca.",
+   "source_public": "ChPL skrobia hydroksyetylowana i ChPL żelatyna modyfikowana, roztwory do infuzji, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Płyny koloidowe (skrobia hydroksyetylowana, żelatyna modyfikowana)"
+  },
+  {
+   "id": "prasugrel",
+   "lp": "41a",
+   "nazwa_pl": "prasugrel",
+   "postac": "tabletki",
+   "warunek": "po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Razem z kwasem acetylosalicylowym zapobieganie zdarzeniom sercowo-naczyniowym u dorosłych z ostrym zespołem wieńcowym (niestabilna dławica, zawał bez uniesienia i z uniesieniem odcinka ST) leczonych przezskórną interwencją wieńcową.",
+   "przeciwwskazania": "Nadwrażliwość; czynne krwawienie; przebyty udar mózgu lub przemijający napad niedokrwienny; ciężka niewydolność wątroby.",
+   "source_public": "ChPL prasugrel, tabletki powlekane, Rejestr Produktów Leczniczych (dostęp 2026-12-15); wykaz leków, Dz.U. 2025 poz. 576.",
+   "nazwa_wyswietlana": "Prasugrel"
+  },
+  {
+   "id": "salbutamol",
+   "lp": "42",
+   "nazwa_pl": "salbutamol",
+   "postac": "roztwór do wstrzykiwań, roztwór do nebulizacji",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "02",
+    "09"
+   ],
+   "torba_wyboru": [
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Roztwór do nebulizacji: przewlekły skurcz oskrzeli niereagujący na zwykłe leczenie oraz ciężki ostry napad astmy. Roztwór do wstrzykiwań: ciężkie stany skurczowe dróg oddechowych.",
+   "przeciwwskazania": "Nadwrażliwość na salbutamol; nie stosować do hamowania niepowikłanego porodu przedwczesnego ani w poronieniu zagrażającym. Dla postaci do wstrzykiwań ChPL wymienia dodatkowe przeciwwskazania położnicze (m.in. wczesna ciąża, choroba niedokrwienna serca u pacjentki przy leczeniu tokolitycznym).",
+   "source_public": "ChPL salbutamol, roztwór do wstrzykiwań / roztwór do nebulizacji, Rejestr Produktów Leczniczych (dostęp 2026-12-15); GOLD 2025.",
+   "nazwa_wyswietlana": "Salbutamol"
+  },
+  {
+   "id": "roztwor-ringera-zbilansowany-roztwor-elektrolitowy",
+   "lp": "43",
+   "nazwa_pl": "roztwór Ringera / zbilansowany roztwór elektrolitowy",
+   "postac": "roztwór do wlewu dożylnego",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Uzupełnianie utraty płynu pozakomórkowego; przywracanie równowagi sodu, potasu, wapnia i chlorków w odwodnieniu izotonicznym.",
+   "przeciwwskazania": "Przewodnienie lub hiperwolemia; odwodnienie hipertoniczne; hiperkaliemia, hipernatremia, hiperkalcemia, hiperchloremia; ciężka niewydolność nerek ze skąpomoczem lub bezmoczem; niewyrównana niewydolność serca; ciężkie nadciśnienie; uogólnione obrzęki i marskość z wodobrzuszem; jednoczesne glikozydy naparstnicy.",
+   "source_public": "ChPL roztwór Ringera, roztwór do infuzji dożylnych, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Roztwór Ringera / zbilansowany roztwór elektrolitowy"
+  },
+  {
+   "id": "tietylperazyna",
+   "lp": "44",
+   "nazwa_pl": "tietylperazyna",
+   "postac": "czopki, roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Nudności i wymioty po chemioterapii, radioterapii, lekach toksycznych i zabiegach chirurgicznych.",
+   "przeciwwskazania": "Nadwrażliwość; ciężka depresja OUN lub zaburzenia świadomości; istotne niedociśnienie; dzieci poniżej wieku podanego w ChPL (objawy pozapiramidowe) oraz dzieci i młodzież z objawami zespołu Reye'a; ciąża; karmienie piersią.",
+   "source_public": "ChPL tietylperazyna, roztwór do wstrzykiwań / czopki, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Tietylperazyna"
+  },
+  {
+   "id": "tikagrelor",
+   "lp": "45",
+   "nazwa_pl": "tikagrelor",
+   "postac": "tabletki",
+   "warunek": "po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG",
+   "scenariusze": [
+    "04"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Razem z kwasem acetylosalicylowym zapobieganie zdarzeniom sercowo-naczyniowym u dorosłych z ostrym zespołem wieńcowym lub po zawale serca z wysokim ryzykiem kolejnych zdarzeń.",
+   "przeciwwskazania": "Nadwrażliwość; czynne krwawienie; krwotok śródczaszkowy w wywiadzie; ciężkie zaburzenia czynności wątroby; jednoczesne silne inhibitory CYP3A4 (np. ketokonazol, klarytromycyna, rytonawir).",
+   "source_public": "ChPL tikagrelor, tabletki powlekane, Rejestr Produktów Leczniczych (dostęp 2026-12-15); wykaz leków, Dz.U. 2025 poz. 576.",
+   "nazwa_wyswietlana": "Tikagrelor"
+  },
+  {
+   "id": "tlen-medyczny",
+   "lp": "46",
+   "nazwa_pl": "tlen medyczny",
+   "postac": "gaz",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "02",
+    "04",
+    "05",
+    "08",
+    "09",
+    "10"
+   ],
+   "torba_wyboru": [],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Wszystkie postacie niedotlenienia.",
+   "przeciwwskazania": "Tlenoterapia w ciśnieniu normalnym: brak przeciwwskazań. Tlenoterapia hiperbaryczna: nieleczona odma opłucnowa.",
+   "source_public": "ChPL tlen medyczny, gaz medyczny, Rejestr Produktów Leczniczych (dostęp 2026-12-15); BTS 2017 oraz GOLD 2025.",
+   "nazwa_wyswietlana": "Tlen medyczny"
+  },
+  {
+   "id": "kwas-traneksamowy",
+   "lp": "46a",
+   "nazwa_pl": "kwas traneksamowy",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [
+    "07"
+   ],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Zapobieganie krwawieniom i leczenie krwawień wywołanych uogólnioną lub miejscową fibrynolizą u dorosłych i dzieci po pierwszym roku życia, m.in. krwotoki z macicy, krwawienia z przewodu pokarmowego i dróg moczowych oraz zabiegi chirurgiczne.",
+   "przeciwwskazania": "Nadwrażliwość; ostra zakrzepica żylna lub tętnicza; fibrynoliza wtórna do koagulopatii ze zużycia (z wyjątkami opisanymi w ChPL); ciężka niewydolność nerek; drgawki w wywiadzie; podanie dokanałowe, zewnątrzoponowe, dokomorowe i domózgowe.",
+   "source_public": "ChPL kwas traneksamowy, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15); wytyczne europejskie 2023.",
+   "nazwa_wyswietlana": "Kwas traneksamowy"
+  },
+  {
+   "id": "urapidyl",
+   "lp": "47",
+   "nazwa_pl": "urapidyl",
+   "postac": "roztwór do wstrzykiwań",
+   "warunek": "samodzielnie",
+   "scenariusze": [],
+   "torba_wyboru": [
+    "09",
+    "10"
+   ],
+   "status": "do-weryfikacji-pawel",
+   "wskazania": "Stany nagłe w nadciśnieniu tętniczym (przełom nadciśnieniowy, ciężkie i oporne nadciśnienie); kontrolowane obniżanie ciśnienia, które wzrosło w trakcie lub po operacji.",
+   "przeciwwskazania": "Nadwrażliwość; zwężenie cieśni aorty; przetoka tętniczo-żylna (z wyjątkiem nieczynnej hemodynamicznie przetoki dializacyjnej).",
+   "source_public": "ChPL urapidyl, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (dostęp 2026-12-15).",
+   "nazwa_wyswietlana": "Urapidyl"
+  }
+ ]
+}
