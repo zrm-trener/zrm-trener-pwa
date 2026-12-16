@@ -67,8 +67,8 @@ window.addEventListener("popstate", () => { poppedFrom = runtime.currentScreen =
 async function render() {
   const token = ++renderToken;
   let raw = location.hash.replace(/^#/, "") || "/start";
-  // B1 (test iOS 16.12): Wstecz przeglądarki z omówienia prowadzi do listy scenariuszy (albo do Testów w trybie dziennym), nigdy do gry
-  if (poppedFrom && poppedFrom.startsWith("/omowienie/") && !raw.startsWith("/omowienie/")) {
+  // B1 (test iOS 16.12): Wstecz przeglądarki z omówienia prowadzi do listy scenariuszy (albo do Testów w trybie dziennym), nigdy do gry ani do briefingu (przekierowanie tylko przy powrocie na #/gra/ lub #/scenariusz/)
+  if (poppedFrom && poppedFrom.startsWith("/omowienie/") && (raw.startsWith("/gra/") || raw.startsWith("/scenariusz/"))) {
     const target = poppedFrom.includes("dzienna=1") || runtime.lastResult?.daily ? "#/testy" : "#/scenariusze";
     poppedFrom = null;
     history.replaceState(history.state, "", location.pathname + location.search + target);
