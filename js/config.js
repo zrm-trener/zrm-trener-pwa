@@ -181,7 +181,7 @@ export const passRule = PASS_RULE;
  * Karta 09 jest robocza (przed recenzją ratownika) — nie może trafić na listę scenariuszy.
  */
 export const DEV_SCENARIOS = {
-  "09": { id: "pochp-01", file: "09-zaostrzenie-pochp-v5.2.json", label: "karta 09 v5.2 — tryb deweloperski nad wersją testową" },
+  "09": { id: "pochp-01", file: "09-zaostrzenie-pochp-v5.3.json", label: "karta 09 v5.3 — tryb deweloperski nad wersją testową" },
   "10": { id: "kolka-01", file: "10-kolka-nerkowa.json", label: "karta 10 — tryb deweloperski nad wersją testową" },
 };
 export const DEV_BANNER = "Tryb deweloperski · makieta, niezatwierdzona klinicznie";
