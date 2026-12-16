@@ -1,6 +1,6 @@
 {
   "id": "kolka-01",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "title": "Kolka nerkowa – silny ból brzucha u młodego mężczyzny",
   "status": "testowy",
   "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
@@ -22,8 +22,8 @@
     "text": "Mężczyzna zgłasza silny ból brzucha, narastający od około godziny."
   },
   "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
-  "cardFile": "10-kolka-nerkowa-v2.md",
-  "cardVersion": "0.2 (v2)",
+  "cardFile": "10-kolka-nerkowa-v2.2.md",
+  "cardVersion": "0.2.2 (v2.2)",
   "categoryProposal": true,
   "categoryNote": "Kategoria 'als' – propozycja (gałąź anafilaksji może prowadzić do ścieżki ALS); `free: false` – propozycja; do decyzji Michała (P10-28).",
   "openPoints": [
@@ -303,7 +303,7 @@
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: pytania o początek i charakter bólu, promieniowanie, natężenie (0–10), wcześniejsze epizody i choroby, leki, uczulenia oraz oddawanie moczu i gorączkę.",
         "source": "EAU Guidelines on Urolithiasis (2026), rozdz. 3.3.1 i 3.3.1.a (pilne obrazowanie przy gorączce, jedynej nerce lub wątpliwym rozpoznaniu), s. 12–13; decyzja recenzenta (Paweł Janowicz, 2026-12-06)",
-        "consequence": "Wywiad jest niepełny; nie wiesz o uczuleniu na metamizol. Ból narasta. [liczby: PROPOZYCJA, P10-2]",
+        "consequence": "Wywiad jest niepełny; nie wiesz o uczuleniu na metamizol. Ból narasta.",
         "paramsAfter": {
           "spo2": {
             "value": "98",
@@ -457,7 +457,7 @@
           "openPoints": [
             "P10-6"
           ],
-          "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (bez stałych leków); „nic dziś” – PROPOZYCJA (P10-6)"
+          "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (bez stałych leków); „nic dziś” – PROPOZYCJA"
         },
         {
           "id": "w-uczulenia",
@@ -504,7 +504,7 @@
           "openPoints": [
             "P10-6"
           ],
-          "source": "PROPOZYCJA (P10-6)"
+          "source": "PROPOZYCJA"
         },
         {
           "id": "w-masa",
@@ -519,7 +519,7 @@
             "P10-6",
             "P10-30"
           ],
-          "source": "PROPOZYCJA (P10-30); masa ciała istotna dla dawki paracetamolu (ChPL: 1 g powyżej 50 kg)"
+          "source": "PROPOZYCJA; masa ciała istotna dla dawki paracetamolu (ChPL: 1 g powyżej 50 kg)"
         },
         {
           "id": "w-uraz",
@@ -533,7 +533,7 @@
           "openPoints": [
             "P10-6"
           ],
-          "source": "PROPOZYCJA (P10-6)"
+          "source": "PROPOZYCJA"
         },
         {
           "id": "w-dystr-sport",
@@ -547,7 +547,7 @@
           "openPoints": [
             "P10-6"
           ],
-          "source": "PROPOZYCJA (P10-6)"
+          "source": "PROPOZYCJA"
         },
         {
           "id": "w-dystr-szczep",
@@ -561,7 +561,7 @@
           "openPoints": [
             "P10-6"
           ],
-          "source": "PROPOZYCJA (P10-6)"
+          "source": "PROPOZYCJA"
         },
         {
           "id": "w-dystr-praca",
@@ -575,7 +575,7 @@
           "openPoints": [
             "P10-6"
           ],
-          "source": "PROPOZYCJA (P10-6)"
+          "source": "PROPOZYCJA"
         }
       ],
       "requiredItemIds": [
@@ -632,7 +632,7 @@
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: pulsoksymetr, ocena oddechu, ciśnienie, pytanie o natężenie bólu i temperatura.",
         "source": "EAU Guidelines on Urolithiasis (2026), rozdz. 3.3.1 i 3.3.1.a (pilne obrazowanie przy gorączce, jedynej nerce lub wątpliwym rozpoznaniu), s. 12–13; Macaluso C.R., McNamara R.M., Evaluation and management of acute abdominal pain in the emergency department (artykuł poglądowy, nie wytyczne), Int J Gen Med 2012;5:789–797, doi 10.2147/IJGM.S25936 (CC BY-NC 3.0; PMC3468117; sekcja o badaniu przedmiotowym: tkliwość i obrona, objaw Rovsinga, Murphy'ego, objaw z mięśnia biodrowo-lędźwiowego, różnicowanie z tętniakiem aorty)",
-        "consequence": "Zmarnowany czas: ból narasta do 10/10, tętno i ciśnienie rosną. [liczby: PROPOZYCJA, P10-2]",
+        "consequence": "Zmarnowany czas: ból narasta do 10/10, tętno i ciśnienie rosną.",
         "paramsAfter": {
           "spo2": {
             "value": "98",
@@ -826,7 +826,7 @@
           "required": false,
           "group": "dodatkowe",
           "delayProposal": true,
-          "result": "Rytm zatokowy, miarowy, ok. 108/min; bez uniesień ST. [wynik: PROPOZYCJA, P10-2]"
+          "result": "Rytm zatokowy, miarowy, ok. 108/min; bez uniesień ST."
         },
         {
           "id": "a-glikemia",
@@ -836,7 +836,7 @@
           "required": false,
           "group": "dodatkowe",
           "delayProposal": true,
-          "result": "Glikemia 112 mg/dl. [wynik: PROPOZYCJA, P10-2]"
+          "result": "Glikemia 112 mg/dl."
         },
         {
           "id": "a-skora",
@@ -846,7 +846,7 @@
           "required": false,
           "group": "dodatkowe",
           "delayProposal": true,
-          "result": "Skóra blada, spocona; bez wysypki i obrzęków. [wynik: PROPOZYCJA, P10-2]"
+          "result": "Skóra blada, spocona; bez wysypki i obrzęków."
         }
       ],
       "finish": {
@@ -982,8 +982,8 @@
         "critical": false,
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: palpacja 9 okolic, objaw Goldflama po obu stronach, objawy otrzewnowe (Blumberg, obrona, Rovsing) i pęcherzykowe (Chełmoński, Murphy).",
-        "source": "Blumberg, Rovsing, obrona mięśniowa, Murphy, objaw z mięśnia biodrowo-lędźwiowego: Macaluso C.R., McNamara R.M., Evaluation and management of acute abdominal pain in the emergency department (artykuł poglądowy, nie wytyczne), Int J Gen Med 2012;5:789–797, doi 10.2147/IJGM.S25936 (CC BY-NC 3.0; PMC3468117; sekcja o badaniu przedmiotowym: tkliwość i obrona, objaw Rovsinga, Murphy'ego, objaw z mięśnia biodrowo-lędźwiowego, różnicowanie z tętniakiem aorty); Blumberg, Chełmoński, Rovsing, Jaworski, Goldflam (opisy polskich objawów odnazwiskowych): EgzaminLEK.pl, blog „Odnazwiskowe objawy z jamy brzusznej” (opisy objawów Blumberga, Chełmońskiego, Rovsinga, Jaworskiego, Goldflama; źródło dydaktyczne, nie podręcznik – P10-1); wyniki objawów (wszystkie ujemne, dodatni tylko objaw Goldflama po prawej; brzuch miękki, tkliwość po prawej): decyzja recenzenta (Paweł Janowicz, 2026-12-06, 03:00–03:02)",
-        "consequence": "Bez badania brzucha nie wykluczasz ostrego brzucha; ból narasta. [liczby: PROPOZYCJA, P10-2]",
+        "source": "Blumberg, Rovsing, obrona mięśniowa, Murphy, objaw z mięśnia biodrowo-lędźwiowego: Macaluso C.R., McNamara R.M., Evaluation and management of acute abdominal pain in the emergency department (artykuł poglądowy, nie wytyczne), Int J Gen Med 2012;5:789–797, doi 10.2147/IJGM.S25936 (CC BY-NC 3.0; PMC3468117; sekcja o badaniu przedmiotowym: tkliwość i obrona, objaw Rovsinga, Murphy'ego, objaw z mięśnia biodrowo-lędźwiowego, różnicowanie z tętniakiem aorty); Blumberg, Chełmoński, Rovsing, Jaworski, Goldflam (opisy polskich objawów odnazwiskowych): EgzaminLEK.pl, blog „Odnazwiskowe objawy z jamy brzusznej” (opisy objawów Blumberga, Chełmońskiego, Rovsinga, Jaworskiego, Goldflama; źródło dydaktyczne, nie podręcznik); wyniki objawów (wszystkie ujemne, dodatni tylko objaw Goldflama po prawej; brzuch miękki, tkliwość po prawej): decyzja recenzenta (Paweł Janowicz, 2026-12-06, 03:00–03:02)",
+        "consequence": "Bez badania brzucha nie wykluczasz ostrego brzucha; ból narasta.",
         "paramsAfter": {
           "spo2": {
             "value": "98",
@@ -1419,8 +1419,8 @@
           "trend": "none"
         }
       },
-      "explanation": "Badanie brzucha ma odróżnić kolkę nerkową od ostrego brzucha. Miękki brzuch bez obrony i z ujemnymi objawami otrzewnowymi przemawia przeciw zapaleniu otrzewnej; ujemne objawy Murphy'ego i Chełmońskiego – przeciw zapaleniu pęcherzyka żółciowego; ujemny objaw Rovsinga i objaw z mięśnia biodrowo-lędźwiowego – przeciw zapaleniu wyrostka. Dodatni objaw Goldflama po prawej, ból falujący z promieniowaniem do pachwiny, niepokój ruchowy i krwiomocz pasują do kolki nerkowej po prawej. U starszych pacjentów z podobnym bólem trzeba też pomyśleć o tętniaku aorty brzusznej (dlatego pacjent ma ok. 35 lat – propozycja, P10-3).",
-      "source": "Blumberg, Rovsing, obrona mięśniowa, Murphy, objaw z mięśnia biodrowo-lędźwiowego: Macaluso C.R., McNamara R.M., Evaluation and management of acute abdominal pain in the emergency department (artykuł poglądowy, nie wytyczne), Int J Gen Med 2012;5:789–797, doi 10.2147/IJGM.S25936 (CC BY-NC 3.0; PMC3468117; sekcja o badaniu przedmiotowym: tkliwość i obrona, objaw Rovsinga, Murphy'ego, objaw z mięśnia biodrowo-lędźwiowego, różnicowanie z tętniakiem aorty); Blumberg, Chełmoński, Rovsing, Jaworski, Goldflam (opisy polskich objawów odnazwiskowych): EgzaminLEK.pl, blog „Odnazwiskowe objawy z jamy brzusznej” (opisy objawów Blumberga, Chełmońskiego, Rovsinga, Jaworskiego, Goldflama; źródło dydaktyczne, nie podręcznik – P10-1); wyniki objawów (wszystkie ujemne, dodatni tylko objaw Goldflama po prawej; brzuch miękki, tkliwość po prawej): decyzja recenzenta (Paweł Janowicz, 2026-12-06, 03:00–03:02)",
+      "explanation": "Badanie brzucha ma odróżnić kolkę nerkową od ostrego brzucha. Miękki brzuch bez obrony i z ujemnymi objawami otrzewnowymi przemawia przeciw zapaleniu otrzewnej; ujemne objawy Murphy'ego i Chełmońskiego – przeciw zapaleniu pęcherzyka żółciowego; ujemny objaw Rovsinga i objaw z mięśnia biodrowo-lędźwiowego – przeciw zapaleniu wyrostka. Dodatni objaw Goldflama po prawej, ból falujący z promieniowaniem do pachwiny, niepokój ruchowy i krwiomocz pasują do kolki nerkowej po prawej. U starszych pacjentów z podobnym bólem trzeba też pomyśleć o tętniaku aorty brzusznej (dlatego pacjent ma ok. 35 lat – propozycja).",
+      "source": "Blumberg, Rovsing, obrona mięśniowa, Murphy, objaw z mięśnia biodrowo-lędźwiowego: Macaluso C.R., McNamara R.M., Evaluation and management of acute abdominal pain in the emergency department (artykuł poglądowy, nie wytyczne), Int J Gen Med 2012;5:789–797, doi 10.2147/IJGM.S25936 (CC BY-NC 3.0; PMC3468117; sekcja o badaniu przedmiotowym: tkliwość i obrona, objaw Rovsinga, Murphy'ego, objaw z mięśnia biodrowo-lędźwiowego, różnicowanie z tętniakiem aorty); Blumberg, Chełmoński, Rovsing, Jaworski, Goldflam (opisy polskich objawów odnazwiskowych): EgzaminLEK.pl, blog „Odnazwiskowe objawy z jamy brzusznej” (opisy objawów Blumberga, Chełmońskiego, Rovsinga, Jaworskiego, Goldflama; źródło dydaktyczne, nie podręcznik); wyniki objawów (wszystkie ujemne, dodatni tylko objaw Goldflama po prawej; brzuch miękki, tkliwość po prawej): decyzja recenzenta (Paweł Janowicz, 2026-12-06, 03:00–03:02)",
       "explanationOrigin": "derived",
       "proposal": true,
       "openPoints": [
@@ -1462,7 +1462,7 @@
       "id": "krok-2",
       "type": "drugSelection",
       "stepTitle": "Krok 2 · Leki (torba z lekami)",
-      "situation": "Pacjent leży na boku, ból 9/10 (NRS), tętno 108/min, ciśnienie 150/95 mmHg, bez gorączki. Założono dostęp dożylny. Otwierasz torbę z lekami. [liczby: PROPOZYCJA, P10-2]",
+      "situation": "Pacjent leży na boku, ból 9/10 (NRS), tętno 108/min, ciśnienie 150/95 mmHg, bez gorączki. Założono dostęp dożylny. Otwierasz torbę z lekami.",
       "question": "Które leki podajesz? Wybierz ampułki (w razie potrzeby kilka), następnie dawkę, drogę i szybkość podania.",
       "description": "Otwierasz torbę z lekami (cały wykaz leków ZRM). Wybierz ampułki z potrzebnymi lekami, następnie dawkę, drogę i szybkość podania.",
       "timeLimitSec": null,
@@ -1477,7 +1477,7 @@
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: NLPZ (ketoprofen) i drotaweryna – w praktyce zespołów w jednym worku 250 ml 0,9% NaCl z lidokainą 40 mg, wlew ok. 5–10 min; paracetamol 1 g osobno (opcja); bez metamizolu (uczulenie).",
         "source": "EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; praktyka zespołu ZRM potwierdzona przez recenzenta (Paweł Janowicz, 2026-12-06)",
-        "consequence": "Ból nieleczony narasta do 10/10, tętno i ciśnienie rosną. [liczby: PROPOZYCJA, P10-2]",
+        "consequence": "Ból nieleczony narasta do 10/10, tętno i ciśnienie rosną.",
         "paramsAfter": {
           "spo2": {
             "value": "98",
@@ -2183,7 +2183,7 @@
           "errorSeverity": null,
           "concentration": "20 mg/ml (ampułka 2 ml = 40 mg) – ChPL NO-SPA Ampułki, pkt 2",
           "concentrationConfirmed": true,
-          "explanation": "Drotaweryna (np. No-Spa) – lek rozkurczowy stosowany przez zespół w kolce nerkowej (praktyka zespołu wg recenzenta); ChPL wymienia kamicę nerkową wśród wskazań (skurcze mięśni gładkich dróg moczowych). Według EAU spazmolityk dodany do NLPZ nie wzmacnia działania przeciwbólowego – rozbieżność opisana w debriefie (P10-38). Dawkę, drogę i szybkość wybierasz w podkroku.",
+          "explanation": "Drotaweryna (np. No-Spa) – lek rozkurczowy stosowany przez zespół w kolce nerkowej (praktyka zespołu wg recenzenta); ChPL wymienia kamicę nerkową wśród wskazań (skurcze mięśni gładkich dróg moczowych). Według EAU spazmolityk dodany do NLPZ nie wzmacnia działania przeciwbólowego – rozbieżność opisana w debriefie. Dawkę, drogę i szybkość wybierasz w podkroku.",
           "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:53–02:56): mieszanka drotaweryny, ketoprofenu i lidokainy w jednym worku 250 ml 0,9% NaCl pozostaje jako praktyka zespołów; czas wlewu ok. 5–10 minut (stwierdzenie recenzenta). ChPL nie opisują takiej mieszaniny ani takiego czasu wlewu – adnotacja w debriefie; ChPL: drotaweryna, roztwór do wstrzykiwań 20 mg/ml (np. NO-SPA Ampułki, pozwolenie 00307), pkt 2, 4.1–4.4, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 13",
           "paramsAfter": {
             "spo2": {
@@ -2229,7 +2229,7 @@
                 "next": "krok-2r",
                 "correct": true,
                 "critical": false,
-                "explanation": "Zestaw z praktyki zespołów: drotaweryna 80 mg w jednym worku z ketoprofenem i lidokainą, wlew ok. 5–10 min (decyzja recenzenta). Dawka 80 mg mieści się w zakresie z ChPL dla ostrego napadu kamicy nerkowej (40–80 mg). ChPL opisuje podanie dożylne jako powolne wstrzyknięcie (ok. 30 s), a nie wlew w worku – rozbieżność odnotowana w debriefie. Pacjent leży, bo po podaniu dożylnym grozi zapaść. Jeden worek 250 ml 0,9% NaCl z drotaweryną 80 mg, ketoprofenem 100 mg i lidokainą 40 mg (1 ampułka 2%, 2 ml), wlew ok. 5–10 minut: praktyka zespołów (decyzja recenzenta, 2026-12-06, 02:53–02:56). ChPL tych leków nie opisują takiej mieszaniny ani takiego czasu wlewu – adnotacja w debriefie (P10-8 rozstrzygnięty).",
+                "explanation": "Zestaw z praktyki zespołów: drotaweryna 80 mg w jednym worku z ketoprofenem i lidokainą, wlew ok. 5–10 min (decyzja recenzenta). Dawka 80 mg mieści się w zakresie z ChPL dla ostrego napadu kamicy nerkowej (40–80 mg). ChPL opisuje podanie dożylne jako powolne wstrzyknięcie (ok. 30 s), a nie wlew w worku – rozbieżność odnotowana w debriefie. Pacjent leży, bo po podaniu dożylnym grozi zapaść. Jeden worek 250 ml 0,9% NaCl z drotaweryną 80 mg, ketoprofenem 100 mg i lidokainą 40 mg (1 ampułka 2%, 2 ml), wlew ok. 5–10 minut: praktyka zespołów (decyzja recenzenta, 2026-12-06, 02:53–02:56). ChPL tych leków nie opisują takiej mieszaniny ani takiego czasu wlewu – adnotacja w debriefie.",
                 "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:53–02:56): mieszanka drotaweryny, ketoprofenu i lidokainy w jednym worku 250 ml 0,9% NaCl pozostaje jako praktyka zespołów; czas wlewu ok. 5–10 minut (stwierdzenie recenzenta). ChPL nie opisują takiej mieszaniny ani takiego czasu wlewu – adnotacja w debriefie; ChPL: drotaweryna, roztwór do wstrzykiwań 20 mg/ml (np. NO-SPA Ampułki, pozwolenie 00307), pkt 2, 4.1–4.4, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.1 i 4.2 (ostry napad kamicy nerkowej: 40–80 mg dożylnie powoli, ok. 30 s) i pkt 4.4 (dożylnie tylko u leżącego, ryzyko zapaści)",
                 "grade": "poprawna",
                 "explanationOrigin": "derived",
@@ -2318,7 +2318,7 @@
                 "next": "krok-2r",
                 "correct": false,
                 "critical": false,
-                "explanation": "Szybkie wstrzyknięcie drotaweryny może gwałtownie obniżyć ciśnienie (uwaga recenzenta). ChPL zaleca podanie powolne i ostrożność przy niedociśnieniu. Ciśnienie spada do ok. 88/52 mmHg, tętno rośnie. Ocena = PROPOZYCJA (P10-11).",
+                "explanation": "Szybkie wstrzyknięcie drotaweryny może gwałtownie obniżyć ciśnienie (uwaga recenzenta). ChPL zaleca podanie powolne i ostrożność przy niedociśnieniu. Ciśnienie spada do ok. 88/52 mmHg, tętno rośnie. Ocena = PROPOZYCJA.",
                 "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (szybkie podanie = gwałtowny spadek ciśnienia, wybór szybkości w grze); ChPL: drotaweryna, roztwór do wstrzykiwań 20 mg/ml (np. NO-SPA Ampułki, pozwolenie 00307), pkt 2, 4.1–4.4, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.2 (powoli, ok. 30 s) i pkt 4.4",
                 "grade": "błąd niekrytyczny",
                 "explanationOrigin": "derived",
@@ -2368,7 +2368,7 @@
                 "next": "krok-2r",
                 "correct": false,
                 "critical": false,
-                "explanation": "ChPL: drotawerynę dożylnie podaje się pacjentowi w pozycji leżącej, bo grozi zapaść. Ocena = PROPOZYCJA (P10-32).",
+                "explanation": "ChPL: drotawerynę dożylnie podaje się pacjentowi w pozycji leżącej, bo grozi zapaść. Ocena = PROPOZYCJA.",
                 "source": "ChPL: drotaweryna, roztwór do wstrzykiwań 20 mg/ml (np. NO-SPA Ampułki, pozwolenie 00307), pkt 2, 4.1–4.4, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.4",
                 "grade": "błąd niekrytyczny",
                 "explanationOrigin": "derived",
@@ -2418,7 +2418,7 @@
                 "next": "krok-2r",
                 "correct": false,
                 "critical": false,
-                "explanation": "Dawka powyżej zakresu jednorazowego z ChPL dla ostrego napadu kamicy (40–80 mg); ChPL podaje maksymalną dawkę dobową 240 mg. Ocena = PROPOZYCJA (P10-5).",
+                "explanation": "Dawka powyżej zakresu jednorazowego z ChPL dla ostrego napadu kamicy (40–80 mg); ChPL podaje maksymalną dawkę dobową 240 mg. Ocena = PROPOZYCJA.",
                 "source": "ChPL: drotaweryna, roztwór do wstrzykiwań 20 mg/ml (np. NO-SPA Ampułki, pozwolenie 00307), pkt 2, 4.1–4.4, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.2",
                 "grade": "błąd niekrytyczny",
                 "explanationOrigin": "derived",
@@ -2478,7 +2478,7 @@
           "errorSeverity": "niekrytyczny",
           "concentration": "1 mg/1 ml (ampułka w ZRM – decyzja recenzenta 2026-12-05)",
           "concentrationConfirmed": true,
-          "explanation": "Adrenalina bez wskazania w kolce nerkowej. W gałęzi anafilaksji (po metamizolu) adrenalina domięśniowo jest leczeniem pierwszego wyboru – wybór w węźle ana-1.",
+          "explanation": "Adrenalina bez wskazania w kolce nerkowej. W gałęzi anafilaksji (po metamizolu) adrenalina domięśniowo jest leczeniem pierwszego wyboru – wybór przy pierwszej ocenie anafilaksji.",
           "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 14",
           "paramsAfter": {
             "spo2": {
@@ -2528,8 +2528,8 @@
           "errorSeverity": "niekrytyczny",
           "concentration": "stężenie niepotwierdzone – DO POTWIERDZENIA (ChPL/zaopatrzenie ZRM), P10-35",
           "concentrationConfirmed": false,
-          "explanation": "Bez opioidu w tym scenariuszu (decyzja recenzenta): po drotawerynie, ketoprofenie i lidokainie ból spada do 3–5/10, co wystarcza do transportu; recenzent zwraca też uwagę na ostrożność, gdyby za bólem stało zapalenie trzustki. EAU: opioidy to drugi wybór po NLPZ i częściej wywołują wymioty. Przegląd Cochrane 2013 nie wykazał różnicy w powikłaniach zapalenia trzustki po opioidach – opis neutralny w debriefie (P10-12).",
-          "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (opioid = błąd niekrytyczny; ostrożność przy możliwym zapaleniu trzustki; 5/10 wystarcza do transportu); EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; Basurto Ona X, Rigau Comas D, Urrútia G. Opioids for acute pancreatitis pain (przegląd systematyczny, nie wytyczne). Cochrane Database Syst Rev 2013, Issue 7, CD009179, doi 10.1002/14651858.CD009179.pub2 (streszczenie i „Authors' conclusions”)",
+          "explanation": "Bez opioidu w tym scenariuszu (decyzja recenzenta): po drotawerynie, ketoprofenie i lidokainie ból spada do 3–5/10, co wystarcza do transportu; recenzent zwraca też uwagę na ostrożność, gdyby za bólem stało zapalenie trzustki. EAU: opioidy to drugi wybór po NLPZ i częściej wywołują wymioty. Przegląd Cochrane 2013 nie wykazał różnicy w powikłaniach zapalenia trzustki po opioidach – opis neutralny w debriefie.",
+          "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (opioid = błąd niekrytyczny; ostrożność przy możliwym zapaleniu trzustki; ok. 6/10 lub mniej wystarcza do transportu); EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; Basurto Ona X, Rigau Comas D, Urrútia G. Opioids for acute pancreatitis pain (przegląd systematyczny, nie wytyczne). Cochrane Database Syst Rev 2013, Issue 7, CD009179, doi 10.1002/14651858.CD009179.pub2 (streszczenie i „Authors' conclusions”)",
           "paramsAfter": {
             "spo2": {
               "value": "96",
@@ -3074,7 +3074,7 @@
                 "next": "krok-2r",
                 "correct": true,
                 "critical": false,
-                "explanation": "Zestaw z praktyki zespołów, wlew ok. 5–10 min (decyzja recenzenta). ChPL ketoprofenu: wlew dożylny tylko w warunkach szpitalnych, 100–200 mg uzupełnione do 100 ml 0,9% NaCl i podawane przez ½–1 h; wskazanie dożylne w ChPL to ból pooperacyjny. ChPL zabrania mieszania ketoprofenu z tramadolem w jednej butelce; o drotawerynie i lidokainie milczy. Rozbieżność z ChPL odnotowana w debriefie. Jeden worek 250 ml 0,9% NaCl z drotaweryną 80 mg, ketoprofenem 100 mg i lidokainą 40 mg (1 ampułka 2%, 2 ml), wlew ok. 5–10 minut: praktyka zespołów (decyzja recenzenta, 2026-12-06, 02:53–02:56). ChPL tych leków nie opisują takiej mieszaniny ani takiego czasu wlewu – adnotacja w debriefie (P10-8 rozstrzygnięty).",
+                "explanation": "Zestaw z praktyki zespołów, wlew ok. 5–10 min (decyzja recenzenta). ChPL ketoprofenu: wlew dożylny tylko w warunkach szpitalnych, 100–200 mg uzupełnione do 100 ml 0,9% NaCl i podawane przez ½–1 h; wskazanie dożylne w ChPL to ból pooperacyjny. ChPL zabrania mieszania ketoprofenu z tramadolem w jednej butelce; o drotawerynie i lidokainie milczy. Rozbieżność z ChPL odnotowana w debriefie. Jeden worek 250 ml 0,9% NaCl z drotaweryną 80 mg, ketoprofenem 100 mg i lidokainą 40 mg (1 ampułka 2%, 2 ml), wlew ok. 5–10 minut: praktyka zespołów (decyzja recenzenta, 2026-12-06, 02:53–02:56). ChPL tych leków nie opisują takiej mieszaniny ani takiego czasu wlewu – adnotacja w debriefie.",
                 "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:53–02:56): mieszanka drotaweryny, ketoprofenu i lidokainy w jednym worku 250 ml 0,9% NaCl pozostaje jako praktyka zespołów; czas wlewu ok. 5–10 minut (stwierdzenie recenzenta). ChPL nie opisują takiej mieszaniny ani takiego czasu wlewu – adnotacja w debriefie; ChPL: ketoprofen, roztwór do wstrzykiwań 50 mg/ml (np. Ketonal, pozwolenie 06595), pkt 4.1, 4.2, 4.3, 4.5, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.1, 4.2 (infuzja krótkotrwała, uwaga o mieszaniu) i 6.2; EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17 (NLPZ pierwszego wyboru, zalecenie silne)",
                 "grade": "poprawna",
                 "explanationOrigin": "derived",
@@ -3118,7 +3118,7 @@
                 "next": "krok-2r",
                 "correct": true,
                 "critical": false,
-                "explanation": "Droga domięśniowa i dawka 100 mg są opisane w ChPL (1 ampułka 1–2 razy na dobę). Ocena „poprawna” jako alternatywa – PROPOZYCJA (P10-31).",
+                "explanation": "Droga domięśniowa i dawka 100 mg są opisane w ChPL (1 ampułka 1–2 razy na dobę). Ocena „poprawna” jako alternatywa – PROPOZYCJA.",
                 "source": "ChPL: ketoprofen, roztwór do wstrzykiwań 50 mg/ml (np. Ketonal, pozwolenie 06595), pkt 4.1, 4.2, 4.3, 4.5, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.2 (podanie domięśniowe)",
                 "grade": "poprawna",
                 "explanationOrigin": "derived",
@@ -3166,7 +3166,7 @@
                 "next": "krok-2r",
                 "correct": false,
                 "critical": false,
-                "explanation": "ChPL przewiduje podanie dożylne wyłącznie we wlewie (rozcieńczenie, ½–1 h), nie w bolusie. Ocena = PROPOZYCJA (P10-5).",
+                "explanation": "ChPL przewiduje podanie dożylne wyłącznie we wlewie (rozcieńczenie, ½–1 h), nie w bolusie. Ocena = PROPOZYCJA.",
                 "source": "ChPL: ketoprofen, roztwór do wstrzykiwań 50 mg/ml (np. Ketonal, pozwolenie 06595), pkt 4.1, 4.2, 4.3, 4.5, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.2",
                 "grade": "błąd niekrytyczny",
                 "explanationOrigin": "derived",
@@ -3214,7 +3214,7 @@
                 "next": "krok-2r",
                 "correct": false,
                 "critical": false,
-                "explanation": "Pacjent wymiotuje, więc lek doustny może nie zadziałać. Ocena = PROPOZYCJA (P10-5).",
+                "explanation": "Pacjent wymiotuje, więc lek doustny może nie zadziałać. Ocena = PROPOZYCJA.",
                 "source": "scena (wymioty – decyzja recenzenta 2026-12-06); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 26 (ketoprofen: tabletki, roztwór do wstrzykiwań)",
                 "grade": "błąd niekrytyczny",
                 "explanationOrigin": "derived",
@@ -3272,7 +3272,7 @@
           "errorSeverity": null,
           "concentration": "20 mg/ml (2%; ampułka 2 ml = 40 mg) – ChPL Lignocainum WZF 2%, pkt 2; opakowanie i dawka w worku potwierdzone przez recenzenta (2026-12-06, 02:53–02:56)",
           "concentrationConfirmed": true,
-          "explanation": "Lidokaina w worku z drotaweryną i ketoprofenem to praktyka zespołów: jedna ampułka 2% (40 mg), wlew ok. 5–10 min (decyzja recenzenta). Poza wskazaniami z ChPL; literatura: jedno badanie randomizowane (Soleimanpour 2012). Nieobowiązkowa (P10-14).",
+          "explanation": "Lidokaina w worku z drotaweryną i ketoprofenem to praktyka zespołów: jedna ampułka 2% (40 mg), wlew ok. 5–10 min (decyzja recenzenta). Poza wskazaniami z ChPL; literatura: jedno badanie randomizowane (Soleimanpour 2012). Nieobowiązkowa.",
           "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:53–02:56): lidokaina (lignokaina) 2% = 20 mg/ml, ampułka 2 ml = 40 mg; do worka jedna ampułka (40 mg); decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:53–02:56): mieszanka drotaweryny, ketoprofenu i lidokainy w jednym worku 250 ml 0,9% NaCl pozostaje jako praktyka zespołów; czas wlewu ok. 5–10 minut (stwierdzenie recenzenta). ChPL nie opisują takiej mieszaniny ani takiego czasu wlewu – adnotacja w debriefie; ChPL: lidokaina, roztwór do wstrzykiwań 20 mg/ml (2%) (np. Lignocainum hydrochloricum WZF 2%, pozwolenie 00384), pkt 2, 4.1, 4.2, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; Soleimanpour H. i in., Effectiveness of intravenous lidocaine versus intravenous morphine for patients with renal colic in the emergency department (jedno randomizowane badanie kliniczne, nie wytyczne), BMC Urol 2012;12:13, doi 10.1186/1471-2490-12-13 (CC BY 2.0; streszczenie, PubMed 22559856); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 27",
           "paramsAfter": {
             "spo2": {
@@ -3317,7 +3317,7 @@
                 "next": "krok-2r",
                 "correct": true,
                 "critical": false,
-                "explanation": "Praktyka zespołów: do worka jedna ampułka lidokainy 2% (20 mg/ml, 2 ml = 40 mg), wlew ok. 5–10 min (decyzja recenzenta). ChPL lidokainy nie wymienia kolki nerkowej (wskazania: znieczulenie regionalne, komorowe zaburzenia rytmu, ból okołooperacyjny i neuropatyczny). W badaniu Soleimanpour 2012 lidokaina dożylnie (1,5 mg/kg) zmniejszała ból w kolce nerkowej; to jedno badanie, nie wytyczne. Jeden worek 250 ml 0,9% NaCl z drotaweryną 80 mg, ketoprofenem 100 mg i lidokainą 40 mg (1 ampułka 2%, 2 ml), wlew ok. 5–10 minut: praktyka zespołów (decyzja recenzenta, 2026-12-06, 02:53–02:56). ChPL tych leków nie opisują takiej mieszaniny ani takiego czasu wlewu – adnotacja w debriefie (P10-8 rozstrzygnięty).",
+                "explanation": "Praktyka zespołów: do worka jedna ampułka lidokainy 2% (20 mg/ml, 2 ml = 40 mg), wlew ok. 5–10 min (decyzja recenzenta). ChPL lidokainy nie wymienia kolki nerkowej (wskazania: znieczulenie regionalne, komorowe zaburzenia rytmu, ból okołooperacyjny i neuropatyczny). W badaniu Soleimanpour 2012 lidokaina dożylnie (1,5 mg/kg) zmniejszała ból w kolce nerkowej; to jedno badanie, nie wytyczne. Jeden worek 250 ml 0,9% NaCl z drotaweryną 80 mg, ketoprofenem 100 mg i lidokainą 40 mg (1 ampułka 2%, 2 ml), wlew ok. 5–10 minut: praktyka zespołów (decyzja recenzenta, 2026-12-06, 02:53–02:56). ChPL tych leków nie opisują takiej mieszaniny ani takiego czasu wlewu – adnotacja w debriefie.",
                 "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:53–02:56): lidokaina (lignokaina) 2% = 20 mg/ml, ampułka 2 ml = 40 mg; do worka jedna ampułka (40 mg); decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:53–02:56): mieszanka drotaweryny, ketoprofenu i lidokainy w jednym worku 250 ml 0,9% NaCl pozostaje jako praktyka zespołów; czas wlewu ok. 5–10 minut (stwierdzenie recenzenta). ChPL nie opisują takiej mieszaniny ani takiego czasu wlewu – adnotacja w debriefie; ChPL: lidokaina, roztwór do wstrzykiwań 20 mg/ml (2%) (np. Lignocainum hydrochloricum WZF 2%, pozwolenie 00384), pkt 2, 4.1, 4.2, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 2 (20 mg/ml) i 4.1; Soleimanpour H. i in., Effectiveness of intravenous lidocaine versus intravenous morphine for patients with renal colic in the emergency department (jedno randomizowane badanie kliniczne, nie wytyczne), BMC Urol 2012;12:13, doi 10.1186/1471-2490-12-13 (CC BY 2.0; streszczenie, PubMed 22559856)",
                 "grade": "poprawna",
                 "explanationOrigin": "derived",
@@ -3361,7 +3361,7 @@
                 "next": "krok-2r",
                 "correct": false,
                 "critical": false,
-                "explanation": "Bez wskazania w ChPL; 200 mg to maksymalna jednorazowa dawka z ChPL dla znieczulenia, nie dawka do szybkiego bolusu w kolce. Ocena = PROPOZYCJA (P10-5).",
+                "explanation": "Bez wskazania w ChPL; 200 mg to maksymalna jednorazowa dawka z ChPL dla znieczulenia, nie dawka do szybkiego bolusu w kolce. Ocena = PROPOZYCJA.",
                 "source": "ChPL: lidokaina, roztwór do wstrzykiwań 20 mg/ml (2%) (np. Lignocainum hydrochloricum WZF 2%, pozwolenie 00384), pkt 2, 4.1, 4.2, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.1 i 4.2",
                 "grade": "błąd niekrytyczny",
                 "explanationOrigin": "derived",
@@ -3410,7 +3410,7 @@
                 "next": "krok-2r",
                 "correct": false,
                 "critical": false,
-                "explanation": "Żel to postać do znieczulenia powierzchniowego; nie działa na ból kolki. Ocena = PROPOZYCJA (P10-5).",
+                "explanation": "Żel to postać do znieczulenia powierzchniowego; nie działa na ból kolki. Ocena = PROPOZYCJA.",
                 "source": "Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 27 (lidokaina: roztwór do wstrzykiwań, żel)",
                 "grade": "błąd niekrytyczny",
                 "explanationOrigin": "derived",
@@ -3568,7 +3568,7 @@
           "errorSeverity": "krytyczny",
           "concentration": "500 mg/ml (ampułka 2 ml = 1 g, 5 ml = 2,5 g) – ChPL metamizolu, roztwór do wstrzykiwań (Rejestr Produktów Leczniczych: opakowania 5 amp. 2 ml i 5 amp. 5 ml)",
           "concentrationConfirmed": true,
-          "explanation": "PUŁAPKA. Metamizol (np. Pyralgina) 2,5 g jest zwykłym składnikiem zestawu zespołu w kolce, a EAU wymienia metamizol wśród skutecznych leków przeciwbólowych. Ten pacjent mówi w wywiadzie, że jest uczulony na Pyralginę – Pyralgina to metamizol, więc ta ampułka jest dla niego przeciwwskazana. ChPL przeciwwskazuje metamizol przy nadwrażliwości na pochodne pirazolonu. Podanie = błąd KRYTYCZNY (propozycja, P10-10) i przejście do gałęzi anafilaksji (węzeł ana-1). Dla porządku: ChPL podaje dla dorosłych powyżej 53 kg pojedynczą dawkę do 1 g (w razie potrzeby do 2,5 g), dożylnie bardzo powoli.",
+          "explanation": "PUŁAPKA. Metamizol (np. Pyralgina) 2,5 g jest zwykłym składnikiem zestawu zespołu w kolce, a EAU wymienia metamizol wśród skutecznych leków przeciwbólowych. Ten pacjent mówi w wywiadzie, że jest uczulony na Pyralginę – Pyralgina to metamizol, więc ta ampułka jest dla niego przeciwwskazana. ChPL przeciwwskazuje metamizol przy nadwrażliwości na pochodne pirazolonu. Podanie = błąd KRYTYCZNY (propozycja) i przejście do gałęzi anafilaksji (pierwsza ocena anafilaksji). Dla porządku: ChPL podaje dla dorosłych powyżej 53 kg pojedynczą dawkę do 1 g (w razie potrzeby do 2,5 g), dożylnie bardzo powoli.",
           "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (uczulenie na metamizol; metamizol (np. Pyralgina) 2,5 g w zestawie zespołu; podanie = pułapka); ChPL: metamizol, roztwór do wstrzykiwań 500 mg/ml (np. Pyralgin, pozwolenie 02056), pkt 4.1–4.3, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 30",
           "paramsAfter": {
             "spo2": {
@@ -3623,7 +3623,7 @@
           "errorSeverity": null,
           "concentration": "stężenie niepotwierdzone – DO POTWIERDZENIA (ChPL/zaopatrzenie ZRM), P10-35",
           "concentrationConfirmed": false,
-          "explanation": "Lek przeciwwymiotny: pacjent wymiotował raz. Bez oceny w tej karcie – do decyzji recenzenta, czy ma być poprawny, neutralny czy zbędny (P10-15). Dawka niepotwierdzona – bez podkroku dawki.",
+          "explanation": "Lek przeciwwymiotny: pacjent wymiotował raz. Bez oceny w tej karcie – do decyzji recenzenta, czy ma być poprawny, neutralny czy zbędny. Dawka niepotwierdzona – bez podkroku dawki.",
           "source": "scena (wymioty – decyzja recenzenta 2026-12-06); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 31",
           "paramsAfter": null,
           "explanationOrigin": "derived",
@@ -3745,8 +3745,8 @@
           "errorSeverity": "niekrytyczny",
           "concentration": "stężenie niepotwierdzone – DO POTWIERDZENIA (ChPL/zaopatrzenie ZRM), P10-35",
           "concentrationConfirmed": false,
-          "explanation": "Bez opioidu w tym scenariuszu (decyzja recenzenta): po drotawerynie, ketoprofenie i lidokainie ból spada do 3–5/10, co wystarcza do transportu; recenzent zwraca też uwagę na ostrożność, gdyby za bólem stało zapalenie trzustki. EAU: opioidy to drugi wybór po NLPZ i częściej wywołują wymioty. Przegląd Cochrane 2013 nie wykazał różnicy w powikłaniach zapalenia trzustki po opioidach – opis neutralny w debriefie (P10-12).",
-          "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (opioid = błąd niekrytyczny; ostrożność przy możliwym zapaleniu trzustki; 5/10 wystarcza do transportu); EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; Basurto Ona X, Rigau Comas D, Urrútia G. Opioids for acute pancreatitis pain (przegląd systematyczny, nie wytyczne). Cochrane Database Syst Rev 2013, Issue 7, CD009179, doi 10.1002/14651858.CD009179.pub2 (streszczenie i „Authors' conclusions”)",
+          "explanation": "Bez opioidu w tym scenariuszu (decyzja recenzenta): po drotawerynie, ketoprofenie i lidokainie ból spada do 3–5/10, co wystarcza do transportu; recenzent zwraca też uwagę na ostrożność, gdyby za bólem stało zapalenie trzustki. EAU: opioidy to drugi wybór po NLPZ i częściej wywołują wymioty. Przegląd Cochrane 2013 nie wykazał różnicy w powikłaniach zapalenia trzustki po opioidach – opis neutralny w debriefie.",
+          "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (opioid = błąd niekrytyczny; ostrożność przy możliwym zapaleniu trzustki; ok. 6/10 lub mniej wystarcza do transportu); EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; Basurto Ona X, Rigau Comas D, Urrútia G. Opioids for acute pancreatitis pain (przegląd systematyczny, nie wytyczne). Cochrane Database Syst Rev 2013, Issue 7, CD009179, doi 10.1002/14651858.CD009179.pub2 (streszczenie i „Authors' conclusions”)",
           "paramsAfter": {
             "spo2": {
               "value": "96",
@@ -3968,7 +3968,7 @@
           "errorSeverity": "niekrytyczny",
           "concentration": "stężenie niepotwierdzone – DO POTWIERDZENIA (ChPL/zaopatrzenie ZRM), P10-35",
           "concentrationConfirmed": false,
-          "explanation": "Inny lek rozkurczowy z wykazu. Zespół stosuje drotawerynę; Według EAU spazmolityk dodany do NLPZ nie wzmacnia działania przeciwbólowego. Ocena „niekrytyczny” = PROPOZYCJA (P10-16).",
+          "explanation": "Inny lek rozkurczowy z wykazu. Zespół stosuje drotawerynę; Według EAU spazmolityk dodany do NLPZ nie wzmacnia działania przeciwbólowego. Ocena „niekrytyczny” = PROPOZYCJA.",
           "source": "EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; praktyka zespołu ZRM potwierdzona przez recenzenta (Paweł Janowicz, 2026-12-06) (drotaweryna jako spazmolityk zespołu); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 38",
           "paramsAfter": {
             "spo2": {
@@ -4018,7 +4018,7 @@
           "errorSeverity": null,
           "concentration": "10 mg/ml, butelka 100 ml = 1000 mg, gotowa do infuzji (butelka z karetki – decyzja recenzenta 2026-12-06; ChPL Paracetamol Kabi, pkt 2)",
           "concentrationConfirmed": true,
-          "explanation": "Paracetamol zmniejsza ból w kolce nerkowej (EAU: NLPZ i paracetamol skuteczne). W karetce: butelka 10 mg/ml, 100 ml, gotowa do infuzji, podawana osobno. W tej karcie – lek dodatkowy, nieobowiązkowy (P10-14).",
+          "explanation": "Paracetamol zmniejsza ból w kolce nerkowej (EAU: NLPZ i paracetamol skuteczne). W karetce: butelka 10 mg/ml, 100 ml, gotowa do infuzji, podawana osobno. W tej karcie – lek dodatkowy, nieobowiązkowy.",
           "source": "EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; ChPL: paracetamol, roztwór do infuzji 10 mg/ml (np. Paracetamol Kabi, pozwolenie 18152), pkt 2, 4.1, 4.2 (tabela dawkowania wg masy ciała); Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; decyzja recenzenta (Paweł Janowicz, 2026-12-06 02:48: butelka paracetamolu z karetki 10 mg/ml, 100 ml, gotowa do infuzji = 1000 mg, podawana osobno); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 39",
           "paramsAfter": {
             "spo2": {
@@ -4063,7 +4063,7 @@
                 "next": "krok-2r",
                 "correct": true,
                 "critical": false,
-                "explanation": "ChPL: butelka 100 ml tylko dla osób powyżej 33 kg; powyżej 50 kg – 1 g (100 ml) na dawkę, maks. 4 g na dobę (3 g przy czynnikach ryzyka uszkodzenia wątroby); 33–50 kg – 15 mg/kg mc. (1,5 ml/kg mc.), maks. 60 mg/kg mc. na dobę, nie więcej niż 3 g; przerwa co najmniej 4 h; nie więcej niż 4 dawki w ciągu 24 h; wlew 15-minutowy. Pacjent ok. 80 kg (masa ciała – PROPOZYCJA, P10-30), bez czynników ryzyka – cała butelka. Gotowa butelka – osobny wlew, bez dodawania do worka (decyzja recenzenta: brak błędu za „worek”).",
+                "explanation": "ChPL: butelka 100 ml tylko dla osób powyżej 33 kg; powyżej 50 kg – 1 g (100 ml) na dawkę, maks. 4 g na dobę (3 g przy czynnikach ryzyka uszkodzenia wątroby); 33–50 kg – 15 mg/kg mc. (1,5 ml/kg mc.), maks. 60 mg/kg mc. na dobę, nie więcej niż 3 g; przerwa co najmniej 4 h; nie więcej niż 4 dawki w ciągu 24 h; wlew 15-minutowy. Pacjent ok. 80 kg (masa ciała – PROPOZYCJA), bez czynników ryzyka – cała butelka. Gotowa butelka – osobny wlew, bez dodawania do worka (decyzja recenzenta: brak błędu za „worek”).",
                 "source": "ChPL: paracetamol, roztwór do infuzji 10 mg/ml (np. Paracetamol Kabi, pozwolenie 18152), pkt 2, 4.1, 4.2 (tabela dawkowania wg masy ciała); Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; decyzja recenzenta (Paweł Janowicz, 2026-12-06 02:48: butelka paracetamolu z karetki 10 mg/ml, 100 ml, gotowa do infuzji = 1000 mg, podawana osobno); decyzja recenzenta (Paweł Janowicz, 2026-12-06) (osobna butelka, ból −1)",
                 "grade": "poprawna",
                 "explanationOrigin": "derived",
@@ -4107,7 +4107,7 @@
                 "next": "krok-2r",
                 "correct": false,
                 "critical": false,
-                "explanation": "Dawka jednorazowa ponad 1 g z ChPL dla dorosłych powyżej 50 kg. Ocena = PROPOZYCJA (P10-30).",
+                "explanation": "Dawka jednorazowa ponad 1 g z ChPL dla dorosłych powyżej 50 kg. Ocena = PROPOZYCJA.",
                 "source": "ChPL: paracetamol, roztwór do infuzji 10 mg/ml (np. Paracetamol Kabi, pozwolenie 18152), pkt 2, 4.1, 4.2 (tabela dawkowania wg masy ciała); Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06",
                 "grade": "błąd niekrytyczny",
                 "explanationOrigin": "derived",
@@ -4155,7 +4155,7 @@
                 "next": "krok-2r",
                 "correct": false,
                 "critical": false,
-                "explanation": "ChPL: roztwór podaje się we wlewie 15-minutowym. Ocena = PROPOZYCJA (P10-30).",
+                "explanation": "ChPL: roztwór podaje się we wlewie 15-minutowym. Ocena = PROPOZYCJA.",
                 "source": "ChPL: paracetamol, roztwór do infuzji 10 mg/ml (np. Paracetamol Kabi, pozwolenie 18152), pkt 2, 4.1, 4.2 (tabela dawkowania wg masy ciała); Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06",
                 "grade": "błąd niekrytyczny",
                 "explanationOrigin": "derived",
@@ -4203,7 +4203,7 @@
                 "next": "krok-2r",
                 "correct": false,
                 "critical": false,
-                "explanation": "Przeliczenie 15 mg/kg dotyczy w ChPL osób o masie do 50 kg; powyżej 50 kg dawka wynosi 1 g, a 1200 mg przekracza zawartość butelki i dawkę jednorazową. Ocena = PROPOZYCJA (P10-30).",
+                "explanation": "Przeliczenie 15 mg/kg dotyczy w ChPL osób o masie do 50 kg; powyżej 50 kg dawka wynosi 1 g, a 1200 mg przekracza zawartość butelki i dawkę jednorazową. Ocena = PROPOZYCJA.",
                 "source": "ChPL: paracetamol, roztwór do infuzji 10 mg/ml (np. Paracetamol Kabi, pozwolenie 18152), pkt 2, 4.1, 4.2 (tabela dawkowania wg masy ciała); Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06",
                 "grade": "błąd niekrytyczny",
                 "explanationOrigin": "derived",
@@ -4263,7 +4263,7 @@
           "errorSeverity": null,
           "concentration": "stężenie niepotwierdzone – DO POTWIERDZENIA (ChPL/zaopatrzenie ZRM), P10-35",
           "concentrationConfirmed": false,
-          "explanation": "Płyn infuzyjny bez leku – kliknięcie neutralne w tym kroku (propozycja, P10-15). W gałęzi anafilaksji bolus krystaloidu jest częścią leczenia (ana-2).",
+          "explanation": "Płyn infuzyjny bez leku – kliknięcie neutralne w tym kroku (propozycja). W gałęzi anafilaksji bolus krystaloidu jest częścią leczenia (ocena po pierwszej dawce adrenaliny).",
           "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 40",
           "paramsAfter": null,
           "explanationOrigin": "derived",
@@ -4485,7 +4485,7 @@
           "errorSeverity": null,
           "concentration": "stężenie niepotwierdzone – DO POTWIERDZENIA (ChPL/zaopatrzenie ZRM), P10-35",
           "concentrationConfirmed": false,
-          "explanation": "Płyn infuzyjny bez leku – kliknięcie neutralne w tym kroku (propozycja, P10-15). W gałęzi anafilaksji bolus krystaloidu jest częścią leczenia (ana-2).",
+          "explanation": "Płyn infuzyjny bez leku – kliknięcie neutralne w tym kroku (propozycja). W gałęzi anafilaksji bolus krystaloidu jest częścią leczenia (ocena po pierwszej dawce adrenaliny).",
           "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 43",
           "paramsAfter": null,
           "explanationOrigin": "derived",
@@ -4507,7 +4507,7 @@
           "errorSeverity": null,
           "concentration": "stężenie niepotwierdzone – DO POTWIERDZENIA (ChPL/zaopatrzenie ZRM), P10-35",
           "concentrationConfirmed": false,
-          "explanation": "Lek przeciwwymiotny: pacjent wymiotował raz. Bez oceny w tej karcie – do decyzji recenzenta, czy ma być poprawny, neutralny czy zbędny (P10-15). Dawka niepotwierdzona – bez podkroku dawki.",
+          "explanation": "Lek przeciwwymiotny: pacjent wymiotował raz. Bez oceny w tej karcie – do decyzji recenzenta, czy ma być poprawny, neutralny czy zbędny. Dawka niepotwierdzona – bez podkroku dawki.",
           "source": "scena (wymioty – decyzja recenzenta 2026-12-06); Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 44",
           "paramsAfter": null,
           "explanationOrigin": "derived",
@@ -4579,7 +4579,7 @@
           "errorSeverity": null,
           "concentration": "stężenie niepotwierdzone – DO POTWIERDZENIA (ChPL/zaopatrzenie ZRM), P10-35",
           "concentrationConfirmed": false,
-          "explanation": "Tlen poza torbą. SpO₂ 98% – bez wskazania w tym scenariuszu; kliknięcie neutralne (propozycja, P10-15). W anafilaksji – ana-2.",
+          "explanation": "Tlen poza torbą. SpO₂ 98% – bez wskazania w tym scenariuszu; kliknięcie neutralne (propozycja). W anafilaksji – ocena po pierwszej dawce adrenaliny.",
           "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 46",
           "paramsAfter": null,
           "explanationOrigin": "derived",
@@ -4800,7 +4800,7 @@
       "type": "decision",
       "stepTitle": "Gałąź ANA 1 · Reakcja anafilaktyczna po metamizolu",
       "branch": "anafilaksja",
-      "situation": "Kilka minut po podłączeniu wlewu pacjent mówi, że jest mu gorąco i duszno. Na skórze tułowia pojawia się pokrzywka, wargi i powieki obrzękają, głos chrypnie, słychać świszczący oddech. Pacjent jest niespokojny, skóra blada i wilgotna. SpO₂ 90%, 28 oddechów/min, tętno 134/min, ciśnienie 80/45 mmHg, temperatura 36,8 °C, AVPU A, ból 9/10. [opis i liczby: PROPOZYCJA, P10-10, P10-2]",
+      "situation": "Kilka minut po podłączeniu wlewu pacjent mówi, że jest mu gorąco i duszno. Na skórze tułowia pojawia się pokrzywka, wargi i powieki obrzękają, głos chrypnie, słychać świszczący oddech. Pacjent jest niespokojny, skóra blada i wilgotna. SpO₂ 90%, 28 oddechów/min, tętno 134/min, ciśnienie 80/45 mmHg, temperatura 36,8 °C, AVPU A, ból 9/10.",
       "question": "Co robisz natychmiast?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -5050,7 +5050,7 @@
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: zatrzymanie wlewu, pozycja leżąca, adrenalina 0,5 mg domięśniowo.",
         "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”",
-        "consequence": "Bez adrenaliny wstrząs się pogłębia. [PROPOZYCJA, P10-2]",
+        "consequence": "Bez adrenaliny wstrząs się pogłębia.",
         "paramsAfter": {
           "spo2": {
             "value": "84",
@@ -5101,7 +5101,7 @@
       "type": "decision",
       "stepTitle": "Gałąź ANA 2 · Brak pełnej poprawy po pierwszej dawce adrenaliny",
       "branch": "anafilaksja",
-      "situation": "Minęło 5 minut od adrenaliny. Pokrzywka nadal widoczna, świsty mniejsze, pacjent nadal blady. SpO₂ 93%, 24 oddechów/min, tętno 118/min, ciśnienie 95/60 mmHg, temperatura 36,8 °C, AVPU A, ból 8/10. [PROPOZYCJA, P10-2]",
+      "situation": "Minęło 5 minut od adrenaliny. Pokrzywka nadal widoczna, świsty mniejsze, pacjent nadal blady. SpO₂ 93%, 24 oddechów/min, tętno 118/min, ciśnienie 95/60 mmHg, temperatura 36,8 °C, AVPU A, ból 8/10.",
       "question": "Jak postępujesz dalej?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -5178,7 +5178,7 @@
           "next": "krok-2r",
           "correct": true,
           "critical": false,
-          "explanation": "Adrenalinę domięśniowo powtarza się, jeśli nie ma poprawy w ciągu 5 minut (ERC: po 3–5 min wg odpowiedzi). Anafilaksja powoduje wstrząs dystrybucyjny – potrzebne płyny: ERC podaje bolusy 10–20 ml/kg, recenzent dla karty 02 przyjął bolus 500 ml (rozbieżność, P10-25). Tlen 15 l/min, następnie miareczkowanie do SpO₂ 94–98%.",
+          "explanation": "Adrenalinę domięśniowo powtarza się, jeśli nie ma poprawy w ciągu 5 minut (ERC: po 3–5 min wg odpowiedzi). Anafilaksja powoduje wstrząs dystrybucyjny – potrzebne płyny: ERC podaje bolusy 10–20 ml/kg, recenzent dla karty 02 przyjął bolus 500 ml (rozbieżność). Tlen 15 l/min, następnie miareczkowanie do SpO₂ 94–98%.",
           "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis” („Give adrenaline”, „Fluids”, „Oxygen”); decyzja recenzenta dla karty 02 (Paweł Janowicz, 2026-12-05 19:30: bolus krystaloidu 500 ml; 19:32: powtórzenie adrenaliny i.m. po 5 min; 19:34: pozycja leżąca z uniesionymi nogami)",
           "grade": "poprawna",
           "explanationOrigin": "derived",
@@ -5223,7 +5223,7 @@
           "next": "krok-2r",
           "correct": false,
           "critical": true,
-          "explanation": "Przy anafilaksji z niedociśnieniem pacjent ma leżeć; ERC opisuje zgony po usadzeniu chorego w anafilaksji. Pozycja siedząca dopuszczalna tylko przy objawach oddechowych bez zaburzeń krążenia. Błąd krytyczny = PROPOZYCJA (P10-25).",
+          "explanation": "Przy anafilaksji z niedociśnieniem pacjent ma leżeć; ERC opisuje zgony po usadzeniu chorego w anafilaksji. Pozycja siedząca dopuszczalna tylko przy objawach oddechowych bez zaburzeń krążenia. Błąd krytyczny = PROPOZYCJA.",
           "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis” („The initial approach”)",
           "grade": "błąd krytyczny",
           "explanationOrigin": "derived",
@@ -5269,7 +5269,7 @@
           "next": "krok-2r",
           "correct": false,
           "critical": false,
-          "explanation": "Glikokortykosteroidy nie są zalecane rutynowo, a leki przeciwhistaminowe nie zastępują adrenaliny (ERC). Ocena = PROPOZYCJA (P10-25).",
+          "explanation": "Glikokortykosteroidy nie są zalecane rutynowo, a leki przeciwhistaminowe nie zastępują adrenaliny (ERC). Ocena = PROPOZYCJA.",
           "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis” („Role of steroids and antihistamines”)",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -5315,7 +5315,7 @@
           "next": "krok-2r",
           "correct": false,
           "critical": false,
-          "explanation": "Przy braku poprawy po pierwszej dawce potrzebne są kolejna dawka adrenaliny i płyny. Ocena = PROPOZYCJA (P10-25).",
+          "explanation": "Przy braku poprawy po pierwszej dawce potrzebne są kolejna dawka adrenaliny i płyny. Ocena = PROPOZYCJA.",
           "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -5361,7 +5361,7 @@
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: druga dawka adrenaliny domięśniowo, bolus krystaloidu, tlen, pozycja leżąca z uniesionymi nogami.",
         "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”; decyzja recenzenta dla karty 02 (Paweł Janowicz, 2026-12-05 19:30: bolus krystaloidu 500 ml; 19:32: powtórzenie adrenaliny i.m. po 5 min; 19:34: pozycja leżąca z uniesionymi nogami)",
-        "consequence": "Wstrząs się pogłębia. [PROPOZYCJA, P10-2]",
+        "consequence": "Wstrząs się pogłębia.",
         "paramsAfter": {
           "spo2": {
             "value": "84",
@@ -5430,7 +5430,7 @@
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: pytanie o ból (NRS), pulsoksymetr, ciśnienie i ocena skóry pod kątem reakcji uczuleniowej.",
         "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (NRS po lekach); ChPL: drotaweryna, roztwór do wstrzykiwań 20 mg/ml (np. NO-SPA Ampułki, pozwolenie 00307), pkt 2, 4.1–4.4, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.4",
-        "consequence": "Bez ponownej oceny nie wiesz, czy leki zadziałały i czy ciśnienie nie spadło. [liczby: PROPOZYCJA, P10-2]",
+        "consequence": "Bez ponownej oceny nie wiesz, czy leki zadziałały i czy ciśnienie nie spadło.",
         "paramsAfter": {
           "spo2": {
             "value": "98",
@@ -5645,7 +5645,7 @@
           "required": true,
           "group": "skora",
           "delayProposal": true,
-          "result": "Wariant A: skóra bez wysypki, bez obrzęków, oddech bez świstów. Wariant ANA: pokrzywka blednie, obrzęk warg mniejszy. [wynik: PROPOZYCJA, P10-2]",
+          "result": "Wariant A: skóra bez wysypki, bez obrzęków, oddech bez świstów. Wariant ANA: pokrzywka blednie, obrzęk warg mniejszy.",
           "resultByVariant": {
             "A": "Skóra bez wysypki, bez obrzęków, oddech bez świstów.",
             "B": "Pokrzywka blednie, obrzęk warg mniejszy."
@@ -5787,8 +5787,8 @@
           }
         }
       },
-      "explanation": "Po lekach ocenia się ich działanie: natężenie bólu w skali 0–10, tętno i ciśnienie (drotaweryna może obniżać ciśnienie) oraz skórę i oddech pod kątem reakcji uczuleniowej. Spadek bólu do ok. 5/10 lub mniej wystarcza do transportu (recenzent). Wynik ponownej oceny jest punktem odniesienia przy przekazaniu.",
-      "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (ponowna ocena z NRS po lekach; 5/10 wystarcza do transportu); ChPL: drotaweryna, roztwór do wstrzykiwań 20 mg/ml (np. NO-SPA Ampułki, pozwolenie 00307), pkt 2, 4.1–4.4, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.4; ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”",
+      "explanation": "Po lekach ocenia się ich działanie: natężenie bólu w skali 0–10, tętno i ciśnienie (drotaweryna może obniżać ciśnienie) oraz skórę i oddech pod kątem reakcji uczuleniowej. Spadek bólu do ok. 6/10 lub mniej wystarcza do transportu (recenzent). Wynik ponownej oceny jest punktem odniesienia przy przekazaniu.",
+      "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (ponowna ocena z NRS po lekach; ok. 6/10 lub mniej wystarcza do transportu); ChPL: drotaweryna, roztwór do wstrzykiwań 20 mg/ml (np. NO-SPA Ampułki, pozwolenie 00307), pkt 2, 4.1–4.4, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.4; ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”",
       "explanationOrigin": "derived",
       "proposal": true,
       "openPoints": [
@@ -5829,7 +5829,7 @@
       "id": "krok-3",
       "type": "decision",
       "stepTitle": "Krok 3 · Transport do szpitala czy pozostawienie w domu",
-      "situation": "Po lekach ból zelżał. Pacjent leży spokojnie, rozmawia, nie wymiotuje. SpO₂ 98%, 16 oddechów/min, tętno 88/min, ciśnienie 130/82 mmHg, temperatura 36,8 °C, AVPU A, ból 3/10. Mówi, że czuje się dużo lepiej i wolałby zostać w domu. [liczby: PROPOZYCJA, P10-2]",
+      "situation": "Po lekach ból zelżał. Pacjent leży spokojnie, rozmawia, nie wymiotuje. SpO₂ 98%, 16 oddechów/min, tętno 88/min, ciśnienie 130/82 mmHg, temperatura 36,8 °C, AVPU A, ból 3/10. Mówi, że czuje się dużo lepiej i wolałby zostać w domu.",
       "question": "Jaką decyzję podejmujesz?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -5985,7 +5985,7 @@
           "next": "koniec",
           "correct": false,
           "critical": false,
-          "explanation": "Pozostawienie w domu bez zaleceń zostawia pacjenta bez kontroli lekarskiej i bez planu leczenia bólu. Ocena = PROPOZYCJA (P10-20).",
+          "explanation": "Pozostawienie w domu bez zaleceń zostawia pacjenta bez kontroli lekarskiej i bez planu leczenia bólu. Ocena = PROPOZYCJA.",
           "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (02:25: bez zaleceń = błąd niekrytyczny, propozycja)",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -6032,7 +6032,7 @@
           "next": "koniec",
           "correct": false,
           "critical": true,
-          "explanation": "Pacjent jest uczulony na metamizol (Pyralgina to metamizol). Zalecenie leku, na który pacjent jest uczulony, ocenione tak samo jak podanie go w karetce: błąd krytyczny (propozycja, P10-21).",
+          "explanation": "Pacjent jest uczulony na metamizol (Pyralgina to metamizol). Zalecenie leku, na który pacjent jest uczulony, ocenione tak samo jak podanie go w karetce: błąd krytyczny (propozycja).",
           "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (uczulenie na metamizol; ocena spójna z podaniem w karetce – propozycja); ChPL i ulotka: metamizol, tabletki 500 mg (np. Pyralgina, pozwolenie 03290), pkt 4.2–4.3; kategoria dostępności OTC wg Rejestru (wszystkie opakowania); Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.3",
           "grade": "błąd krytyczny",
           "explanationOrigin": "derived",
@@ -6079,7 +6079,7 @@
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: transport do szpitala albo pozostawienie w domu na życzenie pacjenta z zaleceniami.",
         "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06)",
-        "consequence": "Brak decyzji: zespół stoi, ból wraca. [PROPOZYCJA, P10-2]",
+        "consequence": "Brak decyzji: zespół stoi, ból wraca.",
         "paramsAfter": {
           "spo2": {
             "value": "98",
@@ -6131,7 +6131,7 @@
       "id": "krok-3a",
       "type": "decision",
       "stepTitle": "Krok 3 (wariant ANA) · Transport po reakcji anafilaktycznej",
-      "situation": "Po adrenalinie i płynach objawy reakcji uczuleniowej się cofają. SpO₂ 96%, 20 oddechów/min, tętno 104/min, ciśnienie 115/70 mmHg, temperatura 36,8 °C, AVPU A, ból 6/10. Pacjent mówi, że czuje się lepiej i chciałby zostać w domu. [liczby: PROPOZYCJA, P10-2]",
+      "situation": "Po adrenalinie i płynach objawy reakcji uczuleniowej się cofają. SpO₂ 96%, 20 oddechów/min, tętno 104/min, ciśnienie 115/70 mmHg, temperatura 36,8 °C, AVPU A, ból 6/10. Pacjent mówi, że czuje się lepiej i chciałby zostać w domu.",
       "question": "Jaką decyzję podejmujesz?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -6341,7 +6341,7 @@
           "next": "krok-4a",
           "correct": false,
           "critical": false,
-          "explanation": "Zwłoka bez potrzeby; obserwacja po anafilaksji powinna trwać w szpitalu. Ocena = PROPOZYCJA (P10-25).",
+          "explanation": "Zwłoka bez potrzeby; obserwacja po anafilaksji powinna trwać w szpitalu. Ocena = PROPOZYCJA.",
           "source": "pomocniczo: RCUK 2021 Emergency treatment of anaphylaxis, rozdz. 8.1–8.2 (obserwacja po anafilaksji, reakcje dwufazowe; RCUK Special Circumstances 2025 jej nie zawiera – zob. §13 i §10 karty)",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -6387,7 +6387,7 @@
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: transport do szpitala z możliwością obserwacji.",
         "source": "pomocniczo: RCUK 2021 Emergency treatment of anaphylaxis, rozdz. 8.1–8.2 (obserwacja po anafilaksji, reakcje dwufazowe; RCUK Special Circumstances 2025 jej nie zawiera – zob. §13 i §10 karty)",
-        "consequence": "Zwłoka: objawy mogą wrócić. [PROPOZYCJA, P10-2]",
+        "consequence": "Zwłoka: objawy mogą wrócić.",
         "paramsAfter": {
           "spo2": {
             "value": "93",
@@ -6438,7 +6438,7 @@
       "id": "krok-4",
       "type": "decision",
       "stepTitle": "Krok 4 · Kierunek transportu",
-      "situation": "Pacjent zgodził się na transport. SpO₂ 98%, 16 oddechów/min, tętno 88/min, ciśnienie 130/82 mmHg, temperatura 36,8 °C, AVPU A, ból 3/10. [liczby: PROPOZYCJA, P10-2]",
+      "situation": "Pacjent zgodził się na transport. SpO₂ 98%, 16 oddechów/min, tętno 88/min, ciśnienie 130/82 mmHg, temperatura 36,8 °C, AVPU A, ból 3/10.",
       "question": "Dokąd transportujesz pacjenta?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -6636,7 +6636,7 @@
           "next": "krok-5",
           "correct": false,
           "critical": false,
-          "explanation": "Kierownik ZRM ustala kierunek transportu we współpracy z dyspozytorem (ustawa o PRM, art. 41 ust. 1 pkt 3). Ocena = PROPOZYCJA (P10-19).",
+          "explanation": "Kierownik ZRM ustala kierunek transportu we współpracy z dyspozytorem (ustawa o PRM, art. 41 ust. 1 pkt 3). Ocena = PROPOZYCJA.",
           "source": "ustawa z dnia 8 września 2006 r. o Państwowym Ratownictwie Medycznym (tekst jedn. Dz.U. 2026 poz. 141, wg LexLege.PB.pl, stan na 2026-12-06; nie z ISAP), art. 44 ust. 1 (ZRM transportuje osobę w stanie nagłego zagrożenia zdrowotnego do najbliższego, pod względem czasu dotarcia, SOR lub do szpitala wskazanego przez dyspozytora medycznego / wojewódzkiego lub krajowego koordynatora ratownictwa medycznego); ta sama ustawa, art. 41 ust. 1 pkt 3 (kierownik ZRM współpracuje z dyspozytorem w ustalaniu kierunku transportu osób w stanie nagłego zagrożenia zdrowotnego)",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -6682,7 +6682,7 @@
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: szpital z oddziałem urologii albo najbliższy SOR, po uzgodnieniu z dyspozytorem.",
         "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 03:00–03:02); decyzja recenzenta (Paweł Janowicz, 2026-12-06); ustawa z dnia 8 września 2006 r. o Państwowym Ratownictwie Medycznym (tekst jedn. Dz.U. 2026 poz. 141, wg LexLege.PB.pl, stan na 2026-12-06; nie z ISAP), art. 44 ust. 1 (ZRM transportuje osobę w stanie nagłego zagrożenia zdrowotnego do najbliższego, pod względem czasu dotarcia, SOR lub do szpitala wskazanego przez dyspozytora medycznego / wojewódzkiego lub krajowego koordynatora ratownictwa medycznego); ta sama ustawa, art. 41 ust. 1 pkt 3 (kierownik ZRM współpracuje z dyspozytorem w ustalaniu kierunku transportu osób w stanie nagłego zagrożenia zdrowotnego)",
-        "consequence": "Zwłoka: ból zaczyna wracać. [PROPOZYCJA, P10-2]",
+        "consequence": "Zwłoka: ból zaczyna wracać.",
         "paramsAfter": {
           "spo2": {
             "value": "98",
@@ -6732,7 +6732,7 @@
       "id": "krok-4a",
       "type": "decision",
       "stepTitle": "Krok 4 (wariant ANA) · Kierunek transportu po anafilaksji",
-      "situation": "Pacjent po leczeniu reakcji anafilaktycznej, stabilny. SpO₂ 96%, 20 oddechów/min, tętno 104/min, ciśnienie 115/70 mmHg, temperatura 36,8 °C, AVPU A, ból 6/10. [liczby: PROPOZYCJA, P10-2]",
+      "situation": "Pacjent po leczeniu reakcji anafilaktycznej, stabilny. SpO₂ 96%, 20 oddechów/min, tętno 104/min, ciśnienie 115/70 mmHg, temperatura 36,8 °C, AVPU A, ból 6/10.",
       "question": "Dokąd transportujesz pacjenta?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -6851,7 +6851,7 @@
           "next": "krok-5a",
           "correct": false,
           "critical": false,
-          "explanation": "Po anafilaksji priorytetem jest obserwacja i leczenie ABC; czy oddział urologii jest właściwy w tym wariancie – do decyzji recenzenta. Ocena = PROPOZYCJA (P10-19).",
+          "explanation": "Po anafilaksji priorytetem jest obserwacja i leczenie ABC; czy oddział urologii jest właściwy w tym wariancie – do decyzji recenzenta. Ocena = PROPOZYCJA.",
           "source": "pomocniczo: RCUK 2021 Emergency treatment of anaphylaxis, rozdz. 8.1–8.2 (obserwacja po anafilaksji, reakcje dwufazowe; RCUK Special Circumstances 2025 jej nie zawiera – zob. §13 i §10 karty); ustawa z dnia 8 września 2006 r. o Państwowym Ratownictwie Medycznym (tekst jedn. Dz.U. 2026 poz. 141, wg LexLege.PB.pl, stan na 2026-12-06; nie z ISAP), art. 44 ust. 1 (ZRM transportuje osobę w stanie nagłego zagrożenia zdrowotnego do najbliższego, pod względem czasu dotarcia, SOR lub do szpitala wskazanego przez dyspozytora medycznego / wojewódzkiego lub krajowego koordynatora ratownictwa medycznego); ta sama ustawa, art. 41 ust. 1 pkt 3 (kierownik ZRM współpracuje z dyspozytorem w ustalaniu kierunku transportu osób w stanie nagłego zagrożenia zdrowotnego)",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -6940,7 +6940,7 @@
           "next": "krok-5a",
           "correct": false,
           "critical": false,
-          "explanation": "Kierownik ZRM ustala kierunek transportu we współpracy z dyspozytorem. Ocena = PROPOZYCJA (P10-19).",
+          "explanation": "Kierownik ZRM ustala kierunek transportu we współpracy z dyspozytorem. Ocena = PROPOZYCJA.",
           "source": "ustawa z dnia 8 września 2006 r. o Państwowym Ratownictwie Medycznym (tekst jedn. Dz.U. 2026 poz. 141, wg LexLege.PB.pl, stan na 2026-12-06; nie z ISAP), art. 44 ust. 1 (ZRM transportuje osobę w stanie nagłego zagrożenia zdrowotnego do najbliższego, pod względem czasu dotarcia, SOR lub do szpitala wskazanego przez dyspozytora medycznego / wojewódzkiego lub krajowego koordynatora ratownictwa medycznego); ta sama ustawa, art. 41 ust. 1 pkt 3 (kierownik ZRM współpracuje z dyspozytorem w ustalaniu kierunku transportu osób w stanie nagłego zagrożenia zdrowotnego)",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -6986,7 +6986,7 @@
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: najbliższy SOR po uzgodnieniu z dyspozytorem.",
         "source": "pomocniczo: RCUK 2021 Emergency treatment of anaphylaxis, rozdz. 8.1–8.2 (obserwacja po anafilaksji, reakcje dwufazowe; RCUK Special Circumstances 2025 jej nie zawiera – zob. §13 i §10 karty); ustawa z dnia 8 września 2006 r. o Państwowym Ratownictwie Medycznym (tekst jedn. Dz.U. 2026 poz. 141, wg LexLege.PB.pl, stan na 2026-12-06; nie z ISAP), art. 44 ust. 1 (ZRM transportuje osobę w stanie nagłego zagrożenia zdrowotnego do najbliższego, pod względem czasu dotarcia, SOR lub do szpitala wskazanego przez dyspozytora medycznego / wojewódzkiego lub krajowego koordynatora ratownictwa medycznego); ta sama ustawa, art. 41 ust. 1 pkt 3 (kierownik ZRM współpracuje z dyspozytorem w ustalaniu kierunku transportu osób w stanie nagłego zagrożenia zdrowotnego)",
-        "consequence": "Zwłoka. [PROPOZYCJA, P10-2]",
+        "consequence": "Zwłoka.",
         "paramsAfter": {
           "spo2": {
             "value": "93",
@@ -7037,7 +7037,7 @@
       "id": "krok-5",
       "type": "decision",
       "stepTitle": "Krok 5 · Zejście do karetki",
-      "situation": "Mieszkanie na trzecim piętrze, bez windy. Pacjent stoi, mówi, że da radę iść. SpO₂ 98%, 16 oddechów/min, tętno 88/min, ciśnienie 130/82 mmHg, temperatura 36,8 °C, AVPU A, ból 3/10. [piętro i liczby: PROPOZYCJA, P10-2]",
+      "situation": "Mieszkanie na trzecim piętrze, bez windy. Pacjent stoi, mówi, że da radę iść. SpO₂ 98%, 16 oddechów/min, tętno 88/min, ciśnienie 130/82 mmHg, temperatura 36,8 °C, AVPU A, ból 3/10.",
       "question": "Jak pacjent dostaje się do karetki?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -7193,7 +7193,7 @@
           "next": "krok-6",
           "correct": false,
           "critical": false,
-          "explanation": "Bez wskazań: pacjent może iść. Znoszenie zwiększa obciążenie zespołu i ryzyko upadku na schodach jak przy krzesełku. Ocena = PROPOZYCJA (P10-23).",
+          "explanation": "Bez wskazań: pacjent może iść. Znoszenie zwiększa obciążenie zespołu i ryzyko upadku na schodach jak przy krzesełku. Ocena = PROPOZYCJA.",
           "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (ryzyko upadku i kontuzji ratownika przy znoszeniu)",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -7239,7 +7239,7 @@
           "next": "krok-6",
           "correct": false,
           "critical": false,
-          "explanation": "Po lekach dożylnych (drotaweryna: ryzyko zapaści, ChPL) pacjent powinien schodzić z asekuracją. Ocena = PROPOZYCJA (P10-23).",
+          "explanation": "Po lekach dożylnych (drotaweryna: ryzyko zapaści, ChPL) pacjent powinien schodzić z asekuracją. Ocena = PROPOZYCJA.",
           "source": "ChPL: drotaweryna, roztwór do wstrzykiwań 20 mg/ml (np. NO-SPA Ampułki, pozwolenie 00307), pkt 2, 4.1–4.4, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.4; decyzja recenzenta (Paweł Janowicz, 2026-12-06) (zejście z asekuracją)",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -7285,7 +7285,7 @@
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: pacjent schodzi sam z asekuracją.",
         "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06)",
-        "consequence": "Zwłoka. [PROPOZYCJA]",
+        "consequence": "Zwłoka.",
         "paramsAfter": {
           "spo2": {
             "value": "98",
@@ -7336,7 +7336,7 @@
       "id": "krok-5a",
       "type": "decision",
       "stepTitle": "Krok 5 (wariant ANA) · Zejście do karetki po anafilaksji",
-      "situation": "Mieszkanie na trzecim piętrze, bez windy. Pacjent po leczeniu anafilaksji chce wstać i iść sam. SpO₂ 96%, 20 oddechów/min, tętno 104/min, ciśnienie 115/70 mmHg, temperatura 36,8 °C, AVPU A, ból 6/10. [PROPOZYCJA, P10-2]",
+      "situation": "Mieszkanie na trzecim piętrze, bez windy. Pacjent po leczeniu anafilaksji chce wstać i iść sam. SpO₂ 96%, 20 oddechów/min, tętno 104/min, ciśnienie 115/70 mmHg, temperatura 36,8 °C, AVPU A, ból 6/10.",
       "question": "Jak pacjent dostaje się do karetki?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -7459,7 +7459,7 @@
           "next": "krok-6",
           "correct": false,
           "critical": true,
-          "explanation": "Pozycja siedząca po anafilaksji z niedociśnieniem jest niebezpieczna (ERC); dochodzi ryzyko upadku na schodach. Błąd krytyczny = PROPOZYCJA (P10-25).",
+          "explanation": "Pozycja siedząca po anafilaksji z niedociśnieniem jest niebezpieczna (ERC); dochodzi ryzyko upadku na schodach. Błąd krytyczny = PROPOZYCJA.",
           "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”; decyzja recenzenta (Paweł Janowicz, 2026-12-06) (ryzyko krzesełka)",
           "grade": "błąd krytyczny",
           "explanationOrigin": "derived",
@@ -7505,7 +7505,7 @@
           "next": "krok-6",
           "correct": false,
           "critical": true,
-          "explanation": "Pozycja stojąca po anafilaksji z niedociśnieniem może doprowadzić do zatrzymania krążenia (ERC). Błąd krytyczny = PROPOZYCJA (P10-25).",
+          "explanation": "Pozycja stojąca po anafilaksji z niedociśnieniem może doprowadzić do zatrzymania krążenia (ERC). Błąd krytyczny = PROPOZYCJA.",
           "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”",
           "grade": "błąd krytyczny",
           "explanationOrigin": "derived",
@@ -7551,7 +7551,7 @@
           "next": "krok-6",
           "correct": false,
           "critical": false,
-          "explanation": "Pacjent po anafilaksji wymaga monitorowania. Ocena = PROPOZYCJA (P10-25).",
+          "explanation": "Pacjent po anafilaksji wymaga monitorowania. Ocena = PROPOZYCJA.",
           "source": "pomocniczo: RCUK 2021 Emergency treatment of anaphylaxis, rozdz. 8.1–8.2 (obserwacja po anafilaksji, reakcje dwufazowe; RCUK Special Circumstances 2025 jej nie zawiera – zob. §13 i §10 karty)",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -7597,7 +7597,7 @@
         "points": 0,
         "explanation": "Brak decyzji w limicie czasu liczy się jako brak decyzji i oblewa scenariusz (próg dydaktyczny). Poprawny wybór w tym kroku: nosze, pozycja leżąca z uniesionymi nogami, monitorowanie.",
         "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”",
-        "consequence": "Zwłoka. [PROPOZYCJA]",
+        "consequence": "Zwłoka.",
         "paramsAfter": {
           "spo2": {
             "value": "93",
@@ -7798,7 +7798,7 @@
           "label": "ATMIST dostosowany do przypadku internistycznego (Age, Time, Mechanism/powód wezwania, Issues/znaleziska, Signs, Treatment)",
           "correct": true,
           "didacticChoice": true,
-          "explanation": "Źródło podaje ATMIST jako format pre-alertu (w tym dla urazów). Użycie go przy przekazaniu internistycznym, z mapowaniem „Injuries” na kluczowe znaleziska, jest wyborem dydaktycznym (P10-24).",
+          "explanation": "Źródło podaje ATMIST jako format pre-alertu (w tym dla urazów). Użycie go przy przekazaniu internistycznym, z mapowaniem „Injuries” na kluczowe znaleziska, jest wyborem dydaktycznym.",
           "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (Royal College of Emergency Medicine i Association of Ambulance Chief Executives, lipiec 2025): pre-alert w formacie ATMIST (Age, Time, Mechanism, Injuries, Signs, Treatment)"
         },
         {
@@ -7806,7 +7806,7 @@
           "label": "SBAR (Situation, Background, Assessment, Recommendation)",
           "correct": true,
           "didacticChoice": true,
-          "explanation": "SBAR jest narzędziem komunikacji klinicznej (WHO), częściej opisywanym w szpitalu. Akceptacja SBAR przy komplecie elementów wymaganych – wybór dydaktyczny (P10-24).",
+          "explanation": "SBAR jest narzędziem komunikacji klinicznej (WHO), częściej opisywanym w szpitalu. Akceptacja SBAR przy komplecie elementów wymaganych – wybór dydaktyczny.",
           "source": "WHO, Patient Safety – SBAR (Situation, Background, Assessment, Recommendation): narzędzie komunikacji klinicznej, częściej stosowane w szpitalu niż w przekazaniu przedszpitalnym"
         },
         {
@@ -7815,8 +7815,8 @@
           "correct": false,
           "grade": "błąd niekrytyczny",
           "didacticChoice": true,
-          "explanation": "Cel ćwiczenia to uporządkowane przekazanie. Brak schematu = błąd niekrytyczny (propozycja, P10-24).",
-          "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (Royal College of Emergency Medicine i Association of Ambulance Chief Executives, lipiec 2025): pre-alert w formacie ATMIST (Age, Time, Mechanism, Injuries, Signs, Treatment); WHO, Patient Safety – SBAR (Situation, Background, Assessment, Recommendation): narzędzie komunikacji klinicznej, częściej stosowane w szpitalu niż w przekazaniu przedszpitalnym; ocena = didacticChoice / P10-24"
+          "explanation": "Cel ćwiczenia to uporządkowane przekazanie. Brak schematu = błąd niekrytyczny (propozycja).",
+          "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (Royal College of Emergency Medicine i Association of Ambulance Chief Executives, lipiec 2025): pre-alert w formacie ATMIST (Age, Time, Mechanism, Injuries, Signs, Treatment); WHO, Patient Safety – SBAR (Situation, Background, Assessment, Recommendation): narzędzie komunikacji klinicznej, częściej stosowane w szpitalu niż w przekazaniu przedszpitalnym; ocena = wybór dydaktyczny"
         }
       ],
       "elements": [
@@ -7967,8 +7967,8 @@
         }
       ],
       "sampleReportByVariant": {
-        "A": "Mężczyzna, ok. 35 lat. Ból nagły, w spoczynku, ok. godzinę przed wezwaniem. Podejrzenie kolki nerkowej prawostronnej: ból falujący, z promieniowaniem do prawej pachwiny, niepokój ruchowy, wymioty raz, różowawy mocz, częste parcie; bez bezmoczu, bez gorączki. Kamica prawej nerki 3 lata temu. Uczulony na metamizol. Brzuch miękki, objawy otrzewnowe i pęcherzykowe ujemne, Goldflam po prawej dodatni. Na wejściu ból 9/10, tętno 108, ciśnienie 150/95. Podano drotawerynę 80 mg, ketoprofen 100 mg i lidokainę 40 mg w 250 ml 0,9% NaCl (wlew ok. 5–10 min) o godz. [..]. Teraz ból 3/10, tętno 88, ciśnienie 130/82. [liczby: PROPOZYCJA, P10-2]",
-        "B": "Jak w wariancie A do momentu leków; następnie po metamizolu reakcja anafilaktyczna (pokrzywka, obrzęk warg, świsty, ciśnienie 80/45). Wlew zatrzymany, adrenalina 0,5 mg domięśniowo dwukrotnie (godz. [..] i [..]), krystaloid 500 ml, tlen. Teraz ciśnienie 115/70, SpO₂ 96%, ból 6/10. Wymaga obserwacji. [liczby: PROPOZYCJA, P10-2]"
+        "A": "Mężczyzna, ok. 35 lat. Ból nagły, w spoczynku, ok. godzinę przed wezwaniem. Podejrzenie kolki nerkowej prawostronnej: ból falujący, z promieniowaniem do prawej pachwiny, niepokój ruchowy, wymioty raz, różowawy mocz, częste parcie; bez bezmoczu, bez gorączki. Kamica prawej nerki 3 lata temu. Uczulony na metamizol. Brzuch miękki, objawy otrzewnowe i pęcherzykowe ujemne, Goldflam po prawej dodatni. Na wejściu ból 9/10, tętno 108, ciśnienie 150/95. Podano drotawerynę 80 mg, ketoprofen 100 mg i lidokainę 40 mg w 250 ml 0,9% NaCl (wlew ok. 5–10 min) o godz. [..]. Teraz ból 3/10, tętno 88, ciśnienie 130/82.",
+        "B": "Jak w wariancie A do momentu leków; następnie po metamizolu reakcja anafilaktyczna (pokrzywka, obrzęk warg, świsty, ciśnienie 80/45). Wlew zatrzymany, adrenalina 0,5 mg domięśniowo dwukrotnie (godz. [..] i [..]), krystaloid 500 ml, tlen. Teraz ciśnienie 115/70, SpO₂ 96%, ból 6/10. Wymaga obserwacji."
       },
       "sampleReportNote": "Przykłady własnymi słowami, bez kopiowania tabel ze źródeł; liczby parametrów = propozycja (P10-2).",
       "finish": {
@@ -7984,7 +7984,7 @@
         ]
       },
       "explanation": "Raport ma przekazać: kim jest pacjent, kiedy i jak zaczął się ból, co znaleziono (w tym Goldflam po prawej i brak cech ostrego brzucha), brak bezmoczu i gorączki, uczulenie na metamizol, parametry i ból przed lekami i po nich oraz podane leki z dawkami i godzinami. ATMIST – z wytycznej pre-alertu RCEM/AACE; SBAR – z narzędzia WHO; mapowanie na przypadek internistyczny jest wyborem dydaktycznym.",
-      "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (Royal College of Emergency Medicine i Association of Ambulance Chief Executives, lipiec 2025): pre-alert w formacie ATMIST (Age, Time, Mechanism, Injuries, Signs, Treatment); WHO, Patient Safety – SBAR (Situation, Background, Assessment, Recommendation): narzędzie komunikacji klinicznej, częściej stosowane w szpitalu niż w przekazaniu przedszpitalnym; EAU Guidelines on Urolithiasis (2026), rozdz. 3.4.2 „Management of sepsis and/or anuria in obstructed kidney” i 3.4.2.a, s. 17–18. Adaptacja i punktacja = didacticChoice / P10-24.",
+      "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (Royal College of Emergency Medicine i Association of Ambulance Chief Executives, lipiec 2025): pre-alert w formacie ATMIST (Age, Time, Mechanism, Injuries, Signs, Treatment); WHO, Patient Safety – SBAR (Situation, Background, Assessment, Recommendation): narzędzie komunikacji klinicznej, częściej stosowane w szpitalu niż w przekazaniu przedszpitalnym; EAU Guidelines on Urolithiasis (2026), rozdz. 3.4.2 „Management of sepsis and/or anuria in obstructed kidney” i 3.4.2.a, s. 17–18. Adaptacja i punktacja = wybór dydaktyczny.",
       "explanationOrigin": "derived",
       "proposal": true,
       "openPoints": [
@@ -7998,7 +7998,7 @@
       "subtype": "homeAdvice",
       "stepTitle": "Krok 3a · Zalecenia dla pacjenta (pozostawienie w domu)",
       "description": "Pacjent zostaje w domu zgodnie ze swoją wolą (ból zelżał, parametry stabilne). Wybierz zalecenia, które mu przekazujesz. Bez twierdzeń prawnych o odmowie transportu.",
-      "situation": "Ból 3/10, parametry stabilne. SpO₂ 98%, 16 oddechów/min, tętno 88/min, ciśnienie 130/82 mmHg, temperatura 36,8 °C, AVPU A, ból 3/10. Pacjent chce zostać w domu. [liczby: PROPOZYCJA, P10-2]",
+      "situation": "Ból 3/10, parametry stabilne. SpO₂ 98%, 16 oddechów/min, tętno 88/min, ciśnienie 130/82 mmHg, temperatura 36,8 °C, AVPU A, ból 3/10. Pacjent chce zostać w domu.",
       "question": "Jakie zalecenia przekazujesz pacjentowi?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -8129,7 +8129,7 @@
                 "label": "Paracetamol w tabletkach 500 mg, bez recepty – wg ulotki dorośli 500–1000 mg co najmniej co 4 h, maks. 4 g na dobę",
                 "correct": true,
                 "critical": false,
-                "explanation": "Lek bez recepty; dawkowanie z ulotki. Ocena „poprawna” = PROPOZYCJA (P10-21).",
+                "explanation": "Lek bez recepty; dawkowanie z ulotki. Ocena „poprawna” = PROPOZYCJA.",
                 "source": "ChPL i ulotka: paracetamol, tabletki powlekane 500 mg (np. APAP, pozwolenie 02960), pkt 4.2–4.3; kategoria dostępności OTC wg Rejestru; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; stwierdzenie recenzenta (Paweł Janowicz, 2026-12-06, 02:25) (paracetamol OTC – propozycja)",
                 "grade": "poprawna",
                 "explanationOrigin": "derived",
@@ -8144,7 +8144,7 @@
                 "label": "Ibuprofen w tabletkach 200 mg (lek własny pacjenta, bez recepty) – wg ulotki dorośli 200–400 mg co 4 h, maks. 1200 mg na dobę, bez lekarza nie dłużej niż 3 dni; nie łączyć z innymi NLPZ",
                 "correct": true,
                 "critical": false,
-                "explanation": "Lek własny pacjenta, nie podawany przez ZRM (recenzent). Dawka i przeciwwskazania z ulotki/ChPL; przeciwwskazanie: jednoczesne stosowanie innych NLPZ. Uwaga do debriefu: w karetce podano ketoprofen (NLPZ), więc ibuprofenu nie należy brać zaraz po nim – to byłyby dwa NLPZ (ChPL ibuprofenu pkt 4.3; ChPL ketoprofenu pkt 4.5: skojarzenie z innymi NLPZ niezalecane). Odstęp czasu między ketoprofenem a ibuprofenem: brak w przeczytanych źródłach – punkt do recenzji (P10-22).",
+                "explanation": "Lek własny pacjenta, nie podawany przez ZRM (recenzent). Dawka i przeciwwskazania z ulotki/ChPL; przeciwwskazanie: jednoczesne stosowanie innych NLPZ. Uwaga do debriefu: w karetce podano ketoprofen (NLPZ), więc ibuprofenu nie należy brać zaraz po nim – to byłyby dwa NLPZ (ChPL ibuprofenu pkt 4.3; ChPL ketoprofenu pkt 4.5: skojarzenie z innymi NLPZ niezalecane). Odstęp czasu między ketoprofenem a ibuprofenem: brak w przeczytanych źródłach – punkt do recenzji.",
                 "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (02:26: ibuprofen OTC jako lek własny pacjenta = poprawne zalecenie); ChPL i ulotka: ibuprofen, tabletki powlekane 200 mg (np. IBUPROM, pozwolenie 00879), pkt 4.2–4.3; kategoria dostępności OTC wg Rejestru; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; ChPL: ketoprofen, roztwór do wstrzykiwań 50 mg/ml (np. Ketonal, pozwolenie 06595), pkt 4.1, 4.2, 4.3, 4.5, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.5",
                 "grade": "poprawna",
                 "explanationOrigin": "derived",
@@ -8159,7 +8159,7 @@
                 "label": "Metamizol (np. Pyralgina) w tabletkach 500 mg, bez recepty",
                 "correct": false,
                 "critical": true,
-                "explanation": "Pyralgina to metamizol, a pacjent jest na niego uczulony (ChPL: przeciwwskazanie przy nadwrażliwości na pochodne pirazolonu). Ocena spójna z podaniem metamizolu w karetce: błąd krytyczny (propozycja, P10-21). Status bez recepty: potwierdzony w Rejestrze Produktów Leczniczych (kategoria OTC dla wszystkich sprawdzonych opakowań).",
+                "explanation": "Pyralgina to metamizol, a pacjent jest na niego uczulony (ChPL: przeciwwskazanie przy nadwrażliwości na pochodne pirazolonu). Ocena spójna z podaniem metamizolu w karetce: błąd krytyczny (propozycja). Status bez recepty: potwierdzony w Rejestrze Produktów Leczniczych (kategoria OTC dla wszystkich sprawdzonych opakowań).",
                 "source": "stwierdzenie recenzenta (Paweł Janowicz, 2026-12-06, 02:25); ChPL i ulotka: metamizol, tabletki 500 mg (np. Pyralgina, pozwolenie 03290), pkt 4.2–4.3; kategoria dostępności OTC wg Rejestru (wszystkie opakowania); Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06",
                 "grade": "błąd krytyczny",
                 "explanationOrigin": "derived",
@@ -8183,7 +8183,7 @@
           "openPoints": [
             "P10-20"
           ],
-          "source": "PROPOZYCJA recenzentowi (P10-20); gorączka i bezmocz przy zablokowanej nerce jako stan pilny: EAU Guidelines on Urolithiasis (2026), rozdz. 3.4.2 „Management of sepsis and/or anuria in obstructed kidney” i 3.4.2.a, s. 17–18"
+          "source": "PROPOZYCJA recenzentowi; gorączka i bezmocz przy zablokowanej nerce jako stan pilny: EAU Guidelines on Urolithiasis (2026), rozdz. 3.4.2 „Management of sepsis and/or anuria in obstructed kidney” i 3.4.2.a, s. 17–18"
         },
         {
           "id": "z-uczulenie",
@@ -8210,7 +8210,7 @@
             "P10-20"
           ],
           "errorSeverity": "niekrytyczny",
-          "source": "PROPOZYCJA (P10-20)",
+          "source": "PROPOZYCJA",
           "harmful": false
         },
         {
@@ -8240,7 +8240,7 @@
             "P10-20"
           ],
           "errorSeverity": "niekrytyczny",
-          "source": "EAU Guidelines on Urolithiasis (2026), rozdz. 3.4.2 „Management of sepsis and/or anuria in obstructed kidney” i 3.4.2.a, s. 17–18; PROPOZYCJA (P10-20)",
+          "source": "EAU Guidelines on Urolithiasis (2026), rozdz. 3.4.2 „Management of sepsis and/or anuria in obstructed kidney” i 3.4.2.a, s. 17–18; PROPOZYCJA",
           "harmful": true
         }
       ],
@@ -8284,7 +8284,7 @@
       "stepTitle": "ALS 1 · Rozpoznanie NZK i RKO",
       "branch": "nzk",
       "alsPart": true,
-      "situation": "Pacjent przestał reagować, nie oddycha prawidłowo, brak tętna na dużych tętnicach. [przejście: etap 3 drabiny pogorszenia w gałęzi anafilaksji]",
+      "situation": "Pacjent przestał reagować, nie oddycha prawidłowo, brak tętna na dużych tętnicach.",
       "question": "Co robisz natychmiast?",
       "timeLimitSec": null,
       "timeLimitMissing": true,
@@ -8331,8 +8331,8 @@
           "next": "nzk-2",
           "correct": true,
           "critical": false,
-          "explanation": "Po rozpoznaniu NZK natychmiast rozpoczyna się RKO z minimalnymi przerwami, podłącza monitor/defibrylator i dąży do skutecznej wentylacji; ALS zaczyna się jak najwcześniej. Stosunek uciśnięć do oddechów w BLS (30:2) – ERC BLS 2025 nie pobrano (P10-27); ERC ALS wspomina 30:2 tylko przy nieszczelnym przyrządzie nadgłośniowym.",
-          "source": "ERC 2025 Adult Advanced Life Support (Resuscitation 215 (2025) 110769), „Concise guidelines for clinical practice”, sekcje „Treatment of in-hospital cardiac arrest”, „Airway and ventilation”, „ALS treatment algorithm”; ERC 2025 BLS – nie pobrano (P10-27); Dz.U. 2025 poz. 576, zał. 1 pkt 3 (RKO)",
+          "explanation": "Po rozpoznaniu NZK natychmiast rozpoczyna się RKO z minimalnymi przerwami, podłącza monitor/defibrylator i dąży do skutecznej wentylacji; ALS zaczyna się jak najwcześniej. Stosunek uciśnięć do oddechów w BLS (30:2) – ERC BLS 2025 nie pobrano; ERC ALS wspomina 30:2 tylko przy nieszczelnym przyrządzie nadgłośniowym.",
+          "source": "ERC 2025 Adult Advanced Life Support (Resuscitation 215 (2025) 110769), „Concise guidelines for clinical practice”, sekcje „Treatment of in-hospital cardiac arrest”, „Airway and ventilation”, „ALS treatment algorithm”; ERC 2025 BLS – nie pobrano; Dz.U. 2025 poz. 576, zał. 1 pkt 3 (RKO)",
           "grade": "poprawna",
           "explanationOrigin": "derived",
           "paramsAfter": {
@@ -8422,7 +8422,7 @@
           "next": "nzk-2",
           "correct": false,
           "critical": false,
-          "explanation": "Wstrząs jest wskazany tylko w rytmie defibrylacyjnym (VF/pVT); w asystolii i PEA nie defibryluje się. Najpierw RKO i ocena rytmu. [Ocena „niekrytyczny” = PROPOZYCJA, P10-27.]",
+          "explanation": "Wstrząs jest wskazany tylko w rytmie defibrylacyjnym (VF/pVT); w asystolii i PEA nie defibryluje się. Najpierw RKO i ocena rytmu.",
           "source": "ERC 2025 Adult Advanced Life Support (Resuscitation 215 (2025) 110769), „Concise guidelines for clinical practice”, sekcja „ALS treatment algorithm”",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -8468,7 +8468,7 @@
           "next": "nzk-2",
           "correct": false,
           "critical": true,
-          "explanation": "Brak natychmiastowej RKO przy NZK jest błędem krytycznym: każda minuta bez RKO pogarsza rokowanie. [Ocena „krytyczny” = PROPOZYCJA.]",
+          "explanation": "Brak natychmiastowej RKO przy NZK jest błędem krytycznym: każda minuta bez RKO pogarsza rokowanie.",
           "source": "ERC 2025 Adult Advanced Life Support (Resuscitation 215 (2025) 110769), „Concise guidelines for clinical practice”, sekcje „Treatment of in-hospital cardiac arrest”, „ALS treatment algorithm”; Dz.U. 2025 poz. 576, zał. 1 pkt 3",
           "grade": "błąd krytyczny",
           "explanationOrigin": "derived",
@@ -8656,7 +8656,7 @@
           "next": "nzk-3",
           "correct": false,
           "critical": false,
-          "explanation": "Przy asystolii i PEA nie ma wskazań do wstrząsu; schemat „adrenalina po trzecim wstrząsie” dotyczy rytmu defibrylacyjnego. [Ocena „niekrytyczny” = PROPOZYCJA.]",
+          "explanation": "Przy asystolii i PEA nie ma wskazań do wstrząsu; schemat „adrenalina po trzecim wstrząsie” dotyczy rytmu defibrylacyjnego.",
           "source": "ERC 2025 Adult Advanced Life Support (Resuscitation 215 (2025) 110769), „Concise guidelines for clinical practice”, sekcje „Vasopressor drugs”, „ALS treatment algorithm”",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -8936,7 +8936,7 @@
           "next": "koniec",
           "correct": false,
           "critical": false,
-          "explanation": "W zatrzymaniu krążenia obowiązuje standardowe ALS z adrenaliną dożylnie (lub doszpikowo); domięśniowa dotyczy pacjenta z zachowanym krążeniem. Ocena = PROPOZYCJA (P10-27).",
+          "explanation": "W zatrzymaniu krążenia obowiązuje standardowe ALS z adrenaliną dożylnie (lub doszpikowo); domięśniowa dotyczy pacjenta z zachowanym krążeniem. Ocena = PROPOZYCJA.",
           "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”; ERC 2025 Adult Advanced Life Support (Soar J. i in., Resuscitation 2025;215:110769, doi 10.1016/j.resuscitation.2025.110769), „Concise guidelines for clinical practice”",
           "grade": "błąd niekrytyczny",
           "explanationOrigin": "derived",
@@ -8982,7 +8982,7 @@
           "next": "koniec",
           "correct": false,
           "critical": true,
-          "explanation": "Hipoksja jest jedną z głównych przyczyn odwracalnych w NZK z anafilaksji; rezygnacja z wentylacji zostawia ją bez leczenia. Błąd krytyczny = PROPOZYCJA (P10-27).",
+          "explanation": "Hipoksja jest jedną z głównych przyczyn odwracalnych w NZK z anafilaksji; rezygnacja z wentylacji zostawia ją bez leczenia. Błąd krytyczny = PROPOZYCJA.",
           "source": "ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”; ERC 2025 Adult Advanced Life Support (Soar J. i in., Resuscitation 2025;215:110769, doi 10.1016/j.resuscitation.2025.110769), „Concise guidelines for clinical practice” („Airway and ventilation”)",
           "grade": "błąd krytyczny",
           "explanationOrigin": "derived",
@@ -9147,19 +9147,19 @@
     "afterArrestFails": true
   },
   "debrief": {
-    "summary": "Kolka nerkowa: ból nagły, falujący, z niepokojem ruchowym i promieniowaniem do pachwiny, często z krwiomoczem. Badanie brzucha służy wykluczeniu ostrego brzucha: miękki brzuch, ujemne objawy otrzewnowe i pęcherzykowe, dodatni objaw Goldflama po stronie bólu. U starszych z podobnym bólem trzeba pomyśleć o tętniaku aorty brzusznej. Bezmocz albo gorączka z pieczeniem przy kolce mogą oznaczać zablokowaną, zakażoną nerkę – to stan nagły urologiczny (EAU, rozdz. 3.4.2). Leczenie bólu: NLPZ pierwszego wyboru (EAU 2026; drugi wybór – opioidy lub ketamina, zalecenie słabe); w praktyce zespołów ketoprofen (np. Ketonal) z drotaweryną (np. No-Spa) i lidokainą 40 mg w worku 250 ml 0,9% NaCl, wlew ok. 5–10 min; paracetamol osobno. Lidokaina poza wskazaniami z ChPL (w worku jedna ampułka 2% = 40 mg). Drotawerynę podaje się powoli u leżącego – szybki bolus może gwałtownie obniżyć ciśnienie. PUŁAPKA: Pyralgina to metamizol; pacjent jest na niego uczulony. Pytanie o uczulenia i powiązanie nazwy handlowej z substancją chroni przed anafilaksją. W anafilaksji: odstawić lek, ułożyć płasko, adrenalina 0,5 mg domięśniowo w udo, powtórzyć po 5 min bez poprawy, płyny, tlen; antyhistaminiki nie mogą opóźniać adrenaliny (ERC 2025). Opioid nie był potrzebny – ból 5/10 i mniej wystarcza do transportu (recenzent). Recenzent zaleca ostrożność, gdyby za bólem stało zapalenie trzustki; przegląd Cochrane 2013 (5 badań, 227 chorych) nie wykazał różnicy w powikłaniach zapalenia trzustki po opioidach w porównaniu z innymi lekami – to obszar dyskusji (P10-12). Transport: szpital z urologią lub SOR, kierunek uzgadnia się z dyspozytorem (ustawa o PRM). Pacjent, który może iść, schodzi sam z asekuracją; zniesienie na krzesełku podnosi ryzyko upadku na schodach i kontuzji kręgosłupa ratownika (recenzent). Pacjent może zostać w domu, jeśli tego chce, pod warunkiem zaleceń: kontrola u lekarza z USG, dalsze leczenie bólu i kiedy wezwać pomoc ponownie. Ibuprofen to NLPZ, jak ketoprofen z karetki – nie łączy się dwóch NLPZ; odstęp czasowy: punkt do recenzji (P10-22). Po anafilaksji pacjent nie zostaje w domu – wymaga obserwacji (RCUK 2021). Jeśli doszło do NZK, scenariusz pozostaje niezaliczony; osobno wyświetla się wynik ścieżki ALS.",
+    "summary": "Kolka nerkowa: ból nagły, falujący, z niepokojem ruchowym i promieniowaniem do pachwiny, często z krwiomoczem. Badanie brzucha służy wykluczeniu ostrego brzucha: miękki brzuch, ujemne objawy otrzewnowe i pęcherzykowe, dodatni objaw Goldflama po stronie bólu. U starszych z podobnym bólem trzeba pomyśleć o tętniaku aorty brzusznej. Bezmocz albo gorączka z pieczeniem przy kolce mogą oznaczać zablokowaną, zakażoną nerkę – to stan nagły urologiczny (EAU, rozdz. 3.4.2). Leczenie bólu: NLPZ pierwszego wyboru (EAU 2026; drugi wybór – opioidy lub ketamina, zalecenie słabe); w praktyce zespołów ketoprofen (np. Ketonal) z drotaweryną (np. No-Spa) i lidokainą 40 mg w worku 250 ml 0,9% NaCl, wlew ok. 5–10 min; paracetamol osobno. Lidokaina poza wskazaniami z ChPL (w worku jedna ampułka 2% = 40 mg). Drotawerynę podaje się powoli u leżącego – szybki bolus może gwałtownie obniżyć ciśnienie. PUŁAPKA: Pyralgina to metamizol; pacjent jest na niego uczulony. Pytanie o uczulenia i powiązanie nazwy handlowej z substancją chroni przed anafilaksją. W anafilaksji: odstawić lek, ułożyć płasko, adrenalina 0,5 mg domięśniowo w udo, powtórzyć po 5 min bez poprawy, płyny, tlen; antyhistaminiki nie mogą opóźniać adrenaliny (ERC 2025). Opioid nie był potrzebny – ból ok. 6/10 lub mniej wystarcza do transportu (recenzent). Recenzent zaleca ostrożność, gdyby za bólem stało zapalenie trzustki; przegląd Cochrane 2013 (5 badań, 227 chorych) nie wykazał różnicy w powikłaniach zapalenia trzustki po opioidach w porównaniu z innymi lekami – to obszar dyskusji. Transport: szpital z urologią lub SOR, kierunek uzgadnia się z dyspozytorem (ustawa o PRM). Pacjent, który może iść, schodzi sam z asekuracją; zniesienie na krzesełku podnosi ryzyko upadku na schodach i kontuzji kręgosłupa ratownika (recenzent). Pacjent może zostać w domu, jeśli tego chce, pod warunkiem zaleceń: kontrola u lekarza z USG, dalsze leczenie bólu i kiedy wezwać pomoc ponownie. Ibuprofen to NLPZ, jak ketoprofen z karetki – nie łączy się dwóch NLPZ; odstęp czasowy: punkt do recenzji. Po anafilaksji pacjent nie zostaje w domu – wymaga obserwacji (RCUK 2021). Jeśli doszło do NZK, scenariusz pozostaje niezaliczony; osobno wyświetla się wynik ścieżki ALS.",
     "source": "EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; EAU Guidelines on Urolithiasis (2026), rozdz. 3.4.2 „Management of sepsis and/or anuria in obstructed kidney” i 3.4.2.a, s. 17–18; ChPL: drotaweryna, roztwór do wstrzykiwań 20 mg/ml (np. NO-SPA Ampułki, pozwolenie 00307), pkt 2, 4.1–4.4, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; ChPL: ketoprofen, roztwór do wstrzykiwań 50 mg/ml (np. Ketonal, pozwolenie 06595), pkt 4.1, 4.2, 4.3, 4.5, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; ChPL: metamizol, roztwór do wstrzykiwań 500 mg/ml (np. Pyralgin, pozwolenie 02056), pkt 4.1–4.3, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; Basurto Ona X, Rigau Comas D, Urrútia G. Opioids for acute pancreatitis pain (przegląd systematyczny, nie wytyczne). Cochrane Database Syst Rev 2013, Issue 7, CD009179, doi 10.1002/14651858.CD009179.pub2 (streszczenie i „Authors' conclusions”); ERC 2025 Special Circumstances in Resuscitation (Lott C. i in., Resuscitation 2025;215:110753, doi 10.1016/j.resuscitation.2025.110753), sekcja „Management and prevention of cardiac arrest due to anaphylaxis” i „Considerations for cardiac arrest in anaphylaxis”; pomocniczo: RCUK 2021 Emergency treatment of anaphylaxis, rozdz. 8.1–8.2 (obserwacja po anafilaksji, reakcje dwufazowe; RCUK Special Circumstances 2025 jej nie zawiera – zob. §13 i §10 karty); ChPL i ulotka: ibuprofen, tabletki powlekane 200 mg (np. IBUPROM, pozwolenie 00879), pkt 4.2–4.3; kategoria dostępności OTC wg Rejestru; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; ustawa z dnia 8 września 2006 r. o Państwowym Ratownictwie Medycznym (tekst jedn. Dz.U. 2026 poz. 141, wg LexLege.PB.pl, stan na 2026-12-06; nie z ISAP), art. 44 ust. 1 (ZRM transportuje osobę w stanie nagłego zagrożenia zdrowotnego do najbliższego, pod względem czasu dotarcia, SOR lub do szpitala wskazanego przez dyspozytora medycznego / wojewódzkiego lub krajowego koordynatora ratownictwa medycznego); decyzja recenzenta (Paweł Janowicz, 2026-12-06). Próg dydaktyczny ZRM Trener, nie wymóg żadnego towarzystwa naukowego.",
-    "criticalErrors": "Podanie metamizolu (np. Pyralginy) pacjentowi uczulonemu (propozycja, P10-10); zalecenie metamizolu do domu (propozycja, P10-21); w gałęzi anafilaksji: brak adrenaliny i.m. oraz pozostawienie w domu po anafilaksji (decyzja recenzenta 2026-12-06, 03:00–03:02); adrenalina 1 mg i.v. w bolusie (decyzja recenzenta, karta 02); posadzenie lub zejście pacjenta po anafilaksji (propozycja, P10-25); w ścieżce ALS: brak RKO lub rezygnacja z wentylacji (propozycja, P10-27).",
-    "alsResult": "Wynik ścieżki ALS (nzk-1…nzk-3) wyświetlany osobno; nie zmienia wyniku „niezaliczony” po NZK (decyzja Pawła 2026-12-06, jak w karcie 09).",
+    "criticalErrors": "Podanie metamizolu (np. Pyralginy) pacjentowi uczulonemu (propozycja); zalecenie metamizolu do domu (propozycja); w gałęzi anafilaksji: brak adrenaliny i.m. oraz pozostawienie w domu po anafilaksji (decyzja recenzenta 2026-12-06, 03:00–03:02); adrenalina 1 mg i.v. w bolusie (decyzja recenzenta, karta 02); posadzenie lub zejście pacjenta po anafilaksji (propozycja); w ścieżce ALS: brak RKO lub rezygnacja z wentylacji (propozycja).",
+    "alsResult": "Wynik ścieżki ALS wyświetlany osobno; nie zmienia wyniku „niezaliczony” po NZK (decyzja Pawła 2026-12-06, jak w karcie 09).",
     "pancreatitisOpioidNote": {
-      "text": "Opis neutralny: w przeglądzie Cochrane 2013 nie wykazano różnicy w powikłaniach i ciężkich działaniach niepożądanych po opioidach w bólu przy ostrym zapaleniu trzustki; w przeglądzie narracyjnym 2025 obawy przed opioidami wynikają głównie z danych przedklinicznych i retrospektywnych. Wytyczne ACG 2024 i UEG/EPC 2025 – nie przeczytano pełnego tekstu (P10-12).",
+      "text": "Opis neutralny: w przeglądzie Cochrane 2013 nie wykazano różnicy w powikłaniach i ciężkich działaniach niepożądanych po opioidach w bólu przy ostrym zapaleniu trzustki; w przeglądzie narracyjnym 2025 obawy przed opioidami wynikają głównie z danych przedklinicznych i retrospektywnych. Wytyczne ACG 2024 i UEG/EPC 2025 – nie przeczytano pełnego tekstu.",
       "source": "Basurto Ona X, Rigau Comas D, Urrútia G. Opioids for acute pancreatitis pain (przegląd systematyczny, nie wytyczne). Cochrane Database Syst Rev 2013, Issue 7, CD009179, doi 10.1002/14651858.CD009179.pub2 (streszczenie i „Authors' conclusions”); Knoph C.S., Pandanaboyana S., Optimising Pain Relief in Acute Pancreatitis: An Evidence-Based Approach (przegląd narracyjny), J Clin Med 2025;15(1):113, doi 10.3390/jcm15010113 (CC BY 4.0), rozdz. o opioidach",
       "openPoints": [
         "P10-12"
       ]
     },
     "nsaidComboNote": {
-      "text": "Ibuprofen w domu nie zaraz po ketoprofenie z karetki – oba to NLPZ (ChPL ibuprofenu pkt 4.3: przeciwwskazanie przy jednoczesnym stosowaniu innych NLPZ; ChPL ketoprofenu pkt 4.5: skojarzenie niezalecane). Odstęp – do recenzji (P10-22).",
+      "text": "Ibuprofen w domu nie zaraz po ketoprofenie z karetki – oba to NLPZ (ChPL ibuprofenu pkt 4.3: przeciwwskazanie przy jednoczesnym stosowaniu innych NLPZ; ChPL ketoprofenu pkt 4.5: skojarzenie niezalecane). Odstęp – do recenzji.",
       "source": "ChPL i ulotka: ibuprofen, tabletki powlekane 200 mg (np. IBUPROM, pozwolenie 00879), pkt 4.2–4.3; kategoria dostępności OTC wg Rejestru; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; ChPL: ketoprofen, roztwór do wstrzykiwań 50 mg/ml (np. Ketonal, pozwolenie 06595), pkt 4.1, 4.2, 4.3, 4.5, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.5",
       "openPoints": [
         "P10-22"
@@ -9206,13 +9206,13 @@
     "reviewDate": "— (przed recenzją)",
     "nextReviewDate": "DO UZUPEŁNIENIA",
     "unverified": [
-      "lidokaina w kolce – poza wskazaniami ChPL (dawka w worku 40 mg potwierdzona, P10-9 rozstrzygnięty)",
-      "objawy Goldflama i Chełmońskiego – brak źródła podręcznikowego (P10-1)",
-      "odstęp ketoprofen → ibuprofen (P10-22)",
-      "wszystkie liczby stanów (P10-2)",
-      "limity czasu (P10-4)",
-      "stopnie błędów poza decyzjami recenzenta (P10-5, P10-10, P10-25 i inne otwarte)",
-      "ACG 2024 i UEG 2025 – nie przeczytano pełnego tekstu (P10-12)"
+      "lidokaina w kolce – poza wskazaniami ChPL (dawka w worku 40 mg potwierdzona)",
+      "objawy Goldflama i Chełmońskiego – brak źródła podręcznikowego",
+      "odstęp ketoprofen → ibuprofen",
+      "wszystkie liczby stanów",
+      "limity czasu",
+      "stopnie błędów poza decyzjami recenzenta (część nadal otwarta)",
+      "ACG 2024 i UEG 2025 – nie przeczytano pełnego tekstu"
     ],
     "sourceType": "wytyczne (EAU, ERC; pomocniczo RCUK, RCEM/AACE), ChPL i ulotki z Rejestru, przegląd systematyczny (Cochrane), przegląd narracyjny (Knoph 2025), artykuł poglądowy (Macaluso 2012), jedno badanie RCT (Soleimanpour 2012), narzędzie WHO SBAR, akt prawny, wykaz leków (Dz.U.)",
     "guidelinesNote": "Zastosowanie w scenariuszu przedszpitalnym to adaptacja dydaktyczna. Parafraza własnymi słowami, bez przepisywania tabel, rysunków i algorytmów.",
@@ -9448,8 +9448,9 @@
     {
       "id": "P10-18",
       "step": "krok-2r",
-      "status": "otwarty",
-      "question": "Ponowna ocena: wymagane NRS, pulsoksymetr, ciśnienie i ocena skóry; ból ≤ 5/10 jako wystarczający do transportu – zatwierdzasz?"
+      "status": "zamknięty",
+      "question": "Ponowna ocena: wymagane NRS, pulsoksymetr, ciśnienie i ocena skóry; ból ≤ 5/10 jako wystarczający do transportu – zatwierdzasz?",
+      "decision": "zamknięty decyzjami recenzenta: 2026-12-16 14:49 – zdanie w uzasadnieniu kroku 2r: „Spadek bólu do ok. 6/10 lub mniej wystarcza do transportu” (v2.1); 2026-12-16 14:55 – „Tak, ujednolicić na 6/10”: debrief.summary i pola source (fentanyl, morfina, krok 2r) mówią „ok. 6/10 lub mniej” (v2.2). Uzasadnienia fentanylu i morfiny („ból spada do 3–5/10…”) bez zmian – opisują efekt opioidu. Źródło: Paweł Janowicz (karta pytań w czacie Doktora House, 2026-12-16 14:49 i 14:55)."
     },
     {
       "id": "P10-19",
@@ -9629,5 +9630,630 @@
       "text": "P10-34: zatwierdzam z poprawkami. Formuły można stosować po recenzji merytorycznej i po wprowadzeniu poprawek.",
       "fullNoteRef": "§13 karty .md (uwaga Prawnika w całości)"
     }
+  },
+  "changeHistoryV21": {
+    "data": "2026-12-16",
+    "podstawa": "v2 (JSON 0.2.0)",
+    "zrodlo": "Paweł Janowicz (karta pytań w czacie Doktora House, 2026-12-16 14:49)",
+    "zmiana": "krok-2r (krok 2a, ponowna ocena po lekach), uzasadnienie: „Spadek bólu do ok. 5/10 lub mniej wystarcza do transportu” → „Spadek bólu do ok. 6/10 lub mniej wystarcza do transportu”",
+    "bez zmian": "pozostałe teksty, wartości liczbowe, oceny, limity czasu i przejścia"
+  },
+  "editorialNotesV22": {
+    "opis": "v2.2 (2026-12-16): poprawka redakcyjna – z tekstów widocznych dla ucznia usunięto id węzłów (ana-N, nzk-N), numery punktów P10-xx, słowo didacticChoice i nawiasy wewnętrzne recenzenta. Bez zmian medycznych. Pole niewyświetlane w UI.",
+    "ujednolicenie610": {
+      "zrodlo": "Paweł Janowicz (karta pytań w czacie Doktora House, 2026-12-16 14:55)",
+      "zmiany": [
+        {
+          "pole": "nodes/krok-2/items/14/source",
+          "stare": "5/10 wystarcza do transportu",
+          "nowe": "ok. 6/10 lub mniej wystarcza do transportu"
+        },
+        {
+          "pole": "nodes/krok-2/items/32/source",
+          "stare": "5/10 wystarcza do transportu",
+          "nowe": "ok. 6/10 lub mniej wystarcza do transportu"
+        },
+        {
+          "pole": "nodes/krok-2r/source",
+          "stare": "5/10 wystarcza do transportu",
+          "nowe": "ok. 6/10 lub mniej wystarcza do transportu"
+        },
+        {
+          "pole": "debrief/summary",
+          "stare": "ból 5/10 i mniej wystarcza do transportu (recenzent)",
+          "nowe": "ból ok. 6/10 lub mniej wystarcza do transportu (recenzent)"
+        }
+      ]
+    },
+    "usunieteNawiasyWewnetrzne": [
+      {
+        "pole": "nodes/krok-w/timeout/consequence",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-1/timeout/consequence",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-1/actions/6/result",
+        "fragment": "[wynik: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-1/actions/7/result",
+        "fragment": "[wynik: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-1/actions/8/result",
+        "fragment": "[wynik: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-1b/timeout/consequence",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-2/situation",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-2/timeout/consequence",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/ana-1/situation",
+        "fragment": "[opis i liczby: PROPOZYCJA, P10-10, P10-2]"
+      },
+      {
+        "pole": "nodes/ana-1/timeout/consequence",
+        "fragment": "[PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/ana-2/situation",
+        "fragment": "[PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/ana-2/timeout/consequence",
+        "fragment": "[PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-2r/timeout/consequence",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-2r/actions/3/result",
+        "fragment": "[wynik: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-3/situation",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-3/timeout/consequence",
+        "fragment": "[PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-3a/situation",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-3a/timeout/consequence",
+        "fragment": "[PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-4/situation",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-4/timeout/consequence",
+        "fragment": "[PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-4a/situation",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-4a/timeout/consequence",
+        "fragment": "[PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-5/situation",
+        "fragment": "[piętro i liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-5/timeout/consequence",
+        "fragment": "[PROPOZYCJA]"
+      },
+      {
+        "pole": "nodes/krok-5a/situation",
+        "fragment": "[PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-5a/timeout/consequence",
+        "fragment": "[PROPOZYCJA]"
+      },
+      {
+        "pole": "nodes/krok-z/situation",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/nzk-1/situation",
+        "fragment": "[przejście: etap 3 drabiny pogorszenia w gałęzi anafilaksji]"
+      },
+      {
+        "pole": "nodes/nzk-1/options/2/explanation",
+        "fragment": "[Ocena „niekrytyczny” = PROPOZYCJA, P10-27.]"
+      },
+      {
+        "pole": "nodes/nzk-1/options/3/explanation",
+        "fragment": "[Ocena „krytyczny” = PROPOZYCJA.]"
+      },
+      {
+        "pole": "nodes/nzk-2/options/1/explanation",
+        "fragment": "[Ocena „niekrytyczny” = PROPOZYCJA.]"
+      },
+      {
+        "pole": "nodes/krok-6/sampleReportByVariant/A",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      },
+      {
+        "pole": "nodes/krok-6/sampleReportByVariant/B",
+        "fragment": "[liczby: PROPOZYCJA, P10-2]"
+      }
+    ],
+    "usunieteOdwolania": [
+      {
+        "pole": "nodes/krok-w/items/5/source",
+        "stare": "PROPOZYCJA (P10-6)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-w/items/8/source",
+        "stare": "PROPOZYCJA (P10-6)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-w/items/9/source",
+        "stare": "PROPOZYCJA (P10-30)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-w/items/10/source",
+        "stare": "PROPOZYCJA (P10-6)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-w/items/11/source",
+        "stare": "PROPOZYCJA (P10-6)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-w/items/12/source",
+        "stare": "PROPOZYCJA (P10-6)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-w/items/13/source",
+        "stare": "PROPOZYCJA (P10-6)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-1b/timeout/source",
+        "stare": "nie podręcznik – P10-1)",
+        "nowe": "nie podręcznik)"
+      },
+      {
+        "pole": "nodes/krok-1b/source",
+        "stare": "nie podręcznik – P10-1)",
+        "nowe": "nie podręcznik)"
+      },
+      {
+        "pole": "nodes/krok-1b/explanation",
+        "stare": "ok. 35 lat – propozycja, P10-3)",
+        "nowe": "ok. 35 lat – propozycja)"
+      },
+      {
+        "pole": "nodes/krok-2/items/12/explanation",
+        "stare": "w debriefie (P10-38)",
+        "nowe": "w debriefie"
+      },
+      {
+        "pole": "nodes/krok-2/items/12/doseStep/options/0/explanation",
+        "stare": "w debriefie (P10-8 rozstrzygnięty)",
+        "nowe": "w debriefie"
+      },
+      {
+        "pole": "nodes/krok-2/items/12/doseStep/options/2/explanation",
+        "stare": "PROPOZYCJA (P10-11)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-2/items/12/doseStep/options/3/explanation",
+        "stare": "PROPOZYCJA (P10-32)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-2/items/12/doseStep/options/4/explanation",
+        "stare": "PROPOZYCJA (P10-5)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-2/items/13/explanation",
+        "stare": "wybór w węźle ana-1.",
+        "nowe": "wybór przy pierwszej ocenie anafilaksji."
+      },
+      {
+        "pole": "nodes/krok-2/items/14/explanation",
+        "stare": "w debriefie (P10-12)",
+        "nowe": "w debriefie"
+      },
+      {
+        "pole": "nodes/krok-2/items/24/doseStep/options/0/explanation",
+        "stare": "w debriefie (P10-8 rozstrzygnięty)",
+        "nowe": "w debriefie"
+      },
+      {
+        "pole": "nodes/krok-2/items/24/doseStep/options/1/explanation",
+        "stare": "PROPOZYCJA (P10-31)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-2/items/24/doseStep/options/2/explanation",
+        "stare": "PROPOZYCJA (P10-5)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-2/items/24/doseStep/options/3/explanation",
+        "stare": "PROPOZYCJA (P10-5)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-2/items/25/explanation",
+        "stare": "Nieobowiązkowa (P10-14)",
+        "nowe": "Nieobowiązkowa"
+      },
+      {
+        "pole": "nodes/krok-2/items/25/doseStep/options/0/explanation",
+        "stare": "w debriefie (P10-8 rozstrzygnięty)",
+        "nowe": "w debriefie"
+      },
+      {
+        "pole": "nodes/krok-2/items/25/doseStep/options/1/explanation",
+        "stare": "PROPOZYCJA (P10-5)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-2/items/25/doseStep/options/2/explanation",
+        "stare": "PROPOZYCJA (P10-5)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-2/items/28/explanation",
+        "stare": "błąd KRYTYCZNY (propozycja, P10-10)",
+        "nowe": "błąd KRYTYCZNY (propozycja)"
+      },
+      {
+        "pole": "nodes/krok-2/items/28/explanation",
+        "stare": "gałęzi anafilaksji (węzeł ana-1)",
+        "nowe": "gałęzi anafilaksji (pierwsza ocena anafilaksji)"
+      },
+      {
+        "pole": "nodes/krok-2/items/29/explanation",
+        "stare": "czy zbędny (P10-15)",
+        "nowe": "czy zbędny"
+      },
+      {
+        "pole": "nodes/krok-2/items/32/explanation",
+        "stare": "w debriefie (P10-12)",
+        "nowe": "w debriefie"
+      },
+      {
+        "pole": "nodes/krok-2/items/37/explanation",
+        "stare": "PROPOZYCJA (P10-16)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-2/items/38/explanation",
+        "stare": "nieobowiązkowy (P10-14)",
+        "nowe": "nieobowiązkowy"
+      },
+      {
+        "pole": "nodes/krok-2/items/38/doseStep/options/0/explanation",
+        "stare": "masa ciała – PROPOZYCJA, P10-30)",
+        "nowe": "masa ciała – PROPOZYCJA)"
+      },
+      {
+        "pole": "nodes/krok-2/items/38/doseStep/options/1/explanation",
+        "stare": "PROPOZYCJA (P10-30)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-2/items/38/doseStep/options/2/explanation",
+        "stare": "PROPOZYCJA (P10-30)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-2/items/38/doseStep/options/3/explanation",
+        "stare": "PROPOZYCJA (P10-30)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-2/items/39/explanation",
+        "stare": "w tym kroku (propozycja, P10-15)",
+        "nowe": "w tym kroku (propozycja)"
+      },
+      {
+        "pole": "nodes/krok-2/items/39/explanation",
+        "stare": "częścią leczenia (ana-2)",
+        "nowe": "częścią leczenia (ocena po pierwszej dawce adrenaliny)"
+      },
+      {
+        "pole": "nodes/krok-2/items/44/explanation",
+        "stare": "w tym kroku (propozycja, P10-15)",
+        "nowe": "w tym kroku (propozycja)"
+      },
+      {
+        "pole": "nodes/krok-2/items/44/explanation",
+        "stare": "częścią leczenia (ana-2)",
+        "nowe": "częścią leczenia (ocena po pierwszej dawce adrenaliny)"
+      },
+      {
+        "pole": "nodes/krok-2/items/45/explanation",
+        "stare": "czy zbędny (P10-15)",
+        "nowe": "czy zbędny"
+      },
+      {
+        "pole": "nodes/krok-2/items/47/explanation",
+        "stare": "kliknięcie neutralne (propozycja, P10-15)",
+        "nowe": "kliknięcie neutralne (propozycja)"
+      },
+      {
+        "pole": "nodes/krok-2/items/47/explanation",
+        "stare": "W anafilaksji – ana-2.",
+        "nowe": "W anafilaksji – ocena po pierwszej dawce adrenaliny."
+      },
+      {
+        "pole": "nodes/ana-2/options/0/explanation",
+        "stare": "(rozbieżność, P10-25)",
+        "nowe": "(rozbieżność)"
+      },
+      {
+        "pole": "nodes/ana-2/options/1/explanation",
+        "stare": "PROPOZYCJA (P10-25)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/ana-2/options/2/explanation",
+        "stare": "PROPOZYCJA (P10-25)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/ana-2/options/3/explanation",
+        "stare": "PROPOZYCJA (P10-25)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-3/options/2/explanation",
+        "stare": "PROPOZYCJA (P10-20)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-3/options/3/explanation",
+        "stare": "(propozycja, P10-21)",
+        "nowe": "(propozycja)"
+      },
+      {
+        "pole": "nodes/krok-3a/options/3/explanation",
+        "stare": "PROPOZYCJA (P10-25)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-4/options/3/explanation",
+        "stare": "PROPOZYCJA (P10-19)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-4a/options/1/explanation",
+        "stare": "PROPOZYCJA (P10-19)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-4a/options/3/explanation",
+        "stare": "PROPOZYCJA (P10-19)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-5/options/2/explanation",
+        "stare": "PROPOZYCJA (P10-23)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-5/options/3/explanation",
+        "stare": "PROPOZYCJA (P10-23)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-5a/options/1/explanation",
+        "stare": "PROPOZYCJA (P10-25)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-5a/options/2/explanation",
+        "stare": "PROPOZYCJA (P10-25)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-5a/options/3/explanation",
+        "stare": "PROPOZYCJA (P10-25)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-6/schemaOptions/0/explanation",
+        "stare": "wyborem dydaktycznym (P10-24)",
+        "nowe": "wyborem dydaktycznym"
+      },
+      {
+        "pole": "nodes/krok-6/schemaOptions/1/explanation",
+        "stare": "wybór dydaktyczny (P10-24)",
+        "nowe": "wybór dydaktyczny"
+      },
+      {
+        "pole": "nodes/krok-6/schemaOptions/2/explanation",
+        "stare": "(propozycja, P10-24)",
+        "nowe": "(propozycja)"
+      },
+      {
+        "pole": "nodes/krok-6/schemaOptions/2/source",
+        "stare": "ocena = didacticChoice / P10-24",
+        "nowe": "ocena = wybór dydaktyczny"
+      },
+      {
+        "pole": "nodes/krok-6/source",
+        "stare": "punktacja = didacticChoice / P10-24.",
+        "nowe": "punktacja = wybór dydaktyczny."
+      },
+      {
+        "pole": "nodes/krok-z/items/1/choiceStep/options/1/explanation",
+        "stare": "PROPOZYCJA (P10-21)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-z/items/1/choiceStep/options/2/explanation",
+        "stare": "punkt do recenzji (P10-22)",
+        "nowe": "punkt do recenzji"
+      },
+      {
+        "pole": "nodes/krok-z/items/1/choiceStep/options/3/explanation",
+        "stare": "(propozycja, P10-21)",
+        "nowe": "(propozycja)"
+      },
+      {
+        "pole": "nodes/krok-z/items/2/source",
+        "stare": "PROPOZYCJA recenzentowi (P10-20)",
+        "nowe": "PROPOZYCJA recenzentowi"
+      },
+      {
+        "pole": "nodes/krok-z/items/4/source",
+        "stare": "PROPOZYCJA (P10-20)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/krok-z/items/6/source",
+        "stare": "PROPOZYCJA (P10-20)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/nzk-1/options/0/explanation",
+        "stare": "nie pobrano (P10-27)",
+        "nowe": "nie pobrano"
+      },
+      {
+        "pole": "nodes/nzk-1/options/0/source",
+        "stare": "nie pobrano (P10-27)",
+        "nowe": "nie pobrano"
+      },
+      {
+        "pole": "nodes/nzk-3/options/1/explanation",
+        "stare": "PROPOZYCJA (P10-27)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "nodes/nzk-3/options/2/explanation",
+        "stare": "PROPOZYCJA (P10-27)",
+        "nowe": "PROPOZYCJA"
+      },
+      {
+        "pole": "debrief/summary",
+        "stare": "obszar dyskusji (P10-12)",
+        "nowe": "obszar dyskusji"
+      },
+      {
+        "pole": "debrief/summary",
+        "stare": "punkt do recenzji (P10-22)",
+        "nowe": "punkt do recenzji"
+      },
+      {
+        "pole": "debrief/criticalErrors",
+        "stare": "uczulonemu (propozycja, P10-10)",
+        "nowe": "uczulonemu (propozycja)"
+      },
+      {
+        "pole": "debrief/criticalErrors",
+        "stare": "do domu (propozycja, P10-21)",
+        "nowe": "do domu (propozycja)"
+      },
+      {
+        "pole": "debrief/criticalErrors",
+        "stare": "po anafilaksji (propozycja, P10-25)",
+        "nowe": "po anafilaksji (propozycja)"
+      },
+      {
+        "pole": "debrief/criticalErrors",
+        "stare": "z wentylacji (propozycja, P10-27)",
+        "nowe": "z wentylacji (propozycja)"
+      },
+      {
+        "pole": "debrief/alsResult",
+        "stare": "Wynik ścieżki ALS (nzk-1…nzk-3) wyświetlany",
+        "nowe": "Wynik ścieżki ALS wyświetlany"
+      },
+      {
+        "pole": "debrief/pancreatitisOpioidNote/text",
+        "stare": "pełnego tekstu (P10-12)",
+        "nowe": "pełnego tekstu"
+      },
+      {
+        "pole": "debrief/nsaidComboNote/text",
+        "stare": "do recenzji (P10-22)",
+        "nowe": "do recenzji"
+      },
+      {
+        "pole": "credibility/unverified/0",
+        "stare": "potwierdzona, P10-9 rozstrzygnięty)",
+        "nowe": "potwierdzona)"
+      },
+      {
+        "pole": "credibility/unverified/1",
+        "stare": "podręcznikowego (P10-1)",
+        "nowe": "podręcznikowego"
+      },
+      {
+        "pole": "credibility/unverified/2",
+        "stare": "ibuprofen (P10-22)",
+        "nowe": "ibuprofen"
+      },
+      {
+        "pole": "credibility/unverified/3",
+        "stare": "liczby stanów (P10-2)",
+        "nowe": "liczby stanów"
+      },
+      {
+        "pole": "credibility/unverified/4",
+        "stare": "limity czasu (P10-4)",
+        "nowe": "limity czasu"
+      },
+      {
+        "pole": "credibility/unverified/5",
+        "stare": "(P10-5, P10-10, P10-25 i inne otwarte)",
+        "nowe": "(część nadal otwarta)"
+      },
+      {
+        "pole": "credibility/unverified/6",
+        "stare": "pełnego tekstu (P10-12)",
+        "nowe": "pełnego tekstu"
+      }
+    ],
+    "pozostawione": [
+      "credibility/teamRole: „[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]”",
+      "credibility/reviewers/1/name: „[imię i nazwisko — po przeglądzie prawnym]”",
+      "nodes/krok-6/sampleReportByVariant/A i B: „godz. [..]” – miejsce na godzinę w raporcie wzorcowym, nie notatka recenzenta"
+    ]
+  },
+  "changeHistoryV22": {
+    "data": "2026-12-16",
+    "podstawa": "v2.1 (JSON 0.2.1)",
+    "zmiany": [
+      "ujednolicenie progu bólu wystarczającego do transportu na „ok. 6/10 lub mniej” w debrief.summary i w polach source (fentanyl, morfina, krok 2r) – Paweł Janowicz (karta pytań w czacie Doktora House, 2026-12-16 14:55)",
+      "poprawka redakcyjna tekstów widocznych dla ucznia (jak karta 09 v5.5)",
+      "P10-18 zamknięty w openPointsDetail"
+    ]
   }
 }
