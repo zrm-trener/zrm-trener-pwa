@@ -992,3 +992,22 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .lek-chips .chip { padding-left: 16px; padding-right: 16px; }
 .lek-chips .chip[aria-pressed="true"] { padding-left: 8px; }
 .lek-chips .chip { gap: 8px; }
+
+/* 3. chipy filtrów Wiedza → Leki: układ D (zawijanie do kolejnych rzędów) wg makieta-wiedza-leki-spec-v2.1-chipy.md, wybór Michała przekazany przez Projektanta */
+.lek-chips {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  column-gap: 8px;
+  row-gap: 8px;
+  padding: 0 16px;
+}
+.lek-chips .chip {
+  flex: none;
+  min-height: 40px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.lek-chips .chip[aria-pressed="true"] { padding-left: 8px; }
+.lek-chips .chip::after { content: ""; position: absolute; inset: -4px 0; }
+.lek-chips-wrap::after,
+.lek-chips-wrap::before { display: none; }
