@@ -387,6 +387,12 @@ export function applyParamsAfterCombos(node, okItems, paramsAfter, variant) {
   const ca = hit ? afterFor(hit, variant) : null;
   return ca ? { ...(paramsAfter || {}), ...ca } : paramsAfter;
 }
+/** v5.4: lista pól carry dla wariantu – carryForwardByVariant[wariant], a gdy go nie ma, carryForward (bez zmian względem v5.2). */
+export function carryFieldsFor(combo, variant) {
+  const byV = combo?.carryForwardByVariant;
+  if (byV && typeof byV === "object" && !Array.isArray(byV) && Array.isArray(byV[variant])) return byV[variant];
+  return combo?.carryForward;
+}
 function evalDrugs(node, work, ctx) {
   const items = node.items || [];
   const given = (work.drugs || []).map((d) => ({ ...d, item: items.find((i) => i.id === d.itemId) }))
@@ -444,9 +450,10 @@ function evalDrugs(node, work, ctx) {
       paramsAfter = applyParamsAfterCombos(node, okItems, paramsAfter, ctx.variant);
       const mc = matchParamsCombo(node, okItems); // komunikat tylko bez błędnej ampułki/dawki; tekst z JSON bez zmian, niezależny od wariantu
       if (typeof mc?.message === "string" && mc.message.trim()) comboMessage = mc.message;
-      if (Array.isArray(mc?.carryForward) && mc.carryForward.length) { // wartość z KOŃCOWEGO paramsAfter (po kombinacji), trend "none" (po pierwszym pomiarze)
+      const carryList = carryFieldsFor(mc, ctx.variant); // v5.4: carryForwardByVariant[wariant] ma pierwszeństwo przed carryForward
+      if (Array.isArray(carryList) && carryList.length) { // wartość z KOŃCOWEGO paramsAfter (po kombinacji), trend "none" (po pierwszym pomiarze)
         const vals = {};
-        for (const f of mc.carryForward) if (paramsAfter?.[f]) vals[f] = { value: String(paramsAfter[f].value), trend: "none" };
+        for (const f of carryList) if (paramsAfter?.[f]) vals[f] = { value: String(paramsAfter[f].value), trend: "none" };
         if (Object.keys(vals).length) carryForward = vals;
       }
     }
@@ -578,6 +585,18 @@ export function validateInteractive(node, scenario) {
         else for (const f of c.carryForward) {
           if (!(scenario?.paramSchema || []).some((p) => p.id === f)) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: carryForward – parametr „${f}” nie istnieje w paramSchema.`);
           else if (!maps.length || !maps.every((m) => m && Object.prototype.hasOwnProperty.call(m, f))) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: carryForward – parametr „${f}” musi być we wszystkich mapach paramsAfter kombinacji.`);
+        }
+      }
+      if (c.carryForwardByVariant != null) { // v5.4: obiekt { A: [...], B: [...] }; każda lista jak carryForward; pola muszą być w mapie paramsAfter TEGO wariantu
+        const bv = c.carryForwardByVariant;
+        if (typeof bv !== "object" || Array.isArray(bv) || !bv) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: carryForwardByVariant musi być obiektem { wariant: [id parametrów] }.`);
+        else for (const [vk, lst] of Object.entries(bv)) {
+          if (!Array.isArray(lst) || !lst.length || new Set(lst).size !== lst.length) { errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: carryForwardByVariant.${vk} musi być niepustą tablicą bez powtórzeń.`); continue; }
+          const vm = afterFor(c, vk);
+          for (const f of lst) {
+            if (!(scenario?.paramSchema || []).some((p) => p.id === f)) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: carryForwardByVariant.${vk} – parametr „${f}” nie istnieje w paramSchema.`);
+            else if (!vm || !Object.prototype.hasOwnProperty.call(vm, f)) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: carryForwardByVariant.${vk} – parametr „${f}” musi być w mapie paramsAfter wariantu ${vk}.`);
+          }
         }
       }
       if (!maps.length) errs.push(`Węzeł „${k}”, kombinacja „${c.id}”: brak paramsAfter / paramsAfterByVariant / paramsAfterVariantB.`);
