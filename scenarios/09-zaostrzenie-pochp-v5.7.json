@@ -1,6 +1,6 @@
 {
   "id": "pochp-01",
-  "version": "0.5.5",
+  "version": "0.5.7",
   "title": "Zaostrzenie POChP – duszność u starszej pacjentki",
   "status": "testowy",
   "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
@@ -19,7 +19,7 @@
   "level": "Średniozaawansowany",
   "estimatedMinutes": 12,
   "free": false,
-  "contentUpdated": "2026-12-16",
+  "contentUpdated": "2026-12-17",
   "disclaimer": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
   "startNodeId": "krok-w",
   "scene": {
@@ -30,8 +30,8 @@
     "text": "Starsza kobieta zgłasza złe samopoczucie, trudności w oddychaniu, duszność."
   },
   "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
-  "cardFile": "09-zaostrzenie-pochp-v5.5.md",
-  "cardVersion": "0.5.5 (v5.5)",
+  "cardFile": "09-zaostrzenie-pochp-v5.7.md",
+  "cardVersion": "0.5.7 (v5.7)",
   "categoryProposal": true,
   "categoryNote": "Kategoria 'als' – propozycja (scenariusz zawiera ścieżkę ALS po NZK); `free: false` – propozycja; do decyzji Michała.",
   "openPoints": [
@@ -3759,10 +3759,96 @@
                     "trend": "none"
                   }
                 }
+              },
+              {
+                "id": "h2",
+                "label": "25 mg i.v.",
+                "next": "krok-3r",
+                "correct": false,
+                "critical": false,
+                "explanation": "Dawka 25 mg to dawka poniżej zakresu jednorazowego dla dorosłych podanego w ChPL (zwykle jednorazowo 100–250 mg, w stanach ciężkich 100–500 mg). W tym scenariuszu poprawna jest dawka 200 mg i.v. (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:57–02:59).",
+                "source": "ChPL Corhydron 25 i Corhydron 100, proszek i rozpuszczalnik do sporządzania roztworu do wstrzykiwań lub do infuzji (Bausch Health Ireland Ltd.; pozwolenia nr 10476 i 10477), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13; data zatwierdzenia tekstu w dokumencie niepodana (metadane pliku z RPL: 2025-09-29) (dorośli: zwykle jednorazowo 100–250 mg, w stanach ciężkich 100–500 mg); decyzja recenzenta (Paweł Janowicz, 2026-12-06), 02:57–02:59 (dawka 200 mg i.v.)",
+                "grade": "błąd niekrytyczny",
+                "explanationOrigin": "derived",
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "88",
+                    "trend": "down"
+                  },
+                  "oddech": {
+                    "value": "28",
+                    "trend": "up"
+                  },
+                  "tetno": {
+                    "value": "110",
+                    "trend": "up"
+                  },
+                  "rr": {
+                    "value": "145/88",
+                    "trend": "up"
+                  },
+                  "etco2": {
+                    "value": "47",
+                    "trend": "up"
+                  },
+                  "avpu": {
+                    "value": "A",
+                    "trend": "none"
+                  }
+                },
+                "consequence": "Dawka za mała; leczenie przeciwzapalne niewystarczające, stan bez poprawy.",
+                "openPoints": [
+                  "P09-42"
+                ],
+                "proposal": true,
+                "stageDelta": -1
+              },
+              {
+                "id": "h3",
+                "label": "2 g domięśniowo",
+                "next": "krok-3r",
+                "correct": false,
+                "critical": false,
+                "explanation": "Dawka 2 g (2000 mg) znacznie przekracza zakres jednorazowy dla dorosłych podany w ChPL (zwykle jednorazowo 100–250 mg, w stanach ciężkich 100–500 mg) i jest 10-krotnie wyższa od poprawnej w tym scenariuszu dawki 200 mg. Dodatkowo droga domięśniowa daje zbyt wolny początek działania: lek osiąga najwyższe stężenie we krwi dopiero po 60–90 minutach, a w tym scenariuszu drogą podania jest droga dożylna (decyzja recenzenta, Paweł Janowicz, 2026-12-06, 02:57–02:59).",
+                "source": "ChPL Corhydron 25 i Corhydron 100, proszek i rozpuszczalnik do sporządzania roztworu do wstrzykiwań lub do infuzji (Bausch Health Ireland Ltd.; pozwolenia nr 10476 i 10477), pkt 4.1, 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13; data zatwierdzenia tekstu w dokumencie niepodana (metadane pliku z RPL: 2025-09-29) (dorośli: zwykle jednorazowo 100–250 mg, w stanach ciężkich 100–500 mg; sposób podawania: wstrzyknięcie dożylne, infuzja dożylna lub wstrzyknięcie domięśniowe); ChPL Corhydron, pkt 5.2 (po podaniu domięśniowym maksymalne stężenie we krwi po 60–90 minutach); ChPL Corhydron, pkt 4.9 (ostre przedawkowanie nawet dużych ilości hydrokortyzonu rzadko stanowi problem kliniczny); decyzja recenzenta (Paweł Janowicz, 2026-12-06), 02:57–02:59 (dawka 200 mg, droga dożylna); poprawka recenzenta (Paweł Janowicz, 2026-12-17 23:45, przez Ordynatora): h3 „2 g domięśniowo”",
+                "grade": "błąd niekrytyczny",
+                "explanationOrigin": "derived",
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "88",
+                    "trend": "down"
+                  },
+                  "oddech": {
+                    "value": "28",
+                    "trend": "up"
+                  },
+                  "tetno": {
+                    "value": "110",
+                    "trend": "up"
+                  },
+                  "rr": {
+                    "value": "145/88",
+                    "trend": "up"
+                  },
+                  "etco2": {
+                    "value": "47",
+                    "trend": "up"
+                  },
+                  "avpu": {
+                    "value": "A",
+                    "trend": "none"
+                  }
+                },
+                "consequence": "Dawka wielokrotnie za duża i działanie opóźnione; stan bez poprawy.",
+                "openPoints": [
+                  "P09-42"
+                ],
+                "proposal": true,
+                "stageDelta": -1
               }
             ],
-            "singleOption": true,
-            "reviewNote": "Jedyna opcja dawki to 200 mg i.v. (decyzja recenzenta). Nie dodano dystraktorów dawki, bo nie ma ich w źródłach karty — nie zgadujemy. Czy dodać dystraktory: P09-42 (propozycja: tylko ze źródłem albo jako `didacticChoice`).",
+            "singleOption": false,
+            "reviewNote": "Od v5.6 trzy opcje dawki: h1 200 mg i.v. (poprawna, decyzja recenzenta) oraz dystraktory h2 i h3 dodane na prośbę recenzenta z 2026-12-17 23:36 (trzy odpowiedzi do wyboru). Dystraktory oparte na ChPL Corhydron (zakres dawki jednorazowej dla dorosłych; drogi podania i czas wchłaniania po podaniu domięśniowym). Wcześniej (do v5.5): jedyna opcja dawki to 200 mg i.v.; P09-42 pytał, czy dodać dystraktory. Dobór dystraktorów do akceptacji recenzenta.",
             "openPoints": [
               "P09-42"
             ]
@@ -4089,6 +4175,92 @@
                     "trend": "none"
                   }
                 }
+              },
+              {
+                "id": "m2",
+                "label": "2 g i.v. w szybkim bolusie",
+                "next": "krok-3r",
+                "correct": false,
+                "critical": false,
+                "explanation": "ChPL zaleca, aby szybkość wstrzyknięcia siarczanu magnezu nie przekraczała 1,5 ml na minutę 10% roztworu lub jego odpowiednika, a w ostrym napadzie astmy podaje 1,2–2 g dożylnie przez 20 minut. Szybki bolus grozi spadkiem ciśnienia tętniczego i depresją oddechową; 2 g podaje się w powolnym wlewie przez 20 minut.",
+                "source": "ChPL Inj. Magnesii Sulfurici 20% Polpharma, 200 mg/ml, roztwór do wstrzykiwań (Zakłady Farmaceutyczne Polpharma S.A.; pozwolenie nr 00445), pkt 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13; data zatwierdzenia tekstu w dokumencie niepodana (metadane pliku z RPL: 2021-02-15) (szybkość wstrzyknięcia nie większa niż 1,5 ml/min 10% roztworu lub jego odpowiednika; ostry napad astmy: 1,2–2 g i.v. przez 20 minut; szybkie podanie 3–4 g w ciągu 30 sekund opisane tylko dla napadowego częstoskurczu nadkomorowego, z zaleceniem dużej ostrożności)",
+                "grade": "błąd niekrytyczny",
+                "explanationOrigin": "derived",
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "88",
+                    "trend": "down"
+                  },
+                  "oddech": {
+                    "value": "28",
+                    "trend": "up"
+                  },
+                  "tetno": {
+                    "value": "110",
+                    "trend": "up"
+                  },
+                  "rr": {
+                    "value": "145/88",
+                    "trend": "up"
+                  },
+                  "etco2": {
+                    "value": "47",
+                    "trend": "up"
+                  },
+                  "avpu": {
+                    "value": "A",
+                    "trend": "none"
+                  }
+                },
+                "consequence": "Ryzyko spadku ciśnienia i depresji oddechowej.",
+                "openPoints": [
+                  "P09-41"
+                ],
+                "proposal": true,
+                "stageDelta": -1
+              },
+              {
+                "id": "m3",
+                "label": "6 g domięśniowo",
+                "next": "krok-3r",
+                "correct": false,
+                "critical": false,
+                "explanation": "Dawka 6 g (30 ml roztworu 20%) podana domięśniowo to schemat z ChPL dla stanów zagrożenia rzucawką i rzucawki, nie dla obturacji oskrzeli. ChPL podaje też, że po podaniu domięśniowym działanie występuje po około 1 godzinie. W tym scenariuszu poprawne jest 2 g i.v. w ciągu 20 minut.",
+                "source": "ChPL Inj. Magnesii Sulfurici 20% Polpharma, 200 mg/ml, roztwór do wstrzykiwań (Zakłady Farmaceutyczne Polpharma S.A.; pozwolenie nr 00445), pkt 4.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), odczyt 2026-12-13; data zatwierdzenia tekstu w dokumencie niepodana (metadane pliku z RPL: 2021-02-15) (rzucawka: 30 ml 20% roztworu domięśniowo, czyli 6 g); ChPL, pkt 5.2 (po podaniu domięśniowym działanie po około 1 godzinie)",
+                "grade": "błąd niekrytyczny",
+                "explanationOrigin": "derived",
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "88",
+                    "trend": "down"
+                  },
+                  "oddech": {
+                    "value": "28",
+                    "trend": "up"
+                  },
+                  "tetno": {
+                    "value": "110",
+                    "trend": "up"
+                  },
+                  "rr": {
+                    "value": "145/88",
+                    "trend": "up"
+                  },
+                  "etco2": {
+                    "value": "47",
+                    "trend": "up"
+                  },
+                  "avpu": {
+                    "value": "A",
+                    "trend": "none"
+                  }
+                },
+                "consequence": "Dawka i droga nieodpowiednie dla zaostrzenia POChP; działanie opóźnione.",
+                "openPoints": [
+                  "P09-41"
+                ],
+                "proposal": true,
+                "stageDelta": -1
               }
             ]
           },
@@ -11861,5 +12033,32 @@
       "usunięte oznaczenia zapisane w editorialNotesV55 (pole niewyświetlane)"
     ],
     "osluchiwanie3bWariantB": "bez zmian; pytanie Defibrylatora o brak „lekka poprawa” w tyl-04-l/p opisane w raporcie (najpewniej celowe, do potwierdzenia przez Pawła)"
+  },
+  "changeHistoryV56": {
+    "data": "2026-12-17",
+    "podstawa": "v5.5 (JSON 0.5.5)",
+    "powod": "uwaga recenzenta Pawła Janowicza z 2026-12-17 23:36, przekazana przez Ordynatora: „W scenariuszu z pochp przy podaży leków magnez i hydrokortyzon jest do wyboru tylko jedna odpowiedź. Zmień tak żeby były trzy do wyboru.”",
+    "zakres": "krok 3, podkroki dawki lp-23 (hydrokortyzon) i lp-28 (siarczan magnezu): dodane po dwa dystraktory; poza tym tylko metadane wersji. Pozostałe liczby, parametry, kombinacje, oceny, limity i przejścia bez zmian",
+    "zmiany": [
+      "lp-23 doseStep.options: dodane h2 „25 mg i.v.” i h3 „200 mg domięśniowo” (błąd niekrytyczny), schemat pól jak e2/e3 deksametazonu",
+      "lp-28 doseStep.options: dodane m2 „2 g i.v. w szybkim bolusie” i m3 „6 g domięśniowo” (błąd niekrytyczny), schemat pól jak e2 deksametazonu",
+      "lp-23 doseStep.singleOption: true → false (opcji jest teraz trzy); reviewNote zaktualizowana (widoczna tylko w trybie recenzenta)",
+      "wersja 0.5.5 → 0.5.6, cardFile, cardVersion, contentUpdated 2026-12-17"
+    ],
+    "doRecenzji": "dobór dystraktorów h2, h3, m2, m3 i ich ocena jako błąd niekrytyczny (jak e2/e3) – do akceptacji Pawła Janowicza; parametry po błędnej dawce przejęte z e2/e3 (propozycja)",
+    "uwagaSilnik": "paramsAfter błędnych opcji (jak e2/e3) nie ma wartości dla wariantu B – w wariancie B po błędnej dawce silnik pokaże wartości wariantu A; tak samo działa już przy e2/e3"
+  },
+  "changeHistoryV57": {
+    "data": "2026-12-17",
+    "podstawa": "v5.6 (JSON 0.5.6)",
+    "powod": "recenzent Paweł Janowicz, 2026-12-17 23:45, przez Ordynatora: akceptacja zestawu v5.6 z jedną poprawką – w lp-23 (hydrokortyzon) opcja h3 „200 mg domięśniowo” → „2 g domięśniowo”",
+    "zakres": "tylko opcja h3 w podkroku dawki hydrokortyzonu (label, explanation, source, consequence) oraz metadane wersji; h1, h2, m1, m2, m3 i cała pozostała treść bez zmian",
+    "zmiany": [
+      "lp-23 doseStep.options h3 label: „200 mg domięśniowo” → „2 g domięśniowo”",
+      "h3 explanation i source: uzasadnienie na podstawie ChPL Corhydron pkt 4.2 (zakres jednorazowy dla dorosłych), pkt 5.2 (szczyt po podaniu domięśniowym po 60–90 minutach) i pkt 4.9 (ostre przedawkowanie)",
+      "h3 consequence: „Działanie opóźnione; stan bez poprawy.” → „Dawka wielokrotnie za duża i działanie opóźnione; stan bez poprawy.”",
+      "wersja 0.5.6 → 0.5.7, cardFile, cardVersion"
+    ],
+    "ocena": "grade „błąd niekrytyczny” bez zmian – jak e2/e3/h2/m2/m3; ChPL pkt 4.9: ostre przedawkowanie nawet dużych ilości hydrokortyzonu rzadko stanowi problem kliniczny, więc brak podstaw do błędu krytycznego"
   }
 }
