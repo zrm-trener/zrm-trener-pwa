@@ -3,40 +3,418 @@
   "highlight": {
     "id": "erc2025",
     "title": "Co się zmieniło w ERC 2025",
-    "subtitle": "[krótkie lekcje — treść po recenzji]",
+    "subtitle": "5 krótkich lekcji · treść do weryfikacji",
     "free": true,
     "lessons": [
       {
         "id": "l1",
-        "title": "Lekcja 1 · [temat po recenzji]",
-        "minutes": 6,
-        "state": "free"
+        "title": "Lekcja 1 · Defibrylacja w ALS dorosłych",
+        "minutes": 7,
+        "state": "free",
+        "status": "Treść do weryfikacji",
+        "summary": "Drobnofalowe VF, ułożenie elektrody bocznej, postępowanie w opornym VF i wybór między AED a defibrylatorem manualnym.",
+        "sections": [
+          {
+            "heading": "Co się zmieniło",
+            "paragraphs": [
+              "Wytyczne z 2025 roku kładą większy nacisk na cztery rzeczy: jak najwcześniejsze rozpoczęcie ALS, skuteczną wentylację razem z dobrej jakości uciskaniem klatki piersiowej, prawidłowe ułożenie elektrody bocznej (koniuszkowej) oraz potwierdzenie położenia rurki intubacyjnej kapnografią z krzywą. Z algorytmu zniknęło uderzenie przedsercowe, a wapń i wodorowęglan sodu nie mają zastosowania w RKO poza bardzo szczególnymi wskazaniami."
+            ]
+          },
+          {
+            "heading": "Rytm do defibrylacji",
+            "bullets": [
+              "VF defibrylujemy od razu, niezależnie od amplitudy. Dotyczy to także drobnofalowego VF, jeśli rytm jest wyraźnie oceniony jako VF.",
+              "Wstrząsy wykonujemy pojedynczo, a po każdym od razu wracamy do uciskania przez 2 minuty.",
+              "Defibrylator ładujemy w trakcie uciskania, żeby przerwa przed wstrząsem i po nim była jak najkrótsza. Cel to przerwa w uciskaniu krótsza niż 5 sekund.",
+              "Nie defibrylujemy podczas ręcznego uciskania klatki piersiowej, także w rękawiczkach, bo to niebezpieczne dla ratownika. Przy uciskaniu mechanicznym wstrząs można bezpiecznie wykonać bez przerywania pracy urządzenia.",
+              "Tlen z maski, wąsów tlenowych albo worka samorozprężalnego odsuwamy na co najmniej 1 m od klatki piersiowej, żeby ograniczyć ryzyko pożaru."
+            ]
+          },
+          {
+            "heading": "Elektrody",
+            "bullets": [
+              "Na początek wybieramy ułożenie przednio-boczne. Elektroda boczna (koniuszkowa) powinna leżeć pod pachą, w linii pachowej środkowej. To jej położenie jest w 2025 roku szczególnie podkreślone.",
+              "Elektrody samoprzylepne są wygodniejsze niż łyżki: pozwalają monitorować i defibrylować bez trzymania ich w rękach, a ratownik może stać z dala od pacjenta.",
+              "U pacjenta ze wszczepionym stymulatorem albo kardiowerterem-defibrylatorem elektrodę kładziemy dalej niż 8 cm od urządzenia albo wybieramy inne ułożenie."
+            ]
+          },
+          {
+            "heading": "Oporne VF",
+            "bullets": [
+              "O opornym VF mówimy, gdy VF utrzymuje się po trzech kolejnych wstrząsach.",
+              "Najpierw sprawdzamy, czy elektrody w ułożeniu przednio-bocznym są dobrze położone.",
+              "Jeśli tak, rozważamy zmianę wektora defibrylacji, czyli inne ułożenie elektrod, na przykład przednio-tylne. Elektrodę przednią kładziemy po lewej stronie mostka, możliwie poza tkanką piersiową. Elektrodę tylną kładziemy na tej samej wysokości, przyśrodkowo od lewej łopatki.",
+              "Po nieskutecznym trzecim wstrząsie przygotowujemy nowy komplet elektrod, żeby założyć go przy następnej ocenie rytmu. Jeśli trzeba, golimy miejsca, w których będą leżeć.",
+              "Po nieskutecznym wstrząsie można też rozważyć zwiększenie energii kolejnych wstrząsów.",
+              "Podwójnej sekwencyjnej defibrylacji dwoma defibrylatorami ERC nie zaleca rutynowo, bo jest trudna w praktyce, a dowody na jej skuteczność są ograniczone."
+            ]
+          },
+          {
+            "heading": "AED czy defibrylator manualny",
+            "bullets": [
+              "Z trybu manualnego korzysta tylko ratownik, który szybko i trafnie rozpozna rytm zatrzymania krążenia (w ciągu 5 sekund) i w razie potrzeby bezpiecznie wykona wstrząs z minimalną przerwą w uciskaniu.",
+              "Ratownik prowadzący ALS powinien sprawnie obsługiwać zarówno AED, jak i defibrylator manualny.",
+              "Jeśli AED pracuje już przed przyjazdem zespołu ALS, stosujemy się do jego komunikatów. Jeśli to możliwe, przechodzimy na defibrylator manualny w trakcie 2-minutowego cyklu RKO."
+            ]
+          },
+          {
+            "heading": "W karetce",
+            "bullets": [
+              "Drobnofalowe VF na monitorze to nadal VF, które należy defibrylować.",
+              "Przy opornym VF najpierw skontroluj ułożenie elektrod, potem rozważ zmianę na ułożenie przednio-tylne i nowy komplet elektrod."
+            ]
+          }
+        ],
+        "quiz": {
+          "question": "Po trzech kolejnych wstrząsach u dorosłego nadal utrzymuje się VF, a elektrody w ułożeniu przednio-bocznym leżą prawidłowo. Co według ERC 2025 warto rozważyć?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Zmianę wektora defibrylacji przez inne ułożenie elektrod, na przykład przednio-tylne"
+            },
+            {
+              "key": "B",
+              "text": "Rutynową podwójną sekwencyjną defibrylację dwoma defibrylatorami"
+            },
+            {
+              "key": "C",
+              "text": "Zaprzestanie defibrylacji i skupienie się wyłącznie na lekach"
+            },
+            {
+              "key": "D",
+              "text": "Przejście z defibrylatora manualnego na tryb AED"
+            }
+          ],
+          "correct": "A",
+          "explanation": "Przy opornym VF, czyli VF utrzymującym się po trzech kolejnych wstrząsach, po sprawdzeniu prawidłowego ułożenia przednio-bocznego ERC 2025 zaleca rozważyć zmianę wektora, na przykład na ułożenie przednio-tylne. Podwójnej sekwencyjnej defibrylacji ERC nie zaleca rutynowo.",
+          "source": "ERC Guidelines 2025 Adult Advanced Life Support, Resuscitation 2025;215:110769, tabela 1 „What’s new” (Refractory ventricular fibrillation) oraz sekcja „Concise guidelines for clinical practice – Defibrillation – Refractory ventricular fibrillation”."
+        }
       },
       {
         "id": "l2",
-        "title": "Lekcja 2 · [temat po recenzji]",
-        "minutes": 7,
-        "state": "free"
+        "title": "Lekcja 2 · Drogi oddechowe i wentylacja podczas RKO",
+        "minutes": 6,
+        "state": "free",
+        "status": "Treść do weryfikacji",
+        "summary": "Skuteczna wentylacja workiem z maską, preferowany rodzaj maski krtaniowej, potwierdzenie położenia rurki kapnografią.",
+        "sections": [
+          {
+            "heading": "Co się zmieniło",
+            "paragraphs": [
+              "W 2021 roku skuteczna wentylacja workiem z maską nie była szczególnie podkreślana, a wyboru urządzenia nadgłośniowego wytyczne nie precyzowały. W 2025 roku jedno i drugie jest opisane wprost, a potwierdzenie położenia rurki kapnografią zostało sformułowane mocniej."
+            ]
+          },
+          {
+            "heading": "Podstawy bez zmian, ale ważniejsze",
+            "bullets": [
+              "Zaczynamy od podstawowych technik udrażniania dróg oddechowych i stopniowo przechodzimy do bardziej zaawansowanych, zgodnie z umiejętnościami ratownika, aż wentylacja będzie skuteczna.",
+              "Podczas RKO podajemy możliwie najwyższe stężenie tlenu.",
+              "Skuteczne oddechy zaczynamy jak najszybciej i pilnujemy częstości oraz objętości, żeby nie wentylować ani za słabo, ani za mocno."
+            ]
+          },
+          {
+            "heading": "Worek z maską",
+            "bullets": [
+              "Oddech ma być skuteczny: dbamy o szczelność maski i drożność dróg oddechowych.",
+              "Jeśli trzeba, wentylujemy we dwie osoby.",
+              "Każdy wdech prowadzimy przez około 1 sekundę, tak aby klatka piersiowa wyraźnie się uniosła."
+            ]
+          },
+          {
+            "heading": "Urządzenia nadgłośniowe i intubacja",
+            "bullets": [
+              "Jeśli używamy urządzenia nadgłośniowego, maska krtaniowa typu i-gel jest preferowana w porównaniu z rurką krtaniową.",
+              "Intubację dotchawiczą wykonuje tylko ratownik o wysokiej skuteczności, z ciągłą kapnografią z krzywą. Według konsensusu ekspertów wysoka skuteczność to ponad 95% powodzeń w dwóch próbach.",
+              "Przerwa w uciskaniu na intubację powinna być krótsza niż 5 sekund.",
+              "Laryngoskopię bezpośrednią albo wideolaryngoskopię wybieramy według lokalnych procedur i doświadczenia. Tam, gdzie wideolaryngoskop jest od razu dostępny, jest on preferowany.",
+              "Po założeniu rurki albo urządzenia nadgłośniowego wentylujemy z częstością 10 oddechów na minutę i uciskamy klatkę piersiową bez przerw na oddechy. Jeśli przy urządzeniu nadgłośniowym przeciek uniemożliwia skuteczną wentylację, przerywamy uciskanie na oddechy w stosunku 30:2."
+            ]
+          },
+          {
+            "heading": "Potwierdzenie położenia rurki",
+            "bullets": [
+              "Nierozpoznana intubacja przełyku to najpoważniejsze powikłanie intubacji.",
+              "Żeby wykluczyć położenie rurki w przełyku, konieczny jest utrzymujący się zapis EtCO₂ na kapnografii z krzywą."
+            ]
+          },
+          {
+            "heading": "W karetce",
+            "bullets": [
+              "Jeśli worek z maską nie wentyluje dobrze, spróbuj techniki dwuosobowej, zanim przejdziesz dalej.",
+              "Po każdej intubacji sprawdź utrzymujący się zapis EtCO₂."
+            ]
+          }
+        ],
+        "quiz": {
+          "question": "Który sposób potwierdzenia, że rurka intubacyjna nie leży w przełyku, jest według ERC 2025 wymagany?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Osłuchanie nadbrzusza i obu płuc"
+            },
+            {
+              "key": "B",
+              "text": "Utrzymujący się zapis EtCO₂ na kapnografii z krzywą"
+            },
+            {
+              "key": "C",
+              "text": "Zaparowanie rurki podczas wydechu"
+            },
+            {
+              "key": "D",
+              "text": "Obserwacja unoszenia się klatki piersiowej"
+            }
+          ],
+          "correct": "B",
+          "explanation": "ERC 2025 wymaga utrzymującego się zapisu EtCO₂ na kapnografii z krzywą, żeby wykluczyć położenie rurki w przełyku. Pozostałe metody mogą wspierać ocenę, ale wytyczne wskazują kapnografię z krzywą.",
+          "source": "ERC Guidelines 2025 Adult Advanced Life Support, Resuscitation 2025;215:110769, tabela 1 „What’s new” (Confirmation of correct tracheal tube placement) oraz sekcja „Concise guidelines for clinical practice – Airway and ventilation”."
+        }
       },
       {
         "id": "l3",
-        "title": "Lekcja 3 · [temat po recenzji]",
-        "minutes": 8,
-        "state": "locked"
+        "title": "Lekcja 3 · Dostęp naczyniowy i leki w NZK dorosłych",
+        "minutes": 6,
+        "state": "free",
+        "status": "Treść do weryfikacji",
+        "summary": "Najpierw dostęp dożylny, dostęp doszpikowy po dwóch nieudanych próbach, brak rutynowego wapnia, wodorowęglanu sodu i glikokortykosteroidów.",
+        "sections": [
+          {
+            "heading": "Co się zmieniło",
+            "paragraphs": [
+              "W 2025 roku doprecyzowano, kiedy przejść z dostępu dożylnego na doszpikowy, i wyraźnie zapisano, których leków nie podaje się rutynowo podczas zatrzymania krążenia."
+            ]
+          },
+          {
+            "heading": "Dostęp naczyniowy",
+            "bullets": [
+              "U dorosłego w zatrzymaniu krążenia najpierw próbujemy uzyskać dostęp dożylny, a nie doszpikowy.",
+              "Jeśli dostępu dożylnego nie da się szybko uzyskać w dwóch próbach, rozsądnie jest rozważyć dostęp doszpikowy jako drogę alternatywną."
+            ]
+          },
+          {
+            "heading": "Adrenalina i leki antyarytmiczne – przypomnienie",
+            "bullets": [
+              "Rytm niedefibrylacyjny: adrenalina 1 mg jak najszybciej.",
+              "Rytm defibrylacyjny: adrenalina 1 mg po trzecim wstrząsie.",
+              "Kolejne dawki adrenaliny 1 mg co 3–5 minut, dopóki trwa ALS.",
+              "VF albo częstoskurcz komorowy bez tętna po trzech wstrząsach: amiodaron 300 mg dożylnie. Po pięciu wstrząsach kolejna dawka 150 mg.",
+              "Dawki amiodaronu liczymy po trzech i po pięciu wstrząsach niezależnie od tego, czy rytm defibrylacyjny utrzymuje się bez przerwy, czy wraca po przerwach.",
+              "Lidokaina 100 mg dożylnie może być alternatywą, gdy amiodaronu nie ma albo lokalnie zdecydowano o jej stosowaniu zamiast amiodaronu. Po pięciu próbach defibrylacji można podać dodatkowo 50 mg lidokainy."
+            ]
+          },
+          {
+            "heading": "Czego nie podajemy rutynowo",
+            "bullets": [
+              "Nie podajemy rutynowo wapnia, wodorowęglanu sodu ani glikokortykosteroidów podczas zatrzymania krążenia.",
+              "Płyny podajemy podczas RKO tylko wtedy, gdy przyczyną zatrzymania krążenia jest hipowolemia. Można użyć 0,9% roztworu chlorku sodu albo zbilansowanych krystaloidów.",
+              "Przy podejrzeniu albo potwierdzeniu zatorowości płucnej jako przyczyny zatrzymania krążenia rozważamy natychmiastowe leczenie trombolityczne."
+            ]
+          },
+          {
+            "heading": "Polski kontekst",
+            "paragraphs": [
+              "W wykazie leków ratownika medycznego (Dz.U. 2025 poz. 576) są między innymi: adrenalina (Lp. 14), amiodaron (Lp. 3), lidokaina (Lp. 27), wodorowęglan sodu 8,4% (Lp. 37), hydrokortyzon (Lp. 23), 0,9% roztwór chlorku sodu (Lp. 36) i płyn wieloelektrolitowy izotoniczny (Lp. 40). Sam fakt, że lek jest w wykazie, nie oznacza, że należy go podawać rutynowo w zatrzymaniu krążenia."
+            ]
+          },
+          {
+            "heading": "W karetce",
+            "bullets": [
+              "Dwie szybkie, nieudane próby dojścia dożylnego to moment, w którym warto pomyśleć o dostępie doszpikowym.",
+              "Wapń, wodorowęglan sodu i glikokortykosteroidy zostaw na szczególne wskazania, nie podawaj ich z przyzwyczajenia."
+            ]
+          }
+        ],
+        "quiz": {
+          "question": "Dorosły w zatrzymaniu krążenia. Dwie próby uzyskania dostępu dożylnego nie powiodły się. Co według ERC 2025 jest rozsądne?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Kontynuować próby dostępu dożylnego, aż się uda"
+            },
+            {
+              "key": "B",
+              "text": "Podać leki dotchawiczo przez rurkę intubacyjną"
+            },
+            {
+              "key": "C",
+              "text": "Rozważyć dostęp doszpikowy jako drogę alternatywną"
+            },
+            {
+              "key": "D",
+              "text": "Zrezygnować z leków i prowadzić wyłącznie RKO oraz defibrylację"
+            }
+          ],
+          "correct": "C",
+          "explanation": "ERC 2025 zaleca u dorosłych najpierw próbę dostępu dożylnego. Jeśli nie da się go szybko uzyskać w dwóch próbach, rozsądnie jest rozważyć dostęp doszpikowy.",
+          "source": "ERC Guidelines 2025 Adult Advanced Life Support, Resuscitation 2025;215:110769, tabela 1 „What’s new” (Vascular access) oraz sekcja „Concise guidelines for clinical practice – Medication and fluids – Vascular access”. Wykaz leków: Dz.U. 2025 poz. 576, zał. nr 1 pkt 31."
+        }
       },
       {
         "id": "l4",
-        "title": "Lekcja 4 · [temat po recenzji]",
-        "minutes": 5,
-        "state": "locked"
+        "title": "Lekcja 4 · Anafilaksja",
+        "minutes": 7,
+        "state": "free",
+        "status": "Treść do weryfikacji",
+        "summary": "Rozpoznanie bez zmian skórnych, adrenalina domięśniowo jako pierwszy lek, wczesne płyny, brak rutynowych glikokortykosteroidów.",
+        "sections": [
+          {
+            "heading": "Co się zmieniło",
+            "paragraphs": [
+              "W 2021 roku zapisano, że nie ma dowodów na korzyść rutynowego stosowania glikokortykosteroidów ani leków przeciwhistaminowych. W 2025 roku ERC wprost odradza rutynowe stosowanie glikokortykosteroidów, a o lekach przeciwhistaminowych mówi, że ich podanie nie może opóźnić adrenaliny."
+            ]
+          },
+          {
+            "heading": "Rozpoznanie",
+            "bullets": [
+              "Anafilaksję rozpoznajemy po problemach z drogami oddechowymi, oddychaniem albo krążeniem, którym mogą, ale nie muszą, towarzyszyć zmiany skórne i śluzówkowe.",
+              "Reakcja może zacząć się bez żadnych zmian skórnych i początkowo dawać tylko objawy oddechowe albo krążeniowe.",
+              "Możliwa jest też anafilaksja po kontakcie ze znanym lub bardzo prawdopodobnym alergenem, z nagłym spadkiem ciśnienia, skurczem oskrzeli albo obrzękiem krtani, nawet bez typowych zmian skórnych."
+            ]
+          },
+          {
+            "heading": "Pierwsze postępowanie",
+            "bullets": [
+              "Jeśli to możliwe od razu, usuń czynnik wywołujący. Jeśli się nie da, nie opóźniaj leczenia.",
+              "Nie pozwól pacjentowi siadać ani wstawać. Nagłe zgony w anafilaksji wiązano z pozycją pionową. Przy objawach krążeniowych układamy pacjenta na plecach z uniesionymi nogami. Przy objawach z dróg oddechowych lub oddychania bez problemów krążeniowych pacjent może siedzieć z wyprostowanymi nogami.",
+              "Przy pierwszym podejrzeniu anafilaksji od razu podaj adrenalinę 0,5 mg domięśniowo. Jeśli w ciągu 5 minut nie ma poprawy, powtórz dawkę. Preferowane miejsce to boczna środkowa część uda.",
+              "Adrenalina w nebulizacji może być dodatkiem przy niedrożności górnych dróg oddechowych albo skurczu oskrzeli, ale nie może opóźnić adrenaliny domięśniowo.",
+              "Zaraz po pierwszej dawce adrenaliny zapewnij dostęp naczyniowy i wcześnie podaj bolus krystaloidów 10–20 ml/kg. Powtarzaj go zależnie od odpowiedzi pacjenta.",
+              "Każdemu pacjentowi z anafilaksją podaj tlen 100% z przepływem 15 l/min, a potem dostosuj go do saturacji 94–98%."
+            ]
+          },
+          {
+            "heading": "Leki przeciwhistaminowe i glikokortykosteroidy",
+            "bullets": [
+              "Leki przeciwhistaminowe działają wolno i mogą łagodzić objawy skórne, ale ich podanie nie może opóźnić adrenaliny.",
+              "Szybkie dożylne podanie leków przeciwhistaminowych pierwszej generacji może wywołać albo nasilić spadek ciśnienia.",
+              "ERC nie zaleca rutynowego stosowania glikokortykosteroidów w anafilaksji. Nowsze badania wskazują na większe ryzyko gorszych wyników u pacjentów, którzy dostali glikokortykosteroidy w warunkach przedszpitalnych."
+            ]
+          },
+          {
+            "heading": "Zatrzymanie krążenia w anafilaksji",
+            "bullets": [
+              "Postępujemy według standardowego algorytmu ALS, z adrenaliną dożylnie.",
+              "Szczególnie ważne jest leczenie przyczyn odwracalnych, przede wszystkim hipowolemii i hipoksji."
+            ]
+          },
+          {
+            "heading": "Polski kontekst",
+            "paragraphs": [
+              "W wykazie leków ratownika medycznego (Dz.U. 2025 poz. 576) są między innymi: adrenalina (Lp. 14), klemastyna (Lp. 8), hydrokortyzon (Lp. 23), 0,9% roztwór chlorku sodu (Lp. 36), płyn wieloelektrolitowy izotoniczny (Lp. 40) i tlen medyczny (Lp. 46)."
+            ]
+          }
+        ],
+        "quiz": {
+          "question": "Dorosły z podejrzeniem anafilaksji ma obrzęk języka, świst wdechowy i spadek ciśnienia. Jakie jest pierwsze leczenie farmakologiczne według ERC 2025?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Lek przeciwhistaminowy dożylnie, a adrenalina dopiero przy braku poprawy"
+            },
+            {
+              "key": "B",
+              "text": "Hydrokortyzon dożylnie jako pierwszy lek"
+            },
+            {
+              "key": "C",
+              "text": "Adrenalina w nebulizacji zamiast adrenaliny domięśniowo"
+            },
+            {
+              "key": "D",
+              "text": "Adrenalina 0,5 mg domięśniowo, powtórzona, jeśli w ciągu 5 minut nie ma poprawy"
+            }
+          ],
+          "correct": "D",
+          "explanation": "Adrenalina domięśniowo jest lekiem pierwszego rzutu w anafilaksji. U dorosłych standardowa dawka to 0,5 mg, podana przy pierwszym podejrzeniu i powtórzona, jeśli w ciągu 5 minut nie ma poprawy. Leki przeciwhistaminowe nie mogą opóźnić adrenaliny, a rutynowych glikokortykosteroidów ERC nie zaleca.",
+          "source": "ERC Guidelines 2025 Special Circumstances in Resuscitation, Resuscitation 2025;215:110753, tabela 1 „Summary of changes” (Anaphylaxis), sekcja „Concise guidelines for clinical practice – Management and prevention of cardiac arrest due to anaphylaxis” oraz sekcja „Special causes – Management and prevention of cardiac arrest due to anaphylaxis” (Give adrenaline; Role of steroids and antihistamines). Wykaz leków: Dz.U. 2025 poz. 576, zał. nr 1 pkt 31, Lp. 14."
+        }
       },
       {
         "id": "l5",
-        "title": "Lekcja 5 · [temat po recenzji]",
+        "title": "Lekcja 5 · Dzieci – co nowego w PLS 2025",
         "minutes": 6,
-        "state": "locked"
+        "state": "free",
+        "status": "Treść do weryfikacji",
+        "summary": "Uciskanie klatki piersiowej niemowlęcia dwoma kciukami, elektrody przednio-tylne u dzieci poniżej 25 kg, mniejsza dawka glukozy w hipoglikemii.",
+        "sections": [
+          {
+            "heading": "Co się zmieniło",
+            "paragraphs": [
+              "Wytyczne pediatryczne z 2025 roku zmieniły kilka praktycznych szczegółów: technikę uciskania u niemowląt, ułożenie elektrod u małych dzieci i dawkę glukozy w hipoglikemii. Doszły też osobne części o sytuacjach szczególnych i opiece poresuscytacyjnej."
+            ]
+          },
+          {
+            "heading": "Podstawowe zabiegi resuscytacyjne",
+            "bullets": [
+              "Po pomoc i pogotowie wzywamy, gdy tylko podejrzewamy zatrzymanie krążenia.",
+              "Klatkę piersiową niemowlęcia uciskamy dwoma kciukami z objęciem klatki piersiowej we wszystkich sytuacjach. W 2021 roku pojedynczy ratownik mógł używać techniki dwóch palców.",
+              "Uciśnięcia klatki piersiowej u niemowlęcia przy zadławieniu też wykonujemy dwoma kciukami z objęciem klatki piersiowej.",
+              "U dzieci powyżej 1. roku życia uciskamy jedną albo dwiema rękami, a także wtedy, gdy technika dwóch kciuków nie daje dobrej jakości uciskania."
+            ]
+          },
+          {
+            "heading": "Defibrylacja",
+            "bullets": [
+              "U niemowląt i dzieci o masie poniżej 25 kg zalecane jest ułożenie elektrod przednio-tylne. Elektrodę przednią kładziemy na środku klatki piersiowej, tuż po lewej stronie mostka, a tylną na plecach, środkiem między łopatkami.",
+              "U większych dzieci i nastolatków można użyć ułożenia przednio-tylnego albo przednio-bocznego.",
+              "Doświadczeni ratownicy mogą u dzieci do 25 kg użyć ułożenia przednio-bocznego, jeśli stosują elektrody pediatryczne i elektrody się nie stykają.",
+              "U niemowląt i dzieci poniżej 25 kg (około 8 lat) włączamy tryb pediatryczny AED, jeśli jest dostępny. U większych dzieci i nastolatków używamy trybu dla dorosłych."
+            ]
+          },
+          {
+            "heading": "Hipoglikemia",
+            "bullets": [
+              "W 2021 roku hipoglikemię u dzieci leczono bolusem glukozy dożylnie 0,3 g/kg. W 2025 roku dawka bolusa dożylnego to 0,2 g/kg.",
+              "Jeśli dziecko może przyjmować doustnie, hipoglikemię leczymy doustnie, podając 0,3 g/kg glukozy.",
+              "Po bolusie dożylnym sprawdzamy glikemię po 5–10 minutach i w razie potrzeby powtarzamy podanie."
+            ]
+          },
+          {
+            "heading": "Inne zmiany w skrócie",
+            "bullets": [
+              "Atropina nie jest już zalecana jako premedykacja przed intubacją.",
+              "Liczbę prób intubacji dotchawiczej ograniczamy do dwóch.",
+              "W opiece po resuscytacji utrzymujemy ciśnienie skurczowe i średnie powyżej 10. centyla dla wieku. W 2021 roku celem był 5. centyl."
+            ]
+          },
+          {
+            "heading": "Polski kontekst",
+            "paragraphs": [
+              "W wykazie leków ratownika medycznego (Dz.U. 2025 poz. 576) są glukoza 5% (Lp. 20, roztwór do wlewu) i glukoza 20% (Lp. 21, roztwór do wstrzykiwań) oraz glukagon (Lp. 19). Glukozy 10%, którą ERC podaje jako przykład, w wykazie nie ma. Przeliczenie dawki 0,2 g/kg na dostępne w karetce stężenie wymaga decyzji recenzenta, dlatego w tej lekcji go nie podajemy."
+            ]
+          }
+        ],
+        "quiz": {
+          "question": "Jakie ułożenie elektrod do defibrylacji jest według ERC 2025 zalecane u dziecka o masie poniżej 25 kg?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Przednio-tylne"
+            },
+            {
+              "key": "B",
+              "text": "Wyłącznie przednio-boczne"
+            },
+            {
+              "key": "C",
+              "text": "Dwie elektrody na plecach"
+            },
+            {
+              "key": "D",
+              "text": "Jedna elektroda na mostku, druga na brzuchu"
+            }
+          ],
+          "correct": "A",
+          "explanation": "U niemowląt i dzieci o masie poniżej 25 kg ERC 2025 zaleca ułożenie przednio-tylne. U większych dzieci i nastolatków można użyć ułożenia przednio-tylnego albo przednio-bocznego.",
+          "source": "ERC Guidelines 2025 Paediatric Life Support, Resuscitation 2025;215 (Suppl 1), tabela 1 „Comparison of ERC Guidelines Paediatric Life Support 2021 and 2025” (Defibrillation) oraz sekcje o defibrylacji w PLS (ułożenie elektrod). Hipoglikemia: tabela 1 (Prevention of cardiac arrest) i sekcja o leczeniu hipoglikemii. Wykaz leków: Dz.U. 2025 poz. 576, zał. nr 1 pkt 31, Lp. 19–21."
+        }
       }
-    ]
+    ],
+    "sourcesLabel": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+    "status": "Treść do weryfikacji",
+    "educationalNote": "Materiał edukacyjny dla ratowników, nie do użytku przy pacjencie. Przed recenzją medyczną.",
+    "contentVersion": "nauka-erc2025-v1",
+    "reviewStatus": "szkic przed recenzją Pawła"
   },
   "paths": [
     {

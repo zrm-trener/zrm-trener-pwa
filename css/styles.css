@@ -1011,3 +1011,19 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .lek-chips .chip::after { content: ""; position: absolute; inset: -4px 0; }
 .lek-chips-wrap::after,
 .lek-chips-wrap::before { display: none; }
+
+/* Nauka ERC 2025 — ekran lekcji z treścią (feature/nauka-erc2025) */
+.lesson-rich { gap: 12px; overflow-wrap: anywhere; }
+.lesson-labels { display: flex; flex-direction: column; gap: 6px; }
+.lesson-review { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: var(--r-m); background: var(--uwaga-container); color: var(--uwaga-on-container); font-size: var(--fs-small); }
+.lesson-review .ico { flex: none; }
+.lesson-legal { font-size: var(--fs-xs); color: var(--on-surface-variant); padding: 0 4px; }
+.lesson-section { display: flex; flex-direction: column; gap: 8px; }
+.lesson-section p, .lesson-key p { line-height: 1.55; }
+.lesson-h { margin: 0; }
+.lesson-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; line-height: 1.5; }
+.lesson-key { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: var(--r-m); border-left: 5px solid var(--primary); background: var(--primary-container, var(--surface-container-high)); color: var(--on-primary-container, var(--on-surface)); }
+.lesson-key .overline { color: inherit; }
+.lesson-rich .qopt { font-weight: 600; }
+.lesson-rich .qopt:disabled { opacity: 1; cursor: default; }
+.lesson-source { color: var(--on-surface-variant); }

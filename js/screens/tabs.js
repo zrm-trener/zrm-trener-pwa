@@ -4,6 +4,7 @@ import { tabScreen, subScreen, go, humor, loadIndex, loadJSON, loadScenario, lis
 import { verdict } from "../scoring.js";
 import { getState, updateState, loadResults, loadSession, currentStreak, todayKey, addReview, markActiveToday } from "../storage.js";
 import { FREE_SCENARIOS } from "../config.js";
+import { displayOrder } from "../shuffle.js";
 import { installEntry } from "./install.js";
 import { lekiPanel, lekCardScreen, loadLeki } from "./wiedza.js";
 
@@ -93,7 +94,8 @@ export async function naukaScreen() {
     h("a", { class: "card accent", href: `#/nauka/${n.highlight.id}`, style: { textDecoration: "none" }, "data-testid": "erc2025" },
       h("div", { class: "row" }, h("span", { class: "tag", style: { background: "#1f1c00", color: "#f6e600" } }, "ZA DARMO"), h("span", { class: "small", style: { fontWeight: 700 } }, `${n.highlight.lessons.length} ${plural(n.highlight.lessons.length, "krótka lekcja", "krótkie lekcje", "krótkich lekcji")}`)),
       h("h2", { class: "h2", style: { marginTop: "6px" } }, n.highlight.title),
-      h("p", { class: "small" }, n.highlight.subtitle)),
+      h("p", { class: "small" }, n.highlight.subtitle),
+      n.highlight.lessons.some(hasRichLesson) ? h("div", { class: "row", style: { marginTop: "6px" }, "data-testid": "erc2025-progress" }, h("div", { class: "bar torba grow" }, h("i", { style: { width: `${(prog(n.highlight) / n.highlight.lessons.length) * 100}%` } })), h("b", { class: "small tnum" }, `${prog(n.highlight)} z ${n.highlight.lessons.length}`)) : null),
     h("div", { class: "list" },
       n.paths.map((p) => {
         const d = prog(p);
@@ -124,7 +126,7 @@ export async function pathScreen(pathId) {
   return subScreen("nauka-sciezka", `Ścieżka ${CAT_LABEL[p.category] || ""}`.trim(), [
     h("div", { class: `card`, style: { background: `var(--${["als", "bls", "urazy"].includes(p.category) ? p.category : "surface"}-container, var(--surface-container-high))` } },
       h("div", { class: "row" }, icon(CAT_ICON[p.category] || "book"), h("b", { class: "h2 grow" }, p.title)),
-      h("p", { class: "small" }, `${p.lessons.length} ${plural(p.lessons.length, "lekcja", "lekcje", "lekcji")} · ${mockLabelShort()}`),
+      h("p", { class: "small" }, `${p.lessons.length} ${plural(p.lessons.length, "lekcja", "lekcje", "lekcji")}${p.lessons.some(hasRichLesson) ? "" : " · makieta"}`),
       h("div", { class: "row" }, h("div", { class: `bar ${p.category} grow` }, h("i", { style: { width: `${(done / p.lessons.length) * 100}%` } })), h("b", { class: "tnum" }, `${done} z ${p.lessons.length}`))),
     h("div", { class: "list" },
       p.lessons.map((l) => {
@@ -137,7 +139,134 @@ export async function pathScreen(pathId) {
 }
 function mockLabelShort() { return "makieta"; }
 
-/** Lekcja: krótka treść → pytanie kontrolne → powtórka. */
+/** Lekcja: krótka treść → pytanie kontrolne → powtórka.
+ *  Nauka ERC 2025 (feature/nauka-erc2025): lekcja z prawdziwą treścią ma pola summary / sections / quiz
+ *  (schemat: docs/nauka-lekcje-schemat.md). Lekcje bez tych pól (makiety pozostałych ścieżek) działają jak dotąd. */
+const ERC_LEGAL = "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału";
+const REVIEW_LABEL = "Treść do weryfikacji";
+const arr = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
+const str = (v) => (typeof v === "string" ? v : typeof v === "number" ? String(v) : "");
+
+/** Sekcje lekcji: tablica sekcji { heading?, paragraphs?, bullets? } albo samych akapitów (stringów). */
+function lessonSections(l) {
+  const raw = l.sections ?? l.content ?? l.body ?? l.paragraphs;
+  return arr(raw).map((s) => {
+    if (typeof s === "string") return { heading: "", paragraphs: [s], bullets: [] };
+    if (!s || typeof s !== "object") return null;
+    return {
+      heading: str(s.heading ?? s.title),
+      paragraphs: arr(s.paragraphs ?? s.text ?? s.body).map(str).filter(Boolean),
+      bullets: arr(s.bullets ?? s.items ?? s.points).map((b) => (typeof b === "object" ? str(b?.text) : str(b))).filter(Boolean),
+    };
+  }).filter((s) => s && (s.heading || s.paragraphs.length || s.bullets.length));
+}
+
+/** Ramka „kluczowa zmiana”: string, tablica akapitów albo { title?, text | paragraphs }. */
+function keyChange(l) {
+  const k = l.keyChange ?? l.key_change ?? l.keyPoint;
+  if (!k) return null;
+  if (typeof k === "object" && !Array.isArray(k)) {
+    const paragraphs = arr(k.text ?? k.paragraphs ?? k.body).map(str).filter(Boolean);
+    const bullets = arr(k.bullets ?? k.items).map(str).filter(Boolean);
+    return paragraphs.length || bullets.length ? { title: str(k.title) || "Kluczowa zmiana", paragraphs, bullets } : null;
+  }
+  const paragraphs = arr(k).map(str).filter(Boolean);
+  return paragraphs.length ? { title: "Kluczowa zmiana", paragraphs, bullets: [] } : null;
+}
+
+/** Źródło: string albo { chapter, section, pages, text }. */
+function sourceText(src) {
+  if (!src) return "";
+  if (typeof src === "string") return src;
+  if (Array.isArray(src)) return src.map(sourceText).filter(Boolean).join("; ");
+  if (typeof src === "object") {
+    if (src.text) return str(src.text);
+    return [src.chapter ?? src.rozdzial, src.section ?? src.sekcja, src.pages ?? src.strony].map(str).filter(Boolean).join(", ");
+  }
+  return "";
+}
+
+/** Pytanie kontrolne: quiz { question, options: [{key, text}], correct (key), explanation, source }; obsługiwane też starsze aliasy. Opcje jako stringi dostają id "o1"…"o4". */
+function lessonQuestion(l) {
+  const q = l.question ?? l.checkQuestion ?? l.quiz;
+  if (!q || typeof q !== "object") return null;
+  const opts = arr(q.options ?? q.answers ?? q.choices).map((o, i) => {
+    if (typeof o === "string") return { id: `o${i + 1}`, text: o, correct: false };
+    if (!o || typeof o !== "object") return null;
+    return { id: str(o.key ?? o.id) || `o${i + 1}`, text: str(o.text ?? o.label), correct: o.correct === true };
+  }).filter((o) => o && o.text);
+  if (opts.length < 2) return null;
+  let correctId = str(q.correctId ?? q.correctOptionId ?? q.answerId);
+  if (!correctId && typeof q.correct === "string") correctId = q.correct;
+  if (!correctId && Number.isInteger(q.correctIndex) && opts[q.correctIndex]) correctId = opts[q.correctIndex].id;
+  if (!correctId) correctId = opts.find((o) => o.correct)?.id || "";
+  if (!opts.some((o) => o.id === correctId)) return null; // bez poprawnej odpowiedzi pytanie nie nadaje się do oceny
+  return { text: str(q.text ?? q.question ?? q.prompt), options: opts, correctId, explanation: str(q.explanation ?? q.feedback), source: sourceText(q.source ?? q.sources ?? l.source) };
+}
+
+const hasRichLesson = (l) => Boolean(l && (lessonSections(l).length || keyChange(l) || lessonQuestion(l)));
+
+/** Etykiety zawsze widoczne (także bez ?recenzja=1). Pola wewnętrzne reviewStatus i contentVersion NIE są pokazywane. */
+function reviewLabels(l, p) {
+  const status = str(l.status ?? p.status) || REVIEW_LABEL;
+  const legal = str(p.sourcesLabel) || ERC_LEGAL;
+  const note = str(p.educationalNote);
+  return h("div", { class: "lesson-labels", "data-testid": "lesson-labels" },
+    h("p", { class: "lesson-review", role: "note", "data-testid": "lesson-review" }, icon("warn"), h("span", {}, h("b", {}, status))),
+    h("p", { class: "lesson-legal", role: "note", "data-testid": "lesson-legal" }, legal),
+    note ? h("p", { class: "lesson-legal", "data-testid": "lesson-edu-note" }, note) : null);
+}
+
+function richLessonScreen(n, p, l) {
+  const sections = lessonSections(l);
+  const kc = keyChange(l);
+  const q = lessonQuestion(l);
+  const body = h("div", { class: "stack lesson-rich", "data-testid": "lesson-rich" });
+  const back = () => h("button", { class: "btn btn-filled btn-block", "data-testid": "lesson-back", onclick: () => go(`#/nauka/${p.id}`) }, "Wróć do ścieżki");
+  const finish = () => { updateState((s) => { s.lessons[`${p.id}/${l.id}`] = "done"; }); markActiveToday(); };
+
+  const showQuestion = () => {
+    const order = displayOrder(q.options, q); // Fisher–Yates przy każdym wyświetleniu; ocena po id
+    const opts = order.map((o, i) => h("button", { class: "qopt", "data-opt-id": o.id, onclick: (e) => answer(o, e.currentTarget) }, h("span", { class: "key" }, "ABCD"[i] || String(i + 1)), h("span", { class: "grow" }, o.text)));
+    const answer = (o, btn) => {
+      const ok = o.id === q.correctId;
+      opts.forEach((b) => { b.disabled = true; if (b.dataset.optId === q.correctId) b.classList.add("correct"); });
+      if (!ok) {
+        btn.classList.add("wrong");
+        addReview({ id: `lekcja-${p.id}-${l.id}`, kind: "fiszka", category: p.category, title: l.title, question: q.text, answer: q.options.find((x) => x.id === q.correctId)?.text || "", source: q.source || "[źródło]", reason: "Błąd w lekcji" });
+      }
+      finish();
+      body.append(
+        h("p", { class: ok ? "ok-box" : "bad-box", role: "status", "data-testid": "lesson-verdict" }, h("b", {}, ok ? "Poprawna odpowiedź. " : "Niepoprawna odpowiedź. "), ok ? "" : `Poprawna: ${q.options.find((x) => x.id === q.correctId)?.text || ""}`),
+        q.explanation ? h("div", { class: "card lesson-expl", "data-testid": "lesson-explanation" }, h("p", { class: "overline" }, "Wyjaśnienie"), h("p", {}, q.explanation)) : null,
+        q.source ? h("p", { class: "small lesson-source", "data-testid": "lesson-source" }, h("b", {}, "Źródło: "), q.source) : null,
+        back());
+      body.querySelector("[data-testid=lesson-verdict]")?.scrollIntoView?.({ block: "nearest" });
+    };
+    body.replaceChildren(reviewLabels(l, p), h("p", { class: "overline" }, "Pytanie kontrolne"), h("p", { class: "question", "data-testid": "lesson-question" }, q.text), ...opts);
+    window.scrollTo(0, 0);
+  };
+
+  body.append(
+    reviewLabels(l, p),
+    l.summary ? h("p", { class: "muted lesson-summary" }, str(l.summary)) : null,
+    ...sections.map((s, i) => !kc && /^co się zmieniło/i.test(s.heading) ? h("aside", { class: "lesson-key", role: "note", "data-testid": "lesson-keychange" },
+      h("p", { class: "overline" }, s.heading), s.paragraphs.map((t) => h("p", {}, t)),
+      s.bullets.length ? h("ul", { class: "lesson-list" }, s.bullets.map((b) => h("li", {}, b))) : null)
+    : h("section", { class: "card lesson-section", "data-testid": `lesson-section-${i + 1}` },
+      s.heading ? h("h2", { class: "h3 lesson-h" }, s.heading) : null,
+      s.paragraphs.map((t) => h("p", {}, t)),
+      s.bullets.length ? h("ul", { class: "lesson-list" }, s.bullets.map((b) => h("li", {}, b))) : null)),
+    kc ? h("aside", { class: "lesson-key", role: "note", "data-testid": "lesson-keychange" },
+      h("p", { class: "overline" }, kc.title), kc.paragraphs.map((t) => h("p", {}, t)),
+      kc.bullets.length ? h("ul", { class: "lesson-list" }, kc.bullets.map((b) => h("li", {}, b))) : null) : null,
+    l.source && !q ? h("p", { class: "small lesson-source" }, h("b", {}, "Źródło: "), sourceText(l.source)) : null,
+    q ? h("button", { class: "btn btn-filled btn-big btn-block", onclick: showQuestion, "data-testid": "lesson-next" }, "Dalej: pytanie kontrolne")
+      : h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": "lesson-done", onclick: () => { finish(); go(`#/nauka/${p.id}`); } }, "Oznacz jako zrobioną"),
+  );
+  return subScreen("lekcja", l.title, [body, h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "watpliwosc", screen: `lekcja/${p.id}/${l.id}`, scenarioId: null }) }, icon("flag"), "Zgłoś wątpliwość")], { backTo: `#/nauka/${p.id}`, closeIcon: true });
+}
+
 export async function lessonScreen(pathId, lessonId) {
   const n = await loadJSON("./content/nauka.json");
   const p = n.highlight.id === pathId ? { ...n.highlight, category: "torba" } : n.paths.find((x) => x.id === pathId);
@@ -145,6 +274,7 @@ export async function lessonScreen(pathId, lessonId) {
   if (!l) return go("#/nauka");
   if (l.state === "locked" && !getState().purchased) { go("#/zakup"); return null; } // B10
   runtime.currentScenarioId = null;
+  if (hasRichLesson(l)) return richLessonScreen(n, p, l);
   const body = h("div", { class: "stack" });
   const showQuestion = () => {
     // B2: replaceChildren natywnie NIE spłaszcza tablic — rozwijamy je przez spread
