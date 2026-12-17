@@ -123,7 +123,7 @@ export async function pathScreen(pathId) {
   const cur = p.lessons.find((l) => stateOf(l) === "current");
   const done = sts.filter((x) => x === "done").length;
   const mark = (st) => st === "done" ? h("span", { style: { color: "var(--poprawna-main)" } }, icon("checkCircle")) : st === "current" ? h("span", { style: { color: "var(--secondary)" } }, icon("clock")) : st === "locked" ? icon("lock") : icon("chev");
-  return subScreen("nauka-sciezka", `Ścieżka ${CAT_LABEL[p.category] || ""}`.trim(), [
+  return subScreen("nauka-sciezka", n.highlight.id === pathId ? p.title : `Ścieżka ${CAT_LABEL[p.category] || ""}`.trim(), [
     h("div", { class: `card`, style: { background: `var(--${["als", "bls", "urazy"].includes(p.category) ? p.category : "surface"}-container, var(--surface-container-high))` } },
       h("div", { class: "row" }, icon(CAT_ICON[p.category] || "book"), h("b", { class: "h2 grow" }, p.title)),
       h("p", { class: "small" }, `${p.lessons.length} ${plural(p.lessons.length, "lekcja", "lekcje", "lekcji")}${p.lessons.some(hasRichLesson) ? "" : " · makieta"}`),

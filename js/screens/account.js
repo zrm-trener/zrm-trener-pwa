@@ -316,22 +316,28 @@ export function zglosScreen() {
   const chips = FEEDBACK_TYPES.map((t) => h("button", { class: "chip", type: "button", "aria-pressed": String(t.id === type), "data-testid": `fb-type-${t.id}`, onclick: () => { type = t.id; apply(); }, "data-id": t.id }, t.label));
   const title = h("input", { class: "input", id: "fb-title", maxlength: "120", required: true, "data-testid": "fb-title", placeholder: "Krótki tytuł" });
   const desc = h("textarea", { class: "input", id: "fb-desc", maxlength: "4000", required: true, "data-testid": "fb-desc", "aria-describedby": "fb-warn", placeholder: placeholderFor(type) });
-  // B2 (test iOS 16.12): przy otwartej klawiaturze pole z fokusem (zwłaszcza „Opis”) ma być nad przyklejonym paskiem „Wyślij zgłoszenie”
-  const keepAboveBar = (el) => {
-    const run = () => {
-      const bar = form.querySelector(".actionbar"); if (!bar || document.activeElement !== el) return;
-      const vv = window.visualViewport;
-      const visibleBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
-      const limit = Math.min(visibleBottom, bar.getBoundingClientRect().top) - 12;
-      const r = el.getBoundingClientRect();
-      if (r.bottom > limit) window.scrollBy(0, r.bottom - limit);
-      else if (r.top < 72) window.scrollBy(0, r.top - 72);
-    };
-    setTimeout(run, 350); // po wysunięciu klawiatury
+  // B2 (test iOS 16.12 / 17.12): przy otwartej klawiaturze pole z fokusem (zwłaszcza „Opis”) ma być w całości nad przyklejonym paskiem „Wyślij zgłoszenie”.
+  // Na iPhonie klawiatura wysuwa się PO focusie i zmniejsza visualViewport, dlatego ustawienie jest ponawiane przy zmianie viewportu i przy pisaniu.
+  const fieldAboveBar = (el) => {
+    const bar = form.querySelector(".actionbar"); if (!bar || document.activeElement !== el) return;
+    const vv = window.visualViewport;
+    const visibleBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    const limit = Math.min(visibleBottom, bar.getBoundingClientRect().top) - 12;
+    const topLimit = 72; // pod przyklejonym paskiem górnym
+    const r = el.getBoundingClientRect();
+    if (r.bottom > limit) window.scrollBy(0, Math.min(r.bottom - limit, Math.max(0, r.top - topLimit)));
+    else if (r.top < topLimit && r.height <= limit - topLimit) window.scrollBy(0, r.top - topLimit);
   };
-  desc.addEventListener("focus", () => keepAboveBar(desc));
   const contact = h("input", { class: "input", id: "fb-contact", maxlength: "200", autocomplete: "email", "data-testid": "fb-contact", "aria-describedby": "fb-contact-note", placeholder: "e-mail lub telefon (opcjonalnie)" });
-  contact.addEventListener("focus", () => keepAboveBar(contact));
+  let kbField = null;
+  const kbAdjust = () => { if (!kbField || document.activeElement !== kbField) return; fieldAboveBar(kbField); setTimeout(() => kbField && fieldAboveBar(kbField), 120); setTimeout(() => kbField && fieldAboveBar(kbField), 350); };
+  if (window.visualViewport) { window.visualViewport.addEventListener("resize", kbAdjust); window.visualViewport.addEventListener("scroll", kbAdjust); }
+  window.addEventListener("resize", kbAdjust);
+  for (const el of [desc, contact, title]) {
+    el.addEventListener("focus", () => { kbField = el; kbAdjust(); });
+    el.addEventListener("input", () => { if (document.activeElement === el) fieldAboveBar(el); });
+    el.addEventListener("blur", () => { if (kbField === el) kbField = null; });
+  }
   const err = h("p", { class: "small", role: "alert", style: { color: "var(--error)" } });
   const meta = { app: APP_VERSION, screen: ctx.screen || "—", scenario: ctx.scenarioId || "—" };
   const sendBtn = h("button", { class: "btn btn-filled btn-big btn-block", type: "submit", "data-testid": "fb-send" }, "Wyślij zgłoszenie");
