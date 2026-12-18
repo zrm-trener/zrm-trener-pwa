@@ -57,7 +57,7 @@ export const CHANGELOG = [
   {
     version: "0.8.5",
     items: [
-      "Wiedza → Leki: lista leków z wykazu dla ratownika medycznego (Dz.U. 2025 poz. 576) z wyszukiwarką i filtrami oraz karta leku (warunek podania, wskazania, przeciwwskazania, gdzie ćwiczysz). Bez dawkowania; treść do weryfikacji.",
+      "Wiedza → Leki: lista leków z wykazu dla ratownika medycznego (Dz.U. 2025 poz. 576) z wyszukiwarką i filtrami oraz karta leku (warunek podania, wskazania, przeciwwskazania, gdzie ćwiczysz). Z dawkowaniem i sposobem podania; treść do weryfikacji.",
     ],
   },
   {
