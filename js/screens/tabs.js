@@ -105,7 +105,7 @@ export async function naukaScreen() {
           h("span", { class: `lead cat-${p.category}` }, icon(CAT_ICON[p.category])),
           h("span", { class: "grow" },
             h("span", { class: "row" }, h("b", { class: "grow" }, p.title), h("span", { class: "small tnum" }, `${d} z ${p.lessons.length}`)),
-            h("span", { class: "s", style: { display: "block" } }, p.subtitle || `Dalej: ${next ? next.title : "—"}`),
+            h("span", { class: "s", style: { display: "block" }, "data-testid": `path-${p.id}-sub` }, p.lessons.some(hasRichLesson) ? `${p.lessons.length} ${plural(p.lessons.length, "lekcja", "lekcje", "lekcji")}${p.subtitle ? ` · ${p.subtitle}` : ""} · ${p.status || REVIEW_LABEL}` : p.subtitle || `Dalej: ${next ? next.title : "—"}`),
             h("div", { class: `bar ${p.category}`, style: { marginTop: "6px" } }, h("i", { style: { width: `${(d / p.lessons.length) * 100}%` } }))));
       })),
     n.later.map((l) => h("div", { class: "card outlined row", "aria-disabled": "true" }, icon("ear"), h("div", { class: "grow" }, h("b", {}, l.title), h("p", { class: "small muted" }, l.subtitle)), h("span", { class: "tag tag-later" }, "PÓŹNIEJ"))),
@@ -123,11 +123,12 @@ export async function pathScreen(pathId) {
   const cur = p.lessons.find((l) => stateOf(l) === "current");
   const done = sts.filter((x) => x === "done").length;
   const mark = (st) => st === "done" ? h("span", { style: { color: "var(--poprawna-main)" } }, icon("checkCircle")) : st === "current" ? h("span", { style: { color: "var(--secondary)" } }, icon("clock")) : st === "locked" ? icon("lock") : icon("chev");
-  return subScreen("nauka-sciezka", n.highlight.id === pathId ? p.title : `Ścieżka ${CAT_LABEL[p.category] || ""}`.trim(), [
+  return subScreen("nauka-sciezka", n.highlight.id === pathId || p.lessons.some(hasRichLesson) ? p.title : `Ścieżka ${CAT_LABEL[p.category] || ""}`.trim(), [
     h("div", { class: `card`, style: { background: `var(--${["als", "bls", "urazy"].includes(p.category) ? p.category : "surface"}-container, var(--surface-container-high))` } },
       h("div", { class: "row" }, icon(CAT_ICON[p.category] || "book"), h("b", { class: "h2 grow" }, p.title)),
       h("p", { class: "small" }, `${p.lessons.length} ${plural(p.lessons.length, "lekcja", "lekcje", "lekcji")}${p.lessons.some(hasRichLesson) ? "" : " · makieta"}`),
-      h("div", { class: "row" }, h("div", { class: `bar ${p.category} grow` }, h("i", { style: { width: `${(done / p.lessons.length) * 100}%` } })), h("b", { class: "tnum" }, `${done} z ${p.lessons.length}`))),
+      h("div", { class: "row" }, h("div", { class: `bar ${p.category} grow` }, h("i", { style: { width: `${(done / p.lessons.length) * 100}%` } })), h("b", { class: "tnum" }, `${done} z ${p.lessons.length}`)),
+      p.lessons.some(hasRichLesson) && (p.status || p.sourcesLabel || p.educationalNote) ? h("div", { style: { marginTop: "8px" } }, reviewLabels({}, p)) : null),
     h("div", { class: "list" },
       p.lessons.map((l) => {
         const st = stateOf(l);
@@ -204,7 +205,18 @@ function lessonQuestion(l) {
   return { text: str(q.text ?? q.question ?? q.prompt), options: opts, correctId, explanation: str(q.explanation ?? q.feedback), source: sourceText(q.source ?? q.sources ?? l.source) };
 }
 
-const hasRichLesson = (l) => Boolean(l && (lessonSections(l).length || keyChange(l) || lessonQuestion(l)));
+/** Nauka „Torba ZRM” (0.8.5 build 38): lekcja może mieć kilka pytań w tablicy quizzes[] (albo questions[]). Bez tej tablicy działa pojedyncze quiz jak dotąd (ERC 2025). */
+function lessonQuestions(l) {
+  const multi = Array.isArray(l?.quizzes) ? l.quizzes : Array.isArray(l?.questions) ? l.questions : null;
+  if (multi && multi.length) {
+    const qs = multi.map((q) => (q && typeof q === "object" ? lessonQuestion({ quiz: q, source: l.source }) : null)).filter(Boolean);
+    if (qs.length) return qs;
+  }
+  const one = lessonQuestion(l);
+  return one ? [one] : [];
+}
+
+const hasRichLesson = (l) => Boolean(l && (lessonSections(l).length || keyChange(l) || lessonQuestions(l).length));
 
 /** Etykiety zawsze widoczne (także bez ?recenzja=1). Pola wewnętrzne reviewStatus i contentVersion NIE są pokazywane. */
 function reviewLabels(l, p) {
@@ -220,30 +232,38 @@ function reviewLabels(l, p) {
 function richLessonScreen(n, p, l) {
   const sections = lessonSections(l);
   const kc = keyChange(l);
-  const q = lessonQuestion(l);
+  const qs = lessonQuestions(l);
+  const multi = qs.length > 1;
+  let q = qs[0] || null;
   const body = h("div", { class: "stack lesson-rich", "data-testid": "lesson-rich" });
   const back = () => h("button", { class: "btn btn-filled btn-block", "data-testid": "lesson-back", onclick: () => go(`#/nauka/${p.id}`) }, "Wróć do ścieżki");
   const finish = () => { updateState((s) => { s.lessons[`${p.id}/${l.id}`] = "done"; }); markActiveToday(); };
 
-  const showQuestion = () => {
+  let score = 0;
+  const showQuestion = (qi = 0) => {
+    if (qi === 0) score = 0;
+    q = qs[qi];
     const order = displayOrder(q.options, q); // Fisher–Yates przy każdym wyświetleniu; ocena po id
     const opts = order.map((o, i) => h("button", { class: "qopt", "data-opt-id": o.id, onclick: (e) => answer(o, e.currentTarget) }, h("span", { class: "key" }, "ABCD"[i] || String(i + 1)), h("span", { class: "grow" }, o.text)));
     const answer = (o, btn) => {
       const ok = o.id === q.correctId;
+      if (ok) score++;
       opts.forEach((b) => { b.disabled = true; if (b.dataset.optId === q.correctId) b.classList.add("correct"); });
       if (!ok) {
         btn.classList.add("wrong");
-        addReview({ id: `lekcja-${p.id}-${l.id}`, kind: "fiszka", category: p.category, title: l.title, question: q.text, answer: q.options.find((x) => x.id === q.correctId)?.text || "", source: q.source || "[źródło]", reason: "Błąd w lekcji" });
+        addReview({ id: multi ? `lekcja-${p.id}-${l.id}-p${qi + 1}` : `lekcja-${p.id}-${l.id}`, kind: "fiszka", category: p.category, title: l.title, question: q.text, answer: q.options.find((x) => x.id === q.correctId)?.text || "", source: q.source || "[źródło]", reason: "Błąd w lekcji" });
       }
-      finish();
+      const last = qi === qs.length - 1;
+      if (last) finish();
       body.append(
         h("p", { class: ok ? "ok-box" : "bad-box", role: "status", "data-testid": "lesson-verdict" }, h("b", {}, ok ? "Poprawna odpowiedź. " : "Niepoprawna odpowiedź. "), ok ? "" : `Poprawna: ${q.options.find((x) => x.id === q.correctId)?.text || ""}`),
         q.explanation ? h("div", { class: "card lesson-expl", "data-testid": "lesson-explanation" }, h("p", { class: "overline" }, "Wyjaśnienie"), h("p", {}, q.explanation)) : null,
         q.source ? h("p", { class: "small lesson-source", "data-testid": "lesson-source" }, h("b", {}, "Źródło: "), q.source) : null,
-        back());
+        last ? back() : h("button", { class: "btn btn-filled btn-block", "data-testid": "lesson-quiz-next", onclick: () => showQuestion(qi + 1) }, `Następne pytanie (${qi + 2} z ${qs.length})`),
+        multi ? h("p", { class: "small muted", "data-testid": "lesson-quiz-score" }, `Dotychczas poprawnie: ${score} z ${qi + 1}`) : null);
       body.querySelector("[data-testid=lesson-verdict]")?.scrollIntoView?.({ block: "nearest" });
     };
-    body.replaceChildren(reviewLabels(l, p), h("p", { class: "overline" }, "Pytanie kontrolne"), h("p", { class: "question", "data-testid": "lesson-question" }, q.text), ...opts);
+    body.replaceChildren(reviewLabels(l, p), h("p", { class: "overline", "data-testid": "lesson-q-counter" }, multi ? `Pytanie ${qi + 1} z ${qs.length}` : "Pytanie kontrolne"), h("p", { class: "question", "data-testid": "lesson-question" }, q.text), ...opts);
     window.scrollTo(0, 0);
   };
 
@@ -261,7 +281,7 @@ function richLessonScreen(n, p, l) {
       h("p", { class: "overline" }, kc.title), kc.paragraphs.map((t) => h("p", {}, t)),
       kc.bullets.length ? h("ul", { class: "lesson-list" }, kc.bullets.map((b) => h("li", {}, b))) : null) : null,
     l.source && !q ? h("p", { class: "small lesson-source" }, h("b", {}, "Źródło: "), sourceText(l.source)) : null,
-    q ? h("button", { class: "btn btn-filled btn-big btn-block", onclick: showQuestion, "data-testid": "lesson-next" }, "Dalej: pytanie kontrolne")
+    q ? h("button", { class: "btn btn-filled btn-big btn-block", onclick: () => showQuestion(0), "data-testid": "lesson-next" }, multi ? `Dalej: pytania kontrolne (${qs.length})` : "Dalej: pytanie kontrolne")
       : h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": "lesson-done", onclick: () => { finish(); go(`#/nauka/${p.id}`); } }, "Oznacz jako zrobioną"),
   );
   return subScreen("lekcja", l.title, [body, h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "watpliwosc", screen: `lekcja/${p.id}/${l.id}`, scenarioId: null }) }, icon("flag"), "Zgłoś wątpliwość")], { backTo: `#/nauka/${p.id}`, closeIcon: true });

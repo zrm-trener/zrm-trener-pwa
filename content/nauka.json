@@ -611,60 +611,1856 @@
       "category": "torba",
       "title": "Torba ZRM",
       "subtitle": "leki z wykazu (zał. 1 pkt 31)",
+      "free": true,
+      "sourcesLabel": "Oparte na rozporządzeniu MZ (Dz.U. 2025 poz. 576), ChPL (RPL) oraz wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+      "status": "Treść do weryfikacji",
+      "educationalNote": "Materiał edukacyjny, nie do użytku przy pacjencie. Przed recenzją medyczną.",
+      "contentVersion": "nauka-torba-zrm-v1",
+      "reviewStatus": "szkic przed recenzją Pawła",
       "lessons": [
         {
           "id": "l1",
-          "title": "Lekcja 1 · [temat po recenzji]",
-          "minutes": 6,
-          "state": "free"
+          "title": "Lekcja 1 · RKO, wstrząs i leki pierwszego rzutu w NZK",
+          "minutes": 8,
+          "state": "free",
+          "status": "Treść do weryfikacji",
+          "summary": "Adrenalina, amiodaron, lidokaina, noradrenalina i wodorowęglan sodu — dawki, rozcieńczenia, drogi podania i najczęstsze pułapki w NZK oraz ciężkim wstrząsie.",
+          "sections": [
+            {
+              "heading": "Zasady ogólne w NZK i ciężkim wstrząsie",
+              "paragraphs": [
+                "Wszystkie pięć leków z tej lekcji ratownik medyczny podaje samodzielnie na podstawie rozporządzenia MZ (Dz.U. 2025 poz. 576, zał. nr 1 pkt 31). W NZK priorytetem pozostają nieprzerwane, wysokiej jakości uciśnięcia klatki piersiowej i wczesna defibrylacja — farmakoterapia uzupełnia działania ratunkowe, nie może ich opóźniać."
+              ]
+            },
+            {
+              "heading": "Adrenalina (epinefryna) — Lp. 14",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). W stanach zagrożenia życia brak bezwzględnych przeciwwskazań.",
+                "NZK u dorosłych: 1 mg i.v. lub i.o. co 3–5 min. W rytmach niedefibrylacyjnych (asystolia, PEA) jak najszybciej; w VF/pVT po 3. wyładowaniu. Podawać po 10-krotnym rozcieńczeniu albo bez rozcieńczenia z natychmiastowym bolusem 10 ml 0,9% NaCl.",
+                "NZK u dzieci: 10 µg/kg mc. (0,01 mg/kg mc.) i.v./i.o. co 3–5 min.",
+                "Anafilaksja (lek 1. rzutu): dorośli 0,5 mg i.m. (powtórzyć po 5 min przy braku poprawy); dzieci (ChPL 1 mg/ml): >12 lat 0,5 mg, 6–12 lat 0,3 mg, 6 m.ż.–6 lat 0,15 mg, <6 m.ż. 0,01 mg/kg mc. i.m. (szczegółowe omówienie anafilaksji w Lekcji 7).",
+                "Ciężka bradykardia oporna na atropinę / wstrząs: ciągły wlew i.v. 2–10 µg/min po rozcieńczeniu z ciągłym monitorowaniem. Napad astmy (ChPL): 0,3 mg s.c./i.m. co 20 min (do 3 dawek)."
+              ]
+            },
+            {
+              "heading": "Amiodaron — Lp. 3",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Przeciwwskazania (m.in. nadwrażliwość na jod, bradykardia, bloki AV II/III stopnia, choroby tarczycy, hipotonia) wg ChPL nie obowiązują w resuscytacji VF opornego na defibrylację.",
+                "NZK dorosłych (VF/pVT oporne na defibrylację): 300 mg i.v./i.o. po 3. wyładowaniu, kolejna dawka 150 mg po 5. wyładowaniu.",
+                "Niestabilna tachyarytmia po nieudanej kardiowersji: 300 mg i.v. w 10–20 min (wg ChPL dawka nasycająca ok. 5 mg/kg mc. w 250 ml 5% glukozy).",
+                "Pułapka rozcieńczenia i tempa: rozcieńczać WYŁĄCZNIE 5% glukozą (niezgodny z 0,9% NaCl; stężenie poniżej 300 mg/500 ml niestabilne). Poza NZK wstrzyknięcie musi trwać co najmniej 3 minuty — szybsze podanie grozi ciężką hipotonią i zapaścią."
+              ]
+            },
+            {
+              "heading": "Lidokaina — Lp. 27",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań oraz żel (samodzielnie). Przeciwwskazanie: nadwrażliwość na amidowe leki miejscowo znieczulające.",
+                "NZK dorosłych (VF/pVT jako alternatywa dla amiodaronu): 100 mg i.v./i.o. po 3. wyładowaniu, dodatkowo 50 mg po 5. wyładowaniu.",
+                "Komorowe zaburzenia rytmu (z tętnem): wg ChPL 50–100 mg powoli i.v. (25–50 mg/min), można powtórzyć po 5 min (maks. 200–300 mg/h); częstoskurcz z szerokimi QRS wg opracowań ERC 2025: 50–200 mg w bolusie, dalej 2–4 mg/min (we wstrząsie zmniejszyć dawkę).",
+                "Znieczulenie miejscowe i żel: roztwór maks. 200 mg (4,5 mg/kg mc.; dzieci maks. 3 mg/kg mc.); żel miejscowo na błony śluzowe lub rurki/sondy/cewniki (uwaga na szybkie wchłanianie z błon śluzowych, nie przekraczać 3 mg/kg mc.)."
+              ]
+            },
+            {
+              "heading": "Noradrenalina — Lp. 37a",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazanie: groźne niedociśnienie tętnicze u młodzieży i dorosłych; u dzieci wstrząs septyczny hiperdynamiczny i wstrząs oporny na płyny z niskim oporem naczyniowym.",
+                "Dawkowanie u dorosłych (ChPL): start 0,4–0,8 mg/h (dla standardowego rozcieńczenia 40 mg/l, np. 2 mg w 48 ml 5% glukozy lub 0,9% NaCl = 10–20 ml/h), dalej miareczkowanie do docelowego ciśnienia tętniczego.",
+                "Bezpieczeństwo podania: WYŁĄCZNIE ciągły wlew i.v. przez pompę strzykawkową/infuzyjną (nigdy w bolusie!). Przez żyłę obwodową nie przekraczać 0,1 µg/kg mc./min, używać dużej żyły i stale obserwować wkłucie ze względu na wysokie ryzyko martwicy tkanek przy wynaczynieniu."
+              ]
+            },
+            {
+              "heading": "Sodu wodorowęglan — Lp. 37",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazania: kwasica metaboliczna i mleczanowa, alkalizacja moczu w wybranych zatruciach (salicylany, barbiturany).",
+                "W NZK NIE stosuje się go rutynowo. Rozważa się go w szczególnych okolicznościach, np. w ciężkiej hiperkaliemii: 50 mmol (50 ml roztworu 8,4%) i.v. (w protokole z 10 ml 10% chlorku wapnia).",
+                "Pułapki: roztwór 8,4% (1 ml = 1 mmol) jest silnie hipertoniczny (ryzyko martwicy przy wynaczynieniu — we wlewie tylko dostęp centralny, w NZK ze wskazań życiowych bezpośrednio i.v.). NIGDY nie mieszać w jednej linii z solami wapnia ani katecholaminami (inaktywacja/wytrącanie) — podawać osobną linią lub dokładnie przepłukać."
+              ]
+            },
+            {
+              "heading": "W karetce — zapamiętaj",
+              "bullets": [
+                "Amiodaron wyłącznie w 5% glukozie; adrenalina w asystolii/PEA od razu, w VF/pVT po 3. wstrząsie.",
+                "Noradrenalina tylko w kontrolowanym wlewie i.v. po rozcieńczeniu; wodorowęglan sodu nigdy razem z adrenaliną/noradrenaliną w jednej linii.",
+                "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+              ]
+            }
+          ],
+          "quiz": {
+            "question": "U dorosłego pacjenta w NZK z rytmem asystolii zespół uzyskał dostęp dożylny. Kiedy należy podać pierwszą dawkę adrenaliny?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Jak najszybciej po uzyskaniu dostępu naczyniowego (1 mg i.v./i.o.), a następnie co 3–5 min"
+              },
+              {
+                "key": "B",
+                "text": "Dopiero po trzecim cyklu uciskania klatki piersiowej"
+              },
+              {
+                "key": "C",
+                "text": "Wyłącznie w ciągłym wlewie 2–10 µg/min"
+              },
+              {
+                "key": "D",
+                "text": "Dopiero po podaniu 300 mg amiodaronu"
+              }
+            ],
+            "correct": "A",
+            "explanation": "W rytmach niedefibrylacyjnych (asystolia, PEA) pierwszą dawkę adrenaliny 1 mg i.v. lub i.o. podaje się jak najszybciej, a kolejne co 3–5 minut. W rytmach defibrylacyjnych (VF/pVT) adrenalinę podaje się po 3. wyładowaniu.",
+            "source": "ChPL adrenalina, roztwór do wstrzykiwań, RPL (id 3065, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+          },
+          "quizzes": [
+            {
+              "question": "U dorosłego pacjenta w NZK z rytmem asystolii zespół uzyskał dostęp dożylny. Kiedy należy podać pierwszą dawkę adrenaliny?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Jak najszybciej po uzyskaniu dostępu naczyniowego (1 mg i.v./i.o.), a następnie co 3–5 min"
+                },
+                {
+                  "key": "B",
+                  "text": "Dopiero po trzecim cyklu uciskania klatki piersiowej"
+                },
+                {
+                  "key": "C",
+                  "text": "Wyłącznie w ciągłym wlewie 2–10 µg/min"
+                },
+                {
+                  "key": "D",
+                  "text": "Dopiero po podaniu 300 mg amiodaronu"
+                }
+              ],
+              "correct": "A",
+              "explanation": "W rytmach niedefibrylacyjnych (asystolia, PEA) pierwszą dawkę adrenaliny 1 mg i.v. lub i.o. podaje się jak najszybciej, a kolejne co 3–5 minut. W rytmach defibrylacyjnych (VF/pVT) adrenalinę podaje się po 3. wyładowaniu.",
+              "source": "ChPL adrenalina, roztwór do wstrzykiwań, RPL (id 3065, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "question": "Jaki rozpuszczalnik należy wybrać do rozcieńczenia amiodaronu podawanego dożylnie?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "0,9% roztwór chlorku sodu"
+                },
+                {
+                  "key": "B",
+                  "text": "Wyłącznie 5% roztwór glukozy"
+                },
+                {
+                  "key": "C",
+                  "text": "Roztwór Ringera"
+                },
+                {
+                  "key": "D",
+                  "text": "Płyn wieloelektrolitowy izotoniczny"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Amiodaron rozcieńcza się wyłącznie 5% roztworem glukozy, ponieważ jest niezgodny z 0,9% roztworem chlorku sodu (a roztwory o stężeniu poniżej 300 mg w 500 ml 5% glukozy są niestabilne).",
+              "source": "ChPL amiodaron, roztwór do wstrzykiwań, RPL (id 1581, pkt 4.2)."
+            },
+            {
+              "question": "Dorosły pacjent w NZK ma oporne VF po 3. i 5. wyładowaniu, a amiodaron jest niedostępny. Jakie dawki lidokainy przewidują opracowania na bazie ERC 2025 jako alternatywę?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "300 mg po 3. wyładowaniu i 150 mg po 5. wyładowaniu"
+                },
+                {
+                  "key": "B",
+                  "text": "100 mg po 3. wyładowaniu oraz dodatkowo 50 mg po 5. wyładowaniu"
+                },
+                {
+                  "key": "C",
+                  "text": "10 mg i.v. w szybkim bolusie po każdym wyładowaniu"
+                },
+                {
+                  "key": "D",
+                  "text": "Lidokaina nie może być stosowana w NZK, służy wyłącznie do znieczulenia miejscowego"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Jako alternatywę dla amiodaronu w VF/pVT opornym na defibrylację u dorosłych stosuje się lidokainę w dawce 100 mg i.v./i.o., a po 5. wyładowaniu dodatkowo 50 mg. Dawki 300 mg i 150 mg dotyczą amiodaronu.",
+              "source": "ChPL lidokaina, roztwór do wstrzykiwań, RPL (id 3761, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "question": "Które zdanie najlepiej opisuje bezpieczne podawanie noradrenaliny w groźnym niedociśnieniu tętniczym w ZRM?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Podaje się ją w szybkim bolusie 1 mg i.v. bez rozcieńczenia"
+                },
+                {
+                  "key": "B",
+                  "text": "Podaje się ją domięśniowo w boczną część uda"
+                },
+                {
+                  "key": "C",
+                  "text": "Podaje się ją wyłącznie w ciągłym wlewie dożylnym po rozcieńczeniu, z kontrolą pompy, ciśnienia i miejsca wkłucia (ryzyko martwicy przy wynaczynieniu)"
+                },
+                {
+                  "key": "D",
+                  "text": "Można ją mieszać w jednej linii z 8,4% roztworem wodorowęglanu sodu"
+                }
+              ],
+              "correct": "C",
+              "explanation": "Noradrenalinę podaje się wyłącznie w ciągłym wlewie dożylnym po rozcieńczeniu (np. 2 mg w 48 ml = 40 mg/l; start 0,4–0,8 mg/h, tj. 10–20 ml/h), przez dostęp centralny lub dużą żyłę obwodową (obwodowo maks. 0,1 µg/kg mc./min) ze ścisłą obserwacją miejsca wkłucia. Nie wolno jej mieszać z wodorowęglanem sodu.",
+              "source": "ChPL noradrenalina, koncentrat do sporządzania roztworu do infuzji, RPL (id 3745, pkt 4.2); ChPL sodu wodorowęglan 8,4%, RPL (id 4630, pkt 4.2)."
+            },
+            {
+              "question": "Kiedy należy rozważyć podanie 8,4% roztworu wodorowęglanu sodu podczas NZK u dorosłego?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Rutynowo po 10 minutach każdej resuscytacji"
+                },
+                {
+                  "key": "B",
+                  "text": "W szczególnych wskazaniach, np. w NZK w przebiegu ciężkiej hiperkaliemii (50 mmol = 50 ml 8,4%), z osobną linią od katecholamin i soli wapnia"
+                },
+                {
+                  "key": "C",
+                  "text": "W każdym NZK z rytmem PEA niezależnie od przyczyny"
+                },
+                {
+                  "key": "D",
+                  "text": "Zamiast adrenaliny przy braku dostępu centralnego"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Wodorowęglanu sodu nie stosuje się rutynowo w NZK. Rozważa się go w szczególnych sytuacjach, takich jak ciężka hiperkaliemia (50 mmol = 50 ml 8,4% roztworu) lub ciężka kwasica metaboliczna. Nie wolno go mieszać w jednej linii z solami wapnia ani katecholaminami.",
+              "source": "ChPL sodu wodorowęglan 8,4%, RPL (id 4630, pkt 4.2); ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+            }
+          ]
         },
         {
           "id": "l2",
-          "title": "Lekcja 2 · [temat po recenzji]",
-          "minutes": 7,
-          "state": "free"
+          "title": "Lekcja 2 · Zaburzenia rytmu i nadciśnienie tętnicze",
+          "minutes": 8,
+          "state": "free",
+          "status": "Treść do weryfikacji",
+          "summary": "Adenozyna, atropina, metoprolol, siarczan magnezu, urapidyl i kaptopryl — farmakoterapia tachy- i bradyarytmii oraz stanów nagłych w nadciśnieniu.",
+          "sections": [
+            {
+              "heading": "Ocena stabilności przed sięgnięciem po lek",
+              "paragraphs": [
+                "W zaburzeniach rytmu i zwyżkach ciśnienia pierwszym krokiem w ZRM jest ocena objawów niepokojących (wstrząs, omdlenie, niedokrwienie mięśnia sercowego, ostra niewydolność serca). Leki z tej lekcji ratownik podaje samodzielnie (Dz.U. 2025 poz. 576), zawsze z ciągłym monitorowaniem EKG i ciśnienia tętniczego."
+              ]
+            },
+            {
+              "heading": "Adenozyna — Lp. 2",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazanie: napadowy częstoskurcz nadkomorowy (SVT) po nieskutecznych manewrach wagalnych; pomoc w różnicowaniu częstoskurczów.",
+                "Dawkowanie u dorosłych: opracowania oparte na ERC 2025 podają 6 mg → 12 mg → rozważyć 18 mg (gdy brak preekscytacji w spoczynkowym EKG); ChPL podaje schemat 3 mg → po 1–2 min 6 mg → po 1–2 min 12 mg. Dzieci (opracowania ERC 2025 PLS): 0,1–0,2 mg/kg mc. (maks. 6 mg), druga dawka 0,3 mg/kg mc. (maks. 12–18 mg).",
+                "Technika podania: bardzo szybki bolus i.v. (ok. 2 s) do dużej żyły z natychmiastowym przepłukaniem 0,9% NaCl przy ciągłym zapisie 12-odprowadzeniowego EKG.",
+                "Przeciwwskazania: blok AV II/III stopnia i zespół chorego węzła (bez stymulatora), długie QT, ciężka hipotonia, niewyrównana niewydolność serca, astma/POChP ze skurczem oskrzeli."
+              ]
+            },
+            {
+              "heading": "Atropina — Lp. 4",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazania: bradykardia zatokowa z objawami niepokojącymi, zatrucia związkami fosforoorganicznymi / cholinomimetykami / grzybami muskarynowymi.",
+                "Dawkowanie w bradykardii: dorośli 500 µg (0,5 mg) i.v./i.o., powtarzać co 3–5 min do łącznie 3 mg (ChPL wymienia również 3 mg jednorazowo w zatrzymaniu akcji serca, czego opracowania ERC 2025 nie zalecają rutynowo). Dzieci <12 lat (ChPL): 10 µg/kg mc. (maks. 0,4 mg), w zagrożeniu życia 20 µg/kg mc. i.v.",
+                "Przeciwwskazania (nie obowiązują w zagrożeniu życia): jaskra z wąskim kątem, niedrożność przewodu pokarmowego, utrudniony odpływ moczu, miastenia."
+              ]
+            },
+            {
+              "heading": "Metoprolol — Lp. 32",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazania: częstoskurcze (zwłaszcza nadkomorowe), wczesne podanie i.v. w ostrym zawale serca.",
+                "Dawkowanie u dorosłych: wg ChPL początkowo 5 mg, powtarzać co 5 min do efektu (zwykle 10–15 mg; ≥20 mg zwykle bez dodatkowej korzyści). Wg opracowań ERC 2025 (wąskie QRS po nieskutecznych manewrach i adenozynie, gdy brak esmololu/landiololu): 2,5–15 mg w bolusach po 2,5 mg.",
+                "Sposób podania: powoli dożylnie 1–2 mg/min przy ciągłym monitorowaniu EKG i ciśnienia. Przeciwwskazania: wstrząs kardiogenny, blok AV II/III stopnia, niewyrównana niewydolność serca, istotna bradykardia, nieleczony guz chromochłonny, kwasica metaboliczna."
+              ]
+            },
+            {
+              "heading": "Magnezu siarczan — Lp. 28",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazania: torsade de pointes, stan przedrzucawkowy i rzucawka, ciężki napad astmy, ostry niedobór magnezu i drgawki z hipomagnezemii.",
+                "Dawkowanie: dorośli — TdP 2 g (8 mmol) w 1–2 min (ALS: 8 mmol w 10 min, można powtórzyć raz); rzucawka 4 g; ostry napad astmy 1,2–2 g w 20 min. Dzieci (opracowania ERC 2025 PLS): ciężka astma 40 mg/kg mc. (maks. 2 g) w 20 min; TdP 50 mg/kg mc. (maks. 2 g).",
+                "Sposób podania i pułapki: powoli i.v. po rozcieńczeniu w 0,9% NaCl lub 5% glukozie (lub i.m.); poza TdP bez tętna unikać szybkiego bolusa (ryzyko hipotonii, bradykardii, depresji oddechowej). Przeciwwskazany w bloku serca, miastenii i niewydolności nerek."
+              ]
+            },
+            {
+              "heading": "Urapidyl (Lp. 47) i kaptopryl (Lp. 7)",
+              "bullets": [
+                "Urapidyl (roztwór do wstrzykiwań, samodzielnie): stany nagłe w nadciśnieniu (przełom nadciśnieniowy). Dorośli: 10–50 mg powoli i.v. u pacjenta w pozycji leżącej z kontrolą ciśnienia (spadek zwykle w ciągu 5 min; u seniorów mniejsze dawki początkowe). Przeciwwskazany w zwężeniu cieśni aorty i czynnej hemodynamicznie przetoce tętniczo-żylnej.",
+                "Kaptopryl (tabletki, samodzielnie): nadciśnienie tętnicze i przewlekła niewydolność serca. ChPL podaje dawkowanie przewlekłe (dorośli początkowo 25–50 mg 2 razy/dobę p.o., maks. 150 mg/dobę) i nie zawiera schematu doraźnego w stanach nagłych. Przeciwwskazany m.in. w obrzęku naczynioruchowym po inhibitorach ACE w wywiadzie oraz w II i III trymestrze ciąży."
+              ]
+            },
+            {
+              "heading": "W karetce — zapamiętaj",
+              "bullets": [
+                "Adenozyna to szybki bolus (2 s) + natychmiastowe przepłukanie; metoprolol i urapidyl wymagają powolnego podania i ciągłej kontroli ciśnienia.",
+                "Zawsze wyklucz astmę/POChP ze skurczem oskrzeli przed adenozyną oraz blok AV/wstrząs przed metoprololem.",
+                "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+              ]
+            }
+          ],
+          "quiz": {
+            "question": "Jak należy podać adenozynę pacjentowi z napadowym częstoskurczem nadkomorowym (SVT) po nieskutecznych manewrach wagalnych?",
+            "options": [
+              {
+                "key": "A",
+                "text": "W powolnym wlewie dożylnym trwającym 10–20 minut"
+              },
+              {
+                "key": "B",
+                "text": "W bardzo szybkim bolusie dożylnym (ok. 2 s) do dużej żyły z natychmiastowym przepłukaniem 0,9% NaCl i ciągłym zapisem EKG"
+              },
+              {
+                "key": "C",
+                "text": "Domięśniowo w mięsień naramienny"
+              },
+              {
+                "key": "D",
+                "text": "Powoli dożylnie z szybkością 1–2 mg/min"
+              }
+            ],
+            "correct": "B",
+            "explanation": "Adenozyna ma bardzo krótki okres półtrwania, dlatego wymaga bardzo szybkiego bolusa i.v. (ok. 2 s) przez kaniulę o dużym świetle w dużej żyle oraz natychmiastowego przepłukania 0,9% NaCl, przy ciągłym monitorowaniu 12-odprowadzeniowego EKG i ciśnienia.",
+            "source": "ChPL adenozyna, roztwór do wstrzykiwań, RPL (id 298, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+          },
+          "quizzes": [
+            {
+              "question": "Jak należy podać adenozynę pacjentowi z napadowym częstoskurczem nadkomorowym (SVT) po nieskutecznych manewrach wagalnych?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "W powolnym wlewie dożylnym trwającym 10–20 minut"
+                },
+                {
+                  "key": "B",
+                  "text": "W bardzo szybkim bolusie dożylnym (ok. 2 s) do dużej żyły z natychmiastowym przepłukaniem 0,9% NaCl i ciągłym zapisem EKG"
+                },
+                {
+                  "key": "C",
+                  "text": "Domięśniowo w mięsień naramienny"
+                },
+                {
+                  "key": "D",
+                  "text": "Powoli dożylnie z szybkością 1–2 mg/min"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Adenozyna ma bardzo krótki okres półtrwania, dlatego wymaga bardzo szybkiego bolusa i.v. (ok. 2 s) przez kaniulę o dużym świetle w dużej żyle oraz natychmiastowego przepłukania 0,9% NaCl, przy ciągłym monitorowaniu 12-odprowadzeniowego EKG i ciśnienia.",
+              "source": "ChPL adenozyna, roztwór do wstrzykiwań, RPL (id 298, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "question": "U dorosłego z objawową bradykardią zatokową i objawami niepokojącymi przygotowujesz atropinę. Jaka jest zalecana dawka pojedyncza i maksymalna dawka łączna?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "0,5 mg (500 µg) i.v., powtarzane w razie potrzeby co 3–5 min do dawki łącznej 3 mg"
+                },
+                {
+                  "key": "B",
+                  "text": "3 mg jednorazowo w szybkim bolusie na początek"
+                },
+                {
+                  "key": "C",
+                  "text": "0,1 mg i.v. co 15 minut, maksymalnie 0,5 mg"
+                },
+                {
+                  "key": "D",
+                  "text": "5 mg powoli i.v. w ciągu 5 minut"
+                }
+              ],
+              "correct": "A",
+              "explanation": "W bradykardii z objawami niepokojącymi u dorosłych podaje się 500 µg (0,5 mg) atropiny i.v., powtarzając co 3–5 min do łącznej dawki 3 mg. Jednorazowe 3 mg w zatrzymaniu akcji serca nie jest rutynowo zalecane w opracowaniach opartych na ERC 2025.",
+              "source": "ChPL atropina, roztwór do wstrzykiwań, RPL (id 10007, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "question": "Który stan stanowi bezwzględne przeciwwskazanie do podania metoprololu dożylnie w ZRM?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Częstoskurcz nadkomorowy u stabilnego pacjenta"
+                },
+                {
+                  "key": "B",
+                  "text": "Wstrząs kardiogenny lub blok przedsionkowo-komorowy II/III stopnia bez stymulatora"
+                },
+                {
+                  "key": "C",
+                  "text": "Podwyższone ciśnienie tętnicze przy rytmie zatokowym 115/min"
+                },
+                {
+                  "key": "D",
+                  "text": "Wczesna faza zawału serca przy prawidłowym ciśnieniu i tętnie 100/min"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Metoprolol i.v. jest przeciwwskazany m.in. we wstrząsie kardiogennym, bloku AV II i III stopnia, zespole chorego węzła bez stymulatora, niewyrównanej niewydolności serca oraz istotnej bradykardii zatokowej.",
+              "source": "ChPL metoprolol, roztwór do wstrzykiwań, RPL (id 991, pkt 4.2 i 4.3)."
+            },
+            {
+              "question": "Pacjentka w ciąży z napadem drgawek rzucawkowych wymaga podania siarczanu magnezu. Które zdanie dotyczące dawkowania i podawania tego leku jest prawdziwe?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "W rzucawce dawka wynosi 4 g; w torsade de pointes 2 g (8 mmol), a poza TdP bez tętna lek podaje się powoli po rozcieńczeniu ze względu na ryzyko hipotonii, bradykardii i depresji oddechowej"
+                },
+                {
+                  "key": "B",
+                  "text": "Siarczan magnezu zawsze podaje się nierozcieńczony w bolusie trwającym 5 sekund"
+                },
+                {
+                  "key": "C",
+                  "text": "Siarczan magnezu jest lekiem pierwszego rzutu w bradykardii zatokowej"
+                },
+                {
+                  "key": "D",
+                  "text": "Siarczan magnezu można bezpiecznie podawać w bloku serca i miastenii"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Siarczan magnezu podaje się m.in. w rzucawce (4 g), torsade de pointes (2 g / 8 mmol) oraz ciężkim napadzie astmy (dorośli 1,2–2 g w 20 min; dzieci 40 mg/kg mc., maks. 2 g). Poza TdP bez tętna należy unikać szybkiego bolusa. Przeciwwskazany w bloku serca, miastenii i niewydolności nerek.",
+              "source": "ChPL magnezu siarczan 20%, RPL (id 3078, pkt 4.2 i 4.3); ERC 2025 ALS, SC i PLS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "question": "Jak bezpiecznie podać urapidyl u dorosłego pacjenta w stanie nagłym w nadciśnieniu tętniczym?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Doustnie w dawce 50 mg, najlepiej w pozycji stojącej"
+                },
+                {
+                  "key": "B",
+                  "text": "10–50 mg powoli dożylnie u pacjenta w pozycji leżącej z jednoczesnym monitorowaniem ciśnienia tętniczego (u seniorów zaczynać od mniejszych dawek)"
+                },
+                {
+                  "key": "C",
+                  "text": "100 mg w szybkim bolusie i.v. bez kontroli ciśnienia"
+                },
+                {
+                  "key": "D",
+                  "text": "Podjęzykowo w aerozolu po 400 µg co 5 minut"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Urapidyl podaje się powoli dożylnie w dawce 10–50 mg u pacjenta w pozycji leżącej, stale monitorując ciśnienie tętnicze (spadek pojawia się zwykle w ciągu 5 minut). Przeciwwskazany m.in. w zwężeniu cieśni aorty i czynnej hemodynamicznie przetoce tętniczo-żylnej.",
+              "source": "ChPL urapidyl, roztwór do wstrzykiwań, RPL (id 2101, pkt 4.2 i 4.3)."
+            }
+          ]
         },
         {
           "id": "l3",
-          "title": "Lekcja 3 · [temat po recenzji]",
-          "minutes": 8,
-          "state": "free"
+          "title": "Lekcja 3 · OZW, leki przeciwpłytkowe, heparyna i azotany",
+          "minutes": 9,
+          "state": "free",
+          "status": "Treść do weryfikacji",
+          "summary": "Kwas acetylosalicylowy, klopidogrel, prasugrel, tikagrelor, heparyna sodowa, nitrogliceryna i monoazotan izosorbidu — w tym bezwzględny warunek teletransmisji EKG.",
+          "sections": [
+            {
+              "heading": "Warunek ustawowy w OZW: samodzielnie vs po teletransmisji EKG",
+              "paragraphs": [
+                "W ostrych zespołach wieńcowych (OZW) rozporządzenie MZ (Dz.U. 2025 poz. 576) wprowadza wyraźną granicę kompetencji: kwas acetylosalicylowy, heparynę sodową i azotany ratownik podaje samodzielnie, natomiast wszystkie trzy doustne inhibitory receptora P2Y12 — klopidogrel, prasugrel i tikagrelor — WYŁĄCZNIE po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG."
+              ]
+            },
+            {
+              "heading": "Kwas acetylosalicylowy — Lp. 1 (samodzielnie)",
+              "bullets": [
+                "Postać z wykazu: tabletki. Wskazanie w ZRM: zawał mięśnia sercowego lub jego podejrzenie.",
+                "Dawkowanie i sposób podania: dorośli 150–300 mg jednorazowo (zwykle 300 mg) doustnie — tabletkę należy rozgryźć i popić wodą albo rozpuścić w pół szklanki wody, aby przyspieszyć wchłanianie.",
+                "Przeciwwskazania: nadwrażliwość na ASA/NLPZ (skurcz oskrzeli, wstrząs), czynna choroba wrzodowa lub krwawienie (w tym OUN), ciężka niewydolność wątroby/nerek/serca, zaburzenia krzepnięcia, duże dawki metotreksatu, III trymestr ciąży. Nie stosować u dzieci w zakażeniach wirusowych (zespół Reye'a)."
+              ]
+            },
+            {
+              "heading": "Inhibitory P2Y12 — WYŁĄCZNIE po teletransmisji EKG i konsultacji z lekarzem",
+              "bullets": [
+                "Klopidogrel (Lp. 10, tabletki): OZW bez uniesienia ST — dawka nasycająca 300 mg lub 600 mg (600 mg można rozważyć u <75 lat z planowaną PCI); STEMI do fibrynolizy — 300 mg (odrębny schemat >75 lat wg ChPL). Przeciwwskazania: czynne krwawienie patologiczne, ciężka niewydolność wątroby, nadwrażliwość.",
+                "Prasugrel (Lp. 41a, tabletki): OZW z planowaną PCI — pojedyncza dawka nasycająca 60 mg p.o. (podanie na czczo przyspiesza działanie). Kluczowe przeciwwskazanie: PRZEBYTY UDAR MÓZGU LUB TIA, a także czynne krwawienie i ciężka niewydolność wątroby.",
+                "Tikagrelor (Lp. 45, tabletki): OZW — pojedyncza dawka nasycająca 180 mg (2 tabletki po 90 mg; przy trudności z połykaniem można rozgnieść i wymieszać z wodą). Przeciwwskazania: czynne krwawienie, przebyty krwotok śródczaszkowy, ciężka niewydolność wątroby, jednoczesne silne inhibitory CYP3A4 (np. klarytromycyna, ketokonazol, rytonawir)."
+              ]
+            },
+            {
+              "heading": "Heparyna sodowa — Lp. 22 (samodzielnie)",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań. Wskazania: niestabilna dławica piersiowa, zakrzepica żył głębokich, zatorowość płucna, ostre zatory tętnic obwodowych.",
+                "Dawkowanie (ChPL): dorośli — dawka wstępna 5000 j.m. i.v. (w ciężkiej zatorowości płucnej do 10 000 j.m.); dzieci i dorośli o małej masie ciała — 50 j.m./kg mc.",
+                "Sposób podania: dożylnie w wstrzyknięciach lub po rozcieńczeniu w 0,9% NaCl albo 5% glukozie w ciągłym wlewie. Przeciwwskazania: niekontrolowane krwawienia, krwotok śródczaszkowy, małopłytkowość obecna lub przebyta, skazy krwotoczne, ciężkie nadciśnienie, ciężkie choroby wątroby."
+              ]
+            },
+            {
+              "heading": "Nitrogliceryna (Lp. 18) i izosorbidu monoazotan (Lp. 5)",
+              "bullets": [
+                "Gliceroli trinitras / nitrogliceryna (tabletki, aerozol podjęzykowy; samodzielnie): ostry napad dławicy piersiowej, wspomagająco w nagłej niewydolności lewokomorowej. Aerozol podjęzykowy: 1 dawka (400 µg) pod język (nie wdychać; przed pierwszym użyciem napełnić pompkę), przy braku poprawy co 5 min, łącznie do 3 dawek. Podawać w pozycji siedzącej/leżącej z kontrolą ciśnienia (uwaga: brak ważnej ChPL w RPL dla jednoskładnikowych tabletek).",
+                "Izosorbidu monoazotan (tabletki; samodzielnie): w ChPL wyłącznie zapobieganie napadom dławicy (tabletki o przedłużonym uwalnianiu 50–100 mg raz/dobę p.o., połykać w całości) — ChPL nie podaje dawkowania w stanach nagłych.",
+                "Kluczowa pułapka dla OBU azotanów: bezwzględny zakaz podania przy jednoczesnym stosowaniu inhibitorów PDE-5 (np. syldenafil) lub riocyguatu, a także w kardiomiopatii przerostowej z zawężeniem, ciężkiej hipotonii i możliwym wzroście ciśnienia śródczaszkowego."
+              ]
+            },
+            {
+              "heading": "W karetce — zapamiętaj",
+              "bullets": [
+                "ASA podajesz samodzielnie (rozgryźć!), a przed klopidogrelem, prasugrelem i tikagrelorem ZAWSZE wykonujesz teletransmisję EKG i uzgadniasz lek z lekarzem.",
+                "Przed nitrogliceryną ZAWSZE zapytaj o leki na potencję (inhibitory PDE-5) i zmierz ciśnienie tętnicze."
+              ]
+            }
+          ],
+          "quiz": {
+            "question": "Który z poniższych leków przeciwpłytkowych ratownik medyczny może podać samodzielnie przy podejrzeniu zawału serca, bez uprzedniej teletransmisji EKG i konsultacji z lekarzem?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Klopidogrel"
+              },
+              {
+                "key": "B",
+                "text": "Prasugrel"
+              },
+              {
+                "key": "C",
+                "text": "Kwas acetylosalicylowy (150–300 mg p.o., tabletkę rozgryźć lub rozpuścić)"
+              },
+              {
+                "key": "D",
+                "text": "Tikagrelor"
+              }
+            ],
+            "correct": "C",
+            "explanation": "Zgodnie z rozporządzeniem MZ (Dz.U. 2025 poz. 576) kwas acetylosalicylowy ratownik podaje samodzielnie. Klopidogrel, prasugrel i tikagrelor wymagają teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG.",
+            "source": "Dz.U. 2025 poz. 576, zał. nr 1 pkt 31 (Lp. 1, 10, 41a, 45); ChPL kwas acetylosalicylowy, RPL (id 37539, pkt 4.2)."
+          },
+          "quizzes": [
+            {
+              "question": "Który z poniższych leków przeciwpłytkowych ratownik medyczny może podać samodzielnie przy podejrzeniu zawału serca, bez uprzedniej teletransmisji EKG i konsultacji z lekarzem?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Klopidogrel"
+                },
+                {
+                  "key": "B",
+                  "text": "Prasugrel"
+                },
+                {
+                  "key": "C",
+                  "text": "Kwas acetylosalicylowy (150–300 mg p.o., tabletkę rozgryźć lub rozpuścić)"
+                },
+                {
+                  "key": "D",
+                  "text": "Tikagrelor"
+                }
+              ],
+              "correct": "C",
+              "explanation": "Zgodnie z rozporządzeniem MZ (Dz.U. 2025 poz. 576) kwas acetylosalicylowy ratownik podaje samodzielnie. Klopidogrel, prasugrel i tikagrelor wymagają teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG.",
+              "source": "Dz.U. 2025 poz. 576, zał. nr 1 pkt 31 (Lp. 1, 10, 41a, 45); ChPL kwas acetylosalicylowy, RPL (id 37539, pkt 4.2)."
+            },
+            {
+              "question": "Po teletransmisji EKG lekarz konsultujący zaleca podanie leku z grupy inhibitorów P2Y12 u pacjenta z OZW. W wywiadzie pacjent przebył udar mózgu 2 lata temu. Który lek jest u niego bezwzględnie przeciwwskazany?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Prasugrel"
+                },
+                {
+                  "key": "B",
+                  "text": "Kwas acetylosalicylowy"
+                },
+                {
+                  "key": "C",
+                  "text": "Nitrogliceryna w aerozolu"
+                },
+                {
+                  "key": "D",
+                  "text": "Tlen medyczny"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Przebyty udar mózgu lub przemijający napad niedokrwienny (TIA) stanowi bezwzględne przeciwwskazanie do podania prasugrelu. W przypadku tikagreloru przeciwwskazaniem jest przebyty krwotok śródczaszkowy.",
+              "source": "ChPL prasugrel, tabletki, RPL (id 38912, pkt 4.3); ChPL tikagrelor, RPL (id 43116, pkt 4.3)."
+            },
+            {
+              "question": "Jaka jest pojedyncza dawka nasycająca tikagreloru w OZW u dorosłego (po teletransmisji EKG i konsultacji z lekarzem)?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "60 mg jednorazowo"
+                },
+                {
+                  "key": "B",
+                  "text": "180 mg (2 tabletki po 90 mg) jednorazowo"
+                },
+                {
+                  "key": "C",
+                  "text": "300 mg lub 600 mg jednorazowo"
+                },
+                {
+                  "key": "D",
+                  "text": "5000 j.m. dożylnie"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Dawka nasycająca tikagreloru to 180 mg (2 tabletki po 90 mg), przy trudności w połykaniu można je rozgnieść i wymieszać z wodą. 60 mg to dawka nasycająca prasugrelu, a 300/600 mg — klopidogrelu.",
+              "source": "ChPL tikagrelor, tabletki, RPL (id 43116, pkt 4.2); Dz.U. 2025 poz. 576."
+            },
+            {
+              "question": "Pacjent z ostrym bólem dławicowym przyznał, że 3 godziny temu przyjął syldenafil (inhibitor PDE-5). Jakie ma to znaczenie dla podania nitrogliceryny?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Należy podać od razu 3 dawki aerozolu podjęzykowo"
+                },
+                {
+                  "key": "B",
+                  "text": "Jednoczesne stosowanie inhibitorów PDE-5 jest przeciwwskazaniem do podania azotanów (ryzyko ciężkiej hipotonii)"
+                },
+                {
+                  "key": "C",
+                  "text": "Zamiast nitrogliceryny należy podać izosorbidu monoazotan"
+                },
+                {
+                  "key": "D",
+                  "text": "Nie ma to żadnego znaczenia, wystarczy pozycja leżąca"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Inhibitory fosfodiesterazy typu 5 (np. syldenafil) oraz riocyguat są bezwzględnym przeciwwskazaniem do podania azotanów — zarówno nitrogliceryny, jak i monoazotanu izosorbidu — ze względu na ryzyko groźnego, opornego spadku ciśnienia.",
+              "source": "ChPL glicerolu triazotan, aerozol podjęzykowy, RPL (id 20519, pkt 4.3); ChPL izosorbidu monoazotan, RPL (id 2144, pkt 4.3)."
+            },
+            {
+              "question": "Jaka jest standardowa wstępna dawka dożylna heparyny sodowej u dorosłego w niestabilnej dławicy, zakrzepicy żył głębokich lub zatorowości płucnej wg ChPL?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "500 j.m. podskórnie"
+                },
+                {
+                  "key": "B",
+                  "text": "5000 j.m. i.v. (w ciężkiej zatorowości płucnej do 10 000 j.m.)"
+                },
+                {
+                  "key": "C",
+                  "text": "50 000 j.m. w szybkim bolusie"
+                },
+                {
+                  "key": "D",
+                  "text": "Heparyna sodowa może być podawana wyłącznie domięśniowo"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Wg ChPL dawka wstępna heparyny sodowej u dorosłych wynosi 5000 j.m. dożylnie (w ciężkiej zatorowości płucnej do 10 000 j.m.); u dzieci i dorosłych o małej masie ciała 50 j.m./kg mc. Przed podaniem należy wykluczyć czynne krwawienia, krwotok śródczaszkowy i małopłytkowość.",
+              "source": "ChPL heparyna sodowa, roztwór do wstrzykiwań, RPL (id 2861, pkt 4.2 i 4.3)."
+            }
+          ]
         },
         {
           "id": "l4",
-          "title": "Lekcja 4 · [temat po recenzji]",
-          "minutes": 5,
-          "state": "locked"
+          "title": "Lekcja 4 · Układ oddechowy, tlenoterapia i obrzęk płuc",
+          "minutes": 7,
+          "state": "free",
+          "status": "Treść do weryfikacji",
+          "summary": "Tlen medyczny, salbutamol, budezonid i furosemid — zasady tlenoterapii, nebulizacji i bezpiecznego odwadniania w obrzęku płuc.",
+          "sections": [
+            {
+              "heading": "Duszność w ZRM — różnicuj przyczynę przed podaniem leku",
+              "paragraphs": [
+                "Leki z tej lekcji (wszystkie podawane samodzielnie wg Dz.U. 2025 poz. 576) obejmują podstawę leczenia hipoksemii, obturacji dróg oddechowych i ostrego obrzęku płuc. W ciężkich zaostrzeniach astmy i POChP uzupełniają je glikokortykosteroidy ogólnoustrojowe (omówione w Lekcji 7) oraz siarczan magnezu (Lekcja 2)."
+              ]
+            },
+            {
+              "heading": "Tlen medyczny — Lp. 46",
+              "bullets": [
+                "Postać z wykazu: gaz (samodzielnie). Wskazanie: wszystkie postacie niedotlenienia. W ciśnieniu atmosferycznym brak bezwzględnych przeciwwskazań.",
+                "Dawkowanie i miareczkowanie: wziewnie w stężeniu 21–100% zależnie od stanu klinicznego i SpO₂. Po powrocie spontanicznego krążenia (ROSC), gdy pomiar SpO₂ jest wiarygodny, tlen należy miareczkować do docelowego SpO₂ 94–98% (PaO₂ 10–13 kPa).",
+                "Sposób podania: wąsy tlenowe, maska prosta, maska z rezerwuarem lub worek samorozprężalny. Pamiętaj o bezpieczeństwie pożarowym przy defibrylacji (odsunąć źródło tlenu na ≥1 m od klatki piersiowej)."
+              ]
+            },
+            {
+              "heading": "Salbutamol — Lp. 42",
+              "bullets": [
+                "Postacie z wykazu: roztwór do nebulizacji oraz roztwór do wstrzykiwań (samodzielnie).",
+                "Nebulizacja w skurczu oskrzeli (ChPL): dorośli i dzieci ≥4 lat 2,5–5 mg do 4 razy/dobę. Wyłącznie wziewnie przez nebulizator — NIGDY nie podawać dożylnie ani doustnie.",
+                "Dodatkowe wskazanie w ciężkiej hiperkaliemii (opracowania ERC 2025): 10–20 mg w nebulizacji jako uzupełnienie leczenia obniżającego potas.",
+                "Roztwór do wstrzykiwań (ciężki skurcz oskrzeli): dorośli (ChPL) 0,5 mg (8 µg/kg mc.) s.c./i.m. co 4 h albo 0,25–0,5 mg (4–8 µg/kg mc.) powoli i.v. (można rozcieńczyć 0,5 mg do 10 ml wodą do wstrzykiwań = 50 µg/ml i podawać po 5 ml; przy wlewie 5 µg/min). Dzieci (ciężka astma i.v., opracowania ERC 2025 PLS): dawka nasycająca 5–15 µg/kg mc. w 10 min. Podczas podania i.v. wymagana tlenoterapia oraz kontrola tętna i ciśnienia."
+              ]
+            },
+            {
+              "heading": "Budezonid — Lp. 6",
+              "bullets": [
+                "Postać z wykazu: zawiesina do nebulizacji (samodzielnie). Przeciwwskazanie: nadwrażliwość na budezonid lub składniki produktu.",
+                "Dawkowanie (ChPL): dorośli w zaostrzeniu POChP 4–8 mg/dobę w 2–4 podaniach (do poprawy, nie dłużej niż 10 dni); w astmie zwiększenie dawki dobowej. Dzieci od 6. m.ż. w astmie: 0,25–0,5 mg/dobę (do 1 mg u dzieci na steroidach doustnych).",
+                "Sposób podania: wyłącznie wziewnie w nebulizacji przez ustnik (u małych dzieci maska twarzowa). Nie podawać dożylnie ani doustnie."
+              ]
+            },
+            {
+              "heading": "Furosemid — Lp. 17",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazania: obrzęki i ostry obrzęk płuc w niewydolności serca, przełom nadciśnieniowy z obrzękiem płuc lub niewydolnością nerek.",
+                "Dawkowanie u dorosłych (ChPL): obrzęk płuc początkowo 40 mg i.v., w razie potrzeby po 30 min kolejne 40–80 mg; obrzęki 20–40 mg; przełom nadciśnieniowy przy prawidłowej czynności nerek 40–80 mg.",
+                "Kluczowa zasada podania: dożylnie POWOLI — nie szybciej niż 4 mg/min (40 mg w min. 10 minut) ze względu na ryzyko ototoksyczności; alternatywnie i.m. Przeciwwskazany w hipowolemii, odwodnieniu, ciężkiej hipokaliemii/hiponatremii, bezmoczu niereagującym na lek i śpiączce wątrobowej."
+              ]
+            },
+            {
+              "heading": "W karetce — zapamiętaj",
+              "bullets": [
+                "Roztwór salbutamolu i zawiesina budezonidu do nebulizacji są WYŁĄCZNIE wziewne — sprawdzaj etykietę przed nabraniem do strzykawki.",
+                "Furosemid i.v. maksymalnie 4 mg/min i nigdy u pacjenta odwodnionego/w hipowolemii.",
+                "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+              ]
+            }
+          ],
+          "quiz": {
+            "question": "Jaki jest docelowy zakres saturacji (SpO₂) po powrocie spontanicznego krążenia (ROSC), gdy pomiar pulsoksymetrem jest wiarygodny?",
+            "options": [
+              {
+                "key": "A",
+                "text": "100% przez co najmniej 2 godziny"
+              },
+              {
+                "key": "B",
+                "text": "94–98%"
+              },
+              {
+                "key": "C",
+                "text": "80–85%"
+              },
+              {
+                "key": "D",
+                "text": "Po ROSC tlenu nie podaje się w ogóle"
+              }
+            ],
+            "correct": "B",
+            "explanation": "Po uzyskaniu ROSC, gdy SpO₂ można wiarygodnie zmierzyć, tlen należy miareczkować do docelowego SpO₂ 94–98% (lub PaO₂ 10–13 kPa), unikając zarówno hipoksemii, jak i niepotrzebnej hiperoksji.",
+            "source": "ChPL tlen medyczny, RPL (id 9667, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+          },
+          "quizzes": [
+            {
+              "question": "Jaki jest docelowy zakres saturacji (SpO₂) po powrocie spontanicznego krążenia (ROSC), gdy pomiar pulsoksymetrem jest wiarygodny?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "100% przez co najmniej 2 godziny"
+                },
+                {
+                  "key": "B",
+                  "text": "94–98%"
+                },
+                {
+                  "key": "C",
+                  "text": "80–85%"
+                },
+                {
+                  "key": "D",
+                  "text": "Po ROSC tlenu nie podaje się w ogóle"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Po uzyskaniu ROSC, gdy SpO₂ można wiarygodnie zmierzyć, tlen należy miareczkować do docelowego SpO₂ 94–98% (lub PaO₂ 10–13 kPa), unikając zarówno hipoksemii, jak i niepotrzebnej hiperoksji.",
+              "source": "ChPL tlen medyczny, RPL (id 9667, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "question": "Pacjent w ciężkim napadzie astmy wymaga nebulizacji salbutamolu. Jaka jest typowa dawka pojedyncza w nebulizacji u dorosłego oraz na jaką drugą, ratunkową wskazówkę z ERC 2025 warto zwrócić uwagę?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "2,5–5 mg w nebulizacji w skurczu oskrzeli; ponadto 10–20 mg w nebulizacji stosuje się uzupełniająco w ciężkiej hiperkaliemii"
+                },
+                {
+                  "key": "B",
+                  "text": "0,5 mg w nebulizacji; roztwór do nebulizacji można w razie braku ampułek podać dożylnie"
+                },
+                {
+                  "key": "C",
+                  "text": "25 mg w nebulizacji co 5 minut u każdego pacjenta z dusznością"
+                },
+                {
+                  "key": "D",
+                  "text": "Salbutamol w wykazie ratownika występuje wyłącznie w postaci tabletek"
+                }
+              ],
+              "correct": "A",
+              "explanation": "W ciężkim skurczu oskrzeli u dorosłych podaje się 2,5–5 mg salbutamolu w nebulizacji (do 4 razy/dobę). W ciężkiej hiperkaliemii opracowania na bazie ERC 2025 wymieniają 10–20 mg w nebulizacji. Roztworu do nebulizacji nigdy nie wolno podawać dożylnie ani doustnie.",
+              "source": "ChPL salbutamol, roztwór do nebulizacji (id 9060), RPL, pkt 4.2; ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "question": "Jaką drogą i w jakiej postaci podaje się budezonid z wykazu leków ratownika medycznego?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Dożylnie w bolusie 4 mg"
+                },
+                {
+                  "key": "B",
+                  "text": "Domięśniowo w boczną część uda"
+                },
+                {
+                  "key": "C",
+                  "text": "Wziewnie jako zawiesinę do nebulizacji przez ustnik lub maskę twarzową (nie podawać i.v. ani p.o.)"
+                },
+                {
+                  "key": "D",
+                  "text": "Doodbytniczo w czopku"
+                }
+              ],
+              "correct": "C",
+              "explanation": "Budezonid w wykazie (Dz.U. 2025 poz. 576) występuje jako zawiesina do nebulizacji i podaje się go wyłącznie wziewnie przez odpowiedni nebulizator (w zaostrzeniu POChP u dorosłych 4–8 mg/dobę w 2–4 podaniach wg ChPL; u dzieci od 6. m.ż. w astmie 0,25–0,5 mg/dobę).",
+              "source": "Dz.U. 2025 poz. 576, zał. nr 1 pkt 31 (Lp. 6); ChPL budezonid, zawiesina do nebulizacji, RPL (id 8974, pkt 4.2)."
+            },
+            {
+              "question": "Podajesz dożylnie 40 mg furosemidu dorosłemu pacjentowi z obrzękiem płuc. Z jaką maksymalną szybkością należy wstrzykiwać ten lek?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "40 mg w ciągu 10 sekund"
+                },
+                {
+                  "key": "B",
+                  "text": "Nie szybciej niż 4 mg/min (40 mg w co najmniej 10 minut) ze względu na ryzyko ototoksyczności"
+                },
+                {
+                  "key": "C",
+                  "text": "Nie szybciej niż 40 mg/min"
+                },
+                {
+                  "key": "D",
+                  "text": "Furosemid podaje się wyłącznie w nebulizacji"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Furosemid podawany dożylnie wymaga powolnego wstrzyknięcia z szybkością nie większą niż 4 mg/min, ponieważ zbyt szybkie podanie niesie ryzyko uszkodzenia słuchu (ototoksyczności).",
+              "source": "ChPL furosemid, roztwór do wstrzykiwań, RPL (id 2540, pkt 4.2)."
+            },
+            {
+              "question": "W której z poniższych sytuacji podanie furosemidu jest przeciwwskazane?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Obrzęk płuc w przebiegu zaostrzenia niewydolności serca przy wysokim ciśnieniu tętniczym"
+                },
+                {
+                  "key": "B",
+                  "text": "Hipowolemia, odwodnienie lub ciężka hipokaliemia/hiponatremia"
+                },
+                {
+                  "key": "C",
+                  "text": "Przełom nadciśnieniowy z obrzękiem płuc przy prawidłowej czynności nerek"
+                },
+                {
+                  "key": "D",
+                  "text": "Obrzęki w niewydolności serca przy zachowanej diurezie"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Furosemid jest przeciwwskazany m.in. w hipowolemii, odwodnieniu, bezmoczu niereagującym na lek, ciężkiej hipokaliemii i hiponatremii oraz w stanie przedśpiączkowym i śpiączce w encefalopatii wątrobowej.",
+              "source": "ChPL furosemid, roztwór do wstrzykiwań, RPL (id 2540, pkt 4.3)."
+            }
+          ]
         },
         {
           "id": "l5",
-          "title": "Lekcja 5 · [temat po recenzji]",
-          "minutes": 6,
-          "state": "locked"
+          "title": "Lekcja 5 · Ból ostry: opioidy i leki nieopioidowe",
+          "minutes": 9,
+          "state": "free",
+          "status": "Treść do weryfikacji",
+          "summary": "Morfina, fentanyl, metamizol, paracetamol, ketoprofen i ibuprofen — miareczkowanie analgezji, tempo podania i najczęstsze przeciwwskazania.",
+          "sections": [
+            {
+              "heading": "Bezpieczna analgezja w ZRM",
+              "paragraphs": [
+                "Skuteczne leczenie bólu ostrego jest jednym z podstawowych zadań ZRM. Wszystkie 6 leków przeciwbólowych z wykazu ratownik podaje samodzielnie (Dz.U. 2025 poz. 576). Kluczem do bezpieczeństwa jest dobór leku do rodzaju bólu, wykluczenie przeciwwskazań oraz powolne miareczkowanie dawek dożylnych pod kontrolą oddechu, świadomości i ciśnienia."
+              ]
+            },
+            {
+              "heading": "Morfiny siarczan — Lp. 34",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazanie: umiarkowany i silny ból ostry niereagujący na leki nieopioidowe (z wyjątkiem bólu z kurczu mięśni gładkich, np. dróg żółciowych).",
+                "Dawkowanie (ChPL): dorośli 2–8 mg i.v. lub 10–15 mg (0,1–0,15 mg/kg mc.) s.c./i.m. (u osób starszych zwykle połowa dawki); dzieci 0,1–0,2 mg/kg mc. s.c./i.m. (szczególna ostrożność u niemowląt).",
+                "Sposób podania: powoli i.v. (ok. 2 mg/min), miareczkować do efektu, stale monitorować oddech, świadomość i ciśnienie. Przeciwwskazania: depresja oddechowa, kolka wątrobowa, ostry brzuch, uraz głowy / podwyższone ICP, stany z drgawkami, śpiączka, inhibitory MAO (do 2 tygodni od odstawienia)."
+              ]
+            },
+            {
+              "heading": "Fentanyl — Lp. 15",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazania: silny ból (np. pourazowy, w zawale serca), analgosedacja, zabiegi.",
+                "Dawkowanie przy oddechu własnym (ChPL): dorośli i młodzież 12–17 lat początkowo 50–200 µg i.v., dawki dodatkowe po 50 µg (dawki >200 µg wyłącznie przy oddechu wspomaganym); dzieci 2–11 lat 1–3 µg/kg mc. początkowo, 1–1,25 µg/kg mc. dodatkowo.",
+                "Bezpieczeństwo: podawać powoli i.v. z pełnym monitorowaniem i gotowością do wspomagania wentylacji (ryzyko depresji oddechowej i sztywności klatki piersiowej). Przeciwwskazany w depresji oddechowej bez wspomagania, obturacyjnych chorobach płuc i przy inhibitorach MAO."
+              ]
+            },
+            {
+              "heading": "Metamizol sodowy — Lp. 30",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazania: silny ból różnego pochodzenia i gorączka oporna na inne leki, gdy droga doustna nie jest wskazana.",
+                "Dawkowanie (ChPL): dorośli i młodzież ≥15 lat (>53 kg) do 1000 mg jednorazowo, maks. 4000 mg/dobę; dzieci do 14 lat 8–16 mg/kg mc. jednorazowo.",
+                "Pułapka podania i.v.: podawać BARDZO POWOLI — maks. 500 mg/min (1 ml/min dla roztworu 500 mg/ml), po ogrzaniu roztworu do temperatury ciała, pacjentowi w pozycji leżącej pod kontrolą ciśnienia (ryzyko wstrząsu anafilaktycznego i nagłej hipotonii) lub głęboko i.m. Przeciwwskazany w agranulocytozie w wywiadzie, chorobach szpiku i astmie analgetycznej."
+              ]
+            },
+            {
+              "heading": "Paracetamol — Lp. 39",
+              "bullets": [
+                "Postacie z wykazu: czopki, tabletki, roztwór do wstrzykiwań/infuzji (samodzielnie).",
+                "Dawkowanie u dorosłych (>50 kg, ChPL): infuzja i.v. 1 g (100 ml) co ≥4 h, maks. 4 g/dobę (przy czynnikach ryzyka uszkodzenia wątroby maks. 3 g/dobę); tabletki 500–1000 mg; czopki 500 mg.",
+                "Dawkowanie u dzieci (infuzja i.v., ChPL): ≤10 kg — 7,5 mg/kg mc. (maks. 30 mg/kg/dobę); >10 do ≤33 kg — 15 mg/kg mc. (maks. 2 g/dobę); >33 do ≤50 kg — 15 mg/kg mc. (maks. 3 g/dobę); czopki 10–15 mg/kg mc.",
+                "Kluczowa pułapka: wlew i.v. trwa 15 minut; u dzieci ≤10 kg NIE podłączać bezpośrednio worka/fiolki — odmierzać strzykawką 5–10 ml i pilnować, by nie pomylić mg z ml (10-krotny błąd!). Przeciwwskazany w ciężkiej niewydolności wątroby."
+              ]
+            },
+            {
+              "heading": "Ketoprofen (Lp. 26) i ibuprofen (Lp. 25)",
+              "bullets": [
+                "Ketoprofen (tabletki, roztwór do wstrzykiwań; samodzielnie): dorośli i młodzież >15 lat 100 mg 1–2 razy/dobę, maks. 200 mg/dobę. Roztwór: głębokie wstrzyknięcie i.m. (infuzja i.v. wg ChPL wyłącznie w szpitalu przez 30–60 min; chronić przed światłem, nie mieszać z tramadolem — wytrąca osad).",
+                "Ibuprofen (tabletki; samodzielnie): dorośli i młodzież >12 lat 200–400 mg p.o. po posiłku co 4 h, maks. 1200 mg/dobę; dzieci 6–9 lat (20–29 kg) 200 mg co 6–8 h (maks. 600 mg/dobę); 10–12 lat (30–39 kg) 200 mg co 6 h (maks. 800 mg/dobę).",
+                "Wspólne przeciwwskazania NLPZ: nadwrażliwość (astma, pokrzywka, skurcz oskrzeli) po ASA/NLPZ, czynna choroba wrzodowa lub krwawienie z przewodu pokarmowego, ciężka niewydolność serca, III trymestr ciąży (dla ibuprofenu także ciężka niewydolność nerek/wątroby i skaza krwotoczna)."
+              ]
+            },
+            {
+              "heading": "W karetce — zapamiętaj",
+              "bullets": [
+                "Przy opioidach zawsze miej gotowy zestaw do wspomagania wentylacji i nalokson; przy metamizolu pilnuj wolnego tempa i pozycji leżącej.",
+                "U małych dzieci przy paracetamolu i.v. zawsze przeliczaj dawkę podwójnie (mg vs ml) i odmierzaj strzykawką.",
+                "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+              ]
+            }
+          ],
+          "quiz": {
+            "question": "Który objaw lub stan stanowi przeciwwskazanie do podania siarczanu morfiny wg ChPL?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Silny ból pooperacyjny u wydolnego oddechowo dorosłego"
+              },
+              {
+                "key": "B",
+                "text": "Kolka wątrobowa (skurcz mięśni gładkich dróg żółciowych), depresja oddechowa, uraz głowy ze wzmożonym ICP"
+              },
+              {
+                "key": "C",
+                "text": "Silny ból pourazowy kończyny dolnej u pacjenta z prawidłowym oddechem i ciśnieniem"
+              },
+              {
+                "key": "D",
+                "text": "Ból nowotworowy niereagujący na leki nieopioidowe"
+              }
+            ],
+            "correct": "B",
+            "explanation": "Siarczan morfiny jest przeciwwskazany m.in. w upośledzeniu oddychania, kolce wątrobowej, ostrym brzuchu, urazach głowy z podwyższonym ciśnieniem śródczaszkowym, stanach z drgawkami oraz w śpiączce.",
+            "source": "ChPL morfiny siarczan, roztwór do wstrzykiwań, RPL (id 8478, pkt 4.1 i 4.3)."
+          },
+          "quizzes": [
+            {
+              "question": "Który objaw lub stan stanowi przeciwwskazanie do podania siarczanu morfiny wg ChPL?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Silny ból pooperacyjny u wydolnego oddechowo dorosłego"
+                },
+                {
+                  "key": "B",
+                  "text": "Kolka wątrobowa (skurcz mięśni gładkich dróg żółciowych), depresja oddechowa, uraz głowy ze wzmożonym ICP"
+                },
+                {
+                  "key": "C",
+                  "text": "Silny ból pourazowy kończyny dolnej u pacjenta z prawidłowym oddechem i ciśnieniem"
+                },
+                {
+                  "key": "D",
+                  "text": "Ból nowotworowy niereagujący na leki nieopioidowe"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Siarczan morfiny jest przeciwwskazany m.in. w upośledzeniu oddychania, kolce wątrobowej, ostrym brzuchu, urazach głowy z podwyższonym ciśnieniem śródczaszkowym, stanach z drgawkami oraz w śpiączce.",
+              "source": "ChPL morfiny siarczan, roztwór do wstrzykiwań, RPL (id 8478, pkt 4.1 i 4.3)."
+            },
+            {
+              "question": "U dorosłego pacjenta z zachowanym oddechem własnym podajesz dożylnie fentanyl w silnym bólu pourazowym. Jaki jest zakres dawki początkowej przy oddechu własnym wg ChPL?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "50–200 µg powoli i.v. (dawki >200 µg wyłącznie przy oddechu wspomaganym)"
+                },
+                {
+                  "key": "B",
+                  "text": "500–1000 µg w szybkim bolusie"
+                },
+                {
+                  "key": "C",
+                  "text": "10–15 mg dożylnie"
+                },
+                {
+                  "key": "D",
+                  "text": "Fentanyl wolno podawać wyłącznie doustnie"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Wg ChPL u dorosłego z oddechem własnym dawka początkowa fentanylu to 50–200 µg i.v., z dawkami dodatkowymi po 50 µg; dawki powyżej 200 µg są zarezerwowane dla pacjentów z oddechem wspomaganym. Zawsze wymagane jest pełne monitorowanie i gotowość do wspomagania wentylacji.",
+              "source": "ChPL fentanyl, roztwór do wstrzykiwań, RPL (id 2404, pkt 4.2)."
+            },
+            {
+              "question": "Jakie są kluczowe zasady bezpiecznego dożylnego podania metamizolu sodowego w ZRM?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Wstrzykiwać szybko, aby skrócić ból w miejscu wkłucia"
+                },
+                {
+                  "key": "B",
+                  "text": "Podawać bardzo powoli (nie szybciej niż 500 mg/min = 1 ml/min dla 500 mg/ml), po ogrzaniu do temperatury ciała, u pacjenta w pozycji leżącej pod kontrolą ciśnienia"
+                },
+                {
+                  "key": "C",
+                  "text": "Podawać wyłącznie pacjentom z astmą analgetyczną"
+                },
+                {
+                  "key": "D",
+                  "text": "Przekraczać 6000 mg na dobę w silnym bólu"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Metamizol i.v. należy podawać bardzo powoli (maks. 500 mg/min), ogrzany do temperatury ciała, pacjentowi w pozycji leżącej pod kontrolą ciśnienia tętniczego ze względu na ryzyko nagłej hipotonii i wstrząsu anafilaktycznego. Maksymalna dawka dobowa u dorosłych to 4000 mg (pojedyncza do 1000 mg).",
+              "source": "ChPL metamizol sodowy, roztwór do wstrzykiwań, RPL (id 5693, pkt 4.2 i 4.3)."
+            },
+            {
+              "question": "Przygotowujesz dożylny wlew paracetamolu u dorosłego o masie ciała 75 kg. Jaka jest dawka pojedyncza, czas wlewu i główna pułapka przy dzieciach o masie ≤10 kg?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1 g (100 ml) w 15-minutowym wlewie i.v. (maks. 4 g/dobę); u dzieci ≤10 kg dawka to 7,5 mg/kg mc., nie podłączać bezpośrednio worka/fiolki, tylko odmierzać strzykawką 5–10 ml (uwaga na pomyłkę mg z ml)"
+                },
+                {
+                  "key": "B",
+                  "text": "2 g w szybkim bolusie 1-minutowym; u dzieci ≤10 kg zawsze 500 mg"
+                },
+                {
+                  "key": "C",
+                  "text": "1 g podawany wyłącznie domięśniowo"
+                },
+                {
+                  "key": "D",
+                  "text": "Paracetamol i.v. nie ma ograniczeń dawki u pacjentów z ciężką niewydolnością wątroby"
+                }
+              ],
+              "correct": "A",
+              "explanation": "U dorosłych >50 kg podaje się 1 g (100 ml) paracetamolu i.v. w 15-minutowym wlewie co ≥4 h (maks. 4 g/dobę, a przy czynnikach ryzyka uszkodzenia wątroby maks. 3 g/dobę). U dzieci ≤10 kg dawka to 7,5 mg/kg mc. i konieczne jest odmierzanie strzykawką, by uniknąć 10-krotnego przedawkowania przez pomylenie mg z ml.",
+              "source": "ChPL paracetamol, roztwór do infuzji, RPL (id 24612, pkt 4.2)."
+            },
+            {
+              "question": "Czego dotyczy wspólne, kluczowe przeciwwskazanie dla ibuprofenu i ketoprofenu (oraz innych NLPZ) w ciąży i w chorobach układu pokarmowego?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Oba leki są przeciwwskazane w trzecim trymestrze ciąży, w czynnej chorobie wrzodowej/krwawieniu z przewodu pokarmowego oraz u osób z reakcją alergiczną (astma, pokrzywka, skurcz oskrzeli) po ASA lub innych NLPZ"
+                },
+                {
+                  "key": "B",
+                  "text": "Oba leki są przeciwwskazane wyłącznie w pierwszym trymestrze ciąży"
+                },
+                {
+                  "key": "C",
+                  "text": "Ketoprofen w roztworze do wstrzykiwań można bezpiecznie mieszać w jednej butelce z tramadolem"
+                },
+                {
+                  "key": "D",
+                  "text": "Ibuprofen w tabletkach nie ma przeciwwskazań w ciężkiej niewydolności nerek i serca"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Zarówno ibuprofen, jak i ketoprofen są przeciwwskazane w III trymestrze ciąży, czynnej chorobie wrzodowej lub krwawieniu z przewodu pokarmowego, ciężkiej niewydolności serca oraz u pacjentów z nadwrażliwością na ASA/NLPZ. Dodatkowo ketoprofenu nie miesza się z tramadolem (wytrącanie osadu).",
+              "source": "ChPL ibuprofen (id 19798) i ketoprofen (id 3328, 3330), RPL, pkt 4.2 i 4.3."
+            }
+          ]
         },
         {
           "id": "l6",
-          "title": "Lekcja 6 · [temat po recenzji]",
-          "minutes": 7,
-          "state": "locked"
+          "title": "Lekcja 6 · Drgawki, sedacja, lęk i obrzęk mózgu",
+          "minutes": 8,
+          "state": "free",
+          "status": "Treść do weryfikacji",
+          "summary": "Diazepam, midazolam, klonazepam, hydroksyzyna i mannitol — przerywanie stanu padaczkowego, bezpieczna sedacja i leczenie wzmożonego ciśnienia śródczaszkowego.",
+          "sections": [
+            {
+              "heading": "Priorytet w stanach neurologicznych: drożne drogi oddechowe",
+              "paragraphs": [
+                "Wszystkie pięć leków z tej lekcji ratownik podaje samodzielnie (Dz.U. 2025 poz. 576). Przy każdej benzodiazepinie obowiązuje gotowość do udrożnienia dróg oddechowych i wspomagania wentylacji, a przy mannitolu — ścisła kontrola wskazań i drożności dużego dostępu żylnego."
+              ]
+            },
+            {
+              "heading": "Diazepam — Lp. 12",
+              "bullets": [
+                "Postacie z wykazu: tabletki, roztwór do wstrzykiwań, wlewka doodbytnicza (samodzielnie). Wskazania ratunkowe: ostre drgawki (stan padaczkowy, drgawki gorączkowe, w zatruciach), ostry lęk/pobudzenie, majaczenie alkoholowe, tężec; wlewka także w rzucawce.",
+                "Dawkowanie w drgawkach (ChPL): dorośli roztwór i.v. 10–20 mg (można powtórzyć po 30–60 min), wlewka 5–10 mg (powtórzyć po 10–15 min, łącznie do 30 mg); dzieci roztwór 0,2–0,3 mg/kg mc. lub 1 mg/rok życia, wlewka (>15 kg) 10 mg (powtórzyć po 10–15 min). Ostry lęk/pobudzenie u dorosłych: 10 mg (powtórzenie ≥4 h).",
+                "Sposób podania: i.v. powoli (ok. 0,5 ml w 30 s) do dużej żyły w dole łokciowym, pacjent leży na plecach; alternatywnie i.m. lub wlewka doodbytnicza. Przeciwwskazania: miastenia, ciężka niewydolność/depresja oddechowa, bezdech senny, ciężka niewydolność wątroby, noworodki i wcześniaki (wstrzyknięcia)."
+              ]
+            },
+            {
+              "heading": "Midazolam — Lp. 33",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazania wg ChPL: sedacja płytka przy zabiegach, premedykacja, wprowadzenie/składnik znieczulenia, sedacja w OIT.",
+                "Dawkowanie w sedacji płytkiej (ChPL): dorośli <60 lat start 2–2,5 mg i.v., zwiększać po 1 mg do efektu (łącznie zwykle 3,5–7,5 mg); osoby ≥60 lat lub osłabione start 0,5–1 mg (łącznie <3,5 mg); dzieci 6 m.ż.–5 lat start 0,05–0,1 mg/kg mc. (łącznie <6 mg). Uwaga: ChPL tej postaci nie zawiera schematu dla stanu padaczkowego (punkt oznaczony do weryfikacji recenzenta).",
+                "Sposób podania: powoli i.v. (dawkę początkową przez 2–3 min, odczekać 2–5 min przed kolejną porcją) lub i.m., ze ścisłym monitorowaniem oddechu i SpO₂. Przeciwwskazany w sedacji płytkiej przy ciężkiej niewydolności lub ostrej depresji oddechowej."
+              ]
+            },
+            {
+              "heading": "Klonazepam — Lp. 9",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazanie: przerywanie wszystkich postaci stanu padaczkowego.",
+                "Dawkowanie (ChPL): dorośli zwykle 1 mg (można powtórzyć, maks. 20 mg/dobę); niemowlęta i dzieci zwykle 0,5 mg (pół ampułki rozcieńczonej taką samą objętością rozpuszczalnika).",
+                "Kluczowa zasada podania: WYŁĄCZNIE po rozcieńczeniu, powoli i.v. do dużej żyły podłokciowej — u dorosłych nie szybciej niż 0,25–0,5 mg/min. Przeciwwskazany u noworodków i wcześniaków (alkohol benzylowy), w ciężkiej niewydolności oddechowej, bezdechu sennym i miastenii."
+              ]
+            },
+            {
+              "heading": "Hydroksyzyna — Lp. 24",
+              "bullets": [
+                "Postacie z wykazu: tabletki, roztwór do wstrzykiwań (samodzielnie). Uwaga rejestrowa: w RPL istnieje ważna ChPL dla tabletek, natomiast brak aktualnie zarejestrowanego produktu do wstrzykiwań (punkt do decyzji recenzenta).",
+                "Dawkowanie tabletek (ChPL): dorośli w objawowym leczeniu lęku 50 mg/dobę w 2–3 dawkach podzielonych (w ciężkich przypadkach do 100 mg/dobę; maks. 100 mg/dobę u dorosłych i dzieci >40 kg); dzieci od 12. m.ż. w świądzie 1–2 mg/kg mc./dobę, premedykacja 0,6 mg/kg mc.",
+                "Pułapka kardiologiczna: bezwzględnie przeciwwskazana przy wydłużonym odstępie QT lub czynnikach ryzyka jego wydłużenia (choroby serca, hipokaliemia, hipomagnezemia, znaczna bradykardia, leki wydłużające QT) oraz w porfirii."
+              ]
+            },
+            {
+              "heading": "Mannitol — Lp. 29",
+              "bullets": [
+                "Postać z wykazu: roztwór do wlewu dożylnego (samodzielnie). Wskazania: obniżanie ciśnienia śródczaszkowego i obrzęku mózgu przy nieuszkodzonej barierze krew-mózg, obniżanie ciśnienia śródgałkowego, faza skąpomoczowa ostrej niewydolności nerek.",
+                "Dawkowanie (ChPL 15%): dorośli w obniżaniu ICP — 1,5–2 g/kg mc. we wlewie przez 30–60 min (dobierane indywidualnie do stanu i osmolarności); dzieci i młodzież (niewydolność nerek) 0,5–1,5 g/kg mc.",
+                "Sposób podania i pułapki: WYŁĄCZNIE we wlewie i.v. do dużej żyły przez jałowy zestaw (roztwór hipertoniczny — ryzyko martwicy przy wynaczynieniu); przed podaniem sprawdzić brak krystalizacji. Przeciwwskazany w czynnym krwawieniu śródczaszkowym (poza kraniotomią), uszkodzonej barierze krew-mózg, obrzęku płuc, ciężkiej niewydolności serca, ciężkim odwodnieniu i hiperosmolarności."
+              ]
+            },
+            {
+              "heading": "W karetce — zapamiętaj",
+              "bullets": [
+                "Klonazepam i.v. zawsze po rozcieńczeniu i powoli; u seniorów ≥60 lat dawki midazolamu zaczynaj od 0,5–1 mg.",
+                "Przed mannitolem sprawdź butelkę pod kątem kryształków i wyklucz obrzęk płuc oraz czynne krwawienie śródczaszkowe.",
+                "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+              ]
+            }
+          ],
+          "quiz": {
+            "question": "U dziecka o masie ciała 18 kg trwa napad drgawek gorączkowych, a zespół nie ma jeszcze dostępu dożylnego. Która postać i dawka diazepamu z wykazu ratownika odpowiada ChPL?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Wlewka doodbytnicza 10 mg (dla dzieci >15 kg), przy braku efektu powtórzyć po 10–15 min"
+              },
+              {
+                "key": "B",
+                "text": "Tabletka doustna 10 mg rozpuszczona w wodzie podczas trwającego napadu"
+              },
+              {
+                "key": "C",
+                "text": "Szybki bolus 20 mg i.v. w 5 sekund"
+              },
+              {
+                "key": "D",
+                "text": "Diazepam w wlewce doodbytniczej jest przeciwwskazany u dzieci"
+              }
+            ],
+            "correct": "A",
+            "explanation": "Wg ChPL wlewki doodbytniczej diazepamu u dzieci >15 kg podaje się 10 mg doodbytniczo, z możliwością powtórzenia po 10–15 min przy braku efektu. Przy dostępie i.v. dawka dla dzieci to 0,2–0,3 mg/kg mc. (lub 1 mg/rok życia), powoli.",
+            "source": "ChPL diazepam, roztwór doodbytniczy (id 7955) i roztwór do wstrzykiwań (id 5776), RPL, pkt 4.2."
+          },
+          "quizzes": [
+            {
+              "question": "U dziecka o masie ciała 18 kg trwa napad drgawek gorączkowych, a zespół nie ma jeszcze dostępu dożylnego. Która postać i dawka diazepamu z wykazu ratownika odpowiada ChPL?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Wlewka doodbytnicza 10 mg (dla dzieci >15 kg), przy braku efektu powtórzyć po 10–15 min"
+                },
+                {
+                  "key": "B",
+                  "text": "Tabletka doustna 10 mg rozpuszczona w wodzie podczas trwającego napadu"
+                },
+                {
+                  "key": "C",
+                  "text": "Szybki bolus 20 mg i.v. w 5 sekund"
+                },
+                {
+                  "key": "D",
+                  "text": "Diazepam w wlewce doodbytniczej jest przeciwwskazany u dzieci"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Wg ChPL wlewki doodbytniczej diazepamu u dzieci >15 kg podaje się 10 mg doodbytniczo, z możliwością powtórzenia po 10–15 min przy braku efektu. Przy dostępie i.v. dawka dla dzieci to 0,2–0,3 mg/kg mc. (lub 1 mg/rok życia), powoli.",
+              "source": "ChPL diazepam, roztwór doodbytniczy (id 7955) i roztwór do wstrzykiwań (id 5776), RPL, pkt 4.2."
+            },
+            {
+              "question": "Przygotowujesz klonazepam do podania dożylnego u dorosłego w stanie padaczkowym. Jakie zasady podania i dawkowania określa ChPL?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Podaje się bez rozcieńczenia w szybkim bolusie 5 mg"
+                },
+                {
+                  "key": "B",
+                  "text": "Zwykle 1 mg (można powtórzyć, maks. 20 mg/dobę), wyłącznie po uprzednim rozcieńczeniu, powoli do dużej żyły podłokciowej z szybkością maks. 0,25–0,5 mg/min"
+                },
+                {
+                  "key": "C",
+                  "text": "Wyłącznie domięśniowo, nie wolno podawać dożylnie"
+                },
+                {
+                  "key": "D",
+                  "text": "Jest lekiem z wyboru u noworodków i wcześniaków"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Klonazepam i.v. w stanie padaczkowym u dorosłych podaje się zwykle w dawce 1 mg (u niemowląt i dzieci 0,5 mg), WYŁĄCZNIE po rozcieńczeniu, powoli do dużej żyły (maks. 0,25–0,5 mg/min). Przeciwwskazany u noworodków i wcześniaków (zawiera alkohol benzylowy) oraz w ciężkiej niewydolności oddechowej i miastenii.",
+              "source": "ChPL klonazepam, roztwór do wstrzykiwań, RPL (id 1496, pkt 4.2 i 4.3)."
+            },
+            {
+              "question": "Pacjent w wieku 72 lat wymaga płytkiej sedacji midazolamem do bolesnego zabiegu w ZRM. Jak wg ChPL zmienia się dawkowanie u osób ≥60 lat lub osłabionych?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Zaczyna się od mniejszej dawki początkowej 0,5–1 mg (łącznie <3,5 mg), podawanej powoli przez 2–3 min z przerwą 2–5 min przed kolejną porcją i ścisłym monitorowaniem oddechu i SpO₂"
+                },
+                {
+                  "key": "B",
+                  "text": "Podaje się podwójną dawkę początkową 5 mg ze względu na wolniejszy metabolizm"
+                },
+                {
+                  "key": "C",
+                  "text": "Dawkowanie jest identyczne jak u młodych dorosłych (2–2,5 mg start, łącznie do 7,5 mg)"
+                },
+                {
+                  "key": "D",
+                  "text": "Midazolam nie wywołuje depresji oddechowej, więc monitorowanie SpO₂ nie jest konieczne"
+                }
+              ],
+              "correct": "A",
+              "explanation": "U osób ≥60 lat lub osłabionych dawka początkowa midazolamu w sedacji płytkiej wg ChPL to 0,5–1 mg (łącznie <3,5 mg), w przeciwieństwie do dorosłych <60 lat (start 2–2,5 mg, łącznie zwykle 3,5–7,5 mg). Podawać powoli przez 2–3 min z kontrolą oddechu i SpO₂.",
+              "source": "ChPL midazolam, roztwór do wstrzykiwań, RPL (id 43764, pkt 4.2)."
+            },
+            {
+              "question": "Na jakie istotne przeciwwskazanie kardiologiczne trzeba zwrócić uwagę przed podaniem hydroksyzyny?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Wydłużony odstęp QT lub czynniki ryzyka jego wydłużenia (np. choroby serca, hipokaliemia, hipomagnezemia, znaczna bradykardia, leki wydłużające QT)"
+                },
+                {
+                  "key": "B",
+                  "text": "Łagodne nadciśnienie tętnicze"
+                },
+                {
+                  "key": "C",
+                  "text": "Tachykardia zatokowa 105/min w przebiegu stresu"
+                },
+                {
+                  "key": "D",
+                  "text": "Hydroksyzyna nie ma żadnych przeciwwskazań kardiologicznych"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Hydroksyzyna jest przeciwwskazana u osób z wydłużonym odstępem QT lub czynnikami ryzyka jego wydłużenia (a także w porfirii i nadwrażliwości). Dodatkowo należy pamiętać, że w Rejestrze Produktów Leczniczych brak obecnie zarejestrowanej postaci hydroksyzyny do wstrzykiwań (w wykazie są tabletki i roztwór do wstrzykiwań).",
+              "source": "ChPL hydroksyzyna, tabletki powlekane, RPL (id 803, pkt 4.2 i 4.3); Dz.U. 2025 poz. 576."
+            },
+            {
+              "question": "Które z poniższych stwierdzeń prawidłowo opisuje stosowanie 15% mannitolu w obniżaniu ciśnienia śródczaszkowego?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Podaje się go wyłącznie we wlewie dożylnym do dużej żyły (1,5–2 g/kg mc. przez 30–60 min wg ChPL), po uprzednim sprawdzeniu braku krystalizacji; przeciwwskazany w czynnym krwawieniu śródczaszkowym (poza kraniotomią) i obrzęku płuc"
+                },
+                {
+                  "key": "B",
+                  "text": "Podaje się go w szybkim bolusie 250 ml w 2 minuty do drobnej żyły na grzbiecie dłoni"
+                },
+                {
+                  "key": "C",
+                  "text": "Mannitol jest lekiem pierwszego rzutu w obrzęku płuc i ciężkim odwodnieniu"
+                },
+                {
+                  "key": "D",
+                  "text": "Krystalizacja w butelce mannitolu nie przeszkadza w podaniu dożylnym"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Mannitol 15% jest roztworem hipertonicznym podawanym wyłącznie we wlewie i.v. do dużej żyły przez jałowy zestaw po upewnieniu się, że nie doszło do krystalizacji. Przeciwwskazany m.in. w czynnym krwawieniu śródczaszkowym (poza kraniotomią), uszkodzonej barierze krew-mózg, obrzęku płuc, ciężkiej niewydolności serca, ciężkim odwodnieniu i hiperosmolarności.",
+              "source": "ChPL mannitol 15%, roztwór do infuzji, RPL (id 22779, pkt 4.2 i 4.3)."
+            }
+          ]
         },
         {
           "id": "l7",
-          "title": "Lekcja 7 · [temat po recenzji]",
-          "minutes": 8,
-          "state": "locked"
+          "title": "Lekcja 7 · Anafilaksja, reakcje alergiczne i glikokortykosteroidy",
+          "minutes": 7,
+          "state": "free",
+          "status": "Treść do weryfikacji",
+          "summary": "Klemastyna, hydrokortyzon i deksametazon w zestawieniu z adrenaliną i.m. — właściwa kolejność leków w anafilaksji, obrzęku krtani i zaostrzeniach astmy.",
+          "sections": [
+            {
+              "heading": "Kolejność ratująca życie w anafilaksji",
+              "paragraphs": [
+                "W ciężkiej reakcji anafilaktycznej jedynym lekiem pierwszego rzutu ratującym życie jest adrenalina podana domięśniowo (omówiona szczegółowo w Lekcji 1: dorośli 0,5 mg i.m., powtórzyć po 5 min przy braku poprawy; dzieci wg wieku/masy). Klemastyna, hydrokortyzon i deksametazon — wszystkie podawane samodzielnie przez ratownika (Dz.U. 2025 poz. 576) — stanowią leczenie wspomagające i nigdy nie mogą opóźniać podania adrenaliny ani płynoterapii."
+              ]
+            },
+            {
+              "heading": "Klemastyna — Lp. 8",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazanie: leczenie wspomagające we wstrząsie anafilaktycznym i obrzęku naczynioruchowym.",
+                "Dawkowanie (ChPL): dorośli 2 mg (1 ampułka = 2 ml roztworu 1 mg/ml) 2 razy/dobę. ChPL tej postaci nie określa schematu dla dzieci.",
+                "Sposób podania: domięśniowo albo dożylnie — przed podaniem i.v. zawartość ampułki należy ROZCIEŃCZYĆ PIĘCIOKROTNIE (1:5) w 0,9% NaCl lub 5% glukozie i podawać powoli w ciągu 2–3 minut.",
+                "Przeciwwskazania: nadwrażliwość na klemastynę lub pokrewne leki przeciwhistaminowe oraz jednoczesne stosowanie inhibitorów MAO."
+              ]
+            },
+            {
+              "heading": "Hydrokortyzon — Lp. 23",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (proszek i rozpuszczalnik; samodzielnie). Wskazania: ciężkie stany wymagające szybkiego glikokortykosteroidu — wstrząs (anafilaktyczny, septyczny i inne), stan astmatyczny, ostre stany alergiczne (obrzęk Quinckego), niewydolność kory nadnerczy.",
+                "Dawkowanie (ChPL): dorośli i młodzież >14 lat zwykle 100–250 mg jednorazowo (w stanach ciężkich 100–500 mg, można powtórzyć po 2, 4 lub 6 h, do 1,5 g/dobę); hiperkalcemia (opracowania ERC 2025) 200–300 mg. Dzieci ≤14 lat: indywidualnie, zwykle 8–10 mg/kg mc./dobę (<12 m.ż.) lub 4–8 mg/kg mc./dobę (2–14 lat), nie mniej niż 25 mg/dobę.",
+                "Sposób podania: po rozpuszczeniu proszku powolne wstrzyknięcie i.v. (1–10 min), infuzja i.v. lub wstrzyknięcie i.m. W ostrych stanach zagrożenia życia przy krótkim stosowaniu brak przeciwwskazań."
+              ]
+            },
+            {
+              "heading": "Deksametazon — Lp. 11",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazania: obrzęk krtani, ciężki skurcz oskrzeli (stan astmatyczny, zaostrzenia przewlekłych chorób oskrzeli), ostre reakcje alergiczne, wstrząs, przełom nadnerczowy, obrzęk mózgu.",
+                "Dawkowanie (ChPL): dorośli zwykle 4–8 mg jednorazowo (ogólnie 4–16 mg/dobę, wyjątkowo do 32 mg; w stanach zagrożenia życia mogą być potrzebne większe dawki); obrzęk mózgu 10 mg i.v., następnie 4 mg i.m. co 6 h. Dzieci i młodzież: zwykle 0,2–0,4 mg/kg mc./dobę (indywidualnie).",
+                "Pułapka podania: podawać powoli i.v., we wlewie lub głęboko i.m. — unikać szybkiego wstrzyknięcia dożylnego dużych dawek ze względu na ryzyko zapaści sercowo-naczyniowej. W ostrych stanach zagrożenia życia przy krótkim stosowaniu ChPL nie podaje przeciwwskazań."
+              ]
+            },
+            {
+              "heading": "W karetce — zapamiętaj",
+              "bullets": [
+                "W anafilaksji najpierw adrenalina i.m., tlen i płyny — dopiero w drugiej kolejności klemastyna (i.v. po rozcieńczeniu 1:5!) oraz hydrokortyzon lub deksametazon.",
+                "Dużych dawek deksametazonu nigdy nie wstrzykuj szybko i.v.",
+                "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+              ]
+            }
+          ],
+          "quiz": {
+            "question": "Dorosły pacjent po użądleniu owada ma duszność ze świstem, obrzęk warg i ciśnienie 75/45 mmHg. Jaki lek i jaką drogą podajesz jako PIERWSZY rzut?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Klemastynę 2 mg i.v. przed innymi lekami"
+              },
+              {
+                "key": "B",
+                "text": "Hydrokortyzon 200 mg i.v. jako jedyny lek w pierwszej minucie"
+              },
+              {
+                "key": "C",
+                "text": "Adrenalinę 0,5 mg domięśniowo (i.m.) jak najszybciej, z możliwością powtórzenia po 5 min przy braku poprawy"
+              },
+              {
+                "key": "D",
+                "text": "Deksametazon 8 mg doustnie"
+              }
+            ],
+            "correct": "C",
+            "explanation": "W anafilaksji bezwzględnym lekiem pierwszego rzutu jest adrenalina podana domięśniowo (dorośli 0,5 mg i.m., powtórzyć po 5 min przy braku poprawy). Leki przeciwhistaminowe (klemastyna) i glikokortykosteroidy (hydrokortyzon, deksametazon) są wyłącznie leczeniem wspomagającym / drugiego rzutu i nie mogą opóźniać podania adrenaliny.",
+            "source": "ChPL adrenalina, RPL (id 3065, pkt 4.2); ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+          },
+          "quizzes": [
+            {
+              "question": "Dorosły pacjent po użądleniu owada ma duszność ze świstem, obrzęk warg i ciśnienie 75/45 mmHg. Jaki lek i jaką drogą podajesz jako PIERWSZY rzut?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Klemastynę 2 mg i.v. przed innymi lekami"
+                },
+                {
+                  "key": "B",
+                  "text": "Hydrokortyzon 200 mg i.v. jako jedyny lek w pierwszej minucie"
+                },
+                {
+                  "key": "C",
+                  "text": "Adrenalinę 0,5 mg domięśniowo (i.m.) jak najszybciej, z możliwością powtórzenia po 5 min przy braku poprawy"
+                },
+                {
+                  "key": "D",
+                  "text": "Deksametazon 8 mg doustnie"
+                }
+              ],
+              "correct": "C",
+              "explanation": "W anafilaksji bezwzględnym lekiem pierwszego rzutu jest adrenalina podana domięśniowo (dorośli 0,5 mg i.m., powtórzyć po 5 min przy braku poprawy). Leki przeciwhistaminowe (klemastyna) i glikokortykosteroidy (hydrokortyzon, deksametazon) są wyłącznie leczeniem wspomagającym / drugiego rzutu i nie mogą opóźniać podania adrenaliny.",
+              "source": "ChPL adrenalina, RPL (id 3065, pkt 4.2); ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "question": "Jak należy przygotować i podać klemastynę dożylnie u dorosłego jako leczenie wspomagające w obrzęku naczynioruchowym lub po opanowaniu wstrząsu anafilaktycznego?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "2 mg (1 ampułka) bez rozcieńczenia w szybkim bolusie 5-sekundowym"
+                },
+                {
+                  "key": "B",
+                  "text": "2 mg (1 ampułka) rozcieńczyć pięciokrotnie (1:5) w 0,9% NaCl lub 5% glukozie i wstrzykiwać powoli w ciągu 2–3 minut"
+                },
+                {
+                  "key": "C",
+                  "text": "10 mg w ciągłym wlewie 10-minutowym"
+                },
+                {
+                  "key": "D",
+                  "text": "Klemastynę wolno podawać wyłącznie podskórnie"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Wg ChPL klemastynę u dorosłych podaje się w dawce 2 mg (2 ml) i.m. lub i.v.; przed podaniem dożylnym ampułkę należy rozcieńczyć pięciokrotnie (1:5) w 0,9% NaCl lub 5% glukozie i podawać powoli przez 2–3 minuty. Przeciwwskazana przy jednoczesnym stosowaniu inhibitorów MAO.",
+              "source": "ChPL klemastyna, roztwór do wstrzykiwań, RPL (id 1483, pkt 4.2 i 4.3)."
+            },
+            {
+              "question": "Jakie jest typowe dawkowanie i sposób podania hydrokortyzonu u dorosłego w ciężkich stanach wymagających szybkiego podania glikokortykosteroidu (np. ciężki stan astmatyczny, przełom nadnerczowy, wstrząs)?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Zwykle 100–250 mg (w stanach ciężkich 100–500 mg) po rozpuszczeniu proszku w rozpuszczalniku, w powolnym wstrzyknięciu i.v. (1–10 min), infuzji i.v. lub i.m."
+                },
+                {
+                  "key": "B",
+                  "text": "4 mg jednorazowo podskórnie"
+                },
+                {
+                  "key": "C",
+                  "text": "1000 mg w szybkim 10-sekundowym bolusie nierozpuszczonym"
+                },
+                {
+                  "key": "D",
+                  "text": "Hydrokortyzon podaje się wyłącznie w nebulizacji"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Wg ChPL u dorosłych i młodzieży >14 lat podaje się zwykle 100–250 mg (w ciężkich stanach 100–500 mg, do 1,5 g/dobę) po rozpuszczeniu proszku w rozpuszczalniku, w powolnym wstrzyknięciu i.v. (1–10 min), infuzji lub i.m. W ostrych stanach zagrożenia życia przy krótkim stosowaniu brak przeciwwskazań.",
+              "source": "ChPL hydrokortyzon, proszek i rozpuszczalnik do sporządzania roztworu do wstrzykiwań, RPL (id 12193, pkt 4.2 i 4.3)."
+            },
+            {
+              "question": "Dlaczego przy podawaniu dużych dawek deksametazonu dożylnie należy unikać szybkiego wstrzyknięcia?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Ponieważ lek traci wtedy działanie przeciwzapalne"
+                },
+                {
+                  "key": "B",
+                  "text": "Ze względu na ryzyko zapaści sercowo-naczyniowej"
+                },
+                {
+                  "key": "C",
+                  "text": "Ponieważ wywołuje natychmiastową hiperglikemię powyżej 500 mg/dl"
+                },
+                {
+                  "key": "D",
+                  "text": "Szybkie wstrzyknięcie i.v. jest zawsze bezpieczne i zalecane"
+                }
+              ],
+              "correct": "B",
+              "explanation": "ChPL deksametazonu wyraźnie ostrzega, by unikać szybkiego wstrzyknięcia dożylnego dużych dawek ze względu na ryzyko zapaści sercowo-naczyniowej. Lek podaje się powoli i.v., we wlewie kroplowym lub w głębokim wstrzyknięciu i.m. (typowo u dorosłych 4–8 mg jednorazowo, 4–16 mg/dobę; w obrzęku mózgu 10 mg i.v., następnie 4 mg i.m. co 6 h).",
+              "source": "ChPL deksametazon, roztwór do wstrzykiwań, RPL (id 1841, pkt 4.2)."
+            },
+            {
+              "question": "Które zdanie prawidłowo opisuje rolę klemastyny oraz steroidów (hydrokortyzonu, deksametazonu) u pacjentów z ciężką anafilaksją?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Zastępują adrenalinę, jeśli ciśnienie skurczowe wynosi 85 mmHg"
+                },
+                {
+                  "key": "B",
+                  "text": "Są lekami wspomagającymi — podaje się je dopiero po zabezpieczeniu pacjenta adrenaliną i.m. i nigdy nie opóźnia się przez nie kolejnej dawki adrenaliny"
+                },
+                {
+                  "key": "C",
+                  "text": "Działają szybciej niż adrenalina domięśniowa"
+                },
+                {
+                  "key": "D",
+                  "text": "Deksametazon jest przeciwwskazany w obrzęku krtani i ciężkim skurczu oskrzeli"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Klemastyna, hydrokortyzon i deksametazon pełnią rolę wspomagającą i mają wolniejszy początek działania niż adrenalina. Pierwszym, ratującym życie lekiem w anafilaksji jest zawsze adrenalina i.m.",
+              "source": "ChPL klemastyna (id 1483), hydrokortyzon (id 12193), deksametazon (id 1841), RPL; ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+            }
+          ]
         },
         {
           "id": "l8",
-          "title": "Lekcja 8 · [temat po recenzji]",
-          "minutes": 5,
-          "state": "locked"
+          "title": "Lekcja 8 · Hipoglikemia i płynoterapia w ZRM",
+          "minutes": 9,
+          "state": "free",
+          "status": "Treść do weryfikacji",
+          "summary": "Glukoza stężona, glukoza 5%, glukagon, 0,9% NaCl, płyn wieloelektrolitowy, roztwór Ringera i płyny koloidowe — wyrównywanie glikemii i racjonalny dobór płynów.",
+          "sections": [
+            {
+              "heading": "Hipoglikemia: szybka interwencja i ochrona żyły",
+              "paragraphs": [
+                "Wszystkie siedem preparatów z tej lekcji ratownik podaje samodzielnie (Dz.U. 2025 poz. 576). W zaburzeniach świadomości pomiar glikemii wykonuj zawsze wcześnie — hipoglikemia jest jedną z najszybciej odwracalnych przyczyn śpiączki i drgawek."
+              ]
+            },
+            {
+              "heading": "Glukoza stężona (Lp. 21) i glukagon (Lp. 19)",
+              "bullets": [
+                "Glukoza, roztwór stężony do wstrzykiwań (20%/40%): dorośli w hipoglikemii (ChPL) 0,2 g/kg mc. i.v. do normalizacji glikemii. Dzieci w hipoglikemii: ChPL podaje 0,5 g/kg mc., natomiast opracowania oparte na ERC 2025 PLS wskazują bolus i.v. 0,2 g/kg mc. (rozbieżność oznaczona do decyzji recenzenta). Podawać powoli do dużej żyły z kontrolą drożności kaniuli — roztwór hipertoniczny grozi martwicą przy wynaczynieniu!",
+                "Glukagon (roztwór do wstrzykiwań — proszek + rozpuszczalnik): ciężka hipoglikemia przy braku dostępu i.v. u chorych na cukrzycę leczonych insuliną. Dorośli i dzieci ≥25 kg: 1 mg s.c. lub i.m.; dzieci <25 kg (<6–8 lat): 0,5 mg s.c. lub i.m. Reakcja zwykle w 10 min; po wybudzeniu podać doustnie węglowodany. Opracowania ERC 2025 wymieniają także zastosowanie i.v. w bradykardii po beta-blokerach lub blokerach kanału wapniowego (3–10 mg i.v. w 1–2 min). Przeciwwskazanie: guz chromochłonny nadnerczy."
+              ]
+            },
+            {
+              "heading": "Glukoza 5% do wlewu (Lp. 20) i 0,9% NaCl (Lp. 36)",
+              "bullets": [
+                "Glukoza, roztwór do wlewu (5%): uzupełnianie płynów/węglowodanów (orientacyjnie dorośli maks. ok. 3 ml/kg mc./h, dobowo 30–40 ml/kg mc.) oraz kluczowy rozpuszczalnik wybranych leków (np. amiodaronu, noradrenaliny). Po zmetabolizowaniu glukozy staje się hipotoniczna — nie jest płynem z wyboru w resuscytacji wstrząsu. Przeciwwskazana w hiperglikemii, przewodnieniu i odwodnieniu hipotonicznym.",
+                "Sodu chlorek, roztwór izotoniczny (0,9% NaCl): uzupełnianie płynów i elektrolitów, przepłukiwanie kaniul i rozpuszczalnik zgodnych leków. Dawkowanie indywidualne. Uwaga na ryzyko przewodnienia, hiperchloremii i ograniczeń sodu (niewydolność serca, obrzęk płuc, ciężka niewydolność nerek)."
+              ]
+            },
+            {
+              "heading": "Krystaloidy zbilansowane: PWE (Lp. 40) i roztwór Ringera (Lp. 43)",
+              "bullets": [
+                "Płyn wieloelektrolitowy izotoniczny (Lp. 40) oraz roztwór Ringera / zbilansowany roztwór elektrolitowy (Lp. 43): wyrównywanie utraty płynu pozakomórkowego i zaburzeń wodno-elektrolitowych. Dawkowanie indywidualne pod kontrolą hemodynamiki i bilansu płynów (dla PWE podtrzymująco ok. 3 ml/kg mc./h u dorosłych; dla Ringera zwykle 500–3000 ml/24 h).",
+                "Wstrząs u dzieci (opracowania oparte na ERC 2025 PLS): bolus zbilansowanego krystaloidu 10 ml/kg mc. z oceną odpowiedzi po każdym bolusie.",
+                "Przeciwwskazania wspólne: przewodnienie/hiperwolemia, obrzęk płuc, ciężka niewydolność nerek ze skąpomoczem/bezmoczem, hiperkaliemia, hiperkalcemia, hipernatremia (dla roztworu Ringera także jednoczesne glikozydy naparstnicy i odwodnienie hipertoniczne)."
+              ]
+            },
+            {
+              "heading": "Płyny koloidowe — Lp. 41",
+              "bullets": [
+                "Postać z wykazu: roztwór do wlewu dożylnego — skrobia hydroksyetylowana oraz żelatyna modyfikowana (samodzielnie).",
+                "Zasada nadrzędna (ChPL): u dorosłych WYŁĄCZNIE wtedy, gdy hipowolemii po utracie krwi/płynów nie można wystarczająco wyrównać samymi krystaloidami. Skrobia hydroksyetylowana: najmniejsza skuteczna dawka, maks. 30 ml/kg mc./24 h (nie dłużej niż 24 h), niezalecana u dzieci. Żelatyna modyfikowana: zwykle 500 ml z szybkością wg stanu hemodynamicznego (można ogrzać maks. do 37°C).",
+                "Ograniczenia i bezpieczeństwo: skrobia hydroksyetylowana ma szerokie przeciwwskazania (m.in. posocznica, oparzenia, zaburzenia nerek, pacjenci w stanie krytycznym, krwotok wewnątrzczaszkowy, ciężkie zaburzenia krzepnięcia); pierwsze 10–20 ml podawać powoli pod ścisłą obserwacją (ryzyko reakcji anafilaktoidalnej). Żelatyna przeciwwskazana m.in. w uczuleniu na żelatynę, alfa-gal lub czerwone mięso."
+              ]
+            },
+            {
+              "heading": "W karetce — zapamiętaj",
+              "bullets": [
+                "Przed podaniem stężonej glukozy sprawdź drożność dużej żyły; po glukagonie i wybudzeniu podaj doustne węglowodany.",
+                "We wstrząsie u dzieci podawaj bolusy zbilansowanego krystaloidu po 10 ml/kg mc., a po koloidy sięgaj tylko wtedy, gdy same krystaloidy nie wystarczą i brak przeciwwskazań.",
+                "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+              ]
+            }
+          ],
+          "quiz": {
+            "question": "Dorosły pacjent z cukrzycą jest nieprzytomny, glikemia wynosi 34 mg/dl, a zespół uzyskał dostęp dożylny. Jak bezpiecznie podać stężony roztwór glukozy?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Powoli dożylnie (wg ChPL u dorosłych 0,2 g/kg mc. do normalizacji glikemii), najlepiej do dużej żyły z kontrolą drożności kaniuli (ryzyko martwicy przy wynaczynieniu) i kontrolą glikemii"
+              },
+              {
+                "key": "B",
+                "text": "Domięśniowo w udo, ponieważ wchłania się tak samo jak i.v."
+              },
+              {
+                "key": "C",
+                "text": "W szybkim bolusie do drobnej żyły bez sprawdzania drożności kaniuli"
+              },
+              {
+                "key": "D",
+                "text": "Zamiast stężonej glukozy podać 1000 ml 0,9% NaCl"
+              }
+            ],
+            "correct": "A",
+            "explanation": "Stężona glukoza (20%/40%) jest roztworem hipertonicznym — podaje się ją powoli dożylnie do dużej, pewnej żyły z kontrolą drożności kaniuli (ryzyko podrażnienia żył i martwicy przy wynaczynieniu) oraz powtarzaną kontrolą glikemii. U dorosłych wg ChPL dawka w hipoglikemii to 0,2 g/kg mc.",
+            "source": "ChPL glukoza 20%/40%, roztwór do wstrzykiwań, RPL (id 20498, pkt 4.2)."
+          },
+          "quizzes": [
+            {
+              "question": "Dorosły pacjent z cukrzycą jest nieprzytomny, glikemia wynosi 34 mg/dl, a zespół uzyskał dostęp dożylny. Jak bezpiecznie podać stężony roztwór glukozy?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Powoli dożylnie (wg ChPL u dorosłych 0,2 g/kg mc. do normalizacji glikemii), najlepiej do dużej żyły z kontrolą drożności kaniuli (ryzyko martwicy przy wynaczynieniu) i kontrolą glikemii"
+                },
+                {
+                  "key": "B",
+                  "text": "Domięśniowo w udo, ponieważ wchłania się tak samo jak i.v."
+                },
+                {
+                  "key": "C",
+                  "text": "W szybkim bolusie do drobnej żyły bez sprawdzania drożności kaniuli"
+                },
+                {
+                  "key": "D",
+                  "text": "Zamiast stężonej glukozy podać 1000 ml 0,9% NaCl"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Stężona glukoza (20%/40%) jest roztworem hipertonicznym — podaje się ją powoli dożylnie do dużej, pewnej żyły z kontrolą drożności kaniuli (ryzyko podrażnienia żył i martwicy przy wynaczynieniu) oraz powtarzaną kontrolą glikemii. U dorosłych wg ChPL dawka w hipoglikemii to 0,2 g/kg mc.",
+              "source": "ChPL glukoza 20%/40%, roztwór do wstrzykiwań, RPL (id 20498, pkt 4.2)."
+            },
+            {
+              "question": "Dziecko z cukrzycą typu 1 (masa ciała 20 kg) ma ciężką hipoglikemię, a zespół nie może uzyskać dostępu dożylnego. Jaką dawkę glukagonu podajesz i co robisz po odzyskaniu przytomności?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "0,5 mg s.c. lub i.m. (dla dzieci <25 kg); reakcja zwykle w ciągu 10 min, a po odzyskaniu przytomności należy podać doustnie węglowodany"
+                },
+                {
+                  "key": "B",
+                  "text": "2 mg wyłącznie dożylnie"
+                },
+                {
+                  "key": "C",
+                  "text": "1 mg i.m., a po wybudzeniu nie wolno podawać węglowodanów przez 6 godzin"
+                },
+                {
+                  "key": "D",
+                  "text": "Glukagon jest przeciwwskazany u dzieci poniżej 18. roku życia"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Wg ChPL w ciężkiej hipoglikemii u dzieci <25 kg (lub <6–8 lat) podaje się 0,5 mg glukagonu s.c. lub i.m. (u dzieci ≥25 kg i dorosłych 1 mg). Po odzyskaniu przytomności konieczne jest podanie doustnych węglowodanów, by odbudować zapasy glikogenu i zapobiec nawrotowi hipoglikemii. Przeciwwskazanie: guz chromochłonny nadnerczy.",
+              "source": "ChPL glukagon, proszek i rozpuszczalnik do sporządzania roztworu do wstrzykiwań, RPL (id 20559, pkt 4.2 i 4.3)."
+            },
+            {
+              "question": "Jaka jest objętość pojedynczego bolusa zbilansowanego krystaloidu (np. PWE lub roztworu Ringera) we wstrząsie u dziecka wg opracowań na bazie ERC 2025 PLS?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "10 ml/kg mc."
+                },
+                {
+                  "key": "B",
+                  "text": "50 ml/kg mc."
+                },
+                {
+                  "key": "C",
+                  "text": "1 ml/kg mc."
+                },
+                {
+                  "key": "D",
+                  "text": "100 ml/kg mc. w 5 minut"
+                }
+              ],
+              "correct": "A",
+              "explanation": "W opracowaniach opartych na ERC 2025 PLS bolus zbilansowanego krystaloidu (płyn wieloelektrolitowy izotoniczny, roztwór Ringera) we wstrząsie u dzieci wynosi 10 ml/kg mc., z każdorazową ponowną oceną stanu dziecka po bolusie.",
+              "source": "ChPL płyn wieloelektrolitowy izotoniczny (id 32254) i roztwór Ringera (id 15979), RPL, pkt 4.2; ERC 2025 PLS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "question": "Które zdanie trafnie opisuje ograniczenia stosowania płynów koloidowych (skrobi hydroksyetylowanej i żelatyny modyfikowanej)?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Skrobia hydroksyetylowana jest lekiem pierwszego rzutu w posocznicy, oparzeniach i u dzieci"
+                },
+                {
+                  "key": "B",
+                  "text": "Koloidy stosuje się u dorosłych wyłącznie wtedy, gdy hipowolemii nie można wyrównać samymi krystaloidami; skrobia hydroksyetylowana jest przeciwwskazana m.in. w posocznicy, oparzeniach, niewydolności nerek i u pacjentów w stanie krytycznym, a jej pierwsze 10–20 ml podaje się powoli (ryzyko reakcji anafilaktoidalnej)"
+                },
+                {
+                  "key": "C",
+                  "text": "Żelatyna modyfikowana nie ma żadnych przeciwwskazań alergicznych"
+                },
+                {
+                  "key": "D",
+                  "text": "Maksymalna dawka skrobi hydroksyetylowanej to 100 ml/kg mc. na dobę"
+                }
+              ],
+              "correct": "B",
+              "explanation": "Koloidy podaje się tylko wtedy, gdy same krystaloidy nie wystarczają. Skrobia hydroksyetylowana (maks. 30 ml/kg mc./24 h) jest przeciwwskazana m.in. w posocznicy, oparzeniach, zaburzeniach czynności nerek, krwotoku wewnątrzczaszkowym i u dzieci. Żelatyna modyfikowana jest przeciwwskazana m.in. w uczuleniu na żelatynę, alfa-gal lub czerwone mięso.",
+              "source": "ChPL skrobia hydroksyetylowana (id 10862) i żelatyna modyfikowana (id 25421), RPL, pkt 4.2 i 4.3."
+            },
+            {
+              "question": "Dlaczego 5% roztwór glukozy do wlewu dożylnego nie jest płynem z wyboru do resuscytacji płynowej we wstrząsie hipowolemicznym?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Ponieważ po zmetabolizowaniu glukozy roztwór staje się hipotoniczny i nie utrzymuje objętości wewnątrznaczyniowej; służy głównie do uzupełniania wody/węglowodanów i jako rozpuszczalnik wybranych leków (np. amiodaronu)"
+                },
+                {
+                  "key": "B",
+                  "text": "Ponieważ 5% glukoza jest niezgodna z amiodaronem"
+                },
+                {
+                  "key": "C",
+                  "text": "Ponieważ 5% glukozy nie wolno podawać dożylnie"
+                },
+                {
+                  "key": "D",
+                  "text": "Ponieważ zawiera bardzo wysokie stężenie potasu i wapnia"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Po zmetabolizowaniu glukozy 5% roztwór staje się hipotoniczny (wymaga kontroli bilansu płynów i sodu). W ZRM ma kluczowe zastosowanie jako rozpuszczalnik dla wybranych leków (np. amiodaronu, noradrenaliny) oraz do uzupełniania płynów i węglowodanów. Do resuscytacji płynowej stosuje się krystaloidy izotoniczne.",
+              "source": "ChPL glukoza 5%, roztwór do infuzji, RPL (id 2719, pkt 4.1 i 4.2)."
+            }
+          ]
         },
         {
           "id": "l9",
-          "title": "Lekcja 9 · [temat po recenzji]",
-          "minutes": 6,
-          "state": "locked"
+          "title": "Lekcja 9 · Krwotok, antidota i dolegliwości z przewodu pokarmowego",
+          "minutes": 9,
+          "state": "free",
+          "status": "Treść do weryfikacji",
+          "summary": "Kwas traneksamowy, nalokson, flumazenil, metoklopramid, tietylperazyna, drotaweryna i papaweryna — tamowanie fibrynolizy, odwracanie zatruć i leczenie wymiotów oraz kolek.",
+          "sections": [
+            {
+              "heading": "Siedem leków do zadań specjalnych w ZRM",
+              "paragraphs": [
+                "Ostatnia lekcja domyka pełną listę 50 leków z załącznika nr 1 pkt 31 rozporządzenia MZ (Dz.U. 2025 poz. 576). Wszystkie siedem leków ratownik podaje samodzielnie — kluczowe są właściwa droga podania, tempo wstrzyknięcia oraz wykluczenie groźnych przeciwwskazań (zwłaszcza przy flumazenilu i metoklopramidzie)."
+              ]
+            },
+            {
+              "heading": "Kwas traneksamowy — Lp. 46a",
+              "bullets": [
+                "Postać z wykazu: roztwór do wstrzykiwań (samodzielnie). Wskazania: krwawienia wywołane uogólnioną lub miejscową fibrynolizą u dorosłych i dzieci >1. r.ż., a w opracowaniach ERC 2025 także krwotok / NZK w ciąży.",
+                "Dawkowanie: dorośli 1 g i.v. (uogólniona fibrynoliza co 6–8 h wg ChPL; krwotok/NZK w ciąży 1 g wg opracowań ERC 2025); dzieci >1. r.ż. ok. 20 mg/kg mc./dobę (ChPL).",
+                "Sposób podania i pułapki: WYŁĄCZNIE dożylnie, powoli (ok. 1 ml/min = 100 mg/min dla 100 mg/ml) lub w krótkim wlewie i.v. Bezwzględny zakaz podania dokanałowego i zewnątrzoponowego! Przeciwwskazany w ostrej zakrzepicy, ciężkiej niewydolności nerek i drgawkach w wywiadzie."
+              ]
+            },
+            {
+              "heading": "Antidota: nalokson (Lp. 35) i flumazenil (Lp. 16)",
+              "bullets": [
+                "Nalokson (roztwór do wstrzykiwań): zatrucie opioidami i jego różnicowanie. Dorośli (ChPL): start 0,4–2 mg (400–2000 µg) i.v. (przy braku dostępu i.m./s.c.), powtarzać co 2–3 min do powrotu regularnego oddechu (brak poprawy po 10 mg sugeruje inną przyczynę). Dzieci: start 10 µg/kg mc., w razie potrzeby 100 µg/kg mc. Miareczkuj do wydolnego oddechu, unikając gwałtownego zespołu odstawiennego.",
+                "Flumazenil (roztwór do wstrzykiwań): odwracanie sedacji po benzodiazepinach. Dorośli (ChPL): start 0,2 mg i.v. w 15 s; bez efektu po 60 s kolejne 0,1 mg co 60 s, łącznie do 1 mg (zwykle 0,3–0,6 mg); dzieci >1. r.ż. start 0,01 mg/kg mc. (maks. 0,2 mg). Monitorować pod kątem nawrotu sedacji!",
+                "KRYTYCZNA PUŁAPKA FLUMAZENILU: bezwzględnie przeciwwskazany w mieszanych zatruciach z trój- lub czteropierścieniowymi lekami przeciwdepresyjnymi, przy objawach ciężkiego zatrucia lekami przeciwdepresyjnymi oraz gdy benzodiazepinę podano w stanie zagrożenia życia (np. stan padaczkowy, wzmożone ICP) — grozi ciężkimi drgawkami i arytmią."
+              ]
+            },
+            {
+              "heading": "Leki przeciwwymiotne: metoklopramid (Lp. 31) i tietylperazyna (Lp. 44)",
+              "bullets": [
+                "Metoklopramid (roztwór do wstrzykiwań): nudności i wymioty u dorosłych (także w migrenie). Dawka: 10 mg w powolnym bolusie i.v. (co najmniej 3 minuty) lub i.m., maks. 30 mg/dobę z odstępem ≥6 h. Przeciwwskazany u dzieci <1. r.ż., w niedrożności/perforacji/krwawieniu z przewodu pokarmowego, padaczce, chorobie Parkinsona, guzie chromochłonnym i późnych dyskinezach w wywiadzie.",
+                "Tietylperazyna (czopki, roztwór do wstrzykiwań): nudności i wymioty. Dorośli: 6,5 mg 1–3 razy/dobę (i.m. lub czopek doodbytniczo; podanie i.v. wyłącznie wyjątkowo i powoli — ryzyko hipotonii). Nie zaleca się u dzieci <15 lat; przeciwwskazana w ciężkiej depresji OUN, zaburzeniach świadomości, istotnym niedociśnieniu, ciąży, karmieniu piersią i zespole Reye'a."
+              ]
+            },
+            {
+              "heading": "Leki rozkurczowe: drotaweryna (Lp. 13) i papaweryna (Lp. 38)",
+              "bullets": [
+                "Drotaweryna (roztwór do wstrzykiwań): stany skurczowe dróg żółciowych, moczowych i przewodu pokarmowego. Dorośli: 40–80 mg jednorazowo (do 3 razy/dobę, maks. 240 mg/dobę). W ostrym napadzie kolki nerkowej lub żółciowej powoli i.v. (ok. 30 s) w pozycji leżącej (ryzyko hipotonii); w pozostałych stanach i.m. lub s.c. Przeciwwskazana w ciężkiej niewydolności serca, nerek, wątroby i u dzieci.",
+                "Papaweryna (roztwór do wstrzykiwań): kolka żółciowa, jelitowa, nerkowa, skurcz dróg żółciowych. Dorośli: 40–120 mg (2–6 ml) jednorazowo (powtórzenie po 3 h, maks. 4 razy/dobę), podawana domięśniowo lub podskórnie bez rozcieńczania. Przeciwwskazana w zaburzeniach przewodzenia w sercu; nie stosować u dzieci."
+              ]
+            },
+            {
+              "heading": "W karetce — zapamiętaj",
+              "bullets": [
+                "Flumazenil nigdy w zatruciach mieszanych z lekami przeciwdepresyjnymi ani u osób ze stanem padaczkowym; nalokson miareczkuj do powrotu wydolnego oddechu.",
+                "Kwas traneksamowy wyłącznie powoli i.v.; metoklopramid i.v. co najmniej 3 minuty; papaweryna i.m./s.c.",
+                "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+              ]
+            }
+          ],
+          "quiz": {
+            "question": "Podajesz kwas traneksamowy (1 g) dorosłemu pacjentowi z masywnym krwotokiem. Jaka droga podania i jakie tempo są prawidłowe wg ChPL?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Wyłącznie dożylnie w powolnym wstrzyknięciu (ok. 1 ml/min = 100 mg/min dla 100 mg/ml) lub krótkim wlewie i.v.; bezwzględny zakaz podania dokanałowego i zewnątrzoponowego"
+              },
+              {
+                "key": "B",
+                "text": "Domięśniowo w pośladek, w bolusie 5-sekundowym"
+              },
+              {
+                "key": "C",
+                "text": "Doustnie po rozgryzieniu ampułki"
+              },
+              {
+                "key": "D",
+                "text": "Kwas traneksamowy można podawać również dokanałowo"
+              }
+            ],
+            "correct": "A",
+            "explanation": "Kwas traneksamowy podaje się wyłącznie dożylnie — powoli (ok. 100 mg/min) lub w krótkim wlewie i.v. Podanie dokanałowe lub zewnątrzoponowe jest bezwzględnie zakazane (ryzyko śmiertelnych powikłań). Przeciwwskazany m.in. w ostrej zakrzepicy i drgawkach w wywiadzie.",
+            "source": "ChPL kwas traneksamowy, roztwór do wstrzykiwań, RPL (id 2331, pkt 4.2 i 4.3); ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+          },
+          "quizzes": [
+            {
+              "question": "Podajesz kwas traneksamowy (1 g) dorosłemu pacjentowi z masywnym krwotokiem. Jaka droga podania i jakie tempo są prawidłowe wg ChPL?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Wyłącznie dożylnie w powolnym wstrzyknięciu (ok. 1 ml/min = 100 mg/min dla 100 mg/ml) lub krótkim wlewie i.v.; bezwzględny zakaz podania dokanałowego i zewnątrzoponowego"
+                },
+                {
+                  "key": "B",
+                  "text": "Domięśniowo w pośladek, w bolusie 5-sekundowym"
+                },
+                {
+                  "key": "C",
+                  "text": "Doustnie po rozgryzieniu ampułki"
+                },
+                {
+                  "key": "D",
+                  "text": "Kwas traneksamowy można podawać również dokanałowo"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Kwas traneksamowy podaje się wyłącznie dożylnie — powoli (ok. 100 mg/min) lub w krótkim wlewie i.v. Podanie dokanałowe lub zewnątrzoponowe jest bezwzględnie zakazane (ryzyko śmiertelnych powikłań). Przeciwwskazany m.in. w ostrej zakrzepicy i drgawkach w wywiadzie.",
+              "source": "ChPL kwas traneksamowy, roztwór do wstrzykiwań, RPL (id 2331, pkt 4.2 i 4.3); ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "question": "Pacjent z podejrzeniem przedawkowania opioidów ma częstość oddechów 4/min i wąskie źrenice. Jaki jest cel miareczkowania naloksonu i co oznacza brak poprawy po łącznej dawce 10 mg u dorosłego?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Miareczkuje się i.v. (start 0,4–2 mg co 2–3 min) do powrotu wydolnego oddechu, unikając gwałtownego zespołu odstawiennego; brak poprawy po 10 mg wskazuje na inną przyczynę stanu pacjenta"
+                },
+                {
+                  "key": "B",
+                  "text": "Należy podać jednorazowo 10 mg w bolusie, aby natychmiast wybudzić pacjenta do pełnej świadomości"
+                },
+                {
+                  "key": "C",
+                  "text": "Nalokson działa wyłącznie przy podaniu doustnym"
+                },
+                {
+                  "key": "D",
+                  "text": "Brak poprawy po 0,4 mg wyklucza zatrucie opioidami"
+                }
+              ],
+              "correct": "A",
+              "explanation": "U dorosłych podaje się początkowo 0,4–2 mg (400–2000 µg) naloksonu (preferowana droga i.v., przy braku dostępu i.m./s.c.), powtarzając co 2–3 min do powrotu regularnego oddechu. Brak reakcji po 10 mg przemawia za inną etiologią śpiączki/depresji oddechowej.",
+              "source": "ChPL nalokson, roztwór do wstrzykiwań, RPL (id 4550, pkt 4.2)."
+            },
+            {
+              "question": "W której sytuacji podanie flumazenilu (antidotum na benzodiazepiny) jest BEZWZGLĘDNIE PRZECIWWSKAZANE?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Mieszane zatrucie benzodiazepinami i trój- lub czteropierścieniowymi lekami przeciwdepresyjnymi albo gdy pacjent otrzymuje benzodiazepinę w stanie padaczkowym"
+                },
+                {
+                  "key": "B",
+                  "text": "Odwrócenie jatrogennej sedacji po krótkim zabiegu u zdrowego dorosłego bez innych leków"
+                },
+                {
+                  "key": "C",
+                  "text": "U dorosłych w wieku 30–50 lat"
+                },
+                {
+                  "key": "D",
+                  "text": "Flumazenil nie ma żadnych przeciwwskazań w zatruciach mieszanych"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Flumazenil jest przeciwwskazany w mieszanych zatruciach benzodiazepinami z trój- lub czteropierścieniowymi lekami przeciwdepresyjnymi (ryzyko ciężkich drgawek i arytmii), gdy benzodiazepina jest podawana w stanie zagrożenia życia (np. stan padaczkowy, wzmożone ICP) oraz przy objawach ciężkiego zatrucia lekami przeciwdepresyjnymi.",
+              "source": "ChPL flumazenil, roztwór do wstrzykiwań, RPL (id 19501, pkt 4.3)."
+            },
+            {
+              "question": "Jakie są zasady podawania metoklopramidu (10 mg) dożylnie u dorosłego z nudnościami i wymiotami oraz kto nie może go otrzymać?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Podaje się w powolnym bolusie i.v. trwającym co najmniej 3 minuty (lub i.m.), maks. 30 mg/dobę z odstępem ≥6 h; przeciwwskazany u dzieci <1. r.ż., w niedrożności/perforacji/krwawieniu z przewodu pokarmowego, padaczce, chorobie Parkinsona i guzie chromochłonnym"
+                },
+                {
+                  "key": "B",
+                  "text": "Podaje się w szybkim bolusie 10-sekundowym i jest lekiem z wyboru w chorobie Parkinsona"
+                },
+                {
+                  "key": "C",
+                  "text": "Można podawać co 2 godziny bez limitu dobowego"
+                },
+                {
+                  "key": "D",
+                  "text": "Jest lekiem bezpiecznym w mechanicznej niedrożności jelit"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Metoklopramid i.v. podaje się w powolnym bolusie ≥3 min (10 mg, maks. 30 mg/dobę, odstęp ≥6 h). Przeciwwskazany m.in. w krwawieniu, niedrożności lub perforacji przewodu pokarmowego, guzie chromochłonnym, padaczce, chorobie Parkinsona, późnych dyskinezach w wywiadzie oraz u dzieci <1. roku życia.",
+              "source": "ChPL metoklopramid, roztwór do wstrzykiwań, RPL (id 4343, pkt 4.2 i 4.3)."
+            },
+            {
+              "question": "Czym różni się dopuszczalna droga podania drotaweryny i papaweryny (roztwory do wstrzykiwań) w ostrym napadzie kolki wg ChPL?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Drotawerynę w kolce nerkowej/żółciowej można podać powoli i.v. (ok. 30 s, w pozycji leżącej — ryzyko hipotonii) lub i.m./s.c., natomiast papawerynę wg ChPL podaje się wyłącznie domięśniowo lub podskórnie (bez rozcieńczania)"
+                },
+                {
+                  "key": "B",
+                  "text": "Oba leki podaje się wyłącznie w szybkim bolusie dożylnym"
+                },
+                {
+                  "key": "C",
+                  "text": "Oba leki są bezpieczne u pacjentów z zaburzeniami przewodzenia w mięśniu sercowym i ciężką niewydolnością serca"
+                },
+                {
+                  "key": "D",
+                  "text": "Papawerynę podaje się w nebulizacji, a drotawerynę doodbytniczo"
+                }
+              ],
+              "correct": "A",
+              "explanation": "Drotaweryna (40–80 mg jednorazowo u dorosłych) w ostrym napadzie kolki może być podana powoli i.v. (ok. 30 s, w pozycji leżącej) lub i.m./s.c. (przeciwwskazana m.in. w ciężkiej niewydolności serca, nerek, wątroby i u dzieci). Papaweryna (40–120 mg u dorosłych) wg ChPL podawana jest domięśniowo lub podskórnie bez rozcieńczania i jest przeciwwskazana w zaburzeniach przewodzenia w sercu.",
+              "source": "ChPL drotaweryna (id 4785) i papaweryna (id 5120), roztwory do wstrzykiwań, RPL, pkt 4.2 i 4.3."
+            }
+          ]
         }
       ]
     },
