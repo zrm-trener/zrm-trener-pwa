@@ -1034,3 +1034,11 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .lek-chiprow .lek-zastrz { font-weight: 600; }
 .lek-dawki p + p, .lek-sec .lek-body p + p { margin-top: 8px; }
 .lek-zrodla .lek-source + .lek-source, [data-testid=lek-zrodla] .lek-source + .lek-source { margin-top: 6px; }
+
+/* 0.8.5 build 39: pasek segmentów w zakładce Wiedza (Algorytmy / Leki / Do druku). Znacznik ✓ jest w każdym przycisku od utworzenia i pokazuje go CSS, więc szerokości przycisków się nie zmieniają. Tylko .seg-wiedza — .seg w Ustawieniach i onboardingu bez zmian. */
+.seg.seg-wiedza { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.seg.seg-wiedza button { min-width: 0; }
+.seg.seg-wiedza button > .mark { display: none; }
+.seg.seg-wiedza button[aria-pressed="true"] > .mark { display: inline-flex; }
+/* 200% tekstu: etykieta może się zawinąć w obrębie przycisku (bez wychodzenia poza krawędź); przy 100% nic się nie zmienia. */
+.seg.seg-wiedza button { flex-wrap: wrap; overflow-wrap: anywhere; white-space: normal; text-align: center; hyphens: manual; }

@@ -398,13 +398,13 @@ export async function wiedzaScreen() {
   };
   const btns = WIEDZA_SEGMENTS.map(([k, label]) => h("button", { type: "button", "data-seg": k, "data-testid": "seg-" + k, "aria-pressed": String(k === seg), onclick: async () => {
     seg = k; sessionStorage.setItem("zrm-wiedza-seg", k);
-    btns.forEach((b) => { const on = b.dataset.seg === seg; b.setAttribute("aria-pressed", String(on)); b.querySelector("svg")?.remove(); if (on) b.prepend(icon("check")); });
+    btns.forEach((b) => { const on = b.dataset.seg === seg; b.setAttribute("aria-pressed", String(on)); }); // 0.8.5 build 39: tylko aria-pressed; znacznik ✓ pokazuje/ukrywa CSS (.seg-wiedza), bez mutacji DOM
     await show();
-  } }, k === seg ? icon("check") : null, label));
+  } }, icon("check"), label));
   const show = async () => { body.replaceChildren(seg === "leki" ? await lekiPanel() : staticPanel(seg)); };
   await show();
   return tabScreen("wiedza", "Wiedza", [
-    h("div", { class: "seg", role: "group", "aria-label": "Dział wiedzy" }, btns),
+    h("div", { class: "seg seg-wiedza", role: "group", "aria-label": "Dział wiedzy" }, btns),
     body,
   ]);
 }
