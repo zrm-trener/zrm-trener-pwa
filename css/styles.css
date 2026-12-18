@@ -1027,3 +1027,10 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .lesson-rich .qopt { font-weight: 600; }
 .lesson-rich .qopt:disabled { opacity: 1; cursor: default; }
 .lesson-source { color: var(--on-surface-variant); }
+
+/* Wiedza → Leki v4.0.0: etykieta i zastrzeżenie, dawkowanie w akapitach */
+.lek-labels { flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px 10px; }
+.lek-zastrz { font-size: var(--fs-xs); line-height: 1.35; color: var(--on-surface-variant); }
+.lek-chiprow .lek-zastrz { font-weight: 600; }
+.lek-dawki p + p, .lek-sec .lek-body p + p { margin-top: 8px; }
+.lek-zrodla .lek-source + .lek-source, [data-testid=lek-zrodla] .lek-source + .lek-source { margin-top: 6px; }
