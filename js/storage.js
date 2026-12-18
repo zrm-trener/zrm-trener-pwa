@@ -32,6 +32,7 @@ const DEFAULT_STATE = {
   lessons: {}, // lessonId -> "done"
   streakDays: [], // "RRRR-MM-DD"
   dailyDone: {}, // "RRRR-MM-DD" -> liczba decyzji
+  dailyQuiz: { days: [], bestStreak: 0, totalSessions: 0, lastCompletedDay: null, lastScore: null },
 };
 
 function read(key, fallback) {
@@ -60,6 +61,7 @@ export function getState() {
       ...saved,
       profile: { ...DEFAULT_STATE.profile, ...(saved.profile || {}) },
       settings: { ...DEFAULT_STATE.settings, ...(saved.settings || {}) },
+      dailyQuiz: { ...DEFAULT_STATE.dailyQuiz, ...(saved.dailyQuiz || {}), days: Array.isArray(saved.dailyQuiz?.days) ? saved.dailyQuiz.days : [] },
     };
   }
   return state;
@@ -96,6 +98,76 @@ export function currentStreak() {
     d.setDate(d.getDate() - 1);
   }
   return n;
+}
+
+
+const WARSAW_DATE_FMT = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Warsaw",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+/** Dzisiejsza data "RRRR-MM-DD" w strefie czasowej Europe/Warsaw. */
+export function warsawTodayKey(d = new Date()) {
+  return WARSAW_DATE_FMT.format(d);
+}
+
+function shiftDateKey(key, deltaDays) {
+  const [y, m, day] = key.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, day + deltaDays));
+  return dt.toISOString().slice(0, 10);
+}
+
+function streakFromDays(daysSet, startKey) {
+  let n = 0;
+  let cur = startKey;
+  while (daysSet.has(cur)) {
+    n += 1;
+    cur = shiftDateKey(cur, -1);
+  }
+  return n;
+}
+
+/** Statystyki serii „Szybkiego quizu dnia” (strefa Europe/Warsaw). */
+export function getDailyQuizStreak(today = warsawTodayKey()) {
+  const dq = getState().dailyQuiz || DEFAULT_STATE.dailyQuiz;
+  const daysSet = new Set(Array.isArray(dq.days) ? dq.days : []);
+  const completedToday = daysSet.has(today);
+  const startKey = completedToday ? today : shiftDateKey(today, -1);
+  const current = daysSet.has(startKey) ? streakFromDays(daysSet, startKey) : 0;
+  const best = Math.max(dq.bestStreak || 0, current);
+  return {
+    current,
+    best,
+    completedToday,
+    totalSessions: dq.totalSessions || 0,
+    todayKey: today,
+    lastScore: dq.lastScore || null,
+  };
+}
+
+/** Zapisuje ukończenie sesji „Szybkiego quizu dnia” wg daty Europe/Warsaw. */
+export function recordDailyQuizCompletion({ score, total, dateKey = warsawTodayKey() }) {
+  updateState((s) => {
+    const dq = s.dailyQuiz || { days: [], bestStreak: 0, totalSessions: 0, lastCompletedDay: null, lastScore: null };
+    const days = Array.isArray(dq.days) ? [...dq.days] : [];
+    if (!days.includes(dateKey)) {
+      days.push(dateKey);
+      days.sort();
+    }
+    const trimmed = days.slice(-365);
+    const cur = streakFromDays(new Set(trimmed), dateKey);
+    s.dailyQuiz = {
+      days: trimmed,
+      bestStreak: Math.max(dq.bestStreak || 0, cur),
+      totalSessions: (dq.totalSessions || 0) + 1,
+      lastCompletedDay: dateKey,
+      lastScore: { score, total },
+    };
+    if (!s.streakDays.includes(dateKey)) s.streakDays = [...s.streakDays, dateKey].slice(-60);
+  });
+  return getDailyQuizStreak(dateKey);
 }
 
 /* ---------- wyniki scenariuszy ---------- */

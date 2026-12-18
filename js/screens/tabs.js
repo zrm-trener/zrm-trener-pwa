@@ -7,6 +7,7 @@ import { FREE_SCENARIOS } from "../config.js";
 import { displayOrder } from "../shuffle.js";
 import { installEntry } from "./install.js";
 import { lekiPanel, lekCardScreen, loadLeki } from "./wiedza.js";
+import { dailyQuizEntryCard } from "./daily-quiz.js";
 
 /* ---------------- Start ---------------- */
 /** Odmiana „dzień / dni” — jedna funkcja dla Startu i Postępów. */
@@ -58,6 +59,7 @@ export async function startScreen() {
       h("button", { class: "continue", "data-testid": "continue", onclick: () => go(`#/scenariusz/${contTarget.id}`) },
         h("span", { class: "grow" }, h("b", { style: { display: "block" } }, sessionMeta ? "Kontynuuj" : "Zacznij scenariusz"), h("span", { class: "small" }, contLabel)),
         h("span", { class: "go" }, icon("play")))),
+    dailyQuizEntryCard("card-daily-quiz-start"),
     h("div", { class: "grid2" },
       h("a", { class: "tile", href: `#/scenariusz/${daily.id}?dzienna=1`, "data-testid": "tile-daily" }, h("span", { class: "ti" }, icon("timer")), h("b", {}, "Jedna decyzja dziennie"), h("span", { class: "small muted", "data-testid": "tile-daily-sub" }, dailyLabel(daily))),
       h("a", { class: "tile", href: "#/powtorki", "data-testid": "tile-reviews" }, h("span", { class: "ti blue" }, icon("refresh")), h("b", {}, "Powtórki na dziś"), h("span", { class: "small muted" }, reviews ? `${reviews} do zrobienia · ok. ${Math.max(1, Math.ceil(reviews * 0.7))} min` : "brak na dziś"))),
@@ -91,6 +93,7 @@ export async function naukaScreen() {
   const s = getState();
   const prog = (p) => lessonStates(p, s).filter((x) => x === "done").length;
   return tabScreen("nauka", "Nauka", [
+    dailyQuizEntryCard("card-daily-quiz-nauka"),
     h("a", { class: "card accent", href: `#/nauka/${n.highlight.id}`, style: { textDecoration: "none" }, "data-testid": "erc2025" },
       h("div", { class: "row" }, h("span", { class: "tag", style: { background: "#1f1c00", color: "#f6e600" } }, "ZA DARMO"), h("span", { class: "small", style: { fontWeight: 700 } }, `${n.highlight.lessons.length} ${plural(n.highlight.lessons.length, "krótka lekcja", "krótkie lekcje", "krótkich lekcji")}`)),
       h("h2", { class: "h2", style: { marginTop: "6px" } }, n.highlight.title),

@@ -1042,3 +1042,16 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .seg.seg-wiedza button[aria-pressed="true"] > .mark { display: inline-flex; }
 /* 200% tekstu: etykieta może się zawinąć w obrębie przycisku (bez wychodzenia poza krawędź); przy 100% nic się nie zmienia. */
 .seg.seg-wiedza button { flex-wrap: wrap; overflow-wrap: anywhere; white-space: normal; text-align: center; hyphens: manual; }
+
+/* 0.8.5 build 40: Szybki quiz dnia (karta wejściowa, wybór długości 3/5, statystyki serii) */
+.dq-entry-card { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--outline-variant); }
+.dq-entry-disclaimer { font-size: var(--fs-xs); color: var(--on-surface-variant); margin: 2px 0 4px; }
+.dq-entry-btn { min-height: 50px; text-decoration: none; }
+.dq-tag-new { background: var(--primary-container, var(--surface-container-highest)); color: var(--on-primary-container, var(--on-surface)); display: inline-flex; align-items: center; gap: 4px; }
+.dq-tag-done { background: var(--poprawna-container, var(--secondary-container)); color: var(--poprawna-on-container, var(--on-secondary-container)); display: inline-flex; align-items: center; gap: 4px; }
+.dq-stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dq-stat-box { display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; border-radius: var(--r-m); background: var(--surface-container-high); text-align: center; min-width: 0; overflow-wrap: anywhere; }
+.dq-len-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dq-len-btn { min-height: 48px; padding: 10px 12px; border-radius: var(--r-m); border: 1.5px solid var(--outline-variant); background: var(--surface-container); color: var(--on-surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font: inherit; }
+.dq-len-btn[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-container, var(--surface-container-highest)); color: var(--on-primary-container, var(--on-surface)); }
+.dq-len-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

@@ -11,6 +11,7 @@ import { splash, onboarding } from "./screens/onboarding.js";
 import { startScreen, naukaScreen, pathScreen, lessonScreen, testyScreen, scenarioListScreen, examScreen, wiedzaScreen, wiedzaItemScreen, postepyScreen } from "./screens/tabs.js";
 import { briefingScreen, playScreen, debriefScreen, credibilityScreen } from "./screens/scenario.js";
 import { quizScreen, reviewsScreen, reviewSessionScreen } from "./screens/review.js";
+import { dailyQuizScreen } from "./screens/daily-quiz.js";
 import { profilScreen, ustawieniaScreen, wygladScreen, prywatnoscScreen, zakupScreen, zrodlaScreen, oAplikacjiScreen, kontaktScreen, offlineScreen, zglosScreen } from "./screens/account.js";
 import { adminScreen } from "./screens/admin.js";
 
@@ -31,6 +32,7 @@ const ROUTES = [
   [/^\/omowienie\/([\w-]+)$/, (m) => debriefScreen(m[1])],
   [/^\/karta\/([\w-]+)$/, (m) => credibilityScreen(m[1])],
   [/^\/quiz$/, quizScreen],
+  [/^\/szybki-quiz$/, dailyQuizScreen],
   [/^\/powtorki$/, reviewsScreen],
   [/^\/powtorki\/sesja$/, reviewSessionScreen],
   [/^\/wiedza$/, wiedzaScreen],
