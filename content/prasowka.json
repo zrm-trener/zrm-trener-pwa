@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "feedType": "ratownicza-prasowka",
+  "issueId": "prasowka-01-pilot",
+  "issueNumber": 1,
+  "issueLabel": "#01 — Pilotaż",
+  "title": "Ratownicza prasówka #01: Nowe zasady udostępniania KMCR, pułapka inhibitorów P2Y12 i POChP pod presją czasu",
+  "publishedDate": "2026-12-18",
+  "timezone": "Europe/Warsaw",
+  "status": "Treść do weryfikacji",
+  "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie",
+  "ercNotice": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+  "legalDisclaimer": "Informacje prawne mają charakter wyłącznie edukacyjny i nie zastępują porady adwokata ani radcy prawnego.",
+  "reviewers": {
+    "medical": "Paweł Janowicz (oczekuje na recenzję)",
+    "legal": "Prawnik ZRM Trener (podstawy prawne zweryfikowane na 18.12.2026 r.; blok partnerski oczekuje na wytyczne)"
+  },
+  "blocks": [
+    {
+      "id": "blok-1-zmiana-prawa",
+      "type": "guideline_or_law_update",
+      "badge": "Zmiana w prawie · od 1.12.2026 r.",
+      "title": "Nowelizacja rozporządzenia o dokumentacji medycznej: nowe dane przy udostępnianiu KMCR",
+      "effectiveDate": "2026-12-01",
+      "sourceName": "Rozporządzenie Ministra Zdrowia zmieniające rozporządzenie w sprawie rodzajów, zakresu i wzorów dokumentacji medycznej oraz sposobu jej przetwarzania (Dz.U. z 2026 r. poz. 1573, zmieniające t.j. Dz.U. z 2026 r. poz. 1391)",
+      "sourceUrl": "https://dziennikustaw.gov.pl/DU/2026/1573",
+      "summary": "Od 1 grudnia 2026 r. obowiązuje znowelizowane brzmienie § 46 ust. 1 pkt 10 rozporządzenia w sprawie dokumentacji medycznej. Przy wystawianiu i udostępnianiu Karty Medycznych Czynności Ratunkowych (KMCR) zespół ma obowiązek odnotować imię (imiona) i nazwisko osoby, której dokument został udostępniony.",
+      "practicalTakeawaysTitle": "Co to oznacza na dyżurze w ZRM?",
+      "practicalTakeaways": [
+        "Wydając lub udostępniając KMCR pacjentowi albo innej osobie uprawnionej, zawsze wpisz w karcie jej imię (imiona) i nazwisko (§ 46 ust. 1 pkt 10).",
+        "Przy pozostawieniu pacjenta na miejscu zdarzenia pamiętaj o poinformowaniu osoby uprawnionej o możliwości otrzymania KMCR w postaci wydruku (§ 46 ust. 3).",
+        "W przypadku rezygnacji z pomocy lub odmowy transportu odnotuj w KMCR datę oraz dokładny czas odmowy co do godziny, minuty i sekundy w formacie 24-godzinnym (§ 46 ust. 1 pkt 6), a także przekazane pacjentowi ryzyka i ocenę zdolności do świadomej decyzji."
+      ],
+      "reviewNote": "Do potwierdzenia przez Pawła Janowicza: jak w praktyce wygląda pole imienia i nazwiska odbiorcy KMCR w bieżącej wersji tabletu SWD PRM."
+    },
+    {
+      "id": "blok-2-przypadek-kliniczny",
+      "type": "clinical_case",
+      "badge": "Przypadek szkoleniowy · 100% fikcyjny",
+      "anonymizationNotice": "Przypadek w 100% fikcyjny, opracowany wyłącznie w celach edukacyjnych — nie opisuje żadnego realnego pacjenta ani konkretnego dyżuru.",
+      "title": "Ból zamostkowy i uniesienie ST w ZRM „P” — pułapka drugiego leku przeciwpłytkowego",
+      "scenario": "Zespół podstawowy ZRM „P” przyjeżdża do przytomnego, zorientowanego mężczyzny w średnim wieku z typowym, gniotącym bólem w klatce piersiowej trwającym od 40 minut, promieniującym do lewego barku. Parametry stabilne, SpO₂ 97% na powietrzu atmosferycznym. W 12-odprowadzeniowym EKG widoczne są wyraźne uniesienia odcinka ST w odprowadzeniach ściany dolnej. Ratownik rozważa szybkie podanie doustne kwasu acetylosalicylowego oraz od razu drugiego leku przeciwpłytkowego z torby (klopidogrelu lub tikagreloru), aby zaoszczędzić czas przed transportem do pracowni hemodynamiki.",
+      "decisionTrap": "Podanie klopidogrelu, prasugrelu lub tikagreloru bez wcześniejszej teletransmisji zapisu EKG i konsultacji z lekarzem oceniającym ten zapis wykracza poza samodzielne uprawnienia ratownika medycznego określone w Załączniku nr 1 pkt 31 rozporządzenia MZ (Dz.U. z 2025 r. poz. 576). Dodatkowo wybór konkretnego inhibitora P2Y12 zależy m.in. od planu leczenia inwazyjnego, ryzyka krwawienia i ewentualnego leczenia przeciwkrzepliwego pacjenta.",
+      "keyTakeaways": [
+        "Kwas acetylosalicylowy ratownik medyczny w ZRM może podać samodzielnie (zgodnie z Zał. nr 1 pkt 31 Dz.U. z 2025 r. poz. 576) po wykluczeniu przeciwwskazań.",
+        "Trzy leki przeciwpłytkowe z wykazu — klopidogrel, prasugrel i tikagrelor — wolno podać WYŁĄCZNIE po wykonaniu teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG.",
+        "Przy SpO₂ ≥ 94% u stabilnego pacjenta z podejrzeniem ostrego zespołu wieńcowego rutynowa tlenoterapia nie jest wskazana; priorytetem jest szybka teletransmisja EKG, odpowiednie leczenie przeciwbólowe i bezpośredni transport do ośrodka hemodynamiki zgodnie z ustaleniami."
+      ],
+      "sources": [
+        "Rozporządzenie Ministra Zdrowia z dnia 22 czerwca 2023 r. ws. MCR (t.j. Dz.U. z 2025 r. poz. 576, Zał. nr 1 pkt 31, lp. 2, 10, 41a, 45)",
+        "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+      ]
+    },
+    {
+      "id": "blok-3-warto-przeczytac",
+      "type": "reading_list",
+      "badge": "Warto przeczytać · 3 sprawdzone źródła",
+      "title": "Trzy źródła, które warto mieć pod ręką na przełomie 2026/2027 r.",
+      "items": [
+        {
+          "title": "European Resuscitation Council — Guidelines 2025 (pełny zbiór rozdziałów w języku angielskim)",
+          "source": "European Resuscitation Council (ERC)",
+          "date": "2025-10",
+          "url": "https://www.erc.edu/science-research/guidelines/guidelines-2025/guidelines-2025-english/",
+          "summary": "Oficjalny portal European Resuscitation Council zbierający wszystkie rozdziały wytycznych resuscytacji z października 2025 r. — od podstawowych i zaawansowanych zabiegów resuscytacyjnych u dorosłych (BLS, ALS), przez sytuacje szczególne i opiekę poresuscytacyjną, po pediatrię i noworodki. Warto zajrzeć bezpośrednio do rozdziału ALS, aby prześledzić aktualne podejście do jakości uciśnięć klatki piersiowej, kapnografii i czynników ludzkich w zespole. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "title": "Rozporządzenie MZ ws. medycznych czynności ratunkowych i wykazu 50 leków ratownika (t.j. Dz.U. z 2025 r. poz. 576)",
+          "source": "Dziennik Ustaw Rzeczypospolitej Polskiej",
+          "date": "2025-04-30",
+          "url": "https://dziennikustaw.gov.pl/DU/2025/576",
+          "summary": "Aktualny na grudzień 2026 r. tekst jednolity kluczowego rozporządzenia wyznaczającego granice samodzielności ratownika medycznego. Załącznik nr 1 precyzuje zakres czynności samodzielnych (w tym warunki dla intubacji, kardiowersji, elektrostymulacji i wykazu 50 leków), natomiast Załącznik nr 2 wskazuje procedury wymagające zlecenia lekarza. To podstawowy punkt odniesienia przy rozstrzyganiu wątpliwości kompetencyjnych w ZRM."
+        },
+        {
+          "title": "Ustawa o cmentarzach i chowaniu zmarłych — stwierdzanie zgonu przez kierownika ZRM i zgon w karetce (t.j. Dz.U. z 2025 r. poz. 1590)",
+          "source": "Dziennik Ustaw Rzeczypospolitej Polskiej",
+          "date": "2025-05-30",
+          "url": "https://dziennikustaw.gov.pl/DU/2025/1590",
+          "summary": "Tekst jednolity ustawy uwzględniający głośną nowelizację obowiązującą od 30 maja 2025 r. Przepisy wprost potwierdzają uprawnienie kierownika ZRM (w tym ratownika medycznego w ZRM „P”) do stwierdzenia zgonu i wystawienia karty zgonu, gdy do zgonu doszło w trakcie akcji medycznej. Uregulowano także procedurę postępowania przy zgonie w karetce wraz z wyjątkami dotyczącymi pacjenta o nieustalonej tożsamości (NN) oraz martwego urodzenia."
+        }
+      ]
+    },
+    {
+      "id": "blok-4-polecany-scenariusz",
+      "type": "featured_scenario",
+      "badge": "Polecany scenariusz w aplikacji",
+      "scenarioId": "pochp-01",
+      "scenarioVersion": "0.5.7",
+      "title": "Zaostrzenie POChP – duszność u starszej pacjentki",
+      "area": "Choroby układu oddechowego",
+      "level": "Średniozaawansowany",
+      "estimatedMinutes": 12,
+      "description": "Przećwicz w warunkach presji czasu prowadzenie pacjentki z ciężkim zaostrzeniem przewlekłej obturacyjnej choroby płuc w zespole podstawowym ZRM „P”. Scenariusz sprawdza m.in. dobór tlenoterapii celowanej (docelowe SpO₂ 88–92% i unikanie pułapki niekontrolowanej tlenoterapii wysokim przepływem), skojarzoną nebulizację (salbutamol i bromek ipratropium), zastosowanie glikokortykosteroidu systemowego (hydrokortyzon lub deksametazon) oraz siarczanu magnezu przy utrzymującym się skurczu oskrzeli.",
+      "ctaLabel": "Uruchom scenariusz w ZRM Trener"
+    },
+    {
+      "id": "blok-5-partnerzy-placeholder",
+      "type": "partner_promo",
+      "enabled": false,
+      "badge": "Promocje / Partnerzy",
+      "label": "Materiał partnerski / Reklama (sekcja wyłączona w numerze pilotażowym)",
+      "legalGate": "oczekuje na wytyczne Prawnika ws. UOKiK i reklamy wyrobów medycznych",
+      "editorialSeparationRule": "Treści partnerskie są zawsze wyraźnie oddzielone od bloków redakcyjnych, opatrzone jednoznacznym oznaczeniem reklamowym i nie wpływają na zalecenia medyczne.",
+      "items": []
+    }
+  ],
+  "prePublicationChecklistRef": "ratownicza-prasowka-01-pilot-v1.md#checklista-recenzji-merytorycznej-i-prawnej-przed-kazda-publikacja"
+}

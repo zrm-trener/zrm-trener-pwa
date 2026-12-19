@@ -32,7 +32,16 @@ const DEFAULT_STATE = {
   lessons: {}, // lessonId -> "done"
   streakDays: [], // "RRRR-MM-DD"
   dailyDone: {}, // "RRRR-MM-DD" -> liczba decyzji
-  dailyQuiz: { days: [], bestStreak: 0, totalSessions: 0, lastCompletedDay: null, lastScore: null },
+  dailyQuiz: { days: [], protectedDays: [], bestStreak: 0, totalSessions: 0, lastCompletedDay: null, lastScore: null, lastSession: [], answeredIds: [] },
+  reminders: {
+    enabled: false,
+    frequency: "1x",
+    times: { morning: "07:30", noon: "12:30", evening: "19:00" },
+    activeSlots: { morning: true, noon: false, evening: false },
+    quietHours: { enabled: true, start: "22:00", end: "07:00" },
+    iosHintDismissed: false,
+  },
+  prasowka: { readIssues: [] },
 };
 
 function read(key, fallback) {
@@ -61,7 +70,26 @@ export function getState() {
       ...saved,
       profile: { ...DEFAULT_STATE.profile, ...(saved.profile || {}) },
       settings: { ...DEFAULT_STATE.settings, ...(saved.settings || {}) },
-      dailyQuiz: { ...DEFAULT_STATE.dailyQuiz, ...(saved.dailyQuiz || {}), days: Array.isArray(saved.dailyQuiz?.days) ? saved.dailyQuiz.days : [] },
+      dailyQuiz: {
+        ...DEFAULT_STATE.dailyQuiz,
+        ...(saved.dailyQuiz || {}),
+        days: Array.isArray(saved.dailyQuiz?.days) ? saved.dailyQuiz.days : [],
+        protectedDays: Array.isArray(saved.dailyQuiz?.protectedDays) ? saved.dailyQuiz.protectedDays : [],
+        lastSession: Array.isArray(saved.dailyQuiz?.lastSession) ? saved.dailyQuiz.lastSession : [],
+        answeredIds: Array.isArray(saved.dailyQuiz?.answeredIds) ? saved.dailyQuiz.answeredIds : [],
+      },
+      reminders: {
+        ...DEFAULT_STATE.reminders,
+        ...(saved.reminders || {}),
+        times: { ...DEFAULT_STATE.reminders.times, ...(saved.reminders?.times || {}) },
+        activeSlots: { ...DEFAULT_STATE.reminders.activeSlots, ...(saved.reminders?.activeSlots || {}) },
+        quietHours: { ...DEFAULT_STATE.reminders.quietHours, ...(saved.reminders?.quietHours || {}) },
+      },
+      prasowka: {
+        ...DEFAULT_STATE.prasowka,
+        ...(saved.prasowka || {}),
+        readIssues: Array.isArray(saved.prasowka?.readIssues) ? saved.prasowka.readIssues : [],
+      },
     };
   }
   return state;
@@ -119,55 +147,134 @@ function shiftDateKey(key, deltaDays) {
   return dt.toISOString().slice(0, 10);
 }
 
-function streakFromDays(daysSet, startKey) {
+const NIGHT_SHIFT_MUTE_KEY = "zrm-trener-cisza-do";
+const WARSAW_TIME_FMT = new Intl.DateTimeFormat("pl-PL", {
+  timeZone: "Europe/Warsaw",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+});
+
+export function formatWarsawTime(ms) {
+  return WARSAW_TIME_FMT.format(new Date(ms));
+}
+
+/** Zwraca stan wyciszenia „Odsypiam po dyżurze nocnym” (zapis w localStorage: zrm-trener-cisza-do). */
+export function getNightShiftMute(now = Date.now()) {
+  try {
+    const raw = localStorage.getItem(NIGHT_SHIFT_MUTE_KEY);
+    if (!raw) return null;
+    const until = Number(raw);
+    if (!Number.isFinite(until) || until <= now) {
+      localStorage.removeItem(NIGHT_SHIFT_MUTE_KEY);
+      return null;
+    }
+    const diffMin = Math.max(1, Math.ceil((until - now) / 60000));
+    return {
+      until,
+      untilLabel: formatWarsawTime(until),
+      hoursLeft: Math.floor(diffMin / 60),
+      minsLeft: diffMin % 60,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Włącza tryb „Odsypiam po dyżurze nocnym” na 12 h i chroni serię przed przerwaniem. */
+export function activateNightShiftMute(now = Date.now()) {
+  const until = now + 12 * 3600 * 1000;
+  try { localStorage.setItem(NIGHT_SHIFT_MUTE_KEY, String(until)); } catch {}
+  const d1 = warsawTodayKey(new Date(now));
+  const d2 = warsawTodayKey(new Date(until));
+  updateState((s) => {
+    const p = new Set(Array.isArray(s.dailyQuiz?.protectedDays) ? s.dailyQuiz.protectedDays : []);
+    p.add(d1);
+    p.add(d2);
+    s.dailyQuiz.protectedDays = [...p].sort().slice(-365);
+  });
+  return getNightShiftMute(now);
+}
+
+/** Anuluje wyciszenie po dyżurze nocnym. */
+export function cancelNightShiftMute() {
+  try { localStorage.removeItem(NIGHT_SHIFT_MUTE_KEY); } catch {}
+}
+
+/** Liczy serię wstecz: dni z protectedDays (tryb po dyżurze) nie przerywają serii. */
+function streakFromDays(daysSet, protectedSet, startKey) {
   let n = 0;
   let cur = startKey;
-  while (daysSet.has(cur)) {
-    n += 1;
-    cur = shiftDateKey(cur, -1);
+  let guard = 0;
+  while (guard < 400) {
+    guard += 1;
+    if (daysSet.has(cur)) {
+      n += 1;
+      cur = shiftDateKey(cur, -1);
+    } else if (protectedSet.has(cur)) {
+      cur = shiftDateKey(cur, -1);
+    } else {
+      break;
+    }
   }
   return n;
 }
 
-/** Statystyki serii „Szybkiego quizu dnia” (strefa Europe/Warsaw). */
+/** Statystyki serii „Szybkiego quizu dnia” (strefa Europe/Warsaw, z ochroną dnia po dyżurze). */
 export function getDailyQuizStreak(today = warsawTodayKey()) {
   const dq = getState().dailyQuiz || DEFAULT_STATE.dailyQuiz;
   const daysSet = new Set(Array.isArray(dq.days) ? dq.days : []);
+  const protectedSet = new Set(Array.isArray(dq.protectedDays) ? dq.protectedDays : []);
   const completedToday = daysSet.has(today);
   const startKey = completedToday ? today : shiftDateKey(today, -1);
-  const current = daysSet.has(startKey) ? streakFromDays(daysSet, startKey) : 0;
+  const current = streakFromDays(daysSet, protectedSet, startKey);
   const best = Math.max(dq.bestStreak || 0, current);
   return {
     current,
     best,
     completedToday,
+    protectedToday: protectedSet.has(today),
     totalSessions: dq.totalSessions || 0,
     todayKey: today,
     lastScore: dq.lastScore || null,
+    lastSession: Array.isArray(dq.lastSession) ? dq.lastSession : [],
   };
 }
 
 /** Zapisuje ukończenie sesji „Szybkiego quizu dnia” wg daty Europe/Warsaw. */
-export function recordDailyQuizCompletion({ score, total, dateKey = warsawTodayKey() }) {
+export function recordDailyQuizCompletion({ score, total, sessionLog = [], answeredIds = [], dateKey = warsawTodayKey() }) {
   updateState((s) => {
-    const dq = s.dailyQuiz || { days: [], bestStreak: 0, totalSessions: 0, lastCompletedDay: null, lastScore: null };
+    const dq = s.dailyQuiz || { days: [], protectedDays: [], bestStreak: 0, totalSessions: 0, lastCompletedDay: null, lastScore: null, lastSession: [], answeredIds: [] };
     const days = Array.isArray(dq.days) ? [...dq.days] : [];
     if (!days.includes(dateKey)) {
       days.push(dateKey);
       days.sort();
     }
     const trimmed = days.slice(-365);
-    const cur = streakFromDays(new Set(trimmed), dateKey);
+    const protectedSet = new Set(Array.isArray(dq.protectedDays) ? dq.protectedDays : []);
+    const cur = streakFromDays(new Set(trimmed), protectedSet, dateKey);
+    const mergedAnswered = [...new Set([...(Array.isArray(dq.answeredIds) ? dq.answeredIds : []), ...answeredIds])].slice(-200);
     s.dailyQuiz = {
+      ...dq,
       days: trimmed,
       bestStreak: Math.max(dq.bestStreak || 0, cur),
       totalSessions: (dq.totalSessions || 0) + 1,
       lastCompletedDay: dateKey,
       lastScore: { score, total },
+      lastSession: sessionLog.slice(0, 10),
+      answeredIds: mergedAnswered,
     };
     if (!s.streakDays.includes(dateKey)) s.streakDays = [...s.streakDays, dateKey].slice(-60);
   });
   return getDailyQuizStreak(dateKey);
+}
+
+/** Oznacza wydanie Ratowniczej prasówki jako przeczytane. */
+export function markPrasowkaRead(issueId) {
+  updateState((s) => {
+    const cur = Array.isArray(s.prasowka?.readIssues) ? s.prasowka.readIssues : [];
+    if (!cur.includes(issueId)) s.prasowka = { readIssues: [...cur, issueId] };
+  });
 }
 
 /* ---------- wyniki scenariuszy ---------- */

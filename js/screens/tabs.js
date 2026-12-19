@@ -8,6 +8,7 @@ import { displayOrder } from "../shuffle.js";
 import { installEntry } from "./install.js";
 import { lekiPanel, lekCardScreen, loadLeki } from "./wiedza.js";
 import { dailyQuizEntryCard } from "./daily-quiz.js";
+import { prasowkaStartCard } from "./prasowka.js";
 
 /* ---------------- Start ---------------- */
 /** Odmiana „dzień / dni” — jedna funkcja dla Startu i Postępów. */
@@ -41,7 +42,7 @@ export async function startScreen() {
   const streakText = streak >= 7 ? humor("streak7", { n: streak }) : streak >= 3 ? humor("streak3", { n: streak }) : streak > 0 ? `${dniLabel(streak)} z rzędu.` : "Zacznij serię jedną decyzją.";
   const sessionMeta = session ? list.find((x) => x.id === session.scenarioId) : null;
   const contTarget = sessionMeta || list[0];
-  const daily = await dailyPick();
+  const [daily, prasowkaData] = await Promise.all([dailyPick(), loadJSON("./content/prasowka.json").catch(() => null)]);
   const contLabel = sessionMeta
     ? `${sessionMeta.title} · krok ${Math.min((session.history?.length || 0) + 1, 3)} z 3`
     : `${contTarget.title} · od początku`;
@@ -60,6 +61,7 @@ export async function startScreen() {
         h("span", { class: "grow" }, h("b", { style: { display: "block" } }, sessionMeta ? "Kontynuuj" : "Zacznij scenariusz"), h("span", { class: "small" }, contLabel)),
         h("span", { class: "go" }, icon("play")))),
     dailyQuizEntryCard("card-daily-quiz-start"),
+    prasowkaStartCard(prasowkaData),
     h("div", { class: "grid2" },
       h("a", { class: "tile", href: `#/scenariusz/${daily.id}?dzienna=1`, "data-testid": "tile-daily" }, h("span", { class: "ti" }, icon("timer")), h("b", {}, "Jedna decyzja dziennie"), h("span", { class: "small muted", "data-testid": "tile-daily-sub" }, dailyLabel(daily))),
       h("a", { class: "tile", href: "#/powtorki", "data-testid": "tile-reviews" }, h("span", { class: "ti blue" }, icon("refresh")), h("b", {}, "Powtórki na dziś"), h("span", { class: "small muted" }, reviews ? `${reviews} do zrobienia · ok. ${Math.max(1, Math.ceil(reviews * 0.7))} min` : "brak na dziś"))),

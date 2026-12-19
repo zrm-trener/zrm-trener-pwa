@@ -59,6 +59,7 @@ export function ustawieniaScreen() {
     h("div", { class: "list" }, listItem({ href: "#/wyglad", lead: icon("palette"), title: "Wygląd", sub: `${modeName} · ${accentName}`, testid: "set-wyglad" })),
     h("p", { class: "section-title" }, "Powiadomienia"),
     h("div", { class: "list" },
+      listItem({ href: "#/przypomnienia", lead: icon("bell"), title: "Przypomnienia o quizie", sub: getState().reminders?.enabled ? "włączone · godziny i tryb po dyżurze" : "wyłączone · 07:30 / 12:30 / 19:00, cisza 22:00–07:00", testid: "set-przypomnienia" }),
       switchRow("Jedna decyzja dziennie", "przypomnienie codziennie o 18:00 · w prototypie bez wysyłki", "notifDaily"),
       switchRow("Przypomnienia o powtórkach", "gdy są na dziś · w prototypie bez wysyłki", "notifReviews")),
     h("p", { class: "section-title" }, "Scenariusz"),

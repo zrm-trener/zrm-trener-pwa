@@ -1055,3 +1055,69 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .dq-len-btn { min-height: 48px; padding: 10px 12px; border-radius: var(--r-m); border: 1.5px solid var(--outline-variant); background: var(--surface-container); color: var(--on-surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font: inherit; }
 .dq-len-btn[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-container, var(--surface-container-highest)); color: var(--on-primary-container, var(--on-surface)); }
 .dq-len-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* 0.8.5 build 41: Szybki quiz dnia v1 (QuizDniaCard), Przypomnienia, Ratownicza prasówka */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* QuizDniaCard (hero przed quizem, surfaceContainer po ukończeniu z ✓ #00522f w ciemnym) */
+.dq-hero-card { background: var(--hero); color: var(--on-hero); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.dq-hero-ico { width: 44px; height: 44px; border-radius: 12px; background: var(--hero-accent); color: var(--on-hero-accent); display: grid; place-items: center; flex: none; }
+.dq-hero-ico .ico { width: 28px; height: 28px; }
+.dq-hero-title { font-size: 20px; line-height: 26px; font-weight: 800; margin: 0; color: var(--on-hero); }
+.dq-hero-meta { font-size: 14px; margin: 2px 0 0; opacity: 0.9; color: var(--on-hero); }
+.dq-streak-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--hero-accent); color: var(--on-hero-accent); font-size: 13px; font-weight: 700; }
+.dq-hero-rev { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0; color: var(--on-hero); }
+.dq-hero-disclaimer { font-size: 12px; margin: 0; opacity: 0.85; color: var(--on-hero); }
+.dq-hero-cta { min-height: 52px; border-radius: 26px; background: #f6e600; color: #1f1c00; font-weight: 800; text-decoration: none; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.dq-hero-cta:hover, .dq-hero-cta:focus-visible { filter: brightness(0.95); }
+.dq-done-card { background: var(--surface-container); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.dq-done-check { width: 40px; height: 40px; border-radius: 999px; background: var(--poprawna-container); color: var(--poprawna-on-container); display: grid; place-items: center; flex: none; }
+.dq-mute-line { display: flex; align-items: center; gap: 6px; padding: 0 6px; margin: 0; }
+.dq-inline-link { color: var(--secondary, var(--primary)); text-decoration: underline; }
+.dq-area-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dq-area-chip { min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--outline-variant); background: var(--surface-container); color: var(--on-surface); font: inherit; font-size: 13px; cursor: pointer; }
+.dq-area-chip[aria-pressed="true"] { border-color: var(--primary); background: var(--secondary-container); color: var(--on-secondary-container); font-weight: 700; }
+
+/* Przypomnienia */
+.ios-push-hint { display: grid; grid-template-columns: 24px minmax(0, 1fr) 48px; gap: 4px 10px; padding: 8px 4px 12px 16px; border-radius: 16px; background: var(--secondary-container); color: var(--on-secondary-container); align-items: start; }
+.ios-push-ico { padding-top: 10px; }
+.ios-push-text { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; min-width: 0; overflow-wrap: anywhere; }
+.ios-push-title { font-size: 14px; line-height: 1.35; }
+.ios-inline-ico { display: inline-flex; vertical-align: middle; }
+.ios-push-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.rem-ios-how { min-height: 40px; padding: 6px 12px; border-radius: 999px; background: var(--secondary); color: var(--on-secondary); font-weight: 700; font-size: 13px; border: none; cursor: pointer; }
+.rem-night-card { background: var(--surface-container); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.rem-night-card.active { background: var(--secondary-container); color: var(--on-secondary-container); }
+.rem-night-ico { flex: none; padding-top: 2px; }
+.rem-sec-title { font-size: 14px; font-weight: 700; color: var(--secondary, var(--primary)); margin: 4px 0 0; }
+.rem-freq-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rem-freq-seg button { min-height: 48px; overflow-wrap: anywhere; white-space: normal; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.rem-slot-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--outline-variant); }
+.rem-slot-row:last-child { border-bottom: none; }
+.rem-slot-cb { width: 22px; height: 22px; accent-color: var(--primary); flex: none; }
+.rem-time-input { min-height: 48px; min-width: 88px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--outline-variant); background: var(--surface-container-high); color: var(--on-surface); font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rem-time-input:disabled { opacity: 0.65; }
+.rem-quiet-pickers { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+
+/* Ratownicza prasówka */
+.pras-start-card { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; min-height: 48px; border: 1px solid var(--outline-variant); }
+.pras-start-ico { color: var(--secondary, var(--primary)); display: inline-flex; }
+.pras-new-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; background: var(--secondary-container); color: var(--on-secondary-container); font-size: 12px; font-weight: 700; }
+.pras-new-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--secondary, var(--primary)); display: inline-block; }
+.pras-hero { background: var(--hero); color: var(--on-hero); border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px; }
+.pras-hero-overline { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: var(--hero-accent); margin: 0; }
+.pras-hero-title { font-size: 22px; line-height: 1.25; font-weight: 800; margin: 0; color: var(--on-hero); }
+.pras-hero-meta { font-size: 13px; margin: 2px 0 0; opacity: 0.9; color: var(--on-hero); }
+.pras-section { gap: 10px; }
+.pras-sec-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--on-surface-variant); margin: 8px 0 0; }
+.pras-badge-law { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--uwaga-container); color: var(--uwaga-on-container); }
+[data-mode="dark"] .pras-badge-law { background: transparent; color: var(--on-surface); border: 1px solid var(--outline); }
+.pras-badge-case { align-self: flex-start; display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--spokojnie-container); color: var(--spokojnie-on-container); }
+[data-mode="dark"] .pras-badge-case { background: transparent; color: var(--on-surface); border: 1px solid var(--outline); }
+.pras-case-card { background: var(--surface-container-low); }
+.pras-trap-box { padding: 10px 12px; border-radius: 12px; background: var(--surface-container-high); border-left: 4px solid var(--primary); }
+.pras-link-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 0; text-decoration: none; color: inherit; border-bottom: 1px solid var(--outline-variant); }
+.pras-link-row:last-child { border-bottom: none; }
+.pras-link-ico { color: var(--secondary, var(--primary)); flex: none; }
+.pras-src-line { margin: 4px 0 0; overflow-wrap: anywhere; }
+.pras-ext-link { color: var(--secondary, var(--primary)); text-decoration: underline; }
