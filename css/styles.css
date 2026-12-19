@@ -1121,3 +1121,12 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .pras-link-ico { color: var(--secondary, var(--primary)); flex: none; }
 .pras-src-line { margin: 4px 0 0; overflow-wrap: anywhere; }
 .pras-ext-link { color: var(--secondary, var(--primary)); text-decoration: underline; }
+
+/* 0.8.5 build 42: poprawki QA Projektanta */
+.btn.btn-outlined { background: transparent; border: 1px solid var(--outline); color: var(--on-surface); }
+.btn[data-testid="rem-night-cancel"] { background: transparent; border: 1px solid var(--on-secondary-container); color: var(--on-secondary-container); min-height: 48px; border-radius: 24px; font-weight: 700; }
+.btn[data-testid="pras-nl-submit"] { background: var(--secondary-container); color: var(--on-secondary-container); border: none; min-height: 48px; border-radius: 24px; font-weight: 700; }
+[data-testid="rem-quiet-card"] .switch-row { gap: 12px; }
+label[for="pras-nl-rodo"] { min-height: 48px; align-items: center !important; cursor: pointer; }
+#pras-nl-rodo { width: 24px; height: 24px; margin: 12px; flex: none; accent-color: var(--primary); }
+[data-testid="dq-labels"] { scroll-margin-top: 80px; }

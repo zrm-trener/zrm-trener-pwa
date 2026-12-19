@@ -374,7 +374,7 @@ export async function dailyQuizScreen(_, query) {
           onclick: () => { idx += 1; drawQuestion(); },
         }, isLast ? "Zobacz podsumowanie" : `Następne pytanie (${idx + 2} z ${qs.length})`),
       );
-      fb.querySelector("[data-testid=dq-verdict]")?.scrollIntoView?.({ block: "nearest" });
+      
     };
 
     body.replaceChildren(
