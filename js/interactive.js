@@ -213,12 +213,19 @@ export function applyDrift(state, det, ticks) {
 /** Wynik akcji assessment: `resultByVariant`[wariant] (propozycja House'a, karta 10 r-skora) albo wspólny `result`. Bez pola w karcie działa jak dotąd. */
 export const resultOf = (a, variant) => a?.resultByVariant?.[variant] ?? a?.result ?? "";
 
+/** Jednolity czas pomiaru EKG we wszystkich kartach (decyzja Pawła, 19.12.2026): 10 s, niezależnie od "delaySec" w JSON karty. */
+export const EKG_MEASURE_DELAY_SEC = 10;
+/** Akcja pomiaru EKG: id a-ekg / r-ekg / ...-ekg-... albo etykieta zaczynająca się od "EKG". */
+export const isEkgAction = (a) => /(^|-)(ekg|ecg)(-|$)/i.test(String(a?.id || "")) || /^\s*(ponown\S*\s+)?(EKG|ECG)\b/i.test(String(a?.label || ""));
+/** Efektywny czas pomiaru (s): EKG zawsze EKG_MEASURE_DELAY_SEC, pozostałe akcje - delaySec z karty. */
+export const measureDelaySec = (a) => (isEkgAction(a) ? EKG_MEASURE_DELAY_SEC : Math.max(0, Number(a?.delaySec) || 0));
+
 /* ---------------- assessment ---------------- */
 /** Stan pomiarów w chwili `el` (ms od wejścia w krok). Pomiar w toku w chwili końca kroku przepada. */
 export function assessmentState(node, work, el) {
   const actions = (node.actions || []).map((a) => {
     const start = work.started?.[a.id];
-    const durMs = Math.max(0, Number(a.delaySec) || 0) * 1000;
+    const durMs = measureDelaySec(a) * 1000;
     const started = start != null;
     const done = started && el >= start + durMs;
     const progress = !started ? 0 : durMs === 0 ? 1 : Math.max(0, Math.min(1, (el - start) / durMs));
