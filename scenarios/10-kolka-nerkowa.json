@@ -1,6 +1,6 @@
 {
   "id": "kolka-01",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "title": "Kolka nerkowa – silny ból brzucha u młodego mężczyzny",
   "status": "testowy",
   "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
@@ -12,7 +12,7 @@
   "level": "Średniozaawansowany",
   "estimatedMinutes": 12,
   "free": false,
-  "contentUpdated": "2026-12-15",
+  "contentUpdated": "2026-12-19",
   "startNodeId": "krok-w",
   "scene": {
     "firstImpression": "Wchodzicie do mieszkania. Mężczyzna, na oko około 35 lat, leży na podłodze w pokoju i zwija się z bólu. Co chwilę zmienia pozycję, nie może znaleźć ułożenia, które przyniosłoby ulgę. Trzyma się za prawy bok pod żebrami. Jest blady i spocony, mówi, że go mdli; przy was raz wymiotuje. Pokazuje, że ból schodzi mu do prawej pachwiny."
@@ -22,8 +22,8 @@
     "text": "Mężczyzna zgłasza silny ból brzucha, narastający od około godziny."
   },
   "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
-  "cardFile": "10-kolka-nerkowa-v2.2.md",
-  "cardVersion": "0.2.2 (v2.2)",
+  "cardFile": "10-kolka-nerkowa-v2.3.md",
+  "cardVersion": "v2.3",
   "categoryProposal": true,
   "categoryNote": "Kategoria 'als' – propozycja (gałąź anafilaksji może prowadzić do ścieżki ALS); `free: false` – propozycja; do decyzji Michała (P10-28).",
   "openPoints": [
@@ -69,36 +69,91 @@
       "id": "spo2",
       "label": "Saturacja (SpO₂)",
       "unit": "%",
-      "primary": true
+      "primary": true,
+      "favorable": {
+        "toward": [
+          94,
+          100
+        ],
+        "proposal": true,
+        "openPoints": [
+          "P10-2"
+        ],
+        "note": "Cel SpO₂ 94–100% u pacjenta bez przewlekłej hiperkapnii (standard jak w Karcie 09)."
+      }
     },
     {
       "id": "oddech",
       "label": "Częstość oddechów",
       "unit": "/min",
-      "primary": true
+      "primary": true,
+      "favorable": {
+        "toward": [
+          12,
+          20
+        ],
+        "proposal": true,
+        "openPoints": [
+          "P10-2"
+        ]
+      }
     },
     {
       "id": "tetno",
       "label": "Tętno",
       "unit": "/min",
-      "primary": true
+      "primary": true,
+      "favorable": {
+        "toward": [
+          60,
+          100
+        ],
+        "proposal": true,
+        "openPoints": [
+          "P10-2"
+        ]
+      }
     },
     {
       "id": "rr",
       "label": "Ciśnienie tętnicze",
-      "unit": "mmHg"
+      "unit": "mmHg",
+      "favorable": {
+        "toward": [
+          100,
+          140
+        ],
+        "component": "systolic",
+        "parse": "pierwsza liczba przed znakiem / (ciśnienie skurczowe)",
+        "proposal": true,
+        "openPoints": [
+          "P10-2"
+        ]
+      }
     },
     {
       "id": "temp",
       "label": "Temperatura",
-      "unit": "°C"
+      "unit": "°C",
+      "favorable": {
+        "toward": [
+          36.0,
+          37.5
+        ],
+        "proposal": true,
+        "openPoints": [
+          "P10-2"
+        ],
+        "note": "Zakres normotermii; gorączka >38 °C w kolce nerkowej stanowi czerwoną flagę urosepsy."
+      }
     }
   ],
   "assessmentSchema": [
     {
       "id": "avpu",
       "label": "Przytomność (AVPU)",
-      "unit": ""
+      "unit": "",
+      "note": "Wynik oceny pacjenta w kroku oceny (pierwsze badania i ponowna ocena) oraz w opisie stanu; nie jest parametrem monitora (standard jak w Karcie 09)."
     },
     {
       "id": "bol",
@@ -106,7 +161,18 @@
       "unit": "/10",
       "primary": true,
       "onMonitor": false,
-      "note": "Parametr wyświetlany obok monitora, nie na monitorze; ujawniany dopiero po zapytaniu pacjenta o natężenie bólu (decyzja recenzenta 2026-12-06)."
+      "note": "Parametr wyświetlany obok monitora, nie na monitorze; ujawniany dopiero po zapytaniu pacjenta o natężenie bólu (decyzja recenzenta 2026-12-06).",
+      "favorable": {
+        "toward": [
+          0,
+          3
+        ],
+        "proposal": true,
+        "openPoints": [
+          "P10-2"
+        ],
+        "note": "Cel analgezji (NRS 0–3; spadek do ok. 6/10 lub mniej wystarcza do bezpiecznego transportu wg decyzji recenzenta 2026-12-06)."
+      }
     }
   ],
   "monitor": {
@@ -465,7 +531,7 @@
           "required": true,
           "distractor": false,
           "group": "SAMPLE",
-          "answer": "Tak, na Pyralginę.",
+          "answer": "Tak, na metamizol.",
           "missingGrade": "błąd niekrytyczny",
           "proposal": true,
           "openPoints": [
@@ -576,6 +642,62 @@
             "P10-6"
           ],
           "source": "PROPOZYCJA"
+        },
+        {
+          "id": "w-wiek",
+          "label": "Wiek i dane identyfikacyjne pacjenta",
+          "required": true,
+          "distractor": false,
+          "group": "dane",
+          "answer": "35 lat; pacjent podaje imię, nazwisko i PESEL, dane zgodne z dokumentem.",
+          "missingGrade": "błąd niekrytyczny",
+          "proposal": true,
+          "openPoints": [
+            "P10-6"
+          ],
+          "source": "standard wywiadu jak w Karcie 09 (POChP v5.7); stała zasada nr 2 Recenzenta 1 (2026-12-19)"
+        },
+        {
+          "id": "w-goraczka-wymioty",
+          "label": "Czy wystąpiły gorączka, dreszcze, nudności lub wymioty?",
+          "required": true,
+          "distractor": false,
+          "group": "kliniczne",
+          "answer": "Gorączki ani dreszczy nie było. Od początku bólu mam silne nudności, przed chwilą raz zwymiotowałem.",
+          "missingGrade": "błąd niekrytyczny",
+          "proposal": true,
+          "openPoints": [
+            "P10-6"
+          ],
+          "source": "różnicowanie urosepsy i ocena wskazań do drogi i.v. / leku przeciwwymiotnego; stała zasada nr 2 Recenzenta 1 (2026-12-19)"
+        },
+        {
+          "id": "w-czerwone-flagi",
+          "label": "Czy wystąpiły ból jądra/moszny, omdlenie, zawroty głowy lub nagły rozdzierający ból pleców?",
+          "required": true,
+          "distractor": false,
+          "group": "kliniczne",
+          "answer": "Nie, jądra mnie nie bolą, nie zemdlałem i nie kręci mi się w głowie. Ból jest falujący, kolkowy, nie rozdzierający.",
+          "missingGrade": "błąd niekrytyczny",
+          "proposal": true,
+          "openPoints": [
+            "P10-6"
+          ],
+          "source": "różnicowanie czerwonych flag (tętniak aorty brzusznej, skręt jądra); stała zasada nr 2 Recenzenta 1 (2026-12-19)"
+        },
+        {
+          "id": "w-dystr-wakacje",
+          "label": "Gdzie Pan spędzał ostatni urlop?",
+          "required": false,
+          "distractor": true,
+          "group": "dystraktor",
+          "answer": "W zeszłym roku nad morzem — Panie, czy to teraz ważne? Strasznie mnie boli!",
+          "missingGrade": null,
+          "proposal": true,
+          "openPoints": [
+            "P10-6"
+          ],
+          "source": "dystraktor dydaktyczny (jak w Karcie 09)"
         }
       ],
       "requiredItemIds": [
@@ -586,7 +708,10 @@
         "w-historia",
         "w-leki",
         "w-uczulenia",
-        "w-mikcja"
+        "w-mikcja",
+        "w-wiek",
+        "w-goraczka-wymioty",
+        "w-czerwone-flagi"
       ],
       "finish": {
         "label": "Zakończ wywiad",
@@ -822,10 +947,10 @@
           "id": "a-ekg",
           "label": "EKG 12-odprowadzeniowe",
           "reveals": [],
-          "delaySec": 60,
+          "delaySec": 10,
           "required": false,
           "group": "dodatkowe",
-          "delayProposal": true,
+          "delayProposal": false,
           "result": "Rytm zatokowy, miarowy, ok. 108/min; bez uniesień ST."
         },
         {
@@ -855,14 +980,30 @@
       },
       "next": "krok-1b",
       "scoring": {
-        "rule": "Dla każdej grupy `required: true`, w której do końca kroku nie ukończono żadnego pomiaru, naliczany jest jeden błąd NIEKRYTYCZNY (w tym scenariuszu żadna grupa nie ma `missingCritical: true` – propozycja, P10-5). Czynności nieobowiązkowe nie są oceniane, ale zabierają czas.",
+        "rule": "Pominięcie całego kroku = jeden błąd o wadze najsurowszego braku w tym kroku (tu: niekrytyczny, bo żadna grupa w kolce nie ma `missingCritical: true`). Częściowy brak (krok rozpoczęty, ale nie ukończono wszystkich grup wymaganych): jeden błąd na każdą brakującą grupę wymaganą. Pomiar w toku w chwili końca czasu przepada. Czynności nieobowiązkowe (`required: false`) nie są oceniane, ale zabierają czas, a ukryte parametry pogarszają się w tle (standard ujednolicony z Kartą 09 v5.7/v5.8).",
         "proposal": true,
         "openPoints": [
           "P10-5",
           "P10-29",
           "P10-4"
         ],
-        "interimNote": "Zasada „jeden błąd na grupę” jak w karcie 09 (ustalenie tymczasowe)."
+        "stepOmission": {
+          "oneError": true,
+          "severity": "najsurowszy brak w kroku",
+          "appliesTo": "pominięcie całego kroku",
+          "proposal": true,
+          "openPoints": [
+            "P10-5"
+          ]
+        },
+        "partialMissing": {
+          "oneErrorPerMissingRequiredGroup": true,
+          "proposal": true,
+          "openPoints": [
+            "P10-5"
+          ]
+        },
+        "interimNote": "Zasady zbierania pomiarów i punktacji w krok-1 ujednolicone 1:1 z Kartą 09 (POChP v5.7/v5.8; stała zasada nr 1 Recenzenta 1, 2026-12-19)."
       },
       "paramsAfter": {
         "spo2": {
@@ -977,7 +1118,7 @@
         "P10-4",
         "P10-7"
       ],
-      "timeoutNext": "krok-2",
+      "timeoutNext": "krok-1c",
       "timeout": {
         "critical": false,
         "points": 0,
@@ -1376,9 +1517,9 @@
       ],
       "finish": {
         "label": "Zakończ badanie brzucha",
-        "next": "krok-2"
+        "next": "krok-1c"
       },
-      "next": "krok-2",
+      "next": "krok-1c",
       "scoring": {
         "rule": "Grupa jest zaliczona, gdy kliknięto WSZYSTKIE wymagane punkty tej grupy (Goldflam po obu stronach). Każda niezaliczona grupa wymagana = jeden błąd NIEKRYTYCZNY (ustalenie tymczasowe jak w karcie 09). Brak jakiegokolwiek badania brzucha = błąd niekrytyczny (propozycja, P10-7). Zbędne kliknięcia bez konsekwencji.",
         "allMissingCritical": false,
@@ -1457,6 +1598,288 @@
           "P10-26"
         ]
       }
+    },
+    "krok-1c": {
+      "id": "krok-1c",
+      "type": "decision",
+      "stepTitle": "Krok 1c · Różnicowanie czerwonych flag i przygotowanie do leczenia",
+      "situation": "Zebrałeś wywiad i zbadałeś pacjenta: 35 lat, ból kolkowy w prawym boku promieniujący do prawej pachwiny (9/10), dodatni objaw Goldflama po prawej, brzuch miękki bez obrony mięśniowej i objawów otrzewnowych, brak tętniącego oporu w jamie brzusznej, temperatura 36,8 °C. Pacjent wymiotował i ma silne nudności.",
+      "question": "Jakie jest Twoje rozpoznanie robocze i jakie działanie przygotowawcze wykonujesz przed podaniem leków?",
+      "timeLimitSec": null,
+      "timeLimitMissing": true,
+      "timeLimitProposalSec": 30,
+      "timeLimitOpenPoints": [
+        "P10-4"
+      ],
+      "timeoutNext": "krok-2",
+      "params": {
+        "spo2": {
+          "value": "98",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "20",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "108",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "150/95",
+          "trend": "none"
+        },
+        "temp": {
+          "value": "36,8",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "A",
+          "trend": "none"
+        },
+        "bol": {
+          "value": "9",
+          "trend": "none"
+        }
+      },
+      "deterioration": {
+        "everySec": 20,
+        "stepParamsAfter": {
+          "tetno": {
+            "delta": 2,
+            "max": 140,
+            "trend": "up"
+          },
+          "rr": {
+            "delta": "+4/+2",
+            "max": "170/105",
+            "trend": "up"
+          },
+          "bol": {
+            "delta": 1,
+            "max": 10,
+            "trend": "up"
+          }
+        },
+        "note": "Zwlekanie: co `everySec` sekund bez decyzji parametry przesuwają się o `delta` (z ograniczeniem `min`/`max`); ból (NRS) narasta do 10/10. Po przekroczeniu progu etapu (propozycja: 3 kolejne kroki zwłoki w jednym węźle = 1 etap w dół) stosuje się drabinę pogorszenia. Poza gałęzią anafilaksji pogorszenie zatrzymuje się na etapie 1 (propozycja, P10-26). Wartości i okres = PROPOZYCJA (P10-2, P10-26).",
+        "proposal": true,
+        "openPoints": [
+          "P10-2",
+          "P10-26"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Rozpoznanie robocze: niepowikłana kolka nerkowa (wykluczone objawy otrzewnowe i gorączka); zakładam dostęp dożylny (i.v.) i podłączam powolny wlew płynu wieloelektrolitowego izotonicznego z uwagi na wymioty oraz planowane leki i.v.",
+          "next": "krok-2",
+          "correct": true,
+          "critical": false,
+          "grade": "poprawna",
+          "explanation": "Obraz kliniczny odpowiada niepowikłanej kolce nerkowej (brak gorączki/dreszczy, brzuch miękki bez objawów otrzewnowych, brak cech tętniaka aorty brzusznej). Przy aktywnych wymiotach i silnym bólu dostęp dożylny umożliwia bezpieczne podanie leków (np. drotaweryny, paracetamolu, metoklopramidu) oraz łagodne nawodnienie podtrzymujące.",
+          "source": "ChPL: płyn wieloelektrolitowy izotoniczny (wlew dożylny z monitorowaniem stanu hemodynamicznego; szybkość podtrzymująca ok. 3 ml/kg mc./h); Dz.U. 2025 poz. 576 zał. nr 1 pkt 31 (płyn wieloelektrolitowy izotoniczny, leki p/bólowe i rozkurczowe); wytyczne postępowania w kolce nerkowej",
+          "explanationOrigin": "derived",
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "20",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "108",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "150/95",
+              "trend": "none"
+            },
+            "temp": {
+              "value": "36,8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            },
+            "bol": {
+              "value": "9",
+              "trend": "none"
+            }
+          },
+          "stageDelta": 0
+        },
+        {
+          "id": "b",
+          "label": "Rezygnuję z dostępu dożylnego i podaję wyłącznie leki doustne, żeby nie kłuć pacjenta",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "grade": "błąd niekrytyczny",
+          "explanation": "Pacjent aktywnie wymiotuje i ma silne nudności — podanie leków wyłącznie doustnie jest nieskuteczne i opóźnia opanowanie silnego bólu (9/10). Dostęp dożylny jest tu postępowaniem z wyboru.",
+          "source": "praktyka kliniczna ZRM; ChPL leków przeciwbólowych i rozkurczowych z wykazu Dz.U. 2025 poz. 576",
+          "explanationOrigin": "derived",
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "20",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "108",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "150/95",
+              "trend": "none"
+            },
+            "temp": {
+              "value": "36,8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            },
+            "bol": {
+              "value": "9",
+              "trend": "none"
+            }
+          },
+          "stageDelta": -1
+        },
+        {
+          "id": "c",
+          "label": "Podłączam szybki wlew 1500 ml płynu wieloelektrolitowego izotonicznego w 10 minut, aby „wypłukać kamień”",
+          "next": "krok-2",
+          "correct": false,
+          "critical": false,
+          "grade": "błąd niekrytyczny",
+          "explanation": "Forsowne nawadnianie w ostrym napadzie kolki nerkowej nie przyspiesza wydalenia złogu, natomiast zwiększa diurezę i ciśnienie w układzie kielichowo-miedniczkowym, nasilając ból i ryzyko powikłań. Wlew powinien być powolny i dostosowany do utraty płynów (wymiotów).",
+          "source": "ChPL: płyn wieloelektrolitowy izotoniczny (dawkowanie indywidualne, wlew podtrzymujący ok. 3 ml/kg mc./h); wytyczne urologiczne postępowania w kolce nerkowej",
+          "explanationOrigin": "derived",
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "20",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "108",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "150/95",
+              "trend": "none"
+            },
+            "temp": {
+              "value": "36,8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            },
+            "bol": {
+              "value": "10",
+              "trend": "up"
+            }
+          },
+          "stageDelta": -1
+        },
+        {
+          "id": "d",
+          "label": "Odstępuję od jakiegokolwiek leczenia przeciwbólowego w obawie przed „zamaskowaniem ostrego brzucha”",
+          "next": "krok-2",
+          "correct": false,
+          "critical": true,
+          "grade": "błąd krytyczny",
+          "explanation": "Współczesne wytyczne jednoznacznie obalają mit „zakazu analgezji w bólu brzucha”: skuteczne leczenie bólu nie maskuje objawów otrzewnowych ani nie pogarsza diagnostyki, a pozostawienie pacjenta z bólem 9/10 bez analgezji jest poważnym błędem klinicznym.",
+          "source": "wytyczne medycyny ratunkowej i chirurgii doraźnej (bezpieczeństwo wczesnej analgezji w ostrym bólu brzucha)",
+          "explanationOrigin": "derived",
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "20",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "116",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "150/95",
+              "trend": "none"
+            },
+            "temp": {
+              "value": "36,8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            },
+            "bol": {
+              "value": "10",
+              "trend": "up"
+            }
+          },
+          "stageDelta": -2
+        }
+      ],
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu opóźnia założenie dostępu i.v. i wdrożenie leczenia przeciwbólowego.",
+        "source": "standard decyzji w scenariuszach ZRM Trener",
+        "consequence": "Zwłoka: ból narasta, pacjent ponownie ma odruch wymiotny.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "98",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "20",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "108",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "150/95",
+            "trend": "none"
+          },
+          "temp": {
+            "value": "36,8",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "A",
+            "trend": "none"
+          },
+          "bol": {
+            "value": "10",
+            "trend": "up"
+          }
+        },
+        "stageDelta": -1
+      },
+      "proposal": true,
+      "openPoints": [
+        "P10-4"
+      ]
     },
     "krok-2": {
       "id": "krok-2",
@@ -2183,7 +2606,7 @@
           "errorSeverity": null,
           "concentration": "20 mg/ml (ampułka 2 ml = 40 mg) – ChPL NO-SPA Ampułki, pkt 2",
           "concentrationConfirmed": true,
-          "explanation": "Drotaweryna (np. No-Spa) – lek rozkurczowy stosowany przez zespół w kolce nerkowej (praktyka zespołu wg recenzenta); ChPL wymienia kamicę nerkową wśród wskazań (skurcze mięśni gładkich dróg moczowych). Według EAU spazmolityk dodany do NLPZ nie wzmacnia działania przeciwbólowego – rozbieżność opisana w debriefie. Dawkę, drogę i szybkość wybierasz w podkroku.",
+          "explanation": "Drotaweryna – lek rozkurczowy stosowany przez zespół w kolce nerkowej (praktyka zespołu wg recenzenta); ChPL wymienia kamicę nerkową wśród wskazań (skurcze mięśni gładkich dróg moczowych). Według EAU spazmolityk dodany do NLPZ nie wzmacnia działania przeciwbólowego – rozbieżność opisana w debriefie. Dawkę, drogę i szybkość wybierasz w podkroku.",
           "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:53–02:56): mieszanka drotaweryny, ketoprofenu i lidokainy w jednym worku 250 ml 0,9% NaCl pozostaje jako praktyka zespołów; czas wlewu ok. 5–10 minut (stwierdzenie recenzenta). ChPL nie opisują takiej mieszaniny ani takiego czasu wlewu – adnotacja w debriefie; ChPL: drotaweryna, roztwór do wstrzykiwań 20 mg/ml (np. NO-SPA Ampułki, pozwolenie 00307), pkt 2, 4.1–4.4, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 13",
           "paramsAfter": {
             "spo2": {
@@ -2352,7 +2775,7 @@
                     "trend": "down"
                   }
                 },
-                "consequence": "Spadek ciśnienia po szybkim bolusie; pacjent blednie, zgłasza zawroty głowy. [liczby: PROPOZYCJA, P10-2, P10-11]",
+                "consequence": "Spadek ciśnienia po szybkim bolusie; pacjent blednie, zgłasza zawroty głowy.",
                 "openPoints": [
                   "P10-11",
                   "P10-2"
@@ -2402,7 +2825,7 @@
                     "trend": "down"
                   }
                 },
-                "consequence": "Pacjent zgłasza zawroty głowy, ciśnienie spada. [liczby: PROPOZYCJA, P10-2]",
+                "consequence": "Pacjent zgłasza zawroty głowy, ciśnienie spada.",
                 "openPoints": [
                   "P10-32",
                   "P10-2"
@@ -3029,7 +3452,7 @@
           "errorSeverity": null,
           "concentration": "50 mg/ml (ampułka 2 ml = 100 mg) – ChPL Ketonal, pkt 2",
           "concentrationConfirmed": true,
-          "explanation": "NLPZ to leczenie pierwszego wyboru bólu w kolce nerkowej (EAU, zalecenie silne). Ketoprofen (np. Ketonal) jest w wykazie leków ZRM i w zestawie zespołu. U tego pacjenta ketoprofen jest poprawny mimo uczulenia na metamizol (decyzja recenzenta): pacjent w wywiadzie podaje wyłącznie uczulenie na Pyralginę (metamizol) i nic więcej. ChPL ketoprofenu przeciwwskazuje go po nadwrażliwości na ketoprofen, kwas acetylosalicylowy lub inne NLPZ i o metamizolu milczy. Dawkę i drogę wybierasz w podkroku.",
+          "explanation": "NLPZ to leczenie pierwszego wyboru bólu w kolce nerkowej (EAU, zalecenie silne). Ketoprofen jest w wykazie leków ZRM i w zestawie zespołu. U tego pacjenta ketoprofen jest poprawny mimo uczulenia na metamizol (decyzja recenzenta): pacjent w wywiadzie podaje wyłącznie uczulenie na metamizol i nic więcej. ChPL ketoprofenu przeciwwskazuje go po nadwrażliwości na ketoprofen, kwas acetylosalicylowy lub inne NLPZ i o metamizolu milczy. Dawkę i drogę wybierasz w podkroku.",
           "source": "EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; ChPL: ketoprofen, roztwór do wstrzykiwań 50 mg/ml (np. Ketonal, pozwolenie 06595), pkt 4.1, 4.2, 4.3, 4.5, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.3; praktyka zespołu ZRM potwierdzona przez recenzenta (Paweł Janowicz, 2026-12-06); decyzja recenzenta (Paweł Janowicz, 2026-12-06, 02:53–02:56): w wywiadzie pytanie ogólne o uczulenia na leki; pacjent odpowiada, że jest uczulony na Pyralginę (metamizol), i nic więcej; ketoprofen u tego pacjenta jest poprawny; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 26",
           "paramsAfter": {
             "spo2": {
@@ -3395,7 +3818,7 @@
                     "trend": "up"
                   }
                 },
-                "consequence": "Pacjent zgłasza zawroty głowy i drętwienie wokół ust. [opis i liczby: PROPOZYCJA, P10-5, P10-2]",
+                "consequence": "Pacjent zgłasza zawroty głowy i drętwienie wokół ust.",
                 "openPoints": [
                   "P10-5",
                   "P10-2"
@@ -3568,7 +3991,7 @@
           "errorSeverity": "krytyczny",
           "concentration": "500 mg/ml (ampułka 2 ml = 1 g, 5 ml = 2,5 g) – ChPL metamizolu, roztwór do wstrzykiwań (Rejestr Produktów Leczniczych: opakowania 5 amp. 2 ml i 5 amp. 5 ml)",
           "concentrationConfirmed": true,
-          "explanation": "PUŁAPKA. Metamizol (np. Pyralgina) 2,5 g jest zwykłym składnikiem zestawu zespołu w kolce, a EAU wymienia metamizol wśród skutecznych leków przeciwbólowych. Ten pacjent mówi w wywiadzie, że jest uczulony na Pyralginę – Pyralgina to metamizol, więc ta ampułka jest dla niego przeciwwskazana. ChPL przeciwwskazuje metamizol przy nadwrażliwości na pochodne pirazolonu. Podanie = błąd KRYTYCZNY (propozycja) i przejście do gałęzi anafilaksji (pierwsza ocena anafilaksji). Dla porządku: ChPL podaje dla dorosłych powyżej 53 kg pojedynczą dawkę do 1 g (w razie potrzeby do 2,5 g), dożylnie bardzo powoli.",
+          "explanation": "PUŁAPKA. Metamizol 2,5 g jest zwykłym składnikiem zestawu zespołu w kolce, a EAU wymienia metamizol wśród skutecznych leków przeciwbólowych. Ten pacjent mówi w wywiadzie, że jest uczulony na metamizol, więc ta ampułka jest dla niego przeciwwskazana. ChPL przeciwwskazuje metamizol przy nadwrażliwości na pochodne pirazolonu. Podanie = błąd KRYTYCZNY (propozycja) i przejście do gałęzi anafilaksji (pierwsza ocena anafilaksji). Dla porządku: ChPL podaje dla dorosłych powyżej 53 kg pojedynczą dawkę do 1 g (w razie potrzeby do 2,5 g), dożylnie bardzo powoli.",
           "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (uczulenie na metamizol; metamizol (np. Pyralgina) 2,5 g w zestawie zespołu; podanie = pułapka); ChPL: metamizol, roztwór do wstrzykiwań 500 mg/ml (np. Pyralgin, pozwolenie 02056), pkt 4.1–4.3, 6.2; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06; EAU Guidelines on Urolithiasis (limited update March 2026; Skolarikos A. i in.), rozdz. 3.4.1 „Renal colic” i 3.4.1.a (podsumowanie dowodów i zalecenia), s. 16–17; Dz.U. 2025 poz. 576, zał. 1 pkt 31 (tabela: Lp. 1–47, w tym 37a, 41a, 46a; odczyt z lokalnej kopii aktu 2026-12-06), Lp. 30",
           "paramsAfter": {
             "spo2": {
@@ -3604,7 +4027,7 @@
           "stageDelta": -2,
           "branchTo": "ana-1",
           "courseVariant": "ANA",
-          "consequence": "Kilka minut po podłączeniu wlewu pacjent mówi, że jest mu gorąco i duszno. Na skórze tułowia pojawia się pokrzywka, wargi i powieki obrzękają, głos chrypnie, słychać świszczący oddech. Pacjent jest niespokojny, skóra blada i wilgotna. [opis i liczby: PROPOZYCJA, P10-10, P10-2]",
+          "consequence": "Kilka minut po podłączeniu wlewu pacjent mówi, że jest mu gorąco i duszno. Na skórze tułowia pojawia się pokrzywka, wargi i powieki obrzękają, głos chrypnie, słychać świszczący oddech. Pacjent jest niespokojny, skóra blada i wilgotna.",
           "proposal": true,
           "openPoints": [
             "P10-10"
@@ -5420,7 +5843,7 @@
       "timeLimitOpenPoints": [
         "P10-4"
       ],
-      "timeoutNext": "krok-3",
+      "timeoutNext": "krok-2m",
       "timeoutNextByVariant": {
         "A": "krok-3",
         "B": "krok-3a"
@@ -5658,7 +6081,7 @@
             "oddech"
           ],
           "delaySec": 15,
-          "required": false,
+          "required": true,
           "group": "oddech",
           "delayProposal": true
         },
@@ -5669,7 +6092,7 @@
             "avpu"
           ],
           "delaySec": 3,
-          "required": false,
+          "required": true,
           "group": "przytomnosc",
           "delayProposal": true,
           "notMonitorParam": true
@@ -5677,22 +6100,26 @@
       ],
       "finish": {
         "label": "Zakończ pomiary",
-        "next": "krok-3",
+        "next": "krok-2m",
         "nextByVariant": {
-          "A": "krok-3",
+          "A": "krok-2m",
           "B": "krok-3a"
         }
       },
-      "next": "krok-3",
+      "next": "krok-2m",
       "nextByVariant": {
         "A": "krok-3",
         "B": "krok-3a"
       },
       "scoring": {
-        "rule": "Każda grupa `required: true` bez ukończonego pomiaru = jeden błąd NIEKRYTYCZNY (propozycja, P10-18). Pytanie o ból po lekach jest wymagane (decyzja recenzenta).",
+        "rule": "Wymagane są ponowne pomiary: natężenie bólu (NRS), pulsoksymetr (SpO₂ i tętno), ciśnienie (NIBP), ocena skóry/oddechu pod kątem reakcji uczuleniowej, częstość oddechów oraz przytomność (AVPU). Pominięcie całego kroku albo `missingRequired` (brak któregoś z wymaganych ponownych pomiarów) = jeden błąd niekrytyczny, a nie błąd za każdą grupę (standard ujednolicony z `krok-3r` Karty 09 v5.7/v5.8). Żadna grupa nie jest oznaczona jako brak krytyczny: pierwsze badanie już się odbyło.",
+        "missingRequired": "błąd niekrytyczny",
+        "missingRequiredOneError": true,
+        "allMissingCritical": false,
         "proposal": true,
         "openPoints": [
-          "P10-18"
+          "P10-18",
+          "P10-4"
         ]
       },
       "paramsAfter": {
@@ -5824,6 +6251,572 @@
           "P10-26"
         ]
       }
+    },
+    "krok-2m": {
+      "id": "krok-2m",
+      "type": "decision",
+      "stepTitle": "Krok 2b · Postępowanie z nudnościami i plan miareczkowania analgezji",
+      "situation": "Po podaniu leków z torby i ponownej ocenie ból zmniejszył się wyraźnie, ale pacjent zgłasza nadal dokuczliwe nudności i obawia się nawrotu silnego bólu w drodze do szpitala. Dostęp dożylny jest drożny, parametry stabilne.",
+      "question": "Jak uzupełniasz leczenie objawowe nudności i jaki masz plan w razie nawrotu silnego bólu?",
+      "timeLimitSec": null,
+      "timeLimitMissing": true,
+      "timeLimitProposalSec": 30,
+      "timeLimitOpenPoints": [
+        "P10-4"
+      ],
+      "timeoutNext": "krok-2c",
+      "params": {
+        "spo2": {
+          "value": "98",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "16",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "88",
+          "trend": "down"
+        },
+        "rr": {
+          "value": "130/82",
+          "trend": "down"
+        },
+        "temp": {
+          "value": "36,8",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "A",
+          "trend": "none"
+        },
+        "bol": {
+          "value": "3",
+          "trend": "down"
+        }
+      },
+      "deterioration": {
+        "everySec": 20,
+        "stepParamsAfter": {
+          "tetno": {
+            "delta": 2,
+            "max": 140,
+            "trend": "up"
+          },
+          "rr": {
+            "delta": "+4/+2",
+            "max": "170/105",
+            "trend": "up"
+          },
+          "bol": {
+            "delta": 1,
+            "max": 10,
+            "trend": "up"
+          }
+        },
+        "note": "Zwlekanie: co `everySec` sekund bez decyzji parametry przesuwają się o `delta` (z ograniczeniem `min`/`max`); ból (NRS) narasta do 10/10. Po przekroczeniu progu etapu (propozycja: 3 kolejne kroki zwłoki w jednym węźle = 1 etap w dół) stosuje się drabinę pogorszenia. Poza gałęzią anafilaksji pogorszenie zatrzymuje się na etapie 1 (propozycja, P10-26). Wartości i okres = PROPOZYCJA (P10-2, P10-26).",
+        "proposal": true,
+        "openPoints": [
+          "P10-2",
+          "P10-26"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Podaję metoklopramid 10 mg i.v. w powolnym bolusie (co najmniej 3 minuty) na nudności; w razie nawrotu silnego bólu mimo leków I rzutu rozważę miareczkowanie morfiny i.v. (2–8 mg, ok. 2 mg/min) lub fentanylu i.v. (50–200 µg) pod pełnym monitorowaniem",
+          "next": "krok-2c",
+          "correct": true,
+          "critical": false,
+          "grade": "poprawna",
+          "explanation": "Metoklopramid 10 mg i.v. w powolnym wstrzyknięciu (≥3 min) skutecznie znosi nudności i wymioty (dawka pojedyncza u dorosłego to 10 mg, maks. 30 mg/dobę). Przy opornym, nawracającym bólu mimo leczenia I rzutu ratownik może miareczkować opioid (morfinę lub fentanyl i.v.) przy ciągłym monitorowaniu oddechu, SpO₂ i świadomości.",
+          "source": "Dz.U. 2025 poz. 576 zał. nr 1 pkt 31; ChPL metoklopramid (10 mg jednorazowo i.v. ≥3 min, maks. 30 mg/dobę); ChPL morfiny siarczan (2–8 mg i.v. ok. 2 mg/min); ChPL fentanyl (50–200 µg i.v. przy oddechu własnym)",
+          "explanationOrigin": "derived",
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "16",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "88",
+              "trend": "down"
+            },
+            "rr": {
+              "value": "130/82",
+              "trend": "down"
+            },
+            "temp": {
+              "value": "36,8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            },
+            "bol": {
+              "value": "3",
+              "trend": "down"
+            }
+          },
+          "stageDelta": 0
+        },
+        {
+          "id": "b",
+          "label": "Podaję metoklopramid 30 mg i.v. jednorazowo w szybkim bolusie, aby natychmiast zahamować nudności",
+          "next": "krok-2c",
+          "correct": false,
+          "critical": false,
+          "grade": "błąd niekrytyczny",
+          "explanation": "30 mg to maksymalna dawka DOBOWA metoklopramidu u dorosłego — dawka pojedyncza wynosi 10 mg i musi być podana powoli (co najmniej 3 minuty). Przedawkowanie i szybki bolus zwiększają ryzyko ostrych objawów pozapiramidowych (dystonii) i senności.",
+          "source": "ChPL metoklopramid (dorośli: 10 mg w dawce pojedynczej, do 3×/dobę, maks. 30 mg/dobę; bolus i.v. ≥3 min)",
+          "explanationOrigin": "derived",
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "16",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "88",
+              "trend": "down"
+            },
+            "rr": {
+              "value": "130/82",
+              "trend": "down"
+            },
+            "temp": {
+              "value": "36,8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            },
+            "bol": {
+              "value": "3",
+              "trend": "down"
+            }
+          },
+          "stageDelta": -1
+        },
+        {
+          "id": "c",
+          "label": "Podaję natychmiast kolejną ampułkę ketoprofenu 100 mg i.v. w szybkim bolusie już 15 minut po pierwszej dawce",
+          "next": "krok-2c",
+          "correct": false,
+          "critical": false,
+          "grade": "błąd niekrytyczny",
+          "explanation": "Ketoprofen w roztworze do wstrzykiwań podaje się głęboko domięśniowo (infuzja i.v. wg ChPL wyłącznie w warunkach szpitalnych przez 30–60 min), a maksymalna dawka dobowa to 200 mg w odstępach — szybki bolus i.v. po 15 minutach jest niezgodny z ChPL i zwiększa ryzyko działań niepożądanych.",
+          "source": "ChPL ketoprofen (100 mg 1–2×/dobę, maks. 200 mg/dobę; głębokie i.m., infuzja i.v. wg ChPL tylko w szpitalu 30–60 min)",
+          "explanationOrigin": "derived",
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "16",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "88",
+              "trend": "down"
+            },
+            "rr": {
+              "value": "130/82",
+              "trend": "down"
+            },
+            "temp": {
+              "value": "36,8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            },
+            "bol": {
+              "value": "3",
+              "trend": "down"
+            }
+          },
+          "stageDelta": -1
+        },
+        {
+          "id": "d",
+          "label": "Podaję metamizol 1000 mg i.v. na wszelki wypadek, mimo że pacjent zgłaszał w wywiadzie uczulenie",
+          "next": "krok-2c",
+          "correct": false,
+          "critical": true,
+          "grade": "błąd krytyczny",
+          "explanation": "Podanie leku, na który pacjent ma potwierdzone uczulenie w wywiadzie (metamizol), grozi ciężką reakcją anafilaktyczną i stanowi błąd krytyczny.",
+          "source": "ChPL metamizol sodowy (przeciwwskazanie: nadwrażliwość na metamizol lub inne pochodne pirazolonu)",
+          "explanationOrigin": "derived",
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "16",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "124",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "90/55",
+              "trend": "down"
+            },
+            "temp": {
+              "value": "36,8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            },
+            "bol": {
+              "value": "3",
+              "trend": "down"
+            }
+          },
+          "stageDelta": -2
+        }
+      ],
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w limicie czasu przedłuża nudności i opóźnia przygotowanie pacjenta do dalszego postępowania.",
+        "source": "standard decyzji w scenariuszach ZRM Trener",
+        "consequence": "Nudności się utrzymują.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "98",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "16",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "88",
+            "trend": "down"
+          },
+          "rr": {
+            "value": "130/82",
+            "trend": "down"
+          },
+          "temp": {
+            "value": "36,8",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "A",
+            "trend": "none"
+          },
+          "bol": {
+            "value": "3",
+            "trend": "down"
+          }
+        },
+        "stageDelta": -1
+      },
+      "proposal": true,
+      "openPoints": [
+        "P10-4"
+      ],
+      "variant": "A"
+    },
+    "krok-2c": {
+      "id": "krok-2c",
+      "type": "decision",
+      "stepTitle": "Krok 2c · Weryfikacja kryteriów alarmowych przed decyzją transportową",
+      "situation": "Pacjent czuje się lepiej: ból ustąpił do poziomu tolerowanego, nudności minęły, temperatura wynosi 36,8 °C, ciśnienie i tętno się normalizują. Zanim podejmiesz decyzję o transporcie lub ewentualnym pozostawieniu w domu, weryfikujesz listę bezwzględnych kryteriów alarmowych.",
+      "question": "Który zestaw objawów stanowiłby bezwzględne wskazanie do pilnego transportu na SOR (wykluczając pozostawienie pacjenta w domu)?",
+      "timeLimitSec": null,
+      "timeLimitMissing": true,
+      "timeLimitProposalSec": 30,
+      "timeLimitOpenPoints": [
+        "P10-4"
+      ],
+      "timeoutNext": "krok-3",
+      "params": {
+        "spo2": {
+          "value": "98",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "16",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "88",
+          "trend": "down"
+        },
+        "rr": {
+          "value": "130/82",
+          "trend": "down"
+        },
+        "temp": {
+          "value": "36,8",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "A",
+          "trend": "none"
+        },
+        "bol": {
+          "value": "3",
+          "trend": "down"
+        }
+      },
+      "deterioration": {
+        "everySec": 20,
+        "stepParamsAfter": {
+          "tetno": {
+            "delta": 2,
+            "max": 140,
+            "trend": "up"
+          },
+          "rr": {
+            "delta": "+4/+2",
+            "max": "170/105",
+            "trend": "up"
+          },
+          "bol": {
+            "delta": 1,
+            "max": 10,
+            "trend": "up"
+          }
+        },
+        "note": "Zwlekanie: co `everySec` sekund bez decyzji parametry przesuwają się o `delta` (z ograniczeniem `min`/`max`); ból (NRS) narasta do 10/10. Po przekroczeniu progu etapu (propozycja: 3 kolejne kroki zwłoki w jednym węźle = 1 etap w dół) stosuje się drabinę pogorszenia. Poza gałęzią anafilaksji pogorszenie zatrzymuje się na etapie 1 (propozycja, P10-26). Wartości i okres = PROPOZYCJA (P10-2, P10-26).",
+        "proposal": true,
+        "openPoints": [
+          "P10-2",
+          "P10-26"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "Gorączka lub dreszcze (podejrzenie urosepsy przy zastoju moczu), bezmocz lub zatrzymanie moczu, ból nieustępujący mimo leczenia, samotna nerka albo podejrzenie tętniaka aorty brzusznej",
+          "next": "krok-3",
+          "correct": true,
+          "critical": false,
+          "grade": "poprawna",
+          "explanation": "Kolka nerkowa powikłana zakażeniem (gorączka, dreszcze → urosepsa), bezmoczem, samotną nerką, opornym bólem lub podejrzeniem przyczyny naczyniowej (tętniak aorty brzusznej) jest stanem bezpośredniego zagrożenia życia i wymaga pilnego transportu do szpitala.",
+          "source": "wytyczne urologiczne i medycyny ratunkowej (czerwone flagi w kolce nerkowej i ostrym bólu boku/brzucha)",
+          "explanationOrigin": "derived",
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "16",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "88",
+              "trend": "down"
+            },
+            "rr": {
+              "value": "130/82",
+              "trend": "down"
+            },
+            "temp": {
+              "value": "36,8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            },
+            "bol": {
+              "value": "3",
+              "trend": "down"
+            }
+          },
+          "stageDelta": 0
+        },
+        {
+          "id": "b",
+          "label": "Wyłącznie sam fakt wystąpienia krwinkomoczu bez żadnych innych objawów alarmowych",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "grade": "błąd niekrytyczny",
+          "explanation": "Krwinkomocz jest typowym, częstym objawem niepowikłanej kamicy moczowej i sam w sobie nie przesądza o bezpośrednim zagrożeniu życia — decydują objawy zakażenia, zastoju (bezmocz), niestabilność lub brak reakcji na analgezję.",
+          "source": "wytyczne urologiczne (objawy niepowikłanej vs powikłanej kolki nerkowej)",
+          "explanationOrigin": "derived",
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "16",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "88",
+              "trend": "down"
+            },
+            "rr": {
+              "value": "130/82",
+              "trend": "down"
+            },
+            "temp": {
+              "value": "36,8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            },
+            "bol": {
+              "value": "3",
+              "trend": "down"
+            }
+          },
+          "stageDelta": -1
+        },
+        {
+          "id": "c",
+          "label": "Sam fakt, że to pierwszy napad kolki, niezależnie od całkowitego ustąpienia bólu i braku objawów alarmowych",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "grade": "błąd niekrytyczny",
+          "explanation": "Pierwszy napad wymaga diagnostyki obrazowej (USG) i warto proponować transport do szpitala, ale kluczowymi bezwzględnymi czerwonymi flagami zagrożenia życia są urosepsa (gorączka/dreszcze), bezmocz, samotna nerka, oporny ból i tętniak aorty.",
+          "source": "wytyczne urologiczne i medycyny ratunkowej",
+          "explanationOrigin": "derived",
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "16",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "88",
+              "trend": "down"
+            },
+            "rr": {
+              "value": "130/82",
+              "trend": "down"
+            },
+            "temp": {
+              "value": "36,8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            },
+            "bol": {
+              "value": "3",
+              "trend": "down"
+            }
+          },
+          "stageDelta": -1
+        },
+        {
+          "id": "d",
+          "label": "Żaden — kolkę nerkową można zawsze pozostawić w domu po lekach rozkurczowych, nawet przy gorączce 39 °C i hipotonii",
+          "next": "krok-3",
+          "correct": false,
+          "critical": true,
+          "grade": "błąd krytyczny",
+          "explanation": "Gorączka i hipotonia u pacjenta z podejrzeniem zastoju moczu to obraz urosepsy / wstrząsu septycznego — pozostawienie takiego pacjenta w domu zagraża życiu i jest błędem krytycznym.",
+          "source": "wytyczne postępowania w sepsie i urosepsie zaporowej",
+          "explanationOrigin": "derived",
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "16",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "88",
+              "trend": "down"
+            },
+            "rr": {
+              "value": "130/82",
+              "trend": "down"
+            },
+            "temp": {
+              "value": "36,8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "A",
+              "trend": "none"
+            },
+            "bol": {
+              "value": "3",
+              "trend": "down"
+            }
+          },
+          "stageDelta": -2
+        }
+      ],
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak weryfikacji kryteriów alarmowych w limicie czasu opóźnia podjęcie bezpiecznej decyzji transportowej.",
+        "source": "standard decyzji w scenariuszach ZRM Trener",
+        "consequence": "Zwłoka w podjęciu decyzji transportowej.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "98",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "16",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "88",
+            "trend": "down"
+          },
+          "rr": {
+            "value": "130/82",
+            "trend": "down"
+          },
+          "temp": {
+            "value": "36,8",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "A",
+            "trend": "none"
+          },
+          "bol": {
+            "value": "3",
+            "trend": "down"
+          }
+        },
+        "stageDelta": -1
+      },
+      "proposal": true,
+      "openPoints": [
+        "P10-4"
+      ],
+      "variant": "A"
     },
     "krok-3": {
       "id": "krok-3",
@@ -6028,11 +7021,11 @@
         },
         {
           "id": "d",
-          "label": "Zostawiam pacjenta w domu i zalecam, by przy nawrocie bólu wziął metamizol (np. Pyralginę) z domowej apteczki",
+          "label": "Zostawiam pacjenta w domu i zalecam, by przy nawrocie bólu wziął metamizol z domowej apteczki",
           "next": "koniec",
           "correct": false,
           "critical": true,
-          "explanation": "Pacjent jest uczulony na metamizol (Pyralgina to metamizol). Zalecenie leku, na który pacjent jest uczulony, ocenione tak samo jak podanie go w karetce: błąd krytyczny (propozycja).",
+          "explanation": "Pacjent jest uczulony na metamizol. Zalecenie leku, na który pacjent jest uczulony, ocenione tak samo jak podanie go w karetce: błąd krytyczny (propozycja).",
           "source": "decyzja recenzenta (Paweł Janowicz, 2026-12-06) (uczulenie na metamizol; ocena spójna z podaniem w karetce – propozycja); ChPL i ulotka: metamizol, tabletki 500 mg (np. Pyralgina, pozwolenie 03290), pkt 4.2–4.3; kategoria dostępności OTC wg Rejestru (wszystkie opakowania); Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06: pkt 4.3",
           "grade": "błąd krytyczny",
           "explanationOrigin": "derived",
@@ -7882,7 +8875,7 @@
         },
         {
           "id": "h-uczulenie",
-          "label": "UCZULENIE NA METAMIZOL (np. Pyralginę)",
+          "label": "UCZULENIE NA METAMIZOL",
           "required": true,
           "distractor": false,
           "missingGrade": "błąd niekrytyczny",
@@ -8115,7 +9108,7 @@
             "options": [
               {
                 "id": "m1",
-                "label": "Drotaweryna (np. No-Spa) w tabletkach 40 mg, bez recepty – wg ulotki dorośli 120–240 mg na dobę w 2–3 dawkach",
+                "label": "Drotaweryna w tabletkach 40 mg, bez recepty – wg ulotki dorośli 120–240 mg na dobę w 2–3 dawkach",
                 "correct": true,
                 "critical": false,
                 "explanation": "Lek bez recepty; dawkowanie z ulotki. Ulotka zaleca kontakt z lekarzem, jeśli objawy nie ustępują. Ocena „poprawna” – decyzja recenzenta.",
@@ -8156,10 +9149,10 @@
               },
               {
                 "id": "m4",
-                "label": "Metamizol (np. Pyralgina) w tabletkach 500 mg, bez recepty",
+                "label": "Metamizol w tabletkach 500 mg, bez recepty",
                 "correct": false,
                 "critical": true,
-                "explanation": "Pyralgina to metamizol, a pacjent jest na niego uczulony (ChPL: przeciwwskazanie przy nadwrażliwości na pochodne pirazolonu). Ocena spójna z podaniem metamizolu w karetce: błąd krytyczny (propozycja). Status bez recepty: potwierdzony w Rejestrze Produktów Leczniczych (kategoria OTC dla wszystkich sprawdzonych opakowań).",
+                "explanation": "Pacjent jest uczulony na metamizol (ChPL: przeciwwskazanie przy nadwrażliwości na pochodne pirazolonu). Ocena spójna z podaniem metamizolu w karetce: błąd krytyczny (propozycja). Status bez recepty: potwierdzony w Rejestrze Produktów Leczniczych (kategoria OTC dla wszystkich sprawdzonych opakowań).",
                 "source": "stwierdzenie recenzenta (Paweł Janowicz, 2026-12-06, 02:25); ChPL i ulotka: metamizol, tabletki 500 mg (np. Pyralgina, pozwolenie 03290), pkt 4.2–4.3; kategoria dostępności OTC wg Rejestru (wszystkie opakowania); Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl), dokument pobrany 2026-12-06",
                 "grade": "błąd krytyczny",
                 "explanationOrigin": "derived",
@@ -8187,7 +9180,7 @@
         },
         {
           "id": "z-uczulenie",
-          "label": "Przypomnienie: nie przyjmować metamizolu (np. Pyralginy) – uczulenie (niepunktowane, jeśli pominięte)",
+          "label": "Przypomnienie: nie przyjmować metamizolu – uczulenie (niepunktowane, jeśli pominięte)",
           "required": false,
           "distractor": false,
           "correct": false,
@@ -10254,6 +11247,68 @@
       "ujednolicenie progu bólu wystarczającego do transportu na „ok. 6/10 lub mniej” w debrief.summary i w polach source (fentanyl, morfina, krok 2r) – Paweł Janowicz (karta pytań w czacie Doktora House, 2026-12-16 14:55)",
       "poprawka redakcyjna tekstów widocznych dla ucznia (jak karta 09 v5.5)",
       "P10-18 zamknięty w openPointsDetail"
+    ]
+  },
+  "engineRules": {
+    "proposal": true,
+    "openPoints": [
+      "P10-2",
+      "P10-4",
+      "P10-5",
+      "P10-18",
+      "P10-26"
+    ],
+    "ekgDurationSec": 10,
+    "deteriorationLadder": {
+      "oneShiftPerStep": true,
+      "shiftByWorstErrorInStep": true,
+      "delayCountedAtStepClose": true,
+      "nzkMidStepOnlyOnCritical": true,
+      "nzkMidStepInEveryStep": true,
+      "weightsUnchanged": {
+        "bladKrytyczny": -2,
+        "bladNiekrytyczny": -1,
+        "timeout": -1
+      },
+      "note": "Zasady drabiny pogorszenia ujednolicone z Kartą 09 (POChP v5.7/v5.8). Poza gałęzią anafilaksji pogorszenie zatrzymuje się na etapie 1; w gałęzi anafilaksji błąd krytyczny może doprowadzić do NZK (etap 3) w trakcie kroku.",
+      "openPoints": [
+        "P10-26"
+      ]
+    },
+    "stepOmission": {
+      "oneErrorPerOmittedStep": true,
+      "severity": "najsurowszy brak w tym kroku",
+      "appliesTo": "pominięcie całego kroku oraz missingRequired w krok-2r",
+      "partialMissingInKrok1And1b": true,
+      "partialMissingInKrok1And1bRule": "jeden błąd na każdą brakującą grupę wymaganą",
+      "openPoints": [
+        "P10-5",
+        "P10-18"
+      ]
+    },
+    "paramsAfterMerge": {
+      "mode": "closestToFavorable",
+      "tieBreak": "laterDrug",
+      "noSelectionUses": "nodes.krok-2.noSelection",
+      "painRuleApplies": true,
+      "openPoints": [
+        "P10-2"
+      ]
+    }
+  },
+  "changeHistoryV23": {
+    "date": "2026-12-19",
+    "baseVersion": "v2.2 (JSON 0.2.2)",
+    "source": "3 stałe zasady Recenzenta 1 (Pawła Janowicza, 2026-12-19): (1) zasady zbierania pomiarów jak w K09 v5.7, (2) długość i głębia >= K09, (3) czas pomiaru EKG = 10 s",
+    "changes": [
+      "paramSchema: dodano pełny model favorable (toward, component/parse dla rr) identyczny ze schematem K09 v5.7/v5.8",
+      "assessmentSchema: ujednolicono note dla avpu z K09 oraz dodano favorable dla bol (NRS 0-3)",
+      "engineRules: dodano pełny blok engineRules zgodny 1:1 z K09 v5.7/v5.8 (deteriorationLadder, stepOmission, paramsAfterMerge, ekgDurationSec: 10)",
+      "krok-1: a-ekg.delaySec 60 -> 10 (delayProposal: false); scoring ujednolicony 1:1 z K09 (stepOmission, partialMissing, zasada przepadania pomiaru w toku)",
+      "krok-2r: scoring ujednolicony 1:1 z krok-3r K09 (missingRequired: 'błąd niekrytyczny', missingRequiredOneError: true, allMissingCritical: false); wszystkie 6 ponownych pomiarów wymagane (w tym r-oddech i r-avpu)",
+      "krok-w: rozbudowano wywiad z 14 do 18 pytań (11 wymaganych + 7 opcjonalnych/dystraktorów >= K09: 16 pytań / 9 wymaganych) — dodano w-wiek, w-goraczka-wymioty, w-czerwone-flagi, w-dystr-wakacje",
+      "Nowe kroki decyzyjne (ścieżka główna 9 -> 12 kroków > 11 w K09; 6 kroków decision w ścieżce głównej): krok-1c (różnicowanie czerwonych flag, dostęp i.v., płynoterapia), krok-2m (nudności: metoklopramid 10 mg i.v. >=3 min i plan miareczkowania morfiny/fentanylu wg leki-wiedza-v4.json), krok-2c (weryfikacja czerwonych flag przed decyzją transportową)",
+      "Prawnik/C5d: usunięto nazwę handlową z pól UI w krok-3 (opcja d) i krok-z (z-uczulenie) — pozostało wyłącznie INN (metamizol)"
     ]
   }
 }

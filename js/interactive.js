@@ -40,7 +40,9 @@ export function deltaFor(severity, transitions) {
 /** Następny węzeł zależny od wariantu przebiegu (nextByVariant w węźle albo w finish). */
 export function nextOf(node, variant, timedOut = false) {
   if (timedOut) return node.timeoutNextByVariant?.[variant] ?? node.timeoutNext;
-  return node.nextByVariant?.[variant] ?? node.finish?.nextByVariant?.[variant] ?? node.finish?.next ?? node.confirm?.next ?? node.next;
+  // finish.nextByVariant (trasa przycisku "Zakończ") ma pierwszeństwo przed nextByVariant węzła: karta 10 v2.3, krok-2r ma
+  // nextByVariant.A = krok-3, a finish.nextByVariant.A / finish.next / next = krok-2m (nowe kroki krok-2m, krok-2c). Dla zgodnych pól bez zmian.
+  return node.finish?.nextByVariant?.[variant] ?? node.nextByVariant?.[variant] ?? node.finish?.next ?? node.confirm?.next ?? node.next;
 }
 
 /** Wszystkie krawędzie węzła (bez drabiny pogorszenia). */
