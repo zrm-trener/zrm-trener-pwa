@@ -114,7 +114,7 @@ export async function naukaScreen() {
             h("div", { class: `bar ${p.category}`, style: { marginTop: "6px" } }, h("i", { style: { width: `${(d / p.lessons.length) * 100}%` } }))));
       })),
     n.later.map((l) => h("div", { class: "card outlined row", "aria-disabled": "true" }, icon("ear"), h("div", { class: "grow" }, h("b", {}, l.title), h("p", { class: "small muted" }, l.subtitle)), h("span", { class: "tag tag-later" }, "PÓŹNIEJ"))),
-    mockFooter("Lekcje"),
+    [n.highlight, ...n.paths].every((p) => p.lessons.some(hasRichLesson)) ? t15Footer() : mockFooter("Lekcje"),
   ]);
 }
 
@@ -133,14 +133,14 @@ export async function pathScreen(pathId) {
       h("div", { class: "row" }, icon(CAT_ICON[p.category] || "book"), h("b", { class: "h2 grow" }, p.title)),
       h("p", { class: "small" }, `${p.lessons.length} ${plural(p.lessons.length, "lekcja", "lekcje", "lekcji")}${p.lessons.some(hasRichLesson) ? "" : " · makieta"}`),
       h("div", { class: "row" }, h("div", { class: `bar ${p.category} grow` }, h("i", { style: { width: `${(done / p.lessons.length) * 100}%` } })), h("b", { class: "tnum" }, `${done} z ${p.lessons.length}`)),
-      p.lessons.some(hasRichLesson) && (p.status || p.sourcesLabel || p.educationalNote) ? h("div", { style: { marginTop: "8px" } }, reviewLabels({}, p)) : null),
+      p.lessons.some(hasRichLesson) ? h("div", { style: { marginTop: "8px" } }, reviewLabels({}, p)) : null),
     h("div", { class: "list" },
       p.lessons.map((l) => {
         const st = stateOf(l);
         return listItem({ href: st === "locked" ? null : `#/lekcja/${p.id}/${l.id}`, onclick: st === "locked" ? () => go("#/zakup") : null, lead: mark(st), title: l.title, sub: st === "locked" ? "pełna wersja" : `${l.minutes} min${st === "current" ? " · następna" : st === "done" ? " · zrobiona" : ""}`, trailing: null });
       })),
     cur ? h("button", { class: "btn btn-filled btn-big btn-block", onclick: () => go(`#/lekcja/${p.id}/${cur.id}`) }, `Kontynuuj: ${cur.title.split(" ·")[0]}`) : null,
-    mockFooter("Treści lekcji"),
+    p.lessons.some(hasRichLesson) ? t15Footer() : mockFooter("Treści lekcji"),
   ], { backTo: "#/nauka" });
 }
 function mockLabelShort() { return "makieta"; }
@@ -150,6 +150,7 @@ function mockLabelShort() { return "makieta"; }
  *  (schemat: docs/nauka-lekcje-schemat.md). Lekcje bez tych pól (makiety pozostałych ścieżek) działają jak dotąd. */
 const ERC_LEGAL = "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału";
 const REVIEW_LABEL = "Treść do weryfikacji";
+const EDU_NOTE = "Materiał edukacyjny, nie do użytku przy pacjencie.";
 const arr = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const str = (v) => (typeof v === "string" ? v : typeof v === "number" ? String(v) : "");
 
@@ -227,11 +228,11 @@ const hasRichLesson = (l) => Boolean(l && (lessonSections(l).length || keyChange
 function reviewLabels(l, p) {
   const status = str(l.status ?? p.status) || REVIEW_LABEL;
   const legal = str(p.sourcesLabel) || ERC_LEGAL;
-  const note = str(p.educationalNote);
+  const note = str(l.educationalNote ?? p.educationalNote) || EDU_NOTE;
   return h("div", { class: "lesson-labels", "data-testid": "lesson-labels" },
     h("p", { class: "lesson-review", role: "note", "data-testid": "lesson-review" }, icon("warn"), h("span", {}, h("b", {}, status))),
     h("p", { class: "lesson-legal", role: "note", "data-testid": "lesson-legal" }, legal),
-    note ? h("p", { class: "lesson-legal", "data-testid": "lesson-edu-note" }, note) : null);
+    h("p", { class: "lesson-legal", "data-testid": "lesson-edu-note" }, note));
 }
 
 function richLessonScreen(n, p, l) {
