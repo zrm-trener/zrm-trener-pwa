@@ -648,3 +648,12 @@
   gap: 6px;
   font-size: var(--fs-small);
 }
+
+/* v0.8.5-47: mniejsze kółka nieaktywnych pinów Serca (pole dotyku nadal 48×48) */
+.osl-pin[data-view="serce"]:not(.is-active):not(.is-correct) .osl-pin-dot {
+  width: 19px;
+  height: 19px;
+  font-size: 10px;
+  border-width: 1.5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}

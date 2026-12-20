@@ -575,6 +575,56 @@ export async function osluchiwanieHomeScreen() {
 }
 
 /* ==================== EKRAN 2 i 3: LEKCJA (PŁUCA PRZÓD/TYŁ, SERCE A–M) ==================== */
+/**
+ * Deterministyczne mapowanie klip → widok + pin, na podstawie etykiety klipu (label) z nauka-osluchiwanie-v1.json.
+ * Klucz: "<lekcja>|<label>". Gdy etykieta nie wskazuje miejsca (np. „Pacjent A”), użyto punktu z auscultationPoints pytania.
+ */
+const CLIP_PINS = {
+  "l1|Podstawa płuca prawego, tył": ["tyl", "4P"],
+  "l1|Punkt A — pole górne prawe, tył": ["tyl", "2P"],
+  "l1|Punkt B — podstawa płuca prawego, tył": ["tyl", "4P"],
+  "l2|Pole górne lewe, tył": ["tyl", "2L"],
+  "l2|Pacjent A — świsty wydechowe": ["tyl", "4L"],
+  "l2|Pacjent B — świsty wdechowo-wydechowe": ["tyl", "4L"],
+  "l2|Zjawisko: „cicha klatka piersiowa” (próbka w przygotowaniu)": ["przod", "1P"],
+  "l3|Zjawisko: furczenia (próbka w przygotowaniu)": ["przod", "2P"],
+  "l3|Zjawisko A — stridor wdechowy nad krtanią (próbka w przygotowaniu)": ["przod", "K"],
+  "l3|Nagranie B — świsty wydechowe nad płucami": ["tyl", "2L"],
+  "l3|Zjawisko: stridor wdechowy (próbka w przygotowaniu)": ["przod", "K"],
+  "l3|Zjawisko: głośny stridor wdechowy w obrzęku krtani (próbka w przygotowaniu)": ["przod", "K"],
+  "l3|Zjawisko: stridor wdechowy spoczynkowy u dziecka (próbka w przygotowaniu)": ["przod", "K"],
+  "l4|Podstawa płuca prawego, tył": ["tyl", "4P"],
+  "l4|Punkt A — pole górne prawe, tył": ["tyl", "2P"],
+  "l4|Punkt A — pole środkowe prawe, tył": ["tyl", "3P"],
+  "l4|Punkt B — podstawa lewa, tył": ["tyl", "4L"],
+  "l4|Podstawa płuca, tył — obraz mieszany": ["tyl", "4P"],
+  "l5|Strona lewa — prawidłowy szmer pęcherzykowy": ["przod", "1L"],
+  "l5|Strona prawa — zniesienie szmeru (próbka w przygotowaniu)": ["przod", "1P"],
+  "l5|Zjawisko: zniesienie szmeru po stronie prawej przed odbarczeniem (próbka w przygotowaniu)": ["przod", "3P"],
+  "l5|Zjawisko: ściszenie szmeru u podstawy z wypukiem stłumionym (próbka w przygotowaniu)": ["tyl", "4L"],
+  "l5|Zjawisko: tarcie opłucnowe (próbka w przygotowaniu)": ["przod", "3P"],
+  "l5|Zjawisko: różnicowanie tarcia opłucnowego i osierdziowego (próbka w przygotowaniu)": ["przod", "2L"],
+  "l6|Wzorzec prawidłowego szmeru wentylacji nad polem płucnym": ["przod", "1P"],
+  "l6|Pacha lewa — ściszenie/brak szmeru (próbka w przygotowaniu)": ["przod", "3L"],
+  "l6|Wzorzec symetrycznego szmeru płucnego (uzupełnienie EtCO2)": ["przod", "1L"],
+  "l6|Ponowne osłuchanie po nebulizacji — wyraźne świsty wydechowe": ["tyl", "2P"],
+  "l7|Prawidłowe tony serca (~70/min)": ["serce", "M"],
+  "l7|Zjawisko B — niemiarowość zupełna (próbka w przygotowaniu)": ["serce", "M"],
+  "l8|Zjawisko: szorstki szmer skurczowy w stenozie aortalnej (próbka w przygotowaniu)": ["serce", "A"],
+  "l8|Płuca — zachowany, symetryczny szmer pęcherzykowy": ["przod", "1P"],
+  "l8|Serce — ściszone, głuche tony (próbka w przygotowaniu)": ["serce", "T"],
+  "l8|Wzorzec prawidłowych tonów S1–S2 do porównania": ["serce", "M"],
+  "l8|Zjawisko: rytm cwałowy S3 (próbka w przygotowaniu)": ["serce", "M"],
+  "l8|Zjawisko: tarcie osierdziowe (próbka w przygotowaniu)": ["serce", "E"],
+};
+
+export function clipTarget(lessonId, clip, isHeart) {
+  const t = CLIP_PINS[lessonId + "|" + (clip?.label || "")];
+  if (t) return { view: t[0], pin: t[1] };
+  const r = resolvePointsFromJson(clip?._points || [], isHeart);
+  return { view: r.view, pin: r.labels[0] };
+}
+
 export async function osluchiwanieLessonScreen(lessonId) {
   stopActiveAudio();
   runtime.inSession = false;
@@ -586,49 +636,54 @@ export async function osluchiwanieLessonScreen(lessonId) {
   const lessonIdx = lessons.indexOf(lesson) + 1;
   const isHeart = lessonSection(lesson) === "serce";
   const clips = collectLessonClips(lesson);
-  const defaultResolved = resolvePointsFromJson(clips[0]?._points || lesson.quizzes?.[0]?.auscultationPoints || [], isHeart);
+  const targets = clips.map((c) => clipTarget(lesson.id, c, isHeart));
 
-  let currentView = defaultResolved.view;
-  let activePin = defaultResolved.labels[0];
   let selectedClipIdx = 0;
+  let currentView = targets[0]?.view || (isHeart ? "serce" : "przod");
+  let activePin = targets[0]?.pin || OSL_POINTS[currentView][0].label;
 
   const mapMount = h("div", {});
   const playerMount = h("div", {});
+
+  const findClipFor = (view, pin) => targets.findIndex((t) => t.view === view && t.pin === pin);
+
+  function selectClip(idx) {
+    selectedClipIdx = idx;
+    currentView = targets[idx].view;
+    activePin = targets[idx].pin;
+    renderMap();
+    renderPlayer();
+  }
+
+  function selectPin(view, pin) {
+    const idx = findClipFor(view, pin);
+    if (idx >= 0 && idx !== selectedClipIdx) { selectClip(idx); return; }
+    currentView = view;
+    activePin = pin;
+    renderMap();
+  }
 
   function renderMap() {
     mapMount.innerHTML = "";
     const pts = OSL_POINTS[currentView] || OSL_POINTS.przod;
     if (!pts.some((p) => p.label === activePin)) activePin = pts[0].label;
-
     const seg = h("div", { class: "osl-segmented", role: "group", "aria-label": "Widok klatki piersiowej" },
       ["przod", "tyl", "serce"].map((v) => {
         const lbl = v === "przod" ? "Przód" : v === "tyl" ? "Tył" : "Serce (A–M)";
         return h("button", {
-          type: "button",
-          class: "osl-seg-btn",
+          type: "button", class: "osl-seg-btn",
           "aria-pressed": currentView === v ? "true" : "false",
-          "data-testid": `osl-view-${v}`,
+          "data-testid": "osl-view-" + v,
           onclick: () => {
-            currentView = v;
-            activePin = OSL_POINTS[v][0].label;
-            renderMap();
+            const idx = targets.findIndex((t) => t.view === v);
+            if (idx >= 0) selectClip(idx);
+            else { currentView = v; activePin = OSL_POINTS[v][0].label; renderMap(); }
           },
-        }, currentView === v ? `✓ ${lbl}` : lbl);
+        }, currentView === v ? "✓ " + lbl : lbl);
       }));
-
-    mapMount.append(
-      h("div", { class: "stack", style: { gap: "10px" } },
-        seg,
-        buildSkinMap({
-          view: currentView,
-          activeLabels: [activePin],
-          interactive: true,
-          onSelectPin: (p) => {
-            activePin = p.label;
-            renderMap();
-          },
-        }))
-    );
+    const map = buildSkinMap({ view: currentView, activeLabels: [activePin], interactive: true, onSelectPin: (p) => selectPin(currentView, p.label) });
+    map.querySelector("[data-testid=osl-map-stage]")?.setAttribute("data-active-pin", activePin);
+    mapMount.append(h("div", { class: "stack", style: { gap: "10px" } }, seg, map));
   }
 
   function renderPlayer() {
@@ -637,48 +692,26 @@ export async function osluchiwanieLessonScreen(lessonId) {
     if (!clips.length) return;
     const clip = clips[selectedClipIdx] || clips[0];
     const normalRef = isHeart ? "audio/serce-norma-01.m4a" : "audio/pluca-norma-01.m4a";
-
     const clipTabs = clips.length > 1
       ? h("div", { class: "osl-clip-tabs", role: "group", "aria-label": "Wybór nagrania w lekcji" },
           clips.map((c, idx) => h("button", {
-            type: "button",
-            class: "osl-clip-tab",
+            type: "button", class: "osl-clip-tab",
             "aria-pressed": idx === selectedClipIdx ? "true" : "false",
-            "data-testid": `osl-clip-tab-${idx}`,
-            onclick: () => {
-              selectedClipIdx = idx;
-              const r = resolvePointsFromJson(c._points, isHeart);
-              currentView = r.view;
-              activePin = r.labels[0];
-              renderMap();
-              renderPlayer();
-            },
-          }, c.label || `Nagranie ${idx + 1}`)))
+            "data-testid": "osl-clip-tab-" + idx,
+            onclick: () => selectClip(idx),
+          }, c.label || "Nagranie " + (idx + 1))))
       : null;
-
     const mirrorHandler = () => {
-      const pts = OSL_POINTS[currentView] || [];
-      const cur = pts.find((p) => p.label === activePin);
-      if (cur && cur.mirror) {
-        activePin = cur.mirror;
-        renderMap();
-      } else {
-        snackbar("Ten punkt leży w linii środkowej lub należy do ognisk serca (A–M).");
-      }
+      const cur = (OSL_POINTS[currentView] || []).find((p) => p.label === activePin);
+      if (cur && cur.mirror) selectPin(currentView, cur.mirror);
+      else snackbar("Ten punkt leży w linii środkowej lub należy do ognisk serca (A–M).");
     };
-
-    playerMount.append(
-      h("div", { class: "stack", style: { gap: "10px" } },
-        clipTabs,
-        buildAudioPlayer(clip, {
-          hideDescByDefault: false,
-          isHeart,
-          showCompare: Boolean(clip.file && clip.file !== normalRef),
-          compareNormalFile: normalRef,
-          onMirror: mirrorHandler,
-          showLicenseLink: true,
-        }))
-    );
+    const player = clip.file
+      ? buildAudioPlayer(clip, { hideDescByDefault: false, isHeart, showCompare: clip.file !== normalRef, compareNormalFile: normalRef, onMirror: mirrorHandler, showLicenseLink: true })
+      : buildAudioPlayer(clip, {});
+    player.setAttribute("data-active-clip", String(selectedClipIdx));
+    player.setAttribute("data-clip-label", clip.label || "");
+    playerMount.append(h("div", { class: "stack", style: { gap: "10px" } }, clipTabs, player));
   }
 
   renderMap();
@@ -686,37 +719,19 @@ export async function osluchiwanieLessonScreen(lessonId) {
 
   const theoryBlock = (lesson.sections && lesson.sections.length)
     ? h("details", { class: "osl-theory-details", "data-testid": "osl-theory-details" },
-        h("summary", {}, `Materiał teoretyczny lekcji (${lesson.sections.length} ${plural(lesson.sections.length, "sekcja", "sekcje", "sekcji")})`),
+        h("summary", {}, "Materiał teoretyczny lekcji (" + lesson.sections.length + " " + plural(lesson.sections.length, "sekcja", "sekcje", "sekcji") + ")"),
         h("div", { class: "osl-theory-body" },
           lesson.summary ? h("p", { style: { fontWeight: 600 } }, lesson.summary) : null,
-          lesson.sections.map((sec) => h("section", {},
-            h("h3", {}, sec.heading),
-            (sec.paragraphs || []).map((par) => h("p", { style: { marginTop: "4px" } }, par))))))
+          lesson.sections.map((sec) => h("section", {}, h("h3", {}, sec.heading), (sec.paragraphs || []).map((par) => h("p", { style: { marginTop: "4px" } }, par))))))
     : null;
 
   const qCount = (lesson.quizzes || []).length;
-  const shortTitle = cleanLessonTitle(lesson.title);
-
-  return subScreen(
-    "nauka-osluchiwanie-lekcja",
-    shortTitle,
-    [
-      bannerEl(),
-      mapMount,
-      playerMount,
-      theoryBlock,
-      h("a", {
-        class: "osl-cta",
-        href: `#/nauka/osluchiwanie/pytania/${lesson.id}`,
-        "data-testid": "osl-start-quiz",
-      }, `Przejdź do pytań (${qCount}) →`),
+  return subScreen("nauka-osluchiwanie-lekcja", cleanLessonTitle(lesson.title), [
+      bannerEl(), mapMount, playerMount, theoryBlock,
+      h("a", { class: "osl-cta", href: "#/nauka/osluchiwanie/pytania/" + lesson.id, "data-testid": "osl-start-quiz" }, "Przejdź do pytań (" + qCount + ") →"),
       disclaimerEl(),
     ],
-    {
-      backTo: "#/nauka/osluchiwanie",
-      actions: [h("span", { class: "osl-lesson-pill", "data-testid": "osl-lesson-pill" }, `Lekcja ${lessonIdx}/${lessons.length}`)],
-    }
-  );
+    { backTo: "#/nauka/osluchiwanie", actions: [h("span", { class: "osl-lesson-pill", "data-testid": "osl-lesson-pill" }, "Lekcja " + lessonIdx + "/" + lessons.length)] });
 }
 
 /* ==================== EKRAN 4: PYTANIA (4 TYPY) + PODSUMOWANIE LEKCJI ==================== */
@@ -914,7 +929,7 @@ export async function osluchiwanieQuizScreen(lessonId) {
         h("p", { style: { fontSize: "var(--fs-display)", fontWeight: 800 }, class: "tnum", "data-testid": "osl-summary-score" }, `${score} / ${total}`),
         h("p", { class: "small" }, `Wynik: ${pct}% · Postęp zapisano na urządzeniu.`)),
       nextLesson
-        ? h("a", { class: "osl-cta", href: `#/nauka/osluchiwanie/lekcja/${nextLesson.id}`, "data-testid": "osl-next-lesson" }, `Następna lekcja: ${lessonIdx + 2}. ${cleanLessonTitle(nextLesson.title).slice(0, 32)}… →`)
+        ? h("a", { class: "osl-cta", href: `#/nauka/osluchiwanie/lekcja/${nextLesson.id}`, "data-testid": "osl-next-lesson" }, `Następna lekcja (${lessonIdx + 2}/${lessons.length}) →`)
         : null,
       h("button", {
         type: "button",
