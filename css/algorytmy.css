@@ -479,3 +479,679 @@
     animation: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Wiedza → Algorytmy v3: Drzewko decyzyjne krok po kroku + opcjonalna Mapa
+   Paleta Karetka, Material 3, WCAG 2.2 AA (tryb jasny i ciemny)
+   ========================================================================== */
+
+.alg-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.alg-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.alg-top-reset {
+  padding: 0;
+  font-size: 1.15rem;
+}
+.alg-top-map {
+  padding: 0 14px;
+}
+.alg-top-btn:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+
+.alg-tree-host {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Pasek postępu i statusu cyklu */
+.alg-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.alg-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.alg-cycle-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--spokojnie-container);
+  color: var(--spokojnie-on-container);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.alg-status-hint {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+.alg-chosen-tag {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  text-align: right;
+}
+.alg-chosen-tag b {
+  color: var(--secondary);
+  font-weight: 800;
+}
+.alg-inline-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 4px 8px;
+  margin: -10px -8px;
+  border: none;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+}
+.alg-inline-back:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; border-radius: 8px; }
+
+.alg-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-container-highest);
+  overflow: hidden;
+}
+.alg-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--secondary);
+  transition: width 180ms ease;
+}
+:root[data-mode="dark"] .alg-progress-fill {
+  background: #f6e600;
+}
+
+/* Stepper ABCDE / <C>ABCDE */
+.alg-abcde-stepper {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+}
+.alg-stepper-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 4px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+}
+.alg-stepper-pill.is-done {
+  background: var(--poprawna-container);
+  color: var(--poprawna-on-container);
+  border-color: var(--poprawna-main);
+}
+:root[data-mode="dark"] .alg-stepper-pill.is-done {
+  background: #1b472f;
+  color: #bdeecc;
+  border-color: #77daa1;
+}
+.alg-stepper-pill.is-active {
+  background: #d8e2ff;
+  color: #021a40;
+  border-color: #005ac1;
+}
+:root[data-mode="dark"] .alg-stepper-pill.is-active {
+  background: #f6e600;
+  color: #1f1c00;
+  border-color: #f6e600;
+}
+
+/* Toast nowego cyklu */
+.alg-cycle-toast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: var(--bls-container);
+  color: var(--bls-on-container);
+  border: 1px solid var(--bls-main);
+  font-size: 0.875rem;
+  font-weight: 900;
+}
+:root[data-mode="dark"] .alg-cycle-toast {
+  background: #0c4b54;
+  color: #b3ecf5;
+  border-color: #4aebfe;
+}
+
+/* Karta podsumowania cyklu (na węźle loop) */
+.alg-cycle-summary {
+  padding: 12px 14px;
+  border-radius: var(--r-l, 16px);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.alg-cycle-summary-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--poprawna-main);
+}
+.alg-cycle-summary-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--on-surface-variant);
+}
+
+/* Karta bieżącego kroku */
+.alg-step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--r-l, 18px);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+:root[data-mode="dark"] .alg-step-card {
+  background: #1e2127;
+  color: #e4e5e9;
+  border-color: #363b45;
+}
+.alg-step-type-escalation {
+  border-left: 5px solid var(--krytycznie-main);
+}
+.alg-step-type-end {
+  border-left: 5px solid var(--poprawna-main);
+}
+.alg-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.alg-step-kicker {
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--secondary);
+}
+.alg-step-badge {
+  flex: none;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--secondary);
+}
+.alg-step-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.28;
+  color: inherit;
+}
+.alg-step-body {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.48;
+  color: var(--on-surface-variant);
+}
+
+/* Chipy pomocnicze w kroku decyzyjnym (np. ABCDE) */
+.alg-cue-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.alg-cue-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  border: 1px solid var(--outline-variant);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Kolorowa karta WYNIK DECYZJI (Ekran 2) */
+.alg-result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 16px;
+  border-radius: var(--r-l, 18px);
+  border: 1px solid transparent;
+  border-left-width: 5px;
+}
+.alg-result-kicker {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  opacity: 0.92;
+}
+.alg-result-card .alg-step-body {
+  color: inherit;
+  opacity: 0.92;
+}
+
+/* Sekcja przycisków decyzji (>= 64px, wysokie kontrasty WCAG 2.2 AA) */
+.alg-decisions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.alg-decisions-label {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+.alg-decision-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 16px;
+  border-radius: var(--r-l, 16px);
+  border: 1.5px solid transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.alg-decision-btn:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+.alg-decision-btn-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.alg-decision-btn-title {
+  font-size: 0.96rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+.alg-decision-btn-sub {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0.9;
+}
+.alg-decision-btn-ico {
+  flex: none;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+/* Paleta tonów decyzji i kart WYNIK DECYZJI — Karetka WCAG 2.2 AA */
+.alg-tone-danger {
+  background: #ffdad6;
+  color: #410002;
+  border-color: #ba1a1a;
+}
+:root[data-mode="dark"] .alg-tone-danger {
+  background: #6b0f16;
+  color: #ffdad6;
+  border-color: #ff6154;
+}
+.alg-tone-primary {
+  background: #d8e2ff;
+  color: #021a40;
+  border-color: #005ac1;
+}
+:root[data-mode="dark"] .alg-tone-primary {
+  background: #223557;
+  color: #d8e2ff;
+  border-color: #adc6ff;
+}
+.alg-tone-ok {
+  background: #d7f4df;
+  color: #002111;
+  border-color: #006d42;
+}
+:root[data-mode="dark"] .alg-tone-ok {
+  background: #1b472f;
+  color: #bdeecc;
+  border-color: #77daa1;
+}
+.alg-tone-loop {
+  background: #b3ecf5;
+  color: #001f23;
+  border-color: #006973;
+}
+:root[data-mode="dark"] .alg-tone-loop {
+  background: #0c4b54;
+  color: #b3ecf5;
+  border-color: #4aebfe;
+}
+.alg-tone-neutral {
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  border-color: var(--outline);
+}
+
+/* Interaktywna checklista w drzewku (>= 48 px) */
+.alg-tree-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.alg-tree-check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.38;
+  cursor: pointer;
+}
+.alg-tree-check-row:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+.alg-tree-check-box {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 2px solid var(--outline);
+  background: transparent;
+  color: transparent;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+.alg-tree-check-row.is-checked {
+  border-color: var(--poprawna-main);
+  background: color-mix(in srgb, var(--poprawna-container) 35%, var(--surface-container-lowest));
+}
+.alg-tree-check-row.is-checked .alg-tree-check-box {
+  background: var(--poprawna-main);
+  border-color: var(--poprawna-main);
+  color: var(--poprawna-on);
+}
+
+.alg-p13-center {
+  text-align: center;
+  margin: 2px 4px;
+}
+
+/* Dolny pasek akcji (Zmień/Wróć + Następny krok) */
+.alg-bottom-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 2px;
+}
+.alg-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--outline);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.alg-btn-primary {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 50px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #3c4855;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+:root[data-mode="dark"] .alg-btn-primary {
+  background: #f6e600;
+  color: #1f1c00;
+}
+.alg-btn-primary:focus-visible, .alg-btn-secondary:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+
+.alg-end-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.alg-path-stats {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--poprawna-container);
+  color: var(--poprawna-on-container);
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-align: center;
+}
+.alg-bottom-bar-end {
+  flex-wrap: wrap;
+}
+.alg-bottom-bar-end .alg-btn-secondary {
+  flex: 1 1 150px;
+}
+
+/* Zwinięty akordeon referencyjny (4H/4T · Pułapki · Leki) */
+.alg-ref-accordion {
+  border-radius: var(--r-m, 14px);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  overflow: hidden;
+}
+.alg-ref-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--on-surface);
+}
+.alg-ref-summary::-webkit-details-marker { display: none; }
+.alg-ref-summary-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.alg-ref-caret {
+  display: inline-block;
+  transition: transform 160ms ease;
+}
+.alg-ref-accordion[open] .alg-ref-caret {
+  transform: rotate(90deg);
+}
+.alg-ref-toggle-label {
+  flex: none;
+  color: var(--secondary);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.alg-ref-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 12px 14px;
+}
+
+/* Pełnoekranowy modal „Mapa” z flowchartem SVG v2 */
+.alg-map-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--on-surface);
+}
+.alg-map-modal[hidden] { display: none !important; }
+.alg-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  flex-wrap: wrap;
+}
+.alg-map-title {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--on-surface);
+}
+.alg-map-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.alg-map-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--outline);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.alg-map-hint {
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  background: var(--surface-container-lowest);
+  border-bottom: 1px solid var(--outline-variant);
+  text-align: center;
+}
+.alg-map-modal .alg-svg-viewport {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 12px 10px 44px;
+}
+
+/* Wyróżnienie przebytych węzłów na Mapie SVG */
+.alg-svg-node.is-visited .alg-svg-shape {
+  stroke-width: 2.5px;
+  stroke: var(--poprawna-main);
+}
+.alg-sheet-backdrop {
+  z-index: 950;
+}
+.alg-sheet-plain-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.alg-sheet-jump {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* Polish v3: pełny tytuł w topbarze bez wielokropka + zwarta sekcja punktów oceny w kroku decyzyjnym */
+.screen[data-screen="wiedza-algorytm"] .topbar h1 {
+  font-size: 1.02rem;
+  line-height: 1.2;
+}
+.alg-cue-details {
+  border-radius: 12px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  padding: 2px 10px;
+}
+.alg-cue-summary {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--secondary);
+}
+.alg-cue-summary::-webkit-details-marker { display: none; }
+.alg-cue-list {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--on-surface-variant);
+}
