@@ -1,6 +1,6 @@
 {
   "id": "pochp-01",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "title": "Zaostrzenie POChP – duszność u starszej pacjentki",
   "status": "testowy",
   "banner": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
@@ -19,7 +19,7 @@
   "level": "Średniozaawansowany",
   "estimatedMinutes": 12,
   "free": false,
-  "contentUpdated": "2026-12-17",
+  "contentUpdated": "2026-12-19",
   "disclaimer": "Treść czeka na recenzję merytoryczną. Materiał edukacyjny, nie protokół postępowania.",
   "startNodeId": "krok-w",
   "scene": {
@@ -30,8 +30,8 @@
     "text": "Starsza kobieta zgłasza złe samopoczucie, trudności w oddychaniu, duszność."
   },
   "reviewStatus": "DO WERYFIKACJI MEDYCZNEJ",
-  "cardFile": "09-zaostrzenie-pochp-v5.7.md",
-  "cardVersion": "0.5.7 (v5.7)",
+  "cardFile": "09-zaostrzenie-pochp-v5.8.md",
+  "cardVersion": "v5.8",
   "categoryProposal": true,
   "categoryNote": "Kategoria 'als' – propozycja (scenariusz zawiera ścieżkę ALS po NZK); `free: false` – propozycja; do decyzji Michała.",
   "openPoints": [
@@ -409,7 +409,8 @@
         "steryd-z-nebulizacja",
         "sam-steryd-bez-salbutamolu"
       ]
-    }
+    },
+    "ekgDurationSec": 10
   },
   "interactiveNodeTypes": {
     "checklist": [
@@ -941,11 +942,11 @@
           "id": "a-ekg",
           "label": "EKG 12-odprowadzeniowe",
           "reveals": [],
-          "delaySec": 60,
+          "delaySec": 10,
           "required": false,
           "group": "dodatkowe",
           "result": "Rytm zatokowy, tachykardia; bez uniesień ST.",
-          "delayProposal": true
+          "delayProposal": false
         },
         {
           "id": "a-glikemia",
@@ -12060,5 +12061,15 @@
       "wersja 0.5.6 → 0.5.7, cardFile, cardVersion"
     ],
     "ocena": "grade „błąd niekrytyczny” bez zmian – jak e2/e3/h2/m2/m3; ChPL pkt 4.9: ostre przedawkowanie nawet dużych ilości hydrokortyzonu rzadko stanowi problem kliniczny, więc brak podstaw do błędu krytycznego"
+  },
+  "changeHistoryV58": {
+    "date": "2026-12-19",
+    "baseVersion": "v5.7 (JSON 0.5.7)",
+    "source": "Stała zasada nr 3 Recenzenta 1 (Pawła Janowicza, 2026-12-19): czas pomiaru EKG = 10 sekund",
+    "changes": [
+      "nodes.krok-1.actions[a-ekg].delaySec: 60 -> 10 (delayProposal: false)",
+      "engineRules.ekgDurationSec: 10",
+      "Pozostała treść kliniczna, logika i parametry identyczne z v5.7"
+    ]
   }
 }
