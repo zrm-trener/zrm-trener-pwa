@@ -30,22 +30,22 @@
 .alg-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   overflow: visible;
 }
 .alg-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   min-height: 48px;
   min-width: 48px;
-  padding: 8px 14px;
+  padding: 6px 10px;
   border-radius: 12px;
   border: 1px solid var(--outline-variant);
   background: var(--surface-container-lowest);
   color: var(--on-surface);
-  font-size: var(--fs-small, 0.875rem);
+  font-size: 0.8125rem;
   font-weight: 700;
   cursor: pointer;
   line-height: 1.2;
@@ -136,6 +136,7 @@
   flex: 1;
   max-height: none;
   overflow: auto;
+  padding-bottom: 32px;
 }
 
 .alg-toolbar {
@@ -169,6 +170,7 @@
   overflow: hidden;
   border-radius: 12px;
   background: var(--surface);
+  padding-bottom: 16px;
   touch-action: pan-y;
 }
 .alg-svg-canvas {
@@ -227,6 +229,16 @@
 .alg-svg-node-action .alg-svg-accent-bar { fill: var(--secondary); }
 .alg-svg-node-action .alg-svg-title { fill: var(--on-surface); }
 .alg-svg-node-action .alg-svg-sub   { fill: var(--on-surface-variant); }
+
+/* Ścieżka defibrylacyjna (TAK · VF/pVT w ALS / PLS / BLS) — wyraźny czerwony akcent */
+.alg-svg-node-defib .alg-svg-shape {
+  fill: var(--krytycznie-container);
+  stroke: var(--krytycznie-main);
+  stroke-width: 1.8;
+}
+.alg-svg-node-defib .alg-svg-accent-bar { fill: var(--krytycznie-main); }
+.alg-svg-node-defib .alg-svg-title,
+.alg-svg-node-defib .alg-svg-sub { fill: var(--krytycznie-on-container); }
 
 .alg-svg-node-decision .alg-svg-shape { fill: var(--spokojnie-container); stroke: var(--spokojnie-main); stroke-width: 1.8; }
 .alg-svg-node-decision .alg-svg-title, .alg-svg-node-decision .alg-svg-sub { fill: var(--spokojnie-on-container); }
