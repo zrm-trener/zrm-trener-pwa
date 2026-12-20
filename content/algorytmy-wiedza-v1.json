@@ -1,0 +1,2204 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-20",
+  "status": "Treść do weryfikacji",
+  "disclaimer": "Materiał edukacyjny, wyłącznie do nauki i powtórki — nie do użytku przy pacjencie",
+  "ercFormula": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+  "p13Notice": "Karty leków (wskazania i przeciwwskazania) znajdziesz w dziale Leki, a dawkowanie ćwiczymy wyłącznie w podsumowaniach scenariuszy.",
+  "categories": [
+    {
+      "id": "resuscytacja",
+      "label": "Resuscytacja"
+    },
+    {
+      "id": "stany-nagle",
+      "label": "Stany nagłe"
+    },
+    {
+      "id": "kardiologia",
+      "label": "Kardiologia"
+    },
+    {
+      "id": "oddechowy",
+      "label": "Układ oddechowy"
+    },
+    {
+      "id": "urazy",
+      "label": "Urazy"
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "alg-als-nzk",
+      "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)",
+      "shortTitle": "ALS — NZK dorosłych",
+      "categoryId": "resuscytacja",
+      "categoryLabel": "Resuscytacja",
+      "subtitle": "Rozpoznanie, pętla rytmu defibrylacyjnego i niedefibrylacyjnego, 4H/4T oraz opieka po ROSC",
+      "summary": "Kompleksowy schemat postępowania ZRM w nagłym zatrzymaniu krążenia u dorosłych: natychmiastowe RKO wysokiej jakości, podział na rytmy do defibrylacji i niedefibrylacyjne, farmakoterapia bez podawania dawek, kapnografia falowa, usuwanie przyczyn odwracalnych oraz wczesna opieka poresuscytacyjna.",
+      "estimatedReadMin": 6,
+      "status": "Treść do weryfikacji",
+      "sources": [
+        "Wytyczne Europejskiej Rady Resuscytacji (ERC) 2025 — Zaawansowane zabiegi resuscytacyjne u dorosłych (ALS)",
+        "Rozporządzenie Ministra Zdrowia z dnia 29 kwietnia 2025 r. (Dz.U. 2025 poz. 576) — medyczne czynności ratunkowe"
+      ],
+      "attribution": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+      "startNodeId": "als-start",
+      "nodes": [
+        {
+          "id": "als-start",
+          "stepOrder": 1,
+          "phase": "Rozpoznanie",
+          "type": "start",
+          "title": "Bezpieczeństwo i rozpoznanie NZK",
+          "body": "Oceń bezpieczeństwo miejsca zdarzenia i reakcję pacjenta. Po udrożnieniu dróg oddechowych oceń oddech oraz oznaki krążenia jednocześnie, przeznaczając na badanie maksymalnie 10 sekund. Brak prawidłowego oddechu lub pojedyncze westchnięcia agonalne (gasping) traktuj jak zatrzymanie krążenia.",
+          "checklist": [
+            "Zabezpiecz zespół i poszkodowanego przed zagrożeniami środowiskowymi",
+            "Oceń przytomność i udrożnij drogi oddechowe (odgięcie głowy i uniesienie żuchwy lub wysunięcie żuchwy przy podejrzeniu urazu)",
+            "Oceń oddech i tętno na tętnicy szyjnej w czasie nie dłuższym niż 10 s",
+            "Uznaj gasping za objaw NZK i natychmiast rozpocznij resuscytację"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "als-rko-start",
+          "redFlag": "Oddech agonalny (gasping) bywa mylnie uznawany za zachowany oddech — opóźnienie startu uciśnięć drastycznie obniża szansę przeżycia.",
+          "zrmTrap": "Zbyt długie szukanie tętna na tętnicy szyjnej kradnie kluczowe sekundy; jeśli masz wątpliwość po 10 sekundach, rozpocznij RKO."
+        },
+        {
+          "id": "als-rko-start",
+          "stepOrder": 2,
+          "phase": "Wdrożenie RKO",
+          "type": "action",
+          "title": "Natychmiastowe RKO wysokiej jakości i podłączenie monitora",
+          "body": "Rozpocznij uciśnięcia klatki piersiowej bez zwłoki (częstość 100–120/min, głębokość 5–6 cm, pełna relaksacja klatki, minimalizacja przerw). Równolegle drugi ratownik przykleja elektrody defibrylatora, przygotowuje worek samorozprężalny z tlenem medycznym i planuje podział ról w zespole.",
+          "checklist": [
+            "Rozpocznij uciśnięcia w stosunku 30:2 do czasu zaawansowanego zabezpieczenia dróg oddechowych",
+            "Podłącz elektrody samoprzylepne defibrylatora bez przerywania uciśnięć",
+            "Podłącz tlen medyczny o wysokim przepływie do worka samorozprężalnego z rezerwuarem",
+            "Wyznacz lidera zespołu i rotację osoby uciskającej co 2 minuty"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie (worek samorozprężalny z rezerwuarem)",
+              "role": "Maksymalna oksygenacja w trakcie prowadzenia RKO",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "als-ocena-rytmu",
+          "redFlag": "Przerwy w uciśnięciach dłuższe niż 5 sekund gwałtownie obniżają ciśnienie perfuzji wieńcowej.",
+          "zrmTrap": "Nie opóźniaj uciśnięć, aby najpierw założyć wkłucie i.v. albo rozebrać pacjenta — najpierw uciski i elektrody."
+        },
+        {
+          "id": "als-ocena-rytmu",
+          "stepOrder": 3,
+          "phase": "Analiza rytmu",
+          "type": "decision",
+          "title": "Ocena rytmu na monitorze: rytm do defibrylacji?",
+          "body": "Przerwij uciśnięcia na możliwie najkrótszy moment wyłącznie na czas odczytu zapisu EKG. Rozstrzygnij, czy na monitorze widoczny jest rytm do defibrylacji (migotanie komór — VF lub częstoskurcz komorowy bez tętna — pVT), czy rytm niedefibrylacyjny (asystolia lub aktywność elektryczna bez tętna — PEA).",
+          "checklist": [
+            "Zweryfikuj poprawność przylegania elektrod i wzmocnienie zapisu przy podejrzeniu asystolii",
+            "Oceń rytm w czasie poniżej 5 sekund",
+            "Przy rytmie zorganizowanym sprawdź obecność tętna na tętnicy szyjnej"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — VF lub pVT (rytm do defibrylacji)",
+              "conditionType": "yes",
+              "targetNodeId": "als-defibrylacja",
+              "emphasis": "danger"
+            },
+            {
+              "label": "NIE — asystolia lub PEA (rytm niedefibrylacyjny)",
+              "conditionType": "no",
+              "targetNodeId": "als-niedefib-rko",
+              "emphasis": "primary"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Mylenie artefaktów ruchowych z VF albo nieprawidłowo podłączonej elektrody z asystolią prowadzi do błędnej ścieżki.",
+          "zrmTrap": "Przy płaskiej linii nie podnoś zbędnie emocji — szybko sprawdź odprowadzenia, kable i amplitudę, zanim wykluczysz niskonapięciowe VF."
+        },
+        {
+          "id": "als-defibrylacja",
+          "stepOrder": 4,
+          "phase": "Ścieżka VF/pVT",
+          "type": "action",
+          "title": "Defibrylacja i natychmiastowy powrót do RKO",
+          "body": "Naładuj defibrylator w trakcie trwających uciśnięć klatki piersiowej. Zapewnij pełne bezpieczeństwo zespołu (odsunięcie źródła tlenu z otwartego obiegu, głośne ostrzeżenie i kontrola wzrokowa), wykonaj pojedyncze wyładowanie zgodnie z ustawieniami aparatu ZRM, a następnie natychmiast wznów uciśnięcia bez sprawdzania tętna ani rytmu.",
+          "checklist": [
+            "Kontynuuj uciśnięcia podczas ładowania defibrylatora",
+            "Odsuń swobodny strumień tlenu na bezpieczną odległość i upewnij się, że nikt nie dotyka pacjenta",
+            "Wykonaj wyładowanie i bez zwłoki wznów uciśnięcia na pełne 2 minuty",
+            "Po 2 minutach ponownie krótko oceń rytm"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "als-defib-farmako",
+          "redFlag": "Sprawdzanie tętna natychmiast po wyładowaniu wydłuża przerwę bez przepływu i pogarsza rokowanie neurologiczne.",
+          "zrmTrap": "W zamkniętej karetce lub małym pomieszczeniu pamiętaj o odsunięciu maski tlenowej — ryzyko zapłonu przy iskrzeniu elektrod."
+        },
+        {
+          "id": "als-defib-farmako",
+          "stepOrder": 5,
+          "phase": "Ścieżka VF/pVT",
+          "type": "action",
+          "title": "Dostęp naczyniowy i farmakoterapia w opornym VF/pVT",
+          "body": "W trakcie 2-minutowych cykli RKO uzyskaj dostęp dożylny (lub doszpikowy przy niepowodzeniu). W opornym VF/pVT podawaj adrenalinę po trzeciej nieskutecznej defibrylacji, a następnie powtarzaj cyklicznie co drugi dwuminutowy cykl RKO. Jako lek antyarytmiczny po trzecim (i kolejnym wyznaczonym) nieskutecznym wyładowaniu zastosuj amiodaron albo alternatywnie lidokainę zgodnie z uprawnieniami ZRM.",
+          "checklist": [
+            "Uzyskaj pewny dostęp i.v. lub i.o. bez przerywania uciśnięć",
+            "Zaplanuj moment podania adrenaliny po trzecim nieskutecznym wyładowaniu",
+            "Przygotuj lek antyarytmiczny (amiodaron lub alternatywnie lidokainę) przy utrzymującym się VF/pVT",
+            "Każdy lek podawany dożylnie przepłucz bolusem roztworu izotonicznego"
+          ],
+          "substances": [
+            {
+              "inn": "Epinephrinum",
+              "route": "i.v. / i.o.",
+              "role": "Wazopresor po 3. defibrylacji i cyklicznie w dalszym RKO",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Amiodaroni hydrochloridum",
+              "route": "i.v. / i.o.",
+              "role": "Lek antyarytmiczny pierwszego wyboru w opornym VF/pVT po 3. defibrylacji",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Lidocaini hydrochloridum",
+              "route": "i.v. / i.o.",
+              "role": "Alternatywa dla amiodaronu, gdy amiodaron jest niedostępny lub przeciwwskazany",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Natrii chloridum 0,9 %",
+              "route": "i.v. / i.o.",
+              "role": "Przepłukanie kaniuli po podaniu leków resuscytacyjnych",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "als-drogi-kapno",
+          "redFlag": "Podanie adrenaliny przed trzecią defibrylacją w VF/pVT nie odpowiada zalecanej kolejności w algorytmie rytmów do defibrylacji.",
+          "zrmTrap": "Brak przepłukania żyły obwodowej po podaniu leku powoduje, że substancja zalega w układzie żylnym kończyny."
+        },
+        {
+          "id": "als-niedefib-rko",
+          "stepOrder": 6,
+          "phase": "Ścieżka asystolia/PEA",
+          "type": "action",
+          "title": "Asystolia / PEA: natychmiastowe RKO i wczesna adrenalina",
+          "body": "W rytmie niedefibrylacyjnym nie wykonuj defibrylacji. Natychmiast prowadź nieprzerwane RKO przez 2 minuty, jak najszybciej uzyskaj dostęp dożylny lub doszpikowy i podaj adrenalinę możliwie wcześnie po potwierdzeniu asystolii lub PEA, a następnie powtarzaj ją w kolejnych odstępach czasowych zgodnie z protokołem ALS.",
+          "checklist": [
+            "Wznów natychmiast uciśnięcia klatki piersiowej bez wyładowania",
+            "Uzyskaj dostęp i.v. lub i.o. w pierwszych minutach akcji",
+            "Podaj adrenalinę najszybciej jak to możliwe po uzyskaniu dostępu",
+            "Aktywnie szukaj odwracalnej przyczyny (zwłaszcza w PEA)"
+          ],
+          "substances": [
+            {
+              "inn": "Epinephrinum",
+              "route": "i.v. / i.o.",
+              "role": "Wczesny wazopresor w asystolii i PEA, powtarzany cyklicznie",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Natrii chloridum 0,9 %",
+              "route": "i.v. / i.o.",
+              "role": "Przepłukanie dostępu naczyniowego po podaniu leku",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "als-drogi-kapno",
+          "redFlag": "PEA często wynika z przyczyny mechanicznej lub metabolicznej (np. hipowolemia, odma prężna, hipoksja) — same uciśnięcia bez usunięcia przyczyny nie przyniosą ROSC.",
+          "zrmTrap": "Zespół koncentruje się na kolejnych cyklach farmakoterapii i zapomina o fizykalnym badaniu klatki piersiowej i wywiadzie od świadków."
+        },
+        {
+          "id": "als-drogi-kapno",
+          "stepOrder": 7,
+          "phase": "Wentylacja i monitoring",
+          "type": "action",
+          "title": "Zaawansowane drogi oddechowe i kapnografia falowa",
+          "body": "Dobierz metodę udrożnienia dróg oddechowych do doświadczenia zespołu (maska krtaniowa/i-gel lub intubacja dotchawicza z minimalną przerwą w uciśnięciach). Po zabezpieczeniu dróg oddechowych prowadź ciągłe uciśnięcia z asynchroniczną wentylacją (około 10 oddechów/min) i obowiązkowo podłącz kapnografię falową (ETCO2).",
+          "checklist": [
+            "Wprowadź przyrząd nadgłośniowy lub rurkę intubacyjną bez długich przerw w uciśnięciach",
+            "Potwierdź położenie przyrządu krzywą kapnografii falowej oraz osłuchiwaniem",
+            "Unikaj hiperwentylacji — utrzymuj spokojną częstość oddechów około 10/min",
+            "Monitoruj trend ETCO2 jako wskaźnik jakości uciśnięć i wczesny sygnał ROSC"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie przez przyrząd zaawansowany",
+              "role": "Utrzymanie wysokiego stężenia tlenu podczas RKO",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "als-4h4t",
+          "redFlag": "Hiperwentylacja podnosi ciśnienie w klatce piersiowej, ogranicza powrót żylny do serca i obniża przeżywalność.",
+          "zrmTrap": "Brak krzywej ETCO2 po intubacji należy traktować jak intubację przełyku do czasu jednoznacznego wyjaśnienia."
+        },
+        {
+          "id": "als-4h4t",
+          "stepOrder": 8,
+          "phase": "Przyczyny odwracalne",
+          "type": "action",
+          "title": "Systematyczne wykluczanie przyczyn odwracalnych 4H / 4T",
+          "body": "W trakcie każdego cyklu głośno odhaczaj z zespołem 4H (hipoksja, hipowolemia, hipo-/hiperkaliemia i zaburzenia metaboliczne, hipotermia) oraz 4T (odma prężna, tamponada osierdzia, toksyny, zakrzepica wieńcowa lub płucna). Wdróż celowane interwencje dostępne w ZRM (np. odbarczenie odmy, płynoterapia, wyrównanie hipoglikemii, rozważenie wodorowęglanu sodu w szczególnych wskazaniach).",
+          "checklist": [
+            "4H: potwierdź drożność dróg oddechowych i wentylację, oceń utratę płynów, zmierz glikemię i temperaturę głęboką",
+            "4T: osłuchaj płuca pod kątem odmy prężnej, zbierz wywiad o lekach/zatruciach i objawach sprzed NZK",
+            "W podejrzeniu hipowolemii podaj zbilansowany krystaloid izotoniczny",
+            "W podejrzeniu ciężkiej hiperkaliemii lub zatrucia trójpierścieniowymi lekami przeciwdepresyjnymi rozważ odpowiednie działania zgodne z procedurą ZRM"
+          ],
+          "substances": [
+            {
+              "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+              "route": "i.v. / i.o.",
+              "role": "Uzupełnienie objętości łożyska naczyniowego przy podejrzeniu hipowolemii",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Natrii hydrogenocarbonas 8,4 %",
+              "route": "i.v. / i.o.",
+              "role": "Wyłącznie w szczególnych wskazaniach (np. ciężka hiperkaliemia, zatrucie lekami blokującymi kanały sodowe — nie rutynowo)",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "als-petla-rosc",
+          "redFlag": "Rutynowe podawanie wodorowęglanu sodu w każdym NZK jest nieuzasadnione i może pogarszać kwasicę wewnątrzkomórkową.",
+          "zrmTrap": "Pominięcie pomiaru glikemii i wywiadu od rodziny sprawia, że odwracalna przyczyna pozostaje nierozpoznana aż do końca akcji."
+        },
+        {
+          "id": "als-petla-rosc",
+          "stepOrder": 9,
+          "phase": "Pętla oceny",
+          "type": "loop",
+          "title": "Ocena co 2 minuty: czy uzyskano ROSC?",
+          "body": "Po każdych 2 minutach RKO zmieniaj osobę uciskającą i oceń rytm. Zwróć uwagę na nagły, wyraźny wzrost ETCO2, pojawienie się zorganizowanego rytmu, oznak życia oraz wyczuwalnego tętna centralnego.",
+          "checklist": [
+            "Zmień osobę prowadzącą uciśnięcia klatki piersiowej co 2 minuty",
+            "Oceń jednocześnie zapis EKG, wartość ETCO2 oraz oznaki życia",
+            "Przy podejrzeniu powrotu krążenia sprawdź tętno na tętnicy szyjnej (maksymalnie 10 s)"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — powrót spontanicznego krążenia (ROSC)",
+              "conditionType": "yes",
+              "targetNodeId": "als-rosc-abcde",
+              "emphasis": "primary"
+            },
+            {
+              "label": "NIE — brak ROSC, kontynuacja pętli lub decyzja o eskalacji",
+              "conditionType": "no",
+              "targetNodeId": "als-decyzja-transport",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Nagły skok ETCO2 bywa pierwszym sygnałem ROSC, ale nie przerywaj uciśnięć przed planową oceną rytmu, chyba że pacjent wyraźnie wykazuje oznaki życia.",
+          "zrmTrap": "Brak rotacji ratownika uciskającego prowadzi do szybkiego spadku głębokości i jakości uciśnięć już po 2 minutach."
+        },
+        {
+          "id": "als-decyzja-transport",
+          "stepOrder": 10,
+          "phase": "Eskalacja / Kontynuacja",
+          "type": "decision",
+          "title": "Brak ROSC: dalsza resuscytacja, transport w trakcie RKO czy zakończenie?",
+          "body": "Oceń, czy występują przesłanki do kontynuacji RKO na miejscu lub transportu do szpitala w trakcie resuscytacji (np. oporne VF/pVT z podejrzeniem przyczyny wieńcowej pod kątem PCI/ECPR, głęboka hipotermia, zatrucie, ciąża), czy też wyczerpano możliwości skutecznej resuscytacji i zachodzą przesłanki do rozważenia jej zakończenia zgodnie z obowiązującymi przepisami.",
+          "checklist": [
+            "Zweryfikuj, czy wszystkie odwracalne przyczyny 4H/4T zostały ocenione",
+            "Przy wskazaniach do transportu w RKO zapewnij ciągłość wysokiej jakości uciśnięć i wczesną zapowiedź do szpitala",
+            "Uwzględnij czas trwania zatrzymania bez RKO świadków, rytm początkowy, trend ETCO2 oraz pełne kryteria kliniczne",
+            "Jeśli kontynuujesz resuscytację, wróć natychmiast do pętli oceny rytmu"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "Kontynuuj pętlę ALS (powrót do oceny rytmu)",
+              "conditionType": "option",
+              "targetNodeId": "als-ocena-rytmu",
+              "emphasis": "primary"
+            },
+            {
+              "label": "Kryteria transportu w RKO lub zakończenia akcji",
+              "conditionType": "option",
+              "targetNodeId": "als-zakonczenie-eskalacja",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Pacjent w głębokiej hipotermii nie może zostać uznany za zmarłego bez ogrzania — wymaga wczesnej decyzji o transporcie do ośrodka z możliwościami ogrzewania pozaustrojowego.",
+          "zrmTrap": "Transport ręczny po schodach z przerwami w uciśnięciach bez jasnego wskazania do ECPR/PCI obniża szanse przeżycia bardziej niż wzorowe RKO na miejscu."
+        },
+        {
+          "id": "als-rosc-abcde",
+          "stepOrder": 11,
+          "phase": "Opieka po ROSC",
+          "type": "action",
+          "title": "Opieka poresuscytacyjna: ABCDE, celowana tlenoterapia i normokapnia",
+          "body": "Po potwierdzeniu ROSC natychmiast przeprowadź ponowne badanie ABCDE. Unikaj zarówno hipoksji, jak i hiperoksji — po uzyskaniu wiarygodnego odczytu pulsoksymetru miareczkuj tlen medyczny do docelowej saturacji 94–98%. Utrzymuj normokapnię pod kontrolą ETCO2 i zabezpiecz stabilność hemodynamiczną (płynoterapia, w razie wstrząsu po ROSC rozważenie aminy presyjnej zgodnie z kompetencjami ZRM).",
+          "checklist": [
+            "Przeprowadź pełne badanie ABCDE i ustabilizuj przyrząd w drogach oddechowych",
+            "Miareczkuj tlen medyczny do SpO2 94–98% po uzyskaniu wiarygodnej fali pletyzmograficznej",
+            "Prowadź wentylację ukierunkowaną na normokapnię pod kontrolą kapnografii",
+            "Zmierz ciśnienie tętnicze, tętno, glikemię i temperaturę ciała; chroń przed gorączką"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie",
+              "role": "Celowana tlenoterapia do SpO2 94–98% z unikaniem hiperoksji",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+              "route": "i.v.",
+              "role": "Wsparcie wolemii przy hipotonii poresuscytacyjnej",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Noradrenalinum",
+              "route": "i.v. (wlew kontrolowany)",
+              "role": "Wsparcie ciśnienia perfuzyjnego w utrzymującej się hipotonii poresuscytacyjnej",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "als-rosc-ekg-transport",
+          "redFlag": "Nawrót zatrzymania krążenia w pierwszych minutach po ROSC jest częsty — nie zdejmuj elektrod defibrylatora i monitoruj pacjenta w trybie ciągłym.",
+          "zrmTrap": "Pozostawienie maksymalnego przepływu tlenu mimo SpO2 100% naraża mózg po niedokrwieniu na stres oksydacyjny."
+        },
+        {
+          "id": "als-rosc-ekg-transport",
+          "stepOrder": 12,
+          "phase": "Opieka po ROSC",
+          "type": "end",
+          "title": "12-odprowadzeniowe EKG po ROSC, teletransmisja i transport docelowy",
+          "body": "Wykonaj 12-odprowadzeniowe EKG niezwłocznie po stabilizacji podstawowych parametrów po ROSC. Przy cechach uniesienia odcinka ST lub uzasadnionym podejrzeniu ostrej przyczyny wieńcowej wykonaj teletransmisję i uzgodnij bezpośredni transport do ośrodka z pracownią hemodynamiki; w pozostałych przypadkach przetransportuj pacjenta z wczesną zapowiedzią do docelowego SOR.",
+          "checklist": [
+            "Wykonaj 12-odprowadzeniowe EKG po ROSC i prześlij teletransmisję przy cechach OZW",
+            "Uzgodnij miejsce docelowe transportu (ośrodek kardiologii inwazyjnej vs SOR z OIT)",
+            "Przekaż zespołowi szpitalnemu ustrukturyzowany raport: czas NZK, pierwszy rytm, liczbę defibrylacji, podane leki, czas ROSC i parametry bieżące"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Zbyt szybkie zakończenie diagnostyki po ROSC bez wykonania 12-odprowadzeniowego EKG opóźnia pilną rewaskularyzację wieńcową.",
+          "zrmTrap": "Przenoszenie niestabilnego pacjenta po ROSC na nosze bez krótkiej stabilizacji i zabezpieczenia wkłuć sprzyja ponownemu NZK w windzie lub na klatce schodowej."
+        },
+        {
+          "id": "als-zakonczenie-eskalacja",
+          "stepOrder": 13,
+          "phase": "Decyzja końcowa",
+          "type": "escalation",
+          "title": "Eskalacja transportu w RKO lub formalne zakończenie resuscytacji",
+          "body": "W razie kwalifikacji do transportu w trakcie RKO powiadom wcześniej szpital docelowy i zadbaj o bezpieczeństwo zespołu w jadącym ambulansie. Jeśli zachodzą jednoznaczne przesłanki kliniczne i prawne do odstąpienia od dalszej resuscytacji, udokumentuj szczegółowo przebieg działań, czasy, rytmy i interwencje oraz przekaż rodzinie spokojną, empatyczną informację.",
+          "checklist": [
+            "W transporcie w RKO zapowiedz zespół z wyprzedzeniem i zabezpiecz ciągłość uciśnięć",
+            "W razie zakończenia resuscytacji sprawdź pełność dokumentacji medycznej ZRM (czasy, rytmy, kapnografia, leki, 4H/4T)",
+            "Zadbaj o klarowną i pełną szacunku komunikację z bliskimi na miejscu zdarzenia"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Przedwczesne przerwanie resuscytacji bez wykluczenia hipotermii, zatrucia lub odwracalnej przyczyny jest ciężkim błędem klinicznym.",
+          "zrmTrap": "Niedokładny zapis godzin w karcie medycznych czynności ratunkowych utrudnia późniejszą analizę i przekazanie sprawy odpowiednim służbom."
+        }
+      ],
+      "redFlags": [
+        "Oddech agonalny (gasping) jest objawem zatrzymania krążenia i wymaga natychmiastowego RKO.",
+        "Przerwy w uciśnięciach powyżej 5 sekund gwałtownie zmniejszają perfuzję wieńcową i mózgową.",
+        "Hiperwentylacja oraz rutynowe podawanie wodorowęglanu sodu pogarszają rokowanie w NZK.",
+        "Głęboka hipotermia wymaga przedłużonej resuscytacji i wczesnego transportu do ośrodka z możliwością ogrzewania.",
+        "Nawrót NZK w pierwszych minutach po ROSC jest częsty — utrzymuj pełne monitorowanie i gotowość defibrylatora."
+      ],
+      "zrmTraps": [
+        "Zbyt długie sprawdzanie tętna zamiast natychmiastowego rozpoczęcia uciśnięć po 10 sekundach oceny.",
+        "Kontrola tętna natychmiast po defibrylacji zamiast natychmiastowego powrotu do 2-minutowego cyklu RKO.",
+        "Brak przepłukania kaniuli obwodowej roztworem izotonicznym po podaniu leków resuscytacyjnych.",
+        "Pominięcie systematycznego sprawdzenia 4H/4T, zwłaszcza w aktywności elektrycznej bez tętna (PEA).",
+        "Pozostawienie tlenoterapii 100% po ROSC mimo wiarygodnego odczytu SpO2 zamiast miareczkowania do 94–98%."
+      ],
+      "escalationCriteria": [
+        "Oporne VF/pVT z podejrzeniem odwracalnej przyczyny wieńcowej — rozważenie wczesnej koordynacji z ośrodkiem hemodynamiki / ECPR według lokalnej sieci.",
+        "NZK w głębokiej hipotermii lub podejrzeniu ciężkiego zatrucia — wczesny transport do ośrodka wysokospecjalistycznego.",
+        "Uzyskanie ROSC z cechami uniesienia ST w 12-odprowadzeniowym EKG — teletransmisja i bezpośredni transport na pracownię hemodynamiki.",
+        "Utrzymująca się niestabilność hemodynamiczna po ROSC mimo płynoterapii — wczesne włączenie wsparcia presyjnego i pilny transport na SOR/OIT."
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "01-nzk-vf",
+          "title": "NZK dorosłych — migotanie komór (VF)"
+        },
+        {
+          "scenarioId": "06-pediatria-nzk-vf",
+          "title": "NZK u dziecka — migotanie komór (VF)"
+        }
+      ],
+      "relatedDrugs": [
+        {
+          "inn": "Epinephrinum",
+          "note": "Wazopresor podstawowy w obu ścieżkach ALS (moment podania zależy od rytmu)."
+        },
+        {
+          "inn": "Amiodaroni hydrochloridum",
+          "note": "Lek antyarytmiczny pierwszego wyboru w opornym VF/pVT."
+        },
+        {
+          "inn": "Lidocaini hydrochloridum",
+          "note": "Alternatywa dla amiodaronu w opornym VF/pVT."
+        },
+        {
+          "inn": "Tlen medyczny",
+          "note": "Wysokie stężenie w trakcie RKO, celowane miareczkowanie do SpO2 94–98% po ROSC."
+        },
+        {
+          "inn": "Noradrenalinum",
+          "note": "Wsparcie ciśnienia perfuzyjnego przy utrzymującej się hipotonii po ROSC."
+        },
+        {
+          "inn": "Natrii hydrogenocarbonas 8,4 %",
+          "note": "Wyłącznie w szczególnych wskazaniach odwracalnych, nie rutynowo."
+        }
+      ],
+      "relatedLearningPaths": [
+        {
+          "pathId": "als",
+          "title": "ALS · zaawansowane"
+        },
+        {
+          "pathId": "bls",
+          "title": "BLS · podstawowe"
+        },
+        {
+          "pathId": "erc2025",
+          "title": "Zmiany ERC 2025"
+        }
+      ]
+    },
+    {
+      "id": "alg-anafilaksja",
+      "title": "Anafilaksja — rozpoznanie i postępowanie ZRM",
+      "shortTitle": "Anafilaksja w ZRM",
+      "categoryId": "stany-nagle",
+      "categoryLabel": "Stany nagłe",
+      "subtitle": "Natychmiastowa adrenalina domięśniowo, zakaz pionizacji, płynoterapia oraz leczenie drugiego rzutu",
+      "summary": "Algorytm postępowania w reakcji anafilaktycznej w warunkach przedszpitalnych: szybkie rozpoznanie zagrożenia A/B/C niezależnie od zmian skórnych, natychmiastowe podanie adrenaliny domięśniowo w udo, bezpieczne ułożenie pacjenta, płynoterapia, reagowanie na oporność na leczenie oraz właściwe umiejscowienie klemastyny i glikokortykosteroidów.",
+      "estimatedReadMin": 5,
+      "status": "Treść do weryfikacji",
+      "sources": [
+        "Wytyczne Europejskiej Rady Resuscytacji (ERC) 2025 — Anafilaksja w stanach nagłych",
+        "Rozporządzenie Ministra Zdrowia z dnia 29 kwietnia 2025 r. (Dz.U. 2025 poz. 576) — medyczne czynności ratunkowe"
+      ],
+      "attribution": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+      "startNodeId": "anaf-start",
+      "nodes": [
+        {
+          "id": "anaf-start",
+          "stepOrder": 1,
+          "phase": "Rozpoznanie",
+          "type": "start",
+          "title": "Szybkie rozpoznanie anafilaksji (nagły początek + zagrożenie A/B/C)",
+          "body": "Podejrzewaj anafilaksję przy nagłym początku objawów i gwałtownym pogarszaniu się stanu pacjenta z zagrażającymi życiu zaburzeniami drożności dróg oddechowych (obrzęk języka, chrypka, stridor), oddychania (duszność, świsty, hipoksemia) lub krążenia (hipotonia, tachykardia, bladość, splątanie, omdlenie). Zmiany skórne i śluzówkowe (pokrzywka, rumień, świąd) często towarzyszą reakcji, lecz ich brak nie wyklucza anafilaksji.",
+          "checklist": [
+            "Oceń jednocześnie drogi oddechowe (stridor, obrzęk warg/języka), oddech (świsty, SpO2) i krążenie (RR, tętno, perfuzja)",
+            "Zbierz błyskawiczny wywiad co do możliwego czynnika spustowego (lek, pokarm, użądlenie, lateks)",
+            "Nie czekaj na pojawienie się pokrzywki, aby rozpoznać zagrażającą życiu anafilaksję"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "anaf-ekspozycja",
+          "redFlag": "Brak zmian skórnych występuje w części najcięższych przypadków anafilaksji — opóźnienie leczenia w oczekiwaniu na wysypkę bywa śmiertelne.",
+          "zrmTrap": "Mylenie anafilaksji z napadem astmy albo zwykłym omdleniem wazowagalnym kończy się brakiem kluczowego podania adrenaliny."
+        },
+        {
+          "id": "anaf-ekspozycja",
+          "stepOrder": 2,
+          "phase": "Wstępne zabezpieczenie",
+          "type": "action",
+          "title": "Przerwanie ekspozycji na alergen i bezpieczna pozycja (zakaz pionizacji!)",
+          "body": "Jeśli to możliwe bez opóźniania farmakoterapii, natychmiast przerwij dalszy kontakt z czynnikiem wywołującym (np. zatrzymaj wlew leku, delikatnie usuń żądło). Ułóż pacjenta bezpiecznie zgodnie z dominującymi objawami: na plecach z ewentualnym uniesieniem kończyn dolnych przy hipotonii, w pozycji półsiedzącej przy nasilonej duszności, na lewym boku w zaawansowanej ciąży. Bezwzględnie zabroń wstawania i chodzenia.",
+          "checklist": [
+            "Zatrzymaj trwającą ekspozycję na podejrzany alergen bez wywoływania wymiotów",
+            "Ułóż pacjenta na płasko (przy dominującym wstrząsie) lub półsiedząco (przy dominującej duszności)",
+            "Wyjaśnij pacjentowi stanowczy zakaz wstawania, nawet jeśli poczuje się lepiej",
+            "Rozpocznij pełne monitorowanie: EKG, SpO2 i cykliczny pomiar RR"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "anaf-adrenalina-im",
+          "redFlag": "Nagła pionizacja pacjenta w anafilaksji może wywołać gwałtowny spadek powrotu żylnego i natychmiastowe zatrzymanie krążenia (zespół pustej komory).",
+          "zrmTrap": "Prowadzenie pacjenta „na własnych nogach” do karetki po wstępnej poprawie jest jedną z najgroźniejszych pułapek przedszpitalnych."
+        },
+        {
+          "id": "anaf-adrenalina-im",
+          "stepOrder": 3,
+          "phase": "Leczenie pierwszego rzutu",
+          "type": "action",
+          "title": "Natychmiastowe podanie adrenaliny domięśniowo (przednio-boczna część uda)",
+          "body": "Adrenalina podana domięśniowo w środkową część przednio-bocznej powierzchni uda jest lekiem pierwszego rzutu i jedynym lekiem ratującym życie w anafilaksji. Podaj ją natychmiast po rozpoznaniu — nie zwlekaj na założenie wkłucia dożylnego, wykonanie pełnego EKG ani podanie leków przeciwhistaminowych czy steroidów. W sytuacji zagrażającej życiu można wykonać wkłucie domięśniowe nawet przez cienką odzież.",
+          "checklist": [
+            "Wybierz przednio-boczną powierzchnię uda (mięsień obszerny boczny)",
+            "Podaj adrenalinę domięśniowo jako pierwszy i najważniejszy lek",
+            "Zanotuj dokładną godzinę podania, aby kontrolować odstęp do ewentualnej kolejnej dawki",
+            "Nie wybieraj drogi podskórnej ani rutynowego bolusa dożylnego w pierwszym rzucie"
+          ],
+          "substances": [
+            {
+              "inn": "Epinephrinum",
+              "route": "i.m. (przednio-boczna powierzchnia uda)",
+              "role": "Lek pierwszego rzutu: obkurcza naczynia, zmniejsza obrzęk dróg oddechowych, rozszerza oskrzela i hamuje degranulację komórek tucznych",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "anaf-tlen-plyny",
+          "redFlag": "Każda minuta zwłoki w podaniu adrenaliny domięśniowo zwiększa ryzyko obrzęku krtani, opornego wstrząsu i zgonu.",
+          "zrmTrap": "Zaczynanie od klemastyny lub hydrokortyzonu „bo najpierw założyliśmy wenflon” to ciężki błąd kliniczny."
+        },
+        {
+          "id": "anaf-tlen-plyny",
+          "stepOrder": 4,
+          "phase": "Wsparcie A/B/C",
+          "type": "action",
+          "title": "Tlenoterapia, pewny dostęp naczyniowy i krystaloid izotoniczny",
+          "body": "Po podaniu adrenaliny domięśniowo podłącz tlen medyczny (w ciężkiej anafilaksji z hipoksemią lub wstrząsem maska z rezerwuarem o wysokim przepływie, a po stabilizacji miareczkowanie do SpO2 94–98%). Uzyskaj dostęp dożylny (najlepiej kaniulą o dużej średnicy) lub doszpikowy i przy objawach hipoperfuzji lub hipotonii rozpocznij szybką płynoterapię zbilansowanym krystaloidem izotonicznym.",
+          "checklist": [
+            "Włącz tlenoterapię adekwatną do stanu klinicznego i monitoruj SpO2",
+            "Uzyskaj pewny dostęp i.v. (przy trudnościach rozważ i.o.)",
+            "Rozpocznij przetaczanie zbilansowanego krystaloidu izotonicznego w hipotonii lub wstrząsie",
+            "Przygotuj zestaw do zaawansowanego udrożnienia dróg oddechowych na wypadek narastającego obrzęku"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie",
+              "role": "Leczenie hipoksemii w zaburzeniach oddychania i wstrząsie anafilaktycznym",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+              "route": "i.v. / i.o.",
+              "role": "Wyrównanie względnej hipowolemii wynikającej z wazodylatacji i ucieczki płynu do przestrzeni pozanaczyniowej",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "anaf-ocena-odpowiedzi",
+          "redFlag": "W anafilaksji masywna ucieczka płynu z łożyska naczyniowego potrafi gwałtownie pogłębiać hipotonię mimo pozornie niewielkiego wyjściowego spadku RR.",
+          "zrmTrap": "Zbyt wolny wlew kroplowy „na podtrzymanie żyły” nie skoryguje wstrząsu dystrybucyjnego."
+        },
+        {
+          "id": "anaf-ocena-odpowiedzi",
+          "stepOrder": 5,
+          "phase": "Ponowna ocena",
+          "type": "decision",
+          "title": "Ocena odpowiedzi po około 5 minutach: czy nastąpiła wyraźna poprawa A/B/C?",
+          "body": "Regularnie powtarzaj badanie ABCDE oraz pomiary parametrów życiowych. Oceń, czy ustępują stridor, duszność, świsty i hipotonia, czy też objawy utrzymują się, nawracają albo nasilają mimo pierwszej dawki adrenaliny i płynoterapii.",
+          "checklist": [
+            "Porównaj tętno, ciśnienie tętnicze, SpO2, częstość oddechów i wynik osłuchiwania z badaniem wyjściowym",
+            "Oceń dynamikę obrzęku jamy ustnej, języka i głosu pacjenta",
+            "Sprawdź stan świadomości i czas nawrotu kapilarnego"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "NIE — brak poprawy lub pogorszenie A/B/C",
+              "conditionType": "no",
+              "targetNodeId": "anaf-powtorzenie-adrenaliny",
+              "emphasis": "danger"
+            },
+            {
+              "label": "TAK — stabilizacja i wyraźna poprawa kliniczna",
+              "conditionType": "yes",
+              "targetNodeId": "anaf-leczenie-uzupelniajace",
+              "emphasis": "primary"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Pozorna poprawa skóry (zblednięcie rumienia) przy utrzymującej się tachykardii i hipotonii nie oznacza opanowania anafilaksji.",
+          "zrmTrap": "Odkładanie drugiej dawki adrenaliny i.m. w nadziei, że „pierwsza jeszcze zadziała” po upływie kilku minut bez poprawy."
+        },
+        {
+          "id": "anaf-powtorzenie-adrenaliny",
+          "stepOrder": 6,
+          "phase": "Oporność / Nawrót",
+          "type": "loop",
+          "title": "Powtórzenie adrenaliny i.m. i dalsza płynoterapia",
+          "body": "Przy braku satysfakcjonującej poprawy po około 5 minutach powtórz podanie adrenaliny domięśniowo (najlepiej w drugie udo) i kontynuuj intensywną płynoterapię krystaloidem izotonicznym. Równocześnie zidentyfikuj dominujący komponent opornych objawów (górne drogi oddechowe, skurcz oskrzeli lub oporny wstrząs).",
+          "checklist": [
+            "Powtórz podanie adrenaliny i.m. po około 5 minutach od poprzedniego podania",
+            "Kontynuuj szybkie podawanie zbilansowanego krystaloidu izotonicznego przy hipotonii",
+            "Rozważ wczesne wezwanie wsparcia i zapowiedź ciężkiego stanu pacjenta w SOR"
+          ],
+          "substances": [
+            {
+              "inn": "Epinephrinum",
+              "route": "i.m. (przeciwległe udo)",
+              "role": "Powtórna dawka ratująca życie przy braku poprawy lub nawrocie objawów",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+              "route": "i.v. / i.o.",
+              "role": "Dalsze uzupełnianie objętości łożyska naczyniowego",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "anaf-objawy-szczegolne",
+          "redFlag": "Konieczność powtarzania adrenaliny domięśniowo świadczy o ciężkim przebiegu i wysokim ryzyku dekompensacji dróg oddechowych lub krążenia.",
+          "zrmTrap": "Brak przygotowania sprzętu do trudnych dróg oddechowych podczas gdy narasta chrypka i stridor."
+        },
+        {
+          "id": "anaf-objawy-szczegolne",
+          "stepOrder": 7,
+          "phase": "Leczenie celowane",
+          "type": "decision",
+          "title": "Dominujący problem oporny: stridor, skurcz oskrzeli czy oporny wstrząs?",
+          "body": "Dobierz wspomagające działania celowane w zależności od tego, który układ nadal zagraża życiu pacjenta, pamiętając, że nie zastępują one powtarzanej adrenaliny domięśniowo i płynoterapii.",
+          "checklist": [
+            "Przy stridorze i obrzęku krtani rozważ nebulizację z adrenaliną oraz przygotuj zabezpieczenie dróg oddechowych",
+            "Przy utrzymujących się świstach oskrzelowych podaj lek rozszerzający oskrzela w nebulizacji napędzanej tlenem",
+            "Przy wstrząsie opornym na dwie dawki adrenaliny i.m. i płyny przygotuj eskalację pilnego transportu i wsparcia krążenia"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "Stridor lub skurcz oskrzeli — nebulizacja celowana",
+              "conditionType": "option",
+              "targetNodeId": "anaf-nebulizacja",
+              "emphasis": "primary"
+            },
+            {
+              "label": "Oporny wstrząs lub zagrażająca niedrożność A — eskalacja",
+              "conditionType": "option",
+              "targetNodeId": "anaf-eskalacja",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Cicha klatka piersiowa lub narastający stridor ze zmęczeniem pacjenta zapowiadają bezpośrednie zatrzymanie oddechu.",
+          "zrmTrap": "Podanie wyłącznie salbutamolu bez powtórzenia adrenaliny i.m. przy dominującym skurczu oskrzeli w anafilaksji."
+        },
+        {
+          "id": "anaf-nebulizacja",
+          "stepOrder": 8,
+          "phase": "Leczenie celowane",
+          "type": "action",
+          "title": "Nebulizacja wspomagająca (salbutamol przy świstach / adrenalina przy stridorze)",
+          "body": "W utrzymującym się skurczu oskrzeli po wstępnym podaniu adrenaliny i.m. zastosuj salbutamol w nebulizacji napędzanej tlenem medycznym. W przypadku nasilonego stridoru krtaniowego z obrzękiem górnych dróg oddechowych rozważ nebulizację z adrenaliny jako leczenie wspomagające, cały czas monitorując drożność dróg oddechowych.",
+          "checklist": [
+            "Napędzaj nebulizator tlenem medycznym i obserwuj pracę oddechową pacjenta",
+            "Zastosuj salbutamol przy utrzymujących się świstach oskrzelowych",
+            "Rozważ adrenalinę wziewnie przy stridorze jako dodatek, a nie zamiennik podania domięśniowego",
+            "Po nebulizacji ponownie oceń ABCDE"
+          ],
+          "substances": [
+            {
+              "inn": "Salbutamolum",
+              "route": "wziewnie (nebulizacja)",
+              "role": "Wspomagające rozszerzenie oskrzeli w utrzymującym się skurczu oskrzeli",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Epinephrinum",
+              "route": "wziewnie (nebulizacja)",
+              "role": "Wspomagające zmniejszenie obrzęku górnych dróg oddechowych przy stridorze",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "anaf-leczenie-uzupelniajace",
+          "redFlag": "Nebulizacja z adrenaliny nie zapewnia działania ogólnoustrojowego i nigdy nie zastępuje adrenaliny domięśniowo.",
+          "zrmTrap": "Zastosowanie nebulizatora napędzanego powietrzem zamiast tlenu u pacjenta z hipoksemią."
+        },
+        {
+          "id": "anaf-eskalacja",
+          "stepOrder": 9,
+          "phase": "Eskalacja",
+          "type": "escalation",
+          "title": "Oporna anafilaksja: pilna eskalacja, zabezpieczenie A i powiadomienie SOR",
+          "body": "Wstrząs oporny na co najmniej dwie dawki adrenaliny i.m. oraz agresywną płynoterapię, a także narastająca niedrożność górnych dróg oddechowych, wymagają natychmiastowej eskalacji: pilnego transportu z wcześniejszą zapowiedzią do SOR, gotowości do zaawansowanego udrożnienia dróg oddechowych oraz rozważenia zaawansowanego wsparcia krążenia (wlew adrenaliny w ścisłym monitorowaniu wyłącznie zgodnie z kwalifikacjami i procedurami lub wsparcie zespołu specjalistycznego; w przypadku pacjentów przewlekle leczonych beta-blokerami rozważ glukagon zgodnie z kompetencjami ZRM).",
+          "checklist": [
+            "Zapowiedz natychmiast stan krytyczny pacjenta w docelowym SOR",
+            "Utrzymuj gotowość do zabezpieczenia dróg oddechowych oraz natychmiastowego przejścia do ALS w razie NZK",
+            "Zbierz informację o przewlekłym przyjmowaniu leków beta-adrenolitycznych (ryzyko słabszej odpowiedzi na adrenalinę)",
+            "Kontynuuj monitorowanie ciągłe EKG, SpO2 i częste pomiary RR podczas transportu"
+          ],
+          "substances": [
+            {
+              "inn": "Glucagoni hydrochloridum",
+              "route": "i.v. / i.m.",
+              "role": "Rozważane w opornym wstrząsie anafilaktycznym u chorych przewlekle leczonych beta-blokerami (po adrenalinie i płynach)",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "anaf-transport-obserwacja",
+          "redFlag": "Obrzęk głośni postępuje błyskawicznie — wielokrotne nieudane próby intubacji nasilają obrzęk i przyspieszają całkowitą niedrożność.",
+          "zrmTrap": "Podanie nierozcieńczonego bolusa adrenaliny dożylnie w opornej anafilaksji u pacjenta z zachowanym krążeniem grozi ciężkimi zaburzeniami rytmu i krwotokiem śródczaszkowym."
+        },
+        {
+          "id": "anaf-leczenie-uzupelniajace",
+          "stepOrder": 10,
+          "phase": "Leczenie drugiego rzutu",
+          "type": "action",
+          "title": "Leczenie uzupełniające wyłącznie PO stabilizacji (klemastyna i glikokortykosteroid)",
+          "body": "Leki przeciwhistaminowe (w wykazie ZRM z Dz.U. 2025 poz. 576: klemastyna) oraz glikokortykosteroidy (hydrokortyzon lub deksametazon) mają wyłącznie charakter uzupełniający i mogą zostać rozważone dopiero po opanowaniu zagrożenia A/B/C adrenaliną. Zgodnie z wytycznymi ERC 2025 leki te nie ratują życia, nie zastępują adrenaliny, nie działają na wstrząs ani na obrzęk dróg oddechowych w ostrej fazie i nie dają pewnej ochrony przed reakcją dwufazową; lek przeciwhistaminowy łagodzi głównie świąd i objawy skórne.",
+          "checklist": [
+            "Upewnij się, że adrenalina domięśniowo została już podana, a parametry A/B/C są stabilizowane",
+            "Rozważ klemastynę wyłącznie w celu złagodzenia dokuczliwych objawów skórno-śluzówkowych (uwaga na sedację i ewentualny spadek RR przy szybkim podaniu i.v.)",
+            "Nie podawaj glikokortykosteroidu rutynowo zamiast adrenaliny — rozważaj ostrożnie głównie przy współistniejącym skurczu oskrzeli lub przedłużających się objawach po stabilizacji",
+            "Nigdy nie zwalniaj pacjenta z obserwacji szpitalnej „bo dostał steryd i lek przeciwhistaminowy”"
+          ],
+          "substances": [
+            {
+              "inn": "Clemastinum",
+              "route": "i.v. / i.m.",
+              "role": "Leczenie uzupełniające drugiego rzutu wyłącznie dla objawów skórnych (świąd, pokrzywka) po stabilizacji adrenaliną",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Hydrocortisonum",
+              "route": "i.v.",
+              "role": "Opcjonalne leczenie drugiego rzutu po stabilizacji (nie ratuje życia w ostrej fazie i nie zastępuje adrenaliny)",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Dexamethasoni phosphas",
+              "route": "i.v.",
+              "role": "Alternatywny glikokortykosteroid drugiego rzutu po opanowaniu stanu nagłego",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "anaf-transport-obserwacja",
+          "redFlag": "Zbyt szybkie dożylne podanie leku przeciwhistaminowego pierwszej generacji (klemastyny) może pogłębić hipotonię i wywołać senność maskującą pogorszenie stanu.",
+          "zrmTrap": "Przekonanie, że glikokortykosteroid „zabezpiecza przed nawrotem” prowadzi do błędnego pozostawienia pacjenta w domu."
+        },
+        {
+          "id": "anaf-transport-obserwacja",
+          "stepOrder": 11,
+          "phase": "Transport i obserwacja",
+          "type": "end",
+          "title": "Obowiązkowy transport do SOR i obserwacja pod kątem reakcji dwufazowej",
+          "body": "Każdy pacjent po epizodzie anafilaksji — nawet po całkowitym ustąpieniu objawów po pierwszej dawce adrenaliny — wymaga transportu do szpitala w bezpiecznej pozycji leżącej lub półsiedzącej oraz obserwacji szpitalnej z uwagi na ryzyko reakcji dwufazowej (nawrotu objawów po kilku godzinach bez ponownego kontaktu z alergenem). Przekaż personelowi SOR dokładny czas podania każdej dawki adrenaliny i podejrzany alergen.",
+          "checklist": [
+            "Przenieś pacjenta do ambulansu na noszach bez pionizacji",
+            "Utrzymuj ciągłe monitorowanie i gotowość kolejnej dawki adrenaliny podczas transportu",
+            "Przekaż w SOR kompletny raport: czynnik spustowy, objawy A/B/C, godziny podań adrenaliny, objętość płynów i odpowiedź na leczenie",
+            "W przypadku odmowy transportu dokładnie wyjaśnij zagrożenie życia i reakcję dwufazową oraz rzetelnie udokumentuj odmowę"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Reakcja dwufazowa może wystąpić kilka godzin po pozornie pełnym ustąpieniu objawów i przebiegać równie ciężko jak epizod wyjściowy.",
+          "zrmTrap": "Zgodzenie się na pozostawienie pacjenta w domu bez szczegółowego uświadomienia ryzyka nawrotu i nagłego zgonu."
+        }
+      ],
+      "redFlags": [
+        "Brak pokrzywki lub rumienia nie wyklucza ciężkiej, śmiertelnej anafilaksji.",
+        "Pionizacja pacjenta w anafilaksji grozi nagłym zatrzymaniem krążenia (zespół pustej komory).",
+        "Opóźnienie podania adrenaliny domięśniowo na rzecz leków przeciwhistaminowych lub steroidów zwiększa śmiertelność.",
+        "Narastający stridor, chrypka i obrzęk języka zapowiadają krytyczną niedrożność górnych dróg oddechowych.",
+        "Reakcja dwufazowa może nawrócić po kilku godzinach mimo pełnej początkowej poprawy."
+      ],
+      "zrmTraps": [
+        "Podanie klemastyny lub hydrokortyzonu jako pierwszego leku zamiast natychmiastowej adrenaliny i.m.",
+        "Pozwolenie pacjentowi na samodzielne przejście do karetki po wstępnej poprawie.",
+        "Zastosowanie adrenaliny podskórnie (powolne i nieprzewidywalne wchłanianie) zamiast domięśniowo w przednio-boczną część uda.",
+        "Traktowanie nebulizacji z salbutamolu lub adrenaliny jako zamiennika powtórnej dawki adrenaliny i.m.",
+        "Przekonanie, że podany glikokortykosteroid zwalnia z konieczności transportu i obserwacji w SOR."
+      ],
+      "escalationCriteria": [
+        "Brak poprawy lub pogorszenie po dwóch dawkach adrenaliny domięśniowo i płynoterapii (anafilaksja oporna).",
+        "Narastający stridor, obrzęk krtani/języka lub cechy wyczerpania oddechowego wymagające przygotowania do zabezpieczenia dróg oddechowych.",
+        "Utrzymujący się wstrząs, zwłaszcza u pacjentów przewlekle leczonych beta-blokerami.",
+        "Zatrzymanie krążenia w przebiegu anafilaksji — natychmiastowe przejście do algorytmu ALS z równoległą płynoterapią."
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "02-anafilaksja",
+          "title": "Anafilaksja po użądleniu / ekspozycji na alergen"
+        }
+      ],
+      "relatedDrugs": [
+        {
+          "inn": "Epinephrinum",
+          "note": "Jedyny lek pierwszego rzutu ratujący życie w anafilaksji (domięśniowo w udo)."
+        },
+        {
+          "inn": "Tlen medyczny",
+          "note": "Wspomaganie oksygenacji przy hipoksemii i wstrząsie."
+        },
+        {
+          "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+          "note": "Szybka płynoterapia wyrównująca wstrząs dystrybucyjny."
+        },
+        {
+          "inn": "Salbutamolum",
+          "note": "Wspomagająca nebulizacja przy utrzymującym się skurczu oskrzeli."
+        },
+        {
+          "inn": "Clemastinum",
+          "note": "Lek uzupełniający drugiego rzutu wyłącznie na objawy skórne po stabilizacji adrenaliną."
+        },
+        {
+          "inn": "Hydrocortisonum",
+          "note": "Opcjonalny lek drugiego rzutu — nie ratuje życia w ostrej fazie."
+        },
+        {
+          "inn": "Glucagoni hydrochloridum",
+          "note": "Rozważany w opornym wstrząsie u chorych przewlekle leczonych beta-blokerami."
+        }
+      ],
+      "relatedLearningPaths": [
+        {
+          "pathId": "als",
+          "title": "ALS · zaawansowane"
+        },
+        {
+          "pathId": "torba",
+          "title": "Torba ZRM"
+        },
+        {
+          "pathId": "pulapki",
+          "title": "Pułapki kompetencji"
+        }
+      ]
+    },
+    {
+      "id": "alg-ozw",
+      "title": "OZW — ból w klatce piersiowej i postępowanie ZRM",
+      "shortTitle": "OZW / ból w klatce",
+      "categoryId": "kardiologia",
+      "categoryLabel": "Kardiologia",
+      "subtitle": "Wczesne 12-odprowadzeniowe EKG, teletransmisja, różnicowanie przyczyn pozawieńcowych i farmakoterapia ZRM",
+      "summary": "Algorytm postępowania ZRM u pacjenta z ostrym bólem w klatce piersiowej: wstępne ABCDE i ocena stabilności, 12-odprowadzeniowe EKG poniżej 10 minut z teletransmisją, różnicowanie STEMI, NSTE-ACS i groźnych przyczyn pozawieńcowych, celowana tlenoterapia, bezpieczna farmakoterapia z przeciwwskazaniami do azotanów i obowiązkową konsultacją dla inhibitorów P2Y12 oraz bezpośredni transport na hemodynamikę.",
+      "estimatedReadMin": 6,
+      "status": "Treść do weryfikacji",
+      "sources": [
+        "Wytyczne Europejskiej Rady Resuscytacji (ERC) 2025 — Ostre zespoły wieńcowe w opiece przedszpitalnej",
+        "Wytyczne ESC dotyczące postępowania w ostrych zespołach wieńcowych (OZW) — ramy przedszpitalne",
+        "Rozporządzenie Ministra Zdrowia z dnia 29 kwietnia 2025 r. (Dz.U. 2025 poz. 576) — medyczne czynności ratunkowe"
+      ],
+      "attribution": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+      "startNodeId": "ozw-start",
+      "nodes": [
+        {
+          "id": "ozw-start",
+          "stepOrder": 1,
+          "phase": "Ocena wstępna",
+          "type": "start",
+          "title": "Badanie ABCDE, pozycja i wykluczenie niestabilności hemodynamicznej",
+          "body": "Rozpocznij od szybkiej oceny ABCDE, zapewnij pacjentowi spokój i wygodną pozycję (półsiedzącą przy duszności, leżącą przy hipotonii) oraz całkowity zakaz wysiłku. Natychmiast podłącz monitor EKG, pulsoksymetr i zmierz ciśnienie tętnicze na obu kończynach górnych (istotne w wykluczaniu rozwarstwienia aorty). Oceń cechy wstrząsu kardiogennego, ostrego obrzęku płuc lub zagrażających życiu arytmii.",
+          "checklist": [
+            "Przeprowadź badanie ABCDE i zabroń pacjentowi chodzenia oraz schodzenia po schodach",
+            "Podłącz ciągłe monitorowanie EKG i SpO2; przygotuj defibrylator w gotowości",
+            "Zmierz ciśnienie tętnicze (przy podejrzeniu rozwarstwienia aorty na obu ramionach) i zbierz ukierunkowany wywiad bólowy",
+            "Uzyskaj dostęp dożylny na kończynie nieutrudniającej ewentualnego dostępu promieniowego podczas koronarografii (preferuj lewą rękę, jeśli to możliwe)"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "ozw-stabilnosc",
+          "redFlag": "Ból w klatce piersiowej z hipotonią, zimnym potem, zaburzeniami świadomości lub trzeszczeniami nad polami płucnymi wskazuje na wstrząs kardiogenny lub ostry obrzęk płuc.",
+          "zrmTrap": "Pozwolenie pacjentowi z podejrzeniem zawału na samodzielne zejście do karetki zwiększa zapotrzebowanie mięśnia sercowego na tlen i grozi migotaniem komór na schodach."
+        },
+        {
+          "id": "ozw-stabilnosc",
+          "stepOrder": 2,
+          "phase": "Triaging stabilności",
+          "type": "decision",
+          "title": "Czy pacjent jest niestabilny hemodynamicznie lub w zagrożeniu arytmicznym?",
+          "body": "Rozstrzygnij, czy występują bezpośrednie objawy dekompensacji (wstrząs, obrzęk płuc, objawowa bradykardia lub niestabilna tachykardia), wymagające natychmiastowej stabilizacji przed dalszymi krokami lub równolegle z zapisem EKG.",
+          "checklist": [
+            "Sprawdź objawy wstrząsu: niskie RR, blada i wilgotna skóra, splątanie, słabo wyczuwalne tętno obwodowe",
+            "Osłuchaj pola płucne pod kątem trzeszczeń i oceń duszność spoczynkową",
+            "Oceń rytm serca na monitorze pod kątem arytmii wymagającej pilnej elektroterapii"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — niestabilność (wstrząs, obrzęk płuc, groźna arytmia)",
+              "conditionType": "yes",
+              "targetNodeId": "ozw-niestabilny",
+              "emphasis": "danger"
+            },
+            {
+              "label": "NIE — pacjent stabilny, przejdź od razu do 12-odprowadzeniowego EKG",
+              "conditionType": "no",
+              "targetNodeId": "ozw-ekg12",
+              "emphasis": "primary"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Nierozpoznany wstrząs kardiogenny wiąże się z bardzo wysoką śmiertelnością i wymaga pilnego powiadomienia ośrodka kardiologii inwazyjnej.",
+          "zrmTrap": "Opóźnianie zapisu 12-odprowadzeniowego EKG w trakcie długiego wywiadu rodzinnego marnuje czas mięśnia sercowego."
+        },
+        {
+          "id": "ozw-niestabilny",
+          "stepOrder": 3,
+          "phase": "Stabilizacja",
+          "type": "escalation",
+          "title": "Stabilizacja niestabilnego pacjenta (elektroterapia / wsparcie oddechu i krążenia)",
+          "body": "U pacjenta niestabilnego działaj dwutorowo: zabezpiecz drożność dróg oddechowych i natlenowanie, przy niestabilnej tachyarytmii rozważ pilną kardiowersję elektryczną, przy objawowej bradykardii farmakoterapię lub stymulację przezskórną, a w podejrzeniu wstrząsu kardiogennego wsparcie krążenia i ostrożne postępowanie płynowe (szczególnie po wykluczeniu zastoju w płucach). Równolegle wykonaj 12-odprowadzeniowe EKG.",
+          "checklist": [
+            "Przyklej elektrody defibrylatora i przygotuj natychmiastową elektroterapię w razie załamania rytmu",
+            "Włącz tlen medyczny przy hipoksemii lub obrzęku płuc",
+            "Wspieraj perfuzję zgodnie z przyczyną niestabilności i pilnie wykonaj 12-odprowadzeniowe EKG"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie",
+              "role": "Korekcja hipoksemii w obrzęku płuc lub wstrząsie kardiogennym",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Noradrenalinum",
+              "route": "i.v. (wlew kontrolowany)",
+              "role": "Wsparcie ciśnienia perfuzyjnego we wstrząsie kardiogennym",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "ozw-ekg12",
+          "redFlag": "Agresywne przetaczanie dużych objętości płynów u pacjenta z trzeszczeniami nad płucami błyskawicznie nasila kardiogenny obrzęk płuc.",
+          "zrmTrap": "Podanie azotanów pacjentowi z bólem w klatce i niskim ciśnieniem tętniczym pogłębia wstrząs."
+        },
+        {
+          "id": "ozw-ekg12",
+          "stepOrder": 4,
+          "phase": "Diagnostyka EKG",
+          "type": "action",
+          "title": "12-odprowadzeniowe EKG (cel < 10 min) i teletransmisja",
+          "body": "Wykonaj czytelne 12-odprowadzeniowe EKG w ciągu pierwszych 10 minut od pierwszego kontaktu medycznego. Przy cechach niedokrwienia ściany dolnej (II, III, aVF) obowiązkowo dograj odprowadzenia prawokomorowe (V3R–V4R), a przy obniżeniach ST w V1–V3 rozważ odprowadzenia znad ściany tylnej (V7–V9). W przypadku podejrzenia OZW niezwłocznie wykonaj teletransmisję zapisu do dyżurnego ośrodka hemodynamiki.",
+          "checklist": [
+            "Zarejestruj 12-odprowadzeniowe EKG przed upływem 10 minut od kontaktu",
+            "Przy uniesieniu ST w II, III, aVF wykonaj odprowadzenia prawokomorowe przed podaniem azotanów",
+            "Zadbaj o dobrą jakość zapisu bez artefaktów i wpisz godzinę rejestracji",
+            "Wyślij teletransmisję EKG i połącz się telefonicznie z lekarzem dyżurnym pracowni hemodynamiki"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "ozw-roznicowanie",
+          "redFlag": "Prawidłowy pierwszy zapis EKG nie wyklucza OZW — przy utrzymującym się bólu powtarzaj EKG co 10–15 minut.",
+          "zrmTrap": "Podanie nitrogliceryny przy zawale ściany dolnej bez sprawdzenia odprowadzeń prawokomorowych może wywołać gwałtowną zapaść krążeniową."
+        },
+        {
+          "id": "ozw-roznicowanie",
+          "stepOrder": 5,
+          "phase": "Różnicowanie kliniczne",
+          "type": "decision",
+          "title": "Obraz kliniczny i EKG: STEMI, NSTE-ACS czy groźna przyczyna pozawieńcowa?",
+          "body": "Zestaw zapis 12-odprowadzeniowego EKG z wywiadem i badaniem przedmiotowym. Zanim podasz leki przeciwpłytkowe lub przeciwkrzepliwe, aktywnie wyklucz stany imitujące zawał, w których takie leczenie może zaszkodzić — przede wszystkim ostre rozwarstwienie aorty.",
+          "checklist": [
+            "Szukaj cech STEMI lub jego równoważników w zapisie EKG",
+            "Oceń objawy alarmowe rozwarstwienia aorty: nagły, rozdzierający ból promieniujący między łopatki, asymetria tętna lub ciśnienia na kończynach, deficyty neurologiczne",
+            "Rozważ zatorowość płucną (nagła duszność, tachykardia, czynniki ryzyka zakrzepicy), odmę prężną (asymetria szmeru pęcherzykowego) i tamponadę osierdzia"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "Groźna przyczyna pozawieńcowa (np. rozwarstwienie aorty, ZP, odma)",
+              "conditionType": "option",
+              "targetNodeId": "ozw-pozawiencowe",
+              "emphasis": "danger"
+            },
+            {
+              "label": "STEMI lub równoważnik STEMI",
+              "conditionType": "option",
+              "targetNodeId": "ozw-tlen-asa",
+              "emphasis": "danger"
+            },
+            {
+              "label": "Podejrzenie NSTE-ACS (brak przetrwałego uniesienia ST)",
+              "conditionType": "option",
+              "targetNodeId": "ozw-tlen-asa",
+              "emphasis": "primary"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Rozwarstwienie aorty może wywoływać wtórne uniesienia ST przez zajęcie ujścia tętnicy wieńcowej — podanie leków przeciwpłytkowych i przeciwkrzepliwych drastycznie zwiększa ryzyko śmiertelnego krwotoku.",
+          "zrmTrap": "Fiksacja na pierwszym słowie z wezwania „zawał” sprawia, że zespół nie osłuchuje płuc i nie mierzy ciśnienia na obu rękach."
+        },
+        {
+          "id": "ozw-pozawiencowe",
+          "stepOrder": 6,
+          "phase": "Ścieżka pozawieńcowa",
+          "type": "escalation",
+          "title": "Podejrzenie przyczyny pozawieńcowej: wstrzymaj leki przeciwpłytkowe i pilny transport na SOR",
+          "body": "Przy podejrzeniu rozwarstwienia aorty bezwzględnie wstrzymaj podawanie kwasu acetylosalicylowego, inhibitorów P2Y12 i heparyny; zapewnij skuteczne leczenie przeciwbólowe i pilny transport z wczesną zapowiedzią do szpitala z chirurgią naczyniową/kardiochirurgią i diagnostyką TK. Przy podejrzeniu odmy prężnej wykonaj odbarczenie zgodnie z algorytmem urazowo-oddechowym, a przy zatorowości płucnej wspieraj oksygenację i krążenie w pilnym transporcie do SOR.",
+          "checklist": [
+            "Wstrzymaj leki przeciwpłytkowe i przeciwkrzepliwe przy podejrzeniu rozwarstwienia aorty",
+            "Wdróż celowane leczenie objawowe (tlen przy hipoksemii, adekwatna analgezja, kontrola parametrów)",
+            "Zapowiedz pacjenta w odpowiednim szpitalu docelowym (TK angio / kardiochirurgia / SOR)"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie",
+              "role": "Wyłącznie przy hipoksemii lub istotnej duszności",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Fentanylum",
+              "route": "i.v.",
+              "role": "Silna analgezja zmniejszająca wyrzut katecholamin np. w podejrzeniu rozwarstwienia aorty",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Nie każda zmiana odcinka ST w EKG jest pierwotnym zawałem — wywiad rozdzierającego bólu i różnica RR między ramionami muszą natychmiast zatrzymać rutynowy pakiet OZW.",
+          "zrmTrap": "Podanie kwasu acetylosalicylowego „na wszelki wypadek” zanim wykluczono rozwarstwienie aorty lub czynne krwawienie z przewodu pokarmowego."
+        },
+        {
+          "id": "ozw-tlen-asa",
+          "stepOrder": 7,
+          "phase": "Leczenie wstępne OZW",
+          "type": "action",
+          "title": "Celowana tlenoterapia i kwas acetylosalicylowy (po wykluczeniu przeciwwskazań)",
+          "body": "Nie podawaj rutynowo tlenu pacjentom z prawidłową saturacją — włącz tlen medyczny wyłącznie przy hipoksemii (SpO2 poniżej 90% lub kliniczna ciężka duszność/obrzęk płuc), aby uniknąć szkodliwego skurczu naczyń wieńcowych wywołanego hiperoksją. Po wykluczeniu alergii, czynnego krwawienia i rozwarstwienia aorty podaj kwas acetylosalicylowy doustnie do dokładnego rozgryzienia (tabletka niepowlekana).",
+          "checklist": [
+            "Sprawdź SpO2 — włącz tlen medyczny wyłącznie przy hipoksemii lub duszności",
+            "Wyklucz przeciwwskazania do kwasu acetylosalicylowego (uczulenie, czynne krwawienie, podejrzenie rozwarstwienia aorty)",
+            "Podaj kwas acetylosalicylowy do rozgryzienia, jeśli pacjent nie przyjął go wcześniej w tym epizodzie"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie",
+              "role": "Wyłącznie przy hipoksemii (SpO2 < 90%) lub ciężkiej duszności — unikać rutynowej hiperoksji",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Acidum acetylsalicylicum",
+              "route": "p.o. (do rozgryzienia)",
+              "role": "Podstawowe, samodzielne leczenie przeciwpłytkowe pierwszego rzutu w podejrzeniu OZW",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "ozw-azotany-analgezja",
+          "redFlag": "Rutynowa tlenoterapia przy prawidłowym SpO2 może nasilać niedokrwienie mięśnia sercowego przez hiperoksyczny skurcz tętnic wieńcowych.",
+          "zrmTrap": "Podanie tabletki dojelitowej do połknięcia w całości opóźnia działanie przeciwpłytkowe — w OZW tabletka musi zostać rozgryziona."
+        },
+        {
+          "id": "ozw-azotany-analgezja",
+          "stepOrder": 8,
+          "phase": "Opanowanie bólu",
+          "type": "action",
+          "title": "Azotany (z twardą listą przeciwwskazań) i leczenie przeciwbólowe",
+          "body": "W celu złagodzenia bólu wieńcowego rozważ nitroglicerynę podjęzykowo wyłącznie po uprzednim sprawdzeniu twardych przeciwwskazań: hipotonia, podejrzenie zawału prawej komory (zwłaszcza w STEMI ściany dolnej), skrajna bradykardia lub tachykardia oraz przyjęcie inhibitorów fosfodiesterazy typu 5 (PDE-5) w ciągu ostatnich 24–48 godzin. Przy silnym bólu opornym na azotany rozważ ostrożne miareczkowanie opioidu (morfina lub fentanyl), pamiętając, że opioidy mogą opóźniać wchłanianie doustnych inhibitorów P2Y12.",
+          "checklist": [
+            "Przed podaniem nitrogliceryny sprawdź RR, wyklucz zawał prawej komory (V3R–V4R) oraz zapytaj wprost o leki z grupy inhibitorów PDE-5",
+            "Monitoruj ciśnienie tętnicze po podaniu azotanu",
+            "Przy silnym bólu opornym na azotany rozważ ostrożne podanie morfiny lub fentanylu oraz leku przeciwwymiotnego przy nudnościach"
+          ],
+          "substances": [
+            {
+              "inn": "Glyceroli trinitras",
+              "route": "s.l. (podjęzykowo)",
+              "role": "Łagodzenie bólu wieńcowego i obniżenie obciążenia wstępnego — wyłącznie po wykluczeniu przeciwwskazań",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Morphini sulfas",
+              "route": "i.v.",
+              "role": "Analgezja w silnym bólu wieńcowym opornym na azotany (stosować ostrożnie, nie rutynowo)",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Fentanylum",
+              "route": "i.v.",
+              "role": "Alternatywny lek przeciwbólowy w silnym bólu opornym na leczenie wstępne",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "ozw-konsultacja-p2y12",
+          "redFlag": "Połączenie nitrogliceryny z wcześniej przyjętym inhibitorem PDE-5 lub zawałem prawej komory grozi ciężką, oporną na leczenie hipotonią.",
+          "zrmTrap": "Pominięcie pytania o inhibitory PDE-5 u pacjenta z bólem w klatce piersiowej (należy pytać wprost i bez skrępowania, także u kobiet leczonych z powodu nadciśnienia płucnego)."
+        },
+        {
+          "id": "ozw-konsultacja-p2y12",
+          "stepOrder": 9,
+          "phase": "Konsultacja hemodynamiki",
+          "type": "decision",
+          "title": "Teletransmisja EKG i konsultacja kardiologiczna: czy podać inhibitor P2Y12 / heparynę?",
+          "body": "Zgodnie z Dz.U. 2025 poz. 576 oraz aktualną praktyką sieci zawałowej inhibitory P2Y12 (klopidogrel, prasugrel, tikagrelor) mogą zostać podane przez ratownika medycznego WYŁĄCZNIE po wykonaniu teletransmisji EKG i wyraźnej konsultacji z lekarzem oceniającym zapis (ośrodek hemodynamiki). Wybór konkretnego leku oraz ewentualne podanie heparyny niefrakcjonowanej zależą od rozpoznania (STEMI vs NSTE-ACS), planowanego czasu koronarografii, ryzyka krwawienia i wykluczenia konieczności pilnej kardiochirurgii.",
+          "checklist": [
+            "Przekaż kardiologowi zwięzły obraz: czas początku bólu, wiek, choroby współistniejące, przyjmowane antykoagulanty, ryzyko krwawień i parametry życiowe",
+            "Nigdy nie podawaj klopidogrelu, prasugrelu ani tikagreloru samodzielnie bez teletransmisji i zlecenia konsultującego lekarza",
+            "Odnotuj w dokumentacji godzinę teletransmisji, nazwisko/identyfikator konsultującego oraz dokładne zalecenia"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "Kwalifikacja do pilnej koronarografii + zlecenie farmakoterapii po konsultacji",
+              "conditionType": "yes",
+              "targetNodeId": "ozw-p2y12-podanie",
+              "emphasis": "primary"
+            },
+            {
+              "label": "Brak wskazań do podania P2Y12 w ZRM lub brak kwalifikacji do pilnej PCI",
+              "conditionType": "no",
+              "targetNodeId": "ozw-transport-sor",
+              "emphasis": "neutral"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Samodzielne podanie inhibitora P2Y12 bez teletransmisji EKG i konsultacji lekarskiej stanowi przekroczenie uprawnień z Dz.U. 2025 poz. 576 i naraża pacjenta przy rozpoznaniu innym niż OZW.",
+          "zrmTrap": "Rutynowe podanie drugiego leku przeciwpłytkowego w NSTE-ACS przed konsultacją, podczas gdy w wielu przypadkach ośrodek odracza ładowanie do wyniku koronarografii."
+        },
+        {
+          "id": "ozw-p2y12-podanie",
+          "stepOrder": 10,
+          "phase": "Leczenie po konsultacji",
+          "type": "action",
+          "title": "Podanie zleconego inhibitora P2Y12 (i ewentualnie heparyny) wyłącznie po konsultacji",
+          "body": "Po jednoznacznej decyzji lekarza konsultującego zapis EKG podaj wybrany inhibitor P2Y12 z uwzględnieniem indywidualnych przeciwwskazań (np. przebyty udar/TIA dla prasugrelu, wysokie ryzyko krwawienia, przewlekła antykoagulacja) oraz ewentualnie zleconą heparynę niefrakcjonowaną. Natychmiast rozpocznij transport bez zbędnych opóźnień na miejscu zdarzenia.",
+          "checklist": [
+            "Potwierdź słownie z lekarzem konsultującym dokładną nazwę zleconego leku oraz brak przeciwwskazań z wywiadu",
+            "Podaj wyłącznie lek uzgodniony podczas konsultacji po teletransmisji EKG",
+            "Zanotuj dokładną godzinę podania i przygotuj natychmiastowy transport"
+          ],
+          "substances": [
+            {
+              "inn": "Clopidogrelum",
+              "route": "p.o.",
+              "role": "Inhibitor P2Y12 — WYŁĄCZNIE po teletransmisji EKG i konsultacji lekarskiej",
+              "requiresConsultation": true
+            },
+            {
+              "inn": "Prasugrel",
+              "route": "p.o.",
+              "role": "Inhibitor P2Y12 — WYŁĄCZNIE po teletransmisji EKG i konsultacji lekarskiej (uwaga na przeciwwskazania m.in. przebyty udar/TIA)",
+              "requiresConsultation": true
+            },
+            {
+              "inn": "Ticagrelor",
+              "route": "p.o.",
+              "role": "Inhibitor P2Y12 — WYŁĄCZNIE po teletransmisji EKG i konsultacji lekarskiej",
+              "requiresConsultation": true
+            },
+            {
+              "inn": "Heparinum natricum",
+              "route": "i.v.",
+              "role": "Antykoagulacja okołozabiegowa w STEMI po uzgodnieniu z ośrodkiem hemodynamiki",
+              "requiresConsultation": true
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "ozw-transport-pci",
+          "redFlag": "Nie sprawdzając wywiadu przebytego udaru mózgu lub czynnego krwawienia przed podaniem silnego inhibitora P2Y12, narażasz pacjenta na krwotok śródczaszkowy.",
+          "zrmTrap": "Zbyt długie pozostawanie w mieszkaniu po podaniu leków zamiast szybkiego uruchomienia transportu — w STEMI liczy się czas do otwarcia naczynia."
+        },
+        {
+          "id": "ozw-transport-pci",
+          "stepOrder": 11,
+          "phase": "Transport STEMI",
+          "type": "end",
+          "title": "Bezpośredni transport na pracownię hemodynamiki (z ominięciem SOR)",
+          "body": "Przetransportuj pacjenta ze STEMI bezpośrednio do zaakceptowanego ośrodka kardiologii inwazyjnej, omijając izbę przyjęć/SOR zgodnie z ustaleniem z lekarzem dyżurnym. Przez cały transport utrzymuj przyklejone elektrody defibrylatora, ciągłe monitorowanie EKG i SpO2 oraz gotowość do natychmiastowej defibrylacji w razie migotania komór.",
+          "checklist": [
+            "Przenieś pacjenta do ambulansu na noszach z zachowaniem ciągłości monitorowania",
+            "Utrzymuj elektrody defibrylatora na klatce piersiowej i gotowość do natychmiastowego wyładowania",
+            "Powtórz ocenę bólu i parametrów życiowych w trakcie drogi",
+            "Przekaż zespołowi hemodynamiki: godzinę początku bólu, zapis EKG, podane leki z godzinami oraz informację o dostępie żylnym"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Nagłe migotanie komór może wystąpić w każdej minucie transportu — brak gotowego defibrylatora wydłuża czas do pierwszego wyładowania.",
+          "zrmTrap": "Przewiezienie pacjenta z potwierdzonym STEMI na najbliższy SOR bez pracowni hemodynamiki niepotrzebnie opóźnia reperfuzję."
+        },
+        {
+          "id": "ozw-transport-sor",
+          "stepOrder": 12,
+          "phase": "Transport NSTE-ACS / SOR",
+          "type": "end",
+          "title": "Monitorowany transport do SOR z powtarzanym EKG",
+          "body": "U pacjenta z podejrzeniem NSTE-ACS lub bólem w klatce piersiowej wymagającym dalszej diagnostyki szpitalnej prowadź monitorowany transport do odpowiedniego SOR. W przypadku nawrotu lub nasilenia bólu niezwłocznie powtórz 12-odprowadzeniowe EKG — dynamika odcinka ST może w każdej chwili przekwalifikować pacjenta do pilnej ścieżki STEMI.",
+          "checklist": [
+            "Utrzymuj ciągły monitoring EKG, SpO2 i okresowe pomiary RR podczas transportu",
+            "Przy każdej zmianie charakteru lub nasilenia bólu powtórz 12-odprowadzeniowe EKG i ponów teletransmisję",
+            "Przekaż personelowi SOR oba zapisy EKG (wyjściowy i kontrolny) oraz pełny wykaz podanych leków"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Dynamika zmian ST bywa szybka — brak powtórnego EKG przy nasileniu bólu w karetce grozi przeoczeniem rozwijającego się STEMI.",
+          "zrmTrap": "Uznanie, że pojedyncze prawidłowe EKG na miejscu zdarzenia zamyka temat zawału serca."
+        }
+      ],
+      "redFlags": [
+        "Ból rozdzierający promieniujący między łopatki i asymetria ciśnienia tętniczego sugerują rozwarstwienie aorty — bezwzględny zakaz leków przeciwpłytkowych i przeciwkrzepliwych.",
+        "Zawał ściany dolnej z zajęciem prawej komory (V3R–V4R) grozi ciężką zapaścią po podaniu nitrogliceryny.",
+        "Połączenie azotanów z przyjętymi wcześniej inhibitorami PDE-5 grozi oporną hipotonią.",
+        "Brak gotowości defibrylatora w trakcie transportu pacjenta z OZW opóźnia leczenie nagłego VF.",
+        "Prawidłowe pierwsze EKG nie wyklucza OZW — konieczne są seryjne zapisy przy utrzymujących się objawach."
+      ],
+      "zrmTraps": [
+        "Samodzielne podanie klopidogrelu, prasugrelu lub tikagreloru bez teletransmisji EKG i konsultacji lekarskiej (naruszenie Dz.U. 2025 poz. 576).",
+        "Rutynowe włączanie tlenoterapii przy SpO2 powyżej 94% mimo braku hipoksemii i duszności.",
+        "Podanie azotanów przed sprawdzeniem odprowadzeń prawokomorowych w zawale ściany dolnej oraz przed pytaniem o inhibitory PDE-5.",
+        "Pozwolenie pacjentowi na samodzielne zejście do ambulansu.",
+        "Przewiezienie potwierdzonego STEMI na SOR bez pracowni hemodynamiki zamiast bezpośredniego transportu na PCI po uzgodnieniu."
+      ],
+      "escalationCriteria": [
+        "Potwierdzone STEMI lub równoważnik STEMI w EKG — natychmiastowa teletransmisja i bezpośredni transport na pracownię hemodynamiki z ominięciem SOR.",
+        "Wstrząs kardiogenny lub ostry kardiogenny obrzęk płuc w przebiegu OZW — pilna stabilizacja i wczesna zapowiedź w ośrodku kardiologii inwazyjnej.",
+        "Groźne zaburzenia rytmu (VT/VF, objawowy blok AV wysokiego stopnia) — natychmiastowa elektroterapia lub przejście do algorytmu ALS.",
+        "Podejrzenie rozwarstwienia aorty — pilny transport z zapowiedzią do ośrodka z TK angio i zapleczem kardiochirurgicznym."
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "STEMI ściany dolnej — teletransmisja i pułapka zawału prawej komory"
+        }
+      ],
+      "relatedDrugs": [
+        {
+          "inn": "Acidum acetylsalicylicum",
+          "note": "Podstawowy lek przeciwpłytkowy podawany samodzielnie do rozgryzienia po wykluczeniu przeciwwskazań."
+        },
+        {
+          "inn": "Glyceroli trinitras",
+          "note": "Łagodzenie bólu wieńcowego wyłącznie po wykluczeniu hipotonii, zawału prawej komory i inhibitorów PDE-5."
+        },
+        {
+          "inn": "Clopidogrelum",
+          "note": "Inhibitor P2Y12 — wyłącznie po teletransmisji EKG i konsultacji lekarskiej."
+        },
+        {
+          "inn": "Prasugrel",
+          "note": "Inhibitor P2Y12 — wyłącznie po teletransmisji EKG i konsultacji lekarskiej."
+        },
+        {
+          "inn": "Ticagrelor",
+          "note": "Inhibitor P2Y12 — wyłącznie po teletransmisji EKG i konsultacji lekarskiej."
+        },
+        {
+          "inn": "Heparinum natricum",
+          "note": "Antykoagulacja w STEMI po uzgodnieniu z ośrodkiem hemodynamiki."
+        },
+        {
+          "inn": "Morphini sulfas",
+          "note": "Ostrożna analgezja w silnym bólu opornym na azotany."
+        },
+        {
+          "inn": "Tlen medyczny",
+          "note": "Wyłącznie celowanie przy hipoksemii (SpO2 < 90%) lub duszności."
+        }
+      ],
+      "relatedLearningPaths": [
+        {
+          "pathId": "als",
+          "title": "ALS · zaawansowane"
+        },
+        {
+          "pathId": "pulapki",
+          "title": "Pułapki kompetencji"
+        },
+        {
+          "pathId": "torba",
+          "title": "Torba ZRM"
+        }
+      ]
+    },
+    {
+      "id": "alg-dusznosc",
+      "title": "Ostra duszność w ZRM — różnicowanie i postępowanie",
+      "shortTitle": "Ostra duszność",
+      "categoryId": "oddechowy",
+      "categoryLabel": "Układ oddechowy",
+      "subtitle": "Osłuchiwanie różnicowe, celowana tlenoterapia 88–92% vs 94–98% oraz 3 główne ścieżki kliniczne",
+      "summary": "Algorytm postępowania przedszpitalnego u dorosłego z ostrą dusznością: ocena ABCDE i wzorca osłuchowego, celowana tlenoterapia uwzględniająca ryzyko hiperkapnii w POChP, podział na trzy główne odnogi (obturacja oskrzeli, kardiogenny obrzęk płuc z pułapką astmy sercowej, odma prężna i niedrożność górnych dróg oddechowych) oraz ponowna ocena z kryteriami eskalacji.",
+      "estimatedReadMin": 6,
+      "status": "Treść do weryfikacji",
+      "sources": [
+        "Wytyczne Europejskiej Rady Resuscytacji (ERC) 2025 — Postępowanie w stanach nagłego zagrożenia oddechowego",
+        "Rozporządzenie Ministra Zdrowia z dnia 29 kwietnia 2025 r. (Dz.U. 2025 poz. 576) — medyczne czynności ratunkowe (w tym odbarczenie odmy prężnej)"
+      ],
+      "attribution": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+      "startNodeId": "dusz-start",
+      "nodes": [
+        {
+          "id": "dusz-start",
+          "stepOrder": 1,
+          "phase": "Ocena wstępna",
+          "type": "start",
+          "title": "Badanie ABCDE, pozycja siedząca i celowane osłuchiwanie klatki piersiowej",
+          "body": "Pozwól pacjentowi przyjąć pozycję siedzącą lub wysoką półsiedzącą ułatwiającą pracę mięśni oddechowych (nigdy nie kładź pacjenta w nasilonej duszności na płasko, chyba że wymaga RKO). Natychmiast oceń pracę oddechową, zdolność mówienia pełnymi zdaniami, sinicę, częstość oddechów, SpO2, EKG, RR oraz dokładnie osłuchaj symetrycznie pola płucne i okolicę krtani.",
+          "checklist": [
+            "Ustaw wygodną pozycję siedzącą i oceń wysiłek oddechowy (praca dodatkowych mięśni, zaciąganie międzyżebrzy, mowa urywana)",
+            "Zwróć uwagę na obraz osłuchowy: rozlane świsty, trzeszczenia u podstaw, „cicha klatka piersiowa”, jednostronne zniesienie szmeru lub stridor krtaniowy",
+            "Podłącz pulsoksymetr, monitor EKG i zmierz ciśnienie tętnicze oraz temperaturę",
+            "Sprawdź objawy towarzyszące: obrzęki kończyn dolnych, wypełnienie żył szyjnych, położenie tchawicy, ból w klatce piersiowej"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "dusz-tlen-decyzja",
+          "redFlag": "„Cicha klatka piersiowa” (brak słyszalnych świstów przy skrajnej duszności i senności) oznacza krytyczne upośledzenie przepływu powietrza i zagrażające zatrzymanie oddechu.",
+          "zrmTrap": "Zmuszenie pacjenta w obrzęku płuc lub ciężkim zaostrzeniu POChP do położenia się na noszach „żeby było łatwiej badać” natychmiast nasila hipoksemię."
+        },
+        {
+          "id": "dusz-tlen-decyzja",
+          "stepOrder": 2,
+          "phase": "Celowana tlenoterapia",
+          "type": "decision",
+          "title": "Celowana tlenoterapia: czy pacjent ma ryzyko niewydolności hiperkapnicznej (np. POChP)?",
+          "body": "Dobierz docelowy zakres saturacji przed podłączeniem tlenu. U pacjentów z rozpoznaną POChP, ciężką otyłością z zespołem hipowentylacji, zaawansowaną chorobą nerwowo-mięśniową lub deformacją klatki piersiowej stosuj kontrolowaną tlenoterapię z celem SpO2 88–92%. U pozostałych pacjentów z ostrą hipoksemią celuj w SpO2 94–98%.",
+          "checklist": [
+            "Zapytaj o rozpoznaną POChP, domową tlenoterapię lub wcześniejsze pobyty z powodu hiperkapnii",
+            "W krytycznej hipoksemii i zagrożeniu życia nigdy nie odmawiaj tlenu — miareczkuj jego podaż do celu natychmiast po wstępnym wyrównaniu",
+            "Monitoruj stan świadomości pod kątem senności mogącej świadczyć o narastającej hiperkapnii"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — ryzyko hiperkapnii (POChP): cel SpO2 88–92%",
+              "conditionType": "yes",
+              "targetNodeId": "dusz-tlen-pochp",
+              "emphasis": "primary"
+            },
+            {
+              "label": "NIE — pozostałe stany ostrej hipoksemii: cel SpO2 94–98%",
+              "conditionType": "no",
+              "targetNodeId": "dusz-tlen-standard",
+              "emphasis": "primary"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Niekontrolowana hiperoksja (utrzymywanie SpO2 99–100% maską z rezerwuarem) u pacjenta z POChP sprzyja ciężkiej hiperkapnii, kwasicy oddechowej i śpiączce.",
+          "zrmTrap": "Zbyt radykalne odebranie tlenu pacjentowi z POChP przy SpO2 poniżej 80% w obawie przed hiperkapnią — hipoksja zabija szybciej niż hiperkapnia, dlatego celujemy w 88–92%."
+        },
+        {
+          "id": "dusz-tlen-pochp",
+          "stepOrder": 3,
+          "phase": "Celowana tlenoterapia",
+          "type": "action",
+          "title": "Kontrolowana tlenoterapia dla grupy ryzyka hiperkapnii (cel SpO2 88–92%)",
+          "body": "Podaj tlen medyczny przez układ pozwalający na precyzyjne miareczkowanie (np. maska Venturiego lub ostrożnie miareczkowane wąsy tlenowe) tak, aby utrzymać SpO2 w przedziale 88–92%. Jeśli prowadzisz nebulizację u pacjenta z POChP, ogranicz czas jej trwania lub monitoruj pilnie SpO2 i stan świadomości, wracając od razu do docelowego zakresu.",
+          "checklist": [
+            "Miareczkuj tlen medyczny precyzyjnie do celu SpO2 88–92%",
+            "Obserwuj stan przytomności pacjenta (narastająca senność lub splątanie = alarm hiperkapnii)",
+            "Uzyskaj dostęp dożylny i przygotuj się do leczenia przyczynowego"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie (kontrolowany przepływ)",
+              "role": "Kontrolowana korekcja hipoksemii z celem SpO2 88–92% u chorych z ryzykiem hiperkapnii",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "dusz-roznicowanie",
+          "redFlag": "Narastająca senność i płytki oddech przy pozornie dobrym SpO2 u chorego na POChP wskazują na krytyczną hiperkapnię.",
+          "zrmTrap": "Pozostawienie maski z rezerwuarem na wysokim przepływie przez cały transport u pacjenta z POChP."
+        },
+        {
+          "id": "dusz-tlen-standard",
+          "stepOrder": 4,
+          "phase": "Celowana tlenoterapia",
+          "type": "action",
+          "title": "Standardowa celowana tlenoterapia (cel SpO2 94–98%)",
+          "body": "W ostrych stanach bez ryzyka retencji dwutlenku węgla podaj tlen medyczny dobrany do stopnia hipoksemii (w ciężkiej hipoksemii rozpocznij od maski z rezerwuarem, a następnie miareczkuj w dół do docelowego SpO2 94–98%). Uzyskaj dostęp dożylny i kontynuuj monitorowanie.",
+          "checklist": [
+            "Dobierz zestaw tlenowy do głębokości hipoksemii i miareczkuj do SpO2 94–98%",
+            "Zapewnij ciągłe monitorowanie SpO2, EKG i częstości oddechów",
+            "Załóż dostęp dożylny do dalszej farmakoterapii"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie",
+              "role": "Korekcja ostrej hipoksemii z celem SpO2 94–98%",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "dusz-roznicowanie",
+          "redFlag": "Brak poprawy saturacji mimo wysokiego stężenia tlenu sugeruje ciężki przeciek wewnątrzpłucny, obrzęk płuc, zatorowość płucną lub odmę prężną.",
+          "zrmTrap": "Ocena wydolności oddechowej wyłącznie po liczbie na pulsoksymetrze bez obserwacji wysiłku oddechowego i częstości oddechów."
+        },
+        {
+          "id": "dusz-roznicowanie",
+          "stepOrder": 5,
+          "phase": "Różnicowanie przyczyny",
+          "type": "decision",
+          "title": "Jaki jest dominujący obraz kliniczny i osłuchowy ostrej duszności?",
+          "body": "Zestaw wywiad, osłuchiwanie klatki piersiowej, ciśnienie tętnicze i zapis 12-odprowadzeniowego EKG, aby wybrać właściwą odnogę leczenia: obturację oskrzeli (POChP/astma), kardiogenny obrzęk płuc albo stan mechaniczny wymagający natychmiastowego odbarczenia lub udrożnienia (odma prężna / niedrożność górnych dróg oddechowych).",
+          "checklist": [
+            "Obturacja (POChP / astma): wydłużony wydech, rozlane świsty lub „cicha klatka”, wywiad chorób obturacyjnych",
+            "Kardiogenny obrzęk płuc: trzeszczenia u podstaw (często wysoko), ortopnoe, różowa pienista plwocina, zwykle wysokie RR, wywiad kardiologiczny (uwaga na „astmę sercową” ze świstami!)",
+            "Odma prężna lub niedrożność A: jednostronne zniesienie szmeru + odgłos bębenkowy + hipotonia/poszerzenie żył szyjnych ALBO stridor, ciało obce, obrzęk krtani"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "Obturacja oskrzeli — zaostrzenie POChP lub napad astmy",
+              "conditionType": "option",
+              "targetNodeId": "dusz-obturacja",
+              "emphasis": "primary"
+            },
+            {
+              "label": "Kardiogenny obrzęk płuc (niewydolność lewokomorowa)",
+              "conditionType": "option",
+              "targetNodeId": "dusz-obrzek-pluc",
+              "emphasis": "primary"
+            },
+            {
+              "label": "Odma prężna lub ostra niedrożność górnych dróg oddechowych",
+              "conditionType": "option",
+              "targetNodeId": "dusz-odma-gdo",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Pamiętaj również o zatorowości płucnej i anafilaksji jako przyczynach nagłej duszności — jeśli obraz nie pasuje do trzech powyższych ścieżek, aktywnie weryfikuj te rozpoznania.",
+          "zrmTrap": "Rozpoznanie „zaostrzenia astmy” u 75-letniego pacjenta z nadciśnieniem i obrzękami goleni wyłącznie dlatego, że słychać świsty — to klasyczna pułapka „astmy sercowej” w obrzęku płuc."
+        },
+        {
+          "id": "dusz-obturacja",
+          "stepOrder": 6,
+          "phase": "Ścieżka obturacyjna",
+          "type": "action",
+          "title": "Zaostrzenie POChP / napad astmy: nebulizacja i glikokortykosteroid",
+          "body": "Podaj szybko działający lek rozszerzający oskrzela w nebulizacji (salbutamol) oraz glikokortykosteroid systemowy (hydrokortyzon lub deksametazon) albo wziewny budezonid zgodnie ze stanem pacjenta i procedurą ZRM. W ciężkim, opornym na nebulizację napadzie astmy rozważ siarczan magnezu dożylnie w powolnym wlewie zgodnie z kompetencjami ZRM. Czujnie obserwuj pacjenta pod kątem wyczerpania i „cichej klatki piersiowej”.",
+          "checklist": [
+            "Włącz nebulizację z salbutamolem (u chorego na POChP kontroluj czas nebulizacji i docelowe SpO2 88–92%)",
+            "Podaj glikokortykosteroid systemowy (hydrokortyzon lub deksametazon) albo budezonid w nebulizacji zgodnie ze wskazaniami",
+            "W ciężkim, opornym napadzie astmy rozważ dożylny siarczan magnezu",
+            "Wykonaj EKG, jeśli istnieje podejrzenie współistniejącego OZW lub tachykardii arytmicznej"
+          ],
+          "substances": [
+            {
+              "inn": "Salbutamolum",
+              "route": "wziewnie (nebulizacja)",
+              "role": "Szybko działający beta-2-mimetyk rozszerzający oskrzela pierwszego rzutu",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Hydrocortisonum",
+              "route": "i.v.",
+              "role": "Glikokortykosteroid systemowy zmniejszający stan zapalny i obrzęk oskrzeli",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Dexamethasoni phosphas",
+              "route": "i.v.",
+              "role": "Alternatywny glikokortykosteroid systemowy w ciężkim zaostrzeniu",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Budesonidum",
+              "route": "wziewnie (nebulizacja)",
+              "role": "Glikokortykosteroid wziewny wspomagający leczenie obturacji",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Magnesii sulfas",
+              "route": "i.v. (powolny wlew)",
+              "role": "Rozważany w ciężkim, opornym na leczenie pierwszego rzutu napadzie astmy",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "dusz-ponowna-ocena",
+          "redFlag": "Zniknięcie świstów przy jednoczesnym spadku saturacji, narastającej senności i słabnącym oddechu nie oznacza poprawy, lecz krytyczną „cichą klatkę piersiową”.",
+          "zrmTrap": "Zastosowanie samej nebulizacji bez podania glikokortykosteroidu w ciężkim zaostrzeniu astmy lub POChP."
+        },
+        {
+          "id": "dusz-obrzek-pluc",
+          "stepOrder": 7,
+          "phase": "Ścieżka kardiogenna",
+          "type": "action",
+          "title": "Kardiogenny obrzęk płuc: pozycja, wsparcie oddechu, azotany i diuretyk",
+          "body": "Utrzymuj pozycję siedzącą (jeśli stan pozwala, ze spuszczonymi nogami), wykonaj 12-odprowadzeniowe EKG w celu wykluczenia OZW jako przyczyny obrzęku płuc. Jeśli zespół dysponuje nieinwazyjnym wspomaganiem oddechu (CPAP/NIV) i brak przeciwwskazań, wdróż je wcześnie. Przy podwyższonym ciśnieniu tętniczym kluczowe jest zmniejszenie obciążenia wstępnego i następczego za pomocą nitrogliceryny (po wykluczeniu przeciwwskazań), a przy cechach przewodnienia podaj furosemid; w ciężkim kryzysie nadciśnieniowym rozważ urapidyl zgodnie z uprawnieniami ZRM.",
+          "checklist": [
+            "Wykonaj 12-odprowadzeniowe EKG — ostry obrzęk płuc często maskuje OZW lub groźną tachyarytmię",
+            "Rozważ wczesne włączenie CPAP/NIV, jeśli jest na wyposażeniu ZRM i pacjent współpracuje",
+            "Przy wysokim RR podaj nitroglicerynę (po wykluczeniu hipotonii i inhibitorów PDE-5), kontrolując ciśnienie po podaniu",
+            "Przy objawach przewodnienia podaj furosemid i.v.; nie podawaj niepotrzebnych objętości płynów dożylnych"
+          ],
+          "substances": [
+            {
+              "inn": "Glyceroli trinitras",
+              "route": "s.l. / i.v.",
+              "role": "Zmniejszenie obciążenia wstępnego i następczego przy prawidłowym lub wysokim RR",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Furosemidum",
+              "route": "i.v.",
+              "role": "Diuretyk pętlowy zmniejszający zastój w krążeniu płucnym przy przewodnieniu",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Urapidilum",
+              "route": "i.v.",
+              "role": "Rozważany w ciężkim przełomie nadciśnieniowym wywołującym obrzęk płuc",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "dusz-ponowna-ocena",
+          "redFlag": "Kardiogenny obrzęk płuc z niskim ciśnieniem tętniczym (wstrząs kardiogenny) jest bezwzględnym przeciwwskazaniem do azotanów i wymaga pilnego wsparcia presyjnego oraz transportu na SOR/hemodynamikę.",
+          "zrmTrap": "Podanie salbutamolu w nebulizacji pacjentowi z „astmą sercową” (świstami w obrzęku płuc) wywołuje tachykardię, nasila niedokrwienie mięśnia sercowego i pogłębia obrzęk."
+        },
+        {
+          "id": "dusz-odma-gdo",
+          "stepOrder": 8,
+          "phase": "Stan mechaniczny",
+          "type": "decision",
+          "title": "Odma prężna czy ostra niedrożność górnych dróg oddechowych?",
+          "body": "Rozstrzygnij natychmiast, czy przyczyną krytycznej duszności jest odma opłucnowa prężna (jednostronne zniesienie szmeru pęcherzykowego, nadmiernie jawny odgłos opukowy, narastająca hipotonia, wstrząs obturacyjny), czy ostra niedrożność górnych dróg oddechowych (stridor, bezgłos, ciało obce, obrzęk krtani).",
+          "checklist": [
+            "Oceń symetrię ruchów klatki piersiowej, szmer pęcherzykowy po obu stronach i hemodynamikę",
+            "Wysłuchaj stridor wdechowy, oceń obecność ciała obcego lub obrzęku jamy ustnej i gardła"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "Odma opłucnowa prężna — natychmiastowe igłowe odbarczenie",
+              "conditionType": "option",
+              "targetNodeId": "dusz-odma-odbarczenie",
+              "emphasis": "danger"
+            },
+            {
+              "label": "Ostra niedrożność górnych dróg oddechowych (ciało obce / stridor)",
+              "conditionType": "option",
+              "targetNodeId": "dusz-niedroznosc-gdo",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Odma prężna i całkowita niedrożność górnych dróg oddechowych prowadzą do zatrzymania krążenia w ciągu kilku minut, jeśli nie zostaną usunięte mechanicznie.",
+          "zrmTrap": "Czekanie na potwierdzenie odmy prężnej badaniem obrazowym w szpitalu zamiast natychmiastowego odbarczenia w ZRM."
+        },
+        {
+          "id": "dusz-odma-odbarczenie",
+          "stepOrder": 9,
+          "phase": "Odbarczenie odmy",
+          "type": "action",
+          "title": "Igłowe odbarczenie odmy prężnej (samodzielne uprawnienie ratownika)",
+          "body": "Przy klinicznym rozpoznaniu odmy opłucnowej prężnej natychmiast wykonaj odbarczenie igłowe klatki piersiowej (samodzielna czynność ratownika medycznego wg Dz.U. 2025 poz. 576). Wprowadź odpowiednią kaniulę do odbarczania po górnym brzegu żebra w bezpiecznym miejscu anatomicznym (4./5. przestrzeń międzyżebrowa w linii pachowej przedniej lub środkowej, ewentualnie 2. przestrzeń w linii środkowo-obojczykowej), potwierdź ujście powietrza i poprawę parametrów hemodynamicznych oraz oddechowych.",
+          "checklist": [
+            "Zdezynfekuj pole, wybierz miejsce wkłucia (preferencyjnie 4./5. przestrzeń międzyżebrowa w linii pachowej przedniej/środkowej) i wkłuj się po górnym brzegu żebra",
+            "Potwierdź syk uchodzącego powietrza oraz poprawę SpO2, ciśnienia tętniczego i pracy oddechowej",
+            "Zabezpiecz kaniulę przed zagięciem i bacznie obserwuj pacjenta pod kątem nawrotu odmy w transporcie"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie",
+              "role": "Wsparcie oksygenacji podczas i po odbarczeniu odmy prężnej",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "dusz-ponowna-ocena",
+          "redFlag": "Zbyt krótka kaniula u pacjenta z grubą ścianą klatki piersiowej może nie dotrzeć do jamy opłucnej — brak poprawy po nakłuciu wymaga natychmiastowej weryfikacji położenia lub powtórzenia w alternatywnym miejscu.",
+          "zrmTrap": "Czekanie na pojawienie się przesunięcia tchawicy — to późny, często nieobecny objaw odmy prężnej."
+        },
+        {
+          "id": "dusz-niedroznosc-gdo",
+          "stepOrder": 10,
+          "phase": "Udrożnienie A",
+          "type": "action",
+          "title": "Ostra niedrożność górnych dróg oddechowych: udrożnienie, odsysanie lub leczenie obrzęku",
+          "body": "Przy podejrzeniu ciała obcego wdroż natychmiast postępowanie przeciwzadławieniowe (uderzenia międzyłopatkowe i uciśnięcia nadbrzusza u przytomnego z nieefektywnym kaszlem, a przy utracie przytomności RKO z kontrolą jamy ustnej i próbą usunięcia widocznego ciała obcego kleszczykami Magilla w laryngoskopii). Przy obrzęku krtani o podłożu alergicznym natychmiast przejdź na algorytm anafilaksji (adrenalina i.m. + rozważenie nebulizacji z adrenaliną); w izolowanym stridorze zapalnym rozważ nebulizację z adrenaliną i glikokortykosteroid.",
+          "checklist": [
+            "W zadławieniu natychmiast zastosuj sekwencję udrażniającą i przygotuj ssak oraz laryngoskop z kleszczykami Magilla",
+            "W obrzęku krtani na tle alergicznym natychmiast podaj adrenalinę domięśniowo (algorytm anafilaksji)",
+            "Przygotuj zestaw do trudnych dróg oddechowych oraz zapowiedz pilny transport"
+          ],
+          "substances": [
+            {
+              "inn": "Epinephrinum",
+              "route": "i.m. lub wziewnie (nebulizacja)",
+              "role": "Domięśniowo w obrzęku alergicznym/anafilaksji; wziewnie wspomagająco przy stridorze krtaniowym",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Budesonidum",
+              "route": "wziewnie (nebulizacja)",
+              "role": "Zmniejszenie obrzęku zapalnego górnych dróg oddechowych (np. zapalenie krtani)",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "dusz-ponowna-ocena",
+          "redFlag": "Próby usuwania ciała obcego „na ślepo” palcem z gardła mogą wepchnąć przeszkodę głębiej i zamienić częściową niedrożność w całkowitą.",
+          "zrmTrap": "Podawanie leków wziewnych pacjentowi z całkowitą niedrożnością mechaniczną zamiast natychmiastowego udrożnienia dróg oddechowych."
+        },
+        {
+          "id": "dusz-ponowna-ocena",
+          "stepOrder": 11,
+          "phase": "Ponowna ocena",
+          "type": "loop",
+          "title": "Ponowna ocena ABCDE po interwencji: czy stan oddechowy się stabilizuje?",
+          "body": "Po wdrożeniu celowanego leczenia powtórz pełną ocenę pracy oddechowej, osłuchiwania klatki piersiowej, częstości oddechów, SpO2, stanu świadomości i hemodynamiki. Sprawdź, czy pacjent reaguje na leczenie, czy też pojawiają się cechy niewydolności oddechowej wymagające natychmiastowej eskalacji.",
+          "checklist": [
+            "Oceń trend częstości oddechów, SpO2, mowy i wysiłku oddechowego",
+            "Powtórz osłuchiwanie klatki piersiowej (sprawdź nawrót świstów, ustępowanie trzeszczeń lub nawrót odmy)",
+            "Sprawdź stan przytomności (senność, pobudzenie hipoksemiczne lub splątanie = objawy wyczerpania)"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "NIE — pogorszenie, wyczerpanie oddechowe lub brak odpowiedzi",
+              "conditionType": "no",
+              "targetNodeId": "dusz-eskalacja",
+              "emphasis": "danger"
+            },
+            {
+              "label": "TAK — poprawa i stabilizacja parametrów",
+              "conditionType": "yes",
+              "targetNodeId": "dusz-transport",
+              "emphasis": "primary"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Spadek częstości oddechów z jednoczesnym narastaniem senności u skrajnie zmęczonego pacjenta to zwiastun zatrzymania oddechu, a nie poprawy.",
+          "zrmTrap": "Zaniechanie ponownego osłuchania po podaniu leków — bez porównania przed i po nie wiesz, czy terapia działa."
+        },
+        {
+          "id": "dusz-eskalacja",
+          "stepOrder": 12,
+          "phase": "Eskalacja",
+          "type": "escalation",
+          "title": "Niewydolność oddechowa: wspomaganie wentylacji, zabezpieczenie A i pilny transport",
+          "body": "Przy narastającym wyczerpaniu oddechowym, hipowentylacji, zaburzeniach świadomości lub opornej hipoksemii rozpocznij wspomaganie wentylacji (CPAP/NIV u pacjenta przytomnego i współpracującego albo wentylacja zastępcza workiem samorozprężalnym z tlenem i zaawansowane udrożnienie dróg oddechowych z kapnografią przy utracie przytomności lub nieskutecznym oddechu). Natychmiast zapowiedz krytyczny stan pacjenta w docelowym SOR.",
+          "checklist": [
+            "Wspomóż wentylację adekwatnie do przytomności pacjenta (CPAP/NIV vs worek samorozprężalny i przyrząd zaawansowany)",
+            "Podłącz kapnografię falową po zaawansowanym udrożnieniu dróg oddechowych",
+            "W ciężkiej obturacji unikaj zbyt szybkiej wentylacji (ryzyko pułapki powietrznej i auto-PEEP)",
+            "Zapowiedz z wyprzedzeniem pacjenta w SOR z informacją o potrzebie stanowiska resuscytacyjnego"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "dusz-transport",
+          "redFlag": "Zbyt szybka wentylacja zastępcza u pacjenta w ciężkim napadzie astmy lub zaostrzeniu POChP prowadzi do hiperinflacji płuc, spadku powrotu żylnego i zatrzymania krążenia w mechanizmie PEA.",
+          "zrmTrap": "Zbyt późna decyzja o wspomaganiu wentylacji — dopiero w chwili bezdechu."
+        },
+        {
+          "id": "dusz-transport",
+          "stepOrder": 13,
+          "phase": "Transport do SOR",
+          "type": "end",
+          "title": "Monitorowany transport do SOR w bezpiecznej pozycji",
+          "body": "Przetransportuj pacjenta do docelowego SOR w pozycji siedzącej lub półsiedzącej (lub odpowiednio zabezpieczonej po wspomaganiu wentylacji), z ciągłym monitorowaniem SpO2, EKG, częstości oddechów i RR. Przekaż w SOR wyjściowy obraz osłuchowy, zastosowany cel saturacji, podane leki z godzinami oraz odpowiedź kliniczną na leczenie.",
+          "checklist": [
+            "Utrzymuj pozycję siedzącą na noszach i nie przerywaj celowanej tlenoterapii podczas przenoszenia do karetki",
+            "Monitoruj stale trend SpO2, częstość oddechów i stan świadomości",
+            "Przekaż w SOR zwięzły raport różnicowy: osłuchiwanie wyjściowe i kontrolne, cel SpO2, zapis EKG i odpowiedź na interwencje"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Nawet krótkie przerwanie podaży tlenu podczas transportu po schodach może wywołać głęboką desaturację u ciężko chorego pacjenta.",
+          "zrmTrap": "Brak przenośnej butli tlenowej gotowej przy łóżku pacjenta przed rozpoczęciem znoszenia na krzesełku kardiologicznym."
+        }
+      ],
+      "redFlags": [
+        "„Cicha klatka piersiowa” oraz narastająca senność ze spadkiem częstości oddechów zapowiadają bezpośrednie zatrzymanie oddechu.",
+        "Niekontrolowana hiperoksja u pacjenta z POChP grozi narastającą hiperkapnią i śpiączką oddechową.",
+        "Jednostronne zniesienie szmeru pęcherzykowego z hipotonią wymaga natychmiastowego igłowego odbarczenia odmy prężnej na miejscu.",
+        "Kardiogenny obrzęk płuc z hipotonią (wstrząs kardiogenny) wyklucza podanie azotanów.",
+        "Zbyt szybka wentylacja zastępcza w ciężkiej obturacji oskrzeli powoduje pułapkę powietrzną i spadek rzutu serca."
+      ],
+      "zrmTraps": [
+        "Pułapka „astmy sercowej”: podanie salbutamolu na świsty u starszego pacjenta z kardiogennym obrzękiem płuc.",
+        "Kładzenie pacjenta w ostrej duszności na płasko zamiast badania i transportu w pozycji siedzącej.",
+        "Utrzymywanie maski z rezerwuarem przy SpO2 99–100% u chorego na POChP zamiast celu 88–92%.",
+        "Czekanie na przesunięcie tchawicy lub badanie obrazowe przed odbarczeniem odmy prężnej.",
+        "Przenoszenie pacjenta po schodach bez podłączonej przenośnej tlenoterapii."
+      ],
+      "escalationCriteria": [
+        "Brak poprawy lub narastające zmęczenie mięśni oddechowych mimo leczenia wstępnego — wczesne wsparcie wentylacji (CPAP/NIV lub wentylacja zastępcza).",
+        "Zaburzenia świadomości, sinica centralna, „cicha klatka piersiowa” lub oporna hipoksemia — natychmiastowa zapowiedź w SOR (stanowisko resuscytacyjne).",
+        "Kardiogenny obrzęk płuc ze wstrząsem lub współistniejącym STEMI — pilna teletransmisja EKG i koordynacja z ośrodkiem hemodynamiki.",
+        "Odma prężna po igłowym odbarczeniu lub nawrót objawów w transporcie — pilny transport na SOR z gotowością do ponownej dekompresji."
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "09-zaostrzenie-pochp",
+          "title": "Zaostrzenie POChP — celowana tlenoterapia i nebulizacja"
+        },
+        {
+          "scenarioId": "02-anafilaksja",
+          "title": "Anafilaksja — stridor i skurcz oskrzeli"
+        }
+      ],
+      "relatedDrugs": [
+        {
+          "inn": "Tlen medyczny",
+          "note": "Celowany: SpO2 88–92% w ryzyku hiperkapnii (POChP), 94–98% w pozostałych stanach."
+        },
+        {
+          "inn": "Salbutamolum",
+          "note": "Lek pierwszego wyboru w nebulizacji w obturacji oskrzeli (POChP/astma)."
+        },
+        {
+          "inn": "Hydrocortisonum",
+          "note": "Glikokortykosteroid systemowy w ciężkim zaostrzeniu astmy i POChP."
+        },
+        {
+          "inn": "Budesonidum",
+          "note": "Glikokortykosteroid wziewny w nebulizacji (obturacja, zapalenie krtani)."
+        },
+        {
+          "inn": "Magnesii sulfas",
+          "note": "Rozważany i.v. w ciężkim, opornym napadzie astmy."
+        },
+        {
+          "inn": "Glyceroli trinitras",
+          "note": "Kluczowe odciążenie krążenia płucnego w kardiogennym obrzęku płuc z wysokim RR."
+        },
+        {
+          "inn": "Furosemidum",
+          "note": "Diuretyk w przewodnieniu i kardiogennym obrzęku płuc."
+        },
+        {
+          "inn": "Epinephrinum",
+          "note": "Domięśniowo w obrzęku anafilaktycznym; wziewnie wspomagająco przy stridorze."
+        }
+      ],
+      "relatedLearningPaths": [
+        {
+          "pathId": "als",
+          "title": "ALS · zaawansowane"
+        },
+        {
+          "pathId": "torba",
+          "title": "Torba ZRM"
+        },
+        {
+          "pathId": "pulapki",
+          "title": "Pułapki kompetencji"
+        }
+      ]
+    },
+    {
+      "id": "alg-uraz-cabcde",
+      "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM",
+      "shortTitle": "Uraz <C>ABCDE",
+      "categoryId": "urazy",
+      "categoryLabel": "Urazy",
+      "subtitle": "Kontrola masywnego krwotoku, odma prężna, hipotensja permisywna vs TBI, ochrona termiczna i kryteria Centrum Urazowego",
+      "summary": "Kompleksowy algorytm postępowania z pacjentem po urazie wielonarządowym w warunkach ZRM: bezpieczeństwo i mechanizm urazu, priorytet <C> z wczesnym kwasem traneksamowym, racjonalne SMR w A, odma prężna i otwarta w B, rozgałęzienie wstrząsu krwotocznego (hipotensja permisywna vs przeciwwskazanie w ciężkim TBI) w C/D, pas miedniczny i walka z triadą śmierci w E oraz kwalifikacja do Centrum Urazowego.",
+      "estimatedReadMin": 6,
+      "status": "Treść do weryfikacji",
+      "sources": [
+        "Wytyczne Europejskiej Rady Resuscytacji (ERC) 2025 — Postępowanie w urazach i zatrzymaniu krążenia w urazie",
+        "Rozporządzenie Ministra Zdrowia z dnia 29 kwietnia 2025 r. (Dz.U. 2025 poz. 576) — medyczne czynności ratunkowe",
+        "Rozporządzenie Ministra Zdrowia z dnia 18 czerwca 2010 r. w sprawie centrum urazowego (Dz.U. 2010 nr 118 poz. 803 § 5–6)"
+      ],
+      "attribution": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+      "startNodeId": "uraz-start",
+      "nodes": [
+        {
+          "id": "uraz-start",
+          "stepOrder": 1,
+          "phase": "Miejsce i mechanizm",
+          "type": "start",
+          "title": "Bezpieczeństwo miejsca zdarzenia, mechanizm urazu i szybkie wrażenie ogólne",
+          "body": "Zanim podejdziesz do poszkodowanego, oceń bezpieczeństwo miejsca (ruch drogowy, pożar, prąd, agresja, niestabilna konstrukcja) i załóż środki ochrony indywidualnej. Równocześnie oceń mechanizm urazu (upadek z wysokości, wypadek komunikacyjny wysokoenergetyczny, potrącenie pieszego, uraz penetrujący) i zidentyfikuj natychmiast widoczny masywny krwotok zewnętrzny. Pamiętaj o ograniczeniu czasu pobytu na miejscu do niezbędnego minimum („load and go” przy obrażeniach zagrażających życiu).",
+          "checklist": [
+            "Zabezpiecz miejsce zdarzenia i oceń liczbę poszkodowanych oraz potrzebę wsparcia (PSP, Policja, LPR, dodatkowy ZRM)",
+            "Zidentyfikuj wysokoenergetyczny mechanizm urazu i oceń ogólny stan pacjenta w pierwszych sekundach",
+            "Wypatrz natychmiast masywne, tętnicze lub zagrażające życiu krwawienie zewnętrzne"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "uraz-c-krwotok",
+          "redFlag": "Wejście zespołu w niezabezpieczone miejsce zdarzenia mnoży liczbę poszkodowanych i opóźnia ratowanie pierwotnej ofiary.",
+          "zrmTrap": "Zbyt długie prowadzenie drobiazgowego badania drugorzędowego na miejscu zdarzenia u pacjenta z podejrzeniem krwotoku wewnętrznego."
+        },
+        {
+          "id": "uraz-c-krwotok",
+          "stepOrder": 2,
+          "phase": "<C> Masywny krwotok",
+          "type": "action",
+          "title": "<C> Kontrola masywnego krwotoku zewnętrznego i wczesny kwas traneksamowy",
+          "body": "Masywny krwotok zewnętrzny tamuj PRZED dalszą oceną dróg oddechowych. Zastosuj silny ucisk bezpośredni na ranę; w krwotoku z kończyny niepoddającym się uciskowi natychmiast załóż opaskę uciskową (stazę taktyczną) wysoko i ciasno aż do zatrzymania krwawienia, wyraźnie zapisując godzinę założenia. W miejscach przejściowych (pachwina, pacha, szyja) zastosuj ciasne upakowanie rany gazą lub opatrunkiem hemostatycznym z utrzymanym uciskiem. Po uzyskaniu dostępu naczyniowego u pacjenta z istotnym krwotokiem lub podejrzeniem krwotoku wewnętrznego jak najwcześniej podaj kwas traneksamowy dożylnie.",
+          "checklist": [
+            "Zastosuj bezpośredni ucisk, a w masywnym krwotoku kończynowym załóż opaskę uciskową aż do ustania krwawienia",
+            "Zapisz wyraźnie dokładną godzinę założenia opaski uciskowej na opasce i w dokumentacji",
+            "W ranach okolic przejściowych wykonaj upakowanie rany opatrunkiem hemostatycznym lub gazą z uciskiem",
+            "Zaplanuj wczesne dożylne podanie kwasu traneksamowego (największa skuteczność we wczesnym oknie od urazu)"
+          ],
+          "substances": [
+            {
+              "inn": "Tranexamic acid",
+              "route": "i.v.",
+              "role": "Wczesne działanie antyfibrynolityczne zmniejszające śmiertelność w masywnym krwotoku pourazowym",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "uraz-a-smr",
+          "redFlag": "Zbyt luźno założona opaska uciskowa zamyka jedynie odpływ żylny i dramatycznie nasila krwawienie zamiast je tamować.",
+          "zrmTrap": "Zdejmowanie przesiąkniętego opatrunku uciskowego zamiast dołożenia kolejnej warstwy lub przejścia na opaskę/upakowanie niszczy tworzący się skrzep."
+        },
+        {
+          "id": "uraz-a-smr",
+          "stepOrder": 3,
+          "phase": "A Drogi oddechowe i SMR",
+          "type": "action",
+          "title": "A — Drogi oddechowe oraz racjonalne ograniczenie ruchomości kręgosłupa (SMR)",
+          "body": "Udrożnij drogi oddechowe rękoczynem wysunięcia żuchwy (jaw thrust) bez nadmiernego odginania głowy, odessij krew lub treść z jamy ustnej i w razie potrzeby zastosuj rurkę ustno-gardłową lub zaawansowane udrożnienie z kapnografią. Wdrażaj racjonalne ograniczenie ruchomości kręgosłupa (SMR): u przytomnego, współpracującego pacjenta bez wskazań nie wymuszaj rutynowo sztywnego kołnierza ani twardej deski na cały transport; priorytetem jest zawsze drożność dróg oddechowych i komfortowy, stabilny transport na materacu próżniowym lub noszach z blokadą boczną.",
+          "checklist": [
+            "Udrożnij drogi oddechowe (wysunięcie żuchwy, ssak w gotowości, rurka lub przyrząd zaawansowany przy zagrożeniu drożności)",
+            "Zastosuj stabilizację ręczną głowy w linii neutralnej podczas interwencji przy podejrzeniu urazu kręgosłupa szyjnego",
+            "Stosuj racjonalne SMR — jeśli kołnierz utrudnia otwarcie ust, wentylację, nasila pobudzenie lub uciska żyły szyjne w TBI, zrezygnuj z niego na rzecz stabilizacji ręcznej i klocków bocznych"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "uraz-b-klatka",
+          "redFlag": "Sztywny kołnierz szyjny założony zbyt ciasno u pacjenta z urazem głowy utrudnia odpływ żylny z czaszki i podnosi ciśnienie śródczaszkowe.",
+          "zrmTrap": "Traktowanie unieruchomienia na twardej desce ortopedycznej jako celu samego w sobie — deska służy do ewakuacji, a do transportu preferowany jest materac próżniowy lub miękkie nosze."
+        },
+        {
+          "id": "uraz-b-klatka",
+          "stepOrder": 4,
+          "phase": "B Oddychanie",
+          "type": "decision",
+          "title": "B — Ocena klatki piersiowej: czy występuje odma prężna lub rana ssąca?",
+          "body": "Odsłoń szybko klatkę piersiową, obejrzyj symetrię ruchów i rany penetrujące, obmacaj ściany klatki pod kątem trzeszczeń podskórnych i niestabilności, osłuchaj symetrycznie pola płucne i zmierz SpO2. Rozstrzygnij natychmiast, czy pacjent wymaga pilnej interwencji klatki piersiowej z powodu odmy prężnej albo odmy otwartej.",
+          "checklist": [
+            "Sprawdź symetrię unoszenia klatki piersiowej, obecność ran wlotowych/wylotowych (również na plecach!) i odmy podskórnej",
+            "Osłuchaj pola płucne obustronnie i oceń wypełnienie żył szyjnych oraz hemodynamikę",
+            "Podłącz tlen medyczny przy hipoksemii lub podejrzeniu ciężkiego urazu klatki/TBI"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie",
+              "role": "Zapobieganie i leczenie hipoksemii w urazie wielonarządowym",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [
+            {
+              "label": "TAK — odma prężna lub rana ssąca klatki piersiowej",
+              "conditionType": "yes",
+              "targetNodeId": "uraz-b-interwencja",
+              "emphasis": "danger"
+            },
+            {
+              "label": "NIE — bez natychmiastowych cech odmy prężnej/otwartej, przejdź do C",
+              "conditionType": "no",
+              "targetNodeId": "uraz-c-wstrzas",
+              "emphasis": "primary"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Odma prężna u pacjenta urazowego szybko przechodzi we wstrząs obturacyjny i pourazowe zatrzymanie krążenia.",
+          "zrmTrap": "Nieobejrzenie pleców i pach pacjenta po urazie penetrującym powoduje przeoczenie rany ssącej."
+        },
+        {
+          "id": "uraz-b-interwencja",
+          "stepOrder": 5,
+          "phase": "B Interwencja ratująca życie",
+          "type": "action",
+          "title": "Odbarczenie odmy prężnej lub opatrunek zastawkowy w odmie otwartej",
+          "body": "Przy klinicznym rozpoznaniu odmy opłucnowej prężnej wykonaj natychmiast igłowe odbarczenie klatki piersiowej (samodzielna czynność ratownika medycznego wg Dz.U. 2025 poz. 576; preferencyjnie 4./5. przestrzeń międzyżebrowa w linii pachowej przedniej lub środkowej po górnym brzegu żebra). Przy ranie ssącej klatki piersiowej załóż wentylowany opatrunek zastawkowy na oczyszczoną ze śluzu i krwi skórę, a następnie obserwuj pacjenta pod kątem rozwoju odmy prężnej.",
+          "checklist": [
+            "W odmie prężnej wykonaj igłowe odbarczenie i oceń poprawę wentylacji oraz ciśnienia tętniczego",
+            "W odmie otwartej załóż opatrunek zastawkowy (wentylowany) i regularnie kontroluj jego drożność",
+            "Jeśli po założeniu opatrunku na ranę ssącą stan pacjenta gwałtownie się pogarsza, rozszczelnij opatrunek lub wykonaj odbarczenie odmy prężnej"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "uraz-c-wstrzas",
+          "redFlag": "Zatkany skrzepem opatrunek zastawkowy może przekształcić odmę otwartą w śmiertelną odmę prężną.",
+          "zrmTrap": "Opóźnianie odbarczenia odmy prężnej w oczekiwaniu na przyjazd zespołu wsparcia lub transport do szpitala."
+        },
+        {
+          "id": "uraz-c-wstrzas",
+          "stepOrder": 6,
+          "phase": "C Krążenie i wstrząs",
+          "type": "decision",
+          "title": "C — Ocena wstrząsu krwotocznego: czy współistnieje podejrzenie ciężkiego urazu mózgu (TBI)?",
+          "body": "Oceń perfuzję obwodową (skóra, tętno na tętnicy promieniowej i szyjnej, czas nawrotu kapilarnego, stan świadomości) oraz ciśnienie tętnicze, uzyskaj dwa pewne dostępy dożylne (lub dostęp doszpikowy). Zanim ustalisz strategię płynoterapii, oceń, czy pacjent ma cechy ciężkiego urazu czaszkowo-mózgowego (TBI) — to rozstrzyga, czy wolno stosować koncepcję hipotensji permisywnej.",
+          "checklist": [
+            "Uzyskaj pewny dostęp i.v. (najlepiej dwie kaniule o dużej średnicy) lub i.o. bez opóźniania wyjazdu z miejsca zdarzenia",
+            "Szukaj ukrytych źródeł krwawienia: klatka piersiowa, jama brzuszna, miednica, kości udowe („na podłodze i w czterech przestrzeniach”)",
+            "Oceń jednocześnie stan świadomości (GCS) i uraz głowy pod kątem ciężkiego TBI"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "Wstrząs krwotoczny BEZ podejrzenia ciężkiego TBI — strategia hipotensji permisywnej",
+              "conditionType": "no",
+              "targetNodeId": "uraz-c-permisywna",
+              "emphasis": "primary"
+            },
+            {
+              "label": "Podejrzenie ciężkiego TBI — TWARDY ZAKAZ hipotensji permisywnej!",
+              "conditionType": "yes",
+              "targetNodeId": "uraz-c-tbi",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Nawet pojedynczy epizod hipotonii lub hipoksji u pacjenta z ciężkim urazem czaszkowo-mózgowym drastycznie zwiększa śmiertelność i wtórne uszkodzenie mózgu.",
+          "zrmTrap": "Zalewanie pacjenta bez TBI dużymi objętościami zimnego płynu fizjologicznego prowadzi do rozcieńczenia czynników krzepnięcia, wypłukania skrzepu i hipotermii."
+        },
+        {
+          "id": "uraz-c-permisywna",
+          "stepOrder": 7,
+          "phase": "C Strategia bez TBI",
+          "type": "action",
+          "title": "Rozsądna płynoterapia i koncepcja hipotensji permisywnej (wyłącznie bez ciężkiego TBI)",
+          "body": "U pacjenta we wstrząsie krwotocznym bez podejrzenia ciężkiego urazu mózgu i bez opanowanego chirurgicznie krwotoku wewnętrznego unikaj agresywnej, wysokociśnieniowej resuscytacji płynowej. Podawaj małe, kontrolowane porcje ogrzanego zbilansowanego krystaloidu izotonicznego wyłącznie wtedy, gdy brakuje wyczuwalnego tętna na tętnicy promieniowej lub pacjent traci perfuzję mózgową, dążąc do minimalnego bezpiecznego ciśnienia perfuzyjnego do czasu pilnego zaopatrzenia chirurgicznego.",
+          "checklist": [
+            "Stosuj ogrzany zbilansowany krystaloid izotoniczny w małych, ostrożnie ocenianych porcjach",
+            "Monitoruj powrót tętna na tętnicy promieniowej i stan świadomości jako praktyczny wykładnik perfuzji",
+            "Pamiętaj: celem jest dowiezienie pacjenta na blok operacyjny bez wypłukiwania skrzepów, a nie normalizacja RR za wszelką cenę"
+          ],
+          "substances": [
+            {
+              "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+              "route": "i.v. / i.o.",
+              "role": "Ostrożna, miareczkowana płynoterapia podtrzymująca minimalną perfuzję narządową",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "uraz-d-neuro-bol",
+          "redFlag": "Przetaczanie dużych objętości zimnych krystaloidów przyspiesza triadę śmierci (koagulopatia, hipotermia, kwasica).",
+          "zrmTrap": "Zastosowanie hipotensji permisywnej u pacjenta z ciężkim urazem głowy lub rdzenia kręgowego — w tych grupach strategia ta jest twardo przeciwwskazana."
+        },
+        {
+          "id": "uraz-c-tbi",
+          "stepOrder": 8,
+          "phase": "C Strategia w ciężkim TBI",
+          "type": "action",
+          "title": "Ciężki TBI: twarde przeciwwskazanie do hipotensji permisywnej — chroń perfuzję mózgu!",
+          "body": "Przy podejrzeniu ciężkiego urazu czaszkowo-mózgowego (np. niski wynik GCS, anizokoria, uraz głowy z zaburzeniami świadomości) hipotensja permisywna jest BEZWZGLĘDNIE PRZECIWWKAZANA. Aktywnie zapobiegaj hipotonii i hipoksji: utrzymuj normowolemię zbilansowanym krystaloidem izotonicznym (w razie opornej hipotonii wsparcie presyjne zgodnie z uprawnieniami ZRM), dbaj o celowaną oksygenację i normokapnię oraz ułóż pacjenta z lekkim uniesieniem tułowia (jeśli pozwala na to stabilność kręgosłupa i krążenia).",
+          "checklist": [
+            "Utrzymuj prawidłowe ciśnienie perfuzyjne mózgu — unikaj nawet krótkich spadków RR",
+            "Utrzymuj prawidłową saturację (unikaj hipoksemii) i normokapnię pod kontrolą kapnografii przy wentylacji zastępczej",
+            "Nie stosuj rutynowej hiperwentylacji ani ciasnego kołnierza uciskającego żyły szyjne"
+          ],
+          "substances": [
+            {
+              "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+              "route": "i.v. / i.o.",
+              "role": "Utrzymanie normowolemii i zapobieganie hipotonii w ciężkim TBI",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Noradrenalinum",
+              "route": "i.v. (wlew kontrolowany)",
+              "role": "Wsparcie ciśnienia tętniczego przy utrzymującej się hipotonii zagrażającej perfuzji mózgu",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "uraz-d-neuro-bol",
+          "redFlag": "Połączenie hipotonii i hipoksji w ciężkim TBI podwaja śmiertelność — nie wolno dopuścić do żadnego z tych zaburzeń.",
+          "zrmTrap": "Rutynowa hiperwentylacja pacjenta z urazem głowy „na wszelki wypadek” obkurcza naczynia mózgowe i nasila niedokrwienie mózgu."
+        },
+        {
+          "id": "uraz-d-neuro-bol",
+          "stepOrder": 9,
+          "phase": "D Neurologia i analgezja",
+          "type": "action",
+          "title": "D — Ocena neurologiczna (GCS, źrenice, glikemia) i bezpieczna analgezja",
+          "body": "Wykonaj i udokumentuj wyjściową ocenę neurologiczną: skalę GCS (z rozbiciem na składowe), symetrię i reakcję źrenic na światło, ruchomość kończyn oraz obowiązkowy pomiar glikemii (hipoglikemia bywa przyczyną wypadku lub maskuje uraz głowy). Zapewnij adekwatną, bezpieczną analgezję (fentanyl jako lek o minimalnym wpływie hemodynamicznym lub morfina u stabilnego pacjenta), monitorując oddech i świadomość.",
+          "checklist": [
+            "Zapisz dokładny wynik GCS z godziną, wielkość i reaktywność źrenic oraz objawy ogniskowe",
+            "Zmierz glikemię u każdego pacjenta urazowego z zaburzeniami świadomości",
+            "Wdróż skuteczną analgezję dożylną (preferencyjnie fentanyl przy niestabilności krążeniowej)",
+            "Powtarzaj ocenę GCS i źrenic podczas transportu, aby uchwycić wczesne pogorszenie"
+          ],
+          "substances": [
+            {
+              "inn": "Fentanylum",
+              "route": "i.v.",
+              "role": "Silna analgezja urazowa z korzystnym profilem hemodynamicznym",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Morphini sulfas",
+              "route": "i.v.",
+              "role": "Alternatywna analgezja u hemodynamicznie stabilnego pacjenta urazowego",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "uraz-e-miednica-termika",
+          "redFlag": "Narastająca asymetria źrenic (anizokoria) ze spadkiem GCS świadczy o pilnie postępującym wgłobieniu mózgu.",
+          "zrmTrap": "Pominięcie pomiaru glikemii u kierowcy po wypadku — ciężka hipoglikemia może być pierwotną przyczyną utraty przytomności."
+        },
+        {
+          "id": "uraz-e-miednica-termika",
+          "stepOrder": 10,
+          "phase": "E Ekspozycja, miednica i termika",
+          "type": "action",
+          "title": "E — Pas miedniczny i aktywna ochrona przed hipotermią (triada śmierci)",
+          "body": "Wykonaj szybkie badanie całego ciała pod kątem przeoczonych ran i złamań, po czym natychmiast okryj pacjenta. Przy wysokoenergetycznym mechanizmie urazu z podejrzeniem niestabilnego złamania miednicy (lub wstrząsu bez oczywistego zewnętrznego źródła) nie wykonuj wielokrotnego badania stabilności miednicy — załóż pas miedniczny dokładnie na wysokości krętarzy większych kości udowych (z delikatną rotacją wewnętrzną stóp). Aktywnie walcz z hipotermią (zdejmij mokre ubranie, użyj folii termicznej, koca, ogrzewanej karetki i ciepłych płynów), aby przerwać triadę śmierci: hipotermię, kwasicę i koagulopatię.",
+          "checklist": [
+            "Przy podejrzeniu urazu miednicy załóż pas miedniczny na wysokości krętarzy większych bez wielokrotnego uciskania talerzy biodrowych",
+            "Usuń mokrą odzież, izoluj od zimnego podłoża i zastosuj aktywne oraz bierne ogrzewanie (folia, koc, ciepły przedział medyczny)",
+            "Unieruchom otwarte lub przemieszczone złamania kończyn w sposób nieopóźniający transportu"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "uraz-kwalifikacja-cu",
+          "redFlag": "Hipotermia rozwija się nawet latem w trakcie krwotoku i szybko upośledza układ krzepnięcia, napędzając śmiertelną triadę.",
+          "zrmTrap": "Założenie pasa miednicznego zbyt wysoko (na talerzach biodrowych zamiast na krętarzach większych) oraz wielokrotne „bujanie” miednicą przez kolejnych ratowników rozrywa skrzepy w splocie żylnym miednicy."
+        },
+        {
+          "id": "uraz-kwalifikacja-cu",
+          "stepOrder": 11,
+          "phase": "Kwalifikacja transportowa",
+          "type": "decision",
+          "title": "Kwalifikacja do Centrum Urazowego (Dz.U. 2010 nr 118 poz. 803 § 5–6)",
+          "body": "Oceń, czy pacjent spełnia polskie kryteria kwalifikacji do Centrum Urazowego (pacjent urazowy: co najmniej DWA z określonych rozporządzeniem ciężkich obrażeń anatomicznych ORAZ co najmniej DWA z określonych rozporządzeniem zaburzeń parametrów fizjologicznych: np. niskie ciśnienie skurczowe, tętno powyżej 120/min, zaburzenia częstości oddechów, niski wynik GCS lub niska saturacja). Uwzględnij czas dojazdu oraz możliwość zadysponowania Lotniczego Pogotowia Ratunkowego (LPR).",
+          "checklist": [
+            "Zweryfikuj jednocześnie kryteria anatomiczne (min. 2 ciężkie obrażenia określone w rozporządzeniu) i fizjologiczne (min. 2 zaburzone parametry życiowe)",
+            "Oceń czas transportu kołowego vs korzyść z wezwania LPR (szczególnie przy długim dojeździe do Centrum Urazowego)",
+            "Pamiętaj o wyjątkach wymagających najbliższego SOR w razie niemożności zabezpieczenia dróg oddechowych lub krytycznej niestabilności uniemożliwiającej daleki transport"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — spełnia kryteria Centrum Urazowego (lub pilne wskazanie do ośrodka urazowego)",
+              "conditionType": "yes",
+              "targetNodeId": "uraz-transport-cu",
+              "emphasis": "danger"
+            },
+            {
+              "label": "NIE — nie spełnia kryteriów CU, transport do najbliższego odpowiedniego SOR",
+              "conditionType": "no",
+              "targetNodeId": "uraz-transport-sor",
+              "emphasis": "primary"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Zawieź pacjenta spełniającego kryteria Centrum Urazowego do właściwego ośrodka od razu — transport pośredni przez mały szpital bez zaplecza chirurgiczno-neurochirurgicznego drastycznie opóźnia leczenie definitywne.",
+          "zrmTrap": "Mylenie samego wysokoenergetycznego mechanizmu urazu (np. rozbite auto przy prawidłowych parametrach) z pełną kwalifikacją do Centrum Urazowego albo odwrotnie — zignorowanie ciężkich kryteriów fizjologicznych."
+        },
+        {
+          "id": "uraz-transport-cu",
+          "stepOrder": 12,
+          "phase": "Transport do Centrum Urazowego",
+          "type": "escalation",
+          "title": "Pilny transport do Centrum Urazowego i wczesna zapowiedź dla Trauma Team",
+          "body": "Zainicjuj natychmiastowy transport do Centrum Urazowego (kołowo lub we współpracy z LPR) i przekaż wczesną zapowiedź (pre-alert) do zespołu urazowego (Trauma Team) w formacie MIST/ATMIST: wiek i płeć, czas i mechanizm urazu, stwierdzone obrażenia, parametry życiowe w trendzie oraz wykonane interwencje (godzina założenia opaski uciskowej, odbarczenie odmy, pas miedniczny, kwas traneksamowy, płyny).",
+          "checklist": [
+            "Przekaż z wyprzedzeniem zapowiedź telefoniczną do Centrum Urazowego (aktywacja Trauma Team przed przyjazdem karetki)",
+            "W trakcie drogi cyklicznie powtarzaj ocenę <C>ABCDE, sprawdzaj opaskę uciskową, kaniule, pas miedniczny i temperaturę",
+            "Przekaż kompletny raport urazowy z dokładnymi godzinami interwencji i trendem parametrów"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Brak wczesnej zapowiedzi do Centrum Urazowego marnuje kluczowe minuty na mobilizację sali operacyjnej, krwi i zespołu po przyjeździe ambulansu.",
+          "zrmTrap": "Przekazanie w raporcie wyłącznie pojedynczego pomiaru sprzed 20 minut zamiast aktualnego trendu tętna, RR i GCS."
+        },
+        {
+          "id": "uraz-transport-sor",
+          "stepOrder": 13,
+          "phase": "Transport do SOR",
+          "type": "end",
+          "title": "Monitorowany transport do odpowiedniego SOR z ciągłą reewaluacją <C>ABCDE",
+          "body": "Przetransportuj pacjenta do najbliższego odpowiedniego SOR dysponującego niezbędną diagnostyką obrazową i chirurgią. Utrzymuj ochronę termiczną, monitorowanie parametrów i ciągłą gotowość do zmiany kwalifikacji transportowej, jeśli w trakcie drogi stan pacjenta nagle się załamie.",
+          "checklist": [
+            "Utrzymuj ochronę przed wychłodzeniem i monitorowanie EKG, SpO2, RR oraz GCS",
+            "Reaguj natychmiast na spadek ciśnienia lub pogorszenie stanu świadomości w trakcie drogi",
+            "Przekaż w SOR pełny opis mechanizmu urazu, wszystkie znalezione obrażenia i wykonane interwencje z godzinami"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Krwiak śródczaszkowy lub krwawienie do jamy brzusznej mogą ujawnić się nagle w trakcie transportu u pozornie stabilnego pacjenta.",
+          "zrmTrap": "Zaniechanie powtarzania pomiaru ciśnienia tętniczego i GCS podczas transportu „stabilnego” pacjenta po wysokoenergetycznym wypadku."
+        }
+      ],
+      "redFlags": [
+        "Masywny krwotok zewnętrzny zabija w ciągu kilku minut — tamowanie <C> ma bezwzględny priorytet przed pozostałymi krokami.",
+        "Ciężki uraz czaszkowo-mózgowy (TBI) jest twardym przeciwwskazaniem do hipotensji permisywnej — każda hipotonia lub hipoksja pogłębia wtórne uszkodzenie mózgu.",
+        "Triada śmierci (hipotermia + kwasica + koagulopatia) rozwija się błyskawicznie nawet w ciepłym otoczeniu, jeśli nie chronisz pacjenta termicznie.",
+        "Odma prężna i zatkany opatrunek zastawkowy w odmie otwartej szybko prowadzą do pourazowego zatrzymania krążenia.",
+        "Narastająca anizokoria ze spadkiem GCS wskazuje na pilnie postępujące wgłobienie mózgu."
+      ],
+      "zrmTraps": [
+        "Zbyt długi pobyt na miejscu zdarzenia i pełne badanie drugorzędowe u pacjenta we wstrząsie krwotocznym zamiast szybkiego transportu.",
+        "Wielokrotne badanie stabilności miednicy („bujanie”) lub założenie pasa miednicznego zbyt wysoko (na talerzach zamiast na krętarzach większych).",
+        "Zalewanie pacjenta bez TBI dużymi objętościami zimnych krystaloidów zamiast rozsądnej płynoterapii z ochroną skrzepu.",
+        "Rutynowe zakładanie ciasnego sztywnego kołnierza szyjnego utrudniającego drożność A lub podnoszącego ICP w urazie głowy.",
+        "Brak zapisania godziny założenia opaski uciskowej oraz brak wczesnej zapowiedzi (pre-alert) do Centrum Urazowego."
+      ],
+      "escalationCriteria": [
+        "Spełnienie polskich kryteriów kwalifikacji do Centrum Urazowego (Dz.U. 2010 nr 118 poz. 803 § 5–6: min. 2 ciężkie obrażenia anatomiczne + min. 2 zaburzone parametry fizjologiczne) — pilny transport z pre-alertem do Trauma Team.",
+        "Długi czas dojazdu kołowego do Centrum Urazowego u ciężko poszkodowanego — wczesne rozważenie zadysponowania LPR.",
+        "Nieopanowany wstrząs krwotoczny, narastające pogorszenie GCS / anizokoria lub oporna hipoksemia — natychmiastowe skrócenie pobytu na miejscu i zapowiedź sali resuscytacyjnej.",
+        "Pourazowe zatrzymanie krążenia — natychmiastowe usuwanie odwracalnych przyczyn (krwotok, odma prężna, hipoksja) zgodnie z protokołem urazowego NZK."
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Wstrząs krwotoczny w urazie — kontrola krwotoku i płynoterapia"
+        }
+      ],
+      "relatedDrugs": [
+        {
+          "inn": "Tranexamic acid",
+          "note": "Wczesne dożylne leczenie antyfibrynolityczne w masywnym krwotoku pourazowym."
+        },
+        {
+          "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+          "note": "Ogrzany krystaloid: miareczkowany w hipotensji permisywnej (bez TBI) lub podtrzymujący normowolemię (w TBI)."
+        },
+        {
+          "inn": "Tlen medyczny",
+          "note": "Korekcja i prewencja hipoksemii w urazie klatki piersiowej i ciężkim TBI."
+        },
+        {
+          "inn": "Fentanylum",
+          "note": "Preferowana silna analgezja w urazie ze względu na korzystny profil hemodynamiczny."
+        },
+        {
+          "inn": "Morphini sulfas",
+          "note": "Alternatywna analgezja u pacjenta stabilnego hemodynamicznie."
+        },
+        {
+          "inn": "Noradrenalinum",
+          "note": "Wsparcie ciśnienia perfuzyjnego przy opornej hipotonii w ciężkim TBI."
+        }
+      ],
+      "relatedLearningPaths": [
+        {
+          "pathId": "urazy",
+          "title": "Urazy"
+        },
+        {
+          "pathId": "torba",
+          "title": "Torba ZRM"
+        },
+        {
+          "pathId": "pulapki",
+          "title": "Pułapki kompetencji"
+        }
+      ]
+    }
+  ]
+}

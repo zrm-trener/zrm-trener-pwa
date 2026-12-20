@@ -7,6 +7,7 @@ import { FREE_SCENARIOS } from "../config.js";
 import { displayOrder } from "../shuffle.js";
 import { installEntry } from "./install.js";
 import { lekiPanel, lekCardScreen, loadLeki } from "./wiedza.js";
+import { algorytmyPanel, algorytmDetailScreen, loadAlgorytmy } from "./algorytmy.js";
 import { dailyQuizEntryCard } from "./daily-quiz.js";
 import { prasowkaStartCard } from "./prasowka.js";
 
@@ -417,7 +418,7 @@ export async function wiedzaScreen() {
     btns.forEach((b) => { const on = b.dataset.seg === seg; b.setAttribute("aria-pressed", String(on)); }); // 0.8.5 build 39: tylko aria-pressed; znacznik ✓ pokazuje/ukrywa CSS (.seg-wiedza), bez mutacji DOM
     await show();
   } }, icon("check"), label));
-  const show = async () => { body.replaceChildren(seg === "leki" ? await lekiPanel() : staticPanel(seg)); };
+  const show = async () => { body.replaceChildren(seg === "algorytmy" ? await algorytmyPanel() : seg === "leki" ? await lekiPanel() : staticPanel(seg)); };
   await show();
   return tabScreen("wiedza", "Wiedza", [
     h("div", { class: "seg seg-wiedza", role: "group", "aria-label": "Dział wiedzy" }, btns),
@@ -427,6 +428,7 @@ export async function wiedzaScreen() {
 
 export async function wiedzaItemScreen(id) {
   if ((await loadLeki()).byId.has(id)) return lekCardScreen(id);
+  if ((await loadAlgorytmy()).byId.has(id)) return algorytmDetailScreen(id);
   const w = await loadJSON("./content/wiedza.json");
   const i = w.items.find((x) => x.id === id);
   if (!i) return go("#/wiedza");

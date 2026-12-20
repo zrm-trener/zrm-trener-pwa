@@ -17,6 +17,7 @@ import { prasowkaScreen, prasowkaArchiveScreen } from "./screens/prasowka.js";
 import { profilScreen, ustawieniaScreen, wygladScreen, prywatnoscScreen, zakupScreen, zrodlaScreen, oAplikacjiScreen, kontaktScreen, offlineScreen, zglosScreen } from "./screens/account.js";
 import { adminScreen } from "./screens/admin.js";
 import { osluchiwanieHomeScreen, osluchiwanieLessonScreen, osluchiwanieQuizScreen, osluchiwanieLicensesScreen } from "./screens/osluchiwanie.js";
+import { algorytmDetailScreen } from "./screens/algorytmy.js";
 
 const app = document.getElementById("app");
 const BOOT_AT = Date.now();
@@ -47,6 +48,8 @@ const ROUTES = [
   [/^\/powtorki$/, reviewsScreen],
   [/^\/powtorki\/sesja$/, reviewSessionScreen],
   [/^\/wiedza$/, wiedzaScreen],
+  [/^\/wiedza\/algorytmy$/, () => { sessionStorage.setItem("zrm-wiedza-seg", "algorytmy"); return wiedzaScreen(); }],
+  [/^\/wiedza\/algorytmy\/([\w-]+)$/, (m) => algorytmDetailScreen(m[1])],
   [/^\/wiedza\/([\w-]+)$/, (m) => wiedzaItemScreen(m[1])],
   [/^\/postepy$/, postepyScreen],
   [/^\/profil$/, profilScreen],
