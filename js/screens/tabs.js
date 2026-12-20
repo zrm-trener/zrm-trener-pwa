@@ -113,7 +113,17 @@ export async function naukaScreen() {
             h("span", { class: "s", style: { display: "block" }, "data-testid": `path-${p.id}-sub` }, p.lessons.some(hasRichLesson) ? `${p.lessons.length} ${plural(p.lessons.length, "lekcja", "lekcje", "lekcji")}${p.subtitle ? ` · ${p.subtitle}` : ""} · ${p.status || REVIEW_LABEL}` : p.subtitle || `Dalej: ${next ? next.title : "—"}`),
             h("div", { class: `bar ${p.category}`, style: { marginTop: "6px" } }, h("i", { style: { width: `${(d / p.lessons.length) * 100}%` } }))));
       })),
-    n.later.map((l) => h("div", { class: "card outlined row", "aria-disabled": "true" }, icon("ear"), h("div", { class: "grow" }, h("b", {}, l.title), h("p", { class: "small muted" }, l.subtitle)), h("span", { class: "tag tag-later" }, "PÓŹNIEJ"))),
+    (() => {
+      const oslIds = ["l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8"];
+      const oslDone = oslIds.filter((id) => s.lessons?.[`osluch:${id}`] === "done").length;
+      return h("a", { class: "list-item", href: "#/nauka/osluchiwanie", "data-testid": "path-osluchiwanie" },
+        h("span", { class: "lead cat-bls" }, icon("ear")),
+        h("span", { class: "grow" },
+          h("span", { class: "row" }, h("b", { class: "grow" }, "Osłuchiwanie"), h("span", { class: "small tnum" }, `${oslDone} z ${oslIds.length}`)),
+          h("span", { class: "s", style: { display: "block" }, "data-testid": "path-osluchiwanie-sub" }, `${oslIds.length} lekcji · płuca i serce, pytania z dźwiękiem · ${REVIEW_LABEL}`),
+          h("div", { class: "bar bls", style: { marginTop: "6px" } }, h("i", { style: { width: `${(oslDone / oslIds.length) * 100}%` } }))));
+    })(),
+    n.later.filter((l) => l.id !== "osluch").map((l) => h("div", { class: "card outlined row", "aria-disabled": "true" }, icon("ear"), h("div", { class: "grow" }, h("b", {}, l.title), h("p", { class: "small muted" }, l.subtitle)), h("span", { class: "tag tag-later" }, "PÓŹNIEJ"))),
     [n.highlight, ...n.paths].every((p) => p.lessons.some(hasRichLesson)) ? t15Footer() : mockFooter("Lekcje"),
   ]);
 }

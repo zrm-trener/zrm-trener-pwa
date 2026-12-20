@@ -1,0 +1,2434 @@
+{
+  "id": "osluchiwanie",
+  "category": "osluchiwanie",
+  "title": "Osłuchiwanie",
+  "subtitle": "płuca i serce, pytania z dźwiękiem",
+  "free": true,
+  "sourcesLabel": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576); zbiory audio: KAUH (Fraiwan i in., 2021, CC BY 4.0) oraz Wikimedia Commons HROgg (James Heilman, MD, CC0 1.0)",
+  "status": "Treść do weryfikacji",
+  "educationalNote": "Materiał edukacyjny, nie do użytku przy pacjencie. Nagrania pochodzą z publicznie udostępnionych zbiorów naukowych. Autorzy zbiorów nie są związani z ZRM Trener i nie popierają aplikacji. Opisy kliniczne, scenariusze i symulacje są autorstwa ZRM Trener.",
+  "contentVersion": "nauka-osluchiwanie-v1",
+  "reviewStatus": "szkic przed recenzją i odsłuchem Pawła",
+  "audioBaseDir": "audio/",
+  "audioRegistryRef": "rejestr-audio-licencje-v1.json",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Lekcja 1 · Technika osłuchiwania płuc w ZRM i szmer pęcherzykowy prawidłowy",
+      "subtitle": "symetria L/P, punkty na przodzie i tyle klatki, norma vs oddech oskrzelowy",
+      "minutes": 9,
+      "summary": "Prawidłowa technika osłuchiwania klatki piersiowej w realiach karetki, lokalizacja symetrycznych punktów na przodzie, bokach i plecach oraz odróżnianie prawidłowego szmeru pęcherzykowego od szmeru oskrzelowego.",
+      "sections": [
+        {
+          "heading": "Osłuchiwanie w warunkach ZRM — jak słyszeć mimo hałasu",
+          "paragraphs": [
+            "Osłuchiwanie płuc jest kluczowym elementem oceny B (Breathing) w schemacie ABCDE, ale w warunkach przedszpitalnych bywa utrudnione przez hałas silnika karetki, rozmowy świadków i syreny. Jeżeli stan pacjenta na to pozwala, badanie warto wykonać jeszcze na miejscu zdarzenia lub na postoju ambulansu, z wyłączonym radiem i przyciszoną wentylacją. W trakcie nauki w aplikacji ćwicz na słuchawkach dokanałowych lub nausznych — dźwięki osłuchowe mają niską częstotliwość (głównie 50–500 Hz) i na głośniku telefonu są niemal niesłyszalne.",
+            "Membranę stetoskopu przykładaj bezpośrednio do gołej skóry pacjenta — nigdy przez grubą odzież, bo tarcie tkaniny imituje trzeszczenia. Poproś przytomnego pacjenta o nieco głębsze, spokojne oddechy przez otwarte usta (oddychanie przez nos generuje szumy z jamy nosowo-gardłowej). Zawsze wysłuchaj co najmniej jednego pełnego cyklu wdech–wydech w każdym punkcie i porównuj analogiczne punkty po stronie lewej i prawej."
+          ]
+        },
+        {
+          "heading": "Punkty osłuchowe — przód, pachy i tył klatki piersiowej",
+          "paragraphs": [
+            "Z przodu klatki piersiowej oceniamy symetrycznie po stronie lewej i prawej: szczyty płuc w dole nadobojczykowym nad obojczykiem, pola górne w II przestrzeni międzyżebrowej w linii środkowoobojczykowej, pola środkowe w IV przestrzeni międzyżebrowej w linii środkowoobojczykowej (po prawej płat środkowy, po lewej język płuca) oraz pola dolne boczne w VI przestrzeni międzyżebrowej w linii pachowej środkowej.",
+            "Z tyłu klatki piersiowej (najbardziej wydajna droga oceny płatów dolnych) prosimy pacjenta o skrzyżowanie rąk na klatce piersiowej, aby odsunąć łopatki na boki — kość łopatki silnie tłumi dźwięki oddechowe. Osłuchujemy symetrycznie: szczyty płuc z tyłu w okolicy nadłopatkowej na poziomie grzebienia łopatki, pola górne w przestrzeni międzyłopatkowej na wysokości ok. Th3 (linia przykręgosłupowa), pola środkowe między przyśrodkowym brzegiem łopatki a kręgosłupem na wysokości ok. Th5–Th6 oraz podstawy płuc poniżej dolnego kąta łopatki na wysokości ok. Th8–Th10 w linii łopatkowej."
+          ]
+        },
+        {
+          "heading": "Szmer pęcherzykowy prawidłowy a szmer oskrzelowy",
+          "paragraphs": [
+            "Prawidłowy szmer pęcherzykowy jest miękki, cichy i niskotonowy. Słychać go przez cały wdech oraz przez pierwszą, krótką część wydechu (proporcja słyszalnego wdechu do wydechu wynosi w przybliżeniu 3:1), bez wyraźnej pauzy między fazami. Taki obraz świadczy o drożnych drogach oddechowych i prawidłowo upowietrznionym miąższu płucnym w badanym polu.",
+            "Szmer oskrzelowy jest głośniejszy, ostrzejszy, wyższy tonem i przypomina przepływ powietrza przez rurkę — słyszalny wyraźnie zarówno w trakcie wdechu, jak i całego wydechu, często z krótką przerwą między wdechem a wydechem. Fizjologicznie słychać go wyłącznie nad tchawicą i dużymi oskrzelami (rękojeść mostka). Jeśli szmer oskrzelowy pojawia się na obwodzie płuca (np. u podstawy), oznacza to zagęszczenie miąższu (konsolidację), najczęściej w przebiegu płatowego zapalenia płuc."
+          ]
+        },
+        {
+          "heading": "Najczęstsze artefakty osłuchowe i błędy techniczne",
+          "paragraphs": [
+            "Gęste owłosienie na klatce piersiowej potrafi łudząco przypominać trzeszczenia drobnobańkowe — pomocne bywa mocniejsze, stabilne dociśnięcie membrany (bez przesuwania) lub lekkie zwilżenie skóry. Drżenie mięśniowe z zimna daje niskotonowe dudnienie maskujące ciche szmery. Ocieranie przewodów stetoskopu o ubranie, pasy noszy czy rękawiczki wprowadza trzaski, które znikają po unieruchomieniu przewodu."
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "Osłuchujesz podstawę prawego płuca u 32-letniego mężczyzny zgłaszającego niepokój po stresującej sytuacji. SpO2 99%, częstość oddechów 14/min. Odsłuchaj nagranie i wskaż prawidłowe rozpoznanie zjawiska.",
+          "questionType": "rozpoznaj_dzwiek",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Podstawy płuc, tył, strona prawa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Podstawa płuca prawego, tył",
+              "file": "audio/pluca-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Miękki, równomierny, niskotonowy szmer słyszalny przez cały wdech i początek wydechu, bez dodatkowych szmerów (świstów ani trzeszczeń).",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Świsty wydechowe świadczące o skurczu oskrzeli."
+            },
+            {
+              "key": "B",
+              "text": "Prawidłowy szmer pęcherzykowy bez szmerów dodatkowych."
+            },
+            {
+              "key": "C",
+              "text": "Trzeszczenia drobnobańkowe typowe dla obrzęku płuc."
+            },
+            {
+              "key": "D",
+              "text": "Szmer oskrzelowy wskazujący na masywną konsolidację płuca."
+            }
+          ],
+          "correct": "B",
+          "explanation": "Nagranie przedstawia miękki, niskotonowy szmer z dominującą fazą wdechu i krótkim, cichym początkiem wydechu bez szmerów dodatkowych — jest to prawidłowy szmer pęcherzykowy.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (ocena ABCDE — Breathing); badanie fizykalne układu oddechowego."
+        },
+        {
+          "question": "Porównujesz dwa nagrania: punkt A (pole górne, tył, strona prawa) oraz punkt B (podstawa płuca, tył, strona prawa) u 64-letniego pacjenta z gorączką 39°C i kaszlem. Co słychać w punkcie B w porównaniu z punktem A?",
+          "questionType": "porownaj_punkty",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Pola górne, tył, strona prawa — przestrzeń międzyłopatkowa na wysokości ok. Th3, linia przykręgosłupowa"
+            },
+            {
+              "view": "tył",
+              "point": "Podstawy płuc, tył, strona prawa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Punkt A — pole górne prawe, tył",
+              "file": "audio/pluca-norma-02.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Miękki, cichy szmer pęcherzykowy z krótkim wydechem.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            },
+            {
+              "label": "Punkt B — podstawa płuca prawego, tył",
+              "file": "audio/pluca-oskrzelowy-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Głośniejszy, ostry, rurowy szmer o wyraźnym i długim wydechu, słyszalny wyraźnie w obu fazach oddechu.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "W obu punktach słychać symetryczny, prawidłowy szmer pęcherzykowy."
+            },
+            {
+              "key": "B",
+              "text": "W punkcie B szmer jest całkowicie zniesiony jak w odmie opłucnowej."
+            },
+            {
+              "key": "C",
+              "text": "W punkcie B słychać patologiczny szmer oskrzelowy sugerujący zagęszczenie miąższu (konsolidację)."
+            },
+            {
+              "key": "D",
+              "text": "W punkcie B dominuje wysoki stridor wdechowy z poziomu krtani."
+            }
+          ],
+          "correct": "C",
+          "explanation": "Szmer oskrzelowy nad obwodowym polem płucnym (podstawą płuca) jest zjawiskiem patologicznym — bezpowietrzny, zagęszczony miąższ lepiej przewodzi dźwięki z dużych oskrzeli, co typowo występuje w zapaleniu płuc.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; półologia układu oddechowego — różnicowanie szmeru pęcherzykowego i oskrzelowego."
+        },
+        {
+          "question": "Chcesz prawidłowo osłuchać szczyty płuc z tyłu klatki piersiowej u siedzącego pacjenta. Gdzie dokładnie przyłożysz membranę stetoskopu?",
+          "questionType": "wskaz_punkt",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Szczyt płuca, tył (okolica nadłopatkowa), strona lewa i prawa — na poziomie grzebienia łopatki"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Wzorzec prawidłowego szmeru w górnym polu płucnym",
+              "file": "audio/pluca-norma-02.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Prawidłowy, miękki szmer pęcherzykowy bez szmerów dodatkowych.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "W okolicy nadłopatkowej, przyśrodkowo na poziomie grzebienia łopatki (symetrycznie po stronie lewej i prawej)."
+            },
+            {
+              "key": "B",
+              "text": "Bezpośrednio na środku kości łopatki, aby wygłuszyć hałas z zewnątrz."
+            },
+            {
+              "key": "C",
+              "text": "Na bocznej powierzchni szyi, tuż pod kątem żuchwy."
+            },
+            {
+              "key": "D",
+              "text": "Wyłącznie poniżej dolnego kąta łopatki na wysokości Th10."
+            }
+          ],
+          "correct": "A",
+          "explanation": "Szczyty płuc z tyłu osłuchuje się w okolicy nadłopatkowej na poziomie grzebienia łopatki (ok. Th2), możliwie blisko kręgosłupa, unikając grubej kości łopatki i mięśni karku.",
+          "source": "Standard badania przedmiotowego klatki piersiowej w ZRM (spójny z mapą punktów osłuchowych ZRM Trener)."
+        },
+        {
+          "question": "Podczas osłuchiwania pleców pacjent siedzi wyprostowany z rękami opuszczonymi wzdłuż tułowia, przez co łopatki przysłaniają przestrzeń międzyłopatkową. Jak poprawnie skorygować badanie?",
+          "questionType": "wskaz_punkt",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Pola środkowe, tył, strona lewa i prawa — przestrzeń międzyłopatkowa (między przyśrodkowym brzegiem łopatki a kręgosłupem), na wysokości ok. Th5–Th6"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Prawidłowy szmer po odsunięciu łopatek",
+              "file": "audio/pluca-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Czysty szmer pęcherzykowy, wyraźny w obu symetrycznych punktach.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Osłuchiwać przez koszulkę bawełnianą, aby nie tracić czasu na rozbieranie pacjenta."
+            },
+            {
+              "key": "B",
+              "text": "Przykładać membranę bezpośrednio na grzebień łopatki i prosić o płytki oddech przez nos."
+            },
+            {
+              "key": "C",
+              "text": "Zbadać wyłącznie prawą połowę klatki piersiowej, a lewą pominąć z powodu serca."
+            },
+            {
+              "key": "D",
+              "text": "Poprosić pacjenta o skrzyżowanie rąk na klatce piersiowej i osłuchiwać symetrycznie w przestrzeni międzyłopatkowej (lewa vs prawa strona) przy oddechu przez otwarte usta."
+            }
+          ],
+          "correct": "D",
+          "explanation": "Skrzyżowanie rąk na klatce piersiowej odwodzi łopatki na boki i odsłania przestrzeń międzyłopatkową (Th3–Th6). Symetryczne porównanie strony lewej i prawej na każdym poziomie pozwala szybko wychwycić asymetrię.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; technika badania fizykalnego płuc w ZRM."
+        },
+        {
+          "question": "U 68-letniego pacjenta z gorączką, dreszczami i SpO2 90% nad podstawą prawego płuca słyszysz dźwięk z nagrania. Lewa strona jest czysta (szmer pęcherzykowy). Jaka powinna być pierwsza sekwencja działań ZRM?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Podstawy płuc, tył, strona prawa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Podstawa płuca prawego, tył",
+              "file": "audio/pluca-oskrzelowy-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Wyraźny, głośny szmer oskrzelowy w obrębie prawej podstawy płuca.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Natychmiast wykonać igłowe odbarczenie prawej jamy opłucnej."
+            },
+            {
+              "key": "B",
+              "text": "Ułożyć pacjenta w pozycji półsiedzącej, włączyć tlenoterapię celowaną (SpO2 94–98% bez ryzyka hiperkapnii), dokończyć ocenę ABCDE i przetransportować do szpitala z podejrzeniem zapalenia płuc."
+            },
+            {
+              "key": "C",
+              "text": "Pozostawić pacjenta w domu, ponieważ szmer oskrzelowy u podstawy płuca jest wariantem normy."
+            },
+            {
+              "key": "D",
+              "text": "Podać natychmiast 0,5 mg adrenaliny domięśniowo."
+            }
+          ],
+          "correct": "B",
+          "explanation": "Szmer oskrzelowy u podstawy płuca w połączeniu z gorączką i hipoksemią wskazuje na konsolidację miąższu (zapalenie płuc), a nie odmę prężną ani anafilaksję. Postępowanie w ZRM obejmuje tlenoterapię celowaną, monitorowanie parametrów i transport do szpitala.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (ocena ABCDE, tlenoterapia); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+        }
+      ],
+      "durationMin": 9,
+      "state": "free",
+      "status": "Treść do weryfikacji",
+      "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie",
+      "quiz": {
+        "question": "Osłuchujesz podstawę prawego płuca u 32-letniego mężczyzny zgłaszającego niepokój po stresującej sytuacji. SpO2 99%, częstość oddechów 14/min. Odsłuchaj nagranie i wskaż prawidłowe rozpoznanie zjawiska.",
+        "questionType": "rozpoznaj_dzwiek",
+        "auscultationPoints": [
+          {
+            "view": "tył",
+            "point": "Podstawy płuc, tył, strona prawa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+          }
+        ],
+        "audioClips": [
+          {
+            "label": "Podstawa płuca prawego, tył",
+            "file": "audio/pluca-norma-01.m4a",
+            "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+            "textDescription": "Miękki, równomierny, niskotonowy szmer słyszalny przez cały wdech i początek wydechu, bez dodatkowych szmerów (świstów ani trzeszczeń).",
+            "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+          }
+        ],
+        "textDescriptionHiddenByDefault": true,
+        "options": [
+          {
+            "key": "A",
+            "text": "Świsty wydechowe świadczące o skurczu oskrzeli."
+          },
+          {
+            "key": "B",
+            "text": "Prawidłowy szmer pęcherzykowy bez szmerów dodatkowych."
+          },
+          {
+            "key": "C",
+            "text": "Trzeszczenia drobnobańkowe typowe dla obrzęku płuc."
+          },
+          {
+            "key": "D",
+            "text": "Szmer oskrzelowy wskazujący na masywną konsolidację płuca."
+          }
+        ],
+        "correct": "B",
+        "explanation": "Nagranie przedstawia miękki, niskotonowy szmer z dominującą fazą wdechu i krótkim, cichym początkiem wydechu bez szmerów dodatkowych — jest to prawidłowy szmer pęcherzykowy.",
+        "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (ocena ABCDE — Breathing); badanie fizykalne układu oddechowego."
+      }
+    },
+    {
+      "id": "l2",
+      "title": "Lekcja 2 · Świsty wydechowe i wdechowe (astma, POChP, anafilaksja)",
+      "subtitle": "obturacja dolnych dróg oddechowych i pułapka cichej klatki piersiowej",
+      "minutes": 9,
+      "summary": "Rozpoznawanie świstów wydechowych i wdechowo-wydechowych w astmie, POChP i anafilaksji, wczesne wyłapywanie „cichej klatki piersiowej” oraz leczenie obturacji w ramach uprawnień ratownika ZRM.",
+      "sections": [
+        {
+          "heading": "Skąd biorą się świsty — mechanizm obturacji",
+          "paragraphs": [
+            "Świsty (wheezes) to ciągłe, wysokotonowe, muzykalne dźwięki przypominające gwizd, powstające przy przepływie powietrza przez zwężone oskrzela i oskrzeliki. Zwężenie wynika ze skurczu mięśni gładkich oskrzeli, obrzęku błony śluzowej oraz zalegania gęstej wydzieliny.",
+            "W fizjologii podczas wydechu drogi oddechowe ulegają dodatkowemu dynamicznemu zwężeniu — dlatego w początkowej i umiarkowanej obturacji świsty pojawiają się najpierw w fazie wydechu (świsty wydechowe) i wydłużają czas wydechu. Gdy skurcz oskrzeli staje się ciężki, świsty są słyszalne zarówno podczas wydechu, jak i wdechu (świsty wdechowo-wydechowe)."
+          ]
+        },
+        {
+          "heading": "Świsty polifoniczne a monofoniczne",
+          "paragraphs": [
+            "Rozlane, wielotonowe (polifoniczne) świsty słyszalne nad całymi polami płucnymi po obu stronach są charakterystyczne dla zaostrzenia astmy oskrzelowej, zaostrzenia POChP oraz skurczu oskrzeli w przebiegu anafilaksji. Wymagają szybkiej oceny wywiadu i skóry (pokrzywka, obrzęk naczynioruchowy, ekspozycja na alergen), bo postępowanie w anafilaksji zasadniczo różni się od leczenia izolowanego napadu astmy.",
+            "Świst jednostronny, stały, o jednej wysokości tonu (monofoniczny), słyszalny zawsze w tym samym miejscu, nakazuje myśleć o miejscowym zwężeniu oskrzela — na przykład przez ciało obce (szczególnie u dzieci) lub zmianę uciskającą oskrzele."
+          ]
+        },
+        {
+          "heading": "Pułapka „cichej klatki piersiowej” (silent chest)",
+          "paragraphs": [
+            "Jednym z najgroźniejszych błędów w ZRM jest uznanie nagłego zniknięcia świstów za poprawę stanu pacjenta. Aby powstał świst, przez oskrzela musi przepływać powietrze. W skrajnie ciężkim napadzie astmy lub anafilaksji przepływ powietrza spada niemal do zera — świsty cichną, a nad płucami słychać skrajnie ściszony szmer lub ciszę osłuchową.",
+            "„Cicha klatka piersiowa” w połączeniu z wyczerpaniem pacjenta, mówieniem pojedynczymi słowami, spadkiem SpO2, sinicą lub zaburzeniami świadomości to stan bezpośrednio zagrażający zatrzymaniem krążenia z hipoksji. Wymaga natychmiastowej, agresywnej tlenoterapii, leków rozszerzających oskrzela / adrenaliny i gotowości do wspomagania wentylacji."
+          ]
+        },
+        {
+          "heading": "Postępowanie ZRM w obturacji — astma, POChP, anafilaksja",
+          "paragraphs": [
+            "Zgodnie z wykazem leków samodzielnych ratownika medycznego (Dz.U. 2025 poz. 576) w zaostrzeniu astmy i POChP kluczowe są nebulizacje z salbutamolu i bromku ipratropium oraz tlenoterapia: w astmie dążymy do SpO2 94–98%, natomiast w POChP z ryzykiem hiperkapnii stosujemy tlenoterapię celowaną do SpO2 88–92% (w opracowaniach opartych na ERC 2025). W ciężkim zaostrzeniu astmy rozważa się glikokortykosteroidy (np. hydrokortyzon, budezonid) i siarczan magnezu dożylnie zgodnie z uprawnieniami.",
+            "Jeżeli świstom wydechowym towarzyszą objawy anafilaksji (nagły początek po alergenie, pokrzywka, obrzęk warg/języka, spadek ciśnienia tętniczego), lekiem pierwszego rzutu jest adrenalina podana domięśniowo w przednio-boczną powierzchnię uda (0,5 mg u dorosłego), a dopiero obok niej tlen, płyny i nebulizacja z salbutamolu."
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "24-letnia kobieta z rozpoznaną astmą oskrzelową ma duszność po wysiłku na zimnym powietrzu. Mówi krótkimi zdaniami, RR 125/80 mmHg, tętno 112/min, SpO2 92%. Odsłuchaj nagranie z górnego pola lewego płuca. Jakie zjawisko słyszysz?",
+          "questionType": "rozpoznaj_dzwiek",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Pola górne, tył, strona lewa — przestrzeń międzyłopatkowa na wysokości ok. Th3, linia przykręgosłupowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Pole górne lewe, tył",
+              "file": "audio/pluca-swisty-wydechowe-02.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Wyraźne, wysokotonowe, muzykalne świsty w wydłużonej fazie wydechu.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Świsty wydechowe świadczące o obturacji dolnych dróg oddechowych."
+            },
+            {
+              "key": "B",
+              "text": "Prawidłowy szmer pęcherzykowy bez zmian."
+            },
+            {
+              "key": "C",
+              "text": "Trzeszczenia grubobańkowe z obrzęku płuc."
+            },
+            {
+              "key": "D",
+              "text": "Tarcie opłucnowe."
+            }
+          ],
+          "correct": "A",
+          "explanation": "Wysokotonowe, muzykalne dźwięki dominujące w wydłużonej fazie wydechu to klasyczne świsty wydechowe wynikające ze skurczu oskrzeli.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Special Circumstances — Asthma); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+        },
+        {
+          "question": "Porównujesz dwa nagrania obturacji: pacjenta A (zaostrzenie POChP) oraz pacjenta B (ciężki napad astmy). Na co wskazuje pojawienie się świstów w obu fazach oddechu (wdechowej i wydechowej) w nagraniu B?",
+          "questionType": "porownaj_punkty",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Podstawy płuc, tył, strona lewa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Pacjent A — świsty wydechowe",
+              "file": "audio/pluca-swisty-wydechowe-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Świsty obecne w fazie wydechu.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            },
+            {
+              "label": "Pacjent B — świsty wdechowo-wydechowe",
+              "file": "audio/pluca-swisty-wdechowo-wydechowe-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Świsty słyszalne wyraźnie zarówno podczas wdechu, jak i podczas wydłużonego wydechu.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Że obturacja ustępuje i drogi oddechowe są już drożne."
+            },
+            {
+              "key": "B",
+              "text": "Że przyczyną duszności jest wyłącznie hiperwentylacja psychogenna."
+            },
+            {
+              "key": "C",
+              "text": "Że zwężenie oskrzeli jest znacznie bardziej nasilone niż przy samych świstach wydechowych."
+            },
+            {
+              "key": "D",
+              "text": "Że pacjent ma jednostronną odmę prężną."
+            }
+          ],
+          "correct": "C",
+          "explanation": "Gdy zwężenie oskrzeli postępuje, opór przepływu staje się na tyle wysoki, że świsty występują nie tylko podczas wydechu, lecz także w fazie wdechu — to sygnał ciężkiej obturacji wymagającej pilnego leczenia.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Special Circumstances — Asthma); diagnostyka osłuchowa obturacji."
+        },
+        {
+          "question": "Podczas transportu 29-letniego pacjenta z ciężkim napadem astmy słyszane wcześniej głośne świsty nagle ustają. Pacjent przestaje mówić, staje się senny, wykonuje słabe ruchy klatki piersiowej, a SpO2 spada do 84%. Co oznacza ten obraz?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Pola górne, przód, strona lewa i prawa — II przestrzeń międzyżebrowa, linia środkowoobojczykowa"
+            },
+            {
+              "view": "tył",
+              "point": "Podstawy płuc, tył, strona lewa i prawa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Zjawisko: „cicha klatka piersiowa” (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Skrajne ściszenie lub niemal całkowity brak szmerów oddechowych nad oboma polami płucnymi mimo wysiłku oddechowego pacjenta — brak przepływu powietrza potrzebnego do wytworzenia świstu.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Skuteczne zadziałanie leków rozszerzających oskrzela — można zmniejszyć przepływ tlenu."
+            },
+            {
+              "key": "B",
+              "text": "Prawidłową odpowiedź uspokajającą po podaniu tlenu."
+            },
+            {
+              "key": "C",
+              "text": "Artefakt od słabych baterii pulsoksymetru."
+            },
+            {
+              "key": "D",
+              "text": "„Cichą klatkę piersiową” — skrajnie ciężki skurcz oskrzeli zagrażający zatrzymaniem oddechu i krążenia, wymagający natychmiastowej interwencji."
+            }
+          ],
+          "correct": "D",
+          "explanation": "Ustanie świstów przy pogorszeniu świadomości i spadku SpO2 to „cicha klatka piersiowa” — przepływ powietrza przez oskrzela jest tak mały, że nie generuje już świstów. To stan bezpośredniego zagrożenia życia.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Special Circumstances — Asthma, zagrażający życiu napad astmy)."
+        },
+        {
+          "question": "36-letni mężczyzna został użądlony przez osę 10 minut temu. Ma narastającą duszność, rozlane świsty wydechowe (odsłuchaj nagranie), uogólnioną pokrzywkę na tułowiu i RR 82/50 mmHg. Który lek i jaką drogą podasz w pierwszej kolejności?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Pola górne, przód, strona lewa i prawa — II przestrzeń międzyżebrowa, linia środkowoobojczykowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Rozlane świsty wydechowe nad polami płucnymi",
+              "file": "audio/pluca-swisty-wydechowe-02.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Wyraźne, wysokotonowe świsty wydechowe słyszalne obustronnie nad polami płucnymi.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Wyłącznie salbutamol w nebulizacji, a po 15 minutach ocenę ciśnienia."
+            },
+            {
+              "key": "B",
+              "text": "Adrenalinę 0,5 mg domięśniowo w przednio-boczną powierzchnię uda jako lek pierwszego rzutu w anafilaksji."
+            },
+            {
+              "key": "C",
+              "text": "Furosemid 40 mg dożylnie."
+            },
+            {
+              "key": "D",
+              "text": "Hydrokortyzon doustnie i obserwację przez 30 minut."
+            }
+          ],
+          "correct": "B",
+          "explanation": "Świsty wydechowe z pokrzywką i hipotonią po użądleniu to wstrząs anafilaktyczny. Lekiem pierwszego rzutu jest adrenalina domięśniowo (0,5 mg u dorosłego w przednio-boczną część uda). Salbutamol i płyny są leczeniem wspomagającym, nigdy zamiennikiem adrenaliny.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Special Circumstances — Anaphylaxis); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+        },
+        {
+          "question": "76-letni pacjent z wieloletnim POChP zgłasza nasilenie duszności od 2 dni. Nad podstawami obu płuc słyszysz świsty wydechowe z nagrania. SpO2 wyjściowe 83%, pacjent przytomny, RR 140/85 mmHg. Jaki jest docelowy zakres SpO2 podczas tlenoterapii w ZRM?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Podstawy płuc, tył, strona lewa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Podstawa płuca lewego, tył — zaostrzenie POChP",
+              "file": "audio/pluca-swisty-wydechowe-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Wyraźne świsty wydechowe nad polami dolnymi płuc.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "88–92% (tlenoterapia celowana przy jednoczesnej nebulizacji z salbutamolu i bromku ipratropium)."
+            },
+            {
+              "key": "B",
+              "text": "Zawsze 100% przy użyciu maski z rezerwuarem 15 l/min niezależnie od saturacji."
+            },
+            {
+              "key": "C",
+              "text": "W POChP podawanie tlenu jest bezwzględnie zakazane nawet przy SpO2 83%."
+            },
+            {
+              "key": "D",
+              "text": "75–80%, aby nie osłabiać napędu oddechowego."
+            }
+          ],
+          "correct": "A",
+          "explanation": "U pacjentów z POChP i ryzykiem niewydolności hiperkapnicznej tlenoterapię miareczkujemy do docelowego SpO2 88–92% — chroni to przed ciężką hipoksją, jednocześnie ograniczając ryzyko narastania hiperkapnii. Równolegle podajemy leki rozszerzające oskrzela w nebulizacji.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (tlenoterapia celowana w POChP); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+        }
+      ],
+      "durationMin": 9,
+      "state": "free",
+      "status": "Treść do weryfikacji",
+      "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie",
+      "quiz": {
+        "question": "24-letnia kobieta z rozpoznaną astmą oskrzelową ma duszność po wysiłku na zimnym powietrzu. Mówi krótkimi zdaniami, RR 125/80 mmHg, tętno 112/min, SpO2 92%. Odsłuchaj nagranie z górnego pola lewego płuca. Jakie zjawisko słyszysz?",
+        "questionType": "rozpoznaj_dzwiek",
+        "auscultationPoints": [
+          {
+            "view": "tył",
+            "point": "Pola górne, tył, strona lewa — przestrzeń międzyłopatkowa na wysokości ok. Th3, linia przykręgosłupowa"
+          }
+        ],
+        "audioClips": [
+          {
+            "label": "Pole górne lewe, tył",
+            "file": "audio/pluca-swisty-wydechowe-02.m4a",
+            "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+            "textDescription": "Wyraźne, wysokotonowe, muzykalne świsty w wydłużonej fazie wydechu.",
+            "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+          }
+        ],
+        "textDescriptionHiddenByDefault": true,
+        "options": [
+          {
+            "key": "A",
+            "text": "Świsty wydechowe świadczące o obturacji dolnych dróg oddechowych."
+          },
+          {
+            "key": "B",
+            "text": "Prawidłowy szmer pęcherzykowy bez zmian."
+          },
+          {
+            "key": "C",
+            "text": "Trzeszczenia grubobańkowe z obrzęku płuc."
+          },
+          {
+            "key": "D",
+            "text": "Tarcie opłucnowe."
+          }
+        ],
+        "correct": "A",
+        "explanation": "Wysokotonowe, muzykalne dźwięki dominujące w wydłużonej fazie wydechu to klasyczne świsty wydechowe wynikające ze skurczu oskrzeli.",
+        "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Special Circumstances — Asthma); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+      }
+    },
+    {
+      "id": "l3",
+      "title": "Lekcja 3 · Furczenia i stridor (górne i duże drogi oddechowe)",
+      "subtitle": "wydzielina w dużych oskrzelach vs alarm krytycznego zwężenia krtani",
+      "minutes": 8,
+      "summary": "Odróżnianie niskotonowych furczeń od świstów i stridoru, rozpoznawanie stridoru wdechowego jako stanu zagrożenia drożności górnych dróg oddechowych oraz bezpieczne postępowanie w ZRM u dorosłych i dzieci.",
+      "sections": [
+        {
+          "heading": "Furczenia (rhonchi) — dźwięk wydzieliny w dużych oskrzelach",
+          "paragraphs": [
+            "Furczenia to ciągłe, niskotonowe, chrapliwe lub buczące szmery (przypominające chrapanie), powstające na skutek wibracji gęstej wydzieliny zalegającej w dużych oskrzelach. Występują głównie w fazie wydechu, choć mogą pojawiać się w obu fazach oddechu.",
+            "Praktycznym sposobem odróżnienia furczeń od świstów jest „test kaszlu”: jeżeli pacjent jest przytomny i może zakaszleć, furczenia po odkrztuszeniu wydzieliny zwykle zmieniają swój charakter, przesuwają się lub całkowicie ustępują. Świsty wynikające ze skurczu mięśni gładkich oskrzeli nie znikają po samym kaszlu."
+          ]
+        },
+        {
+          "heading": "Stridor — głośny alarm górnych dróg oddechowych",
+          "paragraphs": [
+            "Stridor to głośny, szorstki, wysokotonowy dźwięk o charakterze „piania” lub świszczącego wciągania powietrza, powstający wskutek zwężenia górnych dróg oddechowych — krtani lub górnego odcinka tchawicy. W odróżnieniu od świstów oskrzelowych stridor jest najsilniejszy w fazie WDECHU (stridor wdechowy) i najgłośniejszy nad szyją (nad krtanią i tchawicą), a w ciężkim zwężeniu słyszalny gołym uchem bez stetoskopu.",
+            "Stridor spoczynkowy u każdego pacjenta (dorosłego lub dziecka) oznacza krytyczne zwężenie dróg oddechowych — przekrój krtani może być już zmniejszony o ponad połowę. Stan pacjenta może w ciągu minut przejść w całkowitą niedrożność i zatrzymanie krążenia z hipoksji."
+          ]
+        },
+        {
+          "heading": "Najczęstsze przyczyny stridoru w praktyce ZRM",
+          "paragraphs": [
+            "U dorosłych najpilniejsze przyczyny stridoru w ZRM to: obrzęk krtani w anafilaksji lub obrzęku naczynioruchowym, ciało obce w krtani/tchawicy, oparzenie wziewne dróg oddechowych (pożar w zamkniętym pomieszczeniu, sadza w jamie ustnej, chrypka) oraz zaawansowane guzy lub stany zapalne szyi.",
+            "U małych dzieci (najczęściej 6 miesięcy – 3 lata) typową przyczyną stridoru wdechowego w porze nocnej jest ostre podgłośniowe zapalenie krtani (krup) ze „szczekającym” kaszlem i chrypką. Rzadszym, ale skrajnie niebezpiecznym stanem jest ostre zapalenie nagłośni (wysoka gorączka, ślinotok, pozycja trójnoga, brak kaszlu) oraz aspiracja ciała obcego."
+          ]
+        },
+        {
+          "heading": "Postępowanie ZRM — czego bezwzględnie unikać przy stridorze",
+          "paragraphs": [
+            "Przy stridorze kluczowe jest nieprowokowanie niepokoju, płaczu i skurczu krtani: u dziecka pozwól pozostać na rękach rodzica w pozycji siedzącej, nie zaglądaj szpatułką do gardła i nie wykonuj zbędnych, bolesnych procedur. W anafilaksji ze stridorem natychmiast podaj adrenalinę domięśniowo (0,5 mg dorosły; dawka pediatryczna wg masy/wieku zgodnie z ERC 2025) oraz tlen.",
+            "W ciężkim stridorze spoczynkowym w przebiegu krupu w ZRM stosuje się tlenoterapię w razie hipoksemii, glikokortykosteroidy (np. budezonid w nebulizacji lub deksametazon/hydrokortyzon wg uprawnień Dz.U. 2025 poz. 576) oraz nebulizację z adrenaliny w ciężkim zwężeniu z bezwzględnym transportem do szpitala ze względu na ryzyko nawrotu obrzęku (efekt odbicia)."
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "Podczas osłuchiwania 66-letniego pacjenta z przewlekłym zapaleniem oskrzeli słyszysz niskotonowe, chrapliwe szmery nad polami środkowymi, które po skutecznym zakaszleniu i odkrztuszeniu wydzieliny niemal całkowicie znikają. Jakie to zjawisko?",
+          "questionType": "rozpoznaj_dzwiek",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Pola środkowe, przód, strona lewa i prawa — IV przestrzeń międzyżebrowa, linia środkowoobojczykowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Zjawisko: furczenia (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Niskotonowe, chrapliwe, ciągłe szmery buczące w dużych oskrzelach, wyraźnie zmieniające nasilenie lub ustępujące po odkrztuszeniu wydzieliny.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Stridor wdechowy z poziomu krtani."
+            },
+            {
+              "key": "B",
+              "text": "Trzeszczenia drobnobańkowe w obrzęku płuc."
+            },
+            {
+              "key": "C",
+              "text": "Furczenia wywołane zaleganiem wydzieliny w dużych oskrzelach."
+            },
+            {
+              "key": "D",
+              "text": "Tarcie opłucnowe."
+            }
+          ],
+          "correct": "C",
+          "explanation": "Niskotonowy, chrapliwy charakter szmeru oraz jego zmiana lub ustąpienie po kaszlu to klasyczna cecha furczeń związanych z wydzieliną w dużych oskrzelach.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; półologia układu oddechowego — różnicowanie furczeń i świstów."
+        },
+        {
+          "question": "Porównaj opisane zjawisko A (nad krtanią, głośne wysokotonowe „pianie” głównie na wdechu) z nagraniem B (nad polami płucnymi, wysokotonowe świsty w wydłużonym wydechu). Co odróżnia te dwa stany?",
+          "questionType": "porownaj_punkty",
+          "auscultationPoints": [
+            {
+              "view": "szyja/krtań",
+              "point": "Okolica krtani i tchawicy (przednia powierzchnia szyi)"
+            },
+            {
+              "view": "tył",
+              "point": "Pola górne, tył, strona lewa — przestrzeń międzyłopatkowa na wysokości ok. Th3, linia przykręgosłupowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Zjawisko A — stridor wdechowy nad krtanią (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Głośny, szorstki, wysokotonowy dźwięk dominujący w fazie wdechu, najsilniejszy nad szyją (krtanią), często słyszalny bez stetoskopu.",
+              "attribution": null
+            },
+            {
+              "label": "Nagranie B — świsty wydechowe nad płucami",
+              "file": "audio/pluca-swisty-wydechowe-02.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Wysokotonowe, muzykalne świsty wydechowe słyszalne nad polami płucnymi.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Oba dźwięki powstają w pęcherzykach płucnych i wymagają tego samego leczenia."
+            },
+            {
+              "key": "B",
+              "text": "Zjawisko A to stridor (zwężenie górnych dróg oddechowych — krtani/tchawicy), a nagranie B to świsty wydechowe (obturacja dolnych dróg oddechowych — oskrzeli)."
+            },
+            {
+              "key": "C",
+              "text": "Zjawisko A jest fizjologiczne u osób starszych, a nagranie B świadczy o odmie."
+            },
+            {
+              "key": "D",
+              "text": "Zjawisko A zawsze ustępuje po kaszlu, a nagranie B po podaniu furosemidu."
+            }
+          ],
+          "correct": "B",
+          "explanation": "Stridor jest zjawiskiem z górnych dróg oddechowych (krtań/tchawica) i dominuje w fazie wdechu; świsty wydechowe powstają w dolnych drogach oddechowych (oskrzela/oskrzeliki) i dominują w wydechu.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (ocena A i B w ABCDE — niedrożność górnych vs dolnych dróg oddechowych)."
+        },
+        {
+          "question": "Gdzie najsilniej wysłuchasz cichy, początkowy stridor wdechowy u pacjenta po oparzeniu twarzy w pożarze mieszkania?",
+          "questionType": "wskaz_punkt",
+          "auscultationPoints": [
+            {
+              "view": "szyja/krtań",
+              "point": "Przednia powierzchnia szyi — nad krtanią i górnym odcinkiem tchawicy"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Zjawisko: stridor wdechowy (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Szorstki, wysokotonowy szmer wdechowy słyszalny najgłośniej nad krtanią i tchawicą.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Nad krtanią i tchawicą na przedniej powierzchni szyi (oraz często już bez stetoskopu przy ustach pacjenta)."
+            },
+            {
+              "key": "B",
+              "text": "Wyłącznie u podstawy lewego płuca z tyłu, na wysokości Th10."
+            },
+            {
+              "key": "C",
+              "text": "W V przestrzeni międzyżebrowej nad koniuszkiem serca."
+            },
+            {
+              "key": "D",
+              "text": "W prawej linii pachowej środkowej w VI przestrzeni międzyżebrowej."
+            }
+          ],
+          "correct": "A",
+          "explanation": "Stridor powstaje w krtani lub górnym odcinku tchawicy, dlatego przyłożenie stetoskopu nad przednią powierzchnią szyi pozwala wychwycić nawet wczesne zwężenie dróg oddechowych, np. w urazie wziewnym.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Special Circumstances — Burns / Airway obstruction)."
+        },
+        {
+          "question": "48-letnia kobieta 5 minut po przyjęciu leku zgłasza uczucie „guli w gardle”, chrypkę i ma wyraźny stridor wdechowy słyszalny z odległości 1 metra. Wargi są obrzęknięte, SpO2 93%. Jakie działanie jest bezwzględnym priorytetem?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "szyja/krtań",
+              "point": "Okolica krtani i tchawicy"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Zjawisko: głośny stridor wdechowy w obrzęku krtani (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Głośny, szorstki dźwięk wdechowy nad krtanią wskazujący na krytyczny obrzęk górnych dróg oddechowych.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Położenie pacjentki płasko na plecach i zbadanie gardła szpatułką."
+            },
+            {
+              "key": "B",
+              "text": "Podanie wyłącznie leku przeciwhistaminowego doustnie i obserwacja przez 20 minut."
+            },
+            {
+              "key": "C",
+              "text": "Odstąpienie od podania adrenaliny, dopóki ciśnienie tętnicze jest prawidłowe."
+            },
+            {
+              "key": "D",
+              "text": "Natychmiastowe podanie 0,5 mg adrenaliny domięśniowo, tlenoterapia, pozycja siedząca i wczesna gotowość do zabezpieczenia dróg oddechowych oraz pilny transport."
+            }
+          ],
+          "correct": "D",
+          "explanation": "Stridor wdechowy po ekspozycji na lek to zagrożenie życia w przebiegu anafilaksji (problem w A — Airway) — adrenalina IM 0,5 mg musi zostać podana natychmiast, niezależnie od prawidłowego ciśnienia tętniczego.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Special Circumstances — Anaphylaxis); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+        },
+        {
+          "question": "Godzina 2:00 w nocy, wezwanie do 2-letniego dziecka ze „szczekającym” kaszlem, chrypką i stridorem wdechowym w spoczynku. Dziecko siedzi niespokojne na rękach mamy, SpO2 94%. Czego NIE wolno robić w tej sytuacji?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "szyja/krtań",
+              "point": "Okolica krtani i tchawicy (ocena bez wywoływania płaczu dziecka)"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Zjawisko: stridor wdechowy spoczynkowy u dziecka (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Wyraźny, wysoki stridor wdechowy w spoczynku z towarzyszącym „szczekającym” kaszlem.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Pozwolić dziecku pozostać na rękach rodzica w wygodnej pozycji siedzącej."
+            },
+            {
+              "key": "B",
+              "text": "Odbierać dziecka rodzicowi na siłę, kłaść go na plecach i badać gardło szpatułką."
+            },
+            {
+              "key": "C",
+              "text": "Zastosować glikokortykosteroid oraz w ciężkim stridorze spoczynkowym rozważyć nebulizację z adrenaliny z transportem do szpitala."
+            },
+            {
+              "key": "D",
+              "text": "Monitorować wysiłek oddechowy, wciąganie międzyżebrzy i saturację."
+            }
+          ],
+          "correct": "B",
+          "explanation": "Płacz, lęk, pozycja leżąca i drażnienie tylnej ściany gardła szpatułką drastycznie zwiększają turbulencje przepływu w zwężonej krtani i mogą wywołać całkowitą niedrożność dróg oddechowych.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Paediatric Life Support — niedrożność górnych dróg oddechowych u dzieci); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+        }
+      ],
+      "durationMin": 8,
+      "state": "free",
+      "status": "Treść do weryfikacji",
+      "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie",
+      "quiz": {
+        "question": "Podczas osłuchiwania 66-letniego pacjenta z przewlekłym zapaleniem oskrzeli słyszysz niskotonowe, chrapliwe szmery nad polami środkowymi, które po skutecznym zakaszleniu i odkrztuszeniu wydzieliny niemal całkowicie znikają. Jakie to zjawisko?",
+        "questionType": "rozpoznaj_dzwiek",
+        "auscultationPoints": [
+          {
+            "view": "przód",
+            "point": "Pola środkowe, przód, strona lewa i prawa — IV przestrzeń międzyżebrowa, linia środkowoobojczykowa"
+          }
+        ],
+        "audioClips": [
+          {
+            "label": "Zjawisko: furczenia (próbka w przygotowaniu)",
+            "file": null,
+            "audioStatus": "w_przygotowaniu",
+            "textDescription": "Niskotonowe, chrapliwe, ciągłe szmery buczące w dużych oskrzelach, wyraźnie zmieniające nasilenie lub ustępujące po odkrztuszeniu wydzieliny.",
+            "attribution": null
+          }
+        ],
+        "textDescriptionHiddenByDefault": true,
+        "options": [
+          {
+            "key": "A",
+            "text": "Stridor wdechowy z poziomu krtani."
+          },
+          {
+            "key": "B",
+            "text": "Trzeszczenia drobnobańkowe w obrzęku płuc."
+          },
+          {
+            "key": "C",
+            "text": "Furczenia wywołane zaleganiem wydzieliny w dużych oskrzelach."
+          },
+          {
+            "key": "D",
+            "text": "Tarcie opłucnowe."
+          }
+        ],
+        "correct": "C",
+        "explanation": "Niskotonowy, chrapliwy charakter szmeru oraz jego zmiana lub ustąpienie po kaszlu to klasyczna cecha furczeń związanych z wydzieliną w dużych oskrzelach.",
+        "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; półologia układu oddechowego — różnicowanie furczeń i świstów."
+      }
+    },
+    {
+      "id": "l4",
+      "title": "Lekcja 4 · Trzeszczenia drobnobańkowe i grubobańkowe (obrzęk płuc, zapalenie płuc)",
+      "subtitle": "zastój u podstaw płuc, konsolidacja ogniskowa i pułapka astmy sercowej",
+      "minutes": 9,
+      "summary": "Rozpoznawanie trzeszczeń drobnobańkowych w ostrym kardiogennym obrzęku płuc, różnicowanie z ogniskowym zapaleniem płuc oraz rozpoznawanie mieszanego obrazu „astmy sercowej”, który zmienia leczenie w ZRM.",
+      "sections": [
+        {
+          "heading": "Czym są trzeszczenia i jak brzmią w stetoskopie",
+          "paragraphs": [
+            "Trzeszczenia (crackles, dawniej rzężenia) to krótkie, przerywane, niemuzykalne dźwięki przypominające rozrywanie rzepu, pocieranie pasma włosów przy uchu lub pękanie drobnych bąbelków. Powstają najczęściej w fazie WDECHU, gdy zapadnięte wskutek płynu lub wysięku pęcherzyki płucne i drobne oskrzeliki nagle się otwierają.",
+            "W praktyce klinicznej wyróżnia się trzeszczenia drobnobańkowe (wysokotonowe, krótkie, „rzepowe” — typowe dla wczesnego zastoju w krążeniu płucnym, obrzęku płuc i włóknienia) oraz trzeszczenia grubobańkowe (niższe, głośniejsze, „bulgoczące” — spotykane w zaawansowanym obrzęku płuc z płynem w większych oskrzelach oraz w zapaleniu płuc z dużą ilością wydzieliny)."
+          ]
+        },
+        {
+          "heading": "Symetryczne trzeszczenia u podstaw płuc — ostry obrzęk płuc",
+          "paragraphs": [
+            "W ostrej niewydolności lewokomorowej (kardiogennym obrzęku płuc) płyn gromadzi się najpierw grawitacyjnie w dolnych partiach płuc. Dlatego u pacjenta w pozycji siedzącej trzeszczenia wysłuchuje się najwcześniej SYMETRYCZNIE u podstaw obu płuc z tyłu (poniżej dolnego kąta łopatki, ok. Th8–Th10) oraz w dolnych polach bocznych (pachy).",
+            "W miarę narastania obrzęku granica trzeszczeń „wspina się” ku górze — do pól środkowych i szczytów — aż do głośnego bulgotania słyszalnego nawet bez stetoskopu, z pienistą, niekiedy różowo podbarwioną plwociną. Pacjent przyjmuje wymuszoną pozycję siedzącą (ortopnoe), jest zlany zimnym potem i ma silną duszność."
+          ]
+        },
+        {
+          "heading": "Zastój czy zapalenie płuc? Znaczenie asymetrii",
+          "paragraphs": [
+            "Jeżeli trzeszczenia słyszalne są OGNISKOWO — tylko nad jednym płatem lub po jednej stronie klatki piersiowej — a pacjent ma gorączkę, kaszel z ropną plwociną lub ból opłucnowy, w pierwszej kolejności należy podejrzewać zapalenie płuc, a nie kardiogenny obrzęk płuc.",
+            "Zawsze łącz osłuchiwanie z pełnym obrazem klinicznym: temperaturą ciała, ciśnieniem tętniczym, obecnością obrzęków kończyn dolnych, poszerzeniem żył szyjnych oraz zapisem 12-odprowadzeniowego EKG (ostry zespół wieńcowy bywa bezpośrednią przyczyną nagłego obrzęku płuc)."
+          ]
+        },
+        {
+          "heading": "Pułapka „astmy sercowej” — dlaczego osłuchiwanie podstaw zmienia leczenie",
+          "paragraphs": [
+            "Obrzęk błony śluzowej oskrzelików w ostrej niewydolności serca może wywoływać świsty wydechowe współistniejące z trzeszczeniami u podstaw — to tzw. „astma sercowa”. Jeśli ratownik osłucha tylko górne pola z przodu i usłyszy świsty, może błędnie rozpoznać napad astmy oskrzelowej.",
+            "Podanie agresywnych dawek salbutamolu pacjentowi w kardiogennym obrzęku płuc wywołuje tachykardię, nasila niedokrwienie mięśnia sercowego i pogarsza zastój. W ostrym kardiogennym obrzęku płuc z zachowanym lub podwyższonym ciśnieniem tętniczym podstawą postępowania w ZRM jest pozycja siedząca z opuszczonymi nogami, tlenoterapia (a w razie wskazań wentylacja nieinwazyjna CPAP), nitrogliceryna (azotany — ostrożnie przy RR skurczowym < 90–100 mmHg lub po inhibitorach PDE-5!) oraz furosemid dożylnie wg uprawnień (Dz.U. 2025 poz. 576)."
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "72-letni mężczyzna obudził się w nocy z nagłą, ciężką dusznością, siedzi na brzegu łóżka, jest blady i spocony. RR 185/105 mmHg, tętno 116/min, SpO2 87%. Odsłuchaj nagranie z podstawy prawego płuca. Jakie zjawisko słyszysz?",
+          "questionType": "rozpoznaj_dzwiek",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Podstawy płuc, tył, strona prawa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Podstawa płuca prawego, tył",
+              "file": "audio/pluca-trzeszczenia-niewydolnosc-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Liczne, krótkie, przerywane trzeszczenia wdechowe nad podstawą płuca, typowe dla zastoju płucnego.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Trzeszczenia u podstaw płuc wskazujące na zastój w krążeniu płucnym / ostry obrzęk płuc."
+            },
+            {
+              "key": "B",
+              "text": "Czysty, prawidłowy szmer pęcherzykowy."
+            },
+            {
+              "key": "C",
+              "text": "Izolowany stridor wdechowy z krtani."
+            },
+            {
+              "key": "D",
+              "text": "Całkowite zniesienie szmeru jak w odmie prężnej."
+            }
+          ],
+          "correct": "A",
+          "explanation": "Przerywane, wdechowe trzeszczenia słyszalne symetrycznie u podstaw płuc u pacjenta z ortopnoe, nadciśnieniem i hipoksemią to klasyczny obraz ostrego kardiogennego obrzęku płuc.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (ocena ABCDE, ostra niewydolność serca / obrzęk płuc); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+        },
+        {
+          "question": "Porównujesz dwa nagrania u pacjenta z narastającą dusznością w pozycji siedzącej: punkt A (pole górne, tył) i punkt B (podstawa płuca, tył). Dlaczego w początkowym kardiogennym obrzęku płuc patologia pojawia się najpierw w punkcie B?",
+          "questionType": "porownaj_punkty",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Pola górne, tył, strona prawa — przestrzeń międzyłopatkowa na wysokości ok. Th3, linia przykręgosłupowa"
+            },
+            {
+              "view": "tył",
+              "point": "Podstawy płuc, tył, strona prawa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Punkt A — pole górne prawe, tył",
+              "file": "audio/pluca-norma-02.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Prawidłowy szmer pęcherzykowy bez trzeszczeń.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            },
+            {
+              "label": "Punkt B — podstawa płuca prawego, tył",
+              "file": "audio/pluca-trzeszczenia-niewydolnosc-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Wyraźne trzeszczenia wdechowe u podstawy płuca.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Ponieważ w szczytach płuc nie ma pęcherzyków płucnych."
+            },
+            {
+              "key": "B",
+              "text": "Ponieważ stetoskop działa prawidłowo tylko poniżej łopatki."
+            },
+            {
+              "key": "C",
+              "text": "Ponieważ obrzęk płuc zawsze zajmuje wyłącznie lewy górny płat."
+            },
+            {
+              "key": "D",
+              "text": "Ponieważ płyn przesiękowy gromadzi się grawitacyjnie w najniżej położonych partiach płuc (u podstaw z tyłu)."
+            }
+          ],
+          "correct": "D",
+          "explanation": "Grawitacja sprawia, że u siedzącego pacjenta przesięk w naczyniach płucnych i pęcherzykach pojawia się najpierw u podstaw płuc z tyłu — dlatego pominięcie osłuchiwania podstaw może przeoczyć rozwijający się obrzęk płuc.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; patofizjologia i badanie przedmiotowe w ostrej niewydolności serca."
+        },
+        {
+          "question": "38-letnia pacjentka od 3 dni ma gorączkę 38,9°C, dreszcze i kaszel z żółtą wydzieliną. Porównaj nagrania: pole środkowe prawe z tyłu (punkt A) i pole dolne lewe (punkt B). Które rozpoznanie robocze najbardziej pasuje do obrazu?",
+          "questionType": "porownaj_punkty",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Pola środkowe, tył, strona prawa — przestrzeń międzyłopatkowa (między przyśrodkowym brzegiem łopatki a kręgosłupem), na wysokości ok. Th5–Th6"
+            },
+            {
+              "view": "tył",
+              "point": "Podstawy płuc, tył, strona lewa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Punkt A — pole środkowe prawe, tył",
+              "file": "audio/pluca-trzeszczenia-zapalenie-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Ogniskowe, wyraźne trzeszczenia nad prawym polem środkowym.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            },
+            {
+              "label": "Punkt B — podstawa lewa, tył",
+              "file": "audio/pluca-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Prawidłowy szmer pęcherzykowy po stronie lewej.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Symetryczny kardiogenny obrzęk płuc."
+            },
+            {
+              "key": "B",
+              "text": "Ogniskowe zapalenie płuc po stronie prawej."
+            },
+            {
+              "key": "C",
+              "text": "Ostra reakcja anafilaktyczna."
+            },
+            {
+              "key": "D",
+              "text": "Lewostronna odma prężna."
+            }
+          ],
+          "correct": "B",
+          "explanation": "Jednostronne, ogniskowe trzeszczenia przy czystym drugim płucu w połączeniu z gorączką i ropnym kaszlem przemawiają za zapaleniem płuc, a nie za symetrycznym zastojem kardiogennym.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; różnicowanie trzeszczeń ogniskowych i symetrycznych w ZRM."
+        },
+        {
+          "question": "75-letni pacjent z niewydolnością serca i POChP zgłasza silną duszność w pozycji leżącej oraz ma ciastowate obrzęki goleni. Odsłuchaj nagranie z podstawy płuca. Co słyszysz i jaka pułapka wiąże się z tym obrazem?",
+          "questionType": "rozpoznaj_dzwiek",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Podstawy płuc, tył, strona lewa i prawa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Podstawa płuca, tył — obraz mieszany",
+              "file": "audio/pluca-mieszane-trzeszczenia-swisty-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Współistniejące trzeszczenia wdechowe oraz świsty wydechowe nad polami dolnymi.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Prawidłowy szmer pęcherzykowy — pacjent nie wymaga interwencji."
+            },
+            {
+              "key": "B",
+              "text": "Czysty stridor krtaniowy — wymaga natychmiastowej adrenaliny IM."
+            },
+            {
+              "key": "C",
+              "text": "Zjawiska mieszane (trzeszczenia + świsty wydechowe) — ryzyko pomylenia zastoju („astmy sercowej”) z czystym napadem astmy i nadużycia salbutamolu."
+            },
+            {
+              "key": "D",
+              "text": "Jednostronne tarcie opłucnowe — jedynym leczeniem jest lek przeciwbólowy."
+            }
+          ],
+          "correct": "C",
+          "explanation": "Współistnienie świstów i trzeszczeń u pacjenta z cechami zastoju (ortopnoe, obrzęki) wymaga leczenia przyczyny krążeniowej; pochopne podanie wysokich dawek salbutamolu może nasilić tachykardię i niedokrwienie serca.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; postępowanie w ostrej niewydolności serca i współistniejącej obturacji."
+        },
+        {
+          "question": "U 71-letniego pacjenta z ostrym kardiogennym obrzękiem płuc (trzeszczenia u obu podstaw jak na nagraniu, SpO2 86%, RR 190/110 mmHg, tętno 118/min, brak przyjmowania inhibitorów PDE-5) jakie postępowanie ZRM jest najbardziej właściwe?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Podstawy płuc, tył, strona lewa i prawa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Podstawa płuca, tył — obrzęk płuc",
+              "file": "audio/pluca-trzeszczenia-niewydolnosc-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Wyraźne, obustronne trzeszczenia u podstaw płuc.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Pozycja siedząca z opuszczonymi nogami, tlenoterapia (rozważenie CPAP), 12-odprowadzeniowe EKG, nitrogliceryna i furosemid zgodnie z uprawnieniami oraz pilny transport."
+            },
+            {
+              "key": "B",
+              "text": "Pozycja płaska z uniesionymi nogami i szybkie przetoczenie 1000 ml 0,9% roztworu chlorku sodu."
+            },
+            {
+              "key": "C",
+              "text": "Wyłącznie trzy kolejne nebulizacje z salbutamolu bez podawania azotanów i diuretyku."
+            },
+            {
+              "key": "D",
+              "text": "Natychmiastowe podanie 0,5 mg adrenaliny domięśniowo."
+            }
+          ],
+          "correct": "A",
+          "explanation": "Pozycja siedząca z opuszczonymi nogami zmniejsza powrót żylny, tlen/CPAP poprawia utlenowanie, a nitrogliceryna (przy wysokim RR i braku przeciwwskazań) oraz furosemid odciążają krążenie płucne. Przetoczenie 1000 ml płynów i ułożenie płasko gwałtownie nasiliłyby obrzęk płuc.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (ostra niewydolność serca / obrzęk płuc); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+        }
+      ],
+      "durationMin": 9,
+      "state": "free",
+      "status": "Treść do weryfikacji",
+      "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie",
+      "quiz": {
+        "question": "72-letni mężczyzna obudził się w nocy z nagłą, ciężką dusznością, siedzi na brzegu łóżka, jest blady i spocony. RR 185/105 mmHg, tętno 116/min, SpO2 87%. Odsłuchaj nagranie z podstawy prawego płuca. Jakie zjawisko słyszysz?",
+        "questionType": "rozpoznaj_dzwiek",
+        "auscultationPoints": [
+          {
+            "view": "tył",
+            "point": "Podstawy płuc, tył, strona prawa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+          }
+        ],
+        "audioClips": [
+          {
+            "label": "Podstawa płuca prawego, tył",
+            "file": "audio/pluca-trzeszczenia-niewydolnosc-01.m4a",
+            "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+            "textDescription": "Liczne, krótkie, przerywane trzeszczenia wdechowe nad podstawą płuca, typowe dla zastoju płucnego.",
+            "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+          }
+        ],
+        "textDescriptionHiddenByDefault": true,
+        "options": [
+          {
+            "key": "A",
+            "text": "Trzeszczenia u podstaw płuc wskazujące na zastój w krążeniu płucnym / ostry obrzęk płuc."
+          },
+          {
+            "key": "B",
+            "text": "Czysty, prawidłowy szmer pęcherzykowy."
+          },
+          {
+            "key": "C",
+            "text": "Izolowany stridor wdechowy z krtani."
+          },
+          {
+            "key": "D",
+            "text": "Całkowite zniesienie szmeru jak w odmie prężnej."
+          }
+        ],
+        "correct": "A",
+        "explanation": "Przerywane, wdechowe trzeszczenia słyszalne symetrycznie u podstaw płuc u pacjenta z ortopnoe, nadciśnieniem i hipoksemią to klasyczny obraz ostrego kardiogennego obrzęku płuc.",
+        "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (ocena ABCDE, ostra niewydolność serca / obrzęk płuc); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+      }
+    },
+    {
+      "id": "l5",
+      "title": "Lekcja 5 · Ściszenie lub zniesienie szmeru pęcherzykowego i tarcie opłucnowe (odma prężna, krwiak, wysięk)",
+      "subtitle": "asymetria osłuchowa, opukiwanie bębenkowe vs stłumione, odbarczenie odmy prężnej",
+      "minutes": 9,
+      "summary": "Rozpoznawanie jednostronnego ściszenia lub zniesienia szmeru pęcherzykowego, różnicowanie odmy prężnej z krwiakiem i wysiękiem za pomocą opukiwania i objawów krążeniowych, rozpoznawanie tarcia opłucnowego oraz wskazania do igłowego odbarczenia odmy prężnej.",
+      "sections": [
+        {
+          "heading": "Asymetria osłuchowa — dlaczego zawsze porównujemy lewą i prawą stronę",
+          "paragraphs": [
+            "Jednostronne ściszenie lub całkowite zniesienie szmeru pęcherzykowego to jeden z najważniejszych objawów alarmowych w ZRM. Oznacza, że między ścianą klatki piersiowej a prawidłowo wentylowanym płucem pojawiła się bariera — powietrze (odma opłucnowa), krew (krwiak jamy opłucnej) lub płyn (wysięk) — albo że dane płuco w ogóle nie jest wentylowane (niedodma, zatkanie głównego oskrzela, intubacja jednopłucna).",
+            "Aby nie przeoczyć ściszenia, zawsze przykładaj membranę w dokładnie symetrycznych punktach po stronie lewej i prawej (szczyty, pola górne, pachy, podstawy). W hałasie ambulansu samo „słyszenie czegoś” po jednej stronie bez porównania z drugą stroną może uśpić czujność."
+          ]
+        },
+        {
+          "heading": "Odma prężna vs krwiak / wysięk — korelacja z opukiwaniem i żyłami szyjnymi",
+          "paragraphs": [
+            "Samego ściszenia szmeru nie interpretuje się w oderwaniu od reszty badania. W odmie prężnej (wentylowej) powietrze gromadzi się w jamie opłucnej pod rosnącym ciśnieniem: po stronie chorej szmer pęcherzykowy jest zniesiony, wypuk jest BĘBENKOWY (nadmiernie jawny), klatka piersiowa unosi się asymetrycznie, narasta duszność, tachykardia, spadek ciśnienia tętniczego (wstrząs obturacyjny) i poszerzenie żył szyjnych (choć w masywnej hipowolemii żyły szyjne mogą pozostać zapadnięte!). Przesunięcie tchawicy na stronę zdrową jest objawem późnym i rzadko wyczuwalnym przed zatrzymaniem krążenia.",
+            "W krwiaku jamy opłucnej lub dużym wysięku opłucnowym szmer pęcherzykowy również jest ściszony lub zniesiony (głównie w dolnych i tylnych polach — u podstaw), ale wypuk jest STŁUMIONY (tępy), a w krwiaku pourazowym dominują objawy wstrząsu hipowolemicznego z zapadniętymi żyłami szyjnymi."
+          ]
+        },
+        {
+          "heading": "Igłowe odbarczenie odmy prężnej w kompetencjach ratownika medycznego",
+          "paragraphs": [
+            "Zgodnie z rozporządzeniem Ministra Zdrowia z 25 kwietnia 2025 r. (Dz.U. 2025 poz. 576, zał. nr 1) ratownik medyczny jest uprawniony do samodzielnego wykonania odbarczenia odmy prężnej drogą nakłucia jamy opłucnej. W opracowaniach opartych na wytycznych ERC 2025 nakłucie wykonuje się u pacjenta z jawnym zagrożeniem życia (odma prężna ze wstrząsem lub ciężką hipoksemią) — w IV lub V przestrzeni międzyżebrowej w linii pachowej przedniej lub środkowej (preferowane u dorosłych ze względu na mniejszą grubość ściany klatki piersiowej) albo w II przestrzeni międzyżebrowej w linii środkowoobojczykowej, zawsze po górnym brzegu dolnego żebra (aby ominąć pęczek naczyniowo-nerwowy).",
+            "Nigdy nie wykonuje się odbarczenia igłowego u stabilnego pacjenta z małą odmą bez cech prężności, ani w krwiaku lub wysięku opłucnowym — dlatego korelacja asymetrii osłuchowej z opukiwaniem i hemodynamiką jest kluczowa."
+          ]
+        },
+        {
+          "heading": "Tarcie opłucnowe — chrzęst śniegu zsynchronizowany z oddechem",
+          "paragraphs": [
+            "Tarcie opłucnowe to szorstki, skrzypiący, dwufazowy dźwięk (słyszalny zarówno na końcu wdechu, jak i na początku wydechu), porównywany do chodzenia po świeżym, zmrożonym śniegu lub pocierania skóry o skórę. Powstaje, gdy zmienione zapalnie blaszki opłucnej (np. w zapaleniu opłucnej, zatorowości płucnej, zapaleniu płuc) ocierają się o siebie.",
+            "Kluczowy test różnicujący z tarciem osierdziowym: poproś pacjenta o chwilowe wstrzymanie oddechu. Tarcie opłucnowe natychmiast ZNIKA na bezdechu, podczas gdy tarcie osierdziowe nadal słychać w rytm pracy serca."
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "27-letni motocyklista po uderzeniu prawym bokiem w barierę ma narastającą duszność, SpO2 85%, RR 78/45 mmHg, tętno 132/min i poszerzone żyły szyjne. Porównaj osłuchiwanie: po stronie lewej słyszysz nagranie A, po stronie prawej ciszę osłuchową (opis B), a wypuk po prawej jest bębenkowy. Jakie rozpoznanie stawiasz?",
+          "questionType": "porownaj_punkty",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Pola górne, przód, strona lewa — II przestrzeń międzyżebrowa, linia środkowoobojczykowa"
+            },
+            {
+              "view": "przód",
+              "point": "Pola górne, przód, strona prawa — II przestrzeń międzyżebrowa, linia środkowoobojczykowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Strona lewa — prawidłowy szmer pęcherzykowy",
+              "file": "audio/pluca-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Wyraźny, prawidłowy szmer pęcherzykowy po stronie lewej.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            },
+            {
+              "label": "Strona prawa — zniesienie szmeru (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Całkowite zniesienie szmeru pęcherzykowego nad prawym polem płucnym przy zachowanym wysiłku oddechowym.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Prawostronną odmę prężną ze wstrząsem obturacyjnym."
+            },
+            {
+              "key": "B",
+              "text": "Obustronny kardiogenny obrzęk płuc."
+            },
+            {
+              "key": "C",
+              "text": "Zaostrzenie astmy oskrzelowej."
+            },
+            {
+              "key": "D",
+              "text": "Ogniskowe zapalenie płuc bez powikłań."
+            }
+          ],
+          "correct": "A",
+          "explanation": "Jednostronne zniesienie szmeru pęcherzykowego, wypuk bębenkowy, wstrząs i poszerzenie żył szyjnych po urazie klatki piersiowej to klasyczny obraz prawostronnej odmy prężnej wymagającej natychmiastowego odbarczenia.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Special Circumstances — Traumatic cardiac arrest / Tension pneumothorax); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+        },
+        {
+          "question": "U tego samego motocyklisty z prawostronną odmą prężną i wstrząsem decydujesz się na igłowe odbarczenie jamy opłucnej. Które miejsce nakłucia jest preferowane u dorosłego pacjenta według aktualnych opracowań opartych na ERC 2025?",
+          "questionType": "wskaz_punkt",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Pola dolne boczne (pacha), strona prawa — IV lub V przestrzeń międzyżebrowa, linia pachowa przednia lub środkowa (alternatywnie II przestrzeń międzyżebrowa w linii środkowoobojczykowej)"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Zjawisko: zniesienie szmeru po stronie prawej przed odbarczeniem (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Brak szmeru pęcherzykowego po prawej stronie przed odbarczeniem jamy opłucnej.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "IX przestrzeń międzyżebrowa w linii łopatkowej po dolnym brzegu żebra."
+            },
+            {
+              "key": "B",
+              "text": "IV lub V przestrzeń międzyżebrowa w linii pachowej przedniej lub środkowej (ewentualnie II przestrzeń w linii środkowoobojczykowej), po górnym brzegu dolnego żebra."
+            },
+            {
+              "key": "C",
+              "text": "Bezpośrednio przez środek mostka na wysokości IV żebra."
+            },
+            {
+              "key": "D",
+              "text": "Zawsze po lewej stronie klatki piersiowej niezależnie od strony odmy."
+            }
+          ],
+          "correct": "B",
+          "explanation": "U dorosłych preferuje się IV–V przestrzeń międzyżebrową w linii pachowej przedniej/środkowej (cieńsza ściana klatki niż z przodu), z alternatywą II przestrzeni w linii środkowoobojczykowej; wkłucie zawsze prowadzi się po górnym brzegu żebra, by nie uszkodzić pęczka naczyniowo-nerwowego.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Trauma / Tension pneumothorax); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+        },
+        {
+          "question": "44-letni mężczyzna po upadku z rusztowania ma duszność, bladą skórę, RR 85/55 mmHg, zapadnięte żyły szyjne, ściszenie szmeru pęcherzykowego u podstawy lewego płuca oraz STŁUMIONY (tępy) wypuk po stronie lewej. Co najbardziej prawdopodobnie znajduje się w lewej jamie opłucnej?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Podstawy płuc, tył, strona lewa — ok. Th8–Th10, poniżej dolnego kąta łopatki, linia łopatkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Zjawisko: ściszenie szmeru u podstawy z wypukiem stłumionym (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Wyraźne ściszenie szmeru pęcherzykowego w dolnym polu lewego płuca w porównaniu ze stroną prawą.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Powietrze pod ciśnieniem — izolowana odma prężna."
+            },
+            {
+              "key": "B",
+              "text": "Wydzielina oskrzelowa ustępująca po kaszlu."
+            },
+            {
+              "key": "C",
+              "text": "Krew — pourazowy krwiak jamy opłucnej wymagający pilnego transportu do centrum urazowego i leczenia wstrząsu krwotocznego (a nie odbarczenia igłowego)."
+            },
+            {
+              "key": "D",
+              "text": "Prawidłowy obraz po wysiłku fizycznym."
+            }
+          ],
+          "correct": "C",
+          "explanation": "Ściszenie szmeru u podstawy płuca ze stłumionym wypukiem i objawami wstrząsu hipowolemicznego po urazie wskazuje na krwiak jamy opłucnej. Odbarczenie igłowe nie ewakuuje krwi i nie jest tu wskazane — priorytetem jest kontrola krwotoku, kwas traneksamowy (w oknie 3 h) i pilny transport do szpitala.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Special Circumstances — Trauma); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+        },
+        {
+          "question": "52-letnia pacjentka skarży się na ostry, kłujący ból w prawym boku nasilający się przy głębokim wdechu. W VI przestrzeni międzyżebrowej w prawej linii pachowej słyszysz szorstki, skrzypiący, dwufazowy dźwięk przypominający chrzęst zmrożonego śniegu, który znika po wstrzymaniu oddechu. Co to jest?",
+          "questionType": "rozpoznaj_dzwiek",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Pola dolne boczne (pacha), strona prawa — VI przestrzeń międzyżebrowa, linia pachowa środkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Zjawisko: tarcie opłucnowe (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Szorstki, skrzypiący, dwufazowy dźwięk („chrzęst śniegu”) zsynchronizowany z wdechem i wydechem, całkowicie ustępujący na bezdechu.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Tarcie osierdziowe."
+            },
+            {
+              "key": "B",
+              "text": "Prawidłowy szmer pęcherzykowy."
+            },
+            {
+              "key": "C",
+              "text": "Świsty wydechowe w astmie."
+            },
+            {
+              "key": "D",
+              "text": "Tarcie opłucnowe (np. w zapaleniu opłucnej, zapaleniu płuc lub zatorowości płucnej)."
+            }
+          ],
+          "correct": "D",
+          "explanation": "Dwufazowy, skrzypiący szmer zsynchronizowany z fazami oddechu i ustępujący natychmiast po wstrzymaniu oddechu to tarcie opłucnowe.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; półologia układu oddechowego — tarcie opłucnowe vs osierdziowe."
+        },
+        {
+          "question": "Jak w prosty sposób podczas badania w karetce odróżnisz tarcie opłucnowe od tarcia osierdziowego u przytomnego pacjenta z bólem w klatce piersiowej?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Pola środkowe, przód, strona lewa — IV przestrzeń międzyżebrowa, linia środkowoobojczykowa / okolica przedsercowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Zjawisko: różnicowanie tarcia opłucnowego i osierdziowego (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Porównanie skrzypiącego szmeru w trakcie swobodnego oddychania oraz podczas 3–5 sekundowego wstrzymania oddechu.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Przez pomiar temperatury ciała na czole."
+            },
+            {
+              "key": "B",
+              "text": "Przez poproszenie pacjenta o chwilowe wstrzymanie oddechu — tarcie opłucnowe znika, a tarcie osierdziowe utrzymuje się w rytm bicia serca."
+            },
+            {
+              "key": "C",
+              "text": "Przez podanie nitrogliceryny podjęzykowo — tarcie opłucnowe znika po 30 sekundach."
+            },
+            {
+              "key": "D",
+              "text": "Tych dwóch zjawisk nie da się odróżnić stetoskopem."
+            }
+          ],
+          "correct": "B",
+          "explanation": "Wstrzymanie oddechu zatrzymuje ruch blaszek opłucnej (tarcie opłucnowe natychmiast ustaje), natomiast skurcze serca trwają nadal, więc tarcie osierdziowe pozostaje słyszalne.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; badanie fizykalne w różnicowaniu bólu w klatce piersiowej."
+        }
+      ],
+      "durationMin": 9,
+      "state": "free",
+      "status": "Treść do weryfikacji",
+      "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie",
+      "quiz": {
+        "question": "27-letni motocyklista po uderzeniu prawym bokiem w barierę ma narastającą duszność, SpO2 85%, RR 78/45 mmHg, tętno 132/min i poszerzone żyły szyjne. Porównaj osłuchiwanie: po stronie lewej słyszysz nagranie A, po stronie prawej ciszę osłuchową (opis B), a wypuk po prawej jest bębenkowy. Jakie rozpoznanie stawiasz?",
+        "questionType": "porownaj_punkty",
+        "auscultationPoints": [
+          {
+            "view": "przód",
+            "point": "Pola górne, przód, strona lewa — II przestrzeń międzyżebrowa, linia środkowoobojczykowa"
+          },
+          {
+            "view": "przód",
+            "point": "Pola górne, przód, strona prawa — II przestrzeń międzyżebrowa, linia środkowoobojczykowa"
+          }
+        ],
+        "audioClips": [
+          {
+            "label": "Strona lewa — prawidłowy szmer pęcherzykowy",
+            "file": "audio/pluca-norma-01.m4a",
+            "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+            "textDescription": "Wyraźny, prawidłowy szmer pęcherzykowy po stronie lewej.",
+            "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+          },
+          {
+            "label": "Strona prawa — zniesienie szmeru (próbka w przygotowaniu)",
+            "file": null,
+            "audioStatus": "w_przygotowaniu",
+            "textDescription": "Całkowite zniesienie szmeru pęcherzykowego nad prawym polem płucnym przy zachowanym wysiłku oddechowym.",
+            "attribution": null
+          }
+        ],
+        "textDescriptionHiddenByDefault": true,
+        "options": [
+          {
+            "key": "A",
+            "text": "Prawostronną odmę prężną ze wstrząsem obturacyjnym."
+          },
+          {
+            "key": "B",
+            "text": "Obustronny kardiogenny obrzęk płuc."
+          },
+          {
+            "key": "C",
+            "text": "Zaostrzenie astmy oskrzelowej."
+          },
+          {
+            "key": "D",
+            "text": "Ogniskowe zapalenie płuc bez powikłań."
+          }
+        ],
+        "correct": "A",
+        "explanation": "Jednostronne zniesienie szmeru pęcherzykowego, wypuk bębenkowy, wstrząs i poszerzenie żył szyjnych po urazie klatki piersiowej to klasyczny obraz prawostronnej odmy prężnej wymagającej natychmiastowego odbarczenia.",
+        "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Special Circumstances — Traumatic cardiac arrest / Tension pneumothorax); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+      }
+    },
+    {
+      "id": "l6",
+      "title": "Lekcja 6 · Osłuchiwanie płuc w praktyce ZRM — kontrola rurki intubacyjnej i odpowiedź na leczenie",
+      "subtitle": "5-punktowe osłuchiwanie po intubacji, rola kapnografii EtCO2, ocena efektu leków",
+      "minutes": 8,
+      "summary": "Prawidłowe 5-punktowe osłuchiwanie po intubacji dotchawiczej, dlaczego kapnografia falowa EtCO2 jest złotym standardem potwierdzającym położenie rurki w tchawicy, wykrywanie intubacji oskrzela prawego oraz ocena skuteczności leczenia w ZRM.",
+      "sections": [
+        {
+          "heading": "5-punktowe osłuchiwanie po intubacji — od czego zaczynamy",
+          "paragraphs": [
+            "Bezpośrednio po intubacji dotchawiczej (lub po każdej zmianie położenia pacjenta, np. przeniesieniu na nosze czy do ambulansu) wykonujemy 5-punktowe osłuchiwanie podczas wentylacji workiem samorozprężalnym: zaczynamy ZAWSZE od NADBRZUSZA (okolicy żołądka), a następnie osłuchujemy symetrycznie obie strony klatki piersiowej — oba pola górne z przodu oraz oba pola dolne boczne (pachy).",
+            "Dlaczego zaczynamy od nadbrzusza? Jeżeli rurka trafiła do przełyku, już przy pierwszych wdechach usłyszysz charakterystyczne bulgotanie nad żołądkiem i brak szmerów oddechowych nad płucami — natychmiast wycofujesz rurkę i wracasz do wentylacji maską twarzową."
+          ]
+        },
+        {
+          "heading": "Kapnografia falowa EtCO2 a osłuchiwanie — wzajemne uzupełnianie się",
+          "paragraphs": [
+            "W opracowaniach opartych na wytycznych ERC 2025 bezwzględnym złotym standardem potwierdzenia położenia rurki intubacyjnej w tchawicy (a nie w przełyku) jest ciągła kapnografia falowa (EtCO2). Samo osłuchiwanie bywa zawodne w hałasie karetki i podczas resuscytacji.",
+            "Kapnografia NIE odpowie jednak na pytanie, czy rurka nie została wsunięta zbyt głęboko do prawego oskrzela głównego — w obu przypadkach uzyskasz falę EtCO2! Dlatego po potwierdzeniu fali EtCO2 zawsze wykonujesz symetryczne osłuchiwanie obu połówek klatki piersiowej. Brak lub wyraźne ściszenie szmeru po stronie lewej przy głośnym szmerze po stronie prawej wskazuje na intubację prawego oskrzela głównego (które odchodzi bardziej pionowo): należy spuścić powietrze z mankietu, cofnąć rurkę o 1–2 cm, ponownie napełnić mankiet i znów osłuchać obie strony."
+          ]
+        },
+        {
+          "heading": "Ponowne osłuchiwanie po podaniu leków — jak oceniać trend",
+          "paragraphs": [
+            "Osłuchiwanie w ZRM nie jest badaniem jednorazowym, lecz narzędziem monitorowania odpowiedzi na leczenie. Po nebulizacji z salbutamolu i bromku ipratropium w astmie/POChP, po podaniu adrenaliny w anafilaksji albo po nitroglicerynie i CPAP w obrzęku płuc zawsze osłuchaj pacjenta ponownie i porównaj wynik z badaniem wyjściowym.",
+            "Pamiętaj o paradoksie z lekcji 2: u pacjenta z „cichą klatką piersiową” pojawienie się głośnych świstów po lekach rozszerzających oskrzela (wraz ze wzrostem SpO2 i poprawą kontaktu) jest oznaką POPRAWY — oskrzela zaczęły się otwierać i powietrze znów przepływa. Z kolei nagłe zniknięcie świstów przy spadku SpO2 to pogorszenie."
+          ]
+        },
+        {
+          "heading": "Dokumentacja i przekazanie pacjenta na SOR",
+          "paragraphs": [
+            "W Karcie Medycznych Czynności Ratunkowych oraz w meldunku przekazywanym na SOR podawaj konkretne, jasne informacje: czy szmer pęcherzykowy był symetryczny, gdzie dokładnie słychać było szmery dodatkowe (np. „świsty wydechowe obustronnie nad wszystkimi polami, po nebulizacji wyraźnie mniejsze” lub „trzeszczenia u podstaw obu płuc do wysokości połowy łopatek”), oraz zawsze podawaj godzinę ponownej oceny po leczeniu."
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "Zespół ZRM zaintubował pacjenta w NZK. W jakiej kolejności należy wykonać 5-punktowe osłuchiwanie klatki piersiowej i brzucha po podłączeniu worka samorozprężalnego?",
+          "questionType": "wskaz_punkt",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Nadbrzusze (okolica żołądka), następnie symetrycznie pola górne z przodu (L/P) oraz pola dolne boczne — pachy (L/P)"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Wzorzec prawidłowego szmeru wentylacji nad polem płucnym",
+              "file": "audio/pluca-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Symetryczny szmer pęcherzykowy słyszalny wyraźnie po obu stronach klatki piersiowej przy braku bulgotania nad nadbrzuszem.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Najpierw nadbrzusze (wykluczenie intubacji przełyku), a następnie symetrycznie oba pola górne z przodu i oba pola dolne boczne (pachy)."
+            },
+            {
+              "key": "B",
+              "text": "Wyłącznie lewy szczyt płuca, bez sprawdzania nadbrzusza."
+            },
+            {
+              "key": "C",
+              "text": "Najpierw plecy na wysokości Th10, odwracając pacjenta na brzuch."
+            },
+            {
+              "key": "D",
+              "text": "Osłuchiwanie po intubacji jest zbędne, jeśli rurka weszła bez oporu."
+            }
+          ],
+          "correct": "A",
+          "explanation": "Rozpoczęcie od nadbrzusza pozwala natychmiast wykryć intubację przełyku (bulgotanie nad żołądkiem), a następnie symetryczne osłuchanie czterech pól płucnych (góra + pachy L/P) wykrywa intubację jednopłucną.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Advanced Life Support — Airway management and ventilation)."
+        },
+        {
+          "question": "Po intubacji pacjenta na kapnografie pojawia się prawidłowa, regularna fala EtCO2 (36 mmHg). Podczas osłuchiwania po stronie prawej słyszysz wyraźny szmer wentylacji (nagranie A), a po stronie lewej szmer jest niemal niesłyszalny (opis B). Jaka jest najbardziej prawdopodobna przyczyna i jak postąpisz?",
+          "questionType": "porownaj_punkty",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Pola dolne boczne (pacha), strona prawa — VI przestrzeń międzyżebrowa, linia pachowa środkowa"
+            },
+            {
+              "view": "przód",
+              "point": "Pola dolne boczne (pacha), strona lewa — VI przestrzeń międzyżebrowa, linia pachowa środkowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Pacha prawa — głośny szmer wentylacji",
+              "file": "audio/pluca-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Wyraźny szmer wentylacji po stronie prawej.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            },
+            {
+              "label": "Pacha lewa — ściszenie/brak szmeru (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Brak lub bardzo znaczne ściszenie szmeru oddechowego po stronie lewej przy obecnej fali EtCO2.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Rurka jest w przełyku — należy ją natychmiast usunąć."
+            },
+            {
+              "key": "B",
+              "text": "Rurka została wsunięta zbyt głęboko do prawego oskrzela głównego — należy spuścić mankiet, cofnąć rurkę o 1–2 cm, napełnić mankiet i ponownie osłuchać obie strony."
+            },
+            {
+              "key": "C",
+              "text": "Fala EtCO2 wyklucza zbyt głęboką intubację, więc nic nie trzeba zmieniać."
+            },
+            {
+              "key": "D",
+              "text": "Należy wsunąć rurkę jeszcze o 4 cm głębiej."
+            }
+          ],
+          "correct": "B",
+          "explanation": "Kapnografia falowa potwierdza obecność rurki w drogach oddechowych, ale nie wyklucza intubacji prawego oskrzela głównego. Asymetria (cisza po lewej, szmer po prawej) wymaga nieznacznego cofnięcia rurki i ponownego osłuchania.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Advanced Life Support — potwierdzanie położenia rurki intubacyjnej)."
+        },
+        {
+          "question": "Która metoda stanowi złoty standard potwierdzenia położenia rurki intubacyjnej w tchawicy (wykluczenia intubacji przełyku) w opracowaniach opartych na wytycznych ERC 2025?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Ocena po intubacji: kapnografia falowa EtCO2 + 5-punktowe osłuchiwanie"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Wzorzec symetrycznego szmeru płucnego (uzupełnienie EtCO2)",
+              "file": "audio/pluca-norma-02.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Symetryczny szmer pęcherzykowy nad polami płucnymi.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Wyłącznie parowanie ścianki rurki intubacyjnej."
+            },
+            {
+              "key": "B",
+              "text": "Wyłącznie obserwacja ruchów klatki piersiowej bez stetoskopu."
+            },
+            {
+              "key": "C",
+              "text": "Ciągła kapnografia falowa (EtCO2), uzupełniona o 5-punktowe osłuchiwanie w celu wykrycia intubacji jednopłucnej."
+            },
+            {
+              "key": "D",
+              "text": "Pomiar saturacji SpO2 po 5 minutach od intubacji."
+            }
+          ],
+          "correct": "C",
+          "explanation": "Ciągła kapnografia falowa EtCO2 jest najbardziej wiarygodną metodą potwierdzenia intubacji tchawicy i natychmiastowego wykrycia przemieszczenia rurki; osłuchiwanie ją uzupełnia, sprawdzając symetrię wentylacji obu płuc.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Advanced Life Support — Waveform capnography)."
+        },
+        {
+          "question": "U 31-letniej pacjentki z ciężkim napadem astmy wyjściowo słyszałeś bardzo ciche płuca z ledwo wyczuwalnymi świstami („cicha klatka”), SpO2 wynosiło 86%. Po tlenie i nebulizacji z salbutamolu i bromku ipratropium SpO2 wzrosło do 95%, pacjentka mówi pełniejszymi zdaniami, a w stetoskopie słyszysz teraz wyraźne świsty wydechowe (nagranie). Jak interpretujesz tę zmianę?",
+          "questionType": "rozpoznaj_dzwiek",
+          "auscultationPoints": [
+            {
+              "view": "tył",
+              "point": "Pola górne, tył, strona lewa i prawa — przestrzeń międzyłopatkowa na wysokości ok. Th3"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Ponowne osłuchanie po nebulizacji — wyraźne świsty wydechowe",
+              "file": "audio/pluca-swisty-wydechowe-02.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Wyraźne, głośniejsze świsty wydechowe świadczące o przywróceniu przepływu powietrza przez oskrzela.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Stan pacjentki gwałtownie się pogorszył i należy przerwać nebulizację."
+            },
+            {
+              "key": "B",
+              "text": "Rozwinęła się prawostronna odma prężna."
+            },
+            {
+              "key": "C",
+              "text": "Pacjentka przestała reagować na tlen."
+            },
+            {
+              "key": "D",
+              "text": "Jest to korzystna odpowiedź na leczenie — oskrzela otworzyły się na tyle, że wzrósł przepływ powietrza (wraz ze wzrostem SpO2 i poprawą stanu klinicznego)."
+            }
+          ],
+          "correct": "D",
+          "explanation": "Przejście z „cichej klatki” do wyraźnych świstów przy jednoczesnej poprawie SpO2 i stanu ogólnego świadczy o uruchomieniu wentylacji przez rozszerzające się oskrzela — leczenie działa i wymaga kontynuacji oraz obserwacji.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Special Circumstances — Asthma, ocena odpowiedzi na leczenie)."
+        },
+        {
+          "question": "Kiedy podczas dyżuru ZRM należy OBOWIĄZKOWO powtórzyć osłuchiwanie płuc u zaintubowanego pacjenta?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Symetryczne pola górne z przodu oraz pachy (L/P) + kontrola EtCO2"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Wzorzec symetrycznej wentylacji po przeniesieniu pacjenta",
+              "file": "audio/pluca-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Prawidłowy, równy szmer wentylacji po obu stronach klatki piersiowej.",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Po każdym przemieszczeniu pacjenta (nosze, ambulans, SOR), przy każdym spadku SpO2 lub zmianie oporów wentylacji oraz przy zaburzeniu fali EtCO2."
+            },
+            {
+              "key": "B",
+              "text": "Tylko raz — bezpośrednio po założeniu rurki; potem osłuchiwanie nie jest już potrzebne."
+            },
+            {
+              "key": "C",
+              "text": "Wyłącznie wtedy, gdy pacjent odzyska przytomność."
+            },
+            {
+              "key": "D",
+              "text": "Dopiero po przyjeździe na oddział intensywnej terapii."
+            }
+          ],
+          "correct": "A",
+          "explanation": "Przenoszenie pacjenta (zgięcie lub odgięcie szyi) bardzo często powoduje przesunięcie rurki w głąb prawego oskrzela lub jej wysunięcie — szybka ponowna kontrola EtCO2 i osłuchiwania (wg schematu DOPES) zapobiega hipoksji.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Advanced Life Support — zarządzanie drogami oddechowymi i schemat DOPES)."
+        }
+      ],
+      "durationMin": 8,
+      "state": "free",
+      "status": "Treść do weryfikacji",
+      "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie",
+      "quiz": {
+        "question": "Zespół ZRM zaintubował pacjenta w NZK. W jakiej kolejności należy wykonać 5-punktowe osłuchiwanie klatki piersiowej i brzucha po podłączeniu worka samorozprężalnego?",
+        "questionType": "wskaz_punkt",
+        "auscultationPoints": [
+          {
+            "view": "przód",
+            "point": "Nadbrzusze (okolica żołądka), następnie symetrycznie pola górne z przodu (L/P) oraz pola dolne boczne — pachy (L/P)"
+          }
+        ],
+        "audioClips": [
+          {
+            "label": "Wzorzec prawidłowego szmeru wentylacji nad polem płucnym",
+            "file": "audio/pluca-norma-01.m4a",
+            "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+            "textDescription": "Symetryczny szmer pęcherzykowy słyszalny wyraźnie po obu stronach klatki piersiowej przy braku bulgotania nad nadbrzuszem.",
+            "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+          }
+        ],
+        "textDescriptionHiddenByDefault": true,
+        "options": [
+          {
+            "key": "A",
+            "text": "Najpierw nadbrzusze (wykluczenie intubacji przełyku), a następnie symetrycznie oba pola górne z przodu i oba pola dolne boczne (pachy)."
+          },
+          {
+            "key": "B",
+            "text": "Wyłącznie lewy szczyt płuca, bez sprawdzania nadbrzusza."
+          },
+          {
+            "key": "C",
+            "text": "Najpierw plecy na wysokości Th10, odwracając pacjenta na brzuch."
+          },
+          {
+            "key": "D",
+            "text": "Osłuchiwanie po intubacji jest zbędne, jeśli rurka weszła bez oporu."
+          }
+        ],
+        "correct": "A",
+        "explanation": "Rozpoczęcie od nadbrzusza pozwala natychmiast wykryć intubację przełyku (bulgotanie nad żołądkiem), a następnie symetryczne osłuchanie czterech pól płucnych (góra + pachy L/P) wykrywa intubację jednopłucną.",
+        "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Advanced Life Support — Airway management and ventilation)."
+      }
+    },
+    {
+      "id": "l7",
+      "title": "Lekcja 7 · Podstawy osłuchiwania serca — 5 ognisk i prawidłowe tony S1, S2",
+      "subtitle": "lokalizacja ognisk A, P, E, T, M, fizjologia S1/S2 i deficyt tętna w migotaniu przedsionków",
+      "minutes": 9,
+      "summary": "Lokalizacja 5 klasycznych ognisk osłuchiwania serca na przedniej ścianie klatki piersiowej, rozpoznawanie prawidłowych tonów S1 („lub”) i S2 („dub”), fizjologiczne rozdwojenie S2 oraz równoczesna ocena tonów serca i tętna obwodowego.",
+      "sections": [
+        {
+          "heading": "5 klasycznych ognisk osłuchiwania serca (A, P, E, T, M)",
+          "paragraphs": [
+            "Ogniska osłuchiwania zastawek nie odpowiadają ich dokładnemu rzutowi anatomicznemu, lecz miejscom, do których najgłośniej przenosi się dźwięk wzdłuż strumienia krwi. Z przodu klatki piersiowej badamy kolejno 5 punktów: ognisko aortalne (A) — II przestrzeń międzyżebrowa przy prawym brzegu mostka; ognisko płucne (P) — II przestrzeń międzyżebrowa przy lewym brzegu mostka; punkt Erba (E) — III przestrzeń międzyżebrowa przy lewym brzegu mostka (kluczowy dla szmeru niedomykalności aortalnej i oceny obu tonów); ognisko trójdzielne (T) — IV–V przestrzeń międzyżebrowa przy lewym brzegu mostka; ognisko mitralne (M) — V przestrzeń międzyżebrowa w lewej linii środkowoobojczykowej (uderzenie koniuszkowe).",
+            "W codziennej praktyce ZRM pełne kardiologiczne badanie szmerów w jadącej karetce bywa trudne, ale znajomość tych 5 punktów pozwala szybko ocenić głośność tonów, miarowość akcji serca i wychwycić głośne szmery lub tarcie osierdziowe."
+          ]
+        },
+        {
+          "heading": "Prawidłowe tony serca — S1 („lub”) i S2 („dub”)",
+          "paragraphs": [
+            "Pierwszy ton serca (S1, „lub”) powstaje w chwili zamknięcia zastawek przedsionkowo-komorowych (mitralnej i trójdzielnej) na początku skurczu komór. Jest nieco niższy i dłuższy od S2, najlepiej słyszalny nad koniuszkiem serca (ognisko mitralne). Aby w tachykardii pewnie rozpoznać S1, połóż palce na tętnicy szyjnej pacjenta — ton S1 wypada tuż przed wyczuwalną falą tętna (lub niemal równocześnie z nią).",
+            "Drugi ton serca (S2, „dub”) powstaje w chwili zamknięcia zastawek półksiężycowatych (aortalnej i pnia płucnego) na początku rozkurczu komór. Jest krótszy, wyższy i głośniejszy u podstawy serca (ogniska aortalne i płucne). Przy prawidłowej częstości serca przerwa między S1 a S2 (skurcz) jest krótsza niż przerwa między S2 a kolejnym S1 (rozkurcz)."
+          ]
+        },
+        {
+          "heading": "Fizjologiczne rozdwojenie tonu S2",
+          "paragraphs": [
+            "U młodych, zdrowych osób podczas głębokiego WDECHU można wysłuchać nad ogniskiem płucnym (II przestrzeń międzyżebrowa po lewej stronie mostka) delikatne rozdwojenie tonu S2 na dwie składowe: wcześniejszą aortalną (A2) i nieco późniejszą płucną (P2). Wynika to z większego powrotu żylnego do prawego serca na wdechu i nieznacznego opóźnienia zamknięcia zastawki płucnej. Na wydechu obie składowe zlewają się w jeden ton — jest to zjawisko całkowicie prawidłowe."
+          ]
+        },
+        {
+          "heading": "Miarowość akcji serca i deficyt tętna w migotaniu przedsionków",
+          "paragraphs": [
+            "Osłuchiwanie serca w ZRM zawsze łącz z jednoczesnym badaniem tętna na tętnicy promieniowej i monitorowaniem EKG. W migotaniu przedsionków akcja serca jest całkowicie niemiarowa („niemiarowość zupełna” — odstępy między kolejnymi cyklami S1–S2 są chaotycznie różne), a część wczesnych skurczów komór nie generuje wystarczającej objętości wyrzutowej, by wytworzyć falę tętna na nadgarstku.",
+            "Różnica między liczbą uderzeń wysłuchanych stetoskopem nad koniuszkiem serca a liczbą fal tętna wyczutych na tętnicy promieniowej w ciągu minuty nazywa się deficytem tętna — jest typowa dla szybkiego migotania przedsionków i przypomina, dlaczego u takiego pacjenta częstość pracy serca oceniamy z EKG lub osłuchowo, a nie z samego tętna obwodowego."
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "Osłuchujesz okolicę przedsercową 28-letniego zdrowego ochotnika w spoczynku. Odsłuchaj nagranie. Jakie zjawisko przedstawia?",
+          "questionType": "rozpoznaj_dzwiek",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Ognisko mitralne (M) — V przestrzeń międzyżebrowa w lewej linii środkowoobojczykowej oraz punkt Erba (E)"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Prawidłowe tony serca (~70/min)",
+              "file": "audio/serce-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Miarowy, dwutonowy rytm serca około 70/min: wyraźny ton S1 („lub”) i ton S2 („dub”) z krótszą przerwą skurczową i dłuższą rozkurczową, bez szmerów dodatkowych.",
+              "attribution": "Dźwięk: Wikimedia Commons — HROgg (James Heilman, MD), CC0 1.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Całkowicie niemiarową akcję serca w szybkim migotaniu przedsionków."
+            },
+            {
+              "key": "B",
+              "text": "Prawidłowe, miarowe tony serca S1 i S2 (ok. 70/min) bez szmerów dodatkowych."
+            },
+            {
+              "key": "C",
+              "text": "Głośny szmer skurczowy w stenozie aortalnej."
+            },
+            {
+              "key": "D",
+              "text": "Trójtonowy rytm cwałowy S3."
+            }
+          ],
+          "correct": "B",
+          "explanation": "Nagranie prezentuje miarowy rytm ok. 70/min z czystymi tonami S1 i S2 bez dodatkowych tonów i szmerów — to wzorzec prawidłowych tonów serca.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; podstawy osłuchiwania serca — prawidłowe tony S1 i S2."
+        },
+        {
+          "question": "Gdzie na przedniej ścianie klatki piersiowej znajduje się ognisko osłuchiwania zastawki aortalnej (A)?",
+          "questionType": "wskaz_punkt",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Ognisko aortalne (A) — II przestrzeń międzyżebrowa przy prawym brzegu mostka"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Wzorzec prawidłowych tonów S1 i S2",
+              "file": "audio/serce-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Czyste tony S1 i S2 (u podstawy serca ton S2 jest relatywnie głośniejszy).",
+              "attribution": "Dźwięk: Wikimedia Commons — HROgg (James Heilman, MD), CC0 1.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "W II przestrzeni międzyżebrowej przy prawym brzegu mostka."
+            },
+            {
+              "key": "B",
+              "text": "W V przestrzeni międzyżebrowej w lewej linii środkowoobojczykowej."
+            },
+            {
+              "key": "C",
+              "text": "W IV przestrzeni międzyżebrowej w prawej linii pachowej środkowej."
+            },
+            {
+              "key": "D",
+              "text": "Z tyłu klatki piersiowej poniżej lewej łopatki."
+            }
+          ],
+          "correct": "A",
+          "explanation": "Ognisko aortalne (A) leży w II przestrzeni międzyżebrowej przy prawym brzegu mostka — tam najgłośniej przenoszą się dźwięki z zastawki aortalnej i aorty wstępującej.",
+          "source": "Standard badania przedmiotowego układu krążenia (5 ognisk osłuchiwania serca)."
+        },
+        {
+          "question": "Który punkt osłuchowy na klatce piersiowej odpowiada ognisku mitralnemu (M) — koniuszkowi serca?",
+          "questionType": "wskaz_punkt",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Ognisko mitralne (M) — V przestrzeń międzyżebrowa w lewej linii środkowoobojczykowej"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Wzorzec prawidłowych tonów S1 i S2",
+              "file": "audio/serce-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Miarowe tony S1 i S2 — nad koniuszkiem serca najlepiej słychać ton S1 oraz ewentualny ton S3.",
+              "attribution": "Dźwięk: Wikimedia Commons — HROgg (James Heilman, MD), CC0 1.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "II przestrzeń międzyżebrowa przy lewym brzegu mostka."
+            },
+            {
+              "key": "B",
+              "text": "III przestrzeń międzyżebrowa przy prawym brzegu mostka."
+            },
+            {
+              "key": "C",
+              "text": "V przestrzeń międzyżebrowa w lewej linii środkowoobojczykowej."
+            },
+            {
+              "key": "D",
+              "text": "Dół nadobojczykowy prawy."
+            }
+          ],
+          "correct": "C",
+          "explanation": "Ognisko mitralne (M) znajduje się w V przestrzeni międzyżebrowej w lewej linii środkowoobojczykowej, w miejscu uderzenia koniuszkowego.",
+          "source": "Standard badania przedmiotowego układu krążenia (5 ognisk osłuchiwania serca)."
+        },
+        {
+          "question": "Pacjent ma tachykardię 145/min i podczas osłuchiwania trudno Ci na sam słuch odróżnić, który z tonów to S1, a który to S2. Jaką prostą techniką rozstrzygniesz to w kilka sekund?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Okolica przedsercowa (ognisko mitralne / punkt Erba) + równoczesna palpacja tętnicy szyjnej"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Wzorzec prawidłowych tonów S1 i S2",
+              "file": "audio/serce-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Cykl S1–S2 w spoczynku; przy szybkiej akcji serca przerwa rozkurczowa skraca się, dlatego pomaga jednoczesne badanie tętna na tętnicy szyjnej.",
+              "attribution": "Dźwięk: Wikimedia Commons — HROgg (James Heilman, MD), CC0 1.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Poprosić pacjenta o szybkie przysiady."
+            },
+            {
+              "key": "B",
+              "text": "Ocenić kolor paznokci."
+            },
+            {
+              "key": "C",
+              "text": "Osłuchać wyłącznie prawą pachę."
+            },
+            {
+              "key": "D",
+              "text": "Jednocześnie z osłuchiwaniem położyć palce na tętnicy szyjnej pacjenta — ton S1 wypada bezpośrednio przed wyczuwalną falą tętna."
+            }
+          ],
+          "correct": "D",
+          "explanation": "Ton S1 rozpoczyna skurcz komór, więc zawsze poprzedza bezpośrednio pojawienie się fali tętna na tętnicy szyjnej. Ta prosta metoda pozwala pewnie odróżnić skurcz od rozkurczu nawet przy tachykardii.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; technika badania układu krążenia w ZRM."
+        },
+        {
+          "question": "Porównujesz rytm z nagrania A (miarowe tony ok. 70/min) z badaniem 78-letniej pacjentki (opis B): nad koniuszkiem serca wysłuchujesz 128 chaotycznie niemiarowych uderzeń/min, a na tętnicy promieniowej wyczuwasz tylko 96 fal tętna/min. Jak nazywa się to zjawisko i z czym najczęściej się wiąże?",
+          "questionType": "porownaj_punkty",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Ognisko mitralne (M) — V przestrzeń międzyżebrowa w lewej linii środkowoobojczykowej + tętnica promieniowa"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Wzorzec A — prawidłowy, miarowy rytm serca",
+              "file": "audio/serce-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Miarowe tony S1 i S2 o równych odstępach czasowych.",
+              "attribution": "Dźwięk: Wikimedia Commons — HROgg (James Heilman, MD), CC0 1.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            },
+            {
+              "label": "Zjawisko B — niemiarowość zupełna (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Całkowicie niemiarowe, nieregularne odstępy między kolejnymi cyklami S1–S2 o zmiennej głośności pierwszego tonu (niemiarowość zupełna).",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Fizjologiczne rozdwojenie tonu S2 u zdrowej osoby."
+            },
+            {
+              "key": "B",
+              "text": "Deficyt tętna typowy dla szybkiego migotania przedsionków (wymaga weryfikacji zapisem 12-odprowadzeniowego EKG i oceny stabilności hemodynamicznej)."
+            },
+            {
+              "key": "C",
+              "text": "Prawidłowy rytm zatokowy po wysiłku."
+            },
+            {
+              "key": "D",
+              "text": "Objaw czystego zapalenia oskrzeli."
+            }
+          ],
+          "correct": "B",
+          "explanation": "Rozbieżność między częstością tonów serca nad koniuszkiem (128/min) a tętnem na tętnicy promieniowej (96/min) to deficyt tętna — charakterystyczny dla migotania przedsionków z szybką odpowiedzią komór. Wymaga wykonania EKG i oceny wg algorytmu tachykardii.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Advanced Life Support — Tachycardia / Atrial fibrillation)."
+        }
+      ],
+      "durationMin": 9,
+      "state": "free",
+      "status": "Treść do weryfikacji",
+      "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie",
+      "quiz": {
+        "question": "Osłuchujesz okolicę przedsercową 28-letniego zdrowego ochotnika w spoczynku. Odsłuchaj nagranie. Jakie zjawisko przedstawia?",
+        "questionType": "rozpoznaj_dzwiek",
+        "auscultationPoints": [
+          {
+            "view": "przód",
+            "point": "Ognisko mitralne (M) — V przestrzeń międzyżebrowa w lewej linii środkowoobojczykowej oraz punkt Erba (E)"
+          }
+        ],
+        "audioClips": [
+          {
+            "label": "Prawidłowe tony serca (~70/min)",
+            "file": "audio/serce-norma-01.m4a",
+            "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+            "textDescription": "Miarowy, dwutonowy rytm serca około 70/min: wyraźny ton S1 („lub”) i ton S2 („dub”) z krótszą przerwą skurczową i dłuższą rozkurczową, bez szmerów dodatkowych.",
+            "attribution": "Dźwięk: Wikimedia Commons — HROgg (James Heilman, MD), CC0 1.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+          }
+        ],
+        "textDescriptionHiddenByDefault": true,
+        "options": [
+          {
+            "key": "A",
+            "text": "Całkowicie niemiarową akcję serca w szybkim migotaniu przedsionków."
+          },
+          {
+            "key": "B",
+            "text": "Prawidłowe, miarowe tony serca S1 i S2 (ok. 70/min) bez szmerów dodatkowych."
+          },
+          {
+            "key": "C",
+            "text": "Głośny szmer skurczowy w stenozie aortalnej."
+          },
+          {
+            "key": "D",
+            "text": "Trójtonowy rytm cwałowy S3."
+          }
+        ],
+        "correct": "B",
+        "explanation": "Nagranie prezentuje miarowy rytm ok. 70/min z czystymi tonami S1 i S2 bez dodatkowych tonów i szmerów — to wzorzec prawidłowych tonów serca.",
+        "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; podstawy osłuchiwania serca — prawidłowe tony S1 i S2."
+      }
+    },
+    {
+      "id": "l8",
+      "title": "Lekcja 8 · Nieprawidłowe tony i szmery serca w realiach ZRM (S3/S4, szmery, tarcie osierdziowe i ciche tony)",
+      "subtitle": "rytm cwałowy S3, tamponada i triada Becka, pułapka nitrogliceryny w stenozie aortalnej",
+      "minutes": 10,
+      "summary": "Praktyczne znaczenie nieprawidłowych zjawisk osłuchowych serca w ZRM: trzeci ton serca (S3) w ostrej niewydolności serca, ściszenie tonów w tamponadzie osierdzia, głośny szmer skurczowy w stenozie aortalnej (pułapka nitrogliceryny) oraz tarcie osierdziowe.",
+      "sections": [
+        {
+          "heading": "Co ratownik ZRM naprawdę musi wyłapać przy osłuchiwaniu serca",
+          "paragraphs": [
+            "W warunkach przedszpitalnych nikt nie oczekuje od zespołu ZRM precyzyjnej kardiologicznej oceny stopnia niedomykalności zastawek w skali 1–6. Istnieją jednak cztery konkretne zjawiska osłuchowe serca, które bezpośrednio zmieniają decyzję kliniczną i leczenie jeszcze przed dotarciem do szpitala: ściszenie tonów serca (tamponada), głośny szmer skurczowy nad ogniskiem aortalnym (stenoza aortalna), rytm cwałowy S3 (ostra niewydolność serca) oraz tarcie osierdziowe (zapalenie osierdzia)."
+          ]
+        },
+        {
+          "heading": "Rytm cwałowy S3 i ton S4 — przeciążenie lewej komory",
+          "paragraphs": [
+            "Trzeci ton serca (S3) to cichy, niskotonowy dźwięk pojawiający się we wczesnym rozkurczu, tuż po tonie S2 — razem z S1 i S2 tworzy charakterystyczny rytm trzytaktowy przypominający galop konia („lub-dub-ta”). Najlepiej słychać go lejkiem stetoskopu nad koniuszkiem serca (ognisko mitralne). U osób po 40. roku życia obecność S3 wraz z dusznością i trzeszczeniami u podstaw płuc silnie potwierdza ostrą niewydolność lewokomorową i przeciążenie objętościowe.",
+            "Czwarty ton (S4) pojawia się tuż przed S1 („ta-lub-dub”) w wyniku skurczu przedsionka wtłaczającego krew do sztywnej, przerośniętej lewej komory (np. wieloletnie nadciśnienie, przerost w stenozie aortalnej). Nigdy nie występuje w migotaniu przedsionków, bo brak wówczas skoordynowanego skurczu przedsionków."
+          ]
+        },
+        {
+          "heading": "Ściszenie tonów serca i triada Becka — alarm tamponady osierdzia",
+          "paragraphs": [
+            "Głuche, odległe, wyraźnie ściszone tony serca u pacjenta z narastającym wstrząsem i poszerzonymi żyłami szyjnymi składają się na klasyczną triadę Becka (hipotonia + poszerzenie żył szyjnych + ściszenie tonów serca), wskazującą na tamponadę osierdzia. W ZRM myśl o niej szczególnie po urazie klatki piersiowej (penetrującym lub tępym), po niedawnych zabiegach kardiologicznych, w rozwarstwieniu aorty czy chorobie nowotworowej.",
+            "Tamponada osierdzia to jedna z odwracalnych przyczyn zatrzymania krążenia (4H/4T w opracowaniach opartych na ERC 2025). Wymaga natychmiastowego, pilnego transportu do ośrodka z możliwością odbarczenia worka osierdziowego (perikardiocenteza / torakotomia) oraz unikania nadmiernego obciążenia wentylacją dodatnim ciśnieniem, jeśli nie jest konieczna."
+          ]
+        },
+        {
+          "heading": "Głośny szmer skurczowy w stenozie aortalnej (pułapka nitrogliceryny!) i tarcie osierdziowe",
+          "paragraphs": [
+            "Szorstki, głośny szmer skurczowy typu crescendo-decrescendo słyszalny najgłośniej w II przestrzeni międzyżebrowej po prawej stronie mostka (ognisko aortalne), często promieniujący w stronę tętnic szyjnych, u starszego pacjenta z bólem w klatce piersiowej, dusznością wysiłkową lub omdleniem nakazuje silnie podejrzewać ciężką stenozę aortalną.",
+            "KRYTYCZNA PUŁAPKA W ZRM: w ciężkiej stenozie aortalnej rzut serca jest „sztywno” zależny od obciążenia wstępnego i ciśnienia perfuzyjnego. Podanie nitrogliceryny (azotanów) w bólu w klatce piersiowej u takiego pacjenta może wywołać gwałtowny, trudny do odwrócenia spadek ciśnienia tętniczego i zapaść krążeniową! Zawsze przed podaniem nitrogliceryny sprawdź ciśnienie, wywiad i osłuchaj ognisko aortalne.",
+            "Tarcie osierdziowe to szorstki, drapiący dźwięk słyszalny najlepiej przy lewym brzegu mostka, gdy pacjent pochyli się lekko do przodu; w odróżnieniu od tarcia opłucnowego utrzymuje się podczas wstrzymania oddechu. Sugeruje ostre zapalenie osierdzia (w EKG często rozlane wklęsłe uniesienia ST i obniżenia PR), co różnicuje się z ostrym zawałem serca."
+          ]
+        }
+      ],
+      "quizzes": [
+        {
+          "question": "76-letni mężczyzna zasłabł na schodach i zgłasza dławiący ból za mostkiem (RR 118/75 mmHg, tętno 84/min). Zanim podasz nitroglicerynę, osłuchujesz ognisko aortalne (II przestrzeń międzyżebrowa przy prawym brzegu mostka) i słyszysz głośny, szorstki szmer skurczowy promieniujący do szyi. Jakie jest znaczenie tego objawu dla farmakoterapii w ZRM?",
+          "questionType": "decyzja_kliniczna",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Ognisko aortalne (A) — II przestrzeń międzyżebrowa przy prawym brzegu mostka"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Zjawisko: szorstki szmer skurczowy w stenozie aortalnej (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Głośny, szorstki szmer skurczowy narastająco-malejący między tonem S1 a S2, najgłośniejszy w ognisku aortalnym, promieniujący ku tętnicom szyjnym.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Należy podać podwójną dawkę nitrogliceryny podjęzykowo, aby szybciej rozszerzyć zastawkę."
+            },
+            {
+              "key": "B",
+              "text": "Podejrzenie ciężkiej stenozy aortalnej stanowi istotne przeciwwskazanie / ogromne ryzyko przy podaniu nitrogliceryny (groźba gwałtownej hipotonii i zapaści); należy wykonać 12-odprowadzeniowe EKG, ostrożnie leczyć ból i pilnie transportować pacjenta."
+            },
+            {
+              "key": "C",
+              "text": "Szmer skurczowy nad ogniskiem aortalnym u osoby po omdleniu jest zawsze niegroźny."
+            },
+            {
+              "key": "D",
+              "text": "Należy natychmiast podać furosemid 80 mg dożylnie."
+            }
+          ],
+          "correct": "B",
+          "explanation": "Głośny szmer skurczowy w ognisku aortalnym z omdleniem i bólem dławicowym silnie wskazuje na ciężką stenozę aortalną — gwałtowne obniżenie obciążenia wstępnego po nitroglicerynie może spowodować załamanie rzutu serca i zatrzymanie krążenia.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Acute Coronary Syndromes / przeciwwskazania do azotanów); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+        },
+        {
+          "question": "33-letni mężczyzna po pchnięciu nożem w lewą okolicę przymostkową jest blady, spocony, ma RR 72/48 mmHg, tętno 136/min, wyraźnie poszerzone żyły szyjne, symetryczny szmer pęcherzykowy nad płucami (nagranie A) oraz bardzo głuche, odległe tony serca (opis B). Co rozpoznajesz?",
+          "questionType": "porownaj_punkty",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Okolica przedsercowa (ogniska T, M, E) + symetryczne pola płucne z przodu"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Płuca — zachowany, symetryczny szmer pęcherzykowy",
+              "file": "audio/pluca-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Symetryczny szmer pęcherzykowy po obu stronach (odróżnia od jednostronnej odmy prężnej).",
+              "attribution": "Dźwięk: KAUH (Fraiwan i in., 2021), CC BY 4.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            },
+            {
+              "label": "Serce — ściszone, głuche tony (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Wyraźnie ściszone, odległe, stłumione tony S1 i S2 przy szybkiej akcji serca.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Tamponadę osierdzia (triada Becka: hipotonia, poszerzone żyły szyjne, ściszone tony serca) — stan bezpośredniego zagrożenia życia wymagający natychmiastowego transportu do ośrodka zabiegowego."
+            },
+            {
+              "key": "B",
+              "text": "Prawidłową reakcję stresową bez uszkodzenia narządów wewnętrznych."
+            },
+            {
+              "key": "C",
+              "text": "Izolowane zaostrzenie astmy oskrzelowej."
+            },
+            {
+              "key": "D",
+              "text": "Kardiogenny obrzęk płuc z nadciśnieniem."
+            }
+          ],
+          "correct": "A",
+          "explanation": "Rana kłuta w okolicy serca, hipotonia, poszerzone żyły szyjne i ściszone tony serca (przy symetrycznym szmerze płucnym) tworzą triadę Becka — alarm tamponady osierdzia (jednej z przyczyn 4T).",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Special Circumstances — Cardiac tamponade / Traumatic cardiac arrest)."
+        },
+        {
+          "question": "69-letni pacjent z dusznością, obrzękami kończyn dolnych i trzeszczeniami u podstaw płuc ma nad koniuszkiem serca dodatkowy, cichy, niskotonowy dźwięk tuż po tonie S2, dający rytm „lub-dub-ta”. Jakie to zjawisko i na co wskazuje?",
+          "questionType": "rozpoznaj_dzwiek",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Ognisko mitralne (M) — V przestrzeń międzyżebrowa w lewej linii środkowoobojczykowej"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Wzorzec prawidłowych tonów S1–S2 do porównania",
+              "file": "audio/serce-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Prawidłowy dwutonowy rytm S1–S2 bez dodatkowego trzeciego tonu.",
+              "attribution": "Dźwięk: Wikimedia Commons — HROgg (James Heilman, MD), CC0 1.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            },
+            {
+              "label": "Zjawisko: rytm cwałowy S3 (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Niskotonowy dodatkowy ton S3 we wczesnym rozkurczu, tuż po S2, tworzący trzytaktowy rytm cwałowy („lub-dub-ta”).",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Fizjologiczne rozdwojenie S2 bez znaczenia klinicznego."
+            },
+            {
+              "key": "B",
+              "text": "Tarcie opłucnowe."
+            },
+            {
+              "key": "C",
+              "text": "Trzeci ton serca (S3 — rytm cwałowy), silnie przemawiający za przeciążeniem objętościowym i ostrą niewydolnością lewokomorową."
+            },
+            {
+              "key": "D",
+              "text": "Stridor krtaniowy przeniesiony na klatkę piersiową."
+            }
+          ],
+          "correct": "C",
+          "explanation": "U dorosłego po 40. roku życia obecność wczesnorozkurczowego tonu S3 nad koniuszkiem serca w kontekście duszności i trzeszczeń płucnych jest silnym wskaźnikiem ostrej niewydolności serca.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; badanie przedmiotowe w ostrej niewydolności serca."
+        },
+        {
+          "question": "39-letni mężczyzna po infekcji wirusowej zgłasza kłujący ból w klatce piersiowej, który słabnie przy pochyleniu do przodu i nasila się na leżąco. Przy lewym brzegu mostka słyszysz szorstki, drapiący dźwięk utrzymujący się również wtedy, gdy pacjent wstrzyma oddech. Jakie zjawisko wysłuchujesz?",
+          "questionType": "rozpoznaj_dzwiek",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Lewy brzeg mostka — punkt Erba (III przestrzeń) i ognisko trójdzielne (IV–V przestrzeń międzyżebrowa)"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Zjawisko: tarcie osierdziowe (próbka w przygotowaniu)",
+              "file": null,
+              "audioStatus": "w_przygotowaniu",
+              "textDescription": "Szorstki, drapiący dźwięk zsynchronizowany z cyklem pracy serca, najsilniejszy przy lewym brzegu mostka w pochyleniu do przodu, NIEznikający podczas wstrzymania oddechu.",
+              "attribution": null
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "Tarcie opłucnowe."
+            },
+            {
+              "key": "B",
+              "text": "Prawidłowy szmer pęcherzykowy."
+            },
+            {
+              "key": "C",
+              "text": "Świsty wydechowe."
+            },
+            {
+              "key": "D",
+              "text": "Tarcie osierdziowe charakterystyczne dla ostrego zapalenia osierdzia (wymaga 12-odprowadzeniowego EKG i diagnostyki różnicowej z OZW)."
+            }
+          ],
+          "correct": "D",
+          "explanation": "Drapiący szmer przy lewym brzegu mostka nasilający się w pochyleniu do przodu i utrzymujący się na bezdechu to tarcie osierdziowe — typowe dla ostrego zapalenia osierdzia.",
+          "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; różnicowanie bólu w klatce piersiowej (zapalenie osierdzia vs OZW)."
+        },
+        {
+          "question": "Gdzie najlepiej przyłożyć membranę stetoskopu, aby wychwycić szmer rozkurczowy niedomykalności aortalnej lub tarcie osierdziowe u pacjenta siedzącego lekko pochylonego do przodu?",
+          "questionType": "wskaz_punkt",
+          "auscultationPoints": [
+            {
+              "view": "przód",
+              "point": "Punkt Erba (E) — III przestrzeń międzyżebrowa przy lewym brzegu mostka"
+            }
+          ],
+          "audioClips": [
+            {
+              "label": "Wzorzec prawidłowych tonów w punkcie Erba",
+              "file": "audio/serce-norma-01.m4a",
+              "audioStatus": "zweryfikowany_kandydat_do_odsluchu",
+              "textDescription": "Prawidłowe tony S1 i S2 bez szmerów i tarcia.",
+              "attribution": "Dźwięk: Wikimedia Commons — HROgg (James Heilman, MD), CC0 1.0, zmodyfikowany. Szczegóły: Źródła i licencje."
+            }
+          ],
+          "textDescriptionHiddenByDefault": true,
+          "options": [
+            {
+              "key": "A",
+              "text": "W punkcie Erba — III przestrzeń międzyżebrowa przy lewym brzegu mostka (oraz wzdłuż lewego brzegu mostka)."
+            },
+            {
+              "key": "B",
+              "text": "W prawym dole nadobojczykowym."
+            },
+            {
+              "key": "C",
+              "text": "W prawej linii łopatkowej na wysokości Th10."
+            },
+            {
+              "key": "D",
+              "text": "Wyłącznie nad nadbrzuszem."
+            }
+          ],
+          "correct": "A",
+          "explanation": "Punkt Erba (III przestrzeń międzyżebrowa przy lewym brzegu mostka) to kluczowe miejsce do osłuchiwania szmeru rozkurczowego niedomykalności aortalnej, tarcia osierdziowego oraz ogólnej oceny obu tonów S1 i S2.",
+          "source": "Standard badania przedmiotowego układu krążenia (5 ognisk osłuchiwania serca)."
+        }
+      ],
+      "durationMin": 10,
+      "state": "free",
+      "status": "Treść do weryfikacji",
+      "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie",
+      "quiz": {
+        "question": "76-letni mężczyzna zasłabł na schodach i zgłasza dławiący ból za mostkiem (RR 118/75 mmHg, tętno 84/min). Zanim podasz nitroglicerynę, osłuchujesz ognisko aortalne (II przestrzeń międzyżebrowa przy prawym brzegu mostka) i słyszysz głośny, szorstki szmer skurczowy promieniujący do szyi. Jakie jest znaczenie tego objawu dla farmakoterapii w ZRM?",
+        "questionType": "decyzja_kliniczna",
+        "auscultationPoints": [
+          {
+            "view": "przód",
+            "point": "Ognisko aortalne (A) — II przestrzeń międzyżebrowa przy prawym brzegu mostka"
+          }
+        ],
+        "audioClips": [
+          {
+            "label": "Zjawisko: szorstki szmer skurczowy w stenozie aortalnej (próbka w przygotowaniu)",
+            "file": null,
+            "audioStatus": "w_przygotowaniu",
+            "textDescription": "Głośny, szorstki szmer skurczowy narastająco-malejący między tonem S1 a S2, najgłośniejszy w ognisku aortalnym, promieniujący ku tętnicom szyjnym.",
+            "attribution": null
+          }
+        ],
+        "textDescriptionHiddenByDefault": true,
+        "options": [
+          {
+            "key": "A",
+            "text": "Należy podać podwójną dawkę nitrogliceryny podjęzykowo, aby szybciej rozszerzyć zastawkę."
+          },
+          {
+            "key": "B",
+            "text": "Podejrzenie ciężkiej stenozy aortalnej stanowi istotne przeciwwskazanie / ogromne ryzyko przy podaniu nitrogliceryny (groźba gwałtownej hipotonii i zapaści); należy wykonać 12-odprowadzeniowe EKG, ostrożnie leczyć ból i pilnie transportować pacjenta."
+          },
+          {
+            "key": "C",
+            "text": "Szmer skurczowy nad ogniskiem aortalnym u osoby po omdleniu jest zawsze niegroźny."
+          },
+          {
+            "key": "D",
+            "text": "Należy natychmiast podać furosemid 80 mg dożylnie."
+          }
+        ],
+        "correct": "B",
+        "explanation": "Głośny szmer skurczowy w ognisku aortalnym z omdleniem i bólem dławicowym silnie wskazuje na ciężką stenozę aortalną — gwałtowne obniżenie obciążenia wstępnego po nitroglicerynie może spowodować załamanie rzutu serca i zatrzymanie krążenia.",
+        "source": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału (Acute Coronary Syndromes / przeciwwskazania do azotanów); Rozporządzenie MZ z 25.04.2025 r. (Dz.U. 2025 poz. 576)."
+      }
+    }
+  ]
+}

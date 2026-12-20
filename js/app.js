@@ -16,6 +16,7 @@ import { remindersScreen } from "./screens/reminders.js";
 import { prasowkaScreen, prasowkaArchiveScreen } from "./screens/prasowka.js";
 import { profilScreen, ustawieniaScreen, wygladScreen, prywatnoscScreen, zakupScreen, zrodlaScreen, oAplikacjiScreen, kontaktScreen, offlineScreen, zglosScreen } from "./screens/account.js";
 import { adminScreen } from "./screens/admin.js";
+import { osluchiwanieHomeScreen, osluchiwanieLessonScreen, osluchiwanieQuizScreen, osluchiwanieLicensesScreen } from "./screens/osluchiwanie.js";
 
 const app = document.getElementById("app");
 const BOOT_AT = Date.now();
@@ -24,6 +25,10 @@ const ROUTES = [
   [/^\/onboarding\/(\d)$/, (m) => onboarding(m[1]), { public: true }],
   [/^\/start$/, startScreen],
   [/^\/nauka$/, naukaScreen],
+  [/^\/nauka\/osluchiwanie$/, osluchiwanieHomeScreen],
+  [/^\/nauka\/osluchiwanie\/licencje$/, osluchiwanieLicensesScreen],
+  [/^\/nauka\/osluchiwanie\/lekcja\/([\w-]+)$/, (m) => osluchiwanieLessonScreen(m[1])],
+  [/^\/nauka\/osluchiwanie\/pytania\/([\w-]+)$/, (m) => osluchiwanieQuizScreen(m[1])],
   [/^\/nauka\/([\w-]+)$/, (m) => pathScreen(m[1])],
   [/^\/lekcja\/([\w-]+)\/([\w-]+)$/, (m) => lessonScreen(m[1], m[2])],
   [/^\/testy$/, testyScreen],

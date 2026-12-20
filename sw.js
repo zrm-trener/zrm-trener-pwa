@@ -2,7 +2,7 @@
  * CACHE_VERSION podbija tools/bump-version.sh przy każdym wdrożeniu.
  * Nowy SW instaluje się w tle i CZEKA; aplikacja sama decyduje, kiedy go włączyć
  * (nigdy w trakcie scenariusza ani quizu) — wiadomość SKIP_WAITING. */
-const CACHE_VERSION = "zrm-trener-0.8.5-43";
+const CACHE_VERSION = "zrm-trener-0.8.5-46";
 const ASSETS = [
   "./",
   "./index.html",
@@ -84,6 +84,22 @@ const ASSETS = [
   "./content/quiz-przypomnienia.json",
   "./content/prasowka.json",
   "./content/nauka.json",
+  "./css/osluchiwanie.css",
+  "./js/screens/osluchiwanie.js",
+  "./content/osluchiwanie/nauka-osluchiwanie-v1.json",
+  "./content/osluchiwanie/rejestr-audio-licencje-v1.json",
+  "./content/osluchiwanie/klatka-skora-przod-v1.png",
+  "./content/osluchiwanie/klatka-skora-tyl-v1.png",
+  "./content/osluchiwanie/audio/pluca-mieszane-trzeszczenia-swisty-01.m4a",
+  "./content/osluchiwanie/audio/pluca-norma-01.m4a",
+  "./content/osluchiwanie/audio/pluca-norma-02.m4a",
+  "./content/osluchiwanie/audio/pluca-oskrzelowy-01.m4a",
+  "./content/osluchiwanie/audio/pluca-swisty-wdechowo-wydechowe-01.m4a",
+  "./content/osluchiwanie/audio/pluca-swisty-wydechowe-01.m4a",
+  "./content/osluchiwanie/audio/pluca-swisty-wydechowe-02.m4a",
+  "./content/osluchiwanie/audio/pluca-trzeszczenia-niewydolnosc-01.m4a",
+  "./content/osluchiwanie/audio/pluca-trzeszczenia-zapalenie-01.m4a",
+  "./content/osluchiwanie/audio/serce-norma-01.m4a",
   "./content/wiedza.json",
   "./content/leki-wiedza.json",
   "./icons/adaptive-background-432.png",
