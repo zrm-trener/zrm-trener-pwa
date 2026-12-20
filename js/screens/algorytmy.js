@@ -1,14 +1,15 @@
 /**
- * ZRM Trener — Moduł „Wiedza → Algorytmy” (v1).
- * 5 autorskich ścieżek postępowania ZRM (ERC 2025, Dz.U. 2025 poz. 576).
- * Zasada P1.3: zero dawek leków; wyłącznie INN, droga podania, rola i uprawnienia ZRM.
- * Zero technicznych ID i nawiasów [..] w widocznym UI.
+ * ZRM Trener — Moduł „Wiedza → Algorytmy” (v2, graficzne schematy blokowe SVG).
+ * 8 autorskich ścieżek ZRM (ERC 2025, Dz.U. 2025 poz. 576).
+ * Zasada P1.3: zero dawek leków i zero energii defibrylacji w całym UI.
+ * Zero technicznych ID i nawiasów [..] w widocznym tekście.
  */
 import { h, icon } from "../ui.js";
 import { loadJSON, subScreen, go } from "../core.js";
 import { loadLeki } from "./wiedza.js";
+import { buildFlowchartSvg } from "./algorytmy-svg.js";
 
-export const ALGORYTMY_URL = "./content/algorytmy-wiedza-v1.json";
+export const ALGORYTMY_URL = "./content/algorytmy-wiedza-v2.json";
 
 const BANNER_TEXT = "Treść do weryfikacji · Materiał edukacyjny, nie do użytku przy pacjencie";
 const ERC_FALLBACK = "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.";
@@ -65,7 +66,7 @@ function catClass(catId) {
   return "alg-cat-" + String(catId || "kardiologia").replace(/[^a-z0-9-]/g, "");
 }
 
-/* ---------------- Ekran 1: Lista Wiedza → Algorytmy ---------------- */
+/* ---------------- Ekran 1: Lista 8 algorytmów ---------------- */
 export async function algorytmyPanel() {
   const { raw, algorithms, categories } = await loadAlgorytmy();
   let selectedCat = sessionStorage.getItem("zrm-alg-cat") || "all";
@@ -87,7 +88,7 @@ export async function algorytmyPanel() {
           h("div", { class: "alg-card-body" },
             h("span", { class: "alg-cat-pill" }, a.categoryLabel),
             h("span", { class: "alg-card-title" }, a.title),
-            h("span", { class: "alg-card-meta" }, `${a.nodes.length} kroków · ok. ${a.estimatedReadMin} min · Offline ✓`)
+            h("span", { class: "alg-card-meta" }, `Schemat SVG · ${a.nodes.length} kroków · ok. ${a.estimatedReadMin} min · Offline\u00A0✓`)
           ),
           h("span", { class: "alg-card-chev", "aria-hidden": "true" }, icon("chev"))
         )
@@ -130,35 +131,23 @@ export async function algorytmyPanel() {
   );
 }
 
-/* ---------------- Stan sesji algorytmu ---------------- */
-function sessionKey(algId) {
-  return `zrm-alg-session-${algId}`;
+/* ---------------- Stan checklisty w sesji ---------------- */
+function checkKey(algId) {
+  return `zrm-alg-v2-chk-${algId}`;
 }
-
-function loadSession(alg) {
-  const fresh = { mode: "step", currentNodeId: alg.startNodeId, history: [], checked: {}, showSummary: false };
+function loadChecked(algId) {
   try {
-    const parsed = JSON.parse(sessionStorage.getItem(sessionKey(alg.id)) || "null");
-    if (!parsed || typeof parsed !== "object") return fresh;
-    const nodeIds = new Set(alg.nodes.map((n) => n.id));
-    const currentNodeId = nodeIds.has(parsed.currentNodeId) ? parsed.currentNodeId : alg.startNodeId;
-    const history = Array.isArray(parsed.history) ? parsed.history.filter((id) => nodeIds.has(id)) : [];
-    const checked = parsed.checked && typeof parsed.checked === "object" ? parsed.checked : {};
-    const mode = parsed.mode === "map" ? "map" : "step";
-    const showSummary = Boolean(parsed.showSummary);
-    return { mode, currentNodeId, history, checked, showSummary };
+    const parsed = JSON.parse(sessionStorage.getItem(checkKey(algId)) || "{}");
+    return parsed && typeof parsed === "object" ? parsed : {};
   } catch {
-    return fresh;
+    return {};
   }
 }
-
-function saveSession(algId, st) {
-  try {
-    sessionStorage.setItem(sessionKey(algId), JSON.stringify(st));
-  } catch {}
+function saveChecked(algId, checked) {
+  try { sessionStorage.setItem(checkKey(algId), JSON.stringify(checked)); } catch {}
 }
 
-/* ---------------- Komponenty szczegółu ---------------- */
+/* ---------------- Komponenty współdzielone ---------------- */
 function renderSubstancesBlock(substances, raw) {
   if (!Array.isArray(substances) || !substances.length) return null;
   return h("section", { class: "alg-substances", "data-testid": "alg-substances" },
@@ -187,6 +176,36 @@ function renderSubstancesBlock(substances, raw) {
       }, "Otwórz Wiedza → Leki ›")
     )
   );
+}
+
+function renderHelperBox(alg, raw) {
+  if (alg.id === "alg-als-nzk" || alg.id === "alg-pls-epals") {
+    return h("section", { class: "alg-helper-box", "data-testid": "alg-helper-box" },
+      h("div", { class: "alg-helper-head" },
+        h("span", { class: "alg-helper-title" }, "Przyczyny odwracalne · 4H / 4T"),
+        h("span", { class: "alg-p13-tag" }, "Bez dawek · P1.3")
+      ),
+      h("div", { class: "alg-helper-grid" },
+        h("div", {}, h("b", {}, "4H: "), "Hipoksja · Hipowolemia · Hipo/hiperkaliemia · Hipotermia"),
+        h("div", {}, h("b", {}, "4T: "), "Odma prężna · Tamponada · Toksyny · Zakrzepica")
+      ),
+      alg.id === "alg-pls-epals"
+        ? h("p", { class: "alg-p13-note", style: { marginTop: "6px" } }, "Masa ciała dziecka szacowana narzędziami pomiarowymi (np. taśma Broselowa). " + p13Text(raw))
+        : null
+    );
+  }
+  if (alg.id === "alg-abcde") {
+    return h("section", { class: "alg-helper-box", "data-testid": "alg-helper-box" },
+      h("div", { class: "alg-helper-head" },
+        h("span", { class: "alg-helper-title" }, "Zasada ABCDE w ZRM"),
+        h("span", { class: "alg-p13-tag" }, "Offline ✓")
+      ),
+      h("p", { style: { margin: 0, fontSize: "0.85rem", lineHeight: 1.45 } },
+        "Wykryj zagrożenie życia, lecz je natychmiast i po każdej interwencji lub zmianie stanu pacjenta wróć do punktu A i powtórz ocenę."
+      )
+    );
+  }
+  return null;
 }
 
 function renderSummaryBlock(alg, raw, drugByNorm) {
@@ -245,14 +264,14 @@ function renderSummaryBlock(alg, raw, drugByNorm) {
   );
 }
 
-/* ---------------- Ekrany 2, 3, 4: Szczegół algorytmu ---------------- */
+/* ---------------- Ekran 2: Szczegół algorytmu — Flowchart SVG + Bottom Sheet ---------------- */
 export async function algorytmDetailScreen(id) {
   const { raw, byId } = await loadAlgorytmy();
   const alg = byId.get(id);
   if (!alg) return go("#/wiedza/algorytmy");
 
   const nodeById = new Map(alg.nodes.map((n) => [n.id, n]));
-  const st = loadSession(alg);
+  const checked = loadChecked(alg.id);
 
   const drugByNorm = new Map();
   try {
@@ -263,347 +282,308 @@ export async function algorytmDetailScreen(id) {
     }
   } catch {}
 
-  const stepPill = h("span", { class: "alg-step-pill", "data-testid": "alg-step-pill" }, "");
-  const contentHost = h("div", { class: "stack", "data-testid": "alg-content" });
+  // Stan Pan / Zoom / Fullscreen
+  let scale = 1;
+  let panX = 0;
+  let panY = 0;
+  let isFullscreen = false;
+  let activeNode = null;
 
-  const modeStepBtn = h("button", {
-    type: "button",
-    class: "alg-mode-btn",
-    "data-testid": "alg-mode-step",
-    "aria-pressed": String(st.mode === "step"),
-    onclick: () => {
-      st.mode = "step";
-      saveSession(alg.id, st);
-      render(false);
-    },
-  }, h("span", { class: "alg-mode-chk", "aria-hidden": "true" }, "✓"), "Krok po kroku");
+  const zoomLabel = h("span", { "data-testid": "alg-zoom-pct" }, "100%");
+  const svgCanvas = h("div", { class: "alg-svg-canvas", "data-testid": "alg-svg-canvas" });
+  const svgViewport = h("div", { class: "alg-svg-viewport", "data-testid": "alg-svg-viewport" }, svgCanvas);
+  const diagramShell = h("section", { class: "alg-diagram-shell", "data-testid": "alg-diagram-shell" });
 
-  const modeMapBtn = h("button", {
-    type: "button",
-    class: "alg-mode-btn",
-    "data-testid": "alg-mode-map",
-    "aria-pressed": String(st.mode === "map"),
-    onclick: () => {
-      st.mode = "map";
-      saveSession(alg.id, st);
-      render(false);
-    },
-  }, h("span", { class: "alg-mode-chk", "aria-hidden": "true" }, "✓"), "Cała mapa");
-
-  const goNode = (targetId) => {
-    if (!nodeById.has(targetId)) return;
-    st.history.push(st.currentNodeId);
-    st.currentNodeId = targetId;
-    st.showSummary = false;
-    st.mode = "step";
-    saveSession(alg.id, st);
-    render(true);
-  };
-
-  const goBackStep = () => {
-    if (st.showSummary) {
-      st.showSummary = false;
-      saveSession(alg.id, st);
-      render(true);
-      return;
+  function applyTransform() {
+    scale = Math.max(0.8, Math.min(2.5, Math.round(scale * 100) / 100));
+    if (scale <= 1) { panX = 0; panY = 0; }
+    else {
+      const maxPanX = Math.round(((scale - 1) * svgViewport.clientWidth) / 2 + 40);
+      const maxPanY = Math.round(((scale - 1) * svgViewport.clientHeight) / 2 + 120);
+      panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+      panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
     }
-    if (!st.history.length) return;
-    st.currentNodeId = st.history.pop();
-    saveSession(alg.id, st);
-    render(true);
-  };
+    svgCanvas.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    zoomLabel.textContent = `${Math.round(scale * 100)}%`;
+  }
 
-  const resetAll = () => {
-    st.currentNodeId = alg.startNodeId;
-    st.history = [];
-    st.checked = {};
-    st.showSummary = false;
-    saveSession(alg.id, st);
-    render(true);
-  };
+  // Pan myszą / dotykiem + pinch-to-zoom
+  const pointers = new Map();
+  let lastSingle = null;
+  let lastPinchDist = null;
 
-  function renderStepMode() {
-    const node = nodeById.get(st.currentNodeId) || alg.nodes[0];
-    const total = alg.nodes.length;
-
-    if (st.showSummary) {
-      stepPill.textContent = "Podsumowanie";
-      return h("div", { class: "stack" },
-        renderSummaryBlock(alg, raw, drugByNorm),
-        h("div", { class: "alg-nav-bar" },
-          h("button", { type: "button", class: "alg-btn-back", "data-testid": "alg-btn-back", onclick: goBackStep }, "← Cofnij krok"),
-          h("button", { type: "button", class: "alg-btn-reset", "data-testid": "alg-btn-reset", onclick: resetAll }, "Resetuj")
-        ),
-        ercFooter(raw)
-      );
+  svgViewport.addEventListener("pointerdown", (ev) => {
+    if (ev.target.closest?.(".alg-svg-node")) return;
+    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pointers.size === 1) lastSingle = { x: ev.clientX, y: ev.clientY };
+    if (pointers.size === 2) {
+      const [p1, p2] = [...pointers.values()];
+      lastPinchDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
     }
-
-    const stepNum = node.stepOrder || (alg.nodes.indexOf(node) + 1);
-    stepPill.textContent = `Krok ${stepNum} z ${total}`;
-
-    // Okruszki z historii
-    const trailIds = [...st.history, node.id];
-    const crumbs = h("nav", { class: "alg-crumbs", "aria-label": "Ścieżka kroków", "data-testid": "alg-crumbs" });
-    const seen = [];
-    trailIds.forEach((nid, idx) => {
-      const n = nodeById.get(nid);
-      if (!n) return;
-      const label = n.phase || n.title;
-      const isLast = idx === trailIds.length - 1;
-      if (!isLast && seen.length > 0 && seen[seen.length - 1] === label) return;
-      if (isLast && seen.length > 0 && seen[seen.length - 1] === label) {
-        if (crumbs.lastChild) crumbs.removeChild(crumbs.lastChild);
-        if (crumbs.lastChild && crumbs.lastChild.classList?.contains("alg-crumb-sep")) crumbs.removeChild(crumbs.lastChild);
-        seen.pop();
+  });
+  svgViewport.addEventListener("pointermove", (ev) => {
+    if (!pointers.has(ev.pointerId)) return;
+    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pointers.size === 1 && scale > 1 && lastSingle) {
+      panX += ev.clientX - lastSingle.x;
+      panY += ev.clientY - lastSingle.y;
+      lastSingle = { x: ev.clientX, y: ev.clientY };
+      applyTransform();
+    } else if (pointers.size === 2 && lastPinchDist) {
+      const [p1, p2] = [...pointers.values()];
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      if (dist > 10) {
+        scale = scale * (dist / lastPinchDist);
+        lastPinchDist = dist;
+        applyTransform();
       }
-      if (seen.length > 0) crumbs.append(h("span", { class: "alg-crumb-sep", "aria-hidden": "true" }, "→"));
-      seen.push(label);
-      if (isLast) {
-        crumbs.append(h("span", { class: "alg-crumb-current", "aria-current": "step" }, label));
-      } else {
-        crumbs.append(h("button", {
-          type: "button",
-          class: "alg-crumb-btn",
-          onclick: () => {
-            st.history = trailIds.slice(0, idx);
-            st.currentNodeId = nid;
-            st.showSummary = false;
-            saveSession(alg.id, st);
-            render(true);
-          },
-        }, label));
-      }
-    });
+    }
+  });
+  const endPointer = (ev) => {
+    pointers.delete(ev.pointerId);
+    if (pointers.size < 2) lastPinchDist = null;
+    if (pointers.size === 0) lastSingle = null;
+  };
+  svgViewport.addEventListener("pointerup", endPointer);
+  svgViewport.addEventListener("pointercancel", endPointer);
 
-    const pct = Math.min(100, Math.round((stepNum / Math.max(1, total)) * 100));
-    const progress = h("div", {
-      class: "alg-progress",
-      role: "progressbar",
-      "aria-valuemin": "1",
-      "aria-valuemax": String(total),
-      "aria-valuenow": String(stepNum),
-      "aria-label": `Postęp algorytmu: krok ${stepNum} z ${total}`,
-      "data-testid": "alg-progress",
-    }, h("div", { class: "alg-progress-fill", style: { width: `${pct}%` } }));
+  // Material 3 Bottom Sheet
+  const sheetBody = h("div", { class: "alg-sheet-body" });
+  const sheetEl = h("div", {
+    class: "alg-sheet",
+    role: "dialog",
+    "aria-modal": "true",
+    "aria-label": "Szczegóły kroku algorytmu",
+    "data-testid": "alg-bottom-sheet",
+  },
+    h("div", { class: "alg-sheet-handle-row" }, h("span", { class: "alg-sheet-handle", "aria-hidden": "true" })),
+    sheetBody
+  );
+  const sheetBackdrop = h("div", {
+    class: "alg-sheet-backdrop",
+    hidden: true,
+    "data-testid": "alg-sheet-backdrop",
+    onclick: (ev) => { if (ev.target === sheetBackdrop) closeSheet(); },
+  }, sheetEl);
 
+  const onKeyDown = (ev) => {
+    if (ev.key === "Escape") {
+      if (!sheetBackdrop.hidden) closeSheet();
+      else if (isFullscreen) toggleFullscreen(false);
+    }
+  };
+  document.addEventListener("keydown", onKeyDown);
+
+  let flowchartSvg = null;
+
+  function closeSheet() {
+    sheetBackdrop.hidden = true;
+    activeNode = null;
+    if (flowchartSvg) flowchartSvg.setActiveNode(null);
+  }
+
+  function openSheet(node) {
+    activeNode = node;
+    if (flowchartSvg) flowchartSvg.setActiveNode(node.id);
     const tMeta = NODE_TYPE_META[node.type] || NODE_TYPE_META.action;
-    const heading = h("h2", { class: "alg-node-title", tabindex: "-1", "data-testid": "alg-node-title" }, node.title);
+    const kickerText = `${tMeta.glyph} ${tMeta.label}${node.phase && node.phase.toLowerCase() !== tMeta.label.toLowerCase() ? " · " + node.phase : ""}`;
 
-    const card = h("article", { class: `alg-node-card alg-node-${node.type || "action"}`, "data-testid": "alg-node-card", "data-node-type": node.type || "action" },
-      h("div", { class: "alg-node-head" },
-        h("span", { class: "alg-kicker" }, `${tMeta.glyph} ${tMeta.label}${node.phase && node.phase.toLowerCase() !== tMeta.label.toLowerCase() ? " · " + node.phase : ""}`),
-        node.type === "loop" ? h("span", { class: "alg-loop-tag", "data-testid": "alg-loop-tag" }, "↻ Pętla oceny") : null
-      ),
-      heading,
-      node.body ? h("p", { class: "alg-node-body" }, node.body) : null,
-      Array.isArray(node.branches) && node.branches.length
-        ? h("div", { class: "alg-branches", "data-testid": "alg-branches" },
-            node.branches.map((br, idx) => {
-              const emph = br.emphasis === "danger" ? "danger" : br.emphasis === "neutral" ? "neutral" : "primary";
-              return h("button", {
-                type: "button",
-                class: `alg-branch alg-branch-${emph}`,
-                "data-testid": `alg-branch-${idx}`,
-                "data-emphasis": emph,
-                onclick: () => goNode(br.targetNodeId),
-              },
-                h("span", {}, br.label),
-                h("span", { class: "alg-branch-arrow", "aria-hidden": "true" }, "→")
-              );
-            })
-          )
-        : null
-    );
+    const closeBtn = h("button", {
+      type: "button",
+      class: "alg-sheet-close",
+      "aria-label": "Zamknij szczegóły kroku",
+      "data-testid": "alg-sheet-close",
+      onclick: closeSheet,
+    }, "✕");
 
-    // Checklista
     const checklistEl = Array.isArray(node.checklist) && node.checklist.length
-      ? h("div", { class: "alg-checklist", "data-testid": "alg-checklist" },
-          node.checklist.map((item, idx) => {
-            const arr = Array.isArray(st.checked[node.id]) ? st.checked[node.id] : [];
-            const isChecked = arr.includes(idx);
-            const box = h("span", { class: "alg-check-box", "aria-hidden": "true" }, isChecked ? "✓" : "");
-            const inp = h("input", {
-              type: "checkbox",
-              checked: isChecked,
-              onchange: () => {
-                const cur = new Set(Array.isArray(st.checked[node.id]) ? st.checked[node.id] : []);
-                if (inp.checked) cur.add(idx); else cur.delete(idx);
-                st.checked[node.id] = [...cur];
-                saveSession(alg.id, st);
-                lbl.classList.toggle("is-checked", inp.checked);
-                box.textContent = inp.checked ? "✓" : "";
-              },
-            });
-            const lbl = h("label", {
-              class: `alg-check-row${isChecked ? " is-checked" : ""}`,
-              "data-testid": `alg-check-${idx}`,
-            }, inp, box, h("span", {}, item));
-            return lbl;
-          })
+      ? h("div", { class: "stack", style: { gap: "8px" } },
+          h("div", { class: "alg-checklist", "data-testid": "alg-sheet-checklist" },
+            node.checklist.map((item, idx) => {
+              const arr = Array.isArray(checked[node.id]) ? checked[node.id] : [];
+              const isChecked = arr.includes(idx);
+              const box = h("span", { class: "alg-check-box", "aria-hidden": "true" }, isChecked ? "✓" : "");
+              const inp = h("input", {
+                type: "checkbox",
+                checked: isChecked,
+                onchange: () => {
+                  const cur = new Set(Array.isArray(checked[node.id]) ? checked[node.id] : []);
+                  if (inp.checked) cur.add(idx); else cur.delete(idx);
+                  checked[node.id] = [...cur];
+                  saveChecked(alg.id, checked);
+                  lbl.classList.toggle("is-checked", inp.checked);
+                  box.textContent = inp.checked ? "✓" : "";
+                },
+              });
+              const lbl = h("label", {
+                class: `alg-check-row${isChecked ? " is-checked" : ""}`,
+                "data-testid": `alg-sheet-check-${idx}`,
+              }, inp, box, h("span", {}, item));
+              return lbl;
+            })
+          ),
+          h("button", {
+            type: "button",
+            class: "alg-btn-reset",
+            style: { alignSelf: "flex-start" },
+            "data-testid": "alg-sheet-reset",
+            onclick: () => {
+              checked[node.id] = [];
+              saveChecked(alg.id, checked);
+              openSheet(node);
+            },
+          }, "Resetuj checklistę")
         )
       : null;
 
-    // Substancje (P1.3)
     const substancesEl = renderSubstancesBlock(node.substances, raw);
 
-    // Czerwona flaga i Pułapka ZRM
     const redFlagEl = node.redFlag
-      ? h("div", { class: "alg-callout alg-callout-red", "data-testid": "alg-node-redflag" },
+      ? h("div", { class: "alg-callout alg-callout-red", "data-testid": "alg-sheet-redflag" },
           h("div", { class: "alg-callout-title" }, "⚠ Czerwona flaga"),
           h("div", {}, node.redFlag)
         )
       : null;
 
     const trapEl = node.zrmTrap
-      ? h("div", { class: "alg-callout alg-callout-trap", "data-testid": "alg-node-trap" },
+      ? h("div", { class: "alg-callout alg-callout-trap", "data-testid": "alg-sheet-trap" },
           h("div", { class: "alg-callout-title" }, "▲ Pułapka w ZRM"),
           h("div", {}, node.zrmTrap)
         )
       : null;
 
-    // Dolny pasek nawigacji
-    const hasBranches = Array.isArray(node.branches) && node.branches.length > 0;
-    const nextNode = node.nextNodeId ? nodeById.get(node.nextNodeId) : null;
-    let nextBtn = null;
-    if (!hasBranches && nextNode) {
-      nextBtn = h("button", {
-        type: "button",
-        class: "alg-btn-next",
-        "data-testid": "alg-btn-next",
-        onclick: () => goNode(nextNode.id),
-      }, `Dalej: ${nextNode.phase || "następny krok"} →`);
-    } else if (!hasBranches && !nextNode) {
-      nextBtn = h("button", {
-        type: "button",
-        class: "alg-btn-next",
-        "data-testid": "alg-btn-summary",
-        onclick: () => {
-          st.showSummary = true;
-          saveSession(alg.id, st);
-          render(true);
-        },
-      }, "Przejdź do podsumowania →");
-    }
-
-    const navBar = h("div", { class: "alg-nav-bar" },
-      h("button", {
+    // Przyciski przejścia do kolejnych węzłów na schemacie
+    let nextLinksEl = null;
+    if (Array.isArray(node.branches) && node.branches.length) {
+      nextLinksEl = h("div", { class: "alg-branches", "data-testid": "alg-sheet-branches" },
+        node.branches.map((br) => {
+          const target = nodeById.get(br.targetNodeId);
+          const emph = br.emphasis === "danger" ? "danger" : br.emphasis === "neutral" ? "neutral" : "primary";
+          return h("button", {
+            type: "button",
+            class: `alg-branch alg-branch-${emph}`,
+            onclick: () => { if (target) openSheet(target); },
+          },
+            h("span", {}, br.label),
+            h("span", { class: "alg-branch-arrow", "aria-hidden": "true" }, "→")
+          );
+        })
+      );
+    } else if (node.nextNodeId && nodeById.has(node.nextNodeId)) {
+      const target = nodeById.get(node.nextNodeId);
+      nextLinksEl = h("button", {
         type: "button",
         class: "alg-btn-back",
-        "data-testid": "alg-btn-back",
-        disabled: st.history.length === 0,
-        onclick: goBackStep,
-      }, "← Cofnij krok"),
-      nextBtn
-    );
+        style: { width: "100%" },
+        onclick: () => openSheet(target),
+      }, `Następny krok: ${target.title} →`);
+    }
 
-    const resetRow = h("div", { class: "alg-reset-row" },
-      h("span", {}, `Krok ${stepNum} / ${total}`),
-      h("button", {
-        type: "button",
-        class: "alg-btn-reset",
-        "data-testid": "alg-btn-reset",
-        onclick: resetAll,
-      }, "Resetuj")
-    );
+    const firstScenario = Array.isArray(alg.relatedScenarios) && alg.relatedScenarios.length ? alg.relatedScenarios[0] : null;
+    const scenarioCta = firstScenario
+      ? h("a", {
+          class: "alg-cta-btn",
+          href: `#/scenariusz/${firstScenario.scenarioId}`,
+          "data-testid": "alg-sheet-scenario-cta",
+          onclick: closeSheet,
+        },
+          h("span", {}, `Ćwicz w scenariuszu: ${firstScenario.title}`),
+          h("span", { "aria-hidden": "true" }, "→")
+        )
+      : null;
 
-    const wrap = h("div", { class: "stack" },
-      crumbs,
-      progress,
-      card,
+    sheetBody.replaceChildren(
+      h("div", { class: "alg-sheet-head" },
+        h("div", { class: "grow" },
+          h("div", { class: `alg-kicker alg-node-${node.type || "action"}` }, kickerText),
+          h("h2", { class: "alg-sheet-title", "data-testid": "alg-sheet-title" }, node.title)
+        ),
+        closeBtn
+      ),
+      node.body ? h("p", { class: "alg-node-body" }, node.body) : null,
       checklistEl,
       substancesEl,
       redFlagEl,
       trapEl,
-      navBar,
-      resetRow,
-      ercFooter(raw)
+      !substancesEl ? h("p", { class: "alg-p13-note", "data-testid": "alg-sheet-p13" }, p13Text(raw)) : null,
+      nextLinksEl,
+      scenarioCta
     );
-    wrap._focusHeading = heading;
-    return wrap;
+
+    sheetBackdrop.hidden = false;
+    sheetEl.scrollTop = 0;
   }
 
-  function renderMapMode() {
-    stepPill.textContent = `${alg.nodes.length} kroków`;
-    const mapList = h("div", { class: "alg-map", "data-testid": "alg-map" },
-      alg.nodes.map((n, i) => {
-        const tMeta = NODE_TYPE_META[n.type] || NODE_TYPE_META.action;
-        const totalChk = Array.isArray(n.checklist) ? n.checklist.length : 0;
-        const doneChk = Array.isArray(st.checked[n.id]) ? st.checked[n.id].length : 0;
-        const isCurrent = n.id === st.currentNodeId;
-        return h("article", {
-          class: `alg-map-item alg-node-${n.type || "action"}${isCurrent ? " is-current" : ""}`,
-          "data-testid": `alg-map-item-${i}`,
-        },
-          h("div", { class: "alg-map-top" },
-            h("span", { class: "alg-kicker" }, `${n.stepOrder || i + 1}. ${tMeta.glyph} ${tMeta.label}${n.phase ? " · " + n.phase : ""}`),
-            totalChk ? h("span", { class: "alg-p13-tag" }, `Checklista ${doneChk}/${totalChk}`) : null
-          ),
-          h("h3", { style: { margin: 0, fontSize: "1rem", fontWeight: 800 } }, n.title),
-          n.body ? h("p", { class: "alg-node-body" }, n.body) : null,
-          Array.isArray(n.branches) && n.branches.length
-            ? h("div", { class: "alg-map-branches" },
-                n.branches.map((br) => {
-                  const target = nodeById.get(br.targetNodeId);
-                  const emph = br.emphasis === "danger" ? "danger" : br.emphasis === "neutral" ? "neutral" : "primary";
-                  return h("div", { class: `alg-map-branch-chip alg-map-branch-${emph}` },
-                    `${br.label} → ${target ? target.title : ""}`
-                  );
-                })
-              )
-            : null,
-          Array.isArray(n.substances) && n.substances.length
-            ? h("div", { class: "alg-drug-chips" },
-                n.substances.map((s) =>
-                  h("span", { class: `alg-perm-badge ${s.requiresConsultation ? "alg-perm-consult" : "alg-perm-auto"}` },
-                    `${s.inn} (${s.requiresConsultation ? "konsultacja" : "ZRM"})`
-                  )
-                )
-              )
-            : null,
-          h("button", {
-            type: "button",
-            class: "alg-map-open",
-            "data-testid": `alg-map-open-${i}`,
-            onclick: () => {
-              st.currentNodeId = n.id;
-              st.showSummary = false;
-              st.mode = "step";
-              saveSession(alg.id, st);
-              render(true);
-            },
-          }, "Otwórz ten krok →")
-        );
-      })
-    );
+  // Zbuduj flowchart SVG
+  flowchartSvg = buildFlowchartSvg(alg, { activeNodeId: null, onSelectNode: openSheet });
+  svgCanvas.append(flowchartSvg);
 
-    return h("div", { class: "stack" },
-      mapList,
-      renderSummaryBlock(alg, raw, drugByNorm),
-      ercFooter(raw)
-    );
-  }
+  // Pasek narzędzi Pan/Zoom + Pełny ekran (wszystkie przyciski >= 48px)
+  const fsBtn = h("button", {
+    type: "button",
+    class: "alg-tool-btn alg-tool-fs",
+    "aria-label": "Pełny ekran schematu",
+    "aria-pressed": "false",
+    "data-testid": "alg-fullscreen-btn",
+    onclick: () => toggleFullscreen(!isFullscreen),
+  }, "⤢ Pełny ekran");
 
-  function render(shouldFocus) {
-    modeStepBtn.setAttribute("aria-pressed", String(st.mode === "step"));
-    modeMapBtn.setAttribute("aria-pressed", String(st.mode === "map"));
-    const view = st.mode === "map" ? renderMapMode() : renderStepMode();
-    contentHost.replaceChildren(view);
-    if (shouldFocus) {
-      window.scrollTo({ top: 0, behavior: "instant" });
-      if (view._focusHeading) {
-        queueMicrotask(() => { try { view._focusHeading.focus({ preventScroll: true }); } catch {} });
-      }
+  function toggleFullscreen(next) {
+    isFullscreen = Boolean(next);
+    diagramShell.classList.toggle("is-fullscreen", isFullscreen);
+    fsBtn.setAttribute("aria-pressed", String(isFullscreen));
+    fsBtn.textContent = isFullscreen ? "✕ Zamknij" : "⤢ Pełny ekran";
+    if (!isFullscreen) {
+      scale = 1; panX = 0; panY = 0;
+      applyTransform();
     }
   }
 
-  render(false);
+  const toolbar = h("div", { class: "alg-toolbar", role: "toolbar", "aria-label": "Powiększenie i widok schematu", "data-testid": "alg-toolbar" },
+    h("button", {
+      type: "button",
+      class: "alg-tool-btn",
+      "aria-label": "Pomniejsz schemat",
+      "data-testid": "alg-zoom-out",
+      onclick: () => { scale -= 0.25; applyTransform(); },
+    }, "−"),
+    h("button", {
+      type: "button",
+      class: "alg-tool-btn alg-tool-pct",
+      "aria-label": "Resetuj powiększenie do 100%",
+      "data-testid": "alg-zoom-reset",
+      onclick: () => { scale = 1; panX = 0; panY = 0; applyTransform(); },
+    }, zoomLabel),
+    h("button", {
+      type: "button",
+      class: "alg-tool-btn",
+      "aria-label": "Powiększ schemat",
+      "data-testid": "alg-zoom-in",
+      onclick: () => { scale += 0.25; applyTransform(); },
+    }, "+"),
+    fsBtn
+  );
 
-  return subScreen("wiedza-algorytm", alg.shortTitle || alg.title, [
+  diagramShell.append(toolbar, svgViewport);
+
+  const screen = subScreen("wiedza-algorytm", alg.shortTitle || alg.title, [
     legalBanner(),
-    h("div", { class: "alg-mode-seg", role: "group", "aria-label": "Tryb wyświetlania algorytmu" }, modeStepBtn, modeMapBtn),
-    contentHost,
+    diagramShell,
+    h("p", { class: "alg-tap-hint" }, "Dotknij dowolny blok na schemacie, aby otworzyć szczegóły kroku"),
+    renderHelperBox(alg, raw),
+    renderSummaryBlock(alg, raw, drugByNorm),
+    ercFooter(raw),
+    sheetBackdrop,
   ], {
     backTo: "#/wiedza/algorytmy",
-    actions: [stepPill],
   });
+
+  // Sprzątanie listenera klawiatury po wyjściu z ekranu
+  const origRemove = screen.remove.bind(screen);
+  screen.remove = () => {
+    document.removeEventListener("keydown", onKeyDown);
+    return origRemove();
+  };
+
+  return screen;
 }

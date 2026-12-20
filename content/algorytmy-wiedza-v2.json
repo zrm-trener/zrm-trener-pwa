@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "date": "2026-12-20",
   "status": "Treść do weryfikacji",
   "disclaimer": "Materiał edukacyjny, wyłącznie do nauki i powtórki — nie do użytku przy pacjencie",
@@ -25,6 +25,14 @@
     {
       "id": "urazy",
       "label": "Urazy"
+    },
+    {
+      "id": "pediatria",
+      "label": "Pediatria"
+    },
+    {
+      "id": "ocena-pacjenta",
+      "label": "Ocena pacjenta"
     }
   ],
   "algorithms": [
@@ -2189,6 +2197,1264 @@
         {
           "pathId": "urazy",
           "title": "Urazy"
+        },
+        {
+          "pathId": "torba",
+          "title": "Torba ZRM"
+        },
+        {
+          "pathId": "pulapki",
+          "title": "Pułapki kompetencji"
+        }
+      ]
+    },
+    {
+      "id": "alg-bls-aed",
+      "title": "BLS — Podstawowe zabiegi resuscytacyjne dorosłych z AED",
+      "shortTitle": "BLS — RKO dorosłych i AED",
+      "categoryId": "resuscytacja",
+      "categoryLabel": "Resuscytacja",
+      "subtitle": "Rozpoznanie zatrzymania krążenia, pułapka oddechu agonalnego, RKO 30:2 oraz bezpieczna obsługa AED",
+      "summary": "Autorski schemat podstawowych zabiegów resuscytacyjnych u dorosłych z użyciem automatycznego defibrylatora zewnętrznego (AED). Prowadzi od oceny bezpieczeństwa i rozpoznania NZK (w tym odróżnienia prawidłowego oddechu od oddechu agonalnego), przez wysokiej jakości uciśnięcia klatki piersiowej i wentylację w stosunku 30:2, po sekwencję analizy AED i pętlę co 2 minuty do przejęcia działań przez zespół zaawansowany.",
+      "estimatedReadMin": 4,
+      "status": "Treść do weryfikacji",
+      "sources": [
+        "Wytyczne Europejskiej Rady Resuscytacji (ERC) 2025 — Podstawowe zabiegi resuscytacyjne u dorosłych (BLS)",
+        "Ustawa z dnia 8 września 2006 r. o Państwowym Ratownictwie Medycznym (tekst jedn. ze zm.)"
+      ],
+      "attribution": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+      "startNodeId": "bls-start",
+      "nodes": [
+        {
+          "id": "bls-start",
+          "stepOrder": 1,
+          "phase": "Rozpoznanie",
+          "type": "start",
+          "title": "Bezpieczeństwo i ocena reakcji",
+          "body": "Zanim podejdziesz do poszkodowanego, oceń zagrożenia na miejscu zdarzenia dla siebie, świadków i pacjenta. Następnie sprawdź przytomność: delikatnie potrząśnij za ramiona i głośno zapytaj, czy wszystko w porządku.",
+          "checklist": [
+            "Upewnij się, że miejsce zdarzenia jest bezpieczne i załóż podstawowe środki ochrony osobistej",
+            "Oceń reakcję pacjenta bodźcem głosowym i dotykowym na ramionach",
+            "Gdy poszkodowany nie reaguje, natychmiast głośno wezwij osoby z otoczenia do pomocy"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "bls-drogi-oddech",
+          "redFlag": "Wejście w niebezpieczną strefę (ruch drogowy, porażenie prądem, opary toksyczne) bez zabezpieczenia tworzy kolejnego poszkodowanego.",
+          "zrmTrap": "Zbyt pobieżne sprawdzenie przytomności z dystansu bez bezpośredniego kontaktu i oceny dróg oddechowych opóźnia rozpoznanie NZK."
+        },
+        {
+          "id": "bls-drogi-oddech",
+          "stepOrder": 2,
+          "phase": "Drogi oddechowe",
+          "type": "action",
+          "title": "Udrożnienie dróg i ocena oddechu",
+          "body": "Ułóż poszkodowanego na plecach na twardym podłożu, udrożnij drogi oddechowe rękoczynem odchylenia głowy i uniesienia żuchwy (przy podejrzeniu urazu kręgosłupa szyjnego wysuń żuchwę bez odginania głowy). Oceniaj oddech przez maksymalnie 10 sekund, wykorzystując wzrok, słuch i czucie.",
+          "checklist": [
+            "Wykonaj delikatne odchylenie głowy i uniesienie żuchwy, kładąc dłoń na czole i dwa palce pod brodą",
+            "Przez nie więcej niż 10 sekund obserwuj ruchy klatki piersiowej, słuchaj szmerów oddechowych i wyczuwaj ruch powietrza",
+            "Świadomie odróżnij prawidłowy, regularny oddech od pojedynczych, głośnych, nieregularnych westchnięć agonalnych (gasping)"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "bls-decyzja-oddech",
+          "redFlag": "Oddech agonalny (gasping) występuje w pierwszych minutach zatrzymania krążenia i jest objawem NZK, a nie prawidłowym oddychaniem.",
+          "zrmTrap": "Przedłużanie oceny oddechu powyżej 10 sekund albo mylenie gaspingu z oddechem opóźnia start uciśnięć o cenne minuty."
+        },
+        {
+          "id": "bls-decyzja-oddech",
+          "stepOrder": 3,
+          "phase": "Rozpoznanie NZK",
+          "type": "decision",
+          "title": "Czy oddech jest prawidłowy?",
+          "body": "Podejmij jednoznaczną decyzję: czy poszkodowany oddycha w sposób regularny, wystarczająco głęboki i prawidłowy? Jakakolwiek wątpliwość co do prawidłowości oddechu lub obecność oddechu agonalnego (gasping) oznacza konieczność natychmiastowego podjęcia resuscytacji.",
+          "checklist": [
+            "Uznaj wyłącznie miarowy, wyraźny oddech za prawidłowy",
+            "Brak oddechu, oddech nieprawidłowy lub gasping zakwalifikuj jednoznacznie jako zatrzymanie krążenia",
+            "Nie szukaj tętna obwodowego kosztem opóźnienia decyzji o rozpoczęciu RKO"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — oddycha prawidłowo",
+              "conditionType": "yes",
+              "targetNodeId": "bls-pozycja-bezpieczna",
+              "emphasis": "primary"
+            },
+            {
+              "label": "NIE — brak oddechu lub gasping",
+              "conditionType": "no",
+              "targetNodeId": "bls-wezwanie-aed",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Każda chwila wahania przy podejrzeniu oddechu agonalnego zwiększa ryzyko nieodwracalnego uszkodzenia mózgu.",
+          "zrmTrap": "Zdarza się, że świadkowie zdarzenia opisują dyspozytorowi gasping jako „chrapanie” lub „ciężkie oddychanie” — ratownik musi sam natychmiast zweryfikować jakość oddechu."
+        },
+        {
+          "id": "bls-pozycja-bezpieczna",
+          "stepOrder": 4,
+          "phase": "Obserwacja",
+          "type": "end",
+          "title": "Pozycja bezpieczna i ciągła obserwacja",
+          "body": "Jeśli poszkodowany jest nieprzytomny, ale oddycha prawidłowo i nie ma podejrzenia ciężkiego urazu wykluczającego obrót, ułóż go w pozycji bezpiecznej (bocznej ustalonej), wezwij pomoc medyczną (112 lub 999) i nieprzerwanie kontroluj drożność dróg oddechowych oraz oddech co minutę. W razie zaniku lub pogorszenia oddechu natychmiast odwróć pacjenta na plecy i rozpocznij RKO.",
+          "checklist": [
+            "Ułóż pacjenta stabilnie na boku z odchyloną głową umożliwiającą swobodny odpływ treści z jamy ustnej",
+            "Wezwij zespół ratownictwa medycznego (112 lub 999) i chroń pacjenta przed wychłodzeniem",
+            "Regularnie sprawdzaj oddech — w każdej chwili może dojść do jego zatrzymania i konieczności przejścia na RKO"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Pozostawienie nieprzytomnego pacjenta w pozycji bezpiecznej bez stałej kontroli oddechu grozi przeoczeniem wtórnego zatrzymania krążenia.",
+          "zrmTrap": "Traktowanie pozycji bezpiecznej jako ostatecznego rozwiązania problemu zamiast przejściowego zabezpieczenia dróg oddechowych do pełnej oceny ABCDE."
+        },
+        {
+          "id": "bls-wezwanie-aed",
+          "stepOrder": 5,
+          "phase": "Aktywacja pomocy",
+          "type": "action",
+          "title": "Wezwanie 112/999 i przyniesienie AED",
+          "body": "Natychmiast powiadom służby ratunkowe (112 lub 999) i poleć konkretnej osobie przyniesienie najbliższego automatycznego defibrylatora zewnętrznego (AED). Jeśli jesteś sam, użyj telefonu w trybie głośnomówiącym, aby połączyć się z dyspozytorem bez przerywania rozpoczęcia uciśnięć klatki piersiowej.",
+          "checklist": [
+            "Wskaż konkretną osobę ze świadków do wezwania 112/999 i drugą do przyniesienia AED",
+            "Gdy działasz w pojedynkę, włącz tryb głośnomówiący i pozostań przy poszkodowanym, chyba że musisz na chwilę odejść po pomoc",
+            "Przekaż dyspozytorowi dokładną lokalizację oraz jasny komunikat: pacjent nieprzytomny, nie oddycha prawidłowo"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "bls-rko-30-2",
+          "redFlag": "Brak wyznaczenia konkretnej osoby po AED kończy się rozproszeniem odpowiedzialności i opóźnieniem pierwszej defibrylacji.",
+          "zrmTrap": "Odkładanie uciśnięć klatki piersiowej na czas rozmowy telefonicznej z dyspozytorem zamiast użycia trybu głośnomówiącego."
+        },
+        {
+          "id": "bls-rko-30-2",
+          "stepOrder": 6,
+          "phase": "Resuscytacja 30:2",
+          "type": "action",
+          "title": "Uciśnięcia klatki i oddechy 30:2",
+          "body": "Natychmiast rozpocznij wysokiej jakości uciśnięcia klatki piersiowej na środku klatki piersiowej (dolna połowa mostka): głębokość 5–6 cm, tempo 100–120 uciśnięć na minutę, pełna relaksacja klatki po każdym uciśnięciu i minimalne przerwy. Po 30 uciśnięciach wykonaj 2 spokojne oddechy ratownicze (każdy trwający około 1 sekundy, do widocznego uniesienia klatki piersiowej), używając maseczki z zastawką jednokierunkową lub worka samorozprężalnego, jeśli są dostępne i potrafisz się nimi posługiwać.",
+          "checklist": [
+            "Uciskaj środek klatki piersiowej na głębokość 5–6 cm z częstością 100–120/min na twardym podłożu",
+            "Zapewnij pełną relaksację klatki piersiowej po każdym uciśnięciu bez opierania się na mostku",
+            "Wykonuj 2 oddechy ratownicze po każdych 30 uciśnięciach, skracając przerwę na wentylację do maksymalnie 10 sekund",
+            "Gdy nie możesz lub nie potrafisz bezpiecznie wentylować, prowadź nieprzerwane uciśnięcia klatki piersiowej do przybycia pomocy"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "bls-aed-podlaczenie",
+          "redFlag": "Zbyt płytkie uciśnięcia, niepełna relaksacja klatki piersiowej lub zbyt długie przerwy na wentylację gwałtownie obniżają przepływ wieńcowy i mózgowy.",
+          "zrmTrap": "Nadmierne, gwałtowne wdmuchiwanie powietrza (hiperwentylacja) powoduje wdmuchiwanie gazu do żołądka, regurgitację oraz spadek powrotu żylnego do serca."
+        },
+        {
+          "id": "bls-aed-podlaczenie",
+          "stepOrder": 7,
+          "phase": "Obsługa AED",
+          "type": "action",
+          "title": "Włączenie AED i naklejenie elektrod",
+          "body": "Gdy tylko AED dotrze na miejsce, włącz urządzenie i postępuj zgodnie z komunikatami głosowymi i wizualnymi. Jeśli działają co najmniej dwie osoby, jedna nieprzerwanie prowadzi uciśnięcia klatki piersiowej, podczas gdy druga odsłania, osusza klatkę piersiową i nakleja elektrody w pozycji przednio-bocznej (pod prawym obojczykiem oraz na lewej bocznej ścianie klatki piersiowej poniżej pachy).",
+          "checklist": [
+            "Włącz AED natychmiast po dostarczeniu i odsłoń całkowicie klatkę piersiową pacjenta",
+            "Osusz wilgotną skórę, usuń plastry lecznicze z miejsca przyklejenia i w razie potrzeby szybko usuń gęste owłosienie utrudniające kontakt",
+            "Zachowaj bezpieczny odstęp elektrody od widocznej puszki wszczepionego stymulatora lub kardiowertera-defibrylatora",
+            "Nie przerywaj uciśnięć w trakcie naklejania elektrod, jeśli na miejscu jest drugi ratownik"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "bls-aed-analiza",
+          "redFlag": "Naklejenie elektrod na mokrą skórę, na odzież lub bezpośrednio na plaster przezskórny może zakłócić analizę rytmu albo spowodować oparzenie.",
+          "zrmTrap": "Przerywanie uciśnięć klatki piersiowej na całą minutę podczas wyjmowania AED z futerału i rozklejania elektrod."
+        },
+        {
+          "id": "bls-aed-analiza",
+          "stepOrder": 8,
+          "phase": "Analiza AED",
+          "type": "decision",
+          "title": "Wyładowanie zalecane przez AED?",
+          "body": "Na polecenie AED przerwij uciśnięcia i wyraźnie ostrzeż wszystkie osoby w otoczeniu, aby nikt nie dotykał poszkodowanego podczas analizy rytmu. Zastosuj się natychmiast do decyzji urządzenia.",
+          "checklist": [
+            "Zadbaj, aby nikt nie dotykał poszkodowanego w trakcie analizy rytmu serca",
+            "Odsunąć źródła tlenu z bezpośredniej bliskości elektrod, jeśli tlenoterapia jest już prowadzona",
+            "Odczytaj jednoznaczny komunikat AED: wyładowanie zalecane albo wyładowanie niezalecane"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — wyładowanie zalecane",
+              "conditionType": "yes",
+              "targetNodeId": "bls-aed-wyladowanie",
+              "emphasis": "danger"
+            },
+            {
+              "label": "NIE — wyładowanie niezalecane",
+              "conditionType": "no",
+              "targetNodeId": "bls-aed-brak-wyladowania",
+              "emphasis": "primary"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Poruszanie ciałem pacjenta lub dotykanie go w trakcie analizy generuje artefakty, które mogą opóźnić lub zafałszować decyzję AED.",
+          "zrmTrap": "Zwlekanie z powrotem do uciśnięć po zakończonej analizie w oczekiwaniu na zbędne sprawdzanie tętna."
+        },
+        {
+          "id": "bls-aed-wyladowanie",
+          "stepOrder": 9,
+          "phase": "Defibrylacja AED",
+          "type": "action",
+          "title": "Bezpieczeństwo i wykonanie wyładowania",
+          "body": "Przed naciśnięciem przycisku wyładowania (w AED półautomatycznym) lub przed automatycznym wyładowaniem głośno wydaj komendę odsunięcia się i wzrokowo sprawdź od głowy do stóp, czy nikt — łącznie z Tobą — nie dotyka poszkodowanego. Po dostarczeniu wyładowania natychmiast wznowij uciśnięcia klatki piersiowej bez sprawdzania tętna.",
+          "checklist": [
+            "Wydaj głośną komendę odsunięcia się i wzrokowo skontroluj bezpieczeństwo całego otoczenia pacjenta",
+            "Naciśnij migający przycisk wyładowania zgodnie z poleceniem AED (lub pozwól AED automatycznemu wykonać wyładowanie)",
+            "Bezpośrednio po wyładowaniu natychmiast wróć do RKO 30:2 — nie oceniaj tętna ani oddechu"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "bls-petla-2min",
+          "redFlag": "Długa przerwa przed lub po wyładowaniu drastycznie zmniejsza skuteczność defibrylacji i szanse na powrót krążenia.",
+          "zrmTrap": "Naciśnięcie przycisku wyładowania patrząc wyłącznie na ekran AED zamiast na ciało pacjenta i ręce współpracowników."
+        },
+        {
+          "id": "bls-aed-brak-wyladowania",
+          "stepOrder": 10,
+          "phase": "Brak wyładowania",
+          "type": "action",
+          "title": "Natychmiastowy powrót do RKO 30:2",
+          "body": "Gdy AED ogłosi, że wyładowanie nie jest zalecane, nie przerywaj resuscytacji i natychmiast wznów uciśnięcia klatki piersiowej oraz oddechy ratownicze w sekwencji 30:2. Brak wskazania do defibrylacji oznacza zwykle rytm niedefibrylacyjny wymagający nieprzerwanej perfuzji uciśnięciami.",
+          "checklist": [
+            "Natychmiast rozpocznij uciśnięcia klatki piersiowej po komunikacie o braku wskazania do wyładowania",
+            "Utrzymuj stałą głębokość 5–6 cm, tempo 100–120/min i pełną relaksację mostka",
+            "Pozostaw włączone elektrody AED przyklejone do klatki piersiowej na kolejną analizę"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "bls-petla-2min",
+          "redFlag": "Błędne założenie, że komunikat „wyładowanie niezalecane” oznacza powrót krążenia lub koniec resuscytacji, prowadzi do śmiertelnej przerwy w RKO.",
+          "zrmTrap": "Odklejanie elektrod AED po braku wskazania do defibrylacji — rytm może w każdej chwili przejść w defibrylacyjny."
+        },
+        {
+          "id": "bls-petla-2min",
+          "stepOrder": 11,
+          "phase": "Pętla co 2 min",
+          "type": "loop",
+          "title": "Pętla RKO 2 min i ponowna analiza",
+          "body": "Prowadź RKO 30:2 przez pełne 2 minuty do następnej zapowiedzi analizy AED. Jeśli dostępny jest drugi ratownik, zmieniajcie osobę uciskającą co 2 minuty (najlepiej podczas analizy AED), aby utrzymać niezmiennie wysoką jakość uciśnięć. Przerwij resuscytację wyłącznie, gdy pojawią się wyraźne oznaki życia (prawidłowy oddech, ruchy celowe, kaszel), działania przejmie zespół zaawansowany lub opadniesz całkowicie z sił.",
+          "checklist": [
+            "Zmieniaj ratownika uciskającego co 2 minuty z minimalną przerwą w trakcie analizy AED",
+            "Kontynuuj sekwencję 30:2 i kolejne analizy AED bez zbędnych przerw",
+            "Przygotuj krótki raport dla nadjeżdżającego ZRM (czas zatrzymania, liczba wyładowań AED, okoliczności)"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — przejęcie przez ZRM lub wyraźne oznaki życia",
+              "conditionType": "yes",
+              "targetNodeId": "bls-przekazanie",
+              "emphasis": "primary"
+            },
+            {
+              "label": "NIE — brak oznak życia, kolejna analiza AED po 2 min",
+              "conditionType": "no",
+              "targetNodeId": "bls-aed-analiza",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Zmęczenie ratownika uciskającego po 2 minutach wyraźnie spłyca uciśnięcia, nawet gdy subiektywnie wydaje mu się, że uciska równie mocno.",
+          "zrmTrap": "Przerywanie RKO w celu sprawdzania tętna po każdej minucie lub na sam widok pojedynczego westchnięcia agonalnego."
+        },
+        {
+          "id": "bls-przekazanie",
+          "stepOrder": 12,
+          "phase": "Przekazanie / powrót życia",
+          "type": "end",
+          "title": "Przejęcie przez ZRM lub oznaki życia",
+          "body": "Gdy na miejsce dotrze zespół zaawansowany (ZRM), nie przerywaj uciśnięć do momentu, aż zespół przejmie pacjenta i wskaże chwilę przekazania; przekaż czas zdarzenia, liczbę wyładowań AED i ewentualne znane okoliczności, po czym działania przechodzą płynnie w protokół ALS. Jeśli przed przybyciem ZRM pacjent odzyska wyraźny, prawidłowy oddech i oznaki życia, ułóż go bezpiecznie (np. w pozycji bezpiecznej przy braku przytomności), pozostaw naklejone elektrody AED i stale monitoruj oddech.",
+          "checklist": [
+            "Kontynuuj uciśnięcia do wyraźnego sygnału przejęcia działań przez zespół ZRM",
+            "Przekaż zwięzły meldunek: czas rozpoznania NZK, czas startu RKO, liczbę wyładowań AED i znany wywiad",
+            "Przy powrocie prawidłowego oddechu nie odklejaj elektrod AED i nieprzerwanie obserwuj pacjenta pod kątem nawrotu NZK"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Odklejenie elektrod AED po powrocie oddechu opóźnia ponowną defibrylację w razie częstego nawrotu migotania komór.",
+          "zrmTrap": "Natychmiastowe zaprzestanie uciśnięć w chwili usłyszenia syreny karetki zamiast utrzymania ciągłości RKO do fizycznego przejęcia pacjenta przez ZRM."
+        }
+      ],
+      "redFlags": [
+        "Oddech agonalny (gasping) to objaw zatrzymania krążenia — nigdy nie traktuj go jako prawidłowego oddechu.",
+        "Każda minuta zwłoki w rozpoczęciu uciśnięć klatki piersiowej i defibrylacji gwałtownie zmniejsza szanse przeżycia bez deficytu neurologicznego.",
+        "Długie przerwy w uciśnięciach (powyżej 10 sekund na wentylację lub przed/po wyładowaniu) załamują perfuzję wieńcową.",
+        "Brak rotacji osoby uciskającej co 2 minuty prowadzi do niezauważalnego spłycenia uciśnięć wskutek zmęczenia.",
+        "Odklejenie elektrod AED po powrocie oznak życia pozbawia pacjenta natychmiastowego zabezpieczenia przy nawrocie NZK."
+      ],
+      "zrmTraps": [
+        "Mylenie oddechu agonalnego z prawidłowym oddechem lub „chrapaniem” i ułożenie pacjenta z NZK w pozycji bezpiecznej.",
+        "Przerywanie uciśnięć klatki piersiowej na czas włączania i naklejania elektrod AED, gdy na miejscu są dwie osoby.",
+        "Sprawdzanie tętna natychmiast po wyładowaniu AED zamiast bezwarunkowego powrotu do uciśnięć na 2 minuty.",
+        "Hiperwentylacja z nadmierną objętością oddechową, powodująca wdmuchiwanie powietrza do żołądka i utrudnienie powrotu żylnego.",
+        "Zakończenie uciśnięć w momencie wjazdu karetki na podwórko zamiast płynnego przekazania RKO zespołowi przy pacjencie."
+      ],
+      "escalationCriteria": [
+        "Natychmiastowa aktywacja systemu ratownictwa medycznego (112 lub 999) w chwili rozpoznania braku prawidłowego oddechu.",
+        "Jak najszybsze dostarczenie i użycie publicznie dostępnego AED przez świadków lub służby pierwszego kontaktu.",
+        "Płynne przejście z BLS w algorytm ALS po przybyciu ZRM (zaawansowane udrożnienie dróg oddechowych, dostęp i.v./i.o., farmakoterapia, poszukiwanie 4H/4T)."
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "01-nzk-vf",
+          "title": "NZK dorosłych — migotanie komór (VF)"
+        }
+      ],
+      "relatedDrugs": [],
+      "relatedLearningPaths": [
+        {
+          "pathId": "bls",
+          "title": "BLS · podstawowe"
+        },
+        {
+          "pathId": "erc2025",
+          "title": "Zmiany ERC 2025"
+        },
+        {
+          "pathId": "als",
+          "title": "ALS · zaawansowane"
+        }
+      ]
+    },
+    {
+      "id": "alg-pls-epals",
+      "title": "PLS / EPALS — Zaawansowane zabiegi resuscytacyjne u dzieci",
+      "shortTitle": "PLS / EPALS — NZK u dzieci",
+      "categoryId": "pediatria",
+      "categoryLabel": "Pediatria",
+      "subtitle": "5 oddechów ratowniczych, RKO 15:2, ścieżka rytmu defibrylacyjnego i niedefibrylacyjnego, 4H/4T w pediatrii oraz opieka po ROSC",
+      "summary": "Autorski schemat zaawansowanych zabiegów resuscytacyjnych u dzieci (odpowiednik PALS/EPALS) dla polskich ZRM. Uwzględnia hipoksyjny charakter większości zatrzymań krążenia w populacji pediatrycznej (5 oddechów ratowniczych, RKO 15:2), podział na rytmy do defibrylacji (VF/pVT) i niedefibrylacyjne (asystolia/PEA/ciężka bradykardia z hipoperfuzją), szybki dostęp doszpikowy, odwracalne przyczyny 4H/4T oraz opiekę poresuscytacyjną przed transportem do ośrodka pediatrycznego.",
+      "estimatedReadMin": 6,
+      "status": "Treść do weryfikacji",
+      "sources": [
+        "Wytyczne Europejskiej Rady Resuscytacji (ERC) 2025 — Zabiegi resuscytacyjne u dzieci (PLS / EPALS)",
+        "Rozporządzenie Ministra Zdrowia z dnia 29 kwietnia 2025 r. (Dz.U. 2025 poz. 576) — wykaz medycznych czynności ratunkowych i leków dla ratownika medycznego"
+      ],
+      "attribution": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+      "startNodeId": "pls-start",
+      "nodes": [
+        {
+          "id": "pls-start",
+          "stepOrder": 1,
+          "phase": "Rozpoznanie",
+          "type": "start",
+          "title": "Bezpieczeństwo i rozpoznanie NZK dziecka",
+          "body": "Oceń bezpieczeństwo miejsca zdarzenia i reakcję dziecka. Udrożnij drogi oddechowe odpowiednio do wieku: u niemowląt utrzymuj głowę w pozycji neutralnej, a u starszych dzieci wykonaj lekkie odchylenie głowy i uniesienie żuchwy (przy podejrzeniu urazu wysuń wyłącznie żuchwę). Oceń oddech wzrokiem, słuchem i czuciem przez maksymalnie 10 sekund, pamiętając, że pojedyncze westchnięcia agonalne to brak prawidłowego oddechu.",
+          "checklist": [
+            "Zabezpiecz zespół i dziecko oraz wezwij dodatkowe wsparcie (w tym rozważ LPR w ciężkich przypadkach poza miastem)",
+            "Udrożnij drogi oddechowe zgodnie z wiekiem: pozycja neutralna u niemowlęcia, delikatne odchylenie u starszego dziecka",
+            "Oceń oddech w czasie nie dłuższym niż 10 sekund i nie traktuj gaspingu jako prawidłowego oddychania",
+            "Oszacuj masę ciała dziecka (wywiad od opiekuna lub taśma pediatryczna) na potrzeby doboru sprzętu"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "pls-5-oddechow",
+          "redFlag": "Nadmierne odgięcie głowy u niemowlęcia może paradoksalnie zamknąć miękką tchawicę i uniemożliwić skuteczną wentylację.",
+          "zrmTrap": "Traktowanie dziecka jak „małego dorosłego” i pomijanie wstępnej oceny drożności oraz wentylacji w mechanizmie hipoksyjnego NZK."
+        },
+        {
+          "id": "pls-5-oddechow",
+          "stepOrder": 2,
+          "phase": "Wentylacja wstępna",
+          "type": "action",
+          "title": "Wykonanie 5 oddechów ratowniczych",
+          "body": "Ponieważ u dzieci zatrzymanie krążenia jest najczęściej wtórne do niedotlenienia, rozpocznij resuscytację od 5 spokojnych, skutecznych oddechów ratowniczych (każdy trwający około 1 sekundy, do wyraźnego, ale nie nadmiernego uniesienia klatki piersiowej). Użyj worka samorozprężalnego z maską dobraną do twarzy dziecka oraz podłączonego źródła tlenu.",
+          "checklist": [
+            "Dobierz szczelną maskę twarzową odpowiednią do wieku i wykonaj 5 powolnych oddechów ratowniczych",
+            "Obserwuj widoczne uniesienie klatki piersiowej przy każdym oddechu — brak ruchu klatki wymaga natychmiastowej korekty ułożenia głowy lub kontroli jamy ustnej",
+            "Unikaj gwałtownego uciskania worka, aby nie rozdąć żołądka i nie utrudnić ruchomości przepony"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie (worek samorozprężalny z maską i rezerwuarem)",
+              "role": "Szybkie wyrównanie hipoksji — głównej przyczyny NZK u dzieci",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "pls-oznaki-zycia",
+          "redFlag": "Brak uniesienia klatki piersiowej podczas 5 oddechów ratowniczych wskazuje na nieprawidłowe udrożnienie dróg oddechowych lub ciało obce.",
+          "zrmTrap": "Rozpoczynanie resuscytacji u dziecka bez 5 wstępnych oddechów ratowniczych mimo ewidentnej przyczyny oddechowej zatrzymania krążenia."
+        },
+        {
+          "id": "pls-oznaki-zycia",
+          "stepOrder": 3,
+          "phase": "Ocena krążenia",
+          "type": "decision",
+          "title": "Oznaki życia i prawidłowe krążenie?",
+          "body": "W czasie nie dłuższym niż 10 sekund oceń oznaki życia (ruchy, kaszel, prawidłowy oddech) oraz — jako personel medyczny — obecność tętna centralnego (tętnica ramienna u niemowlęcia, tętnica szyjna lub udowa u starszego dziecka). Brak oznak życia, brak pewnego tętna lub ciężka bradykardia (poniżej 60/min) z objawami hipoperfuzji stanowią bezwzględne wskazanie do natychmiastowego rozpoczęcia uciśnięć klatki piersiowej.",
+          "checklist": [
+            "Sprawdź jednocześnie oznaki życia i tętno centralne (ramienne u niemowlęcia, szyjne/udowe u dziecka) przez maksymalnie 10 s",
+            "Pamiętaj: bradykardia poniżej 60/min z cechami złej perfuzji u dziecka jest wskazaniem do RKO tak jak zatrzymanie krążenia",
+            "W razie jakichkolwiek wątpliwości co do obecności tętna po 10 sekundach natychmiast rozpocznij uciśnięcia"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — obecne oznaki życia i prawidłowe krążenie",
+              "conditionType": "yes",
+              "targetNodeId": "pls-ocena-abcde",
+              "emphasis": "primary"
+            },
+            {
+              "label": "NIE — brak oznak życia lub bradykardia < 60/min z hipoperfuzją",
+              "conditionType": "no",
+              "targetNodeId": "pls-rko-15-2",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Zbyt długie wyczuwanie tętna centralnego u dziecka marnuje krytyczny czas i często daje wynik fałszywie dodatni lub ujemny.",
+          "zrmTrap": "Oczekiwanie na pełną asystolię u niemowlęcia z ciężką bradykardią i sinicą zamiast natychmiastowego włączenia uciśnięć klatki piersiowej."
+        },
+        {
+          "id": "pls-ocena-abcde",
+          "stepOrder": 4,
+          "phase": "Stabilizacja bez NZK",
+          "type": "end",
+          "title": "Wsparcie oddechu i ocena ABCDE",
+          "body": "Jeżeli krążenie jest zachowane i wydolne, lecz dziecko nie oddycha samodzielnie lub oddycha niewydolnie, kontynuuj wspomaganie wentylacji z częstością dostosowaną do wieku aż do powrotu sprawnego oddechu własnego. Następnie przeprowadź pełną, systematyczną ocenę ABCDE, skoryguj hipoksemię, monitoruj zapis EKG i SpO2 oraz pilnie przetransportuj dziecko do ośrodka pediatrycznego.",
+          "checklist": [
+            "Utrzymuj drożność dróg oddechowych i prowadź wentylację wspomaganą, jeśli oddech własny pozostaje niewydolny",
+            "Przeprowadź pełną ocenę ABCDE z pomiarem SpO2, RR, glikemii i temperatury ciała",
+            "Monitoruj stale czynność serca — dziecko po epizodzie ciężkiej hipoksji może w każdej chwili rozwinąć wtórne NZK"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie (miareczkowany do docelowego SpO2)",
+              "role": "Utrzymanie prawidłowej oksygenacji i zapobieganie wtórnej hipoksji",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Nagły spadek częstości serca podczas stabilizacji dziecka po epizodzie bezdechu niemal zawsze oznacza nawrót hipoksji lub niedrożność dróg oddechowych.",
+          "zrmTrap": "Zaprzestanie ścisłego monitorowania dziecka po przywróceniu oddechu bez ustalenia przyczyny pierwotnego załamania (np. drgawki, zatrucie, hipoglikemia)."
+        },
+        {
+          "id": "pls-rko-15-2",
+          "stepOrder": 5,
+          "phase": "Resuscytacja 15:2",
+          "type": "action",
+          "title": "Natychmiastowe RKO dziecięce 15:2",
+          "body": "Rozpocznij wysokiej jakości uciśnięcia klatki piersiowej i wentylację w sekwencji 15:2 (standard zespołowy personelu medycznego). Uciskaj dolną połowę mostka na głębokość co najmniej jednej trzeciej wymiaru przednio-tylnego klatki piersiowej z częstością 100–120/min, zapewniając pełną relaksację po każdym uciśnięciu (u niemowląt preferowana technika objęcia klatki piersiowej dwoma kciukami, u starszych dzieci jedną lub dwiema rękami).",
+          "checklist": [
+            "Prowadź uciśnięcia w stosunku 15:2 z tempem 100–120/min na głębokość ok. 1/3 wymiaru przednio-tylnego klatki",
+            "Stosuj technikę dwóch kciuków z objęciem klatki u niemowlęcia oraz jedną lub dwie dłonie u starszego dziecka",
+            "Minimalizuj przerwy w uciśnięciach i nie opieraj się na klatce piersiowej w fazie relaksacji"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "pls-monitor-defib",
+          "redFlag": "Prowadzenie uciśnięć zbyt płytko albo bez pełnej relaksacji klatki piersiowej u dziecka uniemożliwia napełnianie serca.",
+          "zrmTrap": "Stosowanie nawykowo sekwencji 30:2 przez dwuosobowy zespół ZRM zamiast pediatrycznej sekwencji 15:2."
+        },
+        {
+          "id": "pls-monitor-defib",
+          "stepOrder": 6,
+          "phase": "Monitorowanie",
+          "type": "action",
+          "title": "Podłączenie monitora i elektrod defibrylatora",
+          "body": "Jak najszybciej podłącz monitor-defibrylator, nie przerywając uciśnięć klatki piersiowej. Dobierz elektrody samoprzylepne odpowiednie do wieku i masy ciała dziecka (u niemowląt i małych dzieci często najbezpieczniejsze jest ułożenie przednio-tylne, aby elektrody się nie stykały). Zapewnij wysoką jakość sygnału EKG przed krótką przerwą na ocenę rytmu.",
+          "checklist": [
+            "Naklej elektrody defibrylacyjne odpowiednie do wielkości klatki piersiowej dziecka (przednio-bocznie lub przednio-tylnie bez stykania się)",
+            "Kontynuuj uciśnięcia podczas przygotowywania monitora i elektrod",
+            "Zaplanuj rotację osoby uciskającej co 2 minuty i podział ról w zespole (lider, uciśnięcia, drogi oddechowe, dostęp i leki)"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "pls-ocena-rytmu",
+          "redFlag": "Zetknięcie się zbyt dużych elektrod na małej klatce piersiowej dziecka powoduje zwarcie prądu po powierzchni skóry i nieskuteczną defibrylację.",
+          "zrmTrap": "Przerywanie uciśnięć klatki piersiowej na czas poszukiwania elektrod pediatrycznych w torbie."
+        },
+        {
+          "id": "pls-ocena-rytmu",
+          "stepOrder": 7,
+          "phase": "Analiza rytmu",
+          "type": "decision",
+          "title": "Rytm do defibrylacji (VF / pVT)?",
+          "body": "Przerwij uciśnięcia maksymalnie krótko wyłącznie na ocenę zapisu EKG na monitorze. Rozstrzygnij, czy rytm jest defibrylacyjny (migotanie komór — VF lub częstoskurcz komorowy bez tętna — pVT), czy niedefibrylacyjny (asystolia, PEA lub ciężka bradykardia z hipoperfuzją).",
+          "checklist": [
+            "Oceń rytm EKG w czasie krótszym niż 5 sekund, weryfikując przy płaskiej linii podłączenie elektrod i wzmocnienie",
+            "Rozróżnij jednoznacznie VF/pVT od asystolii, PEA oraz skrajnej bradykardii bez wydolnej perfuzji",
+            "Przy rytmie zorganizowanym sprawdź krótko oznaki życia i tętno centralne"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — VF lub pVT (rytm do defibrylacji)",
+              "conditionType": "yes",
+              "targetNodeId": "pls-defib-wyladowanie",
+              "emphasis": "danger"
+            },
+            {
+              "label": "NIE — asystolia, PEA lub bradykardia < 60/min z hipoperfuzją",
+              "conditionType": "no",
+              "targetNodeId": "pls-niedefib-rko",
+              "emphasis": "primary"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Nierozpoznanie VF/pVT u dziecka (np. w kardiomiopatii, zatruciu czy po porażeniu prądem) pozbawia je szansy na wczesną defibrylację.",
+          "zrmTrap": "Założenie z góry, że dzieci nie miewają rytmów do defibrylacji i zbyt późne podłączenie defibrylatora."
+        },
+        {
+          "id": "pls-defib-wyladowanie",
+          "stepOrder": 8,
+          "phase": "Ścieżka VF/pVT",
+          "type": "action",
+          "title": "Defibrylacja i natychmiastowe RKO 15:2",
+          "body": "W przypadku VF lub pVT wykonaj niezwłocznie bezpieczną defibrylację manualną (z nastawą energii dobraną pediatrycznie do masy ciała zgodnie z protokołem i podsumowaniami scenariuszy — bez zwłoki na zbędne obliczenia przy pierwszym użyciu AED z przystawką pediatryczną, gdy defibrylator manualny nie jest jeszcze gotowy). Po głośnej kontroli bezpieczeństwa i dostarczeniu wyładowania natychmiast wznowij RKO 15:2 przez pełne 2 minuty bez sprawdzania rytmu ani tętna.",
+          "checklist": [
+            "Kontynuuj uciśnięcia w czasie ładowania defibrylatora i odsuń źródło tlenu z bezpośredniej strefy elektrod",
+            "Wydaj głośną komendę bezpieczeństwa, upewnij się wzrokowo, że nikt nie dotyka dziecka, i wykonaj wyładowanie",
+            "Natychmiast po defibrylacji rozpocznij 2-minutowy cykl RKO 15:2"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "pls-defib-leki",
+          "redFlag": "Przerwa okołodefibracyjna dłuższa niż kilka sekund gwałtownie obniża szanse na skuteczną konwersję rytmu.",
+          "zrmTrap": "Sprawdzanie tętna centralnego bezpośrednio po wyładowaniu zamiast natychmiastowego wznowienia uciśnięć na 2 minuty."
+        },
+        {
+          "id": "pls-defib-leki",
+          "stepOrder": 9,
+          "phase": "Farmakoterapia VF/pVT",
+          "type": "action",
+          "title": "Leki po 3. defibrylacji i dostęp i.v./i.o.",
+          "body": "W trakcie pętli RKO uzyskaj pewny dostęp donaczyniowy — jeśli założenie kaniuli dożylnej nie udaje się szybko (zwłaszcza w pierwszej minucie prób), bez zwłoki załóż dostęp doszpikowy (i.o.). Przy utrzymującym się VF/pVT po 3. nieskutecznej defibrylacji podaj wazopresor (adrenalinę) oraz lek antyarytmiczny pierwszego wyboru (amiodaron; alternatywnie lidokainę, jeśli amiodaron jest niedostępny lub przeciwwskazany), a adrenalinę powtarzaj w kolejnych cyklach co 3–5 minut; każdy lek przepłucz roztworem chlorku sodu.",
+          "checklist": [
+            "Uzyskaj dostęp i.v. lub niezwłocznie dostęp doszpikowy (i.o.) przy trudnościach z kaniulacją żyły",
+            "Po 3. nieskutecznej defibrylacji podaj adrenalinę oraz amiodaron (lub alternatywnie lidokainę)",
+            "Powtarzaj podawanie adrenaliny co 3–5 minut w trakcie dalszej resuscytacji i przepłukuj linię izotonicznym roztworem chlorku sodu",
+            "Zweryfikuj kolejność i zapis godzin wszystkich podań leków (dawkowanie pediatryczne ćwiczymy w podsumowaniach scenariuszy)"
+          ],
+          "substances": [
+            {
+              "inn": "Epinephrinum",
+              "route": "i.v. / i.o.",
+              "role": "Wazopresor w opornym VF/pVT po 3. defibrylacji, powtarzany co 3–5 minut",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Amiodaroni hydrochloridum",
+              "route": "i.v. / i.o.",
+              "role": "Lek antyarytmiczny pierwszego wyboru w opornym VF/pVT po 3. defibrylacji",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Lidocaini hydrochloridum",
+              "route": "i.v. / i.o.",
+              "role": "Alternatywny lek antyarytmiczny, gdy amiodaron jest niedostępny lub przeciwwskazany",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Natrii chloridum 0,9 %",
+              "route": "i.v. / i.o.",
+              "role": "Przepłukanie dostępu donaczyniowego po każdym podaniu leku",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "pls-4h4t",
+          "redFlag": "Wielokrotne, długotrwałe próby kaniulacji drobnych żył obwodowych u dziecka w NZK zamiast szybkiego dostępu doszpikowego opóźniają kluczową farmakoterapię.",
+          "zrmTrap": "Podanie adrenaliny lub amiodaronu już po pierwszej defibrylacji zamiast po trzeciej nieskutecznej defibrylacji w ścieżce VF/pVT."
+        },
+        {
+          "id": "pls-niedefib-rko",
+          "stepOrder": 10,
+          "phase": "Ścieżka asystolia/PEA",
+          "type": "action",
+          "title": "RKO 15:2, dostęp i.v./i.o. i adrenalina",
+          "body": "W rytmach niedefibrylacyjnych (asystolia, PEA, ciężka bradykardia z hipoperfuzją) natychmiast prowadź nieprzerwane RKO 15:2 przez 2 minuty. Jak najwcześniej uzyskaj dostęp i.v. lub doszpikowy (i.o.) i podaj pierwszą porcję adrenaliny, a następnie powtarzaj ją co 3–5 minut w kolejnych cyklach aż do powrotu krążenia; każde podanie przepłucz roztworem chlorku sodu.",
+          "checklist": [
+            "Natychmiast kontynuuj wysokiej jakości RKO 15:2 przez 2 minuty bez zbędnych przerw",
+            "Uzyskaj szybki dostęp i.v. lub bez wahania doszpikowy (i.o.) w razie niepowodzenia kaniulacji żyły",
+            "Podaj adrenalinę natychmiast po uzyskaniu dostępu i powtarzaj cyklicznie co 3–5 minut",
+            "Przepłucz dostęp roztworem chlorku sodu po każdym podaniu leku"
+          ],
+          "substances": [
+            {
+              "inn": "Epinephrinum",
+              "route": "i.v. / i.o.",
+              "role": "Wczesny wazopresor pierwszego wyboru w asystolii i PEA, powtarzany co 3–5 minut",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Natrii chloridum 0,9 %",
+              "route": "i.v. / i.o.",
+              "role": "Przepłukanie kaniuli po podaniu adrenaliny",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "pls-4h4t",
+          "redFlag": "Opóźnienie pierwszej dawki adrenaliny w asystolii lub PEA u dziecka pogarsza szanse na przywrócenie krążenia spontanicznego.",
+          "zrmTrap": "Pomylenie ścieżek i czekanie z adrenaliną w asystolii do trzeciego cyklu resuscytacji."
+        },
+        {
+          "id": "pls-4h4t",
+          "stepOrder": 11,
+          "phase": "Działania równoległe",
+          "type": "action",
+          "title": "Drogi oddechowe, kapnografia i 4H/4T",
+          "body": "Równolegle z pętlą RKO zapewnij skuteczną wentylację tlenem bez hiperwentylacji; po zaawansowanym udrożnieniu dróg oddechowych (odpowiednio dobrana maska krtaniowa SGA lub intubacja przez doświadczonego ratownika) prowadź ciągłą kapnografię falową (ETCO2) i nieprzerwane uciśnięcia z wentylacją dostosowaną do wieku. Systematycznie wykluczaj i lecz odwracalne przyczyny 4H/4T ze szczególnym naciskiem na najczęstsze w pediatrii: hipoksję, hipowolemię (płynoterapia zbilansowanym krystaloidem) oraz hipoglikemię (obowiązkowy pomiar glikemii i szybka korekcja glukozą przy niskiej wartości).",
+          "checklist": [
+            "Zapewnij skuteczną oksygenację bez hiperwentylacji i monitoruj ETCO2 falowe po zaawansowanym zabezpieczeniu dróg oddechowych",
+            "Sprawdź 4H: Hipoksja (drożność i tlen), Hipowolemia (płynoterapia krystaloidem), Hipotermia, Hipo-/hiperkaliemia i zaburzenia metaboliczne — obowiązkowo zmierz glikemię!",
+            "Sprawdź 4T: Odma prężna (Tension pneumothorax), Tamponada serca, Zatrucia (Toksyny), Zakrzepowo-zatorowe (Tromboza)",
+            "W potwierdzonej hipoglikemii wdroż pilne dożylne lub doszpikowe wyrównanie glukozą i powtórz pomiar"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie (wysokie stężenie w trakcie RKO)",
+              "role": "Maksymalna oksygenacja w trakcie prowadzenia uciśnięć klatki piersiowej",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+              "route": "i.v. / i.o.",
+              "role": "Szybkie wyrównanie hipowolemii jako częstej odwracalnej przyczyny NZK u dzieci",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Glucosum 20 %",
+              "route": "i.v. / i.o. (odpowiednio rozcieńczona zgodnie z protokołem pediatrycznym)",
+              "role": "Natychmiastowe leczenie potwierdzonej ciężkiej hipoglikemii",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "pls-petla-2min",
+          "redFlag": "Nierozpoznana hipoglikemia lub nieodbarczona odma prężna u dziecka potrafi utrzymać NZK mimo wzorowo prowadzonych uciśnięć.",
+          "zrmTrap": "Zbyt szybkie i gwałtowne wentylowanie dziecka po zabezpieczeniu dróg oddechowych powoduje spadek powrotu żylnego i pogorszenie perfuzji mózgowej."
+        },
+        {
+          "id": "pls-petla-2min",
+          "stepOrder": 12,
+          "phase": "Pętla co 2 min",
+          "type": "loop",
+          "title": "Ocena rytmu i ROSC co 2 minuty",
+          "body": "Co 2 minuty rotuj osobę uciskającą klatkę piersiową i dokonaj krótkiej oceny zapisu EKG, krzywej kapnografii (nagły, wyraźny wzrost ETCO2), oznak życia oraz tętna centralnego przy rytmie zorganizowanym. W przypadku braku ROSC natychmiast wróć do analizy rytmu i kolejnego 2-minutowego cyklu resuscytacji.",
+          "checklist": [
+            "Zmieniaj ratownika prowadzącego uciśnięcia dokładnie co 2 minuty",
+            "Szukaj jednocześnie zorganizowanego rytmu, wyraźnego wzrostu ETCO2, oznak życia i tętna centralnego",
+            "Przy braku powrotu krążenia kontynuuj natychmiast pętlę odpowiedniej ścieżki (VF/pVT lub asystolia/PEA)"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — uzyskano powrót krążenia (ROSC)",
+              "conditionType": "yes",
+              "targetNodeId": "pls-rosc-opieka",
+              "emphasis": "primary"
+            },
+            {
+              "label": "NIE — brak ROSC, ponowna ocena rytmu i kolejny cykl",
+              "conditionType": "no",
+              "targetNodeId": "pls-ocena-rytmu",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Nadmiernie długa przerwa na sprawdzanie tętna co 2 minuty obniża szanse na utrzymanie powrotu krążenia.",
+          "zrmTrap": "Rezygnacja z kontynuacji 4H/4T w kolejnych pętlach po pierwszych 4 minutach resuscytacji."
+        },
+        {
+          "id": "pls-rosc-opieka",
+          "stepOrder": 13,
+          "phase": "Opieka po ROSC",
+          "type": "action",
+          "title": "Stabilizacja ABCDE po powrocie krążenia",
+          "body": "Po uzyskaniu ROSC przeprowadź pełną stabilizację ABCDE: miareczkuj tlen terapią celowaną (unikaj zarówno hipoksemii, jak i długotrwałej hiperoksji — celuj w prawidłową saturację SpO2 94–98%), utrzymuj normokapnię pod kontrolą ETCO2, zabezpiecz stabilne ciśnienie tętnicze i perfuzję (płynoterapia / wsparcie wazopresyjne przy hipotonii), skontroluj glikemię (bezwzględnie unikaj hipoglikemii) oraz zapobiegaj gorączce i hipertermii.",
+          "checklist": [
+            "Zabezpiecz drożność dróg oddechowych, miareczkuj tlen do SpO2 94–98% i utrzymuj normokapnię z użyciem kapnografii",
+            "Monitoruj ciśnienie tętnicze, nawrót włośniczkowy, tętno i zapis EKG — zapobiegaj wtórnej hipotonii",
+            "Skontroluj glikemię oraz temperaturę ciała (chroń przed hipertermią i głębokim wychłodzeniem)"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie (celowane miareczkowanie po ROSC)",
+              "role": "Utrzymanie SpO2 94–98% bez zbędnej hiperoksji",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+              "route": "i.v. / i.o.",
+              "role": "Podtrzymanie perfuzji narządowej i ciśnienia tętniczego po ROSC",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "pls-transport",
+          "redFlag": "Wtórna hipotonia, hipoksja, hipoglikemia lub hipertermia po ROSC drastycznie pogarszają rokowanie neurologiczne dziecka.",
+          "zrmTrap": "Pozostawienie maksymalnego przepływu tlenu przy SpO2 100% przez cały transport albo brak ponownego pomiaru glikemii po ROSC."
+        },
+        {
+          "id": "pls-transport",
+          "stepOrder": 14,
+          "phase": "Transport pediatryczny",
+          "type": "end",
+          "title": "Pilny transport do ośrodka pediatrycznego",
+          "body": "Zorganizuj pilny, monitorowany transport do docelowego ośrodka pediatrycznego z oddziałem intensywnej terapii dziecięcej (OITD) lub pediatrycznego SOR — przy długim czasie dojazdu wcześnie rozważ wsparcie Lotniczego Pogotowia Ratunkowego (LPR). Przekaż wczesną zapowiedź (pre-alert) z szacowaną masą ciała dziecka, pierwszym rytmem, liczbą defibrylacji, podanymi lekami, czasem ROSC i aktualnym trendem parametrów.",
+          "checklist": [
+            "Wykonaj wczesną zapowiedź do docelowego ośrodka pediatrycznego / OITD przed ruszeniem lub na początku transportu",
+            "Zabezpiecz pewnie dziecko, rurkę lub maskę krtaniową oraz dostęp i.v./i.o. na czas przenoszenia i jazdy",
+            "Przekaż zespołowi szpitalnemu ustrukturyzowany raport wraz z okolicznościami zdarzenia i kontaktem do opiekunów"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Przemieszczenie rurki intubacyjnej lub wyrwanie dostępu doszpikowego podczas przenoszenia dziecka do ambulansu może błyskawicznie wywołać nawrót NZK.",
+          "zrmTrap": "Transport dziecka po ROSC do małego szpitala bez zaplecza pediatrycznego i intensywnej terapii dziecięcej bez uzgodnienia z dyspozytorem."
+        }
+      ],
+      "redFlags": [
+        "Większość NZK u dzieci ma pierwotnie tło hipoksyjne — pominięcie 5 oddechów ratowniczych lub nieprawidłowe udrożnienie dróg oddechowych uniemożliwia skuteczną resuscytację.",
+        "Ciężka bradykardia (< 60/min) z objawami hipoperfuzji u dziecka wymaga natychmiastowych uciśnięć klatki piersiowej, a nie wyczekiwania na asystolię.",
+        "Nierozpoznana hipoglikemia, hipowolemia lub odma prężna należą do najczęstszych odwracalnych przyczyn niepowodzenia RKO w pediatrii.",
+        "Długie, nieskuteczne próby kaniulacji żył obwodowych zamiast szybkiego dostępu doszpikowego (i.o.) krytycznie opóźniają podanie adrenaliny i płynów.",
+        "Wtórna hipotonia, hipoksja, hipoglikemia i gorączka po ROSC dramatycznie pogarszają wynik neurologiczny u dziecka."
+      ],
+      "zrmTraps": [
+        "Nadmierne odgięcie głowy u niemowlęcia zamiast pozycji neutralnej, powodujące uciśnięcie dróg oddechowych.",
+        "Prowadzenie uciśnięć w sekwencji 30:2 przez dwuosobowy zespół ZRM zamiast pediatrycznej sekwencji 15:2.",
+        "Stosowanie zbyt dużych elektrod defibrylacyjnych stykających się ze sobą na małej klatce piersiowej dziecka.",
+        "Hiperwentylacja dziecka w trakcie RKO lub po ROSC, prowadząca do spadku powrotu żylnego i skurczu naczyń mózgowych.",
+        "Pominięcie pomiaru glikemii włośniczkowej w trakcie RKO i po uzyskaniu ROSC."
+      ],
+      "escalationCriteria": [
+        "Natychmiastowe wezwanie wsparcia (ZRM „S”, LPR) w pozaszpitalnym NZK dziecka, szczególnie przy dłuższym dojeździe do ośrodka pediatrycznego.",
+        "Wczesna zapowiedź (pre-alert) do pediatrycznego SOR / OITD z podaniem wieku, szacowanej masy ciała, rytmu wyjściowego i stanu po ROSC.",
+        "Natychmiastowe przejście na dostęp doszpikowy (i.o.), gdy dostęp dożylny nie zostaje uzyskany sprawnie przy pierwszej próbie."
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "06-pediatria-nzk-vf",
+          "title": "NZK u dziecka — migotanie komór (VF)"
+        }
+      ],
+      "relatedDrugs": [
+        {
+          "inn": "Epinephrinum",
+          "note": "Podstawowy wazopresor w obu ścieżkach pediatrycznego NZK (natychmiast po dostępie w asystolii/PEA; po 3. defibrylacji w VF/pVT)."
+        },
+        {
+          "inn": "Amiodaroni hydrochloridum",
+          "note": "Lek antyarytmiczny pierwszego wyboru w opornym VF/pVT po 3. defibrylacji."
+        },
+        {
+          "inn": "Lidocaini hydrochloridum",
+          "note": "Alternatywa dla amiodaronu w opornym VF/pVT u dzieci."
+        },
+        {
+          "inn": "Tlen medyczny",
+          "note": "Kluczowy od pierwszych 5 oddechów ratowniczych; po ROSC miareczkowany celowo do SpO2 94–98%."
+        },
+        {
+          "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+          "note": "Podstawowy krystaloid w podejrzeniu hipowolemii (4H) oraz w stabilizacji krążenia po ROSC."
+        },
+        {
+          "inn": "Glucosum 20 %",
+          "note": "Korekcja potwierdzonej ciężkiej hipoglikemii (z uwzględnieniem zasad rozcieńczania i dawkowania pediatrycznego w scenariuszach)."
+        },
+        {
+          "inn": "Natrii chloridum 0,9 %",
+          "note": "Przepłukiwanie linii dożylnej lub doszpikowej po podaniu leków resuscytacyjnych."
+        }
+      ],
+      "relatedLearningPaths": [
+        {
+          "pathId": "als",
+          "title": "ALS · zaawansowane"
+        },
+        {
+          "pathId": "erc2025",
+          "title": "Zmiany ERC 2025"
+        },
+        {
+          "pathId": "pulapki",
+          "title": "Pułapki kompetencji"
+        }
+      ]
+    },
+    {
+      "id": "alg-abcde",
+      "title": "Schemat oceny pacjenta ABCDE",
+      "shortTitle": "Ocena pacjenta ABCDE",
+      "categoryId": "ocena-pacjenta",
+      "categoryLabel": "Ocena pacjenta",
+      "subtitle": "Systematyczne badanie A–E z pętlą „wykryto zagrożenie → interwencja → ponowna ocena”, AVPU/GCS, glikemią oraz wywiadem SAMPLE",
+      "summary": "Autorski schemat uniwersalnej, priorytetowej oceny pacjenta w stanie nagłym według podejścia ABCDE dla polskich ZRM. Uczy konsekwentnej zasady „lecz najpierw to, co zabija najszybciej”: na każdym poziomie A–E wykryte zagrożenie życia uruchamia natychmiastową interwencję oraz obowiązkową ponowną ocenę od początku schematu, zanim przejdziesz do kolejnego kroku. Obejmuje ocenę neurologiczną AVPU/GCS, glikemię, badanie E z ochroną termiczną, wywiad SAMPLE oraz przekazanie w strukturze ATMIST/SBAR.",
+      "estimatedReadMin": 6,
+      "status": "Treść do weryfikacji",
+      "sources": [
+        "Wytyczne Europejskiej Rady Resuscytacji (ERC) 2025 — Podejście ABCDE w ocenie pacjenta w stanie nagłym",
+        "Rozporządzenie Ministra Zdrowia z dnia 29 kwietnia 2025 r. (Dz.U. 2025 poz. 576) — wykaz medycznych czynności ratunkowych i leków dla ratownika medycznego"
+      ],
+      "attribution": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+      "startNodeId": "abcde-start",
+      "nodes": [
+        {
+          "id": "abcde-start",
+          "stepOrder": 1,
+          "phase": "Wstęp",
+          "type": "start",
+          "title": "Bezpieczeństwo i pierwsze wrażenie kliniczne",
+          "body": "Oceń bezpieczeństwo miejsca zdarzenia i załóż środki ochrony osobistej. Już podczas podchodzenia do pacjenta zbuduj pierwsze wrażenie kliniczne (wygląd ogólny, wysiłek oddechowy, kolor skóry). Natychmiast wyklucz dwa stany wymagające przejścia na dedykowany protokół: zatrzymanie krążenia (natychmiastowe przejście na ALS/BLS) oraz masywny, zagrażający życiu krwotok zewnętrzny (priorytet tamowania według schematu <C>ABCDE).",
+          "checklist": [
+            "Zabezpiecz miejsce zdarzenia i oceń ogólny stan pacjenta w pierwszych sekundach kontaktu",
+            "Wyklucz nagłe zatrzymanie krążenia — brak reakcji i brak prawidłowego oddechu natychmiast uruchamia ALS/BLS",
+            "Wyklucz masywny krwotok zewnętrzny wymagający natychmiastowego uciśnięcia lub opaski uciskowej (<C>)",
+            "Przygotuj monitor, tlen oraz sprzęt do udrażniania dróg oddechowych w zasięgu ręki"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "abcde-a-ocena",
+          "redFlag": "Zbyt powolne „zbieranie wywiadu na progu” u pacjenta bez oddechu lub z masywnym krwotokiem zewnętrznym kosztuje życie.",
+          "zrmTrap": "Skupienie się wyłącznie na głównym zgłoszeniu z karty wyjazdu zamiast na szybkim pierwszym wrażeniu klinicznym przy pacjencie."
+        },
+        {
+          "id": "abcde-a-ocena",
+          "stepOrder": 2,
+          "phase": "Poziom A — Drogi oddechowe",
+          "type": "decision",
+          "title": "A: Czy drogi oddechowe drożne?",
+          "body": "Oceń drożność dróg oddechowych: czy pacjent mówi pełnymi, płynnymi zdaniami bez wysiłku? Poszukuj objawów częściowej lub całkowitej niedrożności: świstu wdechowego (stridoru), bulgotania, chrapania, ciała obcego, krwi, wymiocin, obrzęku języka lub gardła oraz paradoksalnych ruchów klatki piersiowej i brzucha.",
+          "checklist": [
+            "Poproś pacjenta o wypowiedzenie krótkiego zdania — swobodna mowa potwierdza aktualną drożność A",
+            "Nasłuchuj nieprawidłowych odgłosów: stridor, chrapanie, bulgotanie lub cisza oddechowa",
+            "Skontroluj jamę ustną pod kątem ciała obcego, wydzieliny, krwi i obrzęku tkanek miękkich",
+            "Przy podejrzeniu urazu pamiętaj o równoczesnej ręcznej stabilizacji odcinka szyjnego kręgosłupa"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — drogi oddechowe drożne i bezpieczne",
+              "conditionType": "yes",
+              "targetNodeId": "abcde-b-ocena",
+              "emphasis": "primary"
+            },
+            {
+              "label": "NIE — wykryto zagrożenie drożności w A",
+              "conditionType": "no",
+              "targetNodeId": "abcde-a-interwencja",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Stridor wdechowy, narastający obrzęk języka/krtani lub całkowita cisza nad drogami oddechowymi zwiastują natychmiastową utratę drożności.",
+          "zrmTrap": "Przechodzenie do osłuchiwania płuc (B) lub mierzenia ciśnienia (C), gdy pacjent ma wyraźne bulgotanie albo zapadnięty język w A."
+        },
+        {
+          "id": "abcde-a-interwencja",
+          "stepOrder": 3,
+          "phase": "Interwencja A",
+          "type": "action",
+          "title": "Interwencja A i ponowna ocena A",
+          "body": "Natychmiast przywróć i zabezpiecz drożność dróg oddechowych, zanim przejdziesz do B: wykonaj rękoczyny bezprzyrządowe (odchylenie głowy i uniesienie żuchwy lub wysunięcie żuchwy w urazie), odessij krew i wydzielinę ssakiem, usuń widoczne ciało obce, zastosuj rurkę nosowo-gardłową lub ustno-gardłową, a u pacjenta nieprzytomnego bez odruchów obronnych rozważ nadgłośniowy przyrząd do udrażniania dróg oddechowych (SGA). Po każdej interwencji ponownie oceń poziom A.",
+          "checklist": [
+            "Wykonaj rękoczyn udrożnienia i w razie obecności treści płynnej niezwłocznie odessij jamę ustną",
+            "Dobierz właściwy przyrząd: rurka nosowo-gardłowa (przy zachowanych odruchach), ustno-gardłowa lub SGA (u nieprzytomnego bez odruchów)",
+            "W niedrożności spowodowanej anafilaksją natychmiast włącz postępowanie przeciwanafilaktyczne (adrenalina i.m.)",
+            "Zweryfikuj skuteczność interwencji poprzez ponowną ocenę drożności A przed przejściem do B"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "abcde-a-ocena",
+          "redFlag": "Założenie rurki ustno-gardłowej pacjentowi z zachowanym odruchem wymiotnym może wywołać wymioty i masywną aspirację.",
+          "zrmTrap": "Zaniechanie ponownej oceny A po odssaniu lub zmianie ułożenia głowy — drożność może zaniknąć ponownie po kilku sekundach."
+        },
+        {
+          "id": "abcde-b-ocena",
+          "stepOrder": 4,
+          "phase": "Poziom B — Oddychanie",
+          "type": "decision",
+          "title": "B: Czy oddychanie jest wydolne?",
+          "body": "Oceń wydolność oddechową: policz częstość oddechów, oceń wysiłek oddechowy (praca dodatkowych mięśni, zaciąganie międzyżebrzy, pozycja wymuszona), symetrię unoszenia klatki piersiowej, pozycję tchawicy i wypełnienie żył szyjnych. Osłuchaj obie strony klatki piersiowej, zmierz pulsoksymetrię (SpO2), a przy zaburzeniach wentylacji lub po zabezpieczeniu dróg oddechowych włącz kapnografię (ETCO2).",
+          "checklist": [
+            "Policz dokładną częstość oddechów i oceń głębokość, wysiłek oraz symetrię ruchów klatki piersiowej",
+            "Osłuchaj symetrycznie pola płucne (szmer pęcherzykowy, świsty, furczenia, trzeszczenia, cisza jednostronna)",
+            "Zmierz SpO2 (pamiętając o ograniczeniach w wychłodzeniu, wstrząsie i zatruciu CO) oraz oceń ETCO2, jeśli dostępne",
+            "Wyklucz pilne stany zagrażające życiu: odmę prężną, ciężki skurcz oskrzeli, obrzęk płuc i niewydolność oddechową"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — oddychanie wydolne, brak ostrego zagrożenia w B",
+              "conditionType": "yes",
+              "targetNodeId": "abcde-c-ocena",
+              "emphasis": "primary"
+            },
+            {
+              "label": "NIE — wykryto zagrożenie oddechowe w B",
+              "conditionType": "no",
+              "targetNodeId": "abcde-b-interwencja",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Jednostronny brak szmeru pęcherzykowego z narastającą dusznością i hipoksemią lub spadek częstości oddechów (wyczerpanie oddechowe) wymagają natychmiastowego działania.",
+          "zrmTrap": "Zaufanie wyłącznie liczbie na pulsoksymetrze bez policzenia częstości oddechów i osłuchania klatki piersiowej."
+        },
+        {
+          "id": "abcde-b-interwencja",
+          "stepOrder": 5,
+          "phase": "Interwencja B",
+          "type": "action",
+          "title": "Interwencja B i ponowna ocena od A",
+          "body": "Wdróż leczenie celowane na przyczynę zaburzeń w B: ułóż pacjenta w pozycji ułatwiającej oddychanie (np. siedzącej przy zachowanej przytomności), włącz tlenoterapię celowaną do odpowiedniego zakresu SpO2 (94–98% w większości stanów; 88–92% w zaostrzeniu POChP z ryzykiem hiperkapnii), zastosuj nebulizację lekiem rozszerzającym oskrzela przy obturacji, wykonaj pilne odbarczenie odmy prężnej przy jej klinicznym rozpoznaniu lub wspomagaj wentylację workiem samorozprężalnym przy bezdechu/hipowentylacji. Po interwencji wróć do ponownej oceny od A.",
+          "checklist": [
+            "Włącz tlenoterapię celowaną i dobierz właściwą maskę lub wąsy tlenowe do aktualnego SpO2",
+            "W skurczu oskrzeli podaj nebulizację lekiem rozszerzającym oskrzela; w odmie prężnej wykonaj pilną dekompresję klatki piersiowej",
+            "Przy skrajnej hipowentylacji lub wyczerpaniu oddechowym natychmiast włącz wentylację wspomaganą workiem samorozprężalnym",
+            "Po wykonaniu interwencji w B wróć do ponownej oceny od A, aby sprawdzić efekt leczenia"
+          ],
+          "substances": [
+            {
+              "inn": "Tlen medyczny",
+              "route": "wziewnie (miareczkowany do docelowego SpO2)",
+              "role": "Korekcja hipoksemii zgodnie ze wskazaniami klinicznymi",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Salbutamolum",
+              "route": "wziewnie (nebulizacja)",
+              "role": "Szybkie rozszerzenie oskrzeli w ostrym skurczu oskrzeli i duszności obturacyjnej",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "abcde-a-ocena",
+          "redFlag": "Opóźnianie odbarczenia odmy prężnej lub wspomagania wentylacji prowadzi w kilka minut do zatrzymania krążenia w mechanizmie PEA.",
+          "zrmTrap": "Podawanie maksymalnego przepływu tlenu „na wszelki wypadek” pacjentowi z zaostrzeniem POChP i prawidłową dla niego saturacją 90%."
+        },
+        {
+          "id": "abcde-c-ocena",
+          "stepOrder": 6,
+          "phase": "Poziom C — Krążenie",
+          "type": "decision",
+          "title": "C: Czy krążenie jest stabilne?",
+          "body": "Oceń układ krążenia: zbadaj tętno obwodowe i centralne (częstość, miarowość, wypełnienie), oceń czas nawrotu włośniczkowego (CRT), kolor, wilgotność i ucieplenie skóry, zmierz ciśnienie tętnicze (RR), podłącz monitorowanie EKG oraz wyklucz ukryte źródła krwawienia (klatka piersiowa, jama brzuszna, miednica, uda). Przy bólu w klatce piersiowej, duszności lub omdleniu wykonaj pełne 12-odprowadzeniowe EKG.",
+          "checklist": [
+            "Oceń tętno (częstość, rytm, napięcie), CRT oraz kolor, potliwość i temperaturę skóry",
+            "Zmierz ciśnienie tętnicze (RR) i podłącz ciągłe monitorowanie EKG",
+            "Wyklucz jawne i ukryte źródła krwawienia oraz objawy wstrząsu (tachykardia, bladość, zimny pot, przedłużony CRT)",
+            "Wykonaj 12-odprowadzeniowe EKG w każdym podejrzeniu OZW lub istotnej arytmii"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — krążenie wydolne i stabilne",
+              "conditionType": "yes",
+              "targetNodeId": "abcde-d-ocena",
+              "emphasis": "primary"
+            },
+            {
+              "label": "NIE — cechy wstrząsu, krwotoku, arytmii lub OZW",
+              "conditionType": "no",
+              "targetNodeId": "abcde-c-interwencja",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Prawidłowe ciśnienie tętnicze nie wyklucza wczesnego wstrząsu — tachykardia, blada spocona skóra i przedłużony CRT wyprzedzają spadek RR.",
+          "zrmTrap": "Zaniechanie wykonania 12-odprowadzeniowego EKG u pacjenta w podeszłym wieku z nietypowym osłabieniem, potliwością lub bólem w nadbrzuszu."
+        },
+        {
+          "id": "abcde-c-interwencja",
+          "stepOrder": 7,
+          "phase": "Interwencja C",
+          "type": "action",
+          "title": "Interwencja C i ponowna ocena od A",
+          "body": "Natychmiast opanuj zagrożenie w C: zatamuj aktywne krwawienie (ucisk bezpośredni, opatrunek hemostatyczny, opaska uciskowa), uzyskaj pewny dostęp dożylny (lub doszpikowy w stanie krytycznym), wdroż rozważną płynoterapię zbilansowanym krystaloidem w hipowolemii i wstrząsie dystrybucyjnym (z zachowaniem ostrożności w kardiogennym obrzęku płuc), a przy zmianach niedokrwiennych w 12-odprowadzeniowym EKG wykonaj teletransmisję do pracowni hemodynamiki. Po interwencji powtórz ocenę od A.",
+          "checklist": [
+            "Zatamuj aktywne krwotoki i załóż pewny dostęp i.v. (lub i.o. przy niestabilnym wstrząsie i trudnych żyłach)",
+            "Rozpocznij celowaną płynoterapię zbilansowanym krystaloidem, oceniając odpowiedź tętna, RR i płuc",
+            "W podejrzeniu OZW wyślij teletransmisję 12-odprowadzeniowego EKG i przejdź do odpowiedniego algorytmu kardiologicznego",
+            "Wróć do ponownej oceny od A, aby potwierdzić poprawę perfuzji i brak pogorszenia w A/B"
+          ],
+          "substances": [
+            {
+              "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+              "route": "i.v. / i.o.",
+              "role": "Podstawowa płynoterapia izotoniczna we wstrząsie hipowolemicznym i dystrybucyjnym",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "abcde-a-ocena",
+          "redFlag": "Agresywne przetaczanie płynów bez oceny przyczyny wstrząsu może załamać pacjenta we wstrząsie kardiogennym lub z obrzękiem płuc.",
+          "zrmTrap": "Wielokrotne, bezskuteczne kłucie żył na miejscu zdarzenia u pacjenta we wstrząsie zamiast szybkiego dostępu doszpikowego lub szybkiego transportu."
+        },
+        {
+          "id": "abcde-d-ocena",
+          "stepOrder": 8,
+          "phase": "Poziom D — Stan neurologiczny",
+          "type": "decision",
+          "title": "D: Czy stan neurologiczny prawidłowy?",
+          "body": "Oceń stan neurologiczny w sposób powtarzalny i ilościowy: zastosuj szybką skalę AVPU oraz punktową skalę GCS (otwieranie oczu, reakcja słowna, reakcja ruchowa), zbadaj źrenice (szerokość, symetria, reakcja na światło), obowiązkowo zmierz glikemię włośniczkową u każdego pacjenta z zaburzeniami świadomości lub deficytem neurologicznym, przeprowadź szybki skrining udarowy (FAST: twarz, kończyny górne, mowa, czas wystąpienia objawów) oraz sprawdź obecność drgawek i objawów oponowych.",
+          "checklist": [
+            "Oceń stan świadomości w skali AVPU oraz pełnej skali GCS (zapisz poszczególne składowe E-V-M)",
+            "Zbadaj obie źrenice: szerokość, symetrię (wyklucz anizokorię) i reakcję na światło",
+            "Obowiązkowo oznacz glikemię włośniczkową (wyklucz natychmiast odwracalną hipoglikemię!)",
+            "Wykonaj skrining udarowy FAST i ustal dokładną godzinę ostatniego momentu, kiedy pacjent był widziany zdrowy"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — stan neurologiczny prawidłowy, glikemia w normie",
+              "conditionType": "yes",
+              "targetNodeId": "abcde-e-ocena",
+              "emphasis": "primary"
+            },
+            {
+              "label": "NIE — hipoglikemia, drgawki, spadek GCS lub deficyt FAST",
+              "conditionType": "no",
+              "targetNodeId": "abcde-d-interwencja",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Hipoglikemia potrafi idealnie imitować udar mózgu, zatrucie lub śpiączkę — brak pomiaru glukometrem w D jest krytycznym błędem.",
+          "zrmTrap": "Zapisywanie wyłącznie ogólnego „splątany” zamiast konkretnego wyniku GCS, źrenic i wartości glikemii."
+        },
+        {
+          "id": "abcde-d-interwencja",
+          "stepOrder": 9,
+          "phase": "Interwencja D",
+          "type": "action",
+          "title": "Interwencja D i ponowna ocena od A",
+          "body": "Natychmiast skoryguj odwracalne zagrożenia neurologiczne: w potwierdzonej hipoglikemii u pacjenta z zaburzeniami świadomości podaj dożylnie roztwór glukozy i powtórz pomiar po interwencji; w utrzymującym się napadzie drgawkowym zastosuj lek przeciwdrgawkowy z grupy benzodiazepin (midazolam lub diazepam) i chroń drogi oddechowe; przy spadku GCS (szczególnie 8 punktów lub mniej) zabezpiecz drożność A; przy dodatnim skriningu udarowym FAST ustal czas zachorowania i pilnie zapowiedz transport do oddziału udarowego. Następnie ponownie oceń pacjenta od A.",
+          "checklist": [
+            "W potwierdzonej hipoglikemii podaj dożylnie glukozę (lub glukagon i.m. przy braku dostępu) i skontroluj glikemię po podaniu",
+            "W przedłużających się drgawkach podaj benzodiazepinę (midazolam lub diazepam) i kontroluj oddech w B",
+            "W podejrzeniu ostrego udaru mózgu nie obniżaj pochopnie ciśnienia tętniczego i uruchom pilną ścieżkę udarową",
+            "Po interwencji wróć do ponownej oceny od A, aby upewnić się, że drogi oddechowe i oddech są bezpieczne"
+          ],
+          "substances": [
+            {
+              "inn": "Glucosum 20 %",
+              "route": "i.v.",
+              "role": "Szybkie leczenie potwierdzonej hipoglikemii u pacjenta niezdolnego do przyjęcia doustnego",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Midazolamum",
+              "route": "i.v. / i.m. / donosowo",
+              "role": "Przerywanie przedłużającego się napadu drgawkowego lub stanu padaczkowego",
+              "requiresConsultation": false
+            },
+            {
+              "inn": "Diazepamum",
+              "route": "i.v. / doodbytniczo",
+              "role": "Alternatywna benzodiazepina w przerywaniu aktywnego napadu drgawkowego",
+              "requiresConsultation": false
+            }
+          ],
+          "branches": [],
+          "nextNodeId": "abcde-a-ocena",
+          "redFlag": "Pochopne podanie leków na drgawki bez pomiaru glikemii nie przerwie drgawek hipoglikemicznych i naraża mózg na trwałe uszkodzenie.",
+          "zrmTrap": "Zaniechanie kontroli oddechu (B) po podaniu benzodiazepin — leki te mogą wywołać depresję oddechową wymagającą wsparcia wentylacji."
+        },
+        {
+          "id": "abcde-e-ocena",
+          "stepOrder": 10,
+          "phase": "Poziom E — Ekspozycja i wywiad",
+          "type": "decision",
+          "title": "E: Ekspozycja, temperatura i SAMPLE",
+          "body": "Przeprowadź dokładne badanie od głowy do stóp (szukaj ukrytych urazów, krwawień, oparzeń, wysypki pokrzywkowej lub wybroczynowej, obrzęków, śladów wkłuć, opasek medycznych) z poszanowaniem godności pacjenta i minimalizacją utraty ciepła. Zmierz temperaturę ciała i zbierz pełny, ustrukturyzowany wywiad SAMPLE (Symptomy, Alergie, Medykamenty, Przeszłość chorobowa, Lunch/ostatni posiłek, Ewentualne okoliczności zdarzenia).",
+          "checklist": [
+            "Obejrzyj pacjenta od głowy do stóp pod kątem ukrytych obrażeń, wysypki, krwawień i zmian skórnych",
+            "Zmierz temperaturę ciała i oceń ryzyko hipotermii lub hipertermii",
+            "Zbierz wywiad SAMPLE: Symptomy, Alergie, Medykamenty, Przeszłość chorobowa, Lunch (ostatni posiłek), Ewentualne okoliczności",
+            "Chroń prywatność pacjenta i okryj go natychmiast po zakończeniu oglądania każdej okolicy ciała"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — brak nowych zagrożeń w E, przejście do reoceny",
+              "conditionType": "yes",
+              "targetNodeId": "abcde-reocena",
+              "emphasis": "primary"
+            },
+            {
+              "label": "NIE — wykryto hipotermię, ukryty uraz lub nowe zagrożenie",
+              "conditionType": "no",
+              "targetNodeId": "abcde-e-interwencja",
+              "emphasis": "danger"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Pominięcie badania pleców, brzucha lub kończyn oraz brak pomiaru temperatury powoduje przeoczenie krwotoku, sepsy lub ciężkiej hipotermii.",
+          "zrmTrap": "Rozebranie pacjenta na chłodzie lub w nieogrzanym przedziale ambulansu bez równoczesnej aktywnej ochrony termicznej."
+        },
+        {
+          "id": "abcde-e-interwencja",
+          "stepOrder": 11,
+          "phase": "Interwencja E",
+          "type": "action",
+          "title": "Ochrona termiczna i zaopatrzenie E",
+          "body": "Zabezpiecz aktywnie pacjenta przed utratą ciepła (zdejmij mokrą odzież, okryj folią termiczną NRC i kocem, podnieś temperaturę w przedziale medycznym ambulansu), zaopatrz wykryte rany, oparzenia lub złamania i zaktualizuj plan postępowania z uwzględnieniem nowych informacji z wywiadu SAMPLE (np. alergii lekowych lub przewlekłego leczenia przeciwkrzepliwego).",
+          "checklist": [
+            "Wdróż aktywną ochronę przed hipotermią: usuń mokre ubranie, okryj folią NRC i kocem, ogrzej przedział medyczny",
+            "Zaopatrz wykryte obrażenia miejscowe i udokumentuj wybroczyny, wysypki lub urazy",
+            "Uwzględnij informacje z SAMPLE (alergie, leki przeciwkrzepliwe, cukrzyca, choroby serca) w dalszych decyzjach"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "abcde-reocena",
+          "redFlag": "Nieleczona hipotermia nasila zaburzenia krzepnięcia, arytmie i kwasicę, gwałtownie pogarszając rokowanie w urazach i wstrząsie.",
+          "zrmTrap": "Traktowanie punktu E wyłącznie jako „szybkiego rzutu oka” na ubranie pacjenta bez realnego pomiaru temperatury i okrycia."
+        },
+        {
+          "id": "abcde-reocena",
+          "stepOrder": 12,
+          "phase": "Ciągła reocena",
+          "type": "loop",
+          "title": "Reocena ABCDE i decyzja o eskalacji",
+          "body": "Badanie ABCDE nie jest jednorazową listą, lecz ciągłym cyklem: powtarzaj ocenę A–E po każdej interwencji, przed przeniesieniem pacjenta na nosze oraz regularnie w czasie transportu. Na podstawie trendu parametrów rozstrzygnij, czy pacjent wymaga pilnej eskalacji (wezwania ZRM „S”, Lotniczego Pogotowia Ratunkowego lub bezpośredniego transportu z pre-alertem do ośrodka specjalistycznego).",
+          "checklist": [
+            "Porównaj aktualne parametry (RR, HR, SpO2, częstość oddechów, GCS) z pomiarem wyjściowym — oceniaj trend, nie pojedynczą liczbę",
+            "Po każdym pogorszeniu dowolnego parametru wróć natychmiast na odpowiedni poziom A–E",
+            "Podejmij jednoznaczną decyzję: pilna eskalacja i ośrodek specjalistyczny czy monitorowany transport do odpowiedniego SOR"
+          ],
+          "substances": [],
+          "branches": [
+            {
+              "label": "TAK — stan krytyczny lub wskazanie do ośrodka specjalistycznego",
+              "conditionType": "yes",
+              "targetNodeId": "abcde-eskalacja",
+              "emphasis": "danger"
+            },
+            {
+              "label": "NIE — stan stabilny, standardowy transport do SOR",
+              "conditionType": "no",
+              "targetNodeId": "abcde-przekazanie",
+              "emphasis": "primary"
+            }
+          ],
+          "nextNodeId": null,
+          "redFlag": "Złudna stabilizacja w pierwszych minutach potrafi ukryć narastający wstrząs, obrzęk dróg oddechowych lub krwiak śródczaszkowy.",
+          "zrmTrap": "Wykonanie kompletu pomiarów tylko raz w mieszkaniu pacjenta i brak powtórnej oceny w ambulansie przed przyjazdem do szpitala."
+        },
+        {
+          "id": "abcde-eskalacja",
+          "stepOrder": 13,
+          "phase": "Eskalacja",
+          "type": "escalation",
+          "title": "Eskalacja: ZRM S, LPR i pre-alert",
+          "body": "W razie narastającej niestabilności lub wskazań czasowo-zależnych (STEMI, ostry udar mózgu, ciężki uraz spełniający kryteria Centrum Urazowego, ciężki wstrząs, trudne drogi oddechowe) niezwłocznie wezwij wsparcie (ZRM „S” lub LPR), uzgodnij bezpośredni transport do ośrodka docelowego i wykonaj wczesną zapowiedź telefoniczną (pre-alert), aby zespół szpitalny był gotowy przed przyjazdem ambulansu.",
+          "checklist": [
+            "Rozważ wczesne zadysponowanie ZRM „S” lub LPR, gdy stan pacjenta wykracza poza możliwości bezpiecznego transportu kołowego",
+            "Skieruj pacjenta bezpośrednio do właściwego ośrodka docelowego (pracownia hemodynamiki, oddział udarowy, Centrum Urazowe, OIT)",
+            "Przekaż zwięzły pre-alert z przewidywanym czasem przyjazdu (ETA) i potrzebnym zapleczem"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": "abcde-przekazanie",
+          "redFlag": "Transport pacjenta ze stanem czasowo-zależnym do najbliższego małego szpitala bez możliwości leczenia definitywnego marnuje kluczowe okno terapeutyczne.",
+          "zrmTrap": "Brak wczesnej zapowiedzi telefonicznej do SOR lub pracowni specjalistycznej, przez co pacjent czeka na korytarzu po przyjeździe."
+        },
+        {
+          "id": "abcde-przekazanie",
+          "stepOrder": 14,
+          "phase": "Transport i przekazanie",
+          "type": "end",
+          "title": "Monitorowany transport i raport ATMIST/SBAR",
+          "body": "Prowadź ciągłe monitorowanie i powtarzaną reocenę ABCDE aż do przekazania pacjenta zespołowi szpitalnemu. Złóż krótki, ustrukturyzowany raport w formacie ATMIST (Wiek/Płeć, Czas, Mechanizm/Problem, Obrażenia/Objawy, Parametry w trendzie, Leczenie) lub SBAR (Sytuacja, Tło/SAMPLE, Ocena ABCDE, Zalecenia), podając dokładne godziny wszystkich podanych leków i wykonanych interwencji.",
+          "checklist": [
+            "Utrzymuj ciągłe monitorowanie EKG, SpO2, RR, częstości oddechów, GCS i ochrony termicznej przez całą drogę",
+            "Przekaż uporządkowany raport ATMIST lub SBAR wraz z wywiadem SAMPLE i trendem parametrów życiowych",
+            "Przekaż komplet dokumentacji medycznej, zapis 12-odprowadzeniowego EKG oraz dokładne godziny interwencji"
+          ],
+          "substances": [],
+          "branches": [],
+          "nextNodeId": null,
+          "redFlag": "Chaotyczne, niekompletne przekazanie pacjenta bez godzin podania leków i trendu parametrów prowadzi do błędów diagnostycznych w SOR.",
+          "zrmTrap": "Pomijanie w raporcie kluczowych ustaleń z wywiadu SAMPLE (np. alergii, leków przeciwkrzepliwych lub godziny początku objawów udaru)."
+        }
+      ],
+      "redFlags": [
+        "Zawsze lecz wykryte zagrożenie życia na danym poziomie (A–E) natychmiast i wróć do ponownej oceny od A, zanim pójdziesz dalej.",
+        "Prawidłowe ciśnienie tętnicze nie wyklucza wczesnego wstrząsu — oceniaj tętno, skórę i CRT w trendzie.",
+        "Brak pomiaru glikemii włośniczkowej w D u pacjenta z zaburzeniami świadomości grozi przeoczeniem łatwo odwracalnej hipoglikemii.",
+        "Brak ponownej oceny ABCDE po podaniu leków (zwłaszcza benzodiazepin lub opioidów) grozi przeoczeniem depresji oddechowej.",
+        "Pominięcie ochrony termicznej w E przyspiesza rozwój hipotermii i pogarsza rokowanie w urazach oraz wstrząsie."
+      ],
+      "zrmTraps": [
+        "Przeskakiwanie do wywiadu lub badania C/D, gdy w drogach oddechowych (A) lub oddychaniu (B) trwa nieopanowane zagrożenie.",
+        "Zaufanie samemu odczytowi SpO2 bez policzenia częstości oddechów i osłuchania klatki piersiowej.",
+        "Niedokładny opis stanu świadomości („kontakt utrudniony”) zamiast powtarzalnego wyniku AVPU/GCS, oceny źrenic i glikemii.",
+        "Wykonanie badania ABCDE tylko raz na miejscu zdarzenia bez powtarzania go po interwencjach i w trakcie transportu.",
+        "Nieuporządkowane przekazanie pacjenta w SOR zamiast zwięzłego raportu ATMIST lub SBAR z wywiadem SAMPLE."
+      ],
+      "escalationCriteria": [
+        "Niekontrolowane zagrożenie w A lub B (narastający stridor, trudne drogi oddechowe, oporna hipoksemia) — pilna eskalacja do ZRM „S” / LPR i pre-alert do sali resuscytacyjnej.",
+        "Stany czasowo-zależne wykryte w C lub D (STEMI, ostry udar mózgu w oknie terapeutycznym, ciężki uraz spełniający kryteria Centrum Urazowego) — bezpośredni transport do ośrodka docelowego z wczesną zapowiedzią.",
+        "Nagłe załamanie w dowolnym punkcie A–E podczas transportu — natychmiastowy powrót na początek pętli ABCDE i aktualizacja zapowiedzi do szpitala."
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "02-anafilaksja",
+          "title": "Anafilaksja — stridor i skurcz oskrzeli"
+        },
+        {
+          "scenarioId": "09-zaostrzenie-pochp",
+          "title": "Zaostrzenie POChP — celowana tlenoterapia i nebulizacja"
+        },
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Wstrząs krwotoczny w urazie — kontrola krwotoku i płynoterapia"
+        }
+      ],
+      "relatedDrugs": [
+        {
+          "inn": "Tlen medyczny",
+          "note": "Celowana tlenoterapia w zaburzeniach poziomu B (94–98% w większości stanów; 88–92% w zaostrzeniu POChP)."
+        },
+        {
+          "inn": "Salbutamolum",
+          "note": "Nebulizacja w ostrym skurczu oskrzeli wykrytym na poziomie B."
+        },
+        {
+          "inn": "Solutio Ringeri/zbilansowany roztwór elektrolitowy",
+          "note": "Podstawowa płynoterapia izotoniczna przy hipowolemii i wstrząsie wykrytym na poziomie C."
+        },
+        {
+          "inn": "Glucosum 20 %",
+          "note": "Dożylna korekcja potwierdzonej hipoglikemii z zaburzeniami świadomości wykrytej na poziomie D."
+        },
+        {
+          "inn": "Midazolamum",
+          "note": "Lek pierwszego rzutu w przerywaniu przedłużającego się napadu drgawkowego na poziomie D."
+        },
+        {
+          "inn": "Diazepamum",
+          "note": "Alternatywna benzodiazepina w leczeniu aktywnych drgawek na poziomie D."
+        }
+      ],
+      "relatedLearningPaths": [
+        {
+          "pathId": "bls",
+          "title": "BLS · podstawowe"
+        },
+        {
+          "pathId": "als",
+          "title": "ALS · zaawansowane"
         },
         {
           "pathId": "torba",
