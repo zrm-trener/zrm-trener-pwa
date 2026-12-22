@@ -98,16 +98,25 @@ export function dispatchOf(sc) {
  * w JSON przez Doktora House'a silnik bierze je stąd. Karta 10: „W wariancie A pogorszenie zatrzymuje się na etapie 1”
  * (deteriorationLadder.rule, P10-26) → maxStageByVariant { A: 1 }; „Etap 3 – NZK (tylko gałąź ANA) → nzk-1” (etap bez pola node) → arrestStage { id: 3, node: "nzk-1" }.
  */
-export const CARD_RULES = { "kolka-01": { maxStageByVariant: { A: 1 }, arrestStage: { id: 3, node: "nzk-1" } } };
-/** Najwyższy etap drabiny dla wariantu: deteriorationLadder.maxStageByVariant → stages[].onlyVariant → CARD_RULES → bez limitu. */
-export function maxStageFor(scenario, variant) {
+export const CARD_RULES = {
+  "kolka-01": { maxStageByVariant: { A: 1 }, arrestStage: { id: 3, node: "nzk-1" } },
+  "psychiatria-przymus-01": { maxStageByBranch: { default: 1, "uduszenie-pozycyjne": 3 }, arrestStage: { id: 3, node: "nzk-1" } },
+};
+export const isAlsNode = (node) => Boolean(node && (node.branch === "nzk" || node.branch === "als" || node.alsPart === true));
+/** Najwyższy etap drabiny dla wariantu/gałęzi: deteriorationLadder.maxStageByVariant → stages[].onlyVariant → CARD_RULES → bez limitu. */
+export function maxStageFor(scenario, variant, node = null) {
   const L = scenario?.deteriorationLadder;
   if (!L) return null;
   const m = L.maxStageByVariant?.[variant];
   if (Number.isFinite(m)) return m;
   const st = L.stages || [];
   if (st.some((s) => s.onlyVariant)) { let top = 0; for (const s of st) if (!s.onlyVariant || s.onlyVariant === variant) top = Math.max(top, Number(s.id) || 0); else break; return top; }
-  const r = CARD_RULES[scenario.id]?.maxStageByVariant?.[variant];
+  const cr = CARD_RULES[scenario.id];
+  if (cr?.maxStageByBranch) {
+    const br = node?.branch && Object.prototype.hasOwnProperty.call(cr.maxStageByBranch, node.branch) ? cr.maxStageByBranch[node.branch] : cr.maxStageByBranch.default;
+    if (Number.isFinite(br)) return br;
+  }
+  const r = cr?.maxStageByVariant?.[variant];
   return Number.isFinite(r) ? r : null;
 }
 
@@ -163,8 +172,8 @@ export function validateScenario(scenario) {
   if (pam?.mode != null && !["closestToFavorable", "bestFavorableTrend"].includes(pam.mode)) {
     throw new ScenarioError(`engineRules.paramsAfterMerge.mode „${pam.mode}” — dozwolone: closestToFavorable, bestFavorableTrend.`);
   }
-  if (pam?.tieBreak != null && !["laterDrug", "earlierDrug"].includes(pam.tieBreak)) {
-    throw new ScenarioError(`engineRules.paramsAfterMerge.tieBreak „${pam.tieBreak}” — dozwolone: laterDrug, earlierDrug.`);
+  if (pam?.tieBreak != null && !["laterDrug", "earlierDrug", "laterAction", "earlierAction"].includes(pam.tieBreak)) {
+    throw new ScenarioError(`engineRules.paramsAfterMerge.tieBreak „${pam.tieBreak}” — dozwolone: laterDrug, earlierDrug, laterAction, earlierAction.`);
   }
   const nodes = scenario.nodes;
   if (typeof nodes !== "object" || Array.isArray(nodes)) {
@@ -433,11 +442,11 @@ export function createEngine(scenario, options = {}) {
     } else {
       patient = overlay(patient, node.paramsByVariant?.[variant] ?? node.params, schema);
       const st = ladderStage(stage);
-      if (stage >= 1 && !arrested && node.branch !== "nzk" && st && typeof st.params === "object") patient = overlay(patient, st.params, schema);
+      if (stage >= 1 && !arrested && !isAlsNode(node) && st && typeof st.params === "object") patient = overlay(patient, st.params, schema);
       // Ogólny mechanizm (sterowany JSON): pole kroku variantParamsOverStage: ["bol", ...] — po nałożeniu parametrów etapu drabiny
       // wymienione parametry wracają do wartości paramsByVariant[wariant] tego kroku (tylko gdy krok ma je dla tego wariantu). Bez tego pola zachowanie bez zmian.
       const vp = node.paramsByVariant?.[variant];
-      const overStage = Array.isArray(node.variantParamsOverStage) && stage >= 1 && !arrested && node.branch !== "nzk" && vp;
+      const overStage = Array.isArray(node.variantParamsOverStage) && stage >= 1 && !arrested && !isAlsNode(node) && vp;
       if (overStage) { const pick = {}; for (const k of node.variantParamsOverStage) if (vp[k] != null) pick[k] = vp[k]; if (Object.keys(pick).length) patient = overlay(patient, pick, schema); }
       // TODO(po scaleniu JSON karty 10 z "variantParamsOverStage": ["bol"] w krok-2r): usunąć poniższy tymczasowy wyjątek.
       // TYMCZASOWY fallback — decyzja Pawła (pytanie 3, 15.12): karta 10, wariant B, krok-2r — NRS z paramsByVariant.B.bol (6), a nie z etapu 2 (9). Tylko bol; AVPU otwarte.
@@ -469,19 +478,19 @@ export function createEngine(scenario, options = {}) {
     if (node.type === "assessment") assessmentState(node, work, el).revealedKeys.forEach((k) => revealed.add(k));
     const driftDelta = Math.floor(ticks / DRIFT_TICKS_PER_STAGE) * (Number(transitions.bezczynnoscCoEverySec) || 0);
     let delta = (Number(res.stageDelta) || 0) + driftDelta;
-    if (!ladder || arrested || node.branch === "nzk") delta = 0;
+    if (!ladder || arrested || isAlsNode(node)) delta = 0;
     const stageBefore = stage;
     if (delta < 0) stage = Math.min(arrestStage(scenario)?.id ?? 3, stage - delta);
-    const cap = maxStageFor(scenario, variant); // karta 10: etapy 2–3 (wstrząs, NZK) tylko w wariancie B
+    const cap = maxStageFor(scenario, variant, node); // karta 10/11: limit etapu drabiny dla wariantu lub gałęzi
     if (cap != null && stage > cap) stage = Math.max(stageBefore, cap);
-    Object.assign(step, { als: node.branch === "nzk", stageBefore, stageAfter: stage, stageDelta: delta, driftTicks: ticks, variant, ...(flags.arrestMidStep ? { arrestMidStep: true } : {}) });
+    Object.assign(step, { als: isAlsNode(node), stageBefore, stageAfter: stage, stageDelta: delta, driftTicks: ticks, variant, ...(flags.arrestMidStep ? { arrestMidStep: true } : {}) });
     history = [...history, step];
     if (step.critical) hadCritical = true;
     if (res.paramsLater) pendingLater = { params: res.paramsLater, due: history.length + 1 };
     let nextId = res.next;
     let viaArrest = false;
     const arr = arrestStage(scenario);
-    if (ladder && arr && !arrested && stage >= arr.id) { arrested = true; viaArrest = true; nextId = arr.node; }
+    if (ladder && arr && !arrested && (stage >= arr.id || nextId === arr.node)) { arrested = true; viaArrest = true; stage = arr.id; nextId = arr.node; }
     // v5.2 carryForward: nowy carry tworzy tylko krok z pasującą kombinacją (res.carryForward = null przy timeout/błędzie/braku decyzji) i bez NZK;
     // wzrost etapu drabiny albo NZK kasuje istniejący carry; w pozostałych przypadkach węzeł sprawdza zdarzenie (carryCheck)
     let carryCheck = false;
@@ -637,7 +646,7 @@ export function createEngine(scenario, options = {}) {
     const node = currentNode();
     const arr = arrestStage(scenario);
     const lad = scenario.engineRules?.deteriorationLadder || {};
-    if (!ladder || !arr || arrested || !node || node.branch === "nzk" || node.type === "oxygenTherapy") return;
+    if (!ladder || !arr || arrested || !node || isAlsNode(node) || node.type === "oxygenTherapy") return;
     if (lad.nzkMidStepInEveryStep === false && node.type !== "drugSelection") return;
     const res = evaluateInteractive(node, work, { variant, el: elapsed(nowFn()), transitions, timedOut: false, schema, engineRules: scenario.engineRules });
     const onlyCrit = lad.nzkMidStepOnlyOnCritical !== false;

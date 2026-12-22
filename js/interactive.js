@@ -153,7 +153,7 @@ const pickByNum = (moving, field, better, laterWins) => moving.reduce((best, c) 
  * Bez pola `favorable` zostaje reguła awaryjna: skrajna wartość w kierunku trendu, przy sprzecznych kierunkach — późniejszy lek.
  */
 export function mergeFavorable(list, schema, rules = {}) {
-  const laterWins = rules.tieBreak !== "earlierDrug";
+  const laterWins = rules.tieBreak !== "earlierDrug" && rules.tieBreak !== "earlierAction";
   const out = {};
   for (const f of schema) {
     const cands = list.map((m) => m?.[f.id]).filter(Boolean).map(normParam);
@@ -266,10 +266,25 @@ function omissionError(report, transitions, label, floor = null) {
  */
 const partialPerGroup = (ctx) => ctx.engineRules?.stepOmission?.partialMissingInKrok1And1b !== false;
 
+function assessmentGroups(node) {
+  if (Array.isArray(node.groups) && node.groups.length) return node.groups;
+  const map = new Map();
+  for (const a of node.actions || []) {
+    const gid = a.group || a.id;
+    if (!map.has(gid)) map.set(gid, { id: gid, label: a.label, required: Boolean(a.required), missingCritical: Boolean(a.missingCritical) });
+    else {
+      const g = map.get(gid);
+      if (a.required) g.required = true;
+      if (a.missingCritical) g.missingCritical = true;
+    }
+  }
+  return [...map.values()];
+}
+
 function evalAssessment(node, work, ctx) {
   const st = assessmentState(node, work, ctx.el);
   const doneIds = new Set(st.actions.filter((a) => a.done).map((a) => a.id));
-  const groups = groupReport(node.groups, (g) => (node.actions || []).some((a) => a.group === g.id && doneIds.has(a.id)));
+  const groups = groupReport(assessmentGroups(node), (g) => (node.actions || []).some((a) => (a.group || a.id) === g.id && doneIds.has(a.id)));
   let errors;
   const anyMissing = groups.some((g) => g.required && !g.done);
   const oneErrPartial = node.scoring?.missingRequiredOneError === true || Boolean(node.scoring?.missingRequired);
@@ -621,7 +636,7 @@ export function validateInteractive(node, scenario) {
         if (!Array.isArray(a.reveals)) errs.push(`Węzeł „${k}”, akcja „${a.id}”: reveals musi być tablicą (może być pusta).`);
         else for (const r of a.reveals) if (!paramIds.has(r)) errs.push(`Węzeł „${k}”, akcja „${a.id}”: parametr „${r}” nie istnieje w paramSchema ani assessmentSchema.`);
         if (!Number.isFinite(a.delaySec) || a.delaySec < 0) errs.push(`Węzeł „${k}”, akcja „${a.id}”: delaySec musi być liczbą ≥ 0.`);
-        groupRef(a, "akcja");
+        if (Array.isArray(node.groups)) groupRef(a, "akcja");
       }
     }
   }

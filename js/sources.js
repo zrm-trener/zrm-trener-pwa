@@ -36,8 +36,8 @@ function linksFrom(full) {
 }
 
 export function sourceInfo(sc) {
-  const sf = sc?.sourceFormula || {};
-  const short = String(sf.short || sc?.credibility?.guidelines || "").trim();
+  const sf = typeof sc?.sourceFormula === "string" ? { short: sc.sourceFormula, full: sc.sourceFormula } : (sc?.sourceFormula || {});
+  const short = String(sf.short || sc?.credibility?.guidelines || sc?.credibility?.ercFormula || sc?.guidelinesBasis || "").trim();
   const variant = sf.variant || (ERC_SHORT.test(short) ? "ERC" : null);
   const erc = variant === "ERC";
   return {
