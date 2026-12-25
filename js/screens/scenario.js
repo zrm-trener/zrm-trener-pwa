@@ -262,7 +262,7 @@ export async function playScreen(id, query) {
     const node = snap.node;
     monView = monitorView(sc, monTracker);
     monView.refresh(snap.params, snap);
-    const nzk = node.branch === "nzk";
+    const nzk = node.branch === "nzk" || node.branch === "als" || node.alsPart === true;
     // Widok ucznia: bez roli/kategorii, numeru kroku w treści i notatek roboczych (nazwa kroku jest w nagłówku); baner dev zostaje.
     const head = [
       devBanner(sc, snap),
@@ -655,7 +655,7 @@ export async function debriefScreen(resultId) {
     stepCards[0],
     restWrap,
     cardDebrief(sc),
-    h("a", { class: "list-item card", href: `#/karta/${r.scenarioId}`, "data-testid": "to-card" }, h("span", { class: "lead" }, icon("doc")), h("span", { class: "grow" }, h("b", { style: { display: "block" } }, "Karta wiarygodności"), h("span", { class: "s" }, sc ? `v${sc.credibility?.cardVersion} · ${sc.credibility?.cardStatus} · ${sc.credibility?.reviewers?.length || 0} recenzentów` : "")), icon("chev")),
+    h("a", { class: "list-item card", href: `#/karta/${r.scenarioId}`, "data-testid": "to-card" }, h("span", { class: "lead" }, icon("doc")), h("span", { class: "grow" }, h("b", { style: { display: "block" } }, "Karta wiarygodności"), h("span", { class: "s" }, sc ? (() => { const cv = sc.credibility?.cardVersion || sc.cardVersion || sc.version; const cs = sc.credibility?.cardStatus || sc.credibility?.status || sc.reviewStatus || "w recenzji"; return `${cv ? (String(cv).startsWith("v") ? cv : `v${cv}`) : "—"} · ${cs} · ${sc.credibility?.reviewers?.length || 0} recenzentów`; })() : "")), icon("chev")),
     h("div", { class: "grid2 no-print" },
       h("button", { class: "btn btn-tonal", onclick: () => window.print(), "data-testid": "print" }, icon("print"), "Karta do druku"),
       h("button", { class: "btn btn-outline", "data-testid": "export", onclick: async () => {
@@ -683,12 +683,13 @@ function cardDebrief(sc) {
   return h("section", { class: "card", "data-testid": "card-debrief" },
     h("p", { class: "overline" }, "Podsumowanie scenariusza (wg karty)"),
     d.summary ? h("p", { class: "small" }, d.summary) : null,
-    d.points?.length ? h("ul", { class: "small", style: { margin: "6px 0", paddingLeft: "20px" } }, d.points.map((x) => h("li", {}, x))) : null,
+    (d.points?.length || d.keyPoints?.length) ? h("ul", { class: "small", style: { margin: "6px 0", paddingLeft: "20px" } }, (d.points?.length ? d.points : d.keyPoints).map((x) => h("li", {}, x))) : null,
     d.criticalErrors ? h("p", { class: "small" }, h("b", {}, "Błędy krytyczne: "), d.criticalErrors) : null,
     d.didacticChoices?.length ? h("div", { class: "info-box", "data-testid": "didactic-choices" }, icon("info"), h("div", {}, h("b", { class: "small" }, "Wybory dydaktyczne scenariusza"),
       h("ul", { class: "small", style: { margin: "4px 0 0", paddingLeft: "18px" } }, d.didacticChoices.map((c) => h("li", {}, h("b", {}, `${stepName(c.step)}, opcja ${String(c.option).toUpperCase()}: `), c.text))))) : null,
     d.doseNote ? h("p", { class: "info-box small", "data-testid": "dose-note" }, icon("info"), h("span", {}, h("b", {}, "Dawki: "), d.doseNote)) : null,
     d.simplified ? h("p", { class: "small", "data-testid": "debrief-simplified" }, h("b", {}, "Uproszczenie: "), d.simplified) : null,
+    d.legalDisclaimer ? h("p", { class: "xs muted", "data-testid": "debrief-legal" }, d.legalDisclaimer) : null,
     src ? h("span", { class: "src-chip" }, icon("doc"), src) : null);
 }
 
@@ -735,15 +736,15 @@ export async function credibilityScreen(id) {
     simplifiedBlock(sc),
     h("div", { class: "row" }, catChip(sc.category), h("b", { class: "grow" }, sc.title)),
     h("dl", { class: "card" },
-      kv("Wersja karty / status", h("span", {}, `${c.cardVersion || "—"} · `, h("span", { class: "tag", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } }, c.cardStatus || "szkic")), "cred-status"),
-      kv("Wytyczne", `${c.guidelines || T.ERC_LABEL} · ${c.guidelineChapter || "rozdz. [x]"}`),
-      kv("Wykaz leków", `${c.drugList || "Dz.U. 2025 poz. 576"} · ${(c.drugListLp || []).join(", ")}`),
-      kv("Zespół", `${c.team || "—"} · rola: ${c.teamRole || "—"}`),
+      kv("Wersja karty / status", h("span", {}, `${c.cardVersion || sc.cardVersion || "—"} · `, h("span", { class: "tag", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } }, c.cardStatus || c.status || sc.reviewStatus || "szkic")), "cred-status"),
+      kv("Wytyczne", `${c.guidelines || sc.guidelinesBasis || c.ercFormula || T.ERC_LABEL}${c.guidelineChapter ? ` · ${c.guidelineChapter}` : ""}`),
+      kv("Wykaz leków", `${c.drugList || "Dz.U. 2025 poz. 576"}${(c.drugListLp || []).length ? ` · ${c.drugListLp.join(", ")}` : ""}`),
+      kv("Zespół", `${c.team || sc.team || "—"} · rola: ${c.teamRole || sc.playerRole || "—"}`),
       h("div", { class: "kv" },
         h("details", { class: "cred-reviewers" },
           h("summary", {}, `Recenzenci (${(c.reviewers || []).length}) — rozwiń`),
           (c.reviewers || []).map((rv, i) => kv(`Recenzent ${i + 1}`, h("span", {}, rv.name, h("br"), h("span", { class: "small muted", style: { fontWeight: 400 } }, rv.role)))))),
-      kv("Przegląd: ostatni / następny", `${c.reviewDate || "—"} / ${c.nextReviewDate || "—"}`),
+      kv("Przegląd: ostatni / następny", `${c.reviewDate || c.legalVerifiedDate || "—"} / ${c.nextReviewDate || "—"}`),
       kv("Wersja scenariusza / aktualizacja treści", `${sc.version} · ${sc.contentUpdated || "—"}`)),
     h("section", { class: "card", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } },
       h("div", { class: "row" }, h("span", { style: { color: "var(--uwaga-main)", "--ico-on": "var(--uwaga-container)" } }, icon("warn")), h("b", {}, `Niezweryfikowane (${(c.unverified || []).length})`)),

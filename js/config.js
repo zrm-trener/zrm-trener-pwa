@@ -10,7 +10,8 @@ export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
 export const APP_VERSION = "0.8.5";
-export const APP_BUILD = "52";
+
+export const APP_BUILD = "53";
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
@@ -189,6 +190,7 @@ export const passRule = PASS_RULE;
 export const DEV_SCENARIOS = {
   "09": { id: "pochp-01", file: "09-zaostrzenie-pochp-v5.8.json", label: "karta 09 v5.8 — tryb deweloperski nad wersją testową" },
   "10": { id: "kolka-01", file: "10-kolka-nerkowa.json", label: "karta 10 — tryb deweloperski nad wersją testową" },
+  "11": { id: "psychiatria-przymus-01", file: "11-pacjent-psychiatryczny-przymus-v1.0.json", label: "karta 11 v1.0 — tryb deweloperski nad wersją testową" },
 };
 // Tryb recenzenta: rozwijana sekcja „Uwagi recenzji do tego kroku” w omówieniu (chipy P09-xx, reviewNote).
 // Domyślnie wyłączona (zwykły użytkownik jej nie widzi). Włącza ją adres ?recenzja=1 (zapamiętany w localStorage), wyłącza ?recenzja=0.

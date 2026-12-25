@@ -146,10 +146,12 @@ h1, h2, h3, p { margin: 0; }
 .cat-bls { background: var(--bls-container); color: var(--bls-on-container); }
 .cat-urazy { background: var(--urazy-container); color: var(--urazy-on-container); }
 .cat-torba, .cat-pulapki { background: var(--surface-container-highest); color: var(--on-surface); }
+.cat-psychiatria-prawo { background: var(--secondary-container); color: var(--on-secondary-container); }
 .lead.cat-als { background: var(--als-container); color: var(--als-on-container); }
 .lead.cat-bls { background: var(--bls-container); color: var(--bls-on-container); }
 .lead.cat-urazy { background: var(--urazy-container); color: var(--urazy-on-container); }
 .lead.cat-torba, .lead.cat-pulapki { background: var(--hero); color: var(--hero-accent); }
+.lead.cat-psychiatria-prawo { background: var(--secondary-container); color: var(--on-secondary-container); }
 .bar { height: 6px; border-radius: 3px; background: var(--surface-container-highest); overflow: hidden; }
 .bar > i { display: block; height: 100%; border-radius: 3px; background: var(--secondary); transition: width 600ms var(--ease); }
 .bar.als > i { background: var(--als-main); } .bar.bls > i { background: var(--bls-main); } .bar.urazy > i { background: var(--urazy-main); }

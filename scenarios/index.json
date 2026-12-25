@@ -115,6 +115,19 @@
       "file": "10-kolka-nerkowa.json"
     },
     {
+      "id": "psychiatria-przymus-01",
+      "title": "Pacjent z zaburzeniami psychicznymi – przymus bezpośredni i asysta Policji",
+      "status": "testowy",
+      "category": "psychiatria-prawo",
+      "level": "Zaawansowany",
+      "estimatedMinutes": 15,
+      "free": false,
+      "testAccess": true,
+      "noDaily": true,
+      "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
+      "file": "11-pacjent-psychiatryczny-przymus-v1.0.json"
+    },
+    {
       "id": "als-makieta-01",
       "title": "ALS · scenariusz-makieta 1",
       "status": "testowy",
