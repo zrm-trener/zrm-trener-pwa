@@ -1,8 +1,8 @@
 {
-  "version": "4.0.0",
-  "date": "2026-12-18",
+  "version": "4.1",
+  "date": "2026-12-26",
   "source": "Dz.U. 2025 poz. 576",
-  "note": "Wersja 4.0.0 (2026-12-18): na polecenie Michała dodano do kart leków w zakładce Wiedza → Leki pola UI dawkowanie, sposob_podania oraz zrodlo_dawkowania dla wszystkich 50 leków z Dz.U. 2025 poz. 576 (zał. 1 pkt 31). Zachowano pełną kompatybilność wsteczną z v3. Zasady Prawnika: w polach UI wyłącznie nazwy międzynarodowe (INN), bez nazw handlowych, ® i logo; przy ERC 2025 obowiązkowa formuła; na ekranie wymagane etykiety „Treść do weryfikacji” oraz „Materiał edukacyjny, nie do użytku przy pacjencie”.",
+  "note": "Wersja 4.1 (2026-12-26): do każdego z 50 leków dodano statyczne pole edukacyjne `przygotowanie_i_rozcienczenie` ściśle na podstawie ChPL (RPL) oraz wytycznych ERC 2025, z zachowaniem pełnej kompatybilności wstecznej z v4.0.0. Status: Treść do weryfikacji przez Pawła Janowicza.",
   "karty": {
     "10": {
       "scenariusz_id": "kolka-01",
@@ -96,6 +96,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (zawał serca lub jego podejrzenie): 150–300 mg jednorazowo (zwykle 300 mg). Dzieci: nie stosować w OZW (u dzieci z zakażeniem wirusowym ryzyko zespołu Reye'a).",
       "sposob_podania": "Doustnie; tabletkę rozgryźć i popić wodą lub rozpuścić w pół szklanki wody dla przyspieszenia wchłaniania.",
+      "przygotowanie_i_rozcienczenie": "Tabletki doustne — gotowe do użycia, bez przygotowania roztworu (tabletkę rozgryźć i popić wodą lub rozpuścić w pół szklanki wody zgodnie z ChPL).",
       "zrodlo_dawkowania": "ChPL kwas acetylosalicylowy, tabletki, RPL (id 37539, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -142,6 +143,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (napadowy częstoskurcz nadkomorowy po nieskutecznych manewrach wagalnych): wg ERC 2025 — 6 mg, następnie 12 mg, rozważyć 18 mg (gdy brak preekscytacji w spoczynkowym EKG); wg ChPL — 3 mg, po 1–2 min 6 mg, po kolejnych 1–2 min 12 mg (ChPL nie zaleca większych dawek). Dzieci (ERC 2025 PLS): 0,1–0,2 mg/kg mc. (maks. 6 mg), druga dawka 0,3 mg/kg mc. (maks. 12–18 mg).",
       "sposob_podania": "Bardzo szybki bolus dożylny (ok. 2 s) do dużej żyły lub możliwie proksymalnie przez kaniulę o dużym świetle, z natychmiastowym przepłukaniem 0,9% roztworem chlorku sodu. Wymagane ciągłe monitorowanie EKG (12-odprowadzeniowe) i ciśnienia tętniczego.",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z fiolki — bardzo szybki bolus dożylny (ok. 2 s) do dużej żyły z natychmiastowym przepłukaniem 0,9% roztworem NaCl.",
       "zrodlo_dawkowania": "ChPL adenozyna, roztwór do wstrzykiwań, RPL (id 298, pkt 4.2); ERC 2025 ALS (Table 6) i PLS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": [
         "Potwierdzić, czy w karcie leku zostawiamy oba schematy (ERC 2025 start od 6 mg oraz ChPL start od 3 mg)."
@@ -197,6 +199,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli: NZK (VF/pVT oporne na defibrylację, ERC 2025) — 300 mg po 3. wyładowaniu, kolejna dawka 150 mg po 5. wyładowaniu; niestabilna tachyarytmia po nieudanej kardiowersji (ERC 2025) — 300 mg w 10–20 min, następnie ewentualnie wlew 900 mg/24 h. Wg ChPL dawka nasycająca ok. 5 mg/kg mc. we wlewie w 250 ml 5% glukozy.",
       "sposob_podania": "Dożylnie (w NZK także doszpikowo). Rozcieńczać wyłącznie 5% roztworem glukozy (niezgodny z 0,9% NaCl; roztwór o stężeniu poniżej 300 mg w 500 ml 5% glukozy jest niestabilny). Poza resuscytacją w VF opornym na defibrylację wstrzyknięcie musi trwać co najmniej 3 min (ryzyko ciężkiej hipotonii i zapaści); wlew ciągły lub powtarzany przez dostęp centralny, z ciągłym monitorowaniem EKG.",
+      "przygotowanie_i_rozcienczenie": "Rozcieńczać wyłącznie 5% roztworem glukozy (niezgodny z 0,9% NaCl — wytrąca osad; stężenie poniżej 300 mg w 500 ml 5% glukozy jest niestabilne); poza NZK wstrzykiwać co najmniej 3 min.",
       "zrodlo_dawkowania": "ChPL amiodaron, roztwór do wstrzykiwań, RPL (id 1581, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": [
         "Czy dopisać dawkę pediatryczną NZK (5 mg/kg mc. i.v./i.o.) po potwierdzeniu z polskim wykazem/ChPL?"
@@ -248,6 +251,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli: bradykardia z objawami niepokojącymi (ERC 2025) — 500 µg (0,5 mg), w razie potrzeby powtarzać co 3–5 min, łącznie do 3 mg. Wg ChPL: bradykardia zatokowa 0,3–0,6 mg co 4–6 h (do 2 mg); w reanimacji 0,5 mg co 5 min (ChPL wymienia też jednorazowe 3 mg w zatrzymaniu akcji serca, czego ERC 2025 nie zaleca rutynowo). Dzieci <12 lat (ChPL): 10 µg/kg mc. (maks. 0,4 mg), w zagrożeniu życia 20 µg/kg mc. i.v.",
       "sposob_podania": "Dożylnie (lub doszpikowo w stanach nagłych wg ERC), domięśniowo albo podskórnie.",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki dożylnie (lub doszpikowo wg ERC), domięśniowo albo podskórnie.",
       "zrodlo_dawkowania": "ChPL atropina, roztwór do wstrzykiwań, RPL (id 10007, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -289,6 +293,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (zapobieganie dławicy piersiowej, postać o przedłużonym uwalnianiu wg ChPL): zwykle 50 mg raz na dobę, w razie potrzeby 100 mg raz na dobę. ChPL nie podaje dawkowania w stanach nagłych. Dzieci: nie ustalono bezpieczeństwa i skuteczności.",
       "sposob_podania": "Doustnie; tabletki o przedłużonym uwalnianiu połykać w całości, popijając wodą.",
+      "przygotowanie_i_rozcienczenie": "Tabletki doustne — gotowe do użycia, bez przygotowania roztworu (tabletki o przedłużonym uwalnianiu połykać w całości i popić wodą).",
       "zrodlo_dawkowania": "ChPL izosorbidu monoazotan, tabletki o przedłużonym uwalnianiu, RPL (id 2144, pkt 4.2).",
       "do_recenzji_pawel": [
         "Lek z wykazu nie ma dawkowania w stanach nagłych w ChPL (tylko profilaktyka dławicy) — potwierdzić brzmienie karty dla ZRM."
@@ -332,6 +337,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli: zaostrzenie POChP (ChPL) — 4–8 mg na dobę w 2–4 podaniach (dane ograniczone, do poprawy, nie dłużej niż 10 dni); astma — dawkowanie indywidualne, w zaostrzeniu zwiększyć dawkę dobową. Dzieci od 6. miesiąca życia (astma, ChPL): 0,25–0,5 mg na dobę (do 1 mg u dzieci stosujących glikokortykosteroidy doustne).",
       "sposob_podania": "Wziewnie w nebulizacji przez ustnik (u małych dzieci przez maskę twarzową) z użyciem odpowiedniego nebulizatora. Nie podawać dożylnie ani doustnie.",
+      "przygotowanie_i_rozcienczenie": "Zawiesina do nebulizacji — gotowa do podania w nebulizatorze; wg ChPL można mieszać z 0,9% roztworem NaCl lub zgodnymi roztworami do nebulizacji (zużyć w ciągu 30 min).",
       "zrodlo_dawkowania": "ChPL budezonid, zawiesina do nebulizacji, RPL (id 8974, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -373,6 +379,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (nadciśnienie tętnicze, ChPL): początkowo 25–50 mg 2 razy na dobę, maksymalnie 150 mg na dobę; ChPL nie podaje dawkowania w stanach nagłych. Dzieci (ChPL): dane ograniczone, dawka początkowa 0,3 mg/kg mc. pod ścisłą kontrolą lekarską.",
       "sposob_podania": "Doustnie (przed posiłkiem, w trakcie lub po posiłku).",
+      "przygotowanie_i_rozcienczenie": "Tabletki doustne — gotowe do użycia, bez przygotowania roztworu.",
       "zrodlo_dawkowania": "ChPL kaptopryl, tabletki, RPL (id 9501, pkt 4.2).",
       "do_recenzji_pawel": [
         "ChPL nie podaje dawkowania doraźnego (np. 12,5–25 mg p.o./s.l.) w zwyżce ciśnienia — potwierdzić, czy zostawiamy wyłącznie zapis z ChPL."
@@ -418,6 +425,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (leczenie wspomagające we wstrząsie anafilaktycznym i obrzęku naczynioruchowym): 2 mg (2 ml = 1 ampułka 1 mg/ml) 2 razy na dobę. Dzieci: brak schematu dawkowania w ChPL tej postaci.",
       "sposob_podania": "Dożylnie lub domięśniowo. Przed podaniem dożylnym zawartość ampułki rozcieńczyć pięciokrotnie (1:5) w 0,9% roztworze NaCl lub 5% roztworze glukozy i wstrzykiwać powoli w ciągu 2–3 minut.",
+      "przygotowanie_i_rozcienczenie": "Dożylnie rozcieńczyć pięciokrotnie (1:5) w 0,9% roztworze NaCl lub 5% roztworze glukozy i podawać powoli w ciągu 2–3 min; domięśniowo bez rozcieńczenia prosto z ampułki.",
       "zrodlo_dawkowania": "ChPL klemastyna, roztwór do wstrzykiwań, RPL (id 1483, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -460,6 +468,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (stan padaczkowy): zwykle 1 mg, w razie potrzeby powtórzyć; nie przekraczać 20 mg na dobę. Niemowlęta i dzieci: zwykle 0,5 mg (pół ampułki rozcieńczonej taką samą ilością rozpuszczalnika).",
       "sposob_podania": "Podawać wyłącznie po uprzednim rozcieńczeniu, w powolnym wstrzyknięciu dożylnym do dużej żyły podłokciowej. Szybkość podania i.v. u dorosłych nie większa niż 0,25–0,5 mg/min (0,5–1 ml roztworu po rozcieńczeniu). Wymagane monitorowanie drożności dróg oddechowych, oddechu i ciśnienia tętniczego.",
+      "przygotowanie_i_rozcienczenie": "Podawać wyłącznie po rozcieńczeniu — wg ChPL zawartość ampułki rozcieńczyć co najmniej 1 ml wody do wstrzykiwań (i.v. powoli do dużej żyły lub głęboko i.m.); nie rozcieńczać roztworem wodorowęglanu sodu (wytrącanie osadu).",
       "zrodlo_dawkowania": "ChPL klonazepam, roztwór do wstrzykiwań, RPL (id 1496, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -507,6 +516,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli (OZW, po teletransmisji EKG i konsultacji z lekarzem): OZW bez uniesienia ST — dawka nasycająca 300 mg lub 600 mg (600 mg można rozważyć u pacjentów <75 lat z planowaną PCI), dalej 75 mg raz na dobę z ASA; STEMI kwalifikujący się do fibrynolizy — dawka nasycająca 300 mg, dalej 75 mg raz na dobę z ASA (u pacjentów >75 lat odrębny schemat wg ChPL). Dzieci: nie stosować.",
       "sposob_podania": "Doustnie, niezależnie od posiłku. Podanie w ZRM wyłącznie po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG.",
+      "przygotowanie_i_rozcienczenie": "Tabletki doustne — gotowe do użycia, bez przygotowania roztworu.",
       "zrodlo_dawkowania": "ChPL klopidogrel, tabletki, RPL (id 22097, pkt 4.2); Dz.U. 2025 poz. 576.",
       "do_recenzji_pawel": []
     },
@@ -553,6 +563,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli: ogólnie 4–16 mg na dobę (wyjątkowo do 32 mg), zwykle 4–8 mg jednorazowo, powtarzane w razie potrzeby; w stanach zagrożenia życia (np. wstrząs anafilaktyczny, ciężki napad astmy) mogą być potrzebne większe dawki (ChPL nie podaje sztywnej wartości); obrzęk mózgu — 10 mg i.v., następnie 4 mg i.m. co 6 h. Dzieci i młodzież (ChPL): zwykle 0,2–0,4 mg/kg mc. na dobę (indywidualnie).",
       "sposob_podania": "Powoli dożylnie, we wlewie kroplowym lub w głębokim wstrzyknięciu domięśniowym (do dużej masy mięśni). Unikać szybkiego wstrzyknięcia dożylnego dużych dawek ze względu na ryzyko zapaści sercowo-naczyniowej.",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki powoli dożylnie lub głęboko domięśniowo; do wlewu dożylnego rozcieńczyć bezpośrednio przed podaniem w 0,9% roztworze NaCl lub 5% roztworze glukozy.",
       "zrodlo_dawkowania": "ChPL deksametazon, roztwór do wstrzykiwań, RPL (id 1841, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -616,6 +627,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli: roztwór do wstrzykiwań — stan padaczkowy, drgawki w zatruciu: 10–20 mg (można powtórzyć po 30–60 min); ostry lęk lub pobudzenie: 10 mg (powtórzenie nie wcześniej niż po 4 h). Wlewka doodbytnicza (stan padaczkowy): 5–10 mg, bez efektu powtórzyć po 10–15 min, łącznie do 30 mg. Dzieci: roztwór — stan padaczkowy, drgawki gorączkowe lub w zatruciu: 0,2–0,3 mg/kg mc. lub 1 mg na każdy rok życia; wlewka doodbytnicza (>15 kg): 10 mg, przy braku efektu powtórzyć po 10–15 min. Tabletki: dawkowanie indywidualne, nie do stanów nagłych.",
       "sposob_podania": "Roztwór: powoli dożylnie (ok. 0,5 ml w ciągu 30 s) do dużej żyły w dole łokciowym, pacjent w pozycji leżącej na plecach, z gotowością do wspomagania oddechu; alternatywnie domięśniowo. Wlewka: doodbytniczo. Tabletki: doustnie.",
+      "przygotowanie_i_rozcienczenie": "Roztwór bez rozcieńczenia prosto z ampułki bardzo powoli dożylnie do dużej żyły lub domięśniowo (nie mieszać w strzykawce ani wlewie z innymi lekami; rozcieńczenie wyłącznie w dużym wlewie wg ChPL); wlewka doodbytnicza i tabletki gotowe do użycia.",
       "zrodlo_dawkowania": "ChPL diazepam, tabletki (id 5778), roztwór do wstrzykiwań (id 5776), roztwór doodbytniczy (id 7955), RPL, pkt 4.2.",
       "do_recenzji_pawel": []
     },
@@ -657,6 +669,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli: ostry napad kolki nerkowej lub żółciowej — 40–80 mg jednorazowo; inne spastyczne bóle brzucha — 40–80 mg; w razie potrzeby powtarzać do 3 razy na dobę (dawka dobowa 40–240 mg). Dzieci: brak danych w ChPL tej postaci.",
       "sposob_podania": "W kolce nerkowej lub żółciowej powoli dożylnie (ok. 30 s), z pacjentem w pozycji leżącej (ryzyko hipotonii). W pozostałych stanach skurczowych domięśniowo lub podskórnie.",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki powoli dożylnie (ok. 30 s, pacjent w pozycji leżącej), domięśniowo lub podskórnie.",
       "zrodlo_dawkowania": "ChPL drotaweryna, roztwór do wstrzykiwań, RPL (id 4785, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -725,6 +738,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli: NZK (ERC 2025 / ChPL) — 1 mg co 3–5 min (w rytmach niedefibrylacyjnych jak najszybciej, w VF/pVT po 3. wyładowaniu); anafilaksja (ERC 2025) — 0,5 mg i.m., powtórzyć po 5 min przy braku poprawy (ChPL: 0,3–0,5 mg i.m./s.c., i.v. 0,3–1 mg powoli po ≥10-krotnym rozcieńczeniu tylko w ciężkim wstrząsie zagrażającym życiu); ciężka bradykardia oporna na atropinę (ERC 2025 / ChPL) — wlew i.v. 2–10 µg/min; napad astmy (ChPL) — 0,3 mg s.c./i.m. co 20 min (do 3 dawek). Dzieci: NZK (ERC 2025 PLS / ChPL) — 10 µg/kg mc. (0,01 mg/kg) co 3–5 min; anafilaksja (ChPL 1 mg/ml) — >12 lat: 0,5 mg i.m., 6–12 lat: 0,3 mg i.m., 6 m.ż.–6 lat: 0,15 mg i.m., <6 m.ż.: 0,01 mg/kg mc. i.m. (powtarzać co 5–15 min).",
       "sposob_podania": "Dożylnie lub doszpikowo (w NZK 1 mg po 10-krotnym rozcieńczeniu albo bez rozcieńczenia z natychmiastowym bolusem 10 ml 0,9% NaCl); w anafilaksji preferowana droga domięśniowa; podskórnie; w bradykardii lub wstrząsie ciągły wlew dożylny po rozcieńczeniu z monitorowaniem.",
+      "przygotowanie_i_rozcienczenie": "W anafilaksji domięśniowo bez rozcieńczenia prosto z ampułki; w NZK dożylnie/doszpikowo bez rozcieńczenia z natychmiastowym bolusem 0,9% NaCl lub po 10-krotnym rozcieńczeniu; we wlewie ciągłym wyłącznie po rozcieńczeniu wg ChPL (nie łączyć z wodorowęglanami — rozkład w środowisku zasadowym).",
       "zrodlo_dawkowania": "ChPL adrenalina, roztwór do wstrzykiwań, RPL (id 3065, pkt 4.2); ERC 2025 ALS i PLS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -767,6 +781,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (analgezja, ChPL): przy oddechu własnym dawka początkowa 50–200 µg, dawki dodatkowe 50 µg; dawki powyżej 200 µg wyłącznie przy oddechu wspomaganym (300–3500 µg w znieczuleniu). Dzieci (ChPL): 12–17 lat jak dorośli; 2–11 lat przy oddechu własnym 1–3 µg/kg mc. początkowo, 1–1,25 µg/kg mc. dodatkowo. ERC 2025 ALS wymienia małe dawki w sedacji w trakcie RKO (bez liczby).",
       "sposob_podania": "Powoli dożylnie, miareczkowany do efektu analgetycznego, wyłącznie z pełnym monitorowaniem i gotowością do wspomagania oddychania (ryzyko depresji oddechowej i sztywności klatki piersiowej).",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki powoli dożylnie (miareczkowanie) lub domięśniowo/podskórnie; do wlewu ciągłego rozcieńczyć zgodnie z ChPL konkretnego preparatu (niezgodny chemicznie z tiopentalem i metoheksytalem).",
       "zrodlo_dawkowania": "ChPL fentanyl, roztwór do wstrzykiwań, RPL (id 2404, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": [
         "Potwierdzić, czy w praktyce ZRM dodać uwagę o miareczkowaniu w małych frakcjach (np. po 50 µg i.v.)."
@@ -819,6 +834,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (odwracanie sedacji benzodiazepinami): początkowo 0,2 mg; przy braku efektu po 60 s kolejne 0,1 mg co 60 s, łącznie do 1 mg (zwykle 0,3–0,6 mg); w intensywnej terapii dawka początkowa 0,3 mg. Dzieci >1. roku życia (ChPL): początkowo 0,01 mg/kg mc. (maks. 0,2 mg), dalsze dawki po 45 s wg ChPL.",
       "sposob_podania": "Dożylnie w krótkim wstrzyknięciu (w ciągu 15 s) lub we wlewie i.v. po rozcieńczeniu. Wymagane monitorowanie pod kątem nawrotu sedacji oraz ostrożność przy zatruciach mieszanych i uzależnieniu od benzodiazepin (ryzyko drgawek).",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki w krótkim wstrzyknięciu dożylnym (ok. 15 s) lub we wlewie dożylnym po rozcieńczeniu w 0,9% roztworze NaCl albo 5% roztworze glukozy; nie mieszać z innymi lekami.",
       "zrodlo_dawkowania": "ChPL flumazenil, roztwór do wstrzykiwań, RPL (id 19501, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -867,6 +883,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli: obrzęk płuc — początkowo 40 mg, w razie potrzeby po 30 min 40–80 mg; obrzęki — 20–40 mg jednorazowo, kolejna dawka 20 mg co 2 h do efektu; przełom nadciśnieniowy przy prawidłowej czynności nerek — 40–80 mg razem z innymi lekami hipotensyjnymi.",
       "sposob_podania": "Dożylnie powoli — z szybkością nie większą niż 4 mg/min (ryzyko ototoksyczności przy szybkim podaniu) — lub domięśniowo.",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki powoli dożylnie (maks. 4 mg/min — ryzyko ototoksyczności) lub domięśniowo; do infuzji rozcieńczać w 0,9% NaCl lub roztworze Ringera (nie mieszać z kwaśnymi roztworami, np. glukozy, ani z innymi lekami w strzykawce — ryzyko wytrącenia).",
       "zrodlo_dawkowania": "ChPL furosemid, roztwór do wstrzykiwań, RPL (id 2540, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -912,6 +929,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (ostry napad dławicy piersiowej, aerozol podjęzykowy): 1 dawka (400 µg); przy braku poprawy powtarzać co 5 min, łącznie do 3 dawek. Dzieci: nie stosować. Brak aktualnej ChPL dla jednoskładnikowych tabletek w Rejestrze Produktów Leczniczych.",
       "sposob_podania": "Podjęzykowo (aerozol — przed pierwszym użyciem napełnić pompkę kilkoma naciśnięciami w powietrze, rozpylić pod język, nie wdychać). Podawać najlepiej w pozycji siedzącej lub leżącej z kontrolą ciśnienia tętniczego (ryzyko hipotonii ortostatycznej).",
+      "przygotowanie_i_rozcienczenie": "Aerozol podjęzykowy (przed pierwszym użyciem napełnić pompkę kilkoma naciśnięciami w powietrze) i tabletki podjęzykowe — gotowe do użycia, bez przygotowania roztworu.",
       "zrodlo_dawkowania": "ChPL glicerolu triazotan, aerozol podjęzykowy, RPL (id 20519, pkt 4.2).",
       "do_recenzji_pawel": [
         "Brak ważnego ChPL w RPL dla tabletek jednoskładnikowych nitrogliceryny (w wykazie: tabletki i aerozol) — potwierdzić pozostawienie dawkowania wyłącznie dla aerozolu."
@@ -961,6 +979,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli: ciężka hipoglikemia (ChPL) — 1 mg; bradykardia po beta-blokerach lub blokerach kanału wapniowego (ERC 2025) — 3–10 mg w 1–2 min (jedna lub więcej dawek), przy skuteczności wlew 2–5 mg/h (standardowy zestaw zawiera 1 mg). Dzieci <18 lat (ciężka hipoglikemia, ChPL): masa ciała <25 kg (lub <6–8 lat) — 0,5 mg; ≥25 kg (lub >6–8 lat) — 1 mg.",
       "sposob_podania": "Rozpuścić proszek w dołączonym rozpuszczalniku i podać podskórnie lub domięśniowo (reakcja w hipoglikemii zwykle w ciągu 10 min; po odzyskaniu przytomności podać doustnie węglowodany). W zatruciu beta-blokerami lub blokerami kanału wapniowego wg ERC 2025 podanie dożylne w 1–2 min.",
+      "przygotowanie_i_rozcienczenie": "Proszek do rekonstytucji: wstrzyknąć dołączony rozpuszczalnik (1,1 ml wody do wstrzykiwań) do fiolki, delikatnie wymieszać do uzyskania przejrzystego roztworu i podać podskórnie lub domięśniowo (dożylnie wg ERC w zatruciach).",
       "zrodlo_dawkowania": "ChPL glukagon, proszek i rozpuszczalnik do sporządzania roztworu do wstrzykiwań, RPL (id 20559, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -1001,6 +1020,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dawkowanie indywidualne zależnie od wieku, masy ciała i stanu klinicznego (ChPL 5% roztworu). Orientacyjnie u dorosłych: maksymalna szybkość infuzji ok. 3 ml/kg mc./h (ok. 210 ml/h przy 70 kg), maksymalna dawka dobowa 30–40 ml/kg mc.",
       "sposob_podania": "We wlewie dożylnym; stosowana także jako rozpuszczalnik dla wybranych leków (np. amiodaronu, noradrenaliny). Po zmetabolizowaniu glukozy roztwór staje się hipotoniczny — kontrolować bilans płynów i stężenie sodu.",
+      "przygotowanie_i_rozcienczenie": "Gotowy roztwór do wlewu dożylnego — nie wymaga rozcieńczania; nie dodawać innych leków bez potwierdzenia zgodności w ChPL.",
       "zrodlo_dawkowania": "ChPL glukoza 5%, roztwór do infuzji, RPL (id 2719, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -1048,6 +1068,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli: hipoglikemia (ChPL, 20% lub 40%) — 0,2 g/kg mc. do normalizacji glikemii (w hiperkaliemii ERC 2025 w warunkach szpitalnych podaje 25 g glukozy z 10 j. insuliny krótko działającej; insuliny nie ma w wykazie ratownika). Dzieci: hipoglikemia — 0,5 g/kg mc. wg ChPL (wg ERC 2025 PLS: bolus i.v. 0,2 g/kg mc.); podczas zabiegów resuscytacyjnych wg ChPL 0,5–1 g/kg mc.",
       "sposob_podania": "Dożylnie powoli we wstrzyknięciu lub we wlewie kroplowym, najlepiej do dużej żyły z kontrolą drożności kaniuli (roztwór hipertoniczny — ryzyko podrażnienia żył i martwicy przy wynaczynieniu) oraz kontrolą glikemii.",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki/fiolki powoli dożylnie do dużej żyły (roztwór hipertoniczny — kontrola drożności kaniuli, ryzyko martwicy przy wynaczynieniu); nie mieszać z lekami niezgodnymi z roztworami glukozy wg ChPL.",
       "zrodlo_dawkowania": "ChPL glukoza 20%/40%, roztwór do wstrzykiwań, RPL (id 20498, pkt 4.2); ERC 2025 SC i PLS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": [
         "Rozbieżność dawki pediatrycznej w hipoglikemii: ChPL 0,5 g/kg mc. vs ERC 2025 PLS: bolus i.v. 0,2 g/kg mc. oraz kwestia stężenia używanego w ZRM (10%/20%/40%) — do decyzji recenzenta."
@@ -1093,6 +1114,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (zakrzepica żył głębokich, zatorowość płucna, niestabilna dławica, ostry zator tętnicy obwodowej, ChPL): dawka wstępna 5000 j.m., w ciężkiej zatorowości płucnej do 10 000 j.m.; dalsze leczenie podtrzymujące według APTT. Dzieci i dorośli o małej masie ciała (ChPL): dawka wstępna 50 j.m./kg mc.",
       "sposob_podania": "Dożylnie w powtarzanych wstrzyknięciach lub po rozcieńczeniu w 0,9% roztworze NaCl albo 5% roztworze glukozy w ciągłym wlewie dożylnym.",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z fiolki w wstrzyknięciach dożylnych albo po rozcieńczeniu w 0,9% roztworze NaCl lub 5% roztworze glukozy w ciągłym wlewie dożylnym; nie mieszać w jednej linii z niezgodnymi lekami (m.in. morfiną, dobutaminą, hydrokortyzonem).",
       "zrodlo_dawkowania": "ChPL heparyna sodowa, roztwór do wstrzykiwań, RPL (id 2861, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -1140,6 +1162,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli i młodzież >14 lat (ChPL): zwykle 100–250 mg jednorazowo (do 1,5 g na dobę); w stanach ciężkich 100–500 mg, można powtórzyć po 2, 4 lub 6 h; hiperkalcemia (ERC 2025) — 200–300 mg. Dzieci ≤14 lat (ChPL): indywidualnie, zwykle 8–10 mg/kg mc./dobę (<12 m.ż.) lub 4–8 mg/kg mc./dobę (2–14 lat), nie mniej niż 25 mg/dobę.",
       "sposob_podania": "Po rozpuszczeniu proszku w rozpuszczalniku — powolne wstrzyknięcie dożylne (1–10 min), infuzja dożylna lub wstrzyknięcie domięśniowe (przy powtarzaniu zmieniać miejsce podania).",
+      "przygotowanie_i_rozcienczenie": "Proszek do rekonstytucji: rozpuścić aseptycznie w dołączonej wodzie do wstrzykiwań i podać powoli dożylnie (1–10 min), domięśniowo lub w infuzji po rozcieńczeniu zgodnie z ChPL; podawać oddzielnie, nie mieszać z innymi lekami.",
       "zrodlo_dawkowania": "ChPL hydrokortyzon, proszek i rozpuszczalnik do sporządzania roztworu do wstrzykiwań, RPL (id 12193, pkt 4.2); ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -1185,6 +1208,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (tabletki, ChPL): objawowe leczenie lęku — 50 mg na dobę w 2–3 dawkach podzielonych, w ciężkich przypadkach do 100 mg na dobę (maksymalnie 100 mg na dobę u dorosłych i dzieci >40 kg). Dzieci od 12. miesiąca życia (tabletki, ChPL): świąd 1–2 mg/kg mc./dobę w dawkach podzielonych; premedykacja 0,6 mg/kg mc. jednorazowo. Brak ważnej ChPL w RPL dla roztworu do wstrzykiwań.",
       "sposob_podania": "Tabletki: doustnie. Roztwór do wstrzykiwań: brak zarejestrowanego produktu w RPL (weryfikacja dostępności i schematu podania do decyzji recenzenta).",
+      "przygotowanie_i_rozcienczenie": "Tabletki doustne gotowe do użycia; roztwór do wstrzykiwań (brak aktualnie zarejestrowanego preparatu iniekcyjnego w RPL — do decyzji recenzenta) wyłącznie w głębokim wstrzyknięciu domięśniowym bez rozcieńczenia (bezwzględny zakaz podania dożylnego, dotętniczego i podskórnego).",
       "zrodlo_dawkowania": "ChPL hydroksyzyna, tabletki powlekane, RPL (id 803, pkt 4.2).",
       "do_recenzji_pawel": [
         "Brak zarejestrowanej postaci do wstrzykiwań w RPL (w wykazie Dz.U. 2025 poz. 576 nadal widnieje roztwór do wstrzykiwań) — potwierdzić postępowanie w ZRM."
@@ -1228,6 +1252,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli i młodzież >12 lat (ChPL): 200–400 mg (1–2 tabletki po 200 mg) co 4 h, maksymalnie 1200 mg (6 tabletek) na dobę. Dzieci (tabletki 200 mg, ChPL): 6–9 lat (20–29 kg) — 200 mg co 6–8 h (maks. 600 mg/dobę); 10–12 lat (30–39 kg) — 200 mg co 6 h (maks. 800 mg/dobę).",
       "sposob_podania": "Doustnie, po posiłku, popijając wodą.",
+      "przygotowanie_i_rozcienczenie": "Tabletki doustne — gotowe do użycia, bez przygotowania roztworu.",
       "zrodlo_dawkowania": "ChPL ibuprofen, tabletki powlekane, RPL (id 19798, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -1280,6 +1305,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli i młodzież >15 lat (ChPL): roztwór do wstrzykiwań — 100 mg (1 ampułka) 1–2 razy na dobę, maksymalnie 200 mg na dobę (infuzja i.v. wg ChPL wyłącznie w szpitalu przez 30–60 min); tabletki — zwykle 100–200 mg na dobę (1 tabletka 1–2 razy na dobę). Dzieci <15 lat: nie ustalono dawkowania.",
       "sposob_podania": "Roztwór: głębokie wstrzyknięcie domięśniowe (infuzja i.v. wg ChPL tylko w warunkach szpitalnych; nie mieszać w jednej butelce z tramadolem z uwagi na wytrącanie osadu, chronić przed światłem). Tabletki: doustnie.",
+      "przygotowanie_i_rozcienczenie": "Roztwór do głębokiego wstrzyknięcia domięśniowego bez rozcieńczenia (infuzja i.v. wg ChPL tylko w warunkach szpitalnych; nie mieszać w jednej butelce z tramadolem — wytrącanie osadu, chronić przed światłem); tabletki doustne gotowe do użycia.",
       "zrodlo_dawkowania": "ChPL ketoprofen, roztwór do wstrzykiwań (id 3328) i tabletki (id 3330), RPL, pkt 4.2.",
       "do_recenzji_pawel": []
     },
@@ -1338,6 +1364,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli: NZK VF/pVT jako alternatywa dla amiodaronu (ERC 2025) — 100 mg, dodatkowo 50 mg po 5. wyładowaniu; częstoskurcz z szerokimi QRS (ERC 2025) — 50–200 mg w bolusie, potem 2–4 mg/min (we wstrząsie zmniejszyć dawkę); komorowe zaburzenia rytmu (ChPL) — 50–100 mg jednorazowo (25–50 mg/min), po 5 min można powtórzyć 50–100 mg (maks. 200–300 mg/h); znieczulenie regionalne (ChPL) — maks. 200 mg (4,5 mg/kg mc., u dzieci maks. 3 mg/kg mc.). Żel (ChPL): miejscowo na błony śluzowe lub narzędzia (cewka moczowa ok. 15–20 ml, nie przekraczać 3 mg/kg mc.).",
       "sposob_podania": "Roztwór: dożylnie (w arytmii powoli 25–50 mg/min lub bolus w NZK z ciągłym monitorowaniem EKG) albo nasiękowo/regionalnie. Żel: miejscowo na błony śluzowe lub powierzchnię narzędzi medycznych (uwaga na szybkie wchłanianie z błon śluzowych).",
+      "przygotowanie_i_rozcienczenie": "Roztwór bez rozcieńczenia prosto z ampułki/fiolki dożylnie lub nasiękowo (można rozcieńczać 0,9% roztworem NaCl; nie mieszać w jednej strzykawce z wodorowęglanem sodu ani roztworami zasadowymi); żel gotowy do użycia miejscowego.",
       "zrodlo_dawkowania": "ChPL lidokaina, roztwór do wstrzykiwań (id 3761) i żel (id 3765), RPL, pkt 4.2; ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -1399,6 +1426,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli: ostry napad astmy (ChPL) — 1,2–2 g w 20 min; torsade de pointes (ERC 2025) — 2 g (8 mmol) w 1–2 min (ALS: 8 mmol w 10 min, można powtórzyć raz); rzucawka (ERC 2025) — 4 g; ciężka hipomagnezemia — 2 g w 15 min; drgawki — 2 g w 10 min; wg ChPL w arytmiach zagrażających życiu 1–2 g rozcieńczone w 10 ml (bez tętna, 5–20 min) lub 50–100 ml (z tętnem, 5–60 min) 5% glukozy. Dzieci (ERC 2025 PLS): ciężki napad astmy — 40 mg/kg mc. (maks. 2 g) w 20 min; torsade de pointes — 50 mg/kg mc. (maks. 2 g).",
       "sposob_podania": "Powoli dożylnie (lub doszpikowo w NZK) po rozcieńczeniu w 0,9% roztworze NaCl lub 5% roztworze glukozy; alternatywnie domięśniowo. Wg ChPL szybkość wstrzyknięcia i.v. nie powinna przekraczać 1,5 ml/min 10% roztworu (lub odpowiednika) — unikać szybkiego bolusa poza TdP bez tętna (ryzyko hipotonii, bradykardii i depresji oddechowej).",
+      "przygotowanie_i_rozcienczenie": "Dożylnie (lub doszpikowo w NZK) powoli po rozcieńczeniu w 0,9% roztworze NaCl lub 5% roztworze glukozy (zgodnie z ChPL konkretnego stężenia; maks. 1,5 ml/min dla roztworu 10%); nie podawać równocześnie z solami wapnia.",
       "zrodlo_dawkowania": "ChPL magnezu siarczan 20%, roztwór do wstrzykiwań, RPL (id 3078, pkt 4.2); ERC 2025 ALS, SC i PLS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -1440,6 +1468,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli: obniżanie ciśnienia śródczaszkowego (ChPL, roztwór 15%) — 1,5–2 g/kg mc. we wlewie przez 30–60 min; dawkowanie i szybkość dobierać indywidualnie do stanu klinicznego i osmolarności. Dzieci i młodzież (niewydolność nerek, ChPL): dawka lecznicza 0,5–1,5 g/kg mc.",
       "sposob_podania": "Wyłącznie we wlewie dożylnym do dużej żyły przez jałowy zestaw (roztwór hipertoniczny — ryzyko uszkodzenia żył i martwicy przy wynaczynieniu); przed podaniem sprawdzić brak krystalizacji.",
+      "przygotowanie_i_rozcienczenie": "Gotowy roztwór do wlewu dożylnego — nie wymaga rozcieńczania; przed podaniem skontrolować brak kryształów (w razie krystalizacji ogrzać do 37°C i delikatnie wymieszać) i nie dodawać innych leków bez potwierdzenia zgodności w ChPL.",
       "zrodlo_dawkowania": "ChPL mannitol 15%, roztwór do infuzji, RPL (id 22779, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -1481,6 +1510,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli i młodzież od 15 lat (>53 kg, ChPL): do 1000 mg w dawce pojedynczej, nie częściej niż 4 razy na dobę (maksymalnie 4000 mg na dobę). Dzieci i młodzież do 14 lat (ChPL): 8–16 mg/kg mc. w dawce pojedynczej.",
       "sposob_podania": "Bardzo powoli dożylnie (nie szybciej niż 500 mg/min, tj. 1 ml/min dla roztworu 500 mg/ml) lub głęboko domięśniowo. Przed podaniem i.v. ogrzać roztwór do temperatury ciała i podawać pacjentowi w pozycji leżącej pod kontrolą ciśnienia tętniczego (ryzyko wstrząsu anafilaktycznego i nagłego spadku ciśnienia).",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki głęboko domięśniowo lub bardzo powoli dożylnie (maks. 500 mg/min po ogrzaniu do temperatury ciała); przed podaniem i.v. można rozcieńczyć 1:10 w 0,9% NaCl, 5% glukozie lub roztworze Ringera (nie mieszać z innymi lekami).",
       "zrodlo_dawkowania": "ChPL metamizol sodowy, roztwór do wstrzykiwań, RPL (id 5693, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -1522,6 +1552,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (nudności i wymioty, ChPL): 10 mg w dawce pojedynczej, do 3 razy na dobę (maksymalnie 30 mg na dobę); zachować co najmniej 6 godzin odstępu między kolejnymi dawkami. Dzieci <1. roku życia: przeciwwskazany.",
       "sposob_podania": "Dożylnie w powolnym bolusie trwającym co najmniej 3 minuty lub domięśniowo.",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki powoli dożylnie (co najmniej 3 min) lub domięśniowo; nie mieszać z roztworami o odczynie zasadowym (np. węglanem sodu) ani niezgodnymi antybiotykami wg ChPL.",
       "zrodlo_dawkowania": "ChPL metoklopramid, roztwór do wstrzykiwań, RPL (id 4343, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -1570,6 +1601,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli: częstoskurcze (ChPL) — początkowo 5 mg, powtarzać co 5 min do efektu (zwykle wystarcza łącznie 10–15 mg; dawki ≥20 mg zazwyczaj bez dodatkowej korzyści); wg ERC 2025 (częstoskurcz z wąskimi QRS po nieskutecznych manewrach wagalnych i adenozynie, gdy niedostępne esmolol i landiolol) — 2,5–15 mg w bolusach po 2,5 mg. Dzieci: niewielkie doświadczenie w ChPL.",
       "sposob_podania": "Powoli dożylnie z szybkością 1–2 mg/min, przy ciągłym monitorowaniu EKG i ciśnienia tętniczego oraz gotowości do resuscytacji.",
+      "przygotowanie_i_rozcienczenie": "Roztwór gotowy do użycia — bez rozcieńczenia prosto z ampułki powoli dożylnie (1–2 mg/min); do wlewu można rozcieńczyć w 0,9% NaCl, 5% glukozie lub roztworze Ringera (nie mieszać z dekstranem).",
       "zrodlo_dawkowania": "ChPL metoprolol, roztwór do wstrzykiwań, RPL (id 991, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -1613,6 +1645,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli <60 lat (sedacja płytka, ChPL): początkowo 2–2,5 mg, zwiększać po 1 mg do efektu (łącznie zwykle 3,5–7,5 mg); osoby ≥60 lat lub osłabione: początkowo 0,5–1 mg, łącznie <3,5 mg. Dzieci 6 m.ż.–5 lat (sedacja płytka i.v., ChPL): początkowo 0,05–0,1 mg/kg mc. (łącznie <6 mg). Uwaga: ChPL tej postaci nie podaje dawkowania w drgawkach; ERC 2025 ALS wspomina małe dawki w sedacji w trakcie RKO.",
       "sposob_podania": "Powoli dożylnie (dawkę początkową podawać przez 2–3 min, odczekać 2–5 min przed kolejną dawką; stopniowo miareczkować) lub domięśniowo. Wymagane ścisłe monitorowanie częstości oddechów i SpO₂ (ryzyko depresji oddechowej).",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki powoli dożylnie lub domięśniowo; w razie małej objętości lub wyższego stężenia można rozcieńczyć zgodnie z ChPL konkretnego preparatu (nie mieszać z roztworami zasadowymi ani wodorowęglanem sodu).",
       "zrodlo_dawkowania": "ChPL midazolam, roztwór do wstrzykiwań, RPL (id 43764, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": [
         "ChPL tej postaci nie zawiera schematu w stanie padaczkowym (np. 10 mg i.m. lub 5 mg i.v.) — potwierdzić, czy dopisać schemat drgawkowy i na jakim źródle."
@@ -1656,6 +1689,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (ostry ból, ChPL): 2–8 mg dożylnie lub 10–15 mg (0,1–0,15 mg/kg mc.) podskórnie albo domięśniowo; w razie potrzeby powtarzać co 4 h; u osób starszych zwykle połowa dawki. Dzieci (ChPL): 0,1–0,2 mg/kg mc. podskórnie lub domięśniowo (szczególna ostrożność i stała obserwacja u noworodków i niemowląt).",
       "sposob_podania": "Powoli dożylnie (z szybkością ok. 2 mg/min, miareczkowana do efektu przeciwbólowego; roztwory 10–20 mg/ml można rozcieńczyć), podskórnie lub domięśniowo. Monitorować oddech, świadomość i ciśnienie tętnicze.",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki powoli dożylnie (ok. 2 mg/min), podskórnie lub domięśniowo; roztwory 10–20 mg/ml można wg ChPL rozcieńczyć 1:10 w 0,9% NaCl lub wodzie do wstrzykiwań (nie mieszać w jednej strzykawce z heparyną — wytrącanie osadu).",
       "zrodlo_dawkowania": "ChPL morfiny siarczan, roztwór do wstrzykiwań, RPL (id 8478, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -1699,6 +1733,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli (zatrucie opioidami, ChPL): początkowo 400–2000 µg (0,4–2 mg), powtarzać co 2–3 min do powrotu świadomości i regularnego oddechu (brak poprawy po 10 mg wskazuje na inną przyczynę). Dzieci (ChPL): początkowo 10 µg/kg mc., w razie potrzeby dodatkowa dawka 100 µg/kg mc. ERC 2025 SC: brak wystarczających danych do rutynowego zalecania w NZK spowodowanym opioidami.",
       "sposob_podania": "Dożylnie (droga preferowana; miareczkować do powrotu wydolnego oddechu, unikając gwałtownego zespołu odstawiennego); przy braku dostępu żylnego domięśniowo lub podskórnie.",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki dożylnie (miareczkowanie), domięśniowo lub podskórnie; do wlewu dożylnego rozcieńczyć w 0,9% roztworze NaCl lub 5% roztworze glukozy wg ChPL i nie podawać w jednym wlewie z innymi lekami.",
       "zrodlo_dawkowania": "ChPL nalokson, roztwór do wstrzykiwań, RPL (id 4550, pkt 4.2); ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -1740,6 +1775,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dawkowanie indywidualne zależnie od wieku, masy ciała i stanu klinicznego (ChPL nie podaje sztywnego schematu dla stanów nagłych; w ciężkim niedoborze sodu ChPL dopuszcza 2–3 l w ciągu 2–3 h, następnie wolniej).",
       "sposob_podania": "We wlewie dożylnym z kontrolą bilansu płynów i stanu hemodynamicznego; stosowany także do przepłukiwania kaniul i rozcieńczania zgodnych leków.",
+      "przygotowanie_i_rozcienczenie": "Gotowy roztwór do wlewu dożylnego — nie wymaga rozcieńczania; stosowany również do przepłukiwania kaniul i rozcieńczania zgodnych leków wg ich ChPL.",
       "zrodlo_dawkowania": "ChPL sodu chlorek 0,9%, roztwór do infuzji, RPL (id 4631, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -1786,6 +1822,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli: kwasica metaboliczna (ChPL 8,4%, 1 ml = 1 mmol) — dawka wg wzoru NaHCO₃ (mmol) = niedobór zasad (mmol/l) × masa ciała (kg) × 0,3; w infuzji 2–5 mEq/kg mc. (2–5 ml/kg mc.) co 4–8 h pod kontrolą równowagi kwasowo-zasadowej. NZK w ciężkiej hiperkaliemii (ERC 2025): 50 mmol (50 ml 8,4%) razem z 10 ml 10% chlorku wapnia. Poza szczególnymi wskazaniami ERC 2025 nie zaleca rutynowo w NZK.",
       "sposob_podania": "Ze wskazań życiowych (np. NZK) bezpośrednio dożylnie nierozcieńczony; we wlewie kroplowym wyłącznie przez dostęp centralny (roztwór silnie hipertoniczny — ryzyko martwicy przy wynaczynieniu). Nie mieszać w jednej linii z solami wapnia ani katecholaminami (podać osobnymi liniami lub dokładnie przepłukać).",
+      "przygotowanie_i_rozcienczenie": "Ze wskazań życiowych (np. NZK) bez rozcieńczenia prosto z ampułki/fiolki bezpośrednio dożylnie (wlew kroplowy wyłącznie przez dostęp centralny — roztwór silnie hipertoniczny); nie mieszać w jednej linii z solami wapnia, magnezu, fosforanami ani katecholaminami.",
       "zrodlo_dawkowania": "ChPL sodu wodorowęglan 8,4%, roztwór do wstrzykiwań, RPL (id 4630, pkt 4.2); ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -1827,6 +1864,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (groźne niedociśnienie, ChPL): początkowo 0,4–0,8 mg/h (dla standardowego rozcieńczenia 40 mg/l odpowiada to 10–20 ml/h), dalej miareczkować według ciśnienia tętniczego; przez żyłę obwodową nie przekraczać 0,1 µg/kg mc./min.",
       "sposob_podania": "Wyłącznie w ciągłym wlewie dożylnym po uprzednim rozcieńczeniu (w 5% glukozie, 0,9% NaCl lub mieszaninie 1:1; np. 2 mg w 48 ml rozcieńczalnika do pompy strzykawkowej = 40 mg/l), kontrolowanym pompą strzykawkową/infuzyjną lub licznikiem kropli. Podawać przez dostęp centralny lub dużą żyłę obwodową (przedramię, dół łokciowy, żyła szyjna zewnętrzna) ze ścisłą obserwacją miejsca wkłucia (ryzyko martwicy przy wynaczynieniu) i ciągłym monitorowaniem ciśnienia.",
+      "przygotowanie_i_rozcienczenie": "Koncentrat wyłącznie do ciągłego wlewu dożylnego po obowiązkowym rozcieńczeniu w 5% roztworze glukozy, 0,9% NaCl lub ich mieszaninie 1:1 wg ChPL (np. 2 mg w 48 ml do pompy strzykawkowej); nie mieszać ze środkami zasadowymi ani wodorowęglanem sodu.",
       "zrodlo_dawkowania": "ChPL noradrenalina, koncentrat do sporządzania roztworu do infuzji, RPL (id 3745, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -1868,6 +1906,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (stany skurczowe mięśni gładkich, ChPL): 40–120 mg (2–6 ml) jednorazowo; w razie potrzeby powtórzyć po 3 h, maksymalnie 4 razy na dobę. Dzieci: nie stosować (brak danych klinicznych w ChPL).",
       "sposob_podania": "Domięśniowo lub podskórnie, bez rozcieńczania.",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki wyłącznie domięśniowo lub podskórnie; nie łączyć z mleczanowym roztworem Ringera (wytrącanie osadu).",
       "zrodlo_dawkowania": "ChPL papaweryna, roztwór do wstrzykiwań, RPL (id 5120, pkt 4.2).",
       "do_recenzji_pawel": []
     },
@@ -1931,6 +1970,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli (>50 kg): infuzja i.v. — 1 g (100 ml) co ≥4 h, maks. 4 g/dobę (przy czynnikach ryzyka uszkodzenia wątroby maks. 3 g/dobę); tabletki — 500–1000 mg 3–4 razy na dobę (co ≥4 h, maks. 4 g/dobę); czopki — 500 mg jednorazowo (maks. 4 g/dobę krótkotrwale). Dzieci: infuzja i.v. (ChPL) — ≤10 kg: 7,5 mg/kg mc. (maks. 30 mg/kg/dobę); >10 do ≤33 kg: 15 mg/kg mc. (maks. 60 mg/kg/dobę, nie więcej niż 2 g); >33 do ≤50 kg: 15 mg/kg mc. (maks. 60 mg/kg/dobę, nie więcej niż 3 g); czopki: 10–15 mg/kg mc. jednorazowo; tabletki (>12 lat): 500 mg.",
       "sposob_podania": "Roztwór do infuzji: w 15-minutowym wlewie dożylnym (zachować szczególną ostrożność, by nie pomylić mg z ml; u dzieci ≤10 kg nie podłączać bezpośrednio fiolki/worka, odmierzać strzykawką 5–10 ml). Tabletki: doustnie (na czczo szybszy początek działania). Czopki: doodbytniczo.",
+      "przygotowanie_i_rozcienczenie": "Roztwór do infuzji gotowy do 15-minutowego wlewu dożylnego (u dzieci ≤10 kg odmierzać strzykawką, wg ChPL można rozcieńczyć maks. 1:10 w 0,9% NaCl lub 5% glukozie; nie mieszać z innymi lekami); tabletki i czopki gotowe do użycia.",
       "zrodlo_dawkowania": "ChPL paracetamol, roztwór do infuzji (id 24612), tabletki (id 649), czopki (id 9738), RPL, pkt 4.2.",
       "do_recenzji_pawel": []
     },
@@ -1972,6 +2012,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dawkowanie indywidualne zależnie od stanu klinicznego, wieku, masy ciała i zapotrzebowania na płyny i elektrolity (ChPL). Dorośli i młodzież: zalecana szybkość wlewu podtrzymującego ok. 3 ml/kg mc./h (ok. 210 ml/h dla 70 kg). Dzieci (zapotrzebowanie dobowe, ChPL): do 10 kg — 100 ml/kg/24 h; 10–20 kg — 1000 ml + 50 ml/kg powyżej 10 kg; >20 kg — 1500 ml + 20 ml/kg powyżej 20 kg. Wstrząs u dzieci (ERC 2025 PLS): bolus zbilansowanego krystaloidu 10 ml/kg mc.",
       "sposob_podania": "We wlewie dożylnym z monitorowaniem stanu hemodynamicznego i bilansu płynów.",
+      "przygotowanie_i_rozcienczenie": "Gotowy roztwór do wlewu dożylnego — nie wymaga rozcieńczania; nie dodawać innych leków bez potwierdzenia zgodności w ChPL.",
       "zrodlo_dawkowania": "ChPL płyn wieloelektrolitowy izotoniczny, roztwór do infuzji, RPL (id 32254, pkt 4.2); ERC 2025 PLS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -2026,6 +2067,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (wyłącznie gdy hipowolemii nie można wystarczająco wyrównać samymi krystaloidami, ChPL): skrobia hydroksyetylowana — najmniejsza skuteczna dawka, maksymalnie 30 ml/kg mc. na dobę (nie dłużej niż 24 h); żelatyna modyfikowana — zwykle 500 ml z szybkością zależną od stanu hemodynamicznego. Dzieci: skrobia hydroksyetylowana niezalecana; żelatyna modyfikowana — brak ustalonych zaleceń (tylko gdy korzyść przeważa nad ryzykiem).",
       "sposob_podania": "We wlewie dożylnym z monitorowaniem hemodynamiki i unikaniem przeciążenia płynami. Początkowe 10–20 ml skrobi hydroksyetylowanej podawać powoli pod ścisłą obserwacją (ryzyko reakcji anafilaktoidalnej); żelatynę przy szybkim wlewie można ogrzać maksymalnie do 37°C.",
+      "przygotowanie_i_rozcienczenie": "Gotowe roztwory do wlewu dożylnego — nie wymagają rozcieńczania; przed podaniem sprawdzić przejrzystość, żelatynę przy szybkim wlewie można ogrzać maks. do 37°C, nie mieszać z innymi lekami bez potwierdzenia zgodności w ChPL.",
       "zrodlo_dawkowania": "ChPL skrobia hydroksyetylowana (id 10862) i żelatyna modyfikowana (id 25421), roztwory do infuzji, RPL, pkt 4.2.",
       "do_recenzji_pawel": []
     },
@@ -2067,6 +2109,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (OZW z planowaną PCI, po teletransmisji EKG i konsultacji z lekarzem): pojedyncza dawka nasycająca 60 mg, następnie 10 mg raz na dobę (w skojarzeniu z ASA). Dzieci <18 lat: nie ustalono bezpieczeństwa i skuteczności.",
       "sposob_podania": "Doustnie, niezależnie od posiłku (podanie dawki nasycającej na czczo przyspiesza początek działania). Podanie w ZRM wyłącznie po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG.",
+      "przygotowanie_i_rozcienczenie": "Tabletki doustne — gotowe do użycia, bez przygotowania roztworu.",
       "zrodlo_dawkowania": "ChPL prasugrel, tabletki, RPL (id 38912, pkt 4.2); Dz.U. 2025 poz. 576.",
       "do_recenzji_pawel": []
     },
@@ -2125,6 +2168,7 @@
       "chpl_braki": null,
       "dawkowanie": "Dorośli: nebulizacja (ciężki skurcz oskrzeli, ChPL) — 2,5–5 mg do 4 razy na dobę (dawki do 40 mg/dobę tylko w szpitalu pod ścisłym nadzorem); hiperkaliemia (ERC 2025) — 10–20 mg w nebulizacji (uzupełnienie insuliny z glukozą); roztwór do wstrzykiwań (ChPL) — 0,5 mg (8 µg/kg mc.) s.c. lub i.m. co 4 h albo 0,25–0,5 mg (4–8 µg/kg mc.) powoli i.v. (można powtórzyć po 15 min, najlepiej we wlewie 5 µg/min). Dzieci: nebulizacja (ChPL) — 4–11 lat: 2,5–5 mg do 4 razy/dobę, ≥12 lat jak dorośli; ciężka astma i.v. (ERC 2025 PLS) — dawka nasycająca 5–15 µg/kg mc. w 10 min (ChPL roztworu do wstrzykiwań nie określa dawek u dzieci).",
       "sposob_podania": "Roztwór do nebulizacji: wyłącznie wziewnie przez odpowiedni nebulizator (nie podawać dożylnie ani doustnie). Roztwór do wstrzykiwań: podskórnie, domięśniowo lub powoli dożylnie (0,5 mg można rozcieńczyć do 10 ml wodą do wstrzykiwań do stężenia 50 µg/ml i podawać po 5 ml; do wlewu rozcieńczać w 0,9% NaCl lub 5% glukozie). Podczas podania i.v. wskazana tlenoterapia oraz kontrola tętna i ciśnienia.",
+      "przygotowanie_i_rozcienczenie": "Roztwór do nebulizacji gotowy do użycia bez rozcieńczania (przy wydłużonej nebulizacji >10 min można rozcieńczyć jałowym 0,9% NaCl wg ChPL); roztwór do wstrzykiwań s.c./i.m. bez rozcieńczenia albo i.v. po rozcieńczeniu (0,5 mg do 10 ml wodą do wstrzykiwań lub do wlewu w 0,9% NaCl / 5% glukozie).",
       "zrodlo_dawkowania": "ChPL salbutamol, roztwór do nebulizacji (id 9060) i roztwór do wstrzykiwań (id 5947), RPL, pkt 4.2; ERC 2025 SC i PLS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -2171,6 +2215,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dawkowanie indywidualne zależnie od wieku, masy ciała i stanu klinicznego (ChPL roztworu Ringera). Dorośli i młodzież: zwykle 500–3000 ml/24 h (szybkość podtrzymująca ok. 40 ml/kg mc./24 h). Niemowlęta i dzieci: 20–100 ml/kg mc./24 h (szybkość przeciętnie 5 ml/kg mc./h). Wstrząs u dzieci (ERC 2025 PLS): bolus zbilansowanego krystaloidu 10 ml/kg mc.",
       "sposob_podania": "We wlewie dożylnym (przed podaniem ocenić wizualnie przejrzystość roztworu i szczelność pojemnika); monitorować bilans płynów i stężenie elektrolitów (zwłaszcza sodu).",
+      "przygotowanie_i_rozcienczenie": "Gotowy roztwór do wlewu dożylnego — nie wymaga rozcieńczania; przed podaniem ocenić przejrzystość i szczelność pojemnika, nie dodawać innych leków bez potwierdzenia zgodności w ChPL.",
       "zrodlo_dawkowania": "ChPL roztwór Ringera, roztwór do infuzji, RPL (id 15979, pkt 4.2); ERC 2025 PLS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -2218,6 +2263,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (nudności i wymioty, ChPL): 6,5 mg 1–3 razy na dobę (zarówno roztwór do wstrzykiwań, jak i czopki). Dzieci <15 lat: nie zaleca się (brak ustalonego dawkowania).",
       "sposob_podania": "Roztwór: wstrzyknięcie domięśniowe; podanie dożylne ograniczyć wyłącznie do sytuacji wyjątkowych i wykonywać powoli (ryzyko hipotonii). Czopki: doodbytniczo (nie stosować doustnie).",
+      "przygotowanie_i_rozcienczenie": "Roztwór bez rozcieńczenia prosto z ampułki domięśniowo (wyjątkowo powoli dożylnie); czopki doodbytnicze gotowe do użycia.",
       "zrodlo_dawkowania": "ChPL tietylperazyna, roztwór do wstrzykiwań (id 6729) i czopki (id 24832), RPL, pkt 4.2.",
       "do_recenzji_pawel": []
     },
@@ -2261,6 +2307,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (OZW, po teletransmisji EKG i konsultacji z lekarzem): pojedyncza dawka nasycająca 180 mg (2 tabletki po 90 mg), następnie 90 mg 2 razy na dobę (w skojarzeniu z ASA 75–150 mg/dobę). Dzieci <18 lat: nie ustalono bezpieczeństwa i skuteczności.",
       "sposob_podania": "Doustnie, niezależnie od posiłku (u pacjentów z trudnością w połykaniu tabletki można rozgnieść na proszek i wymieszać z wodą). Podanie w ZRM wyłącznie po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis EKG.",
+      "przygotowanie_i_rozcienczenie": "Tabletki doustne — gotowe do użycia, bez przygotowania roztworu (przy trudności w połykaniu można rozgnieść na proszek i wymieszać z połową szklanki wody zgodnie z ChPL).",
       "zrodlo_dawkowania": "ChPL tikagrelor, tabletki, RPL (id 43116, pkt 4.2); Dz.U. 2025 poz. 576.",
       "do_recenzji_pawel": []
     },
@@ -2311,6 +2358,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli i dzieci: wziewnie w stężeniu 21–100% (stężenie i czas stosowania ustala personel medyczny wg stanu klinicznego, ChPL). Po ROSC (ERC 2025): gdy SpO₂ można wiarygodnie zmierzyć, miareczkować tlen do docelowego SpO₂ 94–98% (lub PaO₂ 10–13 kPa).",
       "sposob_podania": "Wziewnie przez wąsy tlenowe, maskę tlenową, maskę z rezerwuarem lub worek samorozprężalny, z kontrolą SpO₂ i zachowaniem zasad bezpieczeństwa pracy z tlenem.",
+      "przygotowanie_i_rozcienczenie": "Gaz medyczny gotowy do podania wziewnego przez układ tlenowy (wąsy, maska, maska z rezerwuarem, worek samorozprężalny) — bez przygotowania roztworu.",
       "zrodlo_dawkowania": "ChPL tlen medyczny, gaz medyczny sprężony, RPL (id 9667, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": []
     },
@@ -2359,6 +2407,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli: krwotok / zatrzymanie krążenia w ciąży (ERC 2025) — 1 g; uogólniona fibrynoliza (ChPL) — 1 g co 6–8 h; miejscowa fibrynoliza (ChPL) — 0,5–1 g 2–3 razy na dobę. Dzieci >1. roku życia (ChPL): ok. 20 mg/kg mc. na dobę (ograniczone dane).",
       "sposob_podania": "Wyłącznie dożylnie w powolnym wstrzyknięciu (ok. 1 ml/min, tj. 100 mg/min dla roztworu 100 mg/ml) lub krótkim wlewie i.v. Bezwzględny zakaz podania dokanałowego i zewnątrzoponowego (ryzyko śmiertelnych powikłań).",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki wyłącznie powoli dożylnie (ok. 1 ml/min) lub w krótkim wlewie po rozcieńczeniu zgodnie z ChPL; nie mieszać z noradrenaliną ani penicylinami, bezwzględny zakaz podania dokanałowego i zewnątrzoponowego.",
       "zrodlo_dawkowania": "ChPL kwas traneksamowy, roztwór do wstrzykiwań, RPL (id 2331, pkt 4.2); ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "do_recenzji_pawel": [
         "Czy dopisać dawkę urazową 1 g w 10 min + 1 g w 8 h (CRASH-2 / wytyczne urazowe) jako uzupełnienie do ChPL i ERC 2025?"
@@ -2402,6 +2451,7 @@
       "opis_zrodlo": "Pole opis z v1: na podstawie streszczeń ChPL (leksykon.com.pl / mediately.co); nie porównano zdanie po zdaniu z ChPL z Rejestru (PL-13).",
       "dawkowanie": "Dorośli (stany nagłe w nadciśnieniu tętniczym, ChPL): 10–50 mg powoli dożylnie z kontrolą ciśnienia tętniczego; w razie potrzeby powtórzyć, dalej ewentualnie wlew podtrzymujący. U osób w podeszłym wieku zaczynać od mniejszych dawek. Dzieci: brak schematu w ChPL.",
       "sposob_podania": "Powoli dożylnie u pacjenta w pozycji leżącej z jednoczesnym monitorowaniem ciśnienia tętniczego (obniżenie ciśnienia zwykle w ciągu 5 min); możliwy także wlew dożylny po rozcieńczeniu.",
+      "przygotowanie_i_rozcienczenie": "Bez rozcieńczenia prosto z ampułki powoli dożylnie (pacjent w pozycji leżącej); do wlewu lub pompy infuzyjnej rozcieńczyć w 0,9% NaCl, 5% lub 10% glukozie wg ChPL (nie mieszać z roztworami o odczynie zasadowym — ryzyko zmętnienia i wytrącenia osadu).",
       "zrodlo_dawkowania": "ChPL urapidyl, roztwór do wstrzykiwań, RPL (id 2101, pkt 4.2).",
       "do_recenzji_pawel": []
     }
@@ -2441,6 +2491,7 @@
     "przeciwwskazania",
     "dawkowanie",
     "sposob_podania",
+    "przygotowanie_i_rozcienczenie",
     "zrodlo_dawkowania",
     "source_public",
     "scenariusze",
