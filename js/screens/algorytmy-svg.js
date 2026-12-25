@@ -276,7 +276,8 @@ function hexagonPoints(x, y, w, h) {
 /**
  * Renderuje interaktywny <svg> dla algorytmu.
  */
-export function buildFlowchartSvg(alg, { activeNodeId = null, onSelectNode = () => {} } = {}) {
+export function buildFlowchartSvg(alg, { activeNodeId = null, visitedNodeIds = [], onSelectNode = () => {} } = {}) {
+  const visitedSet = new Set(visitedNodeIds || []);
   const layout = computeLayout(alg);
   const { vbW, vbH, axisX, boxes, forwardEdges, backEdges, isAbcde } = layout;
 
@@ -486,7 +487,7 @@ export function buildFlowchartSvg(alg, { activeNodeId = null, onSelectNode = () 
     const shapeName = type === "start" ? "pill" : isHex ? "hexagon" : "rect";
 
     const g = sEl("g", {
-      class: `alg-svg-node alg-svg-node-${type}${isDefib ? " alg-svg-node-defib" : ""}${activeNodeId === n.id ? " is-selected" : ""}`,
+      class: `alg-svg-node alg-svg-node-${type}${isDefib ? " alg-svg-node-defib" : ""}${activeNodeId === n.id ? " is-selected" : visitedSet.has(n.id) ? " is-visited" : ""}`,
       role: "button",
       tabindex: "0",
       "data-testid": `alg-svg-node-${n.stepOrder || 1}`,
