@@ -1,6 +1,7 @@
 /**
  * Wiedza → Leki (0.8.5-wiedza): lista i karta leku wg makiety Projektanta v2 (makieta-wiedza-leki-spec-v2.md) ze zmianami z 15.12.
- * Dane: content/leki-wiedza.json = kopia 1:1 leki-wiedza-v4.json od Doktora House (md5 c15754001187a7d074da4467efef0299), z dawkowaniem.
+ * Dane: content/leki-wiedza.json = kopia 1:1 leki-wiedza-v4.1.json od Doktora House (md5 a47b5b043f05ee2c5c914d5639bff3bb), z dawkowaniem.
+ *  - v4.1: na karcie „Przygotowanie i rozcieńczenie” (przygotowanie_i_rozcienczenie) zaraz po „Sposób podania”; erc_formula widoczne na liście i karcie;
  *  - na karcie: „Wskazania” i „Przeciwwskazania” (pole `opis` nie trafia do UI);
  *  - v4.0.0: na karcie „Dawkowanie” (dawkowanie) i „Sposób podania” (sposob_podania), w źródle zrodlo_dawkowania obok source_public;
  *    etykiety z root: status_etykieta („Treść do weryfikacji”) i zastrzezenie („Materiał edukacyjny, nie do użytku przy pacjencie”) — zawsze widoczne;
@@ -19,6 +20,7 @@ export const VERIFY_STATUS = "do-weryfikacji-pawel";
 export const VERIFY_LABEL = "Treść do weryfikacji";
 export const KONS_LABEL = "Po konsultacji lub teletransmisji EKG";
 export const LEGAL_LINE = "Materiał edukacyjny, nie do użytku przy pacjencie.";
+export const ERC_FORMULA = "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.";
 export const NO_SCEN_TEXT = "Ten lek pojawi się w kolejnych scenariuszach";
 export const EMPTY_PRACTICED = "Nie ćwiczyłeś jeszcze żadnego leku w scenariuszu.";
 
@@ -155,7 +157,7 @@ export async function lekiPanel() {
     const sam = items.filter((d) => !isKons(d)), kons = items.filter(isKons);
     const sec = (list, head) => (list.length ? [head, h("div", { class: "list lek-list" }, list.map((d) => row(d, isPracticed(L, d, done))))] : []);
     listBox.replaceChildren(
-      h("div", { class: "lek-mark-row lek-labels", "data-testid": "leki-etykiety" }, h("span", { class: "vf-mark", "data-testid": "verify-mark-list" }, L.data.status_etykieta || VERIFY_LABEL), h("span", { class: "lek-zastrz", "data-testid": "zastrzezenie-list" }, L.data.zastrzezenie || LEGAL_LINE)),
+      h("div", { class: "lek-mark-row lek-labels", "data-testid": "leki-etykiety" }, h("span", { class: "vf-mark", "data-testid": "verify-mark-list" }, L.data.status_etykieta || VERIFY_LABEL), h("span", { class: "lek-zastrz", "data-testid": "zastrzezenie-list" }, L.data.zastrzezenie || LEGAL_LINE), h("span", { class: "lek-zastrz lek-erc", "data-testid": "erc-formula-list" }, (typeof L.data.erc_formula === "string" && L.data.erc_formula.trim()) || ERC_FORMULA)),
       ...(items.length
         ? [...sec(sam, sectionHead("user", "Podajesz samodzielnie", "Wg wykazu, bez dodatkowego warunku.", sam.length)),
            ...sec(kons, sectionHead("phone", KONS_LABEL, "Tylko po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis.", kons.length))]
@@ -219,6 +221,7 @@ export async function lekCardScreen(id) {
   const verify = true; // etykieta „Treść do weryfikacji” zawsze widoczna (także bez ?recenzja=1)
   const verifyText = L.data.status_etykieta || VERIFY_LABEL;
   const zastrz = L.data.zastrzezenie || LEGAL_LINE;
+  const erc = (typeof L.data.erc_formula === "string" && L.data.erc_formula.trim()) || ERC_FORMULA;
 
   const title = h("h1", { class: "lek-bar-title", "aria-hidden": "false" }, d.nazwa_wyswietlana);
   const name = h("h2", { class: "lek-hero-name", "data-testid": "lek-nazwa" }, d.nazwa_wyswietlana);
@@ -246,6 +249,9 @@ export async function lekCardScreen(id) {
   const srcPub = txt(d.source_public), srcDawk = txt(d.zrodlo_dawkowania);
   const dawkowanie = dawk ? section("Dawkowanie", h("div", { class: "lek-body lek-dawki", "data-testid": "lek-dawkowanie" }, splitDawki(dawk).map((p) => h("p", {}, p)))) : null;
   const sposobSec = sposob ? section("Sposób podania", h("div", { class: "lek-body", "data-testid": "lek-sposob" }, splitDawki(sposob).map((p) => h("p", {}, p)))) : null;
+  // v4.1: statyczne pole „Przygotowanie i rozcieńczenie” (przygotowanie_i_rozcienczenie) zaraz po „Sposób podania” — wyłącznie tekst z JSON-a.
+  const przyg = txt(d.przygotowanie_i_rozcienczenie);
+  const przygSec = przyg ? section("Przygotowanie i rozcieńczenie", h("div", { class: "lek-body", "data-testid": "lek-przygotowanie" }, splitDawki(przyg).map((p) => h("p", {}, p)))) : null;
   const sameSrc = srcPub && srcDawk && srcPub.replace(/\s+/g, " ") === srcDawk.replace(/\s+/g, " ");
   const zrodlo = (srcPub || srcDawk)
     ? h("section", { class: "card lek-sec", "data-testid": "lek-zrodla" }, h("h2", { class: "lek-sec-t" }, "Źródło"),
@@ -277,9 +283,10 @@ export async function lekCardScreen(id) {
   const flag = h("button", { class: "icon-btn lek-flag", type: "button", "aria-label": "Zgłoś wątpliwość", "data-testid": "lek-zglos", onclick: () => openFeedback({ type: "watpliwosc", screen: `wiedza/${id}` }) }, icon("flag"));
   const bar = h("div", { class: "actionbar no-print lek-actions" },
     h("div", { class: "row lek-actions-row", style: { justifyContent: sc.length ? "stretch" : "flex-end" } }, primary, flag),
-    h("p", { class: "lek-legal", "data-testid": "lek-legal" }, zastrz));
+    h("p", { class: "lek-legal", "data-testid": "lek-legal" }, zastrz),
+    h("p", { class: "lek-legal lek-erc", "data-testid": "lek-erc" }, erc));
 
-  const el = subScreen("wiedza-lek", "", [hero, warunek, wskazania, przeciw, dawkowanie, sposobSec, zrodlo, gdzie, torbaSec, bar], { backTo: "#/wiedza" });
+  const el = subScreen("wiedza-lek", "", [hero, warunek, wskazania, przeciw, dawkowanie, sposobSec, przygSec, zrodlo, gdzie, torbaSec, bar], { backTo: "#/wiedza" });
   // pasek tytułu: po przewinięciu poza nazwę z hero pokazuje nazwę leku
   const topH1 = el.querySelector(".topbar h1");
   topH1.replaceWith(title);
