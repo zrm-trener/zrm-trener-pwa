@@ -1,5 +1,5 @@
 /**
- * ZRM Trener — Moduł „Wiedza → Algorytmy” (v3 — interaktywne drzewko decyzyjne krok po kroku + opcjonalna Mapa SVG).
+ * ZRM Trener — Moduł „Wiedza → Algorytmy” (v3.1 — zakładki „Schemat” (domyślna, SVG osadzony w widoku) i „Krok po kroku”).
  * 8 autorskich ścieżek ZRM (ERC 2025, Dz.U. 2025 poz. 576).
  * Zasada P1.3: zero dawek leków i zero energii defibrylacji w całym UI.
  * Zero technicznych ID i nawiasów [..] w widocznym tekście.
@@ -362,7 +362,7 @@ function renderRefAccordion(alg, raw, drugByNorm) {
   return details;
 }
 
-/* ---------------- Ekran 2: Szczegół algorytmu — Drzewko decyzyjne v3 + opcjonalna Mapa SVG ---------------- */
+/* ---------------- Ekran 2: Szczegół algorytmu — v3.1: zakładki „Schemat” (SVG) + „Krok po kroku” (drzewko v3) ---------------- */
 export async function algorytmDetailScreen(id) {
   const { raw, byId } = await loadAlgorytmy();
   const alg = byId.get(id);
@@ -832,12 +832,12 @@ export async function algorytmDetailScreen(id) {
     treeHost.replaceChildren(...pieces);
   }
 
-  /* ---- Opcjonalny modal „Mapa” (silnik flowchartu SVG z v2) ---- */
-  let mapOpen = false;
+  /* ---- v3.1: zakładka „Schemat” — flowchart SVG osadzony bezpośrednio w widoku (silnik SVG z v2) ---- */
   let scale = 1;
   let panX = 0;
   let panY = 0;
   let sheetNode = null;
+  let viewMode = "schemat";
 
   const zoomLabel = h("span", { "data-testid": "alg-zoom-pct" }, "100%");
   const svgCanvas = h("div", { class: "alg-svg-canvas", "data-testid": "alg-svg-canvas" });
@@ -853,10 +853,11 @@ export async function algorytmDetailScreen(id) {
       panY = Math.max(-maxY, Math.min(maxY, panY));
     }
     svgCanvas.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    svgViewport.classList.toggle("is-zoomed", scale > 1);
     zoomLabel.textContent = `${Math.round(scale * 100)}%`;
   }
 
-  // Pan po przybliżeniu w modalu Mapy
+  // Pan po przybliżeniu schematu (przeciągnięcie palcem / myszą)
   let dragStart = null;
   svgViewport.addEventListener("pointerdown", (e) => {
     if (scale <= 1 || e.target.closest(".alg-svg-node")) return;
@@ -873,7 +874,7 @@ export async function algorytmDetailScreen(id) {
   svgViewport.addEventListener("pointerup", endDrag);
   svgViewport.addEventListener("pointercancel", endDrag);
 
-  /* ---- Bottom Sheet z detalami węzła po kliknięciu bloku na Mapie ---- */
+  /* ---- Bottom Sheet z detalami węzła po kliknięciu bloku na schemacie ---- */
   const sheetBody = h("div", { class: "alg-sheet-body" });
   const sheetTitle = h("h2", { class: "alg-sheet-title", id: "alg-sheet-title" }, "");
   const sheetMeta = h("div", { class: "alg-sheet-meta" });
@@ -957,7 +958,7 @@ export async function algorytmDetailScreen(id) {
           "data-testid": "alg-sheet-jump",
           onclick: () => {
             closeSheet();
-            closeMap();
+            setView("kroki");
             advanceTo(node.id, null);
           },
         }, "Przejdź do tego kroku w drzewku →")
@@ -980,21 +981,30 @@ export async function algorytmDetailScreen(id) {
     applyTransform();
   }
 
-  const mapModal = h("div", {
-    class: "alg-map-modal",
-    role: "dialog",
-    "aria-modal": "true",
-    "aria-label": `Mapa algorytmu: ${alg.shortTitle || alg.title}`,
-    "data-testid": "alg-map-modal",
-    hidden: true,
+  /* ---- Zakładka „Schemat”: pasek powiększenia + pełny wykres SVG ---- */
+  const schematPanel = h("section", {
+    class: "alg-schemat-panel",
+    id: "alg-panel-schemat",
+    role: "tabpanel",
+    "aria-labelledby": "alg-tab-schemat",
+    "data-testid": "alg-schemat-panel",
   },
-    h("div", { class: "alg-map-header" },
-      h("span", { class: "alg-map-title" }, `Mapa · ${alg.shortTitle || alg.title}`),
-      h("div", { class: "alg-map-controls" },
+    h("div", { class: "alg-schemat-toolbar", "data-testid": "alg-schemat-toolbar" },
+      h("button", {
+        type: "button",
+        class: "alg-tool-btn alg-tool-enlarge",
+        "aria-label": "Powiększ schemat",
+        "data-testid": "alg-zoom-enlarge",
+        onclick: () => { scale += 0.25; applyTransform(); },
+      },
+        h("span", { "aria-hidden": "true" }, "⤢"),
+        "Powiększ"
+      ),
+      h("div", { class: "alg-schemat-zoom", role: "group", "aria-label": "Powiększenie schematu" },
         h("button", {
           type: "button",
           class: "alg-tool-btn",
-          "aria-label": "Pomniejsz mapę",
+          "aria-label": "Pomniejsz schemat",
           "data-testid": "alg-zoom-out",
           onclick: () => { scale -= 0.25; applyTransform(); },
         }, "−"),
@@ -1008,77 +1018,114 @@ export async function algorytmDetailScreen(id) {
         h("button", {
           type: "button",
           class: "alg-tool-btn",
-          "aria-label": "Powiększ mapę",
+          "aria-label": "Powiększ schemat",
           "data-testid": "alg-zoom-in",
           onclick: () => { scale += 0.25; applyTransform(); },
-        }, "+"),
-        h("button", {
-          type: "button",
-          class: "alg-map-close",
-          "data-testid": "alg-map-close",
-          "aria-label": "Zamknij mapę",
-          onclick: closeMap,
-        }, "✕ Zamknij")
+        }, "+")
       )
     ),
-    h("p", { class: "alg-map-hint" }, "Bieżący krok zaznaczony ramką. Dotknij dowolny blok, aby zobaczyć szczegóły."),
+    h("p", { class: "alg-schemat-hint", "data-testid": "alg-schemat-hint" }, "Bieżący krok zaznaczony ramką. Dotknij dowolny blok, aby zobaczyć szczegóły."),
     svgViewport
   );
 
-  function openMap() {
-    mapOpen = true;
-    scale = 1;
-    panX = 0;
-    panY = 0;
-    renderMapSvg();
-    mapModal.hidden = false;
-  }
+  /* ---- Zakładka „Krok po kroku”: górny pasek z ↺ Od nowa + interaktywne drzewko v3 ---- */
+  const stepsPanel = h("section", {
+    class: "alg-steps-panel",
+    id: "alg-panel-kroki",
+    role: "tabpanel",
+    "aria-labelledby": "alg-tab-kroki",
+    "data-testid": "alg-steps-panel",
+    hidden: true,
+  },
+    h("div", { class: "alg-steps-bar", "data-testid": "alg-steps-bar" },
+      h("button", {
+        type: "button",
+        class: "alg-steps-reset",
+        "aria-label": "Zacznij algorytm od nowa",
+        "data-testid": "alg-reset-btn",
+        onclick: resetTree,
+      },
+        h("span", { "aria-hidden": "true" }, "↺"),
+        "Od nowa"
+      )
+    ),
+    treeHost
+  );
 
-  function closeMap() {
+  /* ---- Przełącznik 2 zakładek 50% / 50% (styl jak segmenty w Wiedza) ---- */
+  const svgIco = (inner) => {
+    const span = document.createElement("span");
+    span.className = "alg-view-ico";
+    span.setAttribute("aria-hidden", "true");
+    span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+    return span;
+  };
+  const ICO_TREE = '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6H12v12H8.5M12 12h3.5"/>';
+  const ICO_LIST = '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/>';
+
+  const mkTab = (mode, label, ico) => h("button", {
+    type: "button",
+    class: "alg-view-tab",
+    id: mode === "schemat" ? "alg-tab-schemat" : "alg-tab-kroki",
+    role: "tab",
+    "aria-selected": String(mode === "schemat"),
+    "aria-controls": mode === "schemat" ? "alg-panel-schemat" : "alg-panel-kroki",
+    "data-view": mode,
+    "data-testid": mode === "schemat" ? "alg-tab-schemat" : "alg-tab-kroki",
+    onclick: () => setView(mode),
+  },
+    svgIco(ico),
+    h("span", { class: "alg-view-label" }, label),
+    h("span", { class: "alg-view-chk", "aria-hidden": "true" }, "✓")
+  );
+  const tabSchemat = mkTab("schemat", "Schemat", ICO_TREE);
+  const tabKroki = mkTab("kroki", "Krok po kroku", ICO_LIST);
+  const viewTabs = h("div", {
+    class: "alg-view-tabs",
+    role: "tablist",
+    "aria-label": "Widok algorytmu",
+    "data-testid": "alg-view-tabs",
+  }, tabSchemat, tabKroki);
+
+  function setView(mode) {
+    viewMode = mode === "kroki" ? "kroki" : "schemat";
+    const sch = viewMode === "schemat";
+    tabSchemat.setAttribute("aria-selected", String(sch));
+    tabKroki.setAttribute("aria-selected", String(!sch));
+    tabSchemat.tabIndex = sch ? 0 : -1;
+    tabKroki.tabIndex = sch ? -1 : 0;
+    schematPanel.hidden = !sch;
+    stepsPanel.hidden = sch;
     closeSheet();
-    mapOpen = false;
-    mapModal.hidden = true;
+    if (sch) renderMapSvg();
   }
+  viewTabs.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const next = viewMode === "schemat" ? "kroki" : "schemat";
+    setView(next);
+    (next === "schemat" ? tabSchemat : tabKroki).focus();
+  });
 
   const onKeyDown = (e) => {
-    if (e.key === "Escape") {
-      if (sheetNode) closeSheet();
-      else if (mapOpen) closeMap();
-    }
+    if (e.key === "Escape" && sheetNode) closeSheet();
   };
   document.addEventListener("keydown", onKeyDown);
 
-  /* ---- Przyciski w prawym górnym rogu topbara: ↺ Od nowa + Mapa ---- */
-  const topActions = h("div", { class: "alg-top-actions" },
-    h("button", {
-      type: "button",
-      class: "alg-top-btn alg-top-reset",
-      "aria-label": "Zacznij algorytm od nowa",
-      title: "Od nowa",
-      "data-testid": "alg-reset-btn",
-      onclick: resetTree,
-    }, "↺"),
-    h("button", {
-      type: "button",
-      class: "alg-top-btn alg-top-map",
-      "aria-label": "Otwórz pełną mapę algorytmu",
-      "data-testid": "alg-map-btn",
-      onclick: openMap,
-    }, "Mapa")
-  );
-
   renderTree();
+  renderMapSvg();
+  setView("schemat");
 
   const screen = subScreen("wiedza-algorytm", alg.shortTitle || alg.title, [
     legalBanner(),
-    treeHost,
+    viewTabs,
+    schematPanel,
+    stepsPanel,
     renderRefAccordion(alg, raw, drugByNorm),
     ercFooter(raw),
-    mapModal,
     sheetBackdrop,
   ], {
     backTo: "#/wiedza/algorytmy",
-    actions: [topActions],
   });
 
   const origRemove = screen.remove.bind(screen);
