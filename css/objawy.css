@@ -31,7 +31,7 @@
 :root[data-mode="dark"] .obj-chip[aria-pressed="true"] { color: #f1f3f8; }
 .obj-chip.obj-chip.all { --oc: #26313e; --ocb: #26313e; }
 :root[data-mode="dark"] .obj-chip.obj-chip.all { --oc: #f6e600; --ocb: #f6e600; }
-.obj-chip.all[aria-pressed="true"] { color: #ffffff; }
+:root[data-mode="light"] .obj-chip.all[aria-pressed="true"] { color: #ffffff; } /* QA3: wyższa specyficzność niż reguła jasnego trybu dla aktywnych chipów */
 :root[data-mode="dark"] .obj-chip.all[aria-pressed="true"] { color: #1f1c00; }
 .obj-chip[aria-pressed="true"] .obj-chip-chk { display: inline; }
 .obj-chip:focus-visible, .obj-step-btn:focus-visible, .obj-play-btn:focus-visible, .obj-card:focus-visible, .obj-link:focus-visible, .obj-sim:focus-visible, .jed-entry:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
