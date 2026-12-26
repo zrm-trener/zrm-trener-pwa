@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Objaw Trousseau — schemat badania">
+  <style>
+    text { font-family: Atkinson Hyperlegible, system-ui, -apple-system, sans-serif; }
+    [data-step] { transition: opacity 260ms ease; }
+  </style>
+  <rect width="360" height="220" rx="14" fill="var(--zrm-svg-bg, #f8fafc)" />
+  
+  
+  <rect x="10" y="10" width="185.4" height="21" rx="10.5" fill="var(--zrm-svg-highlight, #facc15)" />
+  <text x="102.7" y="23.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1b1b1f" letter-spacing="0.25">KROK 1 → 2 · RĘKA POŁOŻNIKA</text>
+  <text x="348" y="23.5" text-anchor="end" font-size="9.6" font-weight="700" fill="var(--zrm-svg-muted, #64748b)">Ramię i dłoń</text>
+  <!-- Upper arm & forearm -->
+  <path d="M24 102 L124 106 L220 112 L220 134 L122 134 L24 138 Z" fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.10" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2.1" stroke-linejoin="round" />
+
+  <g data-step="1">
+    <!-- BP Cuff inflated above SBP -->
+    <rect x="46" y="94" width="66" height="50" rx="8" fill="var(--zrm-svg-accent, #1d4ed8)" fill-opacity="0.24" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2.2" />
+    <text x="79" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--zrm-svg-accent, #1d4ed8)">Mankiet</text>
+    <text x="79" y="129" text-anchor="middle" font-size="9" font-weight="700" fill="var(--zrm-svg-accent, #1d4ed8)">&gt; SBP</text>
+    
+  <rect x="16" y="162" width="144" height="34" rx="8" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="1.35" />
+  <text x="88" y="175.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--zrm-svg-accent, #1d4ed8)">1. Napompowanie > SBP</text>
+  <text x="88" y="187.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="var(--zrm-svg-accent, #1d4ed8)">przez 2–3 min (ramię)</text>
+    <line x1="79" y1="144" x2="79" y2="162" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="1.3" stroke-dasharray="3 2" />
+  </g>
+
+  <g data-step="2">
+    <!-- Obstetrician's hand (carpopedal spasm: wrist flexed, MCP flexed, IP extended, thumb adducted) -->
+    <g transform="translate(216, 98)">
+      <!-- Flexed wrist & cone-shaped fingers -->
+      <path d="M4 14 C16 14 26 20 34 30 L64 46 C69 49 66 56 60 54 L28 42 L56 58 C60 61 56 67 50 64 L16 44 C8 38 4 30 4 22 Z"
+            fill="var(--zrm-svg-warn, #dc2626)" fill-opacity="0.20" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="2.2" stroke-linejoin="round" />
+      <!-- Adducted thumb -->
+      <path d="M18 38 L44 56" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+    <!-- Curved spasm arrow -->
+    <path d="M242 94 Q264 96 274 118" fill="none" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M266 113 L275 120 L277 109" fill="none" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    
+  <rect x="194" y="44" width="154" height="36" rx="8" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.35" />
+  <text x="271" y="57.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">2. „Ręka położnika” (+)</text>
+  <text x="271" y="69.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">Skurcz nadgarstka i palców</text>
+    
+  <rect x="194" y="166" width="154" height="30" rx="8" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-muted, #64748b)" stroke-width="1.35" />
+  <text x="271" y="179.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--zrm-svg-ink, #1b1b1f)">Tężyczka / hipokalcemia</text>
+  <text x="271" y="191.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="var(--zrm-svg-ink, #1b1b1f)">Wyższa swoistość niż Chvostek</text>
+  </g>
+
+</svg>

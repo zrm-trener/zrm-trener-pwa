@@ -1,0 +1,350 @@
+{
+  "wersja": "1.0",
+  "data": "2026-12-26",
+  "dzial": "Wiedza → Leki",
+  "typ": "karta-edukacyjna-statyczna",
+  "tytul": "Jednostki, stężenia i roztwory w farmakoterapii — podstawy",
+  "tytul_krotki": "Jednostki i stężenia",
+  "status": "do-weryfikacji-pawel",
+  "status_etykieta": "Treść do weryfikacji",
+  "zastrzezenie_glowne": "Materiał edukacyjny do nauki i egzaminów — nie jest kalkulatorem dawek i nie służy do obliczeń przy pacjencie.",
+  "zastrzezenie_p13": "Karty leków (wskazania i przeciwwskazania) znajdziesz w dziale Leki, a dawkowanie ćwiczymy wyłącznie w podsumowaniach scenariuszy.",
+  "zastrzezenie_wyrob": "Materiał edukacyjny, nie wyrób medyczny.",
+  "baner": [
+    "Treść do weryfikacji",
+    "Materiał edukacyjny do nauki i egzaminów — nie jest kalkulatorem dawek i nie służy do obliczeń przy pacjencie.",
+    "Karty leków (wskazania i przeciwwskazania) znajdziesz w dziale Leki, a dawkowanie ćwiczymy wyłącznie w podsumowaniach scenariuszy."
+  ],
+  "statyczna": true,
+  "kalkulator": false,
+  "pola_wprowadzania": false,
+  "zrodla": [
+    "Dz.U. 2025 poz. 576 (wykaz produktów leczniczych, zał. nr 1 pkt 31) — nazwy substancji i postaci.",
+    "Baza kart leków ZRM Trener, wersja 4.1.",
+    "Charakterystyki Produktów Leczniczych z Rejestru Produktów Leczniczych wskazane w bazie kart leków, sekcje 1, 2 i 6.5: skład ilościowy, stężenie i objętość opakowania."
+  ],
+  "zrodlo_etykieta": "Opracowanie własne na podstawie Dz.U. 2025 poz. 576 i ChPL z Rejestru Produktów Leczniczych.",
+  "bloki": [
+    {
+      "id": "jednostki-si",
+      "numer": 1,
+      "tytul": "Jednostki masy i objętości oraz zapis liczb",
+      "akapity": [
+        "Masa substancji czynnej jest podawana najczęściej w gramach (g), miligramach (mg) i mikrogramach (µg). Objętość roztworu podaje się w litrach (l) i mililitrach (ml).",
+        "Każdy kolejny przedrostek oznacza tysiąckrotną zmianę: 1 g = 1000 mg, 1 mg = 1000 µg, 1 l = 1000 ml. W drugą stronę: 1 mg = 0,001 g, 1 µg = 0,001 mg, 1 ml = 0,001 l."
+      ],
+      "tabela": {
+        "kolumny": [
+          "Zależność",
+          "Zapis"
+        ],
+        "wiersze": [
+          [
+            "gram i miligram",
+            "1 g = 1000 mg"
+          ],
+          [
+            "miligram i mikrogram",
+            "1 mg = 1000 µg"
+          ],
+          [
+            "litr i mililitr",
+            "1 l = 1000 ml"
+          ],
+          [
+            "mikrogram w miligramach",
+            "1 µg = 0,001 mg"
+          ],
+          [
+            "miligram w gramach",
+            "1 mg = 0,001 g"
+          ]
+        ]
+      },
+      "ostrzezenia": [
+        {
+          "tytul": "mg i µg różnią się 1000 razy",
+          "tresc": "1 mg to 1000 µg. Pomylenie mg z µg oznacza pomyłkę tysiąckrotną, dlatego jednostkę zawsze czyta się w całości, razem z liczbą."
+        },
+        {
+          "tytul": "mcg zamiast µg",
+          "tresc": "Zapis mcg oznacza to samo co µg, czyli mikrogram. Skrót mcg łatwo pomylić z mg, bo różni je tylko jedna litera."
+        },
+        {
+          "tytul": "Zero przed przecinkiem",
+          "tresc": "Liczbę mniejszą od 1 zapisuje się z zerem przed przecinkiem: 0,5, a nie ,5. Zapis bez zera łatwo przeoczyć i odczytać jako 5."
+        },
+        {
+          "tytul": "Zbędne zero po przecinku",
+          "tresc": "Nie dopisuje się zera po przecinku: 5, a nie 5,0. Jeśli przecinek zostanie przeoczony, 5,0 można odczytać jako 50."
+        }
+      ]
+    },
+    {
+      "id": "stezenie-procentowe",
+      "numer": 2,
+      "tytul": "Stężenie procentowe: zasada X% = X × 10 mg/ml",
+      "akapity": [
+        "Stężenie procentowe roztworu w zapisie masa/objętość oznacza liczbę gramów substancji w 100 ml roztworu.",
+        "1% = 1 g w 100 ml. Ponieważ 1 g = 1000 mg, to 1000 mg w 100 ml, czyli 10 mg w 1 ml. Stąd ogólna zasada: X% = X × 10 mg/ml.",
+        "Poniższe przykłady pokazują wyłącznie przeliczenie stężenia roztworu. Nie opisują ilości dla pacjenta."
+      ],
+      "tabela": {
+        "kolumny": [
+          "Roztwór",
+          "Zapis procentowy",
+          "Przeliczenie",
+          "Stężenie",
+          "Zgodność z ChPL"
+        ],
+        "wiersze": [
+          [
+            "sodu chlorek, roztwór izotoniczny",
+            "0,9%",
+            "0,9 × 10",
+            "9 mg/ml",
+            "1000 ml zawiera 9 g"
+          ],
+          [
+            "glukoza, roztwór do wlewu",
+            "5%",
+            "5 × 10",
+            "50 mg/ml",
+            "1000 ml zawiera 50 g"
+          ],
+          [
+            "glukoza, roztwór stężony",
+            "20%",
+            "20 × 10",
+            "200 mg/ml",
+            "1 ml zawiera 200 mg"
+          ],
+          [
+            "lidokaina, roztwór do wstrzykiwań",
+            "2%",
+            "2 × 10",
+            "20 mg/ml",
+            "1 ml zawiera 20 mg"
+          ],
+          [
+            "magnezu siarczan",
+            "20%",
+            "20 × 10",
+            "200 mg/ml",
+            "1 ml zawiera 200 mg"
+          ],
+          [
+            "sodu wodorowęglan",
+            "8,4%",
+            "8,4 × 10",
+            "84 mg/ml",
+            "ampułka 20 ml zawiera 1,68 g"
+          ],
+          [
+            "mannitol",
+            "15%",
+            "15 × 10",
+            "150 mg/ml",
+            "1 ml zawiera 150 mg"
+          ],
+          [
+            "adrenalina",
+            "0,1%",
+            "0,1 × 10",
+            "1 mg/ml",
+            "1 ml zawiera 1 mg"
+          ]
+        ]
+      },
+      "uwagi": [
+        "Zasada X × 10 dotyczy stężenia masa/objętość, czyli gramów w 100 ml. Nie stosuje się jej do stężeń objętościowych, na przykład do stężenia tlenu w mieszaninie gazów.",
+        "W bazie kart leków roztwór lidokainy do wstrzykiwań występuje jako 2%, czyli 20 mg/ml."
+      ]
+    },
+    {
+      "id": "zapis-stosunkowy",
+      "numer": 3,
+      "tytul": "Zapis stosunkowy 1:1000 i 1:10 000",
+      "akapity": [
+        "Zapis 1:X oznacza 1 część masową substancji w X częściach objętości roztworu, czyli 1 g substancji w X ml roztworu.",
+        "1:1000 = 1 g w 1000 ml = 1000 mg w 1000 ml = 1 mg/ml.",
+        "1:10 000 = 1 g w 10 000 ml = 1000 mg w 10 000 ml = 0,1 mg/ml.",
+        "Roztwór 1:1000 jest więc 10 razy bardziej stężony niż roztwór 1:10 000: 1 mg/ml wobec 0,1 mg/ml."
+      ],
+      "tabela": {
+        "kolumny": [
+          "Zapis stosunkowy",
+          "Znaczenie",
+          "Stężenie"
+        ],
+        "wiersze": [
+          [
+            "1:1000",
+            "1 g w 1000 ml",
+            "1 mg/ml"
+          ],
+          [
+            "1:10 000",
+            "1 g w 10 000 ml",
+            "0,1 mg/ml"
+          ]
+        ]
+      },
+      "przyklad_etykiety": {
+        "tytul": "Jak czytać zapis na przykładzie adrenaliny",
+        "tresc": "ChPL adrenaliny opisuje roztwór 0,1%, 1 mg/ml, także jako roztwór 1:1000. Ten sam roztwór można więc zapisać na trzy sposoby: 0,1%, 1 mg/ml oraz 1:1000. Roztwór 1:10 000 to 0,1 mg/ml. Jest to wyłącznie objaśnienie zapisu stężenia."
+      }
+    },
+    {
+      "id": "stezenie-a-zawartosc",
+      "numer": 4,
+      "tytul": "Stężenie w mg/ml a zawartość całej ampułki lub fiolki",
+      "akapity": [
+        "Stężenie mówi, ile substancji znajduje się w 1 ml roztworu. Zawartość całej ampułki lub fiolki to stężenie pomnożone przez objętość roztworu w opakowaniu.",
+        "Zawartość opakowania = stężenie × objętość opakowania. Zapis 150 mg/3 ml oznacza 150 mg w całej ampułce o objętości 3 ml, a nie 150 mg w 1 ml.",
+        "Dwie ampułki o tej samej zawartości mogą mieć różne objętości, a dwie ampułki o tej samej objętości mogą mieć różne stężenia. Dlatego na etykiecie czyta się osobno stężenie i osobno objętość."
+      ],
+      "tabela": {
+        "kolumny": [
+          "Substancja",
+          "Zapis na opakowaniu",
+          "Objętość",
+          "Stężenie",
+          "Obliczenie"
+        ],
+        "wiersze": [
+          [
+            "amiodaron",
+            "150 mg/3 ml",
+            "3 ml",
+            "50 mg/ml",
+            "150 mg ÷ 3 ml = 50 mg/ml"
+          ],
+          [
+            "furosemid",
+            "20 mg/2 ml",
+            "2 ml",
+            "10 mg/ml",
+            "20 mg ÷ 2 ml = 10 mg/ml"
+          ],
+          [
+            "fentanyl",
+            "100 µg/2 ml",
+            "2 ml",
+            "50 µg/ml",
+            "100 µg ÷ 2 ml = 50 µg/ml"
+          ],
+          [
+            "kwas traneksamowy",
+            "500 mg/5 ml",
+            "5 ml",
+            "100 mg/ml",
+            "500 mg ÷ 5 ml = 100 mg/ml"
+          ],
+          [
+            "adenozyna",
+            "6 mg/2 ml",
+            "2 ml",
+            "3 mg/ml",
+            "6 mg ÷ 2 ml = 3 mg/ml"
+          ]
+        ]
+      },
+      "uwagi": [
+        "Przykłady pokazują wyłącznie odczyt etykiety i przeliczenie stężenia. Nie opisują ilości dla pacjenta."
+      ]
+    },
+    {
+      "id": "wzory-i-krople",
+      "numer": 5,
+      "tytul": "Dwa wzory rachunkowe i przelicznik kropli",
+      "akapity": [
+        "Wzory są zapisane statycznie, do nauki i egzaminów. Karta nie zawiera kalkulatora."
+      ],
+      "wzory": [
+        {
+          "nazwa": "Wzór 1: objętość roztworu ze stężenia",
+          "wzor": "Objętość w ml = Ilość substancji w mg ÷ Stężenie w mg/ml",
+          "objasnienie": "Przed dzieleniem jednostki muszą być takie same. Jeśli ilość jest w µg, a stężenie w mg/ml, najpierw zamienia się µg na mg albo obie wartości wyraża w µg."
+        },
+        {
+          "nazwa": "Wzór 2: szybkość wlewu kroplowego",
+          "wzor": "Krople/min = Objętość w ml × Liczba kropli w 1 ml ÷ Czas w min",
+          "objasnienie": "Czas w godzinach zamienia się najpierw na minuty: 1 h = 60 min."
+        }
+      ],
+      "krople": {
+        "standard": "W standardowym zestawie do przetoczeń przyjmuje się 1 ml ≈ 20 kropli.",
+        "uwaga": "Aparat do przetoczeń krwi lub mikrokroplomierz ma inny przelicznik. Liczbę kropli w 1 ml zawsze sprawdza się na opakowaniu zestawu."
+      }
+    },
+    {
+      "id": "przyklady-rachunkowe",
+      "numer": 6,
+      "tytul": "Przykłady rachunkowe krok po kroku",
+      "akapity": [
+        "Przykłady są ćwiczeniami rachunkowymi do nauki i egzaminów. Pokazują tylko przeliczenia jednostek, stężeń i objętości."
+      ],
+      "przyklady": [
+        {
+          "numer": 1,
+          "tytul": "Zamiana µg na mg i objętość ze stężenia",
+          "tresc": "Ćwiczenie rachunkowe. Roztwór fentanylu ma stężenie 50 µg/ml. Jaka objętość tego roztworu zawiera 0,1 mg fentanylu?",
+          "kroki": [
+            "Zamiana jednostek: 0,1 mg = 0,1 × 1000 µg = 100 µg.",
+            "Obie wartości są teraz w µg, więc można je podzielić.",
+            "Objętość = 100 µg ÷ 50 µg/ml = 2 ml."
+          ],
+          "wynik": "2 ml roztworu o stężeniu 50 µg/ml zawiera 100 µg, czyli 0,1 mg fentanylu."
+        },
+        {
+          "numer": 2,
+          "tytul": "Zapis 20% na mg/ml i zawartość ampułki 10 ml",
+          "tresc": "Ćwiczenie rachunkowe. Magnezu siarczan 20% znajduje się w ampułce 10 ml. Jakie jest stężenie w mg/ml i ile substancji zawiera cała ampułka?",
+          "kroki": [
+            "Stężenie: 20% = 20 × 10 mg/ml = 200 mg/ml.",
+            "Zawartość ampułki: 200 mg/ml × 10 ml = 2000 mg.",
+            "Zamiana jednostek: 2000 mg = 2 g."
+          ],
+          "wynik": "Stężenie wynosi 200 mg/ml, a ampułka 10 ml zawiera 2000 mg, czyli 2 g siarczanu magnezu."
+        },
+        {
+          "numer": 3,
+          "tytul": "Porównanie zapisu 1:1000 i 1:10 000",
+          "tresc": "Ćwiczenie rachunkowe. Porównaj stężenie roztworu adrenaliny 1:1000 ze stężeniem roztworu 1:10 000.",
+          "kroki": [
+            "1:1000 = 1 g w 1000 ml = 1 mg/ml.",
+            "1:10 000 = 1 g w 10 000 ml = 0,1 mg/ml.",
+            "Iloraz stężeń: 1 mg/ml ÷ 0,1 mg/ml = 10."
+          ],
+          "wynik": "Roztwór 1:1000 jest 10 razy bardziej stężony niż roztwór 1:10 000. W 1 ml roztworu 1:1000 jest 1 mg, a w 1 ml roztworu 1:10 000 jest 0,1 mg."
+        },
+        {
+          "numer": 4,
+          "tytul": "Szybkość wlewu kroplowego",
+          "tresc": "Ćwiczenie rachunkowe. 500 ml roztworu ma przepłynąć w 60 min przez zestaw, w którym 1 ml ≈ 20 kropli. Ile kropli na minutę daje taki przepływ?",
+          "kroki": [
+            "Liczba kropli w całej objętości: 500 ml × 20 kropli/ml = 10 000 kropli.",
+            "Podział przez czas: 10 000 kropli ÷ 60 min = 166,67 kropli/min.",
+            "Zaokrąglenie do pełnej kropli: około 167 kropli/min."
+          ],
+          "wynik": "Około 167 kropli/min; dokładny wynik rachunku to 166,67 kropli/min."
+        }
+      ]
+    }
+  ],
+  "uwaga_iu": {
+    "id": "jednostki-miedzynarodowe",
+    "tytul": "Jednostki międzynarodowe IU i j.m.",
+    "tresc": "Jednostki międzynarodowe (IU, j.m.) określają aktywność biologiczną substancji, a nie jej masę. Nie istnieje jeden wspólny przelicznik jednostek międzynarodowych na miligramy, ponieważ dla każdej substancji, na przykład dla heparyny czy insuliny, wartość jest inna.",
+    "przyklady": [
+      "Heparyna sodowa: ChPL podaje 5 000 IU w 1 ml, czyli zapis w jednostkach aktywności.",
+      "Glukagon: ChPL podaje 1 mg (1 j.m.), czyli zależność właściwą tylko dla tej substancji."
+    ]
+  },
+  "stopka": [
+    "Treść do weryfikacji",
+    "Materiał edukacyjny do nauki i egzaminów — nie jest kalkulatorem dawek i nie służy do obliczeń przy pacjencie.",
+    "Karty leków (wskazania i przeciwwskazania) znajdziesz w dziale Leki, a dawkowanie ćwiczymy wyłącznie w podsumowaniach scenariuszy."
+  ]
+}

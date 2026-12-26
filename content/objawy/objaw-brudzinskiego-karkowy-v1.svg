@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Objaw Brudzińskiego karkowy — schemat badania">
+  <style>
+    text { font-family: Atkinson Hyperlegible, system-ui, -apple-system, sans-serif; }
+    [data-step] { transition: opacity 260ms ease; }
+  </style>
+  <rect width="360" height="220" rx="14" fill="var(--zrm-svg-bg, #f8fafc)" />
+  
+  
+  <rect x="10" y="10" width="185.4" height="21" rx="10.5" fill="var(--zrm-svg-highlight, #facc15)" />
+  <text x="102.7" y="23.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1b1b1f" letter-spacing="0.25">KROK 1 → 2 · ODRUCH ZGIĘCIA</text>
+  <text x="348" y="23.5" text-anchor="end" font-size="9.6" font-weight="700" fill="var(--zrm-svg-muted, #64748b)">Pozycja na wznak</text>
+  
+  <!-- Couch & pillow -->
+  <rect x="16" y="180" width="328" height="10" rx="5" fill="var(--zrm-svg-muted, #64748b)" fill-opacity="0.22" stroke="var(--zrm-svg-muted, #64748b)" stroke-width="1.1" />
+  <rect x="24" y="170" width="42" height="10" rx="5" fill="var(--zrm-svg-muted, #64748b)" fill-opacity="0.28" />
+  <!-- Torso -->
+  <path d="M68 162 L78 160 C92 150 116 150 134 154 L176 155 C188 155 196 160 196 169 L196 179 L72 179 Z"
+        fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.10" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2" stroke-linejoin="round" />
+  <!-- Arm resting -->
+  <path d="M96 162 L154 168 C160 169 160 175 153 175 L96 171" fill="var(--zrm-svg-bg, #f8fafc)" fill-opacity="0.6" stroke="var(--zrm-svg-muted, #64748b)" stroke-width="1.5" stroke-linecap="round" />
+  
+  <!-- Straight leg ghost (Step 1) -->
+  <g data-step="1">
+    <circle cx="52" cy="158" r="14.5" fill="var(--zrm-svg-accent, #1d4ed8)" fill-opacity="0.10" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="1.6" stroke-dasharray="4 3" />
+    <path d="M192 165 L312 168 L312 178 L192 179 Z" fill="var(--zrm-svg-accent, #1d4ed8)" fill-opacity="0.09" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="1.5" stroke-dasharray="5 3" />
+    <text x="14" y="72" font-size="9.4" font-weight="700" fill="var(--zrm-svg-accent, #1d4ed8)">1. Przygięcie głowy</text>
+    <text x="14" y="84" font-size="9" fill="var(--zrm-svg-muted, #64748b)">brodą do klatki</text>
+  </g>
+
+  <g data-step="2">
+    <!-- Flexed head raised toward chest -->
+    <circle cx="64" cy="142" r="14.5" fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.12" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2.1" />
+    <!-- Examiner hand behind occiput -->
+    <path d="M40 144 Q46 154 56 155" fill="none" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="5" stroke-linecap="round" />
+    <!-- Curved arrow flexing head -->
+    <path d="M48 124 Q64 112 78 124" fill="none" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M72 118 L80 125 L71 128" fill="none" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Reflex hip & knee flexion -->
+    <path d="M192 165 L242 112 C247 107 255 112 252 118 L206 175 Z" fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.13" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M244 113 L292 166 L284 176 L236 122 Z" fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.13" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2.1" stroke-linejoin="round" />
+    <!-- Reflex upward arrow -->
+    <path d="M248 156 L248 128" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M242 135 L248 126 L254 135" fill="none" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="248" cy="114" r="12" fill="var(--zrm-svg-warn, #dc2626)" fill-opacity="0.18" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.5" stroke-dasharray="3 2" />
+
+    
+  <rect x="212" y="48" width="138" height="34" rx="8" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.35" />
+  <text x="281" y="61.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">2. Odruchowe zgięcie</text>
+  <text x="281" y="73.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">bioder i kolan (+)</text>
+    <line x1="252" y1="102" x2="274" y2="82" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.4" />
+  </g>
+
+</svg>

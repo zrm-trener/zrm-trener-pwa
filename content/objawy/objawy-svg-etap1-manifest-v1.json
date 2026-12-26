@@ -1,0 +1,195 @@
+{
+  "version": "1.0.0",
+  "stage": "Etap 1",
+  "createdAt": "2026-12-26",
+  "viewBox": "0 0 360 220",
+  "cssVariables": {
+    "lightFallback": {
+      "--zrm-svg-bg": "#f8fafc",
+      "--zrm-svg-ink": "#1b1b1f",
+      "--zrm-svg-muted": "#64748b",
+      "--zrm-svg-accent": "#1d4ed8",
+      "--zrm-svg-warn": "#dc2626",
+      "--zrm-svg-ok": "#15803d",
+      "--zrm-svg-highlight": "#facc15"
+    },
+    "darkRecommended": {
+      "--zrm-svg-bg": "#13161e",
+      "--zrm-svg-ink": "#e2e8f2",
+      "--zrm-svg-muted": "#8b96a8",
+      "--zrm-svg-accent": "#adc6ff",
+      "--zrm-svg-warn": "#ff6154",
+      "--zrm-svg-ok": "#77daa1",
+      "--zrm-svg-highlight": "#f6e600"
+    }
+  },
+  "items": [
+    {
+      "id": "sym-goldflam",
+      "file": "objaw-goldflama-v1.svg",
+      "cardType": "symptom",
+      "category": "brzuch-moczowy",
+      "step1Label": "Krok 1: Ułożenie dłoni",
+      "step2Label": "Krok 2: Wstrząsanie"
+    },
+    {
+      "id": "sym-kernig",
+      "file": "objaw-kerniga-v1.svg",
+      "cardType": "symptom",
+      "category": "neurologia-oponowe",
+      "step1Label": "Krok 1: Zgięcie 90°",
+      "step2Label": "Krok 2: Wyprost (opór)"
+    },
+    {
+      "id": "sym-brudzinski-karkowy",
+      "file": "objaw-brudzinskiego-karkowy-v1.svg",
+      "cardType": "symptom",
+      "category": "neurologia-oponowe",
+      "step1Label": "Krok 1: Przygięcie głowy",
+      "step2Label": "Krok 2: Odruch zgięcia"
+    },
+    {
+      "id": "sym-sztywnosc-karku",
+      "file": "objaw-sztywnosc-karku-v1.svg",
+      "cardType": "symptom",
+      "category": "neurologia-oponowe",
+      "step1Label": "Krok 1: Dłoń pod potylicą",
+      "step2Label": "Krok 2: Opór karku"
+    },
+    {
+      "id": "sym-chelmonski",
+      "file": "objaw-chelmonskiego-v1.svg",
+      "cardType": "symptom",
+      "category": "brzuch-moczowy",
+      "step1Label": "Krok 1: Dłoń na podżebrzu",
+      "step2Label": "Krok 2: Wstrząsanie"
+    },
+    {
+      "id": "sym-blumberg",
+      "file": "objaw-blumberga-v1.svg",
+      "cardType": "symptom",
+      "category": "brzuch-moczowy",
+      "step1Label": "Krok 1: Powolny ucisk",
+      "step2Label": "Krok 2: Nagłe oderwanie"
+    },
+    {
+      "id": "sym-murphy",
+      "file": "objaw-murphyego-v1.svg",
+      "cardType": "symptom",
+      "category": "brzuch-moczowy",
+      "step1Label": "Krok 1: Palce pod łukiem",
+      "step2Label": "Krok 2: Przerwany wdech"
+    },
+    {
+      "id": "sym-rovsing",
+      "file": "objaw-rovsinga-v1.svg",
+      "cardType": "symptom",
+      "category": "brzuch-moczowy",
+      "step1Label": "Krok 1: Ucisk lewego dołu",
+      "step2Label": "Krok 2: Ból po prawej"
+    },
+    {
+      "id": "sym-jaworski",
+      "file": "objaw-jaworskiego-v1.svg",
+      "cardType": "symptom",
+      "category": "brzuch-moczowy",
+      "step1Label": "Krok 1: Ucisk + uniesienie",
+      "step2Label": "Krok 2: Opuszczanie + ból"
+    },
+    {
+      "id": "sym-lasegue",
+      "file": "objaw-laseguea-v1.svg",
+      "cardType": "symptom",
+      "category": "neurologia-oponowe",
+      "step1Label": "Krok 1: Wyprostowana noga",
+      "step2Label": "Krok 2: Unoszenie 30–60°"
+    },
+    {
+      "id": "sym-babinski",
+      "file": "objaw-babinskiego-v1.svg",
+      "cardType": "symptom",
+      "category": "neurologia-oponowe",
+      "step1Label": "Krok 1: Drażnienie podeszwy",
+      "step2Label": "Krok 2: Wyprost palucha"
+    },
+    {
+      "id": "sym-chvostek",
+      "file": "objaw-chvostka-v1.svg",
+      "cardType": "symptom",
+      "category": "stany-nagle",
+      "step1Label": "Krok 1: Opukanie przed uchem",
+      "step2Label": "Krok 2: Skurcz kącika ust"
+    },
+    {
+      "id": "sym-trousseau",
+      "file": "objaw-trousseau-v1.svg",
+      "cardType": "symptom",
+      "category": "stany-nagle",
+      "step1Label": "Krok 1: Mankiet > SBP",
+      "step2Label": "Krok 2: Ręka położnika"
+    },
+    {
+      "id": "sym-crt",
+      "file": "objaw-nawrot-kapilarny-crt-v1.svg",
+      "cardType": "symptom",
+      "category": "krazenie-oddechowy",
+      "step1Label": "Krok 1: Ucisk 5 s",
+      "step2Label": "Krok 2: Powrót ≤ 2 s"
+    },
+    {
+      "id": "triada-smierci",
+      "file": "triada-smierci-v1.svg",
+      "cardType": "triad",
+      "category": "triady-zespoly",
+      "triadNodes": [
+        "Hipotermia",
+        "Kwasica",
+        "Koagulopatia"
+      ]
+    },
+    {
+      "id": "triada-becka",
+      "file": "triada-becka-v1.svg",
+      "cardType": "triad",
+      "category": "triady-zespoly",
+      "triadNodes": [
+        "Hipotonia",
+        "Wypełnione żyły szyjne",
+        "Ściszone tony serca"
+      ]
+    },
+    {
+      "id": "triada-virchowa",
+      "file": "triada-virchowa-v1.svg",
+      "cardType": "triad",
+      "category": "triady-zespoly",
+      "triadNodes": [
+        "Uszkodzenie śródbłonka",
+        "Zwolnienie przepływu",
+        "Nadkrzepliwość"
+      ]
+    },
+    {
+      "id": "triada-cushinga",
+      "file": "triada-cushinga-v1.svg",
+      "cardType": "triad",
+      "category": "triady-zespoly",
+      "triadNodes": [
+        "Wzrost RR / szerokie ciśnienie tętna",
+        "Bradykardia",
+        "Zaburzenia oddechu"
+      ]
+    },
+    {
+      "id": "triada-charcota",
+      "file": "triada-charcota-v1.svg",
+      "cardType": "triad",
+      "category": "triady-zespoly",
+      "triadNodes": [
+        "Gorączka z dreszczami",
+        "Żółtaczka",
+        "Ból w prawym podżebrzu"
+      ]
+    }
+  ]
+}

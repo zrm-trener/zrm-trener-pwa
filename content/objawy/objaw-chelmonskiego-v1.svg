@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Objaw Chełmońskiego — schemat badania">
+  <style>
+    text { font-family: Atkinson Hyperlegible, system-ui, -apple-system, sans-serif; }
+    [data-step] { transition: opacity 260ms ease; }
+  </style>
+  <rect width="360" height="220" rx="14" fill="var(--zrm-svg-bg, #f8fafc)" />
+  
+  
+  <rect x="10" y="10" width="204" height="21" rx="10.5" fill="var(--zrm-svg-highlight, #facc15)" />
+  <text x="112" y="23.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1b1b1f" letter-spacing="0.25">KROK 1 → 2 · PRAWY ŁUK ŻEBROWY</text>
+  <text x="348" y="23.5" text-anchor="end" font-size="9.6" font-weight="700" fill="var(--zrm-svg-muted, #64748b)">Widok z przodu</text>
+  
+  <!-- Patient torso top-down (clear of top badge) -->
+  <ellipse cx="126" cy="56" rx="13" ry="13.5" fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.08" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="1.8" />
+  <path d="M82 82 C78 74 96 70 114 70 L138 70 C156 70 174 74 170 82
+           L166 146 C170 166 171 186 168 202 L84 202 C81 186 82 166 86 146 Z"
+        fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.08" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2" stroke-linejoin="round" />
+  <!-- Costal arch (ribs) -->
+  <path d="M90 122 Q109 102 126 102 Q143 102 162 122" fill="none" stroke="var(--zrm-svg-muted, #64748b)" stroke-width="1.5" stroke-dasharray="4 2.5" />
+  <!-- Midline & umbilicus -->
+  <line x1="126" y1="102" x2="126" y2="194" stroke="var(--zrm-svg-muted, #64748b)" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.6" />
+  <circle cx="126" cy="150" r="3" fill="none" stroke="var(--zrm-svg-muted, #64748b)" stroke-width="1.4" />
+  <!-- Patient's Right / Left markers -->
+  <text x="74" y="142" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--zrm-svg-muted, #64748b)">P</text>
+  <text x="178" y="142" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--zrm-svg-muted, #64748b)">L</text>
+  <g data-step="1">
+    <!-- Flat hand over right costal arch (viewer's left = patient's Right) -->
+    <rect x="86" y="98" width="38" height="22" rx="9" fill="var(--zrm-svg-accent, #1d4ed8)" fill-opacity="0.22" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2" />
+    <text x="10" y="166" font-size="9.2" font-weight="700" fill="var(--zrm-svg-accent, #1d4ed8)">1. Dłoń</text>
+    <text x="10" y="178" font-size="8.8" fill="var(--zrm-svg-muted, #64748b)">płasko na</text>
+    <text x="10" y="189" font-size="8.8" fill="var(--zrm-svg-muted, #64748b)">podżebrzu</text>
+    <line x1="56" y1="162" x2="94" y2="120" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="1.2" stroke-dasharray="3 2" />
+  </g>
+  <g data-step="2">
+    <!-- Target glow -->
+    <circle cx="105" cy="109" r="18" fill="var(--zrm-svg-warn, #dc2626)" fill-opacity="0.16" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.5" stroke-dasharray="3 2" />
+    <!-- Fist striking down -->
+    <rect x="92" y="54" width="30" height="19" rx="8.5" fill="var(--zrm-svg-accent, #1d4ed8)" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="1.5" />
+    <path d="M107 76 L107 95" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M101 89 L107 97 L113 89" fill="none" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    
+  <rect x="204" y="54" width="144" height="34" rx="8" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="1.35" />
+  <text x="276" y="67.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--zrm-svg-ink, #1b1b1f)">2. Delikatne wstrząsanie</text>
+  <text x="276" y="79.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="var(--zrm-svg-ink, #1b1b1f)">krawędzią drugiej dłoni ↓</text>
+    <line x1="204" y1="68" x2="124" y2="64" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="1.2" stroke-dasharray="3 2" />
+    
+  <rect x="204" y="114" width="144" height="34" rx="8" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.35" />
+  <text x="276" y="127.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">Ostry ból pod prawym</text>
+  <text x="276" y="139.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">łukiem żebrowym (+)</text>
+    <line x1="123" y1="112" x2="204" y2="128" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.4" />
+  </g>
+
+</svg>

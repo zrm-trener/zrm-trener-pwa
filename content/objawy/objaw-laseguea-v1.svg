@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Objaw Lasègue'a — schemat badania">
+  <style>
+    text { font-family: Atkinson Hyperlegible, system-ui, -apple-system, sans-serif; }
+    [data-step] { transition: opacity 260ms ease; }
+  </style>
+  <rect width="360" height="220" rx="14" fill="var(--zrm-svg-bg, #f8fafc)" />
+  
+  
+  <rect x="10" y="10" width="197.8" height="21" rx="10.5" fill="var(--zrm-svg-highlight, #facc15)" />
+  <text x="108.9" y="23.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1b1b1f" letter-spacing="0.25">KROK 1 → 2 · UNOSZENIE 30–60°</text>
+  <text x="348" y="23.5" text-anchor="end" font-size="9.6" font-weight="700" fill="var(--zrm-svg-muted, #64748b)">Pozycja na wznak</text>
+  
+  <!-- Couch & pillow -->
+  <rect x="16" y="180" width="328" height="10" rx="5" fill="var(--zrm-svg-muted, #64748b)" fill-opacity="0.22" stroke="var(--zrm-svg-muted, #64748b)" stroke-width="1.1" />
+  <rect x="24" y="170" width="42" height="10" rx="5" fill="var(--zrm-svg-muted, #64748b)" fill-opacity="0.28" />
+  <!-- Torso -->
+  <path d="M68 162 L78 160 C92 150 116 150 134 154 L176 155 C188 155 196 160 196 169 L196 179 L72 179 Z"
+        fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.10" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2" stroke-linejoin="round" />
+  <!-- Arm resting -->
+  <path d="M96 162 L154 168 C160 169 160 175 153 175 L96 171" fill="var(--zrm-svg-bg, #f8fafc)" fill-opacity="0.6" stroke="var(--zrm-svg-muted, #64748b)" stroke-width="1.5" stroke-linecap="round" />
+  
+  <!-- Resting straight leg -->
+  <path d="M192 165 L306 168 C312 168 316 164 318 157 C320 152 325 153 325 159 L322 178 L192 179 Z"
+        fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.06" stroke="var(--zrm-svg-muted, #64748b)" stroke-width="1.5" stroke-linejoin="round" />
+  <circle cx="52" cy="158" r="14.5" fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.10" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2" />
+
+  <g data-step="1">
+    <!-- Starting flat leg + examiner hand under heel -->
+    <rect x="296" y="166" width="16" height="10" rx="5" fill="var(--zrm-svg-accent, #1d4ed8)" />
+    <text x="14" y="70" font-size="9.4" font-weight="700" fill="var(--zrm-svg-accent, #1d4ed8)">1. Bierne unoszenie</text>
+    <text x="14" y="82" font-size="9" fill="var(--zrm-svg-muted, #64748b)">wyprostowanej nogi</text>
+  </g>
+
+  <g data-step="2">
+    <!-- Raised straight leg at ~45° -->
+    <path d="M190 165 L284 78 C289 74 296 80 291 86 L199 175 Z" fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.13" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M285 77 L294 64 C297 60 303 64 299 70 L291 85" fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.13" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2" />
+    <!-- Examiner hand supporting heel -->
+    <rect x="288" y="82" width="15" height="10" rx="5" transform="rotate(-40 295 87)" fill="var(--zrm-svg-accent, #1d4ed8)" />
+    <!-- 30-60° angle arc -->
+    <path d="M242 164 A52 52 0 0 0 228 128" fill="none" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="2.4" />
+    <text x="246" y="148" font-size="10" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">30–60°</text>
+    <!-- Sciatic radiating pain line -->
+    <path d="M196 168 L256 112" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="3.2" stroke-dasharray="5 3" stroke-linecap="round" />
+    <!-- Upward motion arrow -->
+    <path d="M306 144 Q314 118 302 98" fill="none" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M298 106 L301 96 L309 101" fill="none" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+  <rect x="108" y="44" width="146" height="34" rx="8" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.35" />
+  <text x="181" y="57.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">2. Ból wzdłuż nerwu</text>
+  <text x="181" y="69.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">kulszowego (30–60°)</text>
+    <line x1="216" y1="146" x2="180" y2="78" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.3" />
+  </g>
+
+</svg>

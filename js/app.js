@@ -18,6 +18,8 @@ import { profilScreen, ustawieniaScreen, wygladScreen, prywatnoscScreen, zakupSc
 import { adminScreen } from "./screens/admin.js";
 import { osluchiwanieHomeScreen, osluchiwanieLessonScreen, osluchiwanieQuizScreen, osluchiwanieLicensesScreen } from "./screens/osluchiwanie.js";
 import { algorytmDetailScreen } from "./screens/algorytmy.js";
+import { objawDetailScreen } from "./screens/objawy.js";
+import { jednostkiScreen } from "./screens/jednostki.js";
 
 const app = document.getElementById("app");
 const BOOT_AT = Date.now();
@@ -50,6 +52,9 @@ const ROUTES = [
   [/^\/wiedza$/, wiedzaScreen],
   [/^\/wiedza\/algorytmy$/, () => { sessionStorage.setItem("zrm-wiedza-seg", "algorytmy"); return wiedzaScreen(); }],
   [/^\/wiedza\/algorytmy\/([\w-]+)$/, (m) => algorytmDetailScreen(m[1])],
+  [/^\/wiedza\/objawy$/, () => { sessionStorage.setItem("zrm-wiedza-seg", "objawy"); return wiedzaScreen(); }],
+  [/^\/wiedza\/objawy\/([\w-]+)$/, (m) => objawDetailScreen(m[1])],
+  [/^\/wiedza\/jednostki-i-stezenia$/, () => jednostkiScreen()],
   [/^\/wiedza\/([\w-]+)$/, (m) => wiedzaItemScreen(m[1])],
   [/^\/postepy$/, postepyScreen],
   [/^\/profil$/, profilScreen],
