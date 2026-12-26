@@ -53,9 +53,12 @@ export async function loadObjawy() {
   return cache;
 }
 
+const TRIAD_COLORS = { accentLight: "#9e2a4b", bgLight: "#ffd9e2", accentDark: "#ff8ca8", bgDark: "#5c192d" };
 function catVars(c) {
   if (!c) return {};
-  return { "--oc-l": c.accentLight, "--ocb-l": c.bgLight, "--oc-d": c.accentDark, "--ocb-d": c.bgDark };
+  // QA2: „Triady i zespoły” w kolorach specyfikacji v1.1 (JSON ma #a33b20 — plik danych zostaje 1:1, nadpisanie tylko w UI).
+  const k = c.id === "triady-zespoly" ? TRIAD_COLORS : c;
+  return { "--oc-l": k.accentLight, "--ocb-l": k.bgLight, "--oc-d": k.accentDark, "--ocb-d": k.bgDark };
 }
 
 function banner(raw) {

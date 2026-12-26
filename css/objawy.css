@@ -5,9 +5,11 @@
 .seg.seg-wiedza button { min-height: 48px; font-size: 12px; font-weight: 700; letter-spacing: -0.15px; padding-left: 4px; padding-right: 4px; gap: 2px; }
 .seg.seg-wiedza button[aria-pressed="true"] { background: #f6e600; color: #1f1c00; }
 
-/* kolory kategorii: jasny domyślnie, ciemny przez data-mode */
-.obj-panel, .obj-detail { --oc: var(--oc-l, #26313e); --ocb: var(--ocb-l, #e2e8f0); }
-:root[data-mode="dark"] .obj-panel, :root[data-mode="dark"] .obj-detail { --oc: var(--oc-d, #f6e600); --ocb: var(--ocb-d, #334155); }
+/* kolory kategorii: jasny domyślnie, ciemny przez data-mode.
+   QA2: --oc/--ocb wyliczane bezpośrednio na elemencie, który ma inline --oc-l/--oc-d (chip, karta, chip „podobne”),
+   a nie na kontenerze — inaczej dziedziczyłyby kolor kontenera i wszystkie kategorie wyglądałyby tak samo. */
+.obj-chip, .obj-card, .obj-sim { --oc: var(--oc-l, #26313e); --ocb: var(--ocb-l, #e2e8f0); }
+:root[data-mode="dark"] .obj-chip, :root[data-mode="dark"] .obj-card, :root[data-mode="dark"] .obj-sim { --oc: var(--oc-d, #f6e600); --ocb: var(--ocb-d, #334155); }
 
 .obj-banner { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--uwaga-container); color: var(--uwaga-on-container); font-size: 13px; line-height: 1.35; font-weight: 700; }
 .obj-banner .mark { flex: none; }
@@ -27,8 +29,8 @@
 .obj-chip[aria-pressed="true"] { background: var(--ocb, var(--secondary-container)); border-color: var(--ocb, transparent); color: var(--oc, var(--on-surface)); }
 :root[data-mode="light"] .obj-chip[aria-pressed="true"] { color: #1b1b1f; }
 :root[data-mode="dark"] .obj-chip[aria-pressed="true"] { color: #f1f3f8; }
-.obj-chip.all { --oc: #26313e; --ocb: #26313e; }
-:root[data-mode="dark"] .obj-panel .obj-chip.all { --oc: #f6e600; --ocb: #f6e600; }
+.obj-chip.obj-chip.all { --oc: #26313e; --ocb: #26313e; }
+:root[data-mode="dark"] .obj-chip.obj-chip.all { --oc: #f6e600; --ocb: #f6e600; }
 .obj-chip.all[aria-pressed="true"] { color: #ffffff; }
 :root[data-mode="dark"] .obj-chip.all[aria-pressed="true"] { color: #1f1c00; }
 .obj-chip[aria-pressed="true"] .obj-chip-chk { display: inline; }
