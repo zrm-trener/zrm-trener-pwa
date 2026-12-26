@@ -2,25 +2,25 @@
   "scenarios": [
     {
       "id": "nzk-vf-01",
-      "title": "NZK w karetce – migotanie komór (VF)",
+      "title": "NZK w karetce – nagłe zatrzymanie krążenia w trakcie transportu",
       "status": "testowy",
       "category": "als",
-      "level": "Średni",
-      "estimatedMinutes": 7,
+      "level": "Średni / Zaawansowany",
+      "estimatedMinutes": 12,
       "free": true,
-      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
-      "file": "01-nzk-vf.json"
+      "playerRole": "Ratownik medyczny – kierownik ZRM typu P",
+      "file": "01-nzk-vf-v2.0.json"
     },
     {
       "id": "anafilaksja-01",
-      "title": "Anafilaksja po użądleniu",
+      "title": "Anafilaksja po użądleniu – wstrząs anafilaktyczny",
       "status": "testowy",
       "category": "als",
-      "level": "Podstawowy",
-      "estimatedMinutes": 5,
+      "level": "Średniozaawansowany",
+      "estimatedMinutes": 14,
       "free": true,
-      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
-      "file": "02-anafilaksja.json"
+      "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
+      "file": "02-anafilaksja-v2.0.json"
     },
     {
       "id": "hipoglikemia-01",

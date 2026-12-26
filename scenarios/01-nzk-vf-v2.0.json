@@ -1,0 +1,4616 @@
+{
+  "id": "nzk-vf-01",
+  "version": "2.0",
+  "title": "NZK w karetce – nagłe zatrzymanie krążenia w trakcie transportu",
+  "status": "Treść do weryfikacji",
+  "banner": "Treść do weryfikacji · Materiał edukacyjny, nie do użytku przy pacjencie",
+  "category": "Kardiologia / ALS",
+  "playerRole": "Ratownik medyczny – kierownik ZRM typu P",
+  "team": "Zespół podstawowy P (2 ratowników medycznych)",
+  "area": "Kardiologia / ALS",
+  "level": "Średni / Zaawansowany",
+  "estimatedMinutes": 12,
+  "free": true,
+  "contentUpdated": "2026-12-26",
+  "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie. Nie jest wyrobem medycznym ani protokołem klinicznym. Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+  "startNodeId": "krok-w",
+  "scene": "Przedział medyczny ambulansu w trakcie transportu pacjenta z domu na SOR. Do szpitala z całodobową pracownią hemodynamiki pozostało ok. 12 minut, do najbliższego szpitala powiatowego bez hemodynamiki ok. 8 minut. W przedziale jest kierownik ZRM, partner prowadzi karetkę, a z przodu jedzie żona pacjenta.",
+  "dispatch": {
+    "title": "Transport pilny – ból w klatce piersiowej",
+    "text": "Mężczyzna, 62 lata, silny gniotący ból za mostkiem od ok. 40 minut, blady i spocony. ZRM rozpoczął pilny transport do szpitala (ok. 12 minut do ośrodka z pracownią hemodynamiki). Stan pacjenta w karetce wymaga pilnej oceny i przygotowania na nagłe pogorszenie."
+  },
+  "reviewStatus": "Treść do weryfikacji",
+  "cardFile": "01-nzk-vf-v2.0.md",
+  "cardVersion": "2.0",
+  "guidelinesBasis": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału. Wykaz leków ratownika medycznego: Dz.U. 2025 poz. 576.",
+  "sourceFormula": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+  "legalOpinionRef": "Materiał edukacyjny, nie wyrób medyczny; wyłącznie nazwy międzynarodowe INN w interfejsie użytkownika; próg zaliczenia jest progiem dydaktycznym.",
+  "paramSchema": [
+    {
+      "id": "spo2",
+      "label": "Saturacja (SpO₂)",
+      "unit": "%",
+      "primary": true,
+      "favorable": {
+        "toward": [
+          94,
+          98
+        ],
+        "note": "Cel SpO₂ 94–98% w opiece poresuscytacyjnej; unikanie zarówno hipoksemii, jak i hiperoksji."
+      }
+    },
+    {
+      "id": "oddech",
+      "label": "Częstość oddechów",
+      "unit": "/min",
+      "primary": true,
+      "favorable": {
+        "toward": [
+          12,
+          20
+        ]
+      }
+    },
+    {
+      "id": "tetno",
+      "label": "Tętno",
+      "unit": "/min",
+      "primary": true,
+      "favorable": {
+        "toward": [
+          60,
+          100
+        ]
+      }
+    },
+    {
+      "id": "rr",
+      "label": "Ciśnienie tętnicze",
+      "unit": "mmHg",
+      "favorable": {
+        "toward": [
+          100,
+          140
+        ],
+        "component": "systolic",
+        "parse": "pierwsza liczba przed znakiem / (ciśnienie skurczowe)"
+      }
+    },
+    {
+      "id": "etco2",
+      "label": "EtCO₂ (kapnometria)",
+      "unit": "mmHg",
+      "favorable": {
+        "toward": [
+          35,
+          45
+        ]
+      }
+    }
+  ],
+  "assessmentSchema": [
+    {
+      "id": "avpu",
+      "label": "Przytomność (AVPU)",
+      "unit": "",
+      "note": "Wynik oceny stanu świadomości spoza monitora."
+    }
+  ],
+  "deteriorationLadder": {
+    "stages": [
+      {
+        "id": 0,
+        "label": "Stan wyjściowy / skuteczna odpowiedź na leczenie",
+        "params": {
+          "spo2": {
+            "value": "94",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "18",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "96",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "110/68",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "37",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "A",
+            "trend": "none"
+          }
+        }
+      },
+      {
+        "id": 1,
+        "label": "Pogorszenie perfuzji i narastająca hipoksja",
+        "params": {
+          "spo2": {
+            "value": "88",
+            "trend": "down"
+          },
+          "oddech": {
+            "value": "26",
+            "trend": "up"
+          },
+          "tetno": {
+            "value": "118",
+            "trend": "up"
+          },
+          "rr": {
+            "value": "92/58",
+            "trend": "down"
+          },
+          "etco2": {
+            "value": "12",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "V",
+            "trend": "down"
+          }
+        }
+      },
+      {
+        "id": 2,
+        "label": "Ciężka niestabilność krążeniowo-oddechowa / niska jakość perfuzji",
+        "params": {
+          "spo2": {
+            "value": "80",
+            "trend": "down"
+          },
+          "oddech": {
+            "value": "8",
+            "trend": "down"
+          },
+          "tetno": {
+            "value": "136",
+            "trend": "up"
+          },
+          "rr": {
+            "value": "74/45",
+            "trend": "down"
+          },
+          "etco2": {
+            "value": "9",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "P",
+            "trend": "down"
+          }
+        }
+      },
+      {
+        "id": 3,
+        "label": "Załamanie krążenia / wtórne zatrzymanie krążenia",
+        "params": {
+          "spo2": {
+            "value": "—",
+            "trend": "down"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "down"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "down"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "down"
+          },
+          "etco2": {
+            "value": "8",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "down"
+          }
+        },
+        "node": "nzk-1"
+      }
+    ],
+    "transitions": {
+      "bladKrytyczny": -2,
+      "bladNiekrytyczny": -1,
+      "timeout": -1,
+      "bezczynnoscCoEverySec": -1
+    },
+    "rule": "Każdy błąd przesuwa pacjenta w dół drabiny pogorszenia (błąd krytyczny o 2 etapy, błąd niekrytyczny lub brak decyzji w czasie o 1 etap). Osiągnięcie etapu 3 uruchamia ścieżkę ratunkową wtórnego załamania krążenia i skutkuje niezaliczeniem scenariusza.",
+    "afterArrest": "Po przejściu do ścieżki wtórnego załamania krążenia scenariusz toczy się do końca, ścieżka jest oceniana osobno, a wynik całego scenariusza pozostaje niezaliczony.",
+    "engineRule": {
+      "oneShiftPerStep": true,
+      "shiftBy": "najgorszy błąd w danym kroku (krytyczny −2, niekrytyczny lub timeout −1)",
+      "delayCountedAt": "zamknięcie kroku",
+      "nzkMidStepInEveryStep": true
+    }
+  },
+  "engineRules": {
+    "ekgDurationSec": 10,
+    "deteriorationLadder": {
+      "oneShiftPerStep": true,
+      "shiftByWorstErrorInStep": true,
+      "delayCountedAtStepClose": true,
+      "nzkMidStepOnlyOnCritical": true,
+      "nzkMidStepInEveryStep": true,
+      "weightsUnchanged": {
+        "bladKrytyczny": -2,
+        "bladNiekrytyczny": -1,
+        "timeout": -1
+      }
+    },
+    "stepOmission": {
+      "oneErrorPerOmittedStep": true,
+      "severity": "najsurowszy brak w tym kroku",
+      "appliesTo": "pominięcie całego kroku oraz ponowna ocena po powrocie krążenia",
+      "partialMissingInKrok1And1b": true,
+      "partialMissingInKrok1And1bRule": "jeden błąd na każdą brakującą grupę wymaganą"
+    },
+    "paramsAfterMerge": {
+      "mode": "closestToFavorable",
+      "tieBreak": "laterDrug"
+    },
+    "monitorDelayAfterOxygenSec": {
+      "value": 20,
+      "spillToNextStepIfClosedEarly": true
+    },
+    "paramsAfterCombos": {
+      "node": "krok-6",
+      "requiresEngineRule": true
+    }
+  },
+  "interactiveNodeTypes": {
+    "checklist": [
+      "krok-w (subtype: history)"
+    ],
+    "assessment": [
+      "krok-1",
+      "krok-8 (subtype: reassessment)"
+    ],
+    "drugSelection": "krok-6",
+    "oxygenTherapy": "krok-9",
+    "handover": "krok-11"
+  },
+  "passRule": {
+    "noCritical": true,
+    "maxNonCriticalErrors": 1,
+    "timeoutFails": true,
+    "note": "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.",
+    "afterCriticalContinues": true,
+    "afterArrestFails": true
+  },
+  "nodes": {
+    "krok-w": {
+      "id": "krok-w",
+      "type": "checklist",
+      "subtype": "history",
+      "stepTitle": "Krok 0 · Wywiad ukierunkowany",
+      "description": "Mężczyzna, 62 lata, leży na noszach w pozycji półsiedzącej w ambulansie. Skarży się na silny, gniotący ból za mostkiem od ok. 40 minut, jest blady i zlany zimnym potem. Partner właśnie rusza w stronę szpitala, a z przodu jedzie żona pacjenta. Zbierz szybki, ukierunkowany wywiad (SAMPLE / OPQRST).",
+      "situation": "Mężczyzna, 62 lata, na noszach w ambulansie, blady i spocony, trzyma rękę na mostku. Żona siedzi z przodu i ma przy sobie kartę leków męża.",
+      "question": "Które pytania zadajesz pacjentowi i jego żonie? (Można zaznaczyć wiele.)",
+      "timeLimitSec": 60,
+      "timeoutNext": "krok-1",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak zebrania wywiadu w wyznaczonym czasie oznacza brak kluczowych informacji o chorobach, lekach, alergiach i czasie początku objawów. Próg czasowy jest progiem dydaktycznym.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Przechodzisz do pomiarów bez kluczowych danych z wywiadu.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "92",
+            "trend": "down"
+          },
+          "oddech": {
+            "value": "24",
+            "trend": "up"
+          },
+          "tetno": {
+            "value": "112",
+            "trend": "up"
+          },
+          "rr": {
+            "value": "102/64",
+            "trend": "down"
+          },
+          "etco2": {
+            "value": "35",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "A",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "93",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "22",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "108",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "105/65",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "36",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "A",
+          "trend": "none"
+        }
+      },
+      "items": [
+        {
+          "id": "w-poczatek",
+          "label": "Kiedy dokładnie zaczął się ból i w jakich okolicznościach?",
+          "required": true,
+          "distractor": false,
+          "group": "kliniczne",
+          "answer": "Zaczęło się nagle ok. 40 minut temu w spoczynku, po wejściu po schodach ból nie ustąpił.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-charakter",
+          "label": "Jaki jest charakter bólu i czy promieniuje?",
+          "required": true,
+          "distractor": false,
+          "group": "kliniczne",
+          "answer": "Silny, gniotący ból za mostkiem, 8 na 10, promieniuje do lewego barku i żuchwy.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-objawy-tow",
+          "label": "Czy występują objawy towarzyszące: duszność, nudności, zlewne poty, zawroty głowy?",
+          "required": true,
+          "distractor": false,
+          "group": "kliniczne",
+          "answer": "Tak, silne zlewne poty, uczucie braku powietrza i lekkie mdłości.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-choroby",
+          "label": "Na jakie choroby przewlekłe choruje pacjent?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Nadciśnienie tętnicze od 10 lat, cukrzyca typu 2, hipercholesterolemia. Nie miał wcześniej zawału.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-leki",
+          "label": "Jakie leki przyjmuje na stałe i czy zażył coś dziś doraźnie?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Przyjmuje ramipryl, metforminę i atorwastatynę. Dziś nie brał żadnych leków przeciwbólowych ani azotanów.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-pde5",
+          "label": "Czy w ciągu ostatnich 24–48 godzin przyjmował leki na zaburzenia erekcji (inhibitory PDE-5)?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Nie, stanowczo zaprzecza.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-alergie",
+          "label": "Czy pacjent ma jakieś uczulenia, zwłaszcza na leki?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Nie ma znanych alergii na leki ani pokarmy.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-posilek",
+          "label": "Kiedy jadł i pił ostatni posiłek?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Około 3 godziny temu zjadł lekkie śniadanie i wypił herbatę.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-krwawienia",
+          "label": "Czy były niedawno krwawienia z przewodu pokarmowego, udar lub zabiegi operacyjne?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Nie, żadnych krwawień, udaru ani operacji w ostatnich latach.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-palenie",
+          "label": "Czy pali papierosy lub miał w rodzinie wczesne choroby serca?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Pali ok. 15 papierosów dziennie od 30 lat; ojciec zmarł nagle na zawał w wieku 60 lat.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-dystr-1",
+          "label": "Jaki zawód wykonywał pacjent przed emeryturą?",
+          "required": false,
+          "distractor": true,
+          "group": "dystraktor",
+          "answer": "Był kierowcą ciężarówki, ale to nie pomaga teraz w pilnej ocenie stanu zagrożenia życia."
+        },
+        {
+          "id": "w-dystr-2",
+          "label": "Kiedy pacjent ostatni raz był u okulisty?",
+          "required": false,
+          "distractor": true,
+          "group": "dystraktor",
+          "answer": "Dwa lata temu po okulary do czytania – informacja nieistotna klinicznie w tej sytuacji."
+        },
+        {
+          "id": "w-dystr-3",
+          "label": "Czy pacjent szczepił się przeciwko kleszczowemu zapaleniu mózgu?",
+          "required": false,
+          "distractor": true,
+          "group": "dystraktor",
+          "answer": "Nie – pytanie niezwiązane z obecnym ostrym bólem w klatce piersiowej."
+        },
+        {
+          "id": "w-dystr-4",
+          "label": "Czy w mieszkaniu są zwierzęta domowe?",
+          "required": false,
+          "distractor": true,
+          "group": "dystraktor",
+          "answer": "Pies, został pod opieką sąsiadki – brak znaczenia w ostrym stanie kardiologicznym."
+        },
+        {
+          "id": "w-dystr-5",
+          "label": "Gdzie pacjent planował spędzić tegoroczny urlop?",
+          "required": false,
+          "distractor": true,
+          "group": "dystraktor",
+          "answer": "Pytanie całkowicie zbędne w sytuacji zagrożenia życia."
+        },
+        {
+          "id": "w-dystr-6",
+          "label": "Jaką grupę krwi ma żona pacjenta?",
+          "required": false,
+          "distractor": true,
+          "group": "dystraktor",
+          "answer": "Informacja bez znaczenia dla postępowania z pacjentem."
+        }
+      ],
+      "finish": {
+        "label": "Przejdź do badania i monitorowania",
+        "next": "krok-1"
+      },
+      "next": "krok-1",
+      "scoring": {
+        "rule": "Pominięcie pytań wymaganych w wywiadzie stanowi błąd niekrytyczny. Pytania nieistotne nie dają kary, lecz zabierają cenny czas.",
+        "missingRequired": "błąd niekrytyczny",
+        "missingRequiredOneError": true,
+        "distractorPenalty": 0,
+        "stepOmission": {
+          "oneError": true,
+          "severity": "błąd niekrytyczny",
+          "appliesTo": "pominięcie całego kroku"
+        },
+        "partialMissing": {
+          "oneErrorPerMissingRequiredGroup": false,
+          "missingRequiredOneError": true
+        }
+      },
+      "explanation": "Szybki wywiad ukierunkowany (SAMPLE / OPQRST) u chorego z bólem w klatce piersiowej pozwala ocenić prawdopodobieństwo ostrego zespołu wieńcowego, czas trwania objawów oraz przeciwwskazania do leków (alergie, krwawienia, inhibitory PDE-5) i czas ostatniego posiłku.",
+      "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+    },
+    "krok-1": {
+      "id": "krok-1",
+      "type": "assessment",
+      "stepTitle": "Krok 1 · Wstępna ocena i podłączenie monitora",
+      "description": "Pacjent nadal silnie spocony, skarży się na narastający ucisk w klatce piersiowej i zawroty głowy. Monitor w karetce nie jest jeszcze podłączony. Wykonaj pomiary parametrów życiowych oraz 12-odprowadzeniowe EKG.",
+      "situation": "Pacjent na noszach w karetce, blady, spocony, mówi przerywanym głosem, że robi mu się słabo. Żaden czujnik monitora nie jest jeszcze podłączony.",
+      "question": "Jakie pomiary wykonujesz i jakie czujniki podłączasz? (Wybierz czynności, a następnie zakończ krok.)",
+      "timeLimitSec": 90,
+      "timeoutNext": "krok-2",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Opóźnienie podstawowego monitorowania u chorego z ostrym bólem w klatce piersiowej pozbawia zespół kluczowych danych przed załamaniem krążenia.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Stan pacjenta gwałtownie się pogarsza w trakcie jazdy.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "90",
+            "trend": "down"
+          },
+          "oddech": {
+            "value": "25",
+            "trend": "up"
+          },
+          "tetno": {
+            "value": "118",
+            "trend": "up"
+          },
+          "rr": {
+            "value": "96/60",
+            "trend": "down"
+          },
+          "etco2": {
+            "value": "34",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "V",
+            "trend": "down"
+          }
+        }
+      },
+      "monitorHidden": true,
+      "params": {
+        "spo2": {
+          "value": "93",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "22",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "108",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "105/65",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "36",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "A",
+          "trend": "none"
+        }
+      },
+      "groups": [
+        {
+          "id": "spo2",
+          "label": "Saturacja i tętno (pulsoksymetr)",
+          "required": true,
+          "missingCritical": true
+        },
+        {
+          "id": "oddech",
+          "label": "Ocena oddechu",
+          "required": true,
+          "missingCritical": false
+        },
+        {
+          "id": "cisnienie",
+          "label": "Ciśnienie tętnicze (NIBP)",
+          "required": true,
+          "missingCritical": false
+        },
+        {
+          "id": "przytomnosc",
+          "label": "Przytomność (AVPU)",
+          "required": false,
+          "missingCritical": false
+        },
+        {
+          "id": "dodatkowe",
+          "label": "Badania dodatkowe (EKG, glikemia, temperatura)",
+          "required": true,
+          "missingCritical": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "a-pulsoksymetr",
+          "label": "Pulsoksymetr (SpO₂ i tętno)",
+          "group": "spo2",
+          "delaySec": 5,
+          "reveals": [
+            "spo2",
+            "tetno"
+          ],
+          "result": "SpO₂ 93%, tętno 108/min, miarowe, słabo wypełnione."
+        },
+        {
+          "id": "a-oddech",
+          "label": "Ocena oddechu (częstość i wysiłek)",
+          "group": "oddech",
+          "delaySec": 15,
+          "reveals": [
+            "oddech"
+          ],
+          "result": "Oddech 22/min, przyspieszony, symetryczne unoszenie klatki piersiowej."
+        },
+        {
+          "id": "a-nibp",
+          "label": "Ciśnieniomierz automatyczny (NIBP)",
+          "group": "cisnienie",
+          "delaySec": 25,
+          "reveals": [
+            "rr"
+          ],
+          "result": "Ciśnienie tętnicze 105/65 mmHg."
+        },
+        {
+          "id": "a-avpu",
+          "label": "Ocena przytomności (AVPU)",
+          "group": "przytomnosc",
+          "delaySec": 3,
+          "reveals": [
+            "avpu"
+          ],
+          "result": "AVPU: A (przytomny, ale podsypiający, skarży się na mroczki przed oczami)."
+        },
+        {
+          "id": "a-ekg",
+          "label": "EKG 12-odprowadzeniowe",
+          "group": "dodatkowe",
+          "delaySec": 10,
+          "reveals": [],
+          "result": "W zapisie 12-odprowadzeniowym widoczne uniesienie odcinka ST w odprowadzeniach V1–V4 z towarzyszącą tachykardią 108/min."
+        },
+        {
+          "id": "a-glikemia",
+          "label": "Glukometr (glikemia włośniczkowa)",
+          "group": "dodatkowe",
+          "delaySec": 20,
+          "reveals": [],
+          "result": "Glikemia 138 mg/dl."
+        },
+        {
+          "id": "a-termometr",
+          "label": "Termometr (temperatura ciała)",
+          "group": "dodatkowe",
+          "delaySec": 15,
+          "reveals": [],
+          "result": "Temperatura 36,6°C."
+        },
+        {
+          "id": "a-etco2",
+          "label": "Kapnometria (EtCO₂)",
+          "group": "dodatkowe",
+          "delaySec": 5,
+          "reveals": [
+            "etco2"
+          ],
+          "result": "EtCO₂ 36 mmHg, prawidłowy zapis kapnograficzny."
+        }
+      ],
+      "backgroundDrift": {
+        "everySec": 20,
+        "deltas": {
+          "spo2": -1,
+          "tetno": 4,
+          "oddech": 1
+        }
+      },
+      "finish": {
+        "label": "Zakończ pomiary",
+        "next": "krok-2"
+      },
+      "next": "krok-2",
+      "scoring": {
+        "rule": "Pominięcie całego kroku oznacza jeden błąd o wadze najsurowszego braku (krytyczny przy braku pulsoksymetrii). Częściowy brak wymaganych grup skutkuje błędem za każdą brakującą grupę wymaganą.",
+        "missingRequiredOneError": true,
+        "stepOmission": {
+          "oneError": true,
+          "severity": "najsurowszy brak w kroku",
+          "appliesTo": "pominięcie całego kroku"
+        },
+        "partialMissing": {
+          "oneErrorPerMissingRequiredGroup": true
+        }
+      },
+      "paramsAfter": {
+        "spo2": {
+          "value": "93",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "22",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "108",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "105/65",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "36",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "A",
+          "trend": "none"
+        }
+      },
+      "paramsAfterIfMissingRequired": {
+        "spo2": {
+          "value": "90",
+          "trend": "down"
+        },
+        "oddech": {
+          "value": "24",
+          "trend": "up"
+        },
+        "tetno": {
+          "value": "116",
+          "trend": "up"
+        },
+        "rr": {
+          "value": "98/60",
+          "trend": "down"
+        },
+        "etco2": {
+          "value": "35",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "V",
+          "trend": "down"
+        }
+      },
+      "explanation": "U pacjenta z podejrzeniem ostrego zespołu wieńcowego kluczowe jest szybkie podłączenie monitora (SpO₂, tętno, NIBP, ocena oddechu) oraz wykonanie 12-odprowadzeniowego EKG w celu potwierdzenia uniesienia ST i przygotowania teletransmisji oraz gotowości defibrylatora.",
+      "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+    },
+    "krok-2": {
+      "id": "krok-2",
+      "type": "decision",
+      "stepTitle": "Krok 2 · Nagła utrata przytomności w ambulansie",
+      "description": "Chwilę po pomiarach pacjent nagle milknie, głowa opada na bok, oczy uciekają w górę. Nie reaguje na głośne wołanie ani potrząsanie za barki. Zauważasz jedynie dwa powolne, łapiące powietrze westchnięcia, a na tętnicy szyjnej nie wyczuwasz tętna. Na ekranie podłączonego monitora pojawiła się nagle chaotyczna, nieregularna linia falista o zmiennej amplitudzie, bez rozpoznawalnych załamków P i bez zespołów QRS.",
+      "situation": "Pacjent nagle stracił przytomność w jadącym ambulansie. Brak reakcji, oddech agonalny, brak tętna. Na monitorze pojawił się chaotyczny, nieregularny zapis falisty o zmiennej amplitudzie bez zespołów QRS.",
+      "question": "Jaka jest Twoja pierwsza decyzja?",
+      "timeLimitSec": 15,
+      "timeoutNext": "krok-3",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Każda sekunda zwłoki w rozpoczęciu uciśnięć klatki piersiowej i przygotowaniu defibrylacji drastycznie zmniejsza szanse przeżycia. Próg czasowy jest progiem dydaktycznym.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Brak natychmiastowej reakcji powoduje głębokie niedotlenienie mięśnia sercowego i mózgu.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "down"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "down"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "down"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "down"
+          },
+          "etco2": {
+            "value": "8",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "down"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "down"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "down"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "down"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "down"
+        },
+        "etco2": {
+          "value": "10",
+          "trend": "down"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "down"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-rko-defib",
+          "label": "Polecić bezpieczne zatrzymanie ambulansu, natychmiast rozpocząć wysokiej jakości uciśnięcia klatki piersiowej (30:2) i jak najszybciej nakleić elektrody defibrylatora do oceny rytmu",
+          "next": "krok-3",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "timeBonusMax": 10,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "15",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "W świadkowanym zatrzymaniu krążenia w ambulansie priorytetem jest bezpieczeństwo zespołu (zatrzymanie pojazdu), natychmiastowe rozpoczęcie wysokiej jakości uciśnięć klatki piersiowej (głębokość 5–6 cm, częstość 100–120/min, pełna relaksacja) i jak najszybsze nałożenie elektrod defibrylatora. Oddech agonalny jest objawem zatrzymania krążenia.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-adr-od-razu",
+          "label": "Najpierw podać adrenalinę 1 mg dożylnie, zanim rozpoczniesz uciśnięcia i przygotujesz defibrylator",
+          "next": "krok-3",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "8",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Lek nie zastępuje uciśnięć klatki piersiowej ani wczesnej defibrylacji. W rytmie do defibrylacji podanie adrenaliny przed trzecim wyładowaniem jest błędem priorytetów i opóźnia kluczową interwencję.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-glikemia",
+          "label": "Sprawdzić najpierw glikemię z palca i poczekać, czy oddech sam się wyrówna",
+          "next": "krok-3",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "7",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Pojedyncze agonalne westchnięcia nie są prawidłowym oddechem. Pomiar glikemii ani obserwacja nie mogą opóźniać resuscytacji i defibrylacji w nagłym zatrzymaniu krążenia.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-intubacja-pierwsza",
+          "label": "Od razu zaintubować pacjenta w jadącym ambulansie przed rozpoczęciem uciśnięć i defibrylacji",
+          "next": "krok-3",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "8",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Próba intubacji przed rozpoczęciem uciśnięć i pierwszą defibrylacją powoduje krytyczną zwłokę w perfuzji mózgu i mięśnia sercowego oraz naraża zespół w poruszającym się pojeździe.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        }
+      ]
+    },
+    "krok-3": {
+      "id": "krok-3",
+      "type": "decision",
+      "stepTitle": "Krok 3 · Pierwsze wyładowanie i bezpieczeństwo defibrylacji",
+      "description": "Ambulans stoi bezpiecznie na poboczu, partner przejął uciśnięcia klatki piersiowej. Elektrody samoprzylepne defibrylatora dwufazowego są już naklejone. Na bardzo krótkiej przerwie w uciśnięciach (poniżej 5 sekund) monitor pokazuje wciąż chaotyczny, szybki, nieregularny zapis falisty o zmiennej amplitudzie, bez zespołów QRS i bez załamków P.",
+      "situation": "Defibrylator dwufazowy podłączony przez elektrody samoprzylepne. Na ekranie nadal chaotyczny, nieregularny zapis falisty bez załamków P i bez zespołów QRS.",
+      "question": "Jakie postępowanie wybierasz w tym momencie?",
+      "timeLimitSec": 15,
+      "timeoutNext": "krok-4",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Opóźnienie pierwszego wyładowania w rytmie do defibrylacji zmniejsza prawdopodobieństwo przywrócenia krążenia z każdą minutą zwłoki.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Przedłużająca się przerwa w uciśnięciach i brak wyładowania pogarszają stan miokardium.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "9",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "15",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-defib-1",
+          "label": "Kontynuować uciśnięcia podczas ładowania defibrylatora, odsunąć źródło tlenu i zespół, wykonać wyładowanie niesynchronizowane (150–200 J dwufazowo wg producenta), a następnie NATYCHMIAST wznowić uciśnięcia przez 2 minuty bez badania tętna",
+          "next": "krok-4",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "timeBonusMax": 10,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "16",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Uciśnięcia podczas ładowania minimalizują przerwę przed wyładowaniem (poniżej 5 s). Należy odsunąć tlen na co najmniej 1 metr (chyba że układ jest zamknięty pod rurką/SGA), upewnić się, że nikt nie dotyka pacjenta, wykonać defibrylację dwufazową 150–200 J (zgodnie z zaleceniem producenta) i natychmiast wrócić do 2 minut RKO bez sprawdzania tętna zaraz po wyładowaniu.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-defib-i-tetno",
+          "label": "Wykonać wyładowanie 150 J, a następnie przez 15–20 sekund oceniać tętno na tętnicy szyjnej i obserwować monitor",
+          "next": "krok-4",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Bezpośrednio po wyładowaniu mięsień sercowy często wymaga czasu na powrót skutecznego rzutu, a badanie tętna powoduje niepotrzebną, długą przerwę w perfuzji wieńcowej i mózgowej. Należy natychmiast wznowić uciśnięcia na 2 minuty.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-kardiowersja-50",
+          "label": "Włączyć tryb kardiowersji zsynchronizowanej 50 J, aby nie uszkodzić mięśnia sercowego",
+          "next": "krok-4",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "W chaotycznym zapisie bez rozpoznawalnych zespołów QRS tryb zsynchronizowany nie wykryje załamka R i defibrylator w ogóle nie wyzwoli wyładowania, a energia 50 J jest zbyt niska do defibrylacji dorosłego.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-bez-wyladowania",
+          "label": "Odstąpić od wyładowania, bo zapis nie ma wyraźnych zespołów QRS, i podać od razu adrenalinę 1 mg i.v.",
+          "next": "krok-4",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "8",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Chaotyczna, nieregularna linia falista bez zespołów QRS wymaga pilnej defibrylacji, a nie traktowania jej jak rytmu niedefibrylacyjnego. Odstąpienie od wyładowania jest błędem krytycznym.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        }
+      ]
+    },
+    "krok-4": {
+      "id": "krok-4",
+      "type": "decision",
+      "stepTitle": "Krok 4 · Po 1. wyładowaniu: 2. wyładowanie, dostęp naczyniowy i drogi oddechowe",
+      "description": "Minęły 2 minuty wysokiej jakości RKO (wentylacja workiem samorozprężalnym z tlenem, 30:2). Kapnografia wskazuje 16 mmHg w trakcie uciśnięć. Podczas krótkiej oceny rytmu (< 5 s) na ekranie nadal utrzymuje się ten sam chaotyczny, nieregularny zapis falisty bez zespołów QRS. Dostęp dożylny nie został jeszcze założony.",
+      "situation": "Po 2 minutach RKO po 1. wyładowaniu zapis na monitorze nadal jest chaotyczny i nieregularny, bez zespołów QRS. Brak jeszcze dostępu i.v. oraz zaawansowanego przyrządu w drogach oddechowych.",
+      "question": "Jakie jest prawidłowe działanie zespołu w tym cyklu?",
+      "timeLimitSec": 20,
+      "timeoutNext": "krok-5",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Opóźnienie kolejnego wyładowania i przygotowania dostępu naczyniowego wydłuża czas niedokrwienia mięśnia sercowego.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Jakość perfuzji podczas RKO spada, co widać po obniżeniu EtCO₂.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "11",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "16",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-defib-2-iv-sga",
+          "label": "Wykonać 2. wyładowanie (wg zaleceń producenta, np. 200 J dwufazowo), natychmiast wznowić 2 min RKO, w trakcie uciśnięć założyć dostęp i.v. (lub i.o.), rozważyć przyrząd nadgłośniowy (SGA) z kapnografią falową bez przerywania uciśnięć > 5 s",
+          "next": "krok-5",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "timeBonusMax": 10,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "16",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Po 2. wyładowaniu natychmiast wracamy do 2 minut uciśnięć (zmiana osoby uciskającej co 2 minuty!). W tym cyklu zapewniamy dostęp naczyniowy (i.v., a przy trudnościach po 2 nieudanych próbach – i.o.) oraz rozważamy stopniowe zabezpieczenie dróg oddechowych (np. SGA) z kapnografią falową. Adrenalinę i amiodaron podaje się dopiero po 3. nieskutecznym wyładowaniu.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-adr-po-2",
+          "label": "Wykonać 2. wyładowanie i od razu po nim podać adrenalinę 1 mg i.v. oraz amiodaron 300 mg i.v.",
+          "next": "krok-5",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "13",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Dobry lek w złym momencie: w rytmie do defibrylacji pierwszą dawkę adrenaliny (1 mg i.v./i.o.) i pierwszą dawkę amiodaronu (300 mg i.v./i.o.) podaje się dopiero po 3. wyładowaniu, podczas wznowienia uciśnięć.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-przerwa-intubacja",
+          "label": "Zatrzymać uciśnięcia na 30 sekund, aby spokojnie zaintubować pacjenta przed 2. wyładowaniem",
+          "next": "krok-5",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Przerwa w uciśnięciach dłuższa niż 5 sekund drastycznie obniża ciśnienie perfuzji wieńcowej. Przyrząd nadgłośniowy (SGA) można wprowadzić bez przerywania uciśnięć, a intubację wykonują wyłącznie osoby z wysokim doświadczeniem przy przerwie poniżej 5 sekund.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-wodoroweglan-po-2",
+          "label": "Wykonać 2. wyładowanie i podać profilaktycznie 50 ml 8,4% wodorowęglanu sodu i.v. przeciwko kwasicy",
+          "next": "krok-5",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "12",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Rutynowe podawanie wodorowęglanu sodu w zatrzymaniu krążenia nie jest zalecane (wyjątki to m.in. zagrażająca życiu hiperkaliemia lub zatrucie trójpierścieniowymi lekami przeciwdepresyjnymi).",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        }
+      ]
+    },
+    "krok-5": {
+      "id": "krok-5",
+      "type": "decision",
+      "stepTitle": "Krok 5 · 3. wyładowanie, decyzja o farmakoterapii i 4H/4T",
+      "description": "Zespół założył drożny dostęp dożylny oraz przyrząd nadgłośniowy (SGA) z podłączoną kapnografią falową (ciągłe uciśnięcia + wentylacja 10/min, EtCO₂ 15 mmHg). Po 2 minutach RKO krótka analiza rytmu wykazuje nadal chaotyczny, nieregularny zapis falisty bez zespołów QRS. Wykonujecie 3. wyładowanie i natychmiast wracacie do uciśnięć.",
+      "situation": "Właśnie wykonano 3. wyładowanie w utrzymującym się chaotycznym zapisie bez zespołów QRS. Dostęp i.v. jest drożny, SGA założone, uciśnięcia trwają nieprzerwanie.",
+      "question": "Co robisz teraz podczas trwającego cyklu RKO po 3. wyładowaniu?",
+      "timeLimitSec": 20,
+      "timeoutNext": "krok-6",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Po 3. wyładowaniu należy niezwłocznie wdrożyć farmakoterapię ALS oraz systematycznie przeanalizować odwracalne przyczyny 4H/4T.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Opóźnienie leków po 3. wyładowaniu osłabia odpowiedź na kolejną defibrylację.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "10",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "12",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "10",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "15",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-leki-i-4h4t",
+          "label": "Wdrożyć farmakoterapię przewidzianą po 3. wyładowaniu oraz systematycznie zweryfikować odwracalne przyczyny 4H/4T (w tym zakrzepicę wieńcową z wywiadu i EKG)",
+          "next": "krok-6",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "timeBonusMax": 10,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "15",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Po 3. nieskutecznym wyładowaniu i wznowieniu uciśnięć następuje właściwy moment na podanie leków ALS (przejście do doboru leków, dawek i dróg) oraz aktywną ocenę 4H (hipoksja, hipowolemia, hipo-/hiperkaliemia i zaburzenia metaboliczne, hipotermia) i 4T (odma prężna, tamponada serca, toksyny, zakrzepica wieńcowa lub płucna).",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-czekaj-do-5",
+          "label": "Wstrzymać się z wszystkimi lekami aż do 5. wyładowania i ograniczyć się wyłącznie do uciśnięć",
+          "next": "krok-6",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "12",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Opóźnienie farmakoterapii aż do 5. wyładowania odbiega od algorytmu ALS — leki wdraża się po 3. wyładowaniu po wznowieniu uciśnięć (a drugą dawkę antyarytmiku dopiero po 5. wyładowaniu).",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-przerwij-rko",
+          "label": "Zakończyć resuscytację, skoro trzy wyładowania nie przyniosły efektu",
+          "next": "nzk-1",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "6",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Świadkowane zatrzymanie krążenia w rytmie do defibrylacji z prawdopodobną odwracalną przyczyną wieńcową i prawidłowym EtCO₂ ma realną szansę na powrót krążenia — przerwanie resuscytacji po 3 wyładowaniach jest błędem krytycznym.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-hiperwentylacja",
+          "label": "Zwiększyć częstość wentylacji przez SGA do 25/min, aby szybko wypłukać dwutlenek węgla",
+          "next": "krok-6",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "25",
+              "trend": "up"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "10",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Hiperwentylacja podczas RKO podnosi ciśnienie w klatce piersiowej, zmniejsza powrót żylny do serca i obniża perfuzję wieńcową oraz mózgową. Przy zabezpieczonych drogach oddechowych należy wentylować ok. 10 oddechów na minutę.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        }
+      ]
+    },
+    "krok-6": {
+      "id": "krok-6",
+      "type": "drugSelection",
+      "stepTitle": "Krok 6 · Farmakoterapia ALS po 3. wyładowaniu",
+      "description": "Trwa 2-minutowy cykl uciśnięć po 3. wyładowaniu. Dostęp dożylny jest drożny i przepłukany. Wybierz właściwe leki z ampularium ratownika medycznego, a dla wybranych leków wskaż dawkę i drogę podania.",
+      "situation": "Cykl RKO bezpośrednio po 3. nieskutecznym wyładowaniu. Dostęp i.v. drożny, ciągłe uciśnięcia, wentylacja 10/min przez SGA, EtCO₂ 15 mmHg.",
+      "question": "Które leki, w jakiej dawce i jaką drogą podajesz po 3. wyładowaniu?",
+      "timeLimitSec": 90,
+      "timeoutNext": "krok-7",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak podania leków ALS po 3. wyładowaniu zmniejsza szanse na skuteczną kolejną defibrylację.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Brak wsparcia farmakologicznego podczas kolejnego cyklu RKO.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "10",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "12",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "10",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "15",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "groups": [
+        {
+          "id": "resuscytacyjne",
+          "label": "Leki resuscytacyjne i presyjne",
+          "required": true
+        },
+        {
+          "id": "antyarytmiczne",
+          "label": "Leki antyarytmiczne",
+          "required": true
+        },
+        {
+          "id": "inne",
+          "label": "Pozostałe leki z ampularium ZRM",
+          "required": false
+        }
+      ],
+      "items": [
+        {
+          "id": "lp-adrenalina",
+          "label": "Adrenalina (Epinephrinum), roztwór do wstrzykiwań 1 mg/ml",
+          "group": "resuscytacyjne",
+          "correct": true,
+          "grade": "poprawna",
+          "explanation": "Po 3. wyładowaniu w rytmie do defibrylacji należy podać 1 mg adrenaliny dożylnie (lub doszpikowo), a następnie powtarzać co 3–5 minut podczas trwającej RKO.",
+          "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+          "doseStep": {
+            "question": "Adrenalina (Epinephrinum): jaką dawkę i drogę podania wybierasz?",
+            "options": [
+              {
+                "id": "adr-1mg-iv",
+                "label": "1 mg i.v. w szybkim bolusie, z przepłukaniem 20 ml 0,9% NaCl (powtarzać co 3–5 min)",
+                "next": "krok-7",
+                "correct": true,
+                "critical": false,
+                "grade": "poprawna",
+                "stageDelta": 0,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "10",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "17",
+                    "trend": "up"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "Standardowa dawka adrenaliny w ALS u dorosłego to 1 mg i.v. lub i.o. podana po 3. wyładowaniu (po wznowieniu uciśnięć) z przepłukaniem krystaloidem, powtarzana co 3–5 minut.",
+                "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+              },
+              {
+                "id": "adr-05mg-im",
+                "label": "0,5 mg i.m. w przednio-boczną część uda",
+                "next": "krok-7",
+                "correct": false,
+                "critical": true,
+                "grade": "błąd krytyczny",
+                "stageDelta": -2,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "10",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "11",
+                    "trend": "down"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "Dawka 0,5 mg domięśniowo jest schematem leczenia anafilaksji, a nie nagłego zatrzymania krążenia. W NZK przy braku krążenia wchłanianie domięśniowe jest nieskuteczne — wymagana jest droga i.v. lub i.o. i dawka 1 mg.",
+                "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+              },
+              {
+                "id": "adr-10mg-iv",
+                "label": "10 mg i.v. w pojedynczym bolusie wysokodawkowym",
+                "next": "krok-7",
+                "correct": false,
+                "critical": true,
+                "grade": "błąd krytyczny",
+                "stageDelta": -2,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "10",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "10",
+                    "trend": "down"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "Wysokie dawki adrenaliny (powyżej 1 mg jednorazowo) są przeciwwskazane — zwiększają zapotrzebowanie mięśnia sercowego na tlen i pogarszają rokowanie neurologiczne po powrocie krążenia.",
+                "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+              },
+              {
+                "id": "adr-1mg-sc",
+                "label": "1 mg podskórnie (s.c.) w okolicę ramienia",
+                "next": "krok-7",
+                "correct": false,
+                "critical": false,
+                "grade": "błąd niekrytyczny",
+                "stageDelta": -1,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "10",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "12",
+                    "trend": "down"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "Droga podskórna w zatrzymaniu krążenia nie zapewnia dotarcia leku do krążenia centralnego. Lek podaje się wyłącznie dożylnie lub doszpikowo.",
+                "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+              }
+            ]
+          }
+        },
+        {
+          "id": "lp-amiodaron",
+          "label": "Amiodaron (Amiodaroni hydrochloridum), roztwór do wstrzykiwań 150 mg/3 ml",
+          "group": "antyarytmiczne",
+          "correct": true,
+          "grade": "poprawna",
+          "explanation": "Po 3. nieskutecznym wyładowaniu należy podać amiodaron w pierwszej dawce 300 mg i.v. lub i.o. (kolejna dawka 150 mg po 5. wyładowaniu, jeśli rytm do defibrylacji się utrzymuje).",
+          "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+          "doseStep": {
+            "question": "Amiodaron (Amiodaroni hydrochloridum): jaką dawkę i drogę podania wybierasz po 3. wyładowaniu?",
+            "options": [
+              {
+                "id": "amio-300-iv",
+                "label": "300 mg i.v. w bolusie (rozcieńczone w 5% glukozie do ok. 20 ml) po 3. wyładowaniu",
+                "next": "krok-7",
+                "correct": true,
+                "critical": false,
+                "grade": "poprawna",
+                "stageDelta": 0,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "10",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "17",
+                    "trend": "up"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "Pierwsza dawka amiodaronu po 3. wyładowaniu wynosi 300 mg i.v. (lub i.o.), rozcieńczone w 5% roztworze glukozy. Kolejną dawkę 150 mg podaje się dopiero po 5. nieskutecznym wyładowaniu.",
+                "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+              },
+              {
+                "id": "amio-150-iv",
+                "label": "150 mg i.v. jako pierwsza dawka po 3. wyładowaniu",
+                "next": "krok-7",
+                "correct": false,
+                "critical": false,
+                "grade": "błąd niekrytyczny",
+                "stageDelta": -1,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "10",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "14",
+                    "trend": "down"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "Dawka 150 mg jest drugą dawką amiodaronu (po 5. wyładowaniu). Pierwsza dawka po 3. wyładowaniu wynosi 300 mg i.v./i.o.",
+                "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+              },
+              {
+                "id": "amio-600-iv",
+                "label": "600 mg i.v. jednorazowo w szybkim bolusie",
+                "next": "krok-7",
+                "correct": false,
+                "critical": true,
+                "grade": "błąd krytyczny",
+                "stageDelta": -2,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "10",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "10",
+                    "trend": "down"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "Dawka 600 mg w pojedynczym bolusie dwukrotnie przekracza zalecaną pierwszą dawkę (300 mg) i grozi ciężką hipotensją oraz działaniem proarytmicznym.",
+                "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+              },
+              {
+                "id": "amio-300-im",
+                "label": "300 mg domięśniowo (i.m.)",
+                "next": "krok-7",
+                "correct": false,
+                "critical": false,
+                "grade": "błąd niekrytyczny",
+                "stageDelta": -1,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "10",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "12",
+                    "trend": "down"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "Amiodaronu nie wolno podawać domięśniowo — w NZK podaje się go wyłącznie dożylnie lub doszpikowo.",
+                "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+              }
+            ]
+          }
+        },
+        {
+          "id": "lp-lidokaina",
+          "label": "Lidokaina (Lidocaini hydrochloridum), roztwór do wstrzykiwań 20 mg/ml",
+          "group": "antyarytmiczne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "14",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Lidokaina (100 mg i.v. po 3. wyładowaniu) jest alternatywą wyłącznie wtedy, gdy amiodaron jest niedostępny lub przeciwwskazany. Gdy amiodaron znajduje się w ampularium, lekiem pierwszego wyboru pozostaje amiodaron i nie należy łączyć obu leków.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-atropina",
+          "label": "Atropina (Atropini sulfas), roztwór do wstrzykiwań 0,5 mg/ml",
+          "group": "resuscytacyjne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "13",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Atropina nie jest zalecana w rutynowym postępowaniu w nagłym zatrzymaniu krążenia.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-wodoroweglan",
+          "label": "Sodu wodorowęglan 8,4% (Natrii hydrogenocarbonas), roztwór do wstrzykiwań",
+          "group": "resuscytacyjne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "13",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Nie zaleca się rutynowego podawania wodorowęglanu sodu podczas RKO; wskazania szczególne to m.in. hiperkaliemia zagrażająca życiu lub zatrucie trójpierścieniowymi lekami przeciwdepresyjnymi.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-magnez",
+          "label": "Magnezu siarczan (Magnesii sulfas), roztwór do wstrzykiwań 200 mg/ml",
+          "group": "antyarytmiczne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "14",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Rutynowe podawanie siarczanu magnezu w zatrzymaniu krążenia nie jest zalecane (z wyjątkiem podejrzenia hipomagnezemii lub wielokształtnego częstoskurczu komorowego typu torsades de pointes).",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-metoprolol",
+          "label": "Metoprolol (Metoprololi tartras), roztwór do wstrzykiwań 1 mg/ml",
+          "group": "antyarytmiczne",
+          "correct": false,
+          "errorSeverity": "krytyczny",
+          "grade": "błąd krytyczny",
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Podanie dożylnego beta-adrenolityku w trakcie nagłego zatrzymania krążenia jest przeciwwskazane — pogłębia kardiodepresję i utrudnia powrót krążenia.",
+          "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-noradrenalina",
+          "label": "Noradrenalina (Noradrenalinum), koncentrat do roztworu do infuzji",
+          "group": "resuscytacyjne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "13",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Lekiem wazopresyjnym z wyboru w trakcie RKO jest adrenalina 1 mg i.v./i.o., a nie noradrenalina.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-asa",
+          "label": "Kwas acetylosalicylowy (Acidum acetylsalicylicum), tabletki 300 mg",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "krytyczny",
+          "grade": "błąd krytyczny",
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "10",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Pacjent jest nieprzytomny w trakcie zatrzymania krążenia — podawanie tabletek doustnych jest bezwzględnie przeciwwskazane (ryzyko zadławienia i niedrożności dróg oddechowych).",
+          "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-furosemid",
+          "label": "Furosemid (Furosemidum), roztwór do wstrzykiwań 10 mg/ml",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "13",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Brak wskazań do podawania diuretyku pętlowego podczas zatrzymania krążenia.",
+          "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-morfina",
+          "label": "Morfiny siarczan (Morphini sulfas), roztwór do wstrzykiwań 10 mg/ml",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "12",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Opioid przeciwbólowy nie ma wskazań w trakcie resuscytacji krążeniowo-oddechowej.",
+          "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-fentanyl",
+          "label": "Fentanyl (Fentanylum), roztwór do wstrzykiwań 50 µg/ml",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "12",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Brak wskazań do podania fentanylu podczas trwającego zatrzymania krążenia.",
+          "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-midazolam",
+          "label": "Midazolam (Midazolamum), roztwór do wstrzykiwań 5 mg/ml",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "12",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Sedacja nie jest wskazana u nieprzytomnego pacjenta w zatrzymaniu krążenia.",
+          "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-diazepam",
+          "label": "Diazepam (Diazepamum), roztwór do wstrzykiwań 5 mg/ml",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "12",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Brak wskazań do podania benzodiazepiny podczas zatrzymania krążenia.",
+          "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-glukoza20",
+          "label": "Glukoza 20% (Glucosum 20%), roztwór do wstrzykiwań",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "13",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Nie podaje się stężonej glukozy bez potwierdzonej hipoglikemii (w badaniu wstępnym glikemia wynosiła 138 mg/dl).",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-nalokson",
+          "label": "Nalokson (Naloxoni hydrochloridum), roztwór do wstrzykiwań 0,4 mg/ml",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "13",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Brak przesłanek za zatruciem opioidami — wywiad i obraz kliniczny wskazują na przyczynę wieńcową.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-hydrokortyzon",
+          "label": "Hydrokortyzon (Hydrocortisonum), proszek i rozpuszczalnik do roztworu do wstrzykiwań 100 mg",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "13",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Glikokortykosteroid nie jest lekiem zalecanym w rutynowej farmakoterapii zatrzymania krążenia.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "lp-urapidyl",
+          "label": "Urapidyl (Urapidilum), roztwór do wstrzykiwań 5 mg/ml",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "krytyczny",
+          "grade": "błąd krytyczny",
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Lek hipotensyjny w trakcie zatrzymania krążenia jest błędem krytycznym — uniemożliwia utrzymanie ciśnienia perfuzji wieńcowej.",
+          "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+        }
+      ],
+      "paramsAfterCombos": [
+        {
+          "id": "adr-plus-amio",
+          "allOf": [
+            [
+              "lp-adrenalina"
+            ],
+            [
+              "lp-amiodaron"
+            ]
+          ],
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "18",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "carryForward": [
+            "etco2"
+          ],
+          "message": "Podano pełny zestaw leków po 3. wyładowaniu (adrenalina 1 mg i.v. + amiodaron 300 mg i.v.). EtCO₂ podczas uciśnięć wzrosło do 18 mmHg."
+        }
+      ],
+      "noSelection": {
+        "grade": "błąd niekrytyczny",
+        "stageDelta": -1,
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "10",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "12",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        },
+        "explanation": "Pominięcie farmakoterapii po 3. wyładowaniu obniża skuteczność dalszej resuscytacji."
+      },
+      "finish": {
+        "label": "Zakończ podawanie leków i przejdź do oceny po 2 min RKO",
+        "next": "krok-7"
+      },
+      "next": "krok-7",
+      "scoring": {
+        "rule": "Wymagane jest podanie adrenaliny 1 mg i.v. oraz amiodaronu 300 mg i.v. w prawidłowych dawkach i drogach podania. Błędny lek lub błędna dawka obniża wynik i wpływa na stan pacjenta.",
+        "missingRequiredOneError": true,
+        "stepOmission": {
+          "oneError": true,
+          "severity": "błąd niekrytyczny",
+          "appliesTo": "pominięcie całego kroku"
+        }
+      },
+      "explanation": "W opornym rytmie do defibrylacji po 3. wyładowaniu należy podać 1 mg adrenaliny i.v./i.o. (powtarzane co 3–5 min) oraz pierwszą dawkę amiodaronu 300 mg i.v./i.o. (rozcieńczone w 5% glukozie). Nie podaje się rutynowo atropiny, wodorowęglanu sodu ani siarczanu magnezu.",
+      "source": "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych (Dz.U. 2025 poz. 576); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+    },
+    "krok-7": {
+      "id": "krok-7",
+      "type": "decision",
+      "stepTitle": "Krok 7 · 4. wyładowanie i nagły wzrost EtCO₂",
+      "description": "Po 2 minutach RKO od podania leków wykonano 4. wyładowanie i wznowiono uciśnięcia. Po niespełna minucie na kapnografie obserwujesz gwałtowny skok wartości EtCO₂ z 18 do 42 mmHg, a pacjent wykonuje pojedynczy grymas twarzy. Podczas krótkiej oceny ekranu monitora pojawia się regularny, zorganizowany zapis z wąskimi zespołami QRS o częstości ok. 92/min.",
+      "situation": "Po 4. wyładowaniu EtCO₂ gwałtownie wzrosło do 42 mmHg. Na monitorze widoczny regularny, zorganizowany zapis z wąskimi zespołami QRS o częstości 92/min.",
+      "question": "Jakie jest Twoje natychmiastowe działanie?",
+      "timeLimitSec": 15,
+      "timeoutNext": "krok-8",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Zwłoka w ocenie oznak życia i tętna po pojawieniu się zorganizowanego zapisu i skoku EtCO₂ opóźnia rozpoczęcie opieki poresuscytacyjnej.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Opóźnione wdrożenie opieki po powrocie krążenia.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "99",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "14",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "96",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "94/60",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "41",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "10",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "92",
+          "trend": "up"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "42",
+          "trend": "up"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-ocena-rosc",
+          "label": "Ocenić oznaki życia i tętno na tętnicy szyjnej (maksymalnie do 10 s); po potwierdzeniu wyczuwalnego tętna wstrzymać uciśnięcia i przejść do ustrukturyzowanej oceny poresuscytacyjnej ABCDE",
+          "next": "krok-8",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "timeBonusMax": 10,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "99",
+              "trend": "up"
+            },
+            "oddech": {
+              "value": "14",
+              "trend": "up"
+            },
+            "tetno": {
+              "value": "96",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "98/62",
+              "trend": "up"
+            },
+            "etco2": {
+              "value": "41",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Nagły wzrost EtCO₂ oraz pojawienie się zorganizowanego zapisu EKG to silne sygnały powrotu spontanicznego krążenia (ROSC). Należy szybko (≤ 10 s) potwierdzić tętno centralne i niezwłocznie rozpocząć ustrukturyzowaną opiekę poresuscytacyjną ABCDE.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-5-wyladowanie",
+          "label": "Wykonać zapobiegawczo 5. wyładowanie 200 J, aby utrwalić powrót rytmu",
+          "next": "nzk-1",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "down"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "down"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Wyładowanie niesynchronizowane na zorganizowany rytm z wyczuwalnym krążeniem grozi wywołaniem ponownego zatrzymania krążenia (zjawisko R na T) — to błąd krytyczny.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-kolejna-adr-rosc",
+          "label": "Podać kolejną pełną dawkę 1 mg adrenaliny i.v. w szybkim bolusie, aby podnieść ciśnienie",
+          "next": "krok-8",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "98",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "14",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "148",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "185/110",
+              "trend": "up"
+            },
+            "etco2": {
+              "value": "44",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Podanie bolusa 1 mg adrenaliny i.v. pacjentowi z przywróconym krążeniem wywołuje gwałtowną tachykardię, skok ciśnienia i ogromne ryzyko nawrotu śmiertelnej arytmii.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-odlacz-monitor",
+          "label": "Odłączyć elektrody defibrylatora, usunąć SGA i natychmiast ruszyć do szpitala bez dalszych pomiarów",
+          "next": "krok-8",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "86",
+              "trend": "down"
+            },
+            "oddech": {
+              "value": "8",
+              "trend": "down"
+            },
+            "tetno": {
+              "value": "118",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "84/52",
+              "trend": "down"
+            },
+            "etco2": {
+              "value": "49",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Pacjent po powrocie krążenia jest skrajnie niestabilny i nieprzytomny: wymaga ciągłego monitorowania EKG z gotowością do ponownej defibrylacji, utrzymania drożności dróg oddechowych i pełnej oceny ABCDE.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+        }
+      ]
+    },
+    "krok-8": {
+      "id": "krok-8",
+      "type": "assessment",
+      "subtype": "reassessment",
+      "stepTitle": "Krok 8 · Ponowna ocena po powrocie krążenia (ABCDE + EKG 12-odprowadzeniowe)",
+      "description": "Tętno na tętnicy szyjnej jest wyraźnie wyczuwalne — pacjent uzyskał powrót spontanicznego krążenia (ROSC). Nadal nie reaguje na głos ani bodziec bólowy, ma założone SGA i otrzymywał dotychczas 100% tlen. Przeprowadź pełną ocenę parametrów życiowych oraz wykonaj 12-odprowadzeniowe EKG.",
+      "situation": "Pacjent po powrocie krążenia (ROSC), nadal nieprzytomny, z SGA w drogach oddechowych. Wymaga pełnej oceny ABCDE i 12-odprowadzeniowego EKG przed wdrożeniem tlenoterapii celowanej i wyborem szpitala.",
+      "question": "Jakie pomiary i badania wykonujesz bezpośrednio po powrocie krążenia?",
+      "timeLimitSec": 90,
+      "timeoutNext": "krok-9",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Pominięcie ponownej oceny po ROSC uniemożliwia wykrycie hiperoksji, hipotensji oraz zmian w 12-odprowadzeniowym EKG decydujących o transporcie do pracowni hemodynamiki.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Brak aktualnych parametrów i zapisu EKG po ROSC.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "99",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "14",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "96",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "98/62",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "41",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "monitorHidden": false,
+      "params": {
+        "spo2": {
+          "value": "99",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "14",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "96",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "98/62",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "41",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "groups": [
+        {
+          "id": "spo2",
+          "label": "Saturacja i tętno (pulsoksymetr)",
+          "required": true,
+          "missingCritical": true
+        },
+        {
+          "id": "oddech",
+          "label": "Ocena oddechu i kapnografii",
+          "required": true,
+          "missingCritical": false
+        },
+        {
+          "id": "cisnienie",
+          "label": "Ciśnienie tętnicze (NIBP)",
+          "required": true,
+          "missingCritical": false
+        },
+        {
+          "id": "ekg12",
+          "label": "EKG 12-odprowadzeniowe po powrocie krążenia",
+          "required": true,
+          "missingCritical": false
+        },
+        {
+          "id": "dodatkowe",
+          "label": "Ocena świadomości i glikemia",
+          "required": false,
+          "missingCritical": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "a-pulsoksymetr",
+          "label": "Pulsoksymetr (SpO₂ i tętno)",
+          "group": "spo2",
+          "delaySec": 5,
+          "reveals": [
+            "spo2",
+            "tetno"
+          ],
+          "result": "SpO₂ 99% (na wysokim przepływie tlenu z okresu RKO), tętno 96/min, miarowe."
+        },
+        {
+          "id": "a-oddech",
+          "label": "Ocena oddechu i wentylacji",
+          "group": "oddech",
+          "delaySec": 10,
+          "reveals": [
+            "oddech"
+          ],
+          "result": "Wentylacja wspomagana 14/min przez SGA, klatka piersiowa unosi się symetrycznie."
+        },
+        {
+          "id": "a-etco2",
+          "label": "Kapnografia falowa (EtCO₂)",
+          "group": "oddech",
+          "delaySec": 5,
+          "reveals": [
+            "etco2"
+          ],
+          "result": "EtCO₂ 41 mmHg, prawidłowy kształt fali kapnograficznej."
+        },
+        {
+          "id": "a-nibp",
+          "label": "Ciśnieniomierz automatyczny (NIBP)",
+          "group": "cisnienie",
+          "delaySec": 20,
+          "reveals": [
+            "rr"
+          ],
+          "result": "Ciśnienie tętnicze 98/62 mmHg (granicznie niskie – wymaga uważnego monitorowania i ewentualnego ostrożnego wlewu krystaloidu)."
+        },
+        {
+          "id": "a-ekg",
+          "label": "EKG 12-odprowadzeniowe",
+          "group": "ekg12",
+          "delaySec": 10,
+          "reveals": [],
+          "result": "Miarowy zapis ok. 96/min z wyraźnym uniesieniem odcinka ST w odprowadzeniach V1–V4 (cechy świeżego zawału ściany przedniej)."
+        },
+        {
+          "id": "a-avpu",
+          "label": "Ocena przytomności (AVPU)",
+          "group": "dodatkowe",
+          "delaySec": 3,
+          "reveals": [
+            "avpu"
+          ],
+          "result": "AVPU: U (brak reakcji na głos i bodziec bólowy po powrocie krążenia)."
+        },
+        {
+          "id": "a-glikemia",
+          "label": "Glukometr (glikemia po ROSC)",
+          "group": "dodatkowe",
+          "delaySec": 15,
+          "reveals": [],
+          "result": "Glikemia 142 mg/dl (prawidłowa po ROSC, bez hipoglikemii)."
+        }
+      ],
+      "finish": {
+        "label": "Zakończ ponowną ocenę",
+        "next": "krok-9"
+      },
+      "next": "krok-9",
+      "scoring": {
+        "rule": "Po powrocie krążenia obowiązkowe jest sprawdzenie SpO₂/tętna, oddechu/EtCO₂, ciśnienia tętniczego oraz wykonanie 12-odprowadzeniowego EKG.",
+        "missingRequiredOneError": true,
+        "stepOmission": {
+          "oneError": true,
+          "severity": "najsurowszy brak w kroku",
+          "appliesTo": "pominięcie całego kroku"
+        },
+        "partialMissing": {
+          "oneErrorPerMissingRequiredGroup": true
+        }
+      },
+      "paramsAfter": {
+        "spo2": {
+          "value": "99",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "14",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "96",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "98/62",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "41",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "paramsAfterIfMissingRequired": {
+        "spo2": {
+          "value": "100",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "14",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "104",
+          "trend": "up"
+        },
+        "rr": {
+          "value": "92/58",
+          "trend": "down"
+        },
+        "etco2": {
+          "value": "43",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "explanation": "Ustrukturyzowana ocena ABCDE oraz 12-odprowadzeniowe EKG bezpośrednio po powrocie krążenia są kluczowe: pozwalają wykryć hiperoksję (SpO₂ 99–100%), kontrolować normokapnię (EtCO₂ 35–45 mmHg), ocenić ciśnienie tętnicze i potwierdzić wskazania do pilnej koronarografii.",
+      "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+    },
+    "krok-9": {
+      "id": "krok-9",
+      "type": "oxygenTherapy",
+      "stepTitle": "Krok 9 · Tlenoterapia celowana po powrocie krążenia",
+      "description": "Pacjent po powrocie krążenia (ROSC) nadal jest nieprzytomny i wymaga wspomaganej wentylacji przez przyrząd nadgłośniowy (SGA). Saturacja na dotychczasowym maksymalnym przepływie tlenu wynosi 99–100%. Dobierz sposób podaży tlenu i ustaw przepływ na reduktorze tak, aby osiągnąć docelową saturację 94–98% i uniknąć zarówno hipoksemii, jak i hiperoksji.",
+      "situation": "Pacjent nieprzytomny po powrocie krążenia, wentylowany przez SGA. Aktualne SpO₂ wynosi 99%, EtCO₂ 41 mmHg.",
+      "question": "Jaką metodę podaży tlenu i jaki przepływ na reduktorze ustawiasz?",
+      "timeLimitSec": 45,
+      "timeoutNext": "krok-10",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak dostosowania tlenoterapii po powrocie krążenia utrzymuje hiperoksję (SpO₂ 100%), która pogarsza rokowanie neurologiczne po zatrzymaniu krążenia.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Utrzymuje się niekorzystna hiperoksja.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "100",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "14",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "98",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "98/62",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "41",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "99",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "14",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "96",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "98/62",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "41",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "flowRange": {
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          12,
+          15,
+          25
+        ],
+        "unit": "l/min",
+        "valueType": "discrete",
+        "source": "Skala pokrętła reduktora tlenowego w ambulansie: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min."
+      },
+      "devices": [
+        {
+          "id": "bvm-sga",
+          "label": "Worek samorozprężalny podłączony do SGA z miareczkowaniem tlenu (cel SpO₂ 94–98%)",
+          "interface": "worek samorozprężalny + SGA",
+          "flowRange": {
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              12,
+              15,
+              25
+            ],
+            "unit": "l/min",
+            "valueType": "discrete",
+            "source": "Skala pokrętła reduktora tlenowego w ambulansie: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min."
+          },
+          "deviceGrade": "poprawna",
+          "deviceExplanation": "Nieprzytomny pacjent po powrocie krążenia wymaga utrzymania zabezpieczonych dróg oddechowych (SGA) oraz miareczkowania tlenu do docelowego SpO₂ 94–98% przy jednoczesnym utrzymaniu normokapnii (EtCO₂ 35–45 mmHg).",
+          "deviceSource": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału.",
+          "flowBands": [
+            {
+              "min": 0,
+              "max": 0,
+              "values": [
+                0
+              ],
+              "severity": "krytyczny",
+              "critical": true,
+              "correct": false,
+              "stageDelta": -2,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "85",
+                  "trend": "down"
+                },
+                "oddech": {
+                  "value": "14",
+                  "trend": "none"
+                },
+                "tetno": {
+                  "value": "118",
+                  "trend": "up"
+                },
+                "rr": {
+                  "value": "86/54",
+                  "trend": "down"
+                },
+                "etco2": {
+                  "value": "46",
+                  "trend": "up"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Całkowite odcięcie tlenu (0 l/min) u nieprzytomnego pacjenta bezpośrednio po zatrzymaniu krążenia grozi gwałtowną hipoksemią i ponownym zatrzymaniem krążenia.",
+              "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "min": 1,
+              "max": 3,
+              "values": [
+                1,
+                2,
+                3
+              ],
+              "severity": "niekrytyczny",
+              "critical": false,
+              "correct": false,
+              "stageDelta": -1,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "91",
+                  "trend": "down"
+                },
+                "oddech": {
+                  "value": "14",
+                  "trend": "none"
+                },
+                "tetno": {
+                  "value": "106",
+                  "trend": "up"
+                },
+                "rr": {
+                  "value": "94/58",
+                  "trend": "none"
+                },
+                "etco2": {
+                  "value": "43",
+                  "trend": "none"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Zbyt niski przepływ przy worku samorozprężalnym powoduje spadek SpO₂ poniżej zalecanego progu 94%.",
+              "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "min": 4,
+              "max": 9,
+              "values": [
+                4,
+                5,
+                6,
+                7,
+                9
+              ],
+              "severity": "poprawna",
+              "critical": false,
+              "correct": true,
+              "stageDelta": 0,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "96",
+                  "trend": "down"
+                },
+                "oddech": {
+                  "value": "14",
+                  "trend": "none"
+                },
+                "tetno": {
+                  "value": "92",
+                  "trend": "down"
+                },
+                "rr": {
+                  "value": "104/66",
+                  "trend": "up"
+                },
+                "etco2": {
+                  "value": "39",
+                  "trend": "down"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Miareczkowanie przepływu (4–9 l/min z kontrolą pulsoksymetrii) pozwala bezpiecznie obniżyć SpO₂ z 99–100% do docelowego zakresu 94–98%, unikając zarówno hipoksemii, jak i hiperoksji.",
+              "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "min": 12,
+              "max": 25,
+              "values": [
+                12,
+                15,
+                25
+              ],
+              "severity": "niekrytyczny",
+              "critical": false,
+              "correct": false,
+              "stageDelta": -1,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "100",
+                  "trend": "up"
+                },
+                "oddech": {
+                  "value": "14",
+                  "trend": "none"
+                },
+                "tetno": {
+                  "value": "98",
+                  "trend": "none"
+                },
+                "rr": {
+                  "value": "96/60",
+                  "trend": "none"
+                },
+                "etco2": {
+                  "value": "41",
+                  "trend": "none"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Utrzymywanie maksymalnego przepływu tlenu (12–25 l/min) przy wiarygodnym SpO₂ 99–100% powoduje hiperoksję, która zwiększa stres oksydacyjny i pogarsza rokowanie neurologiczne po powrocie krążenia.",
+              "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+            }
+          ]
+        },
+        {
+          "id": "maska-rezerwuar",
+          "label": "Usunąć SGA i założyć maskę z rezerwuarem",
+          "interface": "maska z rezerwuarem",
+          "flowRange": {
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              12,
+              15,
+              25
+            ],
+            "unit": "l/min",
+            "valueType": "discrete",
+            "source": "Skala pokrętła reduktora tlenowego w ambulansie: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min."
+          },
+          "deviceGrade": "błąd krytyczny",
+          "deviceExplanation": "Nieprzytomny pacjent po ROSC (AVPU: U) wymaga utrzymania zabezpieczenia dróg oddechowych i wspomaganej wentylacji — usunięcie SGA naraża na niedrożność, hipowentylację i aspirację.",
+          "deviceSource": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału.",
+          "flowBands": [
+            {
+              "min": 0,
+              "max": 9,
+              "values": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                9
+              ],
+              "severity": "krytyczny",
+              "critical": true,
+              "correct": false,
+              "stageDelta": -2,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "84",
+                  "trend": "down"
+                },
+                "oddech": {
+                  "value": "8",
+                  "trend": "down"
+                },
+                "tetno": {
+                  "value": "122",
+                  "trend": "up"
+                },
+                "rr": {
+                  "value": "84/52",
+                  "trend": "down"
+                },
+                "etco2": {
+                  "value": "52",
+                  "trend": "up"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Usunięcie SGA u nieprzytomnego pacjenta po powrocie krążenia grozi niedrożnością dróg oddechowych i hipoksją; dodatkowo zbyt niski przepływ w masce z rezerwuarem powoduje zwrotne oddychanie dwutlenkiem węgla.",
+              "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+            },
+            {
+              "min": 12,
+              "max": 25,
+              "values": [
+                12,
+                15,
+                25
+              ],
+              "severity": "krytyczny",
+              "critical": true,
+              "correct": false,
+              "stageDelta": -2,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "88",
+                  "trend": "down"
+                },
+                "oddech": {
+                  "value": "8",
+                  "trend": "down"
+                },
+                "tetno": {
+                  "value": "118",
+                  "trend": "up"
+                },
+                "rr": {
+                  "value": "88/54",
+                  "trend": "down"
+                },
+                "etco2": {
+                  "value": "50",
+                  "trend": "up"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Usunięcie SGA u nieprzytomnego pacjenta (AVPU: U) jest błędem krytycznym — pacjent nie chroni własnych dróg oddechowych i wymaga wspomagania wentylacji.",
+              "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+            }
+          ]
+        },
+        {
+          "id": "wasy",
+          "label": "Usunąć SGA i założyć wąsy donosowe",
+          "interface": "kaniula donosowa",
+          "flowRange": {
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              12,
+              15,
+              25
+            ],
+            "unit": "l/min",
+            "valueType": "discrete",
+            "source": "Skala pokrętła reduktora tlenowego w ambulansie: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min."
+          },
+          "deviceGrade": "błąd krytyczny",
+          "deviceExplanation": "Wąsy donosowe po usunięciu SGA u nieprzytomnego pacjenta po zatrzymaniu krążenia nie zabezpieczają dróg oddechowych ani nie zapewniają wentylacji.",
+          "deviceSource": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału.",
+          "flowBands": [
+            {
+              "min": 0,
+              "max": 25,
+              "values": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                9,
+                12,
+                15,
+                25
+              ],
+              "severity": "krytyczny",
+              "critical": true,
+              "correct": false,
+              "stageDelta": -2,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "82",
+                  "trend": "down"
+                },
+                "oddech": {
+                  "value": "7",
+                  "trend": "down"
+                },
+                "tetno": {
+                  "value": "124",
+                  "trend": "up"
+                },
+                "rr": {
+                  "value": "82/50",
+                  "trend": "down"
+                },
+                "etco2": {
+                  "value": "54",
+                  "trend": "up"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Nieprzytomny pacjent po ROSC nie może mieć usuniętego przyrządu nadgłośniowego i przełączonego tlenu na wąsy donosowe.",
+              "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+            }
+          ]
+        }
+      ],
+      "confirm": {
+        "label": "Zatwierdź ustawienia tlenoterapii",
+        "next": "krok-10"
+      },
+      "next": "krok-10",
+      "scoring": {
+        "rule": "Wymagane jest utrzymanie wentylacji przez SGA z miareczkowaniem tlenu do celu SpO₂ 94–98% (4–9 l/min). Usunięcie SGA lub 0 l/min = błąd krytyczny; 12–25 l/min przy SpO₂ 99–100% = błąd niekrytyczny (hiperoksja).",
+        "missingRequiredOneError": true
+      },
+      "explanation": "Po uzyskaniu ROSC i wiarygodnego pomiaru SpO₂ tlen należy miareczkować do zakresu 94–98%. Zarówno hipoksemia, jak i hiperoksja pogarszają rokowanie neurologiczne.",
+      "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+    },
+    "krok-10": {
+      "id": "krok-10",
+      "type": "decision",
+      "stepTitle": "Krok 10 · Teletransmisja EKG, miejsce docelowe i bezpieczeństwo po ROSC",
+      "description": "Po dostosowaniu tlenoterapii i ostrożnym przetoczeniu 250 ml izotonicznego krystaloidu stan pacjenta ustabilizował się: SpO₂ 96%, EtCO₂ 39 mmHg, tętno 92/min, RR 104/66 mmHg, AVPU: U. 12-odprowadzeniowe EKG wykazuje wyraźne uniesienie odcinka ST w V1–V4. Do najbliższego szpitala powiatowego bez pracowni hemodynamiki jest 8 minut, a do ośrodka z całodobową pracownią hemodynamiki (PCI) 12 minut.",
+      "situation": "Pacjent stabilny hemodynamicznie po ROSC, nadal nieprzytomny (SGA na miejscu), z uniesieniem ST w V1–V4. Dwa szpitale w zasięgu: bez PCI (8 min) oraz z 24/7 pracownią hemodynamiki (12 min).",
+      "question": "Jaką decyzję transportowo-terapeutyczną podejmujesz?",
+      "timeLimitSec": 20,
+      "timeoutNext": "krok-11",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Opóźnienie teletransmisji EKG i decyzji o transporcie do ośrodka z pracownią hemodynamiki wydłuża czas do reperfuzji wieńcowej.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Wydłużenie czasu do leczenia przyczynowego.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "96",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "14",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "94",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "102/64",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "39",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "96",
+          "trend": "down"
+        },
+        "oddech": {
+          "value": "14",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "92",
+          "trend": "down"
+        },
+        "rr": {
+          "value": "104/66",
+          "trend": "up"
+        },
+        "etco2": {
+          "value": "39",
+          "trend": "down"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-pci-teletransmisja",
+          "label": "Wykonać teletransmisję 12-odprowadzeniowego EKG, powiadomić ośrodek z całodobową pracownią hemodynamiki (PCI) i transportować tam bezpośrednio z ciągłym monitorowaniem (bez podawania tabletek doustnych nieprzytomnemu)",
+          "next": "krok-11",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "timeBonusMax": 10,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "96",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "14",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "90",
+              "trend": "down"
+            },
+            "rr": {
+              "value": "106/68",
+              "trend": "up"
+            },
+            "etco2": {
+              "value": "39",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "U pacjenta po zatrzymaniu krążenia z uniesieniem odcinka ST w 12-odprowadzeniowym EKG wskazany jest pilny bezpośredni transport do ośrodka z całodobową pracownią hemodynamiki (PCI) poprzedzony teletransmisją i pre-alertem. Nieprzytomnemu pacjentowi nie wolno podawać tabletek doustnych (np. kwasu acetylosalicylowego p.o.) z powodu ryzyka zachłyśnięcia.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-asa-doustnie",
+          "label": "Podać nieprzytomnemu pacjentowi 300 mg kwasu acetylosalicylowego w tabletce pod język lub z odrobiną wody, a potem jechać do ośrodka PCI",
+          "next": "krok-11",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "88",
+              "trend": "down"
+            },
+            "oddech": {
+              "value": "14",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "114",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "92/58",
+              "trend": "down"
+            },
+            "etco2": {
+              "value": "45",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Podawanie tabletek doustnych osobie nieprzytomnej (AVPU: U) jest błędem krytycznym — grozi zadławieniem, aspiracją i niedrożnością dróg oddechowych. Leczenie przeciwpłytkowe u nieprzytomnego po ROSC ustala się i podaje bezpieczną drogą po uzgodnieniu lub w ośrodku docelowym.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-szpital-bez-pci",
+          "label": "Pojechać najpierw do najbliższego szpitala powiatowego bez pracowni hemodynamiki (8 min), bo jest o 4 minuty bliżej",
+          "next": "krok-11",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "95",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "14",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "98",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "98/62",
+              "trend": "down"
+            },
+            "etco2": {
+              "value": "40",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Różnica 4 minut nie uzasadnia transportu pacjenta z uniesieniem ST po ROSC do szpitala bez możliwości pilnej angioplastyki wieńcowej — transport pośredni istotnie opóźnia reperfuzję.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "opt-bez-teletransmisji",
+          "label": "Transportować do ośrodka PCI bez teletransmisji i bez zapowiedzi, aby nie tracić czasu na telefon",
+          "next": "krok-11",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "96",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "14",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "94",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "102/64",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "39",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Teletransmisja EKG i wcześniejsze powiadomienie (pre-alert) pozwalają przygotować zespół hemodynamiki i skracają czas od przyjazdu do udrożnienia tętnicy wieńcowej.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Post-resuscitation Care); ERC i PRC nie zatwierdziły tego materiału."
+        }
+      ]
+    },
+    "krok-11": {
+      "id": "krok-11",
+      "type": "handover",
+      "stepTitle": "Krok 11 · Przekazanie pacjenta w ośrodku docelowym",
+      "description": "Docieracie na salę hemodynamiczną / SOR ośrodka docelowego. Zespół lekarsko-pielęgniarski czeka na zwięzły, ustrukturyzowany raport z przebiegu zdarzenia, resuscytacji i stanu po powrocie krążenia.",
+      "situation": "Przekazanie 62-letniego pacjenta po świadkowanym zatrzymaniu krążenia w karetce i skutecznym powrocie krążenia z uniesieniem ST w V1–V4.",
+      "question": "Wybierz schemat przekazania oraz elementy, które musisz przekazać zespołowi przejmującemu.",
+      "timeLimitSec": 60,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Niepełne przekazanie informacji o przebiegu RKO, liczbie wyładowań, podanych lekach i czasie zdarzeń utrudnia dalsze leczenie szpitalne.",
+        "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (RCEM/AACE 2025, format ATMIST); WHO Patient Safety (format SBAR).",
+        "consequence": "Zespół szpitalny musi odtwarzać kluczowe dane z opóźnieniem.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "96",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "14",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "90",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "106/68",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "39",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "96",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "14",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "90",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "106/68",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "39",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "schemaOptions": [
+        {
+          "id": "atmist",
+          "label": "ATMIST (Age, Time, Mechanism/przebieg, Issues/rozpoznanie, Signs, Treatment)",
+          "correct": true,
+          "explanation": "Ustrukturyzowany schemat ATMIST sprawdza się w przekazaniu nagłych stanów z ZRM, porządkując czas zatrzymania krążenia, parametry i wykonane interwencje.",
+          "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (RCEM/AACE 2025, format ATMIST); WHO Patient Safety (format SBAR)."
+        },
+        {
+          "id": "sbar",
+          "label": "SBAR (Situation, Background, Assessment, Recommendation)",
+          "correct": true,
+          "explanation": "Schemat SBAR zapewnia przejrzystą, kompletną komunikację kliniczną między ZRM a zespołem szpitalnym.",
+          "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (RCEM/AACE 2025, format ATMIST); WHO Patient Safety (format SBAR)."
+        },
+        {
+          "id": "luzny",
+          "label": "Swobodna relacja bez żadnego schematu",
+          "correct": false,
+          "grade": "błąd niekrytyczny",
+          "explanation": "Brak ustrukturyzowanego schematu sprzyja pominięciu kluczowych danych (np. godziny zatrzymania krążenia, dawek leków czy liczby wyładowań).",
+          "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (RCEM/AACE 2025, format ATMIST); WHO Patient Safety (format SBAR)."
+        }
+      ],
+      "elements": [
+        {
+          "id": "h-dane",
+          "label": "Wiek i płeć pacjenta (mężczyzna, 62 lata)",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-czas",
+          "label": "Czas początku bólu (ok. 40 min przed zatrzymaniem) oraz świadkowany charakter zatrzymania krążenia w ambulansie",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-przebieg",
+          "label": "Przebieg resuscytacji: liczba wyładowań (4), czas RKO, natychmiastowe podjęcie uciśnięć i moment powrotu krążenia",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-ekg",
+          "label": "Wynik 12-odprowadzeniowego EKG po powrocie krążenia (uniesienie ST w V1–V4) i wykonana teletransmisja",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-parametry",
+          "label": "Aktualne parametry życiowe (SpO₂ 96%, EtCO₂ 39 mmHg, HR 90/min, RR 106/68 mmHg, AVPU: U, glikemia 142 mg/dl)",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-leki",
+          "label": "Podane leki i płyny z dawkami i drogą (adrenalina 1 mg i.v., amiodaron 300 mg i.v., 250 ml izotonicznego krystaloidu; bez leków p.o.)",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-drogi",
+          "label": "Sposób zabezpieczenia dróg oddechowych (SGA) i ustawiona tlenoterapia celowana (cel SpO₂ 94–98%)",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-wywiad",
+          "label": "Choroby przewlekłe, stałe leki i brak znanych alergii (nadciśnienie, cukrzyca typu 2, brak inhibitorów PDE-5, brak krwawień)",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-dystr-1",
+          "label": "Informacja, że podano kwas acetylosalicylowy w tabletce mimo nieprzytomności",
+          "required": false,
+          "distractor": true,
+          "wrongContent": true,
+          "grade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-dystr-2",
+          "label": "Szczegółowy opis trasy przejazdu ambulansu i natężenia ruchu",
+          "required": false,
+          "distractor": true
+        }
+      ],
+      "sampleReport": "ATMIST: Mężczyzna, 62 lata. Ból za mostkiem od ok. 40 minut przed zatrzymaniem; świadkowane zatrzymanie krążenia w ambulansie z natychmiastowym RKO. Wykonano 4 wyładowania defibrylatora, po 3. wyładowaniu podano adrenalinę 1 mg i.v. i amiodaron 300 mg i.v.; powrót krążenia po 4. wyładowaniu. W 12-odprowadzeniowym EKG po ROSC uniesienie ST w V1–V4 (przesłano teletransmisją). Aktualnie nieprzytomny (AVPU: U), zabezpieczony SGA, SpO₂ 96% na miareczkowanym tlenie, EtCO₂ 39 mmHg, HR 90/min, RR 106/68 mmHg po 250 ml krystaloidu, glikemia 142 mg/dl. Choruje na nadciśnienie i cukrzycę typu 2, bez alergii, bez leków doustnych w karetce.",
+      "finish": {
+        "label": "Zakończ przekazanie i zobacz podsumowanie",
+        "next": "koniec"
+      },
+      "next": "koniec",
+      "scoring": {
+        "rule": "Wymagany jest wybór schematu ATMIST lub SBAR oraz przekazanie wszystkich wymaganych elementów klinicznych.",
+        "missingRequired": "błąd niekrytyczny",
+        "missingRequiredOneError": true,
+        "stepOmission": {
+          "oneError": true,
+          "severity": "błąd niekrytyczny",
+          "appliesTo": "pominięcie całego kroku"
+        }
+      },
+      "explanation": "Ustrukturyzowane przekazanie (ATMIST lub SBAR) po zatrzymaniu krążenia gwarantuje ciągłość opieki w pracowni hemodynamiki i na OIT.",
+      "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (RCEM/AACE 2025, format ATMIST); WHO Patient Safety (format SBAR)."
+    },
+    "nzk-1": {
+      "id": "nzk-1",
+      "type": "decision",
+      "branch": "nzk",
+      "alsPart": true,
+      "stepTitle": "Ścieżka ratunkowa · Wtórne załamanie krążenia (zapis bez wyładowania)",
+      "description": "W wyniku kumulacji błędów lub opóźnień stan pacjenta gwałtownie się załamał. Pacjent jest nieprzytomny, brak oddechu i tętna. Na ekranie monitora po sprawdzeniu odprowadzeń widoczna jest płaska linia bez jakiejkolwiek aktywności elektrycznej (brak załamków i zespołów QRS). EtCO₂ spadło do 8 mmHg.",
+      "situation": "Załamanie krążenia. Brak reakcji, brak oddechu i tętna. Na monitorze po weryfikacji elektrod i wzmocnienia widoczna płaska linia bez aktywności elektrycznej.",
+      "question": "Jakie postępowanie wdrażasz natychmiast w tej sytuacji?",
+      "timeLimitSec": 15,
+      "timeoutNext": "nzk-2",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Brak natychmiastowych uciśnięć i adrenaliny przy płaskiej linii na monitorze uniemożliwia utrzymanie minimalnej perfuzji.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Dalsze niedotlenienie narządów krytycznych.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "6",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "down"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "down"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "down"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "down"
+        },
+        "etco2": {
+          "value": "8",
+          "trend": "down"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "down"
+        }
+      },
+      "options": [
+        {
+          "id": "nzk1-rko-adr",
+          "label": "Natychmiast prowadzić nieprzerwane, wysokiej jakości RKO, NIE wykonywać wyładowania, podać jak najszybciej adrenalinę 1 mg i.v./i.o. (co 3–5 min) oraz szukać i leczyć odwracalne przyczyny 4H/4T",
+          "next": "nzk-2",
+          "correct": true,
+          "critical": false,
+          "points": 10,
+          "timeBonusMax": 5,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "13",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "W rytmie niedefibrylacyjnym (płaska linia po wykluczeniu odłączenia elektrod) nie wykonuje się defibrylacji. Priorytetem są nieprzerwane uciśnięcia wysokiej jakości, jak najszybsze podanie 1 mg adrenaliny i.v./i.o. (powtarzane co 3–5 min) oraz intensywne poszukiwanie odwracalnych przyczyn 4H/4T.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "nzk1-defib",
+          "label": "Wykonać wyładowanie 200 J, aby pobudzić czynność elektryczną serca",
+          "next": "nzk-2",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "6",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Defibrylacja w rytmie niedefibrylacyjnym nie jest skuteczna, przerywa uciśnięcia klatki piersiowej i dodatkowo uszkadza mięsień sercowy.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "nzk1-amio",
+          "label": "Podać amiodaron 300 mg i.v. bez adrenaliny",
+          "next": "nzk-2",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Amiodaron jest wskazany w opornym rytmie do defibrylacji, a nie w rytmie bez aktywności elektrycznej. Tu kluczowa jest adrenalina 1 mg i.v./i.o. podana jak najszybciej.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "nzk1-atropina",
+          "label": "Podać atropinę 3 mg i.v. jednorazowo",
+          "next": "nzk-2",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "8",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Atropina została wycofana z rutynowego postępowania w zatrzymaniu krążenia.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        }
+      ]
+    },
+    "nzk-2": {
+      "id": "nzk-2",
+      "type": "decision",
+      "branch": "nzk",
+      "alsPart": true,
+      "stepTitle": "Ścieżka ratunkowa · Kontynuacja RKO i logistyka zespołu",
+      "description": "Uciśnięcia klatki piersiowej są kontynuowane, EtCO₂ wynosi 13 mmHg. Po 2 minutach krótka kontrola rytmu nadal wykazuje brak aktywności elektrycznej i brak tętna.",
+      "situation": "Brak powrotu krążenia w kolejnym cyklu ścieżki ratunkowej. Zespół prowadzi RKO w ambulansie.",
+      "question": "Jakie działania organizacyjno-kliniczne podejmujesz teraz?",
+      "timeLimitSec": 20,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak koordynacji zespołu i powiadomienia SOR pogarsza ciągłość działań ratunkowych.",
+        "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału.",
+        "consequence": "Zakończenie symulacji po ścieżce ratunkowej.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "10",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "11",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "10",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "13",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "nzk2-kontynuuj",
+          "label": "Kontynuować wysokiej jakości RKO ze zmianą osoby uciskającej co 2 minuty, pilnować wentylacji 10/min i EtCO₂, powtarzać adrenalinę 1 mg i.v. co 3–5 min oraz powiadomić dyspozytora i SOR",
+          "next": "koniec",
+          "correct": true,
+          "critical": false,
+          "points": 10,
+          "timeBonusMax": 5,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "13",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Utrzymanie wysokiej jakości uciśnięć ze zmianą ratownika co 2 minuty, kontrola kapnografii, cykliczne podawanie adrenaliny co 3–5 minut i koordynacja z dyspozytorem/SOR to prawidłowy standard postępowania w przedłużającej się resuscytacji.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "nzk2-bez-zmiany",
+          "label": "Nie zmieniać osoby uciskającej, aby nie tracić sekund na zamianę",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Zmęczenie ratownika już po 2 minutach wyraźnie obniża głębokość uciśnięć i skuteczność perfuzji — zmiana co 2 minuty powinna odbywać się płynnie w trakcie analizy rytmu.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "nzk2-hiperwent",
+          "label": "Zwiększyć wentylację do 24 oddechów na minutę, aby poprawić utlenowanie",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "24",
+              "trend": "up"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "8",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Hiperwentylacja upośledza powrót żylny i obniża ciśnienie perfuzji wieńcowej.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "nzk2-defib-proba",
+          "label": "Wykonać jeszcze jedno wyładowanie 200 J na wszelki wypadek",
+          "next": "koniec",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "6",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "W rytmie niedefibrylacyjnym nie wolno wykonywać defibrylacji.",
+          "source": "Opracowanie własne oparte na wytycznych ERC 2025 (Adult Advanced Life Support); ERC i PRC nie zatwierdziły tego materiału."
+        }
+      ]
+    },
+    "koniec": {
+      "id": "koniec",
+      "type": "end",
+      "stepTitle": "Podsumowanie scenariusza",
+      "description": "Scenariusz dobiegł końca. Zapoznaj się ze szczegółowym omówieniem klinicznym (debriefingiem) i oceną podjętych decyzji.",
+      "params": {
+        "spo2": {
+          "value": "96",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "14",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "90",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "106/68",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "39",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      }
+    }
+  },
+  "debrief": {
+    "summary": "Przypadek dotyczył 62-letniego mężczyzny z ostrym zespołem wieńcowym (uniesienie ST w V1–V4), u którego w trakcie transportu w ambulansie doszło do świadkowanego nagłego zatrzymania krążenia w mechanizmie migotania komór (VF), opornego na pierwsze trzy wyładowania, z powrotem spontanicznego krążenia (ROSC) po 4. wyładowaniu i prawidłowej farmakoterapii ALS (adrenalina 1 mg i.v. + amiodaron 300 mg i.v.).",
+    "keyTakeaways": [
+      "W rytmie do defibrylacji (migotanie komór – VF, częstoskurcz komorowy bez tętna – pVT) absolutnym priorytetem są nieprzerwane, wysokiej jakości uciśnięcia klatki piersiowej (5–6 cm, 100–120/min, pełna relaksacja, zmiana co 2 minuty) oraz jak najszybsza defibrylacja (przerwa przed wyładowaniem poniżej 5 s).",
+      "Bezpośrednio po wyładowaniu natychmiast wracamy do 2 minut RKO — nie przerywamy uciśnięć na sprawdzanie tętna ani ocenę monitora.",
+      "Typowy błąd: dobry lek w złym momencie. W rytmie do defibrylacji pierwszą dawkę adrenaliny (1 mg i.v./i.o., potem co 3–5 min) oraz amiodaronu (300 mg i.v./i.o. w 5% glukozie; druga dawka 150 mg po 5. wyładowaniu) podaje się dopiero po 3. nieskutecznym wyładowaniu po wznowieniu uciśnięć. Lidokaina (100 mg i.v.) jest alternatywą wyłącznie przy braku amiodaronu.",
+      "Rutynowo w NZK nie podaje się atropiny, wodorowęglanu sodu ani siarczanu magnezu (bez szczególnych wskazań). Należy systematycznie wykluczać odwracalne przyczyny 4H/4T (tu: zakrzepica wieńcowa).",
+      "Nagły skok wartości EtCO₂ na kapnografie falowej i pojawienie się zorganizowanego rytmu na monitorze wskazują na powrót spontanicznego krążenia (ROSC) — należy szybko ocenić tętno (≤ 10 s) i przejść do opieki poresuscytacyjnej ABCDE.",
+      "W opiece po ROSC kluczowe są: miareczkowanie tlenu do SpO₂ 94–98% (unikanie hipoksemii i hiperoksji), utrzymanie normokapnii (EtCO₂ 35–45 mmHg), unikanie hipotensji, wykonanie 12-odprowadzeniowego EKG z teletransmisją oraz pilny bezpośredni transport do ośrodka z 24/7 pracownią hemodynamiki (PCI). Nieprzytomnemu pacjentowi nie wolno podawać leków doustnych.",
+      "W ścieżce wtórnego załamania krążenia w rytmie niedefibrylacyjnym (asystolia / PEA) nie wykonuje się defibrylacji — priorytetem są ciągłe uciśnięcia, jak najszybsza adrenalina 1 mg i.v./i.o. co 3–5 min i leczenie 4H/4T."
+    ],
+    "sources": [
+      "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "Wytyczne Europejskiej Rady Resuscytacji (ERC 2025) – Adult Advanced Life Support (ALS) oraz Post-resuscitation Care (opracowanie własne; ERC i PRC nie zatwierdziły tego materiału).",
+      "Rozporządzenie Ministra Zdrowia w sprawie medycznych czynności ratunkowych i świadczeń zdrowotnych innych niż medyczne czynności ratunkowe, które mogą być udzielane przez ratownika medycznego (Dz.U. 2025 poz. 576).",
+      "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (RCEM/AACE 2025, format ATMIST); WHO Patient Safety (format SBAR)."
+    ],
+    "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie. Nie jest wyrobem medycznym. Próg zaliczenia jest progiem dydaktycznym, nie wymogiem żadnego towarzystwa naukowego."
+  },
+  "credibility": {
+    "status": "Treść do weryfikacji",
+    "medicalReview": "Oczekuje na recenzję ratownika medycznego (Paweł Janowicz) oraz lekarza.",
+    "guidelines": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+    "legalBasis": "Dz.U. 2025 poz. 576",
+    "updated": "2026-12-26"
+  }
+}

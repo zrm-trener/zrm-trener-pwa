@@ -32,9 +32,18 @@ export const drawingBox = () => (provider ? provider.viewBox : [0, 0, VIEW_W, VI
 export const drawingName = () => (provider ? provider.name : "własny");
 
 /** Strefa punktu w danym widoku albo null (nieznana podstawa / zły widok). */
+/**
+ * Alias identyfikatorów punktów osłuchowych: Karta 02 v2.0 nazywa pola dolne boczne (grupa „pachy”, linie pachowe)
+ * „przod-04-l|p”, a rysunki klatki (własny i szkic Projektanta) mają strefę „pacha-01-l|p”. Bez aliasu tych punktów
+ * nie da się trafić na rysunku. Alias działa tylko wtedy, gdy punkt nie ma własnej strefy.
+ */
+const ZONE_ALIAS = { "przod-04-l": "pacha-01-l", "przod-04-p": "pacha-01-p" };
 export function zoneOf(point) {
-  if (provider) return provider.zoneOf(point);
-  return ownZone(point);
+  const z = provider ? provider.zoneOf(point) : ownZone(point);
+  if (z || !point || !ZONE_ALIAS[point.id]) return z;
+  const alias = { ...point, id: ZONE_ALIAS[point.id] };
+  const za = provider ? provider.zoneOf(alias) : ownZone(alias);
+  return za ? { ...za, id: point.id } : null;
 }
 function ownZone(point) {
   const m = /^(.*)-([lp])$/.exec(point?.id || "");

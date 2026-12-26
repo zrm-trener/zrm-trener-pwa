@@ -136,8 +136,27 @@ export const loadScenario = async (id) => {
   if (!meta) throw new Error("Nie ma takiego scenariusza.");
   // withheld: scenariusz w repo, ale niewydany w tej wersji (np. czeka na poprawioną kartę) — nie otwiera się nawet z bezpośredniego adresu
   if (meta.withheld) throw new Error("Ten scenariusz nie jest jeszcze dostępny w tej wersji aplikacji.");
-  return loadJSON(`./scenarios/${meta.file}`);
+  const sc = await loadJSON(`./scenarios/${meta.file}`);
+  return withIndexId(sc, meta.id, meta.category);
 };
+/**
+ * Identyfikator scenariusza w aplikacji = id wpisu w scenarios/index.json (adresy #/scenariusz/<id>, #/gra/<id>, zapis sesji i wyników).
+ * Gdy plik karty ma inne pole "id" (np. Karta 02 v2.0: "02-anafilaksja" zamiast "anafilaksja-01"), silnik i ekrany dostają kopię
+ * z id z indeksu — plik karty na dysku się nie zmienia. Przy zgodnych id zwracany jest ten sam obiekt co dotąd.
+ */
+const KNOWN_CATEGORIES = new Set(["als", "bls", "urazy", "torba", "pulapki", "psychiatria-prawo", "triage-zdarzenie-masowe"]);
+export function withIndexId(sc, indexId, indexCategory = null) {
+  if (!sc || typeof sc !== "object") return sc;
+  const fixId = Boolean(indexId) && sc.id !== indexId;
+  // Karta 01 v2.0 ma category "Kardiologia / ALS" (opis obszaru), a chip kategorii zna tylko klucze aplikacji (als, bls, …).
+  // Wtedy bierzemy kategorię z wpisu w index.json, żeby chip wyglądał jak na liście. Plik karty się nie zmienia.
+  const fixCat = Boolean(indexCategory) && typeof sc.category === "string" && !KNOWN_CATEGORIES.has(sc.category) && KNOWN_CATEGORIES.has(indexCategory);
+  if (!fixId && !fixCat) return sc;
+  const out = { ...sc };
+  if (fixId) { out.id = indexId; out.cardId = sc.id; }
+  if (fixCat) { out.cardCategory = sc.category; out.category = indexCategory; }
+  return out;
+}
 
 /** Karta robocza z pliku fixture (tylko tryb dev). Opcjonalnie limity czasu = propozycje karty (timeLimitProposalSec) — wyłącznie do prób, plik się nie zmienia. */
 async function loadDevScenario() {
