@@ -97,8 +97,8 @@ export function icon(name, cls = "ico") {
   span.innerHTML = `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">${s}</svg>`;
   return span;
 }
-export const CAT_ICON = { als: "bolt", bls: "heart", urazy: "bandage", torba: "bag", pulapki: "fork", "psychiatria-prawo": "gavel" };
-export const CAT_LABEL = { als: "ALS", bls: "BLS", urazy: "Urazy", torba: "Torba ZRM", pulapki: "Pułapki", "psychiatria-prawo": "Psychiatria / Prawo" };
+export const CAT_ICON = { als: "bolt", bls: "heart", urazy: "bandage", torba: "bag", pulapki: "fork", "psychiatria-prawo": "gavel", "triage-zdarzenie-masowe": "flag" };
+export const CAT_LABEL = { als: "ALS", bls: "BLS", urazy: "Urazy", torba: "Torba ZRM", pulapki: "Pułapki", "psychiatria-prawo": "Psychiatria / Prawo", "triage-zdarzenie-masowe": "Triaż / Masowe" };
 export function catChip(cat) {
   return h("span", { class: `cat cat-${cat}` }, icon(CAT_ICON[cat] || "info"), CAT_LABEL[cat] || cat);
 }

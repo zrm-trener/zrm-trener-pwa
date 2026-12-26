@@ -128,6 +128,19 @@
       "file": "11-pacjent-psychiatryczny-przymus-v1.0.json"
     },
     {
+      "id": "triage-masowe-01",
+      "title": "Zdarzenie masowe – segregacja medyczna (START/JumpSTART), bezpieczeństwo i koordynacja KAR/KAM",
+      "status": "testowy",
+      "category": "triage-zdarzenie-masowe",
+      "level": "Zaawansowany",
+      "estimatedMinutes": 35,
+      "free": false,
+      "testAccess": true,
+      "noDaily": true,
+      "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik pierwszego ZRM na miejscu zdarzenia (pełniący funkcję KAM do czasu przyjazdu wyznaczonego KAM)",
+      "file": "12-triage-zdarzenie-masowe-v1.0.json"
+    },
+    {
       "id": "als-makieta-01",
       "title": "ALS · scenariusz-makieta 1",
       "status": "testowy",
