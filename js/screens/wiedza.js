@@ -14,6 +14,7 @@ import { h, icon, catChip } from "../ui.js";
 import { subScreen, loadJSON, loadIndex, go, openFeedback } from "../core.js";
 import { loadResults } from "../storage.js";
 import { loadGrafika, grafikaReady, substanceSvg } from "./ampularium.js";
+import { jednostkiEntryCard, loadJednostki } from "./jednostki.js";
 
 export const LEKI_URL = "./content/leki-wiedza.json";
 export const VERIFY_STATUS = "do-weryfikacji-pawel";
@@ -191,7 +192,10 @@ export async function lekiPanel() {
   };
   chips.forEach((c) => c.addEventListener("click", () => revealChip(c)));
   draw();
+  let jedCard = null;
+  try { jedCard = jednostkiEntryCard(await loadJednostki()); } catch { jedCard = null; }
   return h("div", { class: "stack", "data-testid": "leki-panel" },
+    jedCard,
     h("label", { class: "row lek-search" }, icon("search"), h("span", { class: "sr-only" }, "Szukaj leku po nazwie"),
       h("input", { type: "search", "data-testid": "leki-szukaj", placeholder: "Szukaj leku po nazwie", autocomplete: "off", oninput: (e) => { q = norm(e.target.value); draw(); } })),
     h("div", { class: "lek-chips-wrap" }, chipsRow),

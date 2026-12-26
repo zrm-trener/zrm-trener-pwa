@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Objaw Chvostka — schemat badania">
+  <style>
+    text { font-family: Atkinson Hyperlegible, system-ui, -apple-system, sans-serif; }
+    [data-step] { transition: opacity 260ms ease; }
+  </style>
+  <rect width="360" height="220" rx="14" fill="var(--zrm-svg-bg, #f8fafc)" />
+  
+  
+  <rect x="10" y="10" width="179.20000000000002" height="21" rx="10.5" fill="var(--zrm-svg-highlight, #facc15)" />
+  <text x="99.60000000000001" y="23.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1b1b1f" letter-spacing="0.25">KROK 1 → 2 · NERW TWARZOWY</text>
+  <text x="348" y="23.5" text-anchor="end" font-size="9.6" font-weight="700" fill="var(--zrm-svg-muted, #64748b)">Zbliżenie · profil twarzy</text>
+  <!-- Head side-3/4 profile facing right -->
+  <path d="M108 58 C144 54 166 72 170 100 L176 114 L168 119 L170 134 C168 148 158 162 142 166 L132 168 L132 192 L84 192 L84 164 C68 150 64 124 68 96 C72 72 88 60 108 58 Z"
+        fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.10" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2.1" stroke-linejoin="round" />
+  <!-- Ear -->
+  <path d="M96 106 C86 106 86 130 96 130 C101 130 102 124 100 118" fill="none" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="1.9" stroke-linecap="round" />
+  <!-- Eye -->
+  <circle cx="152" cy="100" r="2.8" fill="var(--zrm-svg-ink, #1b1b1f)" />
+  <!-- Facial nerve branches hint -->
+  <path d="M108 118 L142 110 M108 118 L152 136 M108 118 L146 152" fill="none" stroke="var(--zrm-svg-muted, #64748b)" stroke-width="1.2" stroke-dasharray="3 2.5" />
+
+  <g data-step="1">
+    <!-- Tapping point anterior to tragus -->
+    <circle cx="108" cy="118" r="10" fill="var(--zrm-svg-accent, #1d4ed8)" fill-opacity="0.22" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2" />
+    <path d="M62 84 L96 110" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="3" stroke-linecap="round" />
+    <path d="M88 109 L98 111 L94 102" fill="none" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    
+  <rect x="10" y="44" width="114" height="32" rx="8" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="1.35" />
+  <text x="67" y="57.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--zrm-svg-accent, #1d4ed8)">1. Opukanie przed</text>
+  <text x="67" y="69.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="var(--zrm-svg-accent, #1d4ed8)">skrawkiem ucha</text>
+  </g>
+
+  <g data-step="2">
+    <!-- Mouth corner twitching up/back -->
+    <path d="M150 140 Q160 140 166 134" fill="none" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="3" stroke-linecap="round" />
+    <circle cx="158" cy="138" r="14" fill="var(--zrm-svg-warn, #dc2626)" fill-opacity="0.20" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.6" stroke-dasharray="3 2" />
+    <!-- Twitch arrows -->
+    <path d="M168 130 L182 122" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M175 121 L184 121 L180 129" fill="none" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    
+  <rect x="200" y="96" width="148" height="36" rx="8" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.35" />
+  <text x="274" y="109.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">2. Skurcz mięśni twarzy</text>
+  <text x="274" y="121.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">i kącika ust (hipokalcemia)</text>
+    <line x1="172" y1="134" x2="200" y2="116" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.4" />
+  </g>
+
+</svg>

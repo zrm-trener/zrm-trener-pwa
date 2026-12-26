@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Triada Cushinga — schemat trójkątny">
+  <style>
+    text { font-family: Atkinson Hyperlegible, system-ui, -apple-system, sans-serif; }
+    [data-step] { transition: opacity 260ms ease; }
+  </style>
+  <rect width="360" height="220" rx="14" fill="var(--zrm-svg-bg, #f8fafc)" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="var(--zrm-svg-accent, #1d4ed8)" />
+    </marker>
+  </defs>
+
+  <!-- Triangle connecting edges -->
+  <line x1="150" y1="68" x2="108" y2="144" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2.3" marker-end="url(#arr)"  />
+  <line x1="210" y1="68" x2="252" y2="144" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2.3" marker-end="url(#arr)"  />
+  <line x1="146" y1="172" x2="214" y2="172" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2.3" marker-end="url(#arr)"  />
+
+  <!-- Center Triad Badge -->
+  <rect x="118" y="100" width="124" height="42" rx="12" fill="var(--zrm-svg-highlight, #facc15)" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="1.2" />
+  <text x="180" y="117" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1b1f">TRIADA CUSHINGA</text>
+  <text x="180" y="132" text-anchor="middle" font-size="9" font-weight="700" fill="#1b1b1f" opacity="0.82">Wzrost ICP (wgłobienie)</text>
+
+  <!-- Node 1 (Top) -->
+  <rect x="92" y="14" width="176" height="48" rx="12" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="2" />
+  <circle cx="111" cy="38" r="11" fill="var(--zrm-svg-warn, #dc2626)" />
+  <text x="111" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--zrm-svg-bg, #f8fafc)">1</text>
+  <text x="130" y="34" font-size="10.5" font-weight="700" fill="var(--zrm-svg-ink, #1b1b1f)">Wzrost RR</text>
+  <text x="130" y="49" font-size="9" fill="var(--zrm-svg-muted, #64748b)">szerokie ciśnienie tętna</text>
+
+  <!-- Node 2 (Bottom Left) -->
+  <rect x="10" y="150" width="152" height="54" rx="12" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2" />
+  <circle cx="29" cy="177" r="11" fill="var(--zrm-svg-accent, #1d4ed8)" />
+  <text x="29" y="181" text-anchor="middle" font-size="11" font-weight="700" fill="var(--zrm-svg-bg, #f8fafc)">2</text>
+  <text x="47" y="172" font-size="10.2" font-weight="700" fill="var(--zrm-svg-ink, #1b1b1f)">Bradykardia</text>
+  <text x="47" y="188" font-size="8.8" fill="var(--zrm-svg-muted, #64748b)">zwolnienie akcji serca</text>
+
+  <!-- Node 3 (Bottom Right) -->
+  <rect x="198" y="150" width="152" height="54" rx="12" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2" />
+  <circle cx="217" cy="177" r="11" fill="var(--zrm-svg-accent, #1d4ed8)" />
+  <text x="217" y="181" text-anchor="middle" font-size="11" font-weight="700" fill="var(--zrm-svg-bg, #f8fafc)">3</text>
+  <text x="235" y="172" font-size="10.2" font-weight="700" fill="var(--zrm-svg-ink, #1b1b1f)">Oddech</text>
+  <text x="235" y="188" font-size="8.8" fill="var(--zrm-svg-muted, #64748b)">nieregularny / zaburzony</text>
+
+</svg>

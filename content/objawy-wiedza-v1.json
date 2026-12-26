@@ -1,0 +1,2808 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-26",
+  "status": "Treść do weryfikacji",
+  "banner": "Treść do weryfikacji · Materiał edukacyjny, nie do użytku przy pacjencie",
+  "disclaimer": "Materiał edukacyjny, wyłącznie do nauki i powtórki — nie do użytku przy pacjencie",
+  "ercFormula": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+  "p13Notice": "Materiał edukacyjny ZRM Trener · nie zastępuje wytycznych i decyzji klinicznej. Zasada P1.3: dział Wiedza nie zawiera dawek leków ani kalkulatorów.",
+  "schemaNotes": {
+    "triadComponents": "Pole opcjonalne: występuje wyłącznie na kartach w kategorii 'triady-zespoly' jako tablica dokładnie 3 obiektów { title, detail }; dla standardowych objawów pole jest pominięte.",
+    "svgAnimation": "12 priorytetowych objawów ruchowych posiada hasAnimation: true, svgAssetId oraz 2-elementową tablicę svgSteps; pozostałe karty startują jako kompletne karty tekstowe (hasAnimation: false, svgSteps: [])."
+  },
+  "categories": [
+    {
+      "id": "brzuch-moczowy",
+      "name": "Brzuch i układ moczowy",
+      "chipLabel": "Brzuch i moczowy",
+      "accentLight": "#006973",
+      "bgLight": "#b3ecf5",
+      "accentDark": "#4aebfe",
+      "bgDark": "#0c4e56"
+    },
+    {
+      "id": "neurologia-oponowe",
+      "name": "Neurologia i objawy oponowe",
+      "chipLabel": "Neurologia i oponowe",
+      "accentLight": "#86419e",
+      "bgLight": "#fad7ff",
+      "accentDark": "#d489ec",
+      "bgDark": "#593c61"
+    },
+    {
+      "id": "krazenie-oddechowy",
+      "name": "Układ krążenia i oddechowy",
+      "chipLabel": "Krążenie i oddechowy",
+      "accentLight": "#005ac1",
+      "bgLight": "#d8e2ff",
+      "accentDark": "#adc6ff",
+      "bgDark": "#33466e"
+    },
+    {
+      "id": "urazy-ortopedia",
+      "name": "Urazy i ortopedia",
+      "chipLabel": "Urazy i ortopedia",
+      "accentLight": "#5e7228",
+      "bgLight": "#d9e9ad",
+      "accentDark": "#a3b520",
+      "bgDark": "#3f4b1e"
+    },
+    {
+      "id": "stany-nagle",
+      "name": "Stany nagłe i metaboliczne",
+      "chipLabel": "Stany nagłe",
+      "accentLight": "#b76900",
+      "bgLight": "#ffdcc0",
+      "accentDark": "#ffb875",
+      "bgDark": "#643e17"
+    },
+    {
+      "id": "triady-zespoly",
+      "name": "Triady i zespoły",
+      "chipLabel": "Triady i zespoły",
+      "accentLight": "#a33b20",
+      "bgLight": "#ffdbd1",
+      "accentDark": "#ffb5a0",
+      "bgDark": "#5c1d0c"
+    }
+  ],
+  "symptoms": [
+    {
+      "id": "sym-goldflam",
+      "name": "Objaw Goldflama",
+      "shortHint": "Bolesność przy wstrząsaniu okolicy lędźwiowej (kąt żebrowo-kręgowy).",
+      "aliases": [
+        "kąt żebrowo-kręgowy",
+        "nerka",
+        "kolka nerkowa",
+        "odmiedniczkowe zapalenie nerek",
+        "wstrząsanie lędźwi"
+      ],
+      "category": "brzuch-moczowy",
+      "hasAnimation": true,
+      "svgAssetId": "svg-goldflam",
+      "svgSteps": [
+        {
+          "stepNumber": 1,
+          "buttonLabel": "Krok 1: Ułożenie dłoni",
+          "badgeLabel": "KROK 1 · KĄT ŻEBROWO-KRĘGOWY",
+          "ariaDescription": "Pacjent siedzi z lekko pochylonym tułowiem; badający kładzie otwartą dłoń płasko w okolicy kąta żebrowo-kręgowego."
+        },
+        {
+          "stepNumber": 2,
+          "buttonLabel": "Krok 2: Wstrząsanie",
+          "badgeLabel": "KROK 2 · LEKKIE UDERZENIE PIĘŚCIĄ",
+          "ariaDescription": "Badający delikatnie uderza łokciowym brzegiem drugiej dłoni zwiniętej w pięść w grzbiet dłoni przyłożonej do okolicy lędźwiowej, obserwując reakcję bólową."
+        }
+      ],
+      "definition": "Objaw polegający na wywołaniu lub nasileniu głębokiego bólu w okolicy lędźwiowej podczas delikatnego wstrząsania kąta żebrowo-kręgowego. Wskazuje na rozciągnięcie torebki włóknistej nerki lub stan zapalny w przestrzeni zaotrzewnowej.",
+      "techniqueSteps": [
+        "Posadź pacjenta na brzegu łóżka lub krześle z odsłoniętą okolicą lędźwiową; jeśli nie może siedzieć, zbadaj go w ułożeniu na boku.",
+        "Zacznij od strony zdrowej (bez dolegliwości), aby ocenić wyjściową wrażliwość pacjenta.",
+        "Przyłóż płasko dłoń ręki niedominującej w kącie żebrowo-kręgowym (poniżej 12. żebra, bocznie od mięśni przykręgosłupowych).",
+        "Delikatnie uderz brzegiem łokciowym drugiej dłoni zwiniętej w pięść w grzbiet przyłożonej dłoni, obserwując wyraz twarzy i reakcję bólową.",
+        "Powtórz badanie po stronie z dolegliwościami i porównaj symetrię reakcji."
+      ],
+      "doNotExamine": [
+        "Podejrzenie urazu kręgosłupa lędźwiowo-krzyżowego lub świeżego urazu nerki (ryzyko nasilenia krwawienia zaotrzewnowego).",
+        "Podejrzenie pękającego tętniaka aorty brzusznej (silny, nagły ból pleców i brzucha z hipotonią lub pulsującym guzem).",
+        "Niestabilność w ocenie ABCDE lub silny ból spoczynkowy, przy którym sam delikatny dotyk wywołuje wyraźną obronę."
+      ],
+      "positiveMeaning": "Dodatni jednostronny objaw Goldflama wskazuje na podrażnienie lub rozciągnięcie torebki nerki — najczęściej w przebiegu kamicy moczowodowej (kolki nerkowej) albo ostrego odmiedniczkowego zapalenia nerek. W ZRM wymaga pilnego różnicowania z tętniakiem aorty brzusznej u osób starszych, zakrzepicą żyły nerkowej, półpaścem przed pojawieniem się wysypki oraz ostrym zespołem korzeniowym. Czerwone flagi wymagające pilnego transportu do SOR to gorączka z dreszczami (ryzyko urosepsy), bezmocz, ciąża lub jedyna nerka.",
+      "zrmPitfalls": [
+        "Zbyt mocne uderzenie wywołuje ból nawet u zdrowej osoby — badanie polega na delikatnym wstrząsaniu, nie na biciu w plecy.",
+        "Wynik fałszywie dodatni zdarza się często przy rwie kulszowej, przeciążeniu mięśni przykręgosłupowych i półpaścu w fazie przedwysypkowej.",
+        "U pacjentów w podeszłym wieku tętniak aorty brzusznej potrafi maskować kolkę nerkową — zawsze oceń parametry krążenia i tętno na obu tętnicach udowych."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "10-kolka-nerkowa",
+          "title": "Ćwicz w scenariuszu: Kolka nerkowa"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-blumberg",
+          "name": "Objaw Blumberga"
+        },
+        {
+          "symptomId": "sym-chelmonski",
+          "name": "Objaw Chełmońskiego"
+        },
+        {
+          "symptomId": "sym-lasegue",
+          "name": "Objaw Lasègue’a"
+        }
+      ]
+    },
+    {
+      "id": "sym-blumberg",
+      "name": "Objaw Blumberga",
+      "shortHint": "Ból przy nagłym oderwaniu dłoni po powolnym uciśnięciu powłok brzucha.",
+      "aliases": [
+        "objaw odbicia",
+        "otrzewna",
+        "ostry brzuch",
+        "zapalenie otrzewnej",
+        "wyrostek"
+      ],
+      "category": "brzuch-moczowy",
+      "hasAnimation": true,
+      "svgAssetId": "svg-blumberg",
+      "svgSteps": [
+        {
+          "stepNumber": 1,
+          "buttonLabel": "Krok 1: Powolny ucisk",
+          "badgeLabel": "KROK 1 · POWOLNE ZAGŁĘBIENIE DŁONI",
+          "ariaDescription": "Pacjent leży na wznak z lekko ugiętymi kolanami; badający powoli i równomiernie uciska powłoki brzucha palcami."
+        },
+        {
+          "stepNumber": 2,
+          "buttonLabel": "Krok 2: Oderwanie ręki",
+          "badgeLabel": "KROK 2 · NAGŁE ZWOLNIENIE UCISKU",
+          "ariaDescription": "Badający gwałtownie odrywa dłoń od powłok brzusznych; nagłe nasilenie bólu w chwili rozprężenia otrzewnej oznacza wynik dodatni."
+        }
+      ],
+      "definition": "Objaw otrzewnowy (objaw odbicia) polegający na pojawieniu się ostrego, silniejszego bólu w chwili gwałtownego zwolnienia ucisku na powłoki brzuszne niż podczas samego uciskania. Świadczy o podrażnieniu otrzewnej ściennej.",
+      "techniqueSteps": [
+        "Ułóż pacjenta na wznak z lekko ugiętymi kolanami, aby rozluźnić mięśnie proste brzucha.",
+        "Rozpocznij badanie od kwadrantu najbardziej oddalonego od miejsca zgłaszanego bólu.",
+        "Powoli i równomiernie uciśnij powłoki brzucha opuszkami palców, utrzymując ucisk przez 2–3 sekundy.",
+        "Szybko oderwij dłoń od brzucha i zapytaj pacjenta, czy ból był silniejszy przy uciskaniu, czy w chwili puszczenia, jednocześnie obserwując jego twarz."
+      ],
+      "doNotExamine": [
+        "Wyraźny, deskowaty brzuch z samoistną obroną mięśniową — nie ma potrzeby zadawać dodatkowego bólu, podrażnienie otrzewnej jest już pewne.",
+        "Podejrzenie pękającego tętniaka aorty brzusznej lub głębokiego urazu narządów miąższowych.",
+        "Pacjent niestabilny krążeniowo (wstrząs) — priorytetem jest zabezpieczenie ABCDE i pilny transport."
+      ],
+      "positiveMeaning": "Dodatni objaw Blumberga (miejscowy lub rozlany) wskazuje na ostre podrażnienie otrzewnej ściennej: ostre zapalenie wyrostka robaczkowego, perforację przewodu pokarmowego (wrzód, uchyłek), pęknięcie ciąży pozamacicznej, ostre zapalenie trzustki lub pęcherzyka żółciowego. W ZRM jest to silny sygnał „ostrego brzucha” wymagający pilnego transportu na SOR chirurgiczny. Czerwone flagi: tachykardia, hipotonia, bladość, gorączka, wstrzymanie gazów i stolca oraz nasilanie bólu przy każdym wstrząsie ambulansu.",
+      "zrmPitfalls": [
+        "U osób starszych, otyłych, w ciąży oraz po przyjęciu leków przeciwbólowych objaw bywa słabo wyrażony lub fałszywie ujemny mimo perforacji.",
+        "Łagodniejszą i mniej bolesną alternatywą w karetce jest test kaszlowy lub delikatne opukiwanie brzucha (ból przy kaszlu także sugeruje podrażnienie otrzewnej).",
+        "Wielokrotne powtarzanie badania przez kolejnych członków zespołu tylko nasila ból i obronę pacjenta."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        },
+        {
+          "scenarioId": "10-kolka-nerkowa",
+          "title": "Ćwicz w scenariuszu: Kolka nerkowa"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-obrona-miesniowa",
+          "name": "Obrona mięśniowa (deskowaty brzuch)"
+        },
+        {
+          "symptomId": "sym-rovsing",
+          "name": "Objaw Rovsinga"
+        },
+        {
+          "symptomId": "sym-mcburney",
+          "name": "Punkt McBurneya (tkliwość w prawym dole biodrowym)"
+        }
+      ]
+    },
+    {
+      "id": "sym-chelmonski",
+      "name": "Objaw Chełmońskiego",
+      "shortHint": "Bolesność przy wstrząsaniu prawego łuku żebrowego (wątroba, pęcherzyk).",
+      "aliases": [
+        "prawy łuk żebrowy",
+        "pęcherzyk żółciowy",
+        "wątroba",
+        "kamica żółciowa",
+        "wstrząsanie podżebrza"
+      ],
+      "category": "brzuch-moczowy",
+      "hasAnimation": true,
+      "svgAssetId": "svg-chelmonski",
+      "svgSteps": [
+        {
+          "stepNumber": 1,
+          "buttonLabel": "Krok 1: Dłoń na łuku",
+          "badgeLabel": "KROK 1 · PRAWY ŁUK ŻEBROWY",
+          "ariaDescription": "Pacjent leży na wznak; badający kładzie otwartą dłoń płasko w okolicy prawego łuku żebrowego w linii środkowo-obojczykowej."
+        },
+        {
+          "stepNumber": 2,
+          "buttonLabel": "Krok 2: Wstrząsanie",
+          "badgeLabel": "KROK 2 · LEKKIE UDERZENIE PIĘŚCIĄ",
+          "ariaDescription": "Badający delikatnie uderza brzegiem łokciowym drugiej dłoni w grzbiet przyłożonej dłoni, oceniając wywołanie bólu w prawym podżebrzu."
+        }
+      ],
+      "definition": "Objaw wstrząsowy polegający na wywołaniu ostrego bólu w prawym podżebrzu podczas delikatnego uderzania pięścią w dłoń przyłożoną do prawego łuku żebrowego. Wskazuje na podrażnienie torebki wątroby lub stan zapalny pęcherzyka i dróg żółciowych.",
+      "techniqueSteps": [
+        "Ułóż pacjenta wygodnie na wznak z odsłoniętą okolicą podżebrową.",
+        "Przyłóż płasko otwartą dłoń w okolicy prawego łuku żebrowego (linia środkowo-obojczykowa i przednia pachowa).",
+        "Delikatnie uderz brzegiem łokciowym drugiej dłoni zwiniętej w pięść w grzbiet przyłożonej dłoni.",
+        "Porównaj reakcję ze stroną lewą i oceń, czy ból promieniuje do prawej łopatki lub barku."
+      ],
+      "doNotExamine": [
+        "Podejrzenie tępego urazu prawego podżebrza, złamania dolnych żeber lub pęknięcia wątroby.",
+        "Rozlany, deskowaty brzuch z silnym bólem już przy lekkim dotyku.",
+        "Niestabilność krążeniowa lub oddechowa wymagająca natychmiastowej interwencji w ABCDE."
+      ],
+      "positiveMeaning": "Dodatni objaw Chełmońskiego przemawia za ostrym zapaleniem pęcherzyka żółciowego, kamicą żółciową z kolką lub ostrym zapaleniem dróg żółciowych, a także za ostrym powiększeniem i rozciągnięciem torebki wątroby (np. w zapaleniu wątroby lub ostrej niewydolności prawokomorowej). W ZRM należy pilnie różnicować go z zapaleniem opłucnej lub płuc podstawy prawego płuca, zawałem ściany dolnej serca, ostrym zapaleniem trzustki oraz zapaleniem wyrostka o położeniu podwątrobowym. Czerwone flagi: żółtaczka i gorączka z dreszczami (triada Charcota — podejrzenie zapalenia dróg żółciowych i sepsy) lub objawy otrzewnowe.",
+      "zrmPitfalls": [
+        "Ból w prawym podżebrzu bywa maską zawału ściany dolnej serca — u pacjentów z czynnikami ryzyka wykonaj 12-odprowadzeniowe EKG.",
+        "Zapalenie dolnego płata prawego płuca lub uraz żeber mogą dać wyraźny wynik fałszywie dodatni.",
+        "Zbyt silne uderzenie wywołuje ból powierzchowny ściany klatki piersiowej i zaciera wartość diagnostyczną badania."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-murphy",
+          "name": "Objaw Murphy’ego"
+        },
+        {
+          "symptomId": "sym-triada-charcota",
+          "name": "Triada Charcota"
+        },
+        {
+          "symptomId": "sym-goldflam",
+          "name": "Objaw Goldflama"
+        }
+      ]
+    },
+    {
+      "id": "sym-murphy",
+      "name": "Objaw Murphy’ego",
+      "shortHint": "Nagłe zatrzymanie wdechu z bólu przy ucisku pod prawym łukiem żebrowym.",
+      "aliases": [
+        "zapalenie pęcherzyka żółciowego",
+        "zatrzymanie wdechu",
+        "prawe podżebrze",
+        "kamica żółciowa"
+      ],
+      "category": "brzuch-moczowy",
+      "hasAnimation": true,
+      "svgAssetId": "svg-murphy",
+      "svgSteps": [
+        {
+          "stepNumber": 1,
+          "buttonLabel": "Krok 1: Palce pod łuk",
+          "badgeLabel": "KROK 1 · UCISK POD PRAWYM ŁUKIEM",
+          "ariaDescription": "Pacjent leży na wznak; badający układa palce pod prawym łukiem żebrowym w linii środkowo-obojczykowej."
+        },
+        {
+          "stepNumber": 2,
+          "buttonLabel": "Krok 2: Głęboki wdech",
+          "badgeLabel": "KROK 2 · ZATRZYMANIE WDECHU Z BÓLU",
+          "ariaDescription": "Pacjent nabiera głęboki wdech; opadający pęcherzyk żółciowy styka się z palcami badającego i powoduje gwałtowne przerwanie wdechu z powodu bólu."
+        }
+      ],
+      "definition": "Objaw polegający na nagłym, odruchowym przerwaniu głębokiego wdechu przez pacjenta w chwili, gdy opadający w dół zapalnie zmieniony pęcherzyk żółciowy natrafia na palce badającego pod prawym łukiem żebrowym.",
+      "techniqueSteps": [
+        "Ułóż pacjenta na wznak z lekko ugiętymi kolanami i poproś o spokojny wydech.",
+        "Wsuń delikatnie opuszki palców prawej dłoni pod prawy łuk żebrowy w linii środkowo-obojczykowej.",
+        "Utrzymując stały, umiarkowany ucisk, poproś pacjenta o wykonanie głębokiego wdechu.",
+        "Oceń, czy w trakcie wdechu dochodzi do nagłego zatrzymania oddechu z grymasem bólu — samo pobolewanie bez zatrzymania wdechu nie jest pełnym objawem dodatnim."
+      ],
+      "doNotExamine": [
+        "Podejrzenie urazu wątroby, dolnych żeber po stronie prawej lub krwawienia do jamy brzusznej.",
+        "Uogólniona obrona mięśniowa (deskowaty brzuch) — badanie pogłębi ból bez zmiany decyzji transportowej.",
+        "Ciężka duszność spoczynkowa, w której pacjent nie jest w stanie bezpiecznie wykonać głębokiego wdechu."
+      ],
+      "positiveMeaning": "Dodatni objaw Murphy’ego jest klasycznym sygnałem ostrego zapalenia pęcherzyka żółciowego (szczególnie kamiczego). W ZRM wymaga różnicowania z ostrym zapaleniem dróg żółciowych, chorobą wrzodową dwunastnicy, ostrym zapaleniem trzustki oraz zawałem ściany dolnej serca. Czerwone flagi: wysoka gorączka z dreszczami, żółtaczka, tachykardia, hipotonia oraz narastające objawy otrzewnowe świadczące o ryzyku perforacji pęcherzyka lub sepsy żółciopochodnej.",
+      "zrmPitfalls": [
+        "U pacjentów w podeszłym wieku oraz chorujących na cukrzycę objaw Murphy’ego ma wyraźnie niższą czułość i może być ujemny mimo zaawansowanego zapalenia.",
+        "Wcześniejsze przyjęcie silnych leków przeciwbólowych potrafi zamaskować zatrzymanie wdechu.",
+        "Do uznania objawu za dodatni konieczne jest porównanie z lewym podżebrzem, aby wykluczyć uogólnioną nadwrażliwość powłok."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-chelmonski",
+          "name": "Objaw Chełmońskiego"
+        },
+        {
+          "symptomId": "sym-triada-charcota",
+          "name": "Triada Charcota"
+        },
+        {
+          "symptomId": "sym-blumberg",
+          "name": "Objaw Blumberga"
+        }
+      ]
+    },
+    {
+      "id": "sym-rovsing",
+      "name": "Objaw Rovsinga",
+      "shortHint": "Ból w prawym dole biodrowym wywołany uciskiem lewego dołu biodrowego.",
+      "aliases": [
+        "wyrostek robaczkowy",
+        "lewy dół biodrowy",
+        "prawy dół biodrowy",
+        "appendicitis"
+      ],
+      "category": "brzuch-moczowy",
+      "hasAnimation": true,
+      "svgAssetId": "svg-rovsing",
+      "svgSteps": [
+        {
+          "stepNumber": 1,
+          "buttonLabel": "Krok 1: Ucisk po lewej",
+          "badgeLabel": "KROK 1 · UCISK LEWEGO DOŁU BIODROWEGO",
+          "ariaDescription": "Pacjent leży na wznak; badający głęboko i równomiernie uciska lewy dół biodrowy."
+        },
+        {
+          "stepNumber": 2,
+          "buttonLabel": "Krok 2: Ból po prawej",
+          "badgeLabel": "KROK 2 · BÓL W PRAWYM DOLE BIODROWYM",
+          "ariaDescription": "Przemieszczenie gazów i napięcie otrzewnej podczas ucisku po lewej stronie wywołuje wyraźny ból po stronie przeciwnej — w prawym dole biodrowym."
+        }
+      ],
+      "definition": "Objaw podrażnienia otrzewnej w prawym dole biodrowym polegający na pojawieniu się bólu po stronie prawej podczas głębokiego uciskania lewego dołu biodrowego. Najczęściej towarzyszy ostremu zapaleniu wyrostka robaczkowego.",
+      "techniqueSteps": [
+        "Ułóż pacjenta na wznak z lekko ugiętymi kończynami dolnymi.",
+        "Przyciśnij powoli i równomiernie lewy dół biodrowy obiema dłońmi ułożonymi jedna na drugiej.",
+        "Zapytaj pacjenta, w którym dokładnie miejscu odczuwa ból podczas ucisku.",
+        "Wynik uznaj za dodatni wyłącznie wtedy, gdy ból pojawia się lub wyraźnie nasila w prawym dole biodrowym (a nie tylko w miejscu uciskanym po lewej)."
+      ],
+      "doNotExamine": [
+        "Podejrzenie pękającego tętniaka aorty brzusznej lub zaawansowanej ciąży z niestabilnością.",
+        "Rozlana obrona mięśniowa i silny ból całego brzucha.",
+        "Podejrzenie ostrego zapalenia uchyłków po stronie lewej z nasiloną tkliwością miejscową — unikaj gwałtownego, głębokiego ucisku."
+      ],
+      "positiveMeaning": "Dodatni objaw Rovsinga silnie wspiera podejrzenie ostrego zapalenia wyrostka robaczkowego z miejscowym podrażnieniem otrzewnej w prawym dole biodrowym. W ZRM należy różnicować go z pęknięciem torbieli jajnika, skrętem przydatków, ciążą pozamaciczną (u kobiet w wieku rozrodczym), zapaleniem uchyłków oraz kamicą prawego moczowodu. Czerwone flagi: narastająca gorączka, wymioty, tachykardia, rozlewanie się bólu na całą jamę brzuszną (podejrzenie perforacji).",
+      "zrmPitfalls": [
+        "Brak objawu Rovsinga w żaden sposób nie wyklucza zapalenia wyrostka — jego czułość jest umiarkowana, za to swoistość wysoka.",
+        "Ból odczuwany wyłącznie po lewej stronie nie jest dodatnim objawem Rovsinga i kieruje myślenie np. ku zapaleniu uchyłków esicy.",
+        "U kobiet w wieku rozrodczym z bólem prawego dołu biodrowego zawsze zbierz wywiad ginekologiczny (ostatnia miesiączka, ryzyko ciąży pozamacicznej)."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "10-kolka-nerkowa",
+          "title": "Ćwicz w scenariuszu: Kolka nerkowa"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-mcburney",
+          "name": "Punkt McBurneya (tkliwość w prawym dole biodrowym)"
+        },
+        {
+          "symptomId": "sym-jaworski",
+          "name": "Objaw Jaworskiego"
+        },
+        {
+          "symptomId": "sym-blumberg",
+          "name": "Objaw Blumberga"
+        }
+      ]
+    },
+    {
+      "id": "sym-jaworski",
+      "name": "Objaw Jaworskiego",
+      "shortHint": "Nasilenie bólu w prawym dole biodrowym przy opuszczaniu wyprostowanej nogi.",
+      "aliases": [
+        "wyrostek zakątniczy",
+        "mięsień biodrowo-lędźwiowy",
+        "psoas",
+        "prawy dół biodrowy"
+      ],
+      "category": "brzuch-moczowy",
+      "hasAnimation": true,
+      "svgAssetId": "svg-jaworski",
+      "svgSteps": [
+        {
+          "stepNumber": 1,
+          "buttonLabel": "Krok 1: Unieś nogę",
+          "badgeLabel": "KROK 1 · UNIESIENIE I UCISK DOŁU BIODROWEGO",
+          "ariaDescription": "Pacjent leży na wznak i unosi wyprostowaną prawą kończynę dolną; badający uciska prawy dół biodrowy."
+        },
+        {
+          "stepNumber": 2,
+          "buttonLabel": "Krok 2: Opuszczanie",
+          "badgeLabel": "KROK 2 · BÓL PRZY OPUSZCZANIU KOŃCZYNY",
+          "ariaDescription": "Podczas powolnego opuszczania wyprostowanej kończyny przy utrzymanym ucisku napinający się mięsień biodrowo-lędźwiowy wywołuje nasilenie bólu w prawym dole biodrowym."
+        }
+      ],
+      "definition": "Objaw podrażnienia okolicy mięśnia biodrowo-lędźwiowego polegający na nasileniu bólu w prawym dole biodrowym, gdy pacjent powoli opuszcza wyprostowaną prawą kończynę dolną przy jednoczesnym ucisku tej okolicy przez badającego. Sugeruje zakątnicze położenie zapalnie zmienionego wyrostka robaczkowego.",
+      "techniqueSteps": [
+        "Ułóż pacjenta na wznak na płaskim podłożu.",
+        "Poproś pacjenta o uniesienie wyprostowanej w kolanie prawej kończyny dolnej (około 30–45° nad podłoże).",
+        "Przyłóż dłoń i umiarkowanie uciśnij prawy dół biodrowy.",
+        "Utrzymując ucisk, poproś pacjenta o powolne opuszczenie wyprostowanej nogi i oceń, czy ból w prawym dole biodrowym wyraźnie się nasila."
+      ],
+      "doNotExamine": [
+        "Podejrzenie urazu miednicy, stawu biodrowego lub kręgosłupa lędźwiowego.",
+        "Wyraźna obrona mięśniowa całego brzucha lub niestabilność hemodynamiczna.",
+        "Silny ból spoczynkowy uniemożliwiający pacjentowi uniesienie kończyny."
+      ],
+      "positiveMeaning": "Dodatni objaw Jaworskiego przemawia za procesem zapalnym przylegającym do mięśnia biodrowo-lędźwiowego po stronie prawej — klasycznie za zakątniczym ostrym zapaleniem wyrostka robaczkowego, a także za ropniem mięśnia lędźwiowego lub krwiakiem zaotrzewnowym. W ZRM jest cenny właśnie dlatego, że przy położeniu zakątniczym klasyczne objawy przedniej ściany brzucha (jak Blumberg) mogą być słabe. Czerwone flagi: gorączka, pogarszający się stan ogólny, tachykardia i przymusowe przykurczenie prawego biodra.",
+      "zrmPitfalls": [
+        "W przypadku wyrostka położonego pozaotrzewnowo lub zakątniczo brzuch bywa pozornie miękki, więc ujemny Blumberg nie wyklucza ostrego problemu chirurgicznego.",
+        "Choroby stawu biodrowego, przeciążenie mięśnia biodrowo-lędźwiowego i rwa udowa mogą dawać wynik fałszywie dodatni.",
+        "Pacjent może zgłaszać ulgę przy zgięciu prawego biodra — zawsze odnotuj przymusową pozycję w karcie medycznych czynności ratunkowych."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "10-kolka-nerkowa",
+          "title": "Ćwicz w scenariuszu: Kolka nerkowa"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-rovsing",
+          "name": "Objaw Rovsinga"
+        },
+        {
+          "symptomId": "sym-mcburney",
+          "name": "Punkt McBurneya (tkliwość w prawym dole biodrowym)"
+        },
+        {
+          "symptomId": "sym-blumberg",
+          "name": "Objaw Blumberga"
+        }
+      ]
+    },
+    {
+      "id": "sym-mcburney",
+      "name": "Punkt McBurneya (tkliwość w prawym dole biodrowym)",
+      "shortHint": "Ograniczona bolesność uciskowa w 1/3 bocznej linii pępek–kolec biodrowy.",
+      "aliases": [
+        "McBurney",
+        "wyrostek",
+        "prawy dół biodrowy",
+        "ból wyrostkowy"
+      ],
+      "category": "brzuch-moczowy",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Miejscowa tkliwość uciskowa w punkcie leżącym na granicy 1/3 bocznej i 2/3 przyśrodkowych linii łączącej pępek z prawym kolcem biodrowym przednim górnym. Odpowiada najczęstszemu rzutowi podstawy wyrostka robaczkowego.",
+      "techniqueSteps": [
+        "Ułóż pacjenta na wznak z lekko ugiętymi kolanami i wyznacz w myśli linię od pępka do prawego kolca biodrowego przedniego górnego.",
+        "Zbadaj najpierw pozostałe kwadranty brzucha, zostawiając prawy dół biodrowy na koniec.",
+        "Delikatnie, stopniowo uciśnij punkt McBurneya opuszkami palców, obserwując grymas bólu i miejscowe napięcie powłok.",
+        "Oceń, czy ból ma charakter punktowy i czy wcześniej migrował z okolicy nadbrzusza lub pępka."
+      ],
+      "doNotExamine": [
+        "Rozlany, deskowaty brzuch — wystarczy delikatna palpacja powierzchowna, bez głębokiego wgłębiania palców.",
+        "Otwarty lub tępy uraz jamy brzusznej z podejrzeniem krwotoku wewnętrznego.",
+        "Brak zgody pacjenta lub niestabilność życiowa w ABCDE."
+      ],
+      "positiveMeaning": "Wyraźna, zlokalizowana tkliwość w punkcie McBurneya (szczególnie po wcześniejszej migracji bólu ze śródbrzusza, z nudnościami i stanem podgorączkowym) jest najbardziej typowym objawem przedmiotowym ostrego zapalenia wyrostka robaczkowego. W ZRM wymaga różnicowania z chorobami ginekologicznymi (ciąża pozamaciczna, skręt torbieli jajnika, zapalenie przydatków), kamicą prawego moczowodu, zapaleniem węzłów chłonnych krezki u dzieci oraz chorobą Leśniowskiego-Crohna. Czerwone flagi: objaw Blumberga, wysoka gorączka, wstrząs, ciąża.",
+      "zrmPitfalls": [
+        "U kobiet w zaawansowanej ciąży powiększona macica przesuwa wyrostek ku górze, więc ból może występować w prawym śródbrzuszu lub podżebrzu.",
+        "Zbyt szybkie rozpoczęcie badania od bolesnego kwadrantu powoduje odruchowe napięcie całego brzucha i utrudnia dalszą ocenę.",
+        "Nagłe, chwilowe ustąpienie silnego bólu w punkcie McBurneya może zwiastować perforację wyrostka przed rozwinięciem się rozlanego zapalenia otrzewnej."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "10-kolka-nerkowa",
+          "title": "Ćwicz w scenariuszu: Kolka nerkowa"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-rovsing",
+          "name": "Objaw Rovsinga"
+        },
+        {
+          "symptomId": "sym-jaworski",
+          "name": "Objaw Jaworskiego"
+        },
+        {
+          "symptomId": "sym-blumberg",
+          "name": "Objaw Blumberga"
+        }
+      ]
+    },
+    {
+      "id": "sym-obrona-miesniowa",
+      "name": "Obrona mięśniowa (deskowaty brzuch)",
+      "shortHint": "Mimowolne, twarde napięcie powłok brzucha niezależne od woli pacjenta.",
+      "aliases": [
+        "deskowaty brzuch",
+        "napięcie powłok",
+        "ostry brzuch",
+        "perforacja",
+        "zapalenie otrzewnej"
+      ],
+      "category": "brzuch-moczowy",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Mimowolny, odruchowy skurcz mięśni ściany jamy brzusznej (miejscowy lub uogólniony) pojawiający się w odpowiedzi na podrażnienie otrzewnej ściennej. W najbardziej nasilonym stopniu brzuch staje się twardy jak deska.",
+      "techniqueSteps": [
+        "Ułóż pacjenta na wznak z lekko ugiętymi kolanami i rozgrzej dłonie, aby nie wywołać odruchowego napięcia z zimna.",
+        "Przeprowadź bardzo delikatną palpację powierzchowną wszystkich czterech kwadrantów, zaczynając od strefy najmniej bolesnej.",
+        "Oceń, czy napięcie utrzymuje się przez cały cykl oddechowy (także w trakcie spokojnego wydechu i odwrócenia uwagi pacjenta).",
+        "Sprawdź, czy brzuch bierze udział w ruchach oddechowych — brak ruchomości oddechowej powłok wzmacnia podejrzenie rozlanego zapalenia otrzewnej."
+      ],
+      "doNotExamine": [
+        "Po stwierdzeniu deskowatego brzucha nie wykonuj głębokiej palpacji ani bolesnych prób wstrząsowych.",
+        "W przypadku podejrzenia pękniętego tętniaka aorty brzusznej unikaj silnego uciskania linii pośrodkowej.",
+        "U pacjenta we wstrząsie ogranicz badanie brzucha do szybkiej oceny powierzchownej, aby nie opóźniać transportu."
+      ],
+      "positiveMeaning": "Prawdziwa, mimowolna obrona mięśniowa jest jednym z najpoważniejszych objawów alarmowych w badaniu brzucha i oznacza rozlane lub miejscowe zapalenie otrzewnej (np. perforacja wrzodu żołądka lub dwunastnicy, przedziurawienie wyrostka, pęknięcie tętniaka lub ciąży pozamacicznej, martwica jelita, krwotok wewnątrzbrzuszny po urazie). W ZRM jest to bezpośrednie wskazanie do pilnego transportu na SOR chirurgiczny lub do Centrum Urazowego z powiadomieniem szpitala. Czerwone flagi: objawy wstrząsu, cisza osłuchowa nad brzuchem, wymioty, bladość i zlewne poty.",
+      "zrmPitfalls": [
+        "Zawsze odróżniaj mimowolną obronę mięśniową od świadomego napinania brzucha ze strachu, zimnych dłoni badającego lub bólu — napięcie świadome ustępuje przy spokojnym wydechu.",
+        "U osób starszych, wyniszczonych, z osłabionymi mięśniami brzucha oraz u pacjentów pod wpływem silnych leków przeciwbólowych obrona może być słaba mimo ciężkiej perforacji.",
+        "Ostre niedokrwienie jelit w pierwszej fazie daje niezwykle silny ból przy pozornie miękkim brzuchu — brak obrony nie wyklucza stanu zagrożenia życia."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-blumberg",
+          "name": "Objaw Blumberga"
+        },
+        {
+          "symptomId": "sym-mcburney",
+          "name": "Punkt McBurneya (tkliwość w prawym dole biodrowym)"
+        }
+      ]
+    },
+    {
+      "id": "sym-kernig",
+      "name": "Objaw Kerniga",
+      "shortHint": "Opór i ból przy próbie wyprostu kolana po zgięciu biodra do 90°.",
+      "aliases": [
+        "opony",
+        "zapalenie opon mózgowo-rdzeniowych",
+        "krwawienie podpajęczynówkowe",
+        "objaw oponowy"
+      ],
+      "category": "neurologia-oponowe",
+      "hasAnimation": true,
+      "svgAssetId": "svg-kernig",
+      "svgSteps": [
+        {
+          "stepNumber": 1,
+          "buttonLabel": "Krok 1: Zgięcie 90°",
+          "badgeLabel": "KROK 1 · BIODRO I KOLANO 90°",
+          "ariaDescription": "Pacjent leży na wznak; badający zgina kończynę dolną pacjenta pod kątem 90 stopni w stawie biodrowym i kolanowym."
+        },
+        {
+          "stepNumber": 2,
+          "buttonLabel": "Krok 2: Próba wyprostu",
+          "badgeLabel": "KROK 2 · OPÓR I BÓL PRZY WYPROŚCIE",
+          "ariaDescription": "Badający próbuje biernie wyprostować podudzie w stawie kolanowym; wyraźny opór mięśniowy i ból uniemożliwiający wyprost świadczą o dodatnim objawie Kerniga."
+        }
+      ],
+      "definition": "Klasyczny objaw oponowy polegający na odruchowym oporze mięśniowym i bólu uniemożliwiającym bierny wyprost w stawie kolanowym po uprzednim zgięciu biodra i kolana do kąta 90°. Wynika z rozciągania podrażnionych opon i korzeni nerwowych.",
+      "techniqueSteps": [
+        "Ułóż pacjenta płasko na wznak na twardym podłożu i poproś o rozluźnienie nóg.",
+        "Zegnij biernie jedną kończynę dolną pacjenta pod kątem 90° w stawie biodrowym oraz 90° w stawie kolanowym.",
+        "Utrzymując udo w pionie, spróbuj powoli wyprostować podudzie w stawie kolanowym.",
+        "Oceń wystąpienie wyraźnego, obustronnego oporu i bólu (powyżej kąta 135° lub wcześniej) i powtórz próbę po drugiej stronie."
+      ],
+      "doNotExamine": [
+        "Podejrzenie urazu kręgosłupa, miednicy lub kończyny dolnej (złamanie, zwichnięcie biodra lub kolana).",
+        "Świeża endoprotezoplastyka stawu biodrowego (ryzyko zwichnięcia przy zgięciu 90°).",
+        "Niestabilność w ABCDE lub trwający napad drgawek."
+      ],
+      "positiveMeaning": "Obustronnie dodatni objaw Kerniga świadczy o podrażnieniu opon mózgowo-rdzeniowych — najczęściej w przebiegu bakteryjnego lub wirusowego zapalenia opon mózgowo-rdzeniowych albo krwawienia podpajęczynówkowego (SAH). W ZRM wymaga szybkiego różnicowania z obustronnym zespołem korzeniowym i wzmożonym napięciem mięśniowym w chorobach ortopedycznych. Czerwone flagi: gorączka z wybroczynami nieblednącymi przy ucisku (sepsa meningokokowa — środki ochrony indywidualnej zespołu!), nagły piorunujący ból głowy, splątanie, światłowstręt i zaburzenia świadomości.",
+      "zrmPitfalls": [
+        "Czułość objawu Kerniga jest niska — jego brak NIE wyklucza zapalenia opon mózgowo-rdzeniowych ani krwawienia podpajęczynówkowego.",
+        "Jednostronny ból przy wyproście kolana przemawia częściej za rwą kulszową niż za podrażnieniem opon.",
+        "U niemowląt, osób w podeszłym wieku oraz pacjentów w głębokiej śpiączce objawy oponowe mogą być całkowicie nieobecne."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "06-pediatria-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK u dziecka"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-brudzinski-karkowy",
+          "name": "Objaw Brudzińskiego (karkowy)"
+        },
+        {
+          "symptomId": "sym-sztywnosc-karku",
+          "name": "Sztywność karku"
+        },
+        {
+          "symptomId": "sym-lasegue",
+          "name": "Objaw Lasègue’a"
+        }
+      ]
+    },
+    {
+      "id": "sym-brudzinski-karkowy",
+      "name": "Objaw Brudzińskiego (karkowy)",
+      "shortHint": "Mimowolne zgięcie bioder i kolan przy biernym przyginaniu głowy.",
+      "aliases": [
+        "Brudziński",
+        "objaw oponowy",
+        "zapalenie opon",
+        "krwawienie podpajęczynówkowe",
+        "karkowy"
+      ],
+      "category": "neurologia-oponowe",
+      "hasAnimation": true,
+      "svgAssetId": "svg-brudzinski-karkowy",
+      "svgSteps": [
+        {
+          "stepNumber": 1,
+          "buttonLabel": "Krok 1: Leżenie płasko",
+          "badgeLabel": "KROK 1 · LEŻENIE NA WZNAK",
+          "ariaDescription": "Pacjent leży płasko na wznak z wyprostowanymi kończynami dolnymi; badający układa jedną dłoń pod potylicą, a drugą na klatce piersiowej."
+        },
+        {
+          "stepNumber": 2,
+          "buttonLabel": "Krok 2: Zgięcie głowy",
+          "badgeLabel": "KROK 2 · ODRUCHOWE ZGIĘCIE KOLAN",
+          "ariaDescription": "Badający delikatnie przygina głowę pacjenta w kierunku mostka; odruchowe zgięcie obu kończyn dolnych w biodrach i kolanach oznacza dodatni objaw Brudzińskiego."
+        }
+      ],
+      "definition": "Objaw oponowy polegający na mimowolnym, obustronnym zgięciu kończyn dolnych w stawach biodrowych i kolanowych podczas biernego przyginania głowy pacjenta do klatki piersiowej. Powstaje odruchowo, aby zmniejszyć napięcie podrażnionych opon.",
+      "techniqueSteps": [
+        "Ułóż pacjenta płasko na wznak bez poduszki, z luźno wyprostowanymi kończynami dolnymi.",
+        "Połóż jedną dłoń na klatce piersiowej pacjenta (aby zapobiec unoszeniu tułowia), a drugą pod jego potylicą.",
+        "Delikatnie i płynnie przygnij głowę pacjenta brodą w kierunku mostka.",
+        "Obserwuj kończyny dolne — samoistne zgięcie w kolanach i biodrach oznacza wynik dodatni."
+      ],
+      "doNotExamine": [
+        "Jakiekolwiek podejrzenie urazu kręgosłupa szyjnego lub urazu głowy o niejasnym mechanizmie (bezwzględne przeciwwskazanie!).",
+        "Zaawansowane choroby kręgosłupa szyjnego z niestabilnością (np. reumatoidalne zapalenie stawów odcinka szyjnego).",
+        "Niestabilność dróg oddechowych lub oddechu — najpierw zabezpiecz A i B."
+      ],
+      "positiveMeaning": "Dodatni objaw Brudzińskiego karkowego ma wysoką swoistość dla podrażnienia opon mózgowo-rdzeniowych i w warunkach ZRM wskazuje przede wszystkim na zapalenie opon mózgowo-rdzeniowych lub krwawienie podpajęczynówkowe. Wymaga pilnego transportu na SOR z oceną neurologiczną i gotowością do zabezpieczenia dróg oddechowych oraz leczenia wstrząsu. Czerwone flagi: wysypka wybroczynowa, gorączka, zaburzenia świadomości, drgawki, objawy ogniskowe lub nagły, najsilniejszy w życiu ból głowy.",
+      "zrmPitfalls": [
+        "NIGDY nie badaj objawu Brudzińskiego ani sztywności karku u pacjenta po urazie głowy, upadku lub wypadku komunikacyjnym przed wykluczeniem urazu odcinka szyjnego.",
+        "Podobnie jak objaw Kerniga, ujemny wynik nie wyklucza zapalenia opon ani krwawienia podpajęczynówkowego — zwłaszcza we wczesnej fazie choroby.",
+        "Wykonuj ruch powoli i bez siły; gwałtowne szarpnięcie wywoła odruch obronny i wynik fałszywie dodatni."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "06-pediatria-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK u dziecka"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-sztywnosc-karku",
+          "name": "Sztywność karku"
+        },
+        {
+          "symptomId": "sym-kernig",
+          "name": "Objaw Kerniga"
+        },
+        {
+          "symptomId": "sym-triada-cushinga",
+          "name": "Triada Cushinga"
+        }
+      ]
+    },
+    {
+      "id": "sym-sztywnosc-karku",
+      "name": "Sztywność karku",
+      "shortHint": "Opór i ból przy biernym przyginaniu brody do mostka (mierzony na palce).",
+      "aliases": [
+        "kark",
+        "opony",
+        "zapalenie opon mózgowo-rdzeniowych",
+        "SAH",
+        "krwawienie podpajęczynówkowe"
+      ],
+      "category": "neurologia-oponowe",
+      "hasAnimation": true,
+      "svgAssetId": "svg-sztywnosc-karku",
+      "svgSteps": [
+        {
+          "stepNumber": 1,
+          "buttonLabel": "Krok 1: Chwyt potylicy",
+          "badgeLabel": "KROK 1 · UŁOŻENIE BEZ PODUSZKI",
+          "ariaDescription": "Pacjent leży płasko na wznak bez poduszki; badający podtrzymuje potylicę pacjenta dłonią po wykluczeniu urazu kręgosłupa szyjnego."
+        },
+        {
+          "stepNumber": 2,
+          "buttonLabel": "Krok 2: Zgięcie szyi",
+          "badgeLabel": "KROK 2 · OPÓR I ODLEGŁOŚĆ BRODA–MOSTEK",
+          "ariaDescription": "Badający delikatnie przygina głowę do mostka; wyraźny opór mięśni karku i brak możliwości dotknięcia mostka brodą oznaczają dodatnią sztywność karku."
+        }
+      ],
+      "definition": "Najczęściej badany objaw oponowy, polegający na odruchowym oporze mięśni prostowników karku i bólu przy próbie biernego przygięcia brody do mostka. Nasilenie określa się szacunkową liczbą palców mieszczących się między brodą a mostkiem.",
+      "techniqueSteps": [
+        "Upewnij się z wywiadu i oceny mechanizmu zdarzenia, że nie doszło do urazu głowy ani kręgosłupa szyjnego.",
+        "Ułóż pacjenta płasko na wznak bez poduszki i poproś o pełne rozluźnienie mięśni szyi.",
+        "Wsuń dłoń pod potylicę pacjenta i delikatnie spróbuj przygiąć jego głowę brodą do mostka (wyłącznie w płaszczyźnie strzałkowej).",
+        "Oceń obecność twardego oporu oraz zmierz przybliżony dystans między brodą a mostkiem (np. na 2–3 palce)."
+      ],
+      "doNotExamine": [
+        "Podejrzenie lub brak wykluczenia urazu kręgosłupa szyjnego (wypadek, upadek, uraz głowy, nieprzytomny bez świadków).",
+        "Objawy niestabilności szyjnego odcinka kręgosłupa lub świeży zabieg neurochirurgiczny szyi.",
+        "Konieczność natychmiastowego udrożnienia dróg oddechowych lub resuscytacji."
+      ],
+      "positiveMeaning": "Dodatnia sztywność karku wskazuje na podrażnienie opon mózgowo-rdzeniowych w przebiegu zapalenia opon mózgowo-rdzeniowych (bakteryjnego lub wirusowego) albo krwawienia podpajęczynówkowego (SAH), a rzadziej wzmożonego ciśnienia śródczaszkowego z ryzykiem wgłobienia. W ZRM należy różnicować ją ze zmianami zwyrodnieniowymi kręgosłupa szyjnego, chorobą Parkinsona, ropniem zagardłowym oraz zespołem złośliwym neuroleptycznym. Czerwone flagi: gorączka, wybroczyny, nagły piorunujący ból głowy, światłowstręt, senność lub splątanie.",
+      "zrmPitfalls": [
+        "W zmianach zwyrodnieniowych kręgosłupa u seniorów ograniczona jest zwykle także rotacja głowy na boki, podczas gdy w prawdziwym podrażnieniu opon dominuje opór w przyginaniu do przodu.",
+        "W krwawieniu podpajęczynówkowym sztywność karku może rozwinąć się dopiero po kilku godzinach — jej brak tuż po początku bólu głowy nie wyklucza SAH.",
+        "U małych dzieci zamiast sztywności karku częściej obserwuje się drażliwość, płacz przy braniu na ręce, senność i uwypuklone ciemiączko."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "06-pediatria-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK u dziecka"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-brudzinski-karkowy",
+          "name": "Objaw Brudzińskiego (karkowy)"
+        },
+        {
+          "symptomId": "sym-kernig",
+          "name": "Objaw Kerniga"
+        },
+        {
+          "symptomId": "sym-triada-cushinga",
+          "name": "Triada Cushinga"
+        }
+      ]
+    },
+    {
+      "id": "sym-lasegue",
+      "name": "Objaw Lasègue’a",
+      "shortHint": "Promieniujący ból kulszowy przy unoszeniu wyprostowanej nogi (30–70°).",
+      "aliases": [
+        "rwa kulszowa",
+        "korzeniowy",
+        "nerw kulszowy",
+        "dyskopatia",
+        "unoszenie nogi"
+      ],
+      "category": "neurologia-oponowe",
+      "hasAnimation": true,
+      "svgAssetId": "svg-lasegue",
+      "svgSteps": [
+        {
+          "stepNumber": 1,
+          "buttonLabel": "Krok 1: Noga płasko",
+          "badgeLabel": "KROK 1 · WYPROSTOWANA KOŃCZYNA",
+          "ariaDescription": "Pacjent leży płasko na wznak z wyprostowanymi nogami; badający chwyta piętę i stabilizuje kolano w wyproście."
+        },
+        {
+          "stepNumber": 2,
+          "buttonLabel": "Krok 2: Unieś 30–70°",
+          "badgeLabel": "KROK 2 · BÓL KORZENIOWY WZDŁUŻ NOGI",
+          "ariaDescription": "Badający powoli unosi wyprostowaną kończynę dolną; ostry ból promieniujący od pośladka poniżej kolana w przedziale 30–70 stopni oznacza wynik dodatni."
+        }
+      ],
+      "definition": "Objaw rozciągowy świadczący o podrażnieniu lub ucisku korzeni nerwu kulszowego (L4–S1). Polega na wywołaniu ostrego, promieniującego bólu wzdłuż tylnej powierzchni kończyny dolnej (poniżej kolana) podczas biernego unoszenia wyprostowanej nogi w przedziale 30–70°.",
+      "techniqueSteps": [
+        "Ułóż pacjenta płasko na wznak z rozluźnionymi, wyprostowanymi kończynami dolnymi.",
+        "Jedną ręką ujmij piętę pacjenta, a drugą lekko oprzyj na przedniej powierzchni kolana, aby utrzymać je w wyproście.",
+        "Powoli unoś wyprostowaną kończynę w górę, aż pacjent zgłosi ból — zanotuj przybliżony kąt uniesienia i dokładny przebieg bólu.",
+        "Aby potwierdzić pochodzenie korzeniowe, lekko opuść kończynę do ustąpienia bólu i wykonaj grzbietowe zgięcie stopy (powrót bólu potwierdza podrażnienie nerwu)."
+      ],
+      "doNotExamine": [
+        "Podejrzenie złamania kręgosłupa lędźwiowo-krzyżowego, miednicy lub kości kończyny dolnej.",
+        "Podejrzenie pękającego tętniaka aorty brzusznej (nagły ból pleców u osoby starszej z hipotonią).",
+        "Świeży uraz stawu biodrowego lub kolanowego."
+      ],
+      "positiveMeaning": "Dodatni objaw Lasègue’a (ból korzeniowy promieniujący poniżej kolana przy kącie 30–70°) wskazuje na ucisk lub podrażnienie korzeni nerwu kulszowego, najczęściej wskutek przepukliny krążka międzykręgowego w odcinku lędźwiowo-krzyżowym. W ZRM kluczowe jest wykluczenie czerwonych flag zespołu ogona końskiego, które wymagają pilnego transportu na SOR neurochirurgiczny: zatrzymania moczu lub nietrzymania stolca, zaburzeń czucia w okolicy krocza (spodenkowego), postępującego niedowładu stopy (opadanie stopy) oraz gorączki sugerującej ropień nadtwardówkowy.",
+      "zrmPitfalls": [
+        "Samo uczucie ciągnięcia z tyłu uda bez bólu promieniującego poniżej kolana wynika zwykle z przykurczu mięśni kulszowo-goleniowych i nie jest dodatnim objawem Lasègue’a.",
+        "Dodatni skrzyżowany objaw Lasègue’a (ból w chorej nodze przy unoszeniu zdrowej) ma bardzo wysoką swoistość dla dużej przepukliny dysku.",
+        "Zawsze zbadaj siłę zgięcia grzbietowego stopy i zapytaj o oddawanie moczu oraz czucie w kroczu — rutynowe zbagatelizowanie „zwykłej rwy” grozi przeoczeniem zespołu ogona końskiego."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "10-kolka-nerkowa",
+          "title": "Ćwicz w scenariuszu: Kolka nerkowa"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-kernig",
+          "name": "Objaw Kerniga"
+        },
+        {
+          "symptomId": "sym-goldflam",
+          "name": "Objaw Goldflama"
+        },
+        {
+          "symptomId": "sym-babinski",
+          "name": "Objaw Babińskiego"
+        }
+      ]
+    },
+    {
+      "id": "sym-babinski",
+      "name": "Objaw Babińskiego",
+      "shortHint": "Odruchowe grzbietowe wyprostowanie palucha przy drażnieniu podeszwy stopy.",
+      "aliases": [
+        "odruch podeszwowy",
+        "droga piramidowa",
+        "udar",
+        "paluch",
+        "uszkodzenie OUN"
+      ],
+      "category": "neurologia-oponowe",
+      "hasAnimation": true,
+      "svgAssetId": "svg-babinski",
+      "svgSteps": [
+        {
+          "stepNumber": 1,
+          "buttonLabel": "Krok 1: Drażnij stopę",
+          "badgeLabel": "KROK 1 · BOCZNY BRZEG PODESZWY",
+          "ariaDescription": "Badający przesuwa tępy przedmiot po bocznym brzegu podeszwy stopy od pięty ku palcom i łukiem pod głowami kości śródstopia."
+        },
+        {
+          "stepNumber": 2,
+          "buttonLabel": "Krok 2: Ruch palucha",
+          "badgeLabel": "KROK 2 · GRZBIETOWE UNIESIENIE PALUCHA",
+          "ariaDescription": "W wyniku dodatnim paluch powoli unosi się grzbietowo, a pozostałe palce mogą wachlarzowato się rozchodzić."
+        }
+      ],
+      "definition": "Patologiczny odruch świadczący o uszkodzeniu ośrodkowego neuronu ruchowego (drogi piramidowej) u osób powyżej około 1.–2. roku życia. Polega na powolnym grzbietowym wyprostowaniu palucha (często z wachlarzowatym rozstawieniem pozostałych palców) podczas drażnienia podeszwy stopy.",
+      "techniqueSteps": [
+        "Odsłoń obie stopy pacjenta leżącego na wznak i ustabilizuj staw skokowy jedną dłonią.",
+        "Przesuń zdecydowanym, ale niekaleczącym ruchem tępy przedmiot (np. trzonek młoteczka neurologicznego) wzdłuż bocznego brzegu podeszwy od pięty ku małemu palcowi, a następnie łukiem przyśrodkowo pod głowami kości śródstopia.",
+        "Obserwuj pierwszy ruch palucha — prawidłowa reakcja to zgięcie podeszwowe palców; wynik dodatni to powolne grzbietowe uniesienie palucha.",
+        "Porównaj reakcję obustronnie i zapisz wynik z uwzględnieniem strony ciała."
+      ],
+      "doNotExamine": [
+        "Rany otwarte, oparzenia, owrzodzenia cukrzycowe lub świeży uraz w obrębie podeszwy stopy.",
+        "Nie używaj ostrych przedmiotów (igieł, nożyczek) — grozi to zranieniem i zakażeniem, szczególnie u diabetyków.",
+        "Badanie nie może opóźniać oceny ABCDE, glikemii ani transportu pacjenta z podejrzeniem udaru."
+      ],
+      "positiveMeaning": "Jednostronnie dodatni objaw Babińskiego u dorosłego jest twardym, obiektywnym dowodem uszkodzenia drogi piramidowej po stronie przeciwnej — typowo w udarze mózgu (niedokrwiennym lub krwotocznym), krwiaku wewnątrzczaszkowym po urazie, guzie lub stłuczeniu mózgu. Obustronnie dodatni pojawia się w ciężkiej hipoglikemii, hipoksji, zatruciach, po napadzie padaczkowym oraz w uszkodzeniu rdzenia kręgowego. Czerwone flagi: towarzyszący niedowład, zaburzenia mowy, anizokoria lub nagłe pogorszenie świadomości wymagające pilnego transportu na oddział udarowy lub SOR z tomografią.",
+      "zrmPitfalls": [
+        "U niemowląt (zwykle do około 12.–24. miesiąca życia) wyprost palucha jest zjawiskiem fizjologicznym i nie świadczy o patologii.",
+        "Zbyt silne łaskotanie lub bolesne drażnienie wywołuje szybki odruch cofania całej stopy, który łatwo pomylić z prawdziwym objawem Babińskiego.",
+        "W ostrej fazie udaru lub szoku rdzeniowego odruch może początkowo być nieobecny — brak objawu Babińskiego nie wyklucza udaru."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-anizokoria",
+          "name": "Anizokoria (nierówność źrenic)"
+        },
+        {
+          "symptomId": "sym-niedowlad-twarzowy",
+          "name": "Asymetria twarzy i opadanie kącika ust (ocena w kierunku udaru)"
+        },
+        {
+          "symptomId": "sym-triada-cushinga",
+          "name": "Triada Cushinga"
+        }
+      ]
+    },
+    {
+      "id": "sym-anizokoria",
+      "name": "Anizokoria (nierówność źrenic)",
+      "shortHint": "Różnica średnicy obu źrenic oraz ocena ich reakcji na światło.",
+      "aliases": [
+        "źrenice",
+        "nierówne źrenice",
+        "wgłobienie",
+        "nerw okoruchowy",
+        "uraz głowy"
+      ],
+      "category": "neurologia-oponowe",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Asymetria szerokości źrenic między prawym a lewym okiem (istotna klinicznie zwykle przy różnicy powyżej 1 mm lub gdy pojawiła się nagle). Wymaga zawsze jednoczesnej oceny reakcji źrenic na światło oraz stanu świadomości.",
+      "techniqueSteps": [
+        "Oceń średnicę obu źrenic w neutralnym, przytłumionym oświetleniu (w miarę możliwości osłoń oczy przed słońcem lub lampą karetki).",
+        "Skieruj światło latarki diagnostycznej z boku w jedno oko i sprawdź reakcję bezpośrednią (zwężenie oświetlanego oka) oraz konsensualną (zwężenie drugiego oka).",
+        "Powtórz badanie dla drugiego oka i porównaj szybkość oraz symetrię zwężania.",
+        "Zapytaj (pacjenta lub rodzinę), czy nierówność źrenic występowała wcześniej, czy pacjent stosował krople do oczu lub przebył operację okulistyczną."
+      ],
+      "doNotExamine": [
+        "Nie otwieraj na siłę powiek przy podejrzeniu pęknięcia gałki ocznej lub ciała obcego penetrującego oko.",
+        "Nie kieruj bardzo mocnego źródła światła bezpośrednio na długo w oko (używaj wyłącznie latarki diagnostycznej).",
+        "Nie przerywaj kluczowych interwencji w A, B i C dla wielokrotnego powtarzania badania źrenic."
+      ],
+      "positiveMeaning": "Nowo powstała anizokoria z jednostronnie szeroką, niereagującą na światło źrenicą u pacjenta z zaburzeniami świadomości lub po urazie głowy jest stanem bezpośredniego zagrożenia życia — wskazuje na ucisk nerwu okoruchowego (III) w przebiegu wgłobienia podnamiotowego (krwiak nad- lub podtwardówkowy, masywny udar krwotoczny, tętniak tętnicy łączącej tylnej). Wąska źrenica z opadaniem powieki (zespół Hornera) w ostrym bólu szyi lub klatki piersiowej każe myśleć o rozwarstwieniu tętnicy szyjnej lub aorty. Czerwone flagi: spadek GCS, niedowład połowiczy, triada Cushinga — pilny transport do Centrum Urazowego lub neurochirurgii.",
+      "zrmPitfalls": [
+        "U części zdrowych osób występuje fizjologiczna anizokoria (zwykle do 1 mm) z zachowaną prawidłową reakcją obu źrenic na światło — kluczowa jest reakcja na światło i stan świadomości.",
+        "Krople rozszerzające źrenice, kontakt z roślinami lub przypadkowe dotknięcie oka po nebulizacji lekiem cholinolitycznym (np. bromek ipratropium) dają fałszywy alarm szerokiej źrenicy.",
+        "Zawsze udokumentuj dokładną godzinę wykrycia anizokorii oraz opis obu źrenic (szerokość, symetria, reakcja na światło)."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "09-zaostrzenie-pochp",
+          "title": "Ćwicz w scenariuszu: Zaostrzenie POChP"
+        },
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-triada-cushinga",
+          "name": "Triada Cushinga"
+        },
+        {
+          "symptomId": "sym-triada-opioidowa",
+          "name": "Triada zatrucia opioidami"
+        },
+        {
+          "symptomId": "sym-babinski",
+          "name": "Objaw Babińskiego"
+        }
+      ]
+    },
+    {
+      "id": "sym-romberg",
+      "name": "Próba Romberga",
+      "shortHint": "Ocena równowagi w staniu ze złączonymi stopami przy zamkniętych oczach.",
+      "aliases": [
+        "równowaga",
+        "ataksja",
+        "zawroty głowy",
+        "móżdżek",
+        "czucie głębokie"
+      ],
+      "category": "neurologia-oponowe",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Próba neurologiczna oceniająca stabilność postawy w staniu ze złączonymi stopami najpierw przy otwartych, a potem przy zamkniętych oczach. Pozwala odróżnić zaburzenia czucia głębokiego (ataksję tylnosznurową) i błędnikowe od uszkodzenia móżdżku.",
+      "techniqueSteps": [
+        "Stań bezpośrednio przy pacjencie z gotowością do jego podtrzymania, aby wykluczyć upadek.",
+        "Poproś pacjenta o stanięcie ze złączonymi stopami i rękami opuszczonymi wzdłuż tułowia (lub wyciągniętymi przed siebie) przy otwartych oczach przez 15–20 sekund.",
+        "Jeśli pacjent stoi stabilnie przy otwartych oczach, poproś go o zamknięcie oczu na kolejne 15–20 sekund.",
+        "Oceń, czy pojawia się wyraźne chwianie lub tendencja do upadku wyłącznie po zamknięciu oczu (dodatnia próba Romberga), czy już przy otwartych oczach."
+      ],
+      "doNotExamine": [
+        "Pacjent z podejrzeniem świeżego udaru z niedowładem kończyn, ciężkimi zawrotami głowy lub wysokim ryzykiem upadku — nie stawiaj go na nogi!",
+        "Hipotonia ortostatyczna, zasłabnięcie, ostra duszność lub podejrzenie ostrego zespołu wieńcowego.",
+        "Brak odpowiedniej asekuracji w ciasnym lub niestabilnym otoczeniu (nigdy w jadącym ambulansie)."
+      ],
+      "positiveMeaning": "Dodatnia próba Romberga (wyraźna utrata równowagi dopiero po zamknięciu oczu) wskazuje na uszkodzenie dróg czucia głębokiego (sznury tylne rdzenia, polineuropatia) lub układu przedsionkowego (błędnik — z padaniem zwykle w jedną stronę). Chwianie obecne już przy otwartych oczach kieruje podejrzenie na uszkodzenie móżdżku (w tym udar móżdżku!). W ZRM każde nagłe zaburzenie równowagi z bólem głowy, wymiotami, podwójnym widzeniem, oczopląsem lub zaburzeniami mowy to czerwona flaga udaru tylnego krążenia wymagająca pilnego transportu na oddział udarowy.",
+      "zrmPitfalls": [
+        "Nie stawiaj na nogi pacjenta z podejrzeniem udaru tylnego krążenia tylko po to, by wykonać próbę Romberga — w ZRM bezpieczniejsze są próby palec–nos i ocena oczopląsu w pozycji leżącej lub siedzącej.",
+        "Lekkie, fizjologiczne kołysanie ciała bez utraty równowagi nie jest dodatnią próbą Romberga.",
+        "Udar móżdżku potrafi początkowo przypominać „zwykłe” zawroty głowy i zatrucie pokarmowe — zawsze sprawdź koordynację, mowę, widzenie i objawy oponowe."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "11-pacjent-psychiatryczny-przymus",
+          "title": "Ćwicz w scenariuszu: Pacjent w kryzysie psychicznym"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-niedowlad-twarzowy",
+          "name": "Asymetria twarzy i opadanie kącika ust (ocena w kierunku udaru)"
+        },
+        {
+          "symptomId": "sym-babinski",
+          "name": "Objaw Babińskiego"
+        }
+      ]
+    },
+    {
+      "id": "sym-niedowlad-twarzowy",
+      "name": "Asymetria twarzy i opadanie kącika ust (ocena w kierunku udaru)",
+      "shortHint": "Asymetria uśmiechu i opadanie kącika ust w przesiewie udarowym.",
+      "aliases": [
+        "FAST",
+        "opadanie kącika ust",
+        "nerw twarzowy",
+        "udar mózgu",
+        "porażenie Bella"
+      ],
+      "category": "neurologia-oponowe",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Kluczowy element szybkiego badania przesiewowego w kierunku udaru mózgu (skala FAST / CPSS), polegający na ocenie symetrii mięśni mimicznych twarzy w spoczynku i podczas uśmiechu. Pozwala wstępnie odróżnić ośrodkowy niedowład twarzowy (udar) od obwodowego uszkodzenia nerwu twarzowego.",
+      "techniqueSteps": [
+        "Oceń twarz pacjenta w spoczynku: zwróć uwagę na wygładzenie fałdu nosowo-wargowego, opadanie kącika ust i szerokość szpar powiekowych.",
+        "Poproś pacjenta o szeroki uśmiech lub pokazanie zębów — sprawdź, czy obie strony unoszą się symetrycznie.",
+        "Poproś pacjenta o zmarszczenie czoła i mocne zaciśnięcie oczu, aby ocenić udział górnej części twarzy.",
+        "Natychmiast uzupełnij ocenę o próbę utrzymania uniesionych ramion (niedowład kończyny), ocenę mowy (dyzartria/afazja), pomiar glikemii oraz ustalenie dokładnej godziny ostatniego widzianego stanu zdrowia."
+      ],
+      "doNotExamine": [
+        "Brak przeciwwskazań do oceny wzrokowej; nie opóźniaj jednak zabezpieczenia dróg oddechowych u pacjenta z zaburzeniami świadomości lub wymiotami.",
+        "Nie proś pacjenta z podejrzeniem urazu twarzoczaszki lub złamania żuchwy o forsowne ruchy mięśni twarzy."
+      ],
+      "positiveMeaning": "Nowo powstałe opadanie kącika ust z zachowanym marszczeniem czoła (niedowład ośrodkowy) jest silnym objawem alarmowym ostrego udaru mózgu (niedokrwiennego lub krwotocznego) lub przemijającego ataku niedokrwiennego (TIA) — wymaga natychmiastowego pomiaru glikemii (wykluczenie hipoglikemii!), ustalenia okna czasowego i pilnego transportu na oddział udarowy z prenotyfikacją. Jednoczesne porażenie czoła i niedomykalność powieki sugeruje częściej obwodowe uszkodzenie nerwu VII (np. porażenie Bella), ale w ZRM zawsze należy wykluczyć udar pnia mózgu (ocena równowagi, połykania, widzenia i kończyn).",
+      "zrmPitfalls": [
+        "Hipoglikemia potrafi idealnie naśladować udar mózgu z opadaniem kącika ust i niedowładem — pomiar glikemii w ZRM jest absolutnie obowiązkowy.",
+        "W ZRM nie wolno „wykluczać udaru” na podstawie samego braku marszczenia czoła, jeśli współistnieją jakiekolwiek inne objawy ogniskowe (mowa, kończyny, widzenie, równowaga).",
+        "Kluczowy dla szpitala jest dokładny czas „ostatnio widziany zdrowy” (last known well) oraz informacja o lekach przeciwkrzepliwych — zbierz te dane na miejscu."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "11-pacjent-psychiatryczny-przymus",
+          "title": "Ćwicz w scenariuszu: Pacjent w kryzysie psychicznym"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-babinski",
+          "name": "Objaw Babińskiego"
+        },
+        {
+          "symptomId": "sym-anizokoria",
+          "name": "Anizokoria (nierówność źrenic)"
+        },
+        {
+          "symptomId": "sym-romberg",
+          "name": "Próba Romberga"
+        }
+      ]
+    },
+    {
+      "id": "sym-nawrot-wlosniczkowy",
+      "name": "Nawrót włośniczkowy (CRT)",
+      "shortHint": "Czas powrotu koloru skóry po 5-sekundowym ucisku opuszki lub mostka.",
+      "aliases": [
+        "CRT",
+        "perfuzja",
+        "wstrząs",
+        "nawrót kapilarny",
+        "krążenie obwodowe"
+      ],
+      "category": "krazenie-oddechowy",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Szybki przyłóżkowy test oceny mikrokrążenia i perfuzji obwodowej, mierzący czas powrotu prawidłowego zabarwienia skóry po jej przejściowym zblednięciu wskutek ucisku. Prawidłowy czas wynosi poniżej 2 sekund (u dorosłych często przyjmuje się do 2–3 sekund w ciepłym otoczeniu).",
+      "techniqueSteps": [
+        "Wybierz miejsce badania: opuszka palca na poziomie serca albo u dzieci i pacjentów wychłodzonych — skóra nad mostkiem (centralny CRT).",
+        "Uciśnij skórę palcem przez pełne 5 sekund z siłą wystarczającą do wyraźnego zblednięcia.",
+        "Zwolnij ucisk i zmierz w sekundach czas powrotu pierwotnego różowego zabarwienia.",
+        "Zinterpretuj wynik łącznie z temperaturą kończyn, tętnem, ciśnieniem tętniczym i stanem świadomości."
+      ],
+      "doNotExamine": [
+        "Nie wykonuj pomiaru na kończynie z urazem, odmrożeniem, założoną opaską uciskową ani w trakcie pompowania mankietu ciśnieniomierza.",
+        "Unikaj paznokci pokrytych ciemnym lakierem lub hybrydą — wybierz opuszkę palca lub mostek."
+      ],
+      "positiveMeaning": "Wydłużony nawrót włośniczkowy (powyżej 2–3 sekund, szczególnie centralny na mostku) świadczy o upośledzonej perfuzji obwodowej i centralizacji krążenia — jest wczesnym objawem wstrząsu (hipowolemicznego, kardiogennego, obturacyjnego lub późnej fazy septycznego) oraz ciężkiego odwodnienia, zwłaszcza u dzieci. W ZRM pozwala wykryć zagrożenie wstrząsem zanim spadnie ciśnienie tętnicze. Czerwone flagi: towarzysząca tachykardia, marmurkowatość skóry, chłodne kończyny, splątanie lub skąpomocz.",
+      "zrmPitfalls": [
+        "Niska temperatura otoczenia (np. wypadek zimą) silnie wydłuża obwodowy CRT u zdrowych osób — w chłodzie badaj CRT centralnie nad mostkiem.",
+        "We wczesnej fazie wstrząsu septycznego lub anafilaktycznego („ciepły wstrząs”) CRT może być początkowo prawidłowy lub nawet skrócony mimo ciężkiej hipotonii.",
+        "Nie opieraj wykluczenia wstrząsu na samym prawidłowym CRT ani samym prawidłowym ciśnieniu tętniczym — zawsze łącz wszystkie parametry C w ABCDE."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        },
+        {
+          "scenarioId": "02-anafilaksja",
+          "title": "Ćwicz w scenariuszu: Anafilaksja"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-marmurkowatosc",
+          "name": "Marmurkowatość skóry (objaw hipoperfuzji obwodowej)"
+        },
+        {
+          "symptomId": "sym-fald-skorny",
+          "name": "Objaw fałdu skórnego (ocena turgoru i odwodnienia)"
+        }
+      ]
+    },
+    {
+      "id": "sym-poszerzenie-zyl-szyjnych",
+      "name": "Poszerzenie żył szyjnych (JVD)",
+      "shortHint": "Nadmierne wypełnienie żył szyjnych widoczne w pozycji półsiedzącej.",
+      "aliases": [
+        "JVD",
+        "żyły szyjne",
+        "zastój żylny",
+        "tamponada",
+        "odma prężna",
+        "niewydolność serca"
+      ],
+      "category": "krazenie-oddechowy",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Nadmierne, widoczne wypełnienie i poszerzenie żył szyjnych w pozycji półsiedzącej (pod kątem 30–45°), świadczące o podwyższonym ośrodkowym ciśnieniu żylnym i utrudnionym powrocie krwi do prawego serca.",
+      "techniqueSteps": [
+        "Ułóż pacjenta z uniesionym wezgłowiem pod kątem 30–45° (jeśli stan i brak urazu kręgosłupa na to pozwalają).",
+        "Poproś o lekkie skręcenie głowy w przeciwną stronę i rozluźnienie mięśni szyi; w razie potrzeby użyj bocznego światła latarki.",
+        "Oceń wypełnienie żył szyjnych obustronnie — w prawidłowych warunkach w pozycji 45° żyły powinny zapadać się na wysokości lub tuż powyżej obojczyka.",
+        "Powiąż wynik z osłuchiwaniem płuc, ciśnieniem tętniczym i tonami serca (różnicowanie odmy prężnej, tamponady i niewydolności serca)."
+      ],
+      "doNotExamine": [
+        "Nie unosź tułowia ani nie skręcaj głowy pacjenta z podejrzeniem urazu kręgosłupa szyjnego — oceń żyły szyjne bez zmiany ułożenia, z kołnierzem otwartym tylko na czas krótkiej inspekcji przy zachowanej stabilizacji ręcznej.",
+        "Nie uciskaj żył szyjnych ani zatoki szyjnej podczas oceny."
+      ],
+      "positiveMeaning": "Poszerzenie żył szyjnych w pozycji półsiedzącej świadczy o utrudnionym napływie żylnym lub przeciążeniu prawej komory. W ZRM u pacjenta z ostrą dusznością lub wstrząsem oznacza konieczność natychmiastowego różnicowania stanów bezpośrednio zagrażających życiu: odmy opłucnowej prężnej (brak szmeru oddechowego po jednej stronie), tamponady serca (triada Becka), masywnej zatorowości płucnej, zawału prawej komory serca oraz ostrej niewydolności serca z obrzękiem płuc. Czerwone flagi: hipotonia, tachykardia, sinica, narastająca duszność lub uraz klatki piersiowej.",
+      "zrmPitfalls": [
+        "U pacjenta we współistniejącym wstrząsie krwotocznym (hipowolemii) żyły szyjne mogą pozostać zapadnięte nawet przy odmie prężnej lub tamponadzie serca!",
+        "W pozycji całkowicie płaskiej żyły szyjne są wypełnione nawet u zdrowych osób — zawsze uwzględniaj kąt ułożenia tułowia.",
+        "Krótka, gruba szyja, otyłość lub założony kołnierz szyjny potrafią całkowicie utrudnić ocenę JVD."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        },
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        },
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-triada-becka",
+          "name": "Triada Becka"
+        },
+        {
+          "symptomId": "sym-przesuniecie-tchawicy",
+          "name": "Przesunięcie tchawicy"
+        },
+        {
+          "symptomId": "sym-tetno-paradoksalne",
+          "name": "Tętno paradoksalne"
+        }
+      ]
+    },
+    {
+      "id": "sym-homans",
+      "name": "Objaw Homansa",
+      "shortHint": "Ból w łydce przy biernym zgięciu grzbietowym stopy (historyczny objaw ZŻG).",
+      "aliases": [
+        "zakrzepica żył głębokich",
+        "ZŻG",
+        "zatorowość płucna",
+        "łydka",
+        "DVT"
+      ],
+      "category": "krazenie-oddechowy",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Klasyczny objaw polegający na pojawieniu się bólu w tylnej części łydki podczas biernego zgięcia grzbietowego stopy przy lekko ugiętym kolanie. Historycznie wiązany z zakrzepicą żył głębokich kończyn dolnych, obecnie ma znaczenie pomocnicze z uwagi na bardzo niską czułość i swoistość.",
+      "techniqueSteps": [
+        "Ułóż pacjenta na wznak i lekko zegnij badaną kończynę w stawie kolanowym.",
+        "Jedną dłonią podtrzymaj podudzie (bez mocnego ściskania łydki), a drugą delikatnie zegnij stopę grzbietowo w kierunku goleni.",
+        "Oceń, czy pacjent zgłasza głęboki ból w mięśniach łydki, i porównaj oba podudzia pod kątem asymetrii obwodu, ocieplenia, zaczerwienienia i poszerzenia żył powierzchownych."
+      ],
+      "doNotExamine": [
+        "Uraz podudzia, podejrzenie zerwania ścięgna Achillesa lub złamania w obrębie stawu skokowego.",
+        "Nie wykonuj gwałtownego, forsownego zginania stopy ani silnego ugniatania obrzękniętej łydki (ryzyko nasilenia bólu i teoretyczne ryzyko uruchomienia skrzepliny).",
+        "Pacjent z ostrą dusznością, bólem w klatce piersiowej lub hipotonią — priorytetem jest pilne postępowanie w podejrzeniu zatorowości płucnej."
+      ],
+      "positiveMeaning": "Dodatni objaw Homansa sam w sobie nie potwierdza zakrzepicy żył głębokich, ale w zestawieniu z jednostronnym obrzękiem, ociepleniem, bolesnością podudzia oraz czynnikami ryzyka z triady Virchowa (unieruchomienie, zabieg operacyjny, nowotwór, długa podróż) wzmacnia podejrzenie ZŻG i wtórnej zatorowości płucnej. W ZRM wymaga różnicowania z zapaleniem tkanki podskórnej (różą), pękniętą torbielą Bakera, krwiakiem pourazowym oraz ostrym niedokrwieniem tętniczym. Czerwone flagi: nagła duszność, ból opłucnowy, tachykardia, spadek SpO2 lub omdlenie (podejrzenie zatorowości płucnej).",
+      "zrmPitfalls": [
+        "Objaw Homansa ma bardzo niską czułość i swoistość — ujemny wynik absolutnie NIE wyklucza zakrzepicy żył głębokich ani zatorowości płucnej.",
+        "Znacznie większą wartość praktyczną w ZRM ma porównanie obwodu obu łydek (różnica powyżej 3 cm), jednostronny obrzęk ciastowaty oraz rzetelny wywiad czynników ryzyka.",
+        "Zawsze zbadaj tętno na stopie oraz ucieplenie skóry, aby nie pomylić zakrzepicy żylnej z ostrym niedokrwieniem tętniczym (blada, zimna kończyna bez tętna)."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "09-zaostrzenie-pochp",
+          "title": "Ćwicz w scenariuszu: Zaostrzenie POChP"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-triada-virchowa",
+          "name": "Triada Virchowa"
+        },
+        {
+          "symptomId": "sym-zespol-ciasnoty",
+          "name": "Objawy ostrego zespołu ciasnoty przedziałów powięziowych (reguła 5P/6P)"
+        }
+      ]
+    },
+    {
+      "id": "sym-kussmaul",
+      "name": "Oddech Kussmaula",
+      "shortHint": "Głęboki, przyspieszony i regularny oddech w ciężkiej kwasicy metabolicznej.",
+      "aliases": [
+        "kwasica ketonowa",
+        "DKA",
+        "kwasica metaboliczna",
+        "hiperwentylacja",
+        "cukrzyca"
+      ],
+      "category": "krazenie-oddechowy",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Patologiczny tor oddychania charakteryzujący się głębokimi, równomiernymi, przyspieszonymi i wyraźnie słyszalnymi oddechami bez faz bezdechu. Stanowi oddechową próbę kompensacji ciężkiej kwasicy metabolicznej poprzez wydalanie dwutlenku węgla.",
+      "techniqueSteps": [
+        "Odsłoń klatkę piersiową i obserwuj przez pełną minutę zarówno częstość, jak i głębokość (amplitudę) ruchów oddechowych.",
+        "Osłuchaj pola płucne — w czystym oddechu Kussmaula szmer pęcherzykowy jest zwykle symetryczny i czysty, mimo dużego wysiłku oddechowego.",
+        "Sprawdź zapach z ust pacjenta (charakterystyczny owocowy zapach acetonu w kwasicy ketonowej) oraz zmierz glikemię włośniczkową i SpO2.",
+        "Zbierz wywiad w kierunku cukrzycy, infekcji, wymiotów, chorób nerek oraz możliwości zatrucia (np. glikolem etylenowym, metanolem, salicylanami)."
+      ],
+      "doNotExamine": [
+        "Brak przeciwwskazań do obserwacji toru oddechowego; nie próbuj jednak „uspokajać” ani hamować tego oddechu (np. oddychaniem do torby!), ponieważ jest to życiowo ważny mechanizm kompensacyjny."
+      ],
+      "positiveMeaning": "Oddech Kussmaula jest alarmowym sygnałem ciężkiej kwasicy metabolicznej — najczęściej cukrzycowej kwasicy ketonowej (DKA), a także kwasicy mleczanowej (sepsa, wstrząs), zaawansowanej niewydolności nerek lub zatruć (metanol, glikol etylenowy, salicylany). W ZRM wymaga obowiązkowego pomiaru glikemii, oceny stanu nawodnienia i świadomości oraz pilnego transportu na SOR. Czerwone flagi: narastająca senność lub śpiączka, tachykardia, hipotonia, ciężkie odwodnienie, wymioty, ból brzucha oraz objawy wyczerpania mięśni oddechowych.",
+      "zrmPitfalls": [
+        "Oddech Kussmaula bywa błędnie brany za napad paniki i „hiperwentylację psychogenną” — nigdy nie rozpoznawaj hiperwentylacji na tle lękowym bez sprawdzenia glikemii, SpO2 i pełnego ABCDE.",
+        "W cukrzycowej kwasicy ketonowej saturacja SpO2 bywa prawidłowa (98–100%), co nie oznacza, że pacjent jest bezpieczny.",
+        "Ból brzucha i wymioty w DKA potrafią imitować „ostry brzuch” — zwłaszcza u dzieci i młodych dorosłych z nierozpoznaną wcześniej cukrzycą."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "09-zaostrzenie-pochp",
+          "title": "Ćwicz w scenariuszu: Zaostrzenie POChP"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-cheyne-stokes",
+          "name": "Oddech Cheyne’a-Stokesa"
+        },
+        {
+          "symptomId": "sym-fald-skorny",
+          "name": "Objaw fałdu skórnego (ocena turgoru i odwodnienia)"
+        }
+      ]
+    },
+    {
+      "id": "sym-cheyne-stokes",
+      "name": "Oddech Cheyne’a-Stokesa",
+      "shortHint": "Naprzemienne cykle narastających i słabnących oddechów z bezdechami.",
+      "aliases": [
+        "oddech periodyczny",
+        "bezdech",
+        "uszkodzenie OUN",
+        "niewydolność serca",
+        "wzrost ICP"
+      ],
+      "category": "krazenie-oddechowy",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Periodyczny, nieregularny tor oddychania złożony z powtarzających się cykli stopniowego narastania głębokości i częstości oddechów, następnie ich stopniowego spłycania aż do wyraźnej pauzy bezdechu (trwającej kilkanaście–kilkadziesiąt sekund).",
+      "techniqueSteps": [
+        "Obserwuj klatkę piersiową i brzuch pacjenta przez co najmniej 60–90 sekund, aby nie ocenić pacjenta wyłącznie w jednej fazie cyklu.",
+        "Zwróć uwagę na naprzemienność faz hiperwentylacji i bezdechów oraz sprawdź reakcję saturacji SpO2 i kapnografii (jeśli dostępna).",
+        "Oceń jednocześnie stan świadomości (AVPU/GCS), źrenice oraz parametry układu krążenia.",
+        "Odróżnij oddech Cheyne’a-Stokesa od rzadkich, nieregularnych, łapiących powietrze oddechów agonalnych (gaspingu) w NZK."
+      ],
+      "doNotExamine": [
+        "Jeśli pacjent nie reaguje i występują jedynie pojedyncze, nieefektywne oddechy agonalne bez wyczuwalnego tętna — natychmiast rozpocznij resuscytację (BLS/ALS), nie czekaj na kolejny cykl oddechowy."
+      ],
+      "positiveMeaning": "Oddech Cheyne’a-Stokesa wskazuje na zaburzenie regulacji ośrodka oddechowego i/lub znacznie wydłużony czas krążenia krwi. W ZRM pojawia się najczęściej w ciężkiej, zdekompensowanej niewydolności serca, rozległym uszkodzeniu ośrodkowego układu nerwowego (udar mózgu, krwawienie śródczaszkowe, uraz czaszkowo-mózgowy, wzrost ciśnienia śródczaszkowego), ciężkiej hipoksji lub zatruciach lekami działającymi na OUN. Czerwone flagi: wydłużające się bezdechy ze spadkiem SpO2, spadek GCS, anizokoria lub bradykardia — wskazanie do wspomagania wentylacji i zabezpieczenia dróg oddechowych.",
+      "zrmPitfalls": [
+        "Krótka, 10-sekundowa ocena w fazie bezdechu może doprowadzić do błędnego rozpoznania bezdechu, a w fazie narastania — do przeoczenia poważnej niewydolności oddechowej.",
+        "Zawsze sprawdzaj drożność dróg oddechowych i tętno centralne, gdy masz wątpliwość między oddechem periodycznym a oddechem agonalnym.",
+        "U osób starszych w fazie snu lub ciężkiej przewlekłej niewydolności serca oddech ten bywa obecny przewlekle — zestaw wynik z wywiadem od rodziny i aktualnym stanem neurologicznym."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-bls-aed",
+          "title": "BLS — Podstawowe zabiegi resuscytacyjne dorosłych z AED"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "01-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK dorosłych (VF)"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-kussmaul",
+          "name": "Oddech Kussmaula"
+        },
+        {
+          "symptomId": "sym-triada-cushinga",
+          "name": "Triada Cushinga"
+        }
+      ]
+    },
+    {
+      "id": "sym-przesuniecie-tchawicy",
+      "name": "Przesunięcie tchawicy",
+      "shortHint": "Boczne przemieszczenie tchawicy w szyi — późny objaw odmy prężnej.",
+      "aliases": [
+        "tchawica",
+        "odma prężna",
+        "odma opłucnowa",
+        "śródpiersie",
+        "uraz klatki piersiowej"
+      ],
+      "category": "krazenie-oddechowy",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Wyczuwalne palpacyjnie (rzadziej widoczne) przemieszczenie tchawicy w stosunku do linii pośrodkowej szyi we wcięciu szyjnym mostka. Świadczy o znacznym przesunięciu struktur śródpiersia wskutek różnicy ciśnień w jamach opłucnowych.",
+      "techniqueSteps": [
+        "Ustaw głowę pacjenta w linii pośrodkowej (bez skręcania szyi).",
+        "Delikatnie wsuń opuszkę palca wskazującego we wcięcie szyjne rękojeści mostka, porównując przestrzeń po obu stronach tchawicy.",
+        "Oceń, czy tchawica leży dokładnie pośrodku, czy jest wyraźnie zepchnięta w jedną stronę.",
+        "Zawsze zestaw ten objaw z symetrią ruchów klatki piersiowej, osłuchiwaniem i opukiwaniem płuc oraz parametrami krążenia."
+      ],
+      "doNotExamine": [
+        "Nie naciskaj mocno na tchawicę — badanie musi być krótkie i delikatne, aby nie nasilać duszności i odruchu kaszlowego.",
+        "U pacjenta w kołnierzu szyjnym nie zdejmuj stabilizacji bez ręcznego utrzymania głowy w osi neutralnej."
+      ],
+      "positiveMeaning": "Przesunięcie tchawicy na stronę zdrową u pacjenta z narastającą dusznością, wstrząsem, jednostronnym brakiem szmeru oddechowego i wypukiem bębenkowym to klasyczny, bardzo późny i groźny objaw odmy opłucnowej prężnej (lub masywnego krwotoku do jamy opłucnej). W ZRM jest to stan natychmiastowego zagrożenia życia wymagający pilnego odbarczenia odmy prężnej i wsparcia oddechowo-krążeniowego. Przesunięcie w stronę chorą może występować w masywnej niedodmie płuca (zwykle bez gwałtownego wstrząsu obturacyjnego).",
+      "zrmPitfalls": [
+        "Przesunięcie tchawicy jest objawem BARDZO PÓŹNYM i trudnym do wiarygodnego wyczucia w karetce — nigdy nie czekaj na jego pojawienie się, aby rozpoznać i odbarczyć odmę prężną!",
+        "Wole tarczycy, guzy szyi lub zwykłe skręcenie głowy pacjenta mogą symulować przesunięcie tchawicy.",
+        "Najważniejsze wczesne sygnały odmy prężnej to: narastająca duszność, tachykardia, spadek SpO2, jednostronne zniesienie szmeru oddechowego i rozwijająca się hipotonia."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        },
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        },
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-poszerzenie-zyl-szyjnych",
+          "name": "Poszerzenie żył szyjnych (JVD)"
+        },
+        {
+          "symptomId": "sym-odma-podskorna",
+          "name": "Trzeszczenie podskórne (odma podskórna)"
+        },
+        {
+          "symptomId": "sym-wiotka-klatka",
+          "name": "Ruch paradoksalny klatki piersiowej (wiotka klatka piersiowa)"
+        }
+      ]
+    },
+    {
+      "id": "sym-tetno-paradoksalne",
+      "name": "Tętno paradoksalne",
+      "shortHint": "Spadek ciśnienia skurczowego (> 10 mmHg) i słabnięcie tętna na wdechu.",
+      "aliases": [
+        "pulsus paradoxus",
+        "tamponada serca",
+        "ciężka astma",
+        "spadek tętna na wdechu"
+      ],
+      "category": "krazenie-oddechowy",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Nadmierne (przekraczające 10 mmHg) obniżenie skurczowego ciśnienia tętniczego podczas spokojnego wdechu, prowadzące do wyczuwalnego osłabienia lub chwilowego zanikania fali tętna na tętnicy promieniowej w fazie wdechu.",
+      "techniqueSteps": [
+        "Poproś pacjenta o spokojne, naturalne oddychanie (bez pogłębiania wdechów).",
+        "W ocenie przesiewowej w ZRM zbadaj tętno na tętnicy promieniowej przez kilka cykli oddechowych, sprawdzając, czy fala tętna wyraźnie słabnie podczas wdechu.",
+        "Dla dokładniejszego pomiaru użyj sfigmomanometru manualnego: powoli wypuszczaj powietrze i zanotuj ciśnienie, przy którym tony Korotkowa słychać wyłącznie na wydechu, oraz ciśnienie, przy którym stają się słyszalne w całym cyklu oddechowym.",
+        "Różnica między tymi dwiema wartościami przekraczająca 10 mmHg potwierdza tętno paradoksalne."
+      ],
+      "doNotExamine": [
+        "Nie trać czasu na pomiar manualny u pacjenta w ciężkim wstrząsie, duszności zagrażającej życiu lub zatrzymaniu krążenia — priorytetem jest ABCDE i pilne leczenie przyczynowe.",
+        "Nie zakładaj mankietu na kończynę z urazem, przetoką dializacyjną ani po limfadenektomii pachowej."
+      ],
+      "positiveMeaning": "Tętno paradoksalne świadczy o znacznym ograniczeniu napełniania lewej komory serca podczas wdechu. W ZRM jest ważnym objawem alarmowym wskazującym przede wszystkim na tamponadę serca (wstrząs obturacyjny po urazie lub w chorobach osierdzia), ale również na bardzo ciężki napad astmy oskrzelowej, ciężkie zaostrzenie POChP, odmę prężną lub masywną zatorowość płucną. Czerwone flagi: hipotonia, poszerzenie żył szyjnych, tachykardia, narastające wyczerpanie oddechowe — wymagają pilnego transportu i przygotowania zespołu SOR.",
+      "zrmPitfalls": [
+        "Automatyczne ciśnieniomierze oscylometryczne w karetce NIE wykrywają tętna paradoksalnego — w warunkach ZRM częściej zwraca uwagę falowanie krzywej pletyzmograficznej pulsoksymetru lub wyczuwalne słabnięcie tętna na wdechu.",
+        "W hałasie jadącego ambulansu osłuchowy pomiar manualny bywa niemożliwy — nie opóźniaj transportu wyłącznie dla dokładnego pomiaru w mmHg.",
+        "W bardzo ciężkiej astmie ustąpienie tętna paradoksalnego przy pogarszającej się świadomości może oznaczać wyczerpanie mięśni oddechowych, a nie poprawę."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        },
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "09-zaostrzenie-pochp",
+          "title": "Ćwicz w scenariuszu: Zaostrzenie POChP"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-triada-becka",
+          "name": "Triada Becka"
+        },
+        {
+          "symptomId": "sym-poszerzenie-zyl-szyjnych",
+          "name": "Poszerzenie żył szyjnych (JVD)"
+        }
+      ]
+    },
+    {
+      "id": "sym-stabilnosc-miednicy",
+      "name": "Ocena stabilności miednicy",
+      "shortHint": "Ostrożne badanie bolesności i niestabilności pierścienia miednicy w urazie.",
+      "aliases": [
+        "miednica",
+        "złamanie miednicy",
+        "pas miedniczy",
+        "krwotok miedniczy",
+        "uraz wielonarządowy"
+      ],
+      "category": "urazy-ortopedia",
+      "hasAnimation": true,
+      "svgAssetId": "svg-stabilnosc-miednicy",
+      "svgSteps": [
+        {
+          "stepNumber": 1,
+          "buttonLabel": "Krok 1: Inspekcja",
+          "badgeLabel": "KROK 1 · OCENA WZROKOWA I BÓLU",
+          "ariaDescription": "Pacjent leży na wznak; badający ocenia wzrokowo symetrię kolców biodrowych, rotację kończyn, krwiaki w kroczu oraz pyta o samoistny ból miednicy."
+        },
+        {
+          "stepNumber": 2,
+          "buttonLabel": "Krok 2: Lekki ucisk",
+          "badgeLabel": "KROK 2 · JEDNORAZOWY DELIKATNY UCISK",
+          "ariaDescription": "Jeśli brak oczywistej deformacji, badający przykłada dłonie na talerze biodrowe i wykonuje jednorazowy, bardzo ostrożny ucisk do wewnątrz, bez kołysania miednicą."
+        }
+      ],
+      "definition": "Element badania urazowego (C w <C>ABCDE) mający na celu wykrycie podejrzenia złamania i niestabilności pierścienia miednicy, które wiąże się z ryzykiem masywnego, śmiertelnego krwotoku zaotrzewnowego.",
+      "techniqueSteps": [
+        "Rozpocznij od dokładnej oceny mechanizmu urazu (wypadek komunikacyjny, potrącenie, upadek z wysokości) i oględzin: asymetria miednicy, skrócenie lub rotacja kończyny, krwiak krocza lub moszny, krew u ujścia cewki moczowej.",
+        "Zapytaj przytomnego pacjenta o samoistny ból w okolicy miednicy, pachwin lub krzyża — już sam ból przy ciężkim mechanizmie urazu wystarcza do podejrzenia złamania.",
+        "Wyłącznie u pacjenta bez oczywistej deformacji i bez silnego bólu samoistnego połóż dłonie na kolcach i talerzach biodrowych i wykonaj JEDNORAZOWY, bardzo delikatny ucisk do wewnątrz (przyśrodkowo), oceniając ból lub uginanie.",
+        "NIGDY nie kołysz miednicą (nie wykonuj agresywnego testu „otwierania i zamykania książki”) i nie powtarzaj badania po stwierdzeniu podejrzenia niestabilności — załóż pas miedniczy na wysokości krętarzy większych."
+      ],
+      "doNotExamine": [
+        "Oczywista deformacja miednicy, silny samoistny ból lub wstrząs krwotoczny po wysokoenergetycznym urazie — NIE naciskaj miednicy, od razu załóż pas miedniczy!",
+        "Powtarzanie badania przez kolejne osoby (np. na miejscu i potem w karetce) — grozi zerwaniem świeżych skrzepów i gwałtownym nasileniem krwotoku wewnętrznego.",
+        "Brak zabezpieczenia masywnych krwotoków zewnętrznych i drożności dróg oddechowych."
+      ],
+      "positiveMeaning": "Bolesność, trzeszczenie lub wyczuwalna niestabilność pierścienia miednicy oznacza wysokie ryzyko masywnego krwotoku do przestrzeni zaotrzewnowej i wstrząsu hipowolemicznego zagrażającego życiu. Wymaga natychmiastowej stabilizacji pasem miedniczym (na wysokości krętarzy większych kości udowych, z delikatnym związaniem stóp w lekkiej rotacji wewnętrznej), ostrożnego przenoszenia na noszach podbierakowych (bez przetaczania na bok!) oraz pilnego transportu do Centrum Urazowego. Czerwone flagi: hipotonia, tachykardia, bladość, krwiak w kroczu, krew w ujściu cewki moczowej.",
+      "zrmPitfalls": [
+        "Klasyczne „kołysanie” miednicą (springing) jest obecnie odradzane w ZRM — ma słabą czułość, a może zerwać skrzep i zabić pacjenta masywnym krwotokiem.",
+        "Prawidłowy wynik jednorazowego badania NIE wyklucza złamania miednicy u pacjenta nieprzytomnego, nietrzeźwego lub z silnym bólem innego urazu (tzw. uraz odwracający uwagę).",
+        "Pas miedniczy zakładany zbyt wysoko (na talerze biodrowe zamiast na krętarze większe) nie zamyka pierścienia miednicy i bywa nieskuteczny."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        },
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-triada-smierci",
+          "name": "Triada śmierci w urazach"
+        },
+        {
+          "symptomId": "sym-nawrot-wlosniczkowy",
+          "name": "Nawrót włośniczkowy (CRT)"
+        }
+      ]
+    },
+    {
+      "id": "sym-battle",
+      "name": "Objaw Battle’a (krwiak okolicy wyrostka sutkowatego)",
+      "shortHint": "Podbiegnięcie krwawe za małżowiną uszną w złamaniu podstawy czaszki.",
+      "aliases": [
+        "Battle",
+        "wyrostek sutkowaty",
+        "złamanie podstawy czaszki",
+        "krwiak za uchem",
+        "uraz głowy"
+      ],
+      "category": "urazy-ortopedia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Charakterystyczne zasinienie (podbiegnięcie krwawe) skóry za małżowiną uszną nad wyrostkiem sutkowatym kości skroniowej. Jest objawem sugerującym złamanie podstawy czaszki w obrębie środkowego dołu czaszki.",
+      "techniqueSteps": [
+        "Obejrzyj delikatnie okolicę za obiema małżowinami usznymi (odchylając małżowinę bez poruszania głową ani szyją pacjenta).",
+        "Sprawdź, czy z przewodu słuchowego zewnętrznego nie wydobywa się krew lub przejrzysty płyn (podejrzenie płynotoku usznego).",
+        "Oceń stan świadomości w skali GCS, źrenice, obecność krwiaków okularowych oraz ewentualne porażenie nerwu twarzowego.",
+        "Zapytaj o mechanizm i dokładny czas urazu (objaw Battle’a rozwija się zwykle z opóźnieniem)."
+      ],
+      "doNotExamine": [
+        "Nie wprowadzaj niczego do przewodu słuchowego zewnętrznego (nie tamuj szczelnie wycieku krwi/płynu — nałóż jedynie luźny, jałowy opatrunek chłonny).",
+        "Nie obracaj głowy pacjenta po urazie bez zachowania stabilizacji odcinka szyjnego kręgosłupa.",
+        "Nie zakładaj zgłębnika nosowo-żołądkowego ani rurki nosowo-gardłowej przy podejrzeniu złamania podstawy czaszki."
+      ],
+      "positiveMeaning": "Obecność objawu Battle’a wskazuje z wysokim prawdopodobieństwem na złamanie podstawy czaszki, co wiąże się z ryzykiem krwiaka śródczaszkowego, uszkodzenia nerwów czaszkowych oraz zakażenia OUN (zapalenie opon przez szczelinę złamania). W ZRM jest to bezwzględne wskazanie do pilnego transportu na SOR z tomografią komputerową / do Centrum Urazowego, zabezpieczenia kręgosłupa szyjnego oraz bezwzględnego unikania dostępu przez nos (rurki nosowo-gardłowej). Czerwone flagi: płynotok z ucha lub nosa, spadek GCS, anizokoria, wymioty, drgawki.",
+      "zrmPitfalls": [
+        "Objaw Battle’a pojawia się zazwyczaj dopiero po 24–48 godzinach od urazu — jego brak na miejscu wypadku w żaden sposób nie wyklucza złamania podstawy czaszki!",
+        "Bezpośredni uraz samej małżowiny usznej lub okolicy zausznej może dać miejscowy krwiak imitujący objaw Battle’a.",
+        "Zawsze kontroluj okolicę zauszną u pacjentów znalezionych nieprzytomnych lub zgłaszających się z opóźnieniem po upadku."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-okularowy",
+          "name": "Objaw okularowy (krwiaki okularowe)"
+        },
+        {
+          "symptomId": "sym-anizokoria",
+          "name": "Anizokoria (nierówność źrenic)"
+        },
+        {
+          "symptomId": "sym-triada-cushinga",
+          "name": "Triada Cushinga"
+        }
+      ]
+    },
+    {
+      "id": "sym-okularowy",
+      "name": "Objaw okularowy (krwiaki okularowe)",
+      "shortHint": "Obustronne zasinienie wokół oczodołów w złamaniu podstawy czaszki.",
+      "aliases": [
+        "oczy szopa",
+        "raccoon eyes",
+        "złamanie podstawy czaszki",
+        "krwiak okularowy",
+        "uraz głowy"
+      ],
+      "category": "urazy-ortopedia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Obustronne (rzadziej jednostronne) podbiegnięcie krwawe tkanek miękkich powiek i okolicy okołooczodołowej, przypominające kształtem okulary. Wskazuje na podejrzenie złamania przedniego dołu podstawy czaszki lub rozległego urazu twarzoczaszki.",
+      "techniqueSteps": [
+        "Obejrzyj okolicę obu oczodołów i powiek, oceniając symetrię, obrzęk i rozległość zasinienia.",
+        "Sprawdź, czy z przewodów nosowych nie wycieka krew lub klarowny płyn (płynotok nosowy) — nie każ pacjentowi wydmuchiwać nosa.",
+        "Oceń ostrożnie reakcję źrenic na światło, stan świadomości (GCS) oraz drożność dróg oddechowych (ryzyko spływania krwi do gardła).",
+        "Zbierz dokładny wywiad, czy doszło do bezpośredniego uderzenia w nos/twarz, czy do urazu czaszkowo-mózgowego."
+      ],
+      "doNotExamine": [
+        "Bezwzględnie NIE zakładaj rurki nosowo-gardłowej ani zgłębnika przez nos (ryzyko wprowadzenia narzędzia przez szczelinę złamania do jamy czaszki!).",
+        "Nie naciskaj na gałki oczne ani silnie obrzęknięte powieki przy podejrzeniu urazu oka lub złamania ścian oczodołu.",
+        "Nie zdejmuj stabilizacji kręgosłupa szyjnego do czasu wykluczenia urazu w szpitalu."
+      ],
+      "positiveMeaning": "Krwiaki okularowe powstałe bez bezpośredniego urazu samych powiek są poważnym objawem alarmowym złamania przedniego dołu podstawy czaszki (często z uszkodzeniem blaszki sitowej i ryzykiem krwawienia śródczaszkowego oraz płynotoku). W ZRM wymagają pilnego transportu na SOR z diagnostyką TK / do Centrum Urazowego, utrzymania drożności dróg oddechowych wyłącznie drogą ustną (w razie potrzeby) i ścisłego monitorowania GCS oraz źrenic. Czerwone flagi: płynotok nosowy, zaburzenia widzenia, anizokoria, narastająca senność, wymioty.",
+      "zrmPitfalls": [
+        "Złamanie kości nosa lub bezpośrednie uderzenie w okolicę czoła i nosa może wywołać obustronne krwiaki powiek bez złamania podstawy czaszki — w ZRM zawsze traktuj je jednak ostrożnie jako potencjalne złamanie podstawy czaszki.",
+        "Podobnie jak objaw Battle’a, krwiaki okularowe często narastają dopiero po kilku–kilkunastu godzinach od urazu.",
+        "Nie proś pacjenta o wydmuchiwanie nosa, ponieważ może to wtłoczyć powietrze i bakterie do jamy czaszki (odma wewnątrzczaszkowa)."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-battle",
+          "name": "Objaw Battle’a (krwiak okolicy wyrostka sutkowatego)"
+        },
+        {
+          "symptomId": "sym-anizokoria",
+          "name": "Anizokoria (nierówność źrenic)"
+        }
+      ]
+    },
+    {
+      "id": "sym-odma-podskorna",
+      "name": "Trzeszczenie podskórne (odma podskórna)",
+      "shortHint": "Wyczuwalne pod palcami „chrupanie śniegu” świadczące o powietrzu pod skórą.",
+      "aliases": [
+        "odma podskórna",
+        "trzeszczenie",
+        "krepitacje",
+        "uraz klatki piersiowej",
+        "pęknięcie tchawicy"
+      ],
+      "category": "urazy-ortopedia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Obecność powietrza w tkance podskórnej (najczęściej klatki piersiowej, szyi i twarzy), wyczuwalna podczas delikatnej palpacji jako charakterystyczne trzeszczenie przypominające zgniatanie suchego śniegu lub folii bąbelkowej.",
+      "techniqueSteps": [
+        "Odsłoń klatkę piersiową i szyję pacjenta po urazie lub z nagłą dusznością.",
+        "Delikatnie uciśnij opuszkami palców okolicę nadobojczykową, przednią ścianę klatki piersiowej i boki szyi.",
+        "Oceń zasięg obrzęku i trzeszczeń oraz sprawdź, czy szybko się powiększają w ciągu kolejnych minut.",
+        "Natychmiast oceń drożność dróg oddechowych, głos pacjenta (chrypka, stridor), symetrię szmeru oddechowego, SpO2 i ciśnienie tętnicze."
+      ],
+      "doNotExamine": [
+        "Nie uciskaj mocno ani nie rozmasowuj tkanki z odmą podskórną, szczególnie na szyi (ryzyko nasilenia ucisku dróg oddechowych i bólu przy złamanych żebrach).",
+        "Nie opóźniaj tlenoterapii, odbarczenia odmy prężnej ani zabezpieczenia dróg oddechowych."
+      ],
+      "positiveMeaning": "Odma podskórna jest ważnym sygnałem przerwania ciągłości dróg oddechowych, opłucnej lub przełyku — w ZRM najczęściej towarzyszy odmie opłucnowej (w tym odmie prężnej po złamaniu żeber), urazowi tchawicy lub oskrzeli, barotraumie podczas wentylacji dodatnim ciśnieniem albo pęknięciu przełyku. Wymaga ścisłego monitorowania pod kątem rozwoju odmy prężnej i narastającej niedrożności dróg oddechowych oraz pilnego transportu do Centrum Urazowego lub na SOR. Czerwone flagi: narastająca duszność, zmiana głosu lub stridor, obrzęk szyi i twarzy, spadek SpO2, jednostronny brak szmeru oddechowego, hipotonia.",
+      "zrmPitfalls": [
+        "Sama odma podskórna bywa efektowna wizualnie, ale to towarzysząca jej odma opłucnowa prężna lub uraz tchawicy zabijają pacjenta — zawsze osłuchaj dokładnie oba płuca.",
+        "Rozległa odma podskórna nad klatką piersiową silnie tłumi dźwięki osłuchowe i utrudnia ocenę szmeru pęcherzykowego stetoskopem.",
+        "Szybko narastająca odma podskórna szyi w trakcie wentylacji workiem samorozprężalnym może świadczyć o uszkodzeniu tchawicy lub odmie prężnej."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        },
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        },
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-przesuniecie-tchawicy",
+          "name": "Przesunięcie tchawicy"
+        },
+        {
+          "symptomId": "sym-wiotka-klatka",
+          "name": "Ruch paradoksalny klatki piersiowej (wiotka klatka piersiowa)"
+        }
+      ]
+    },
+    {
+      "id": "sym-wiotka-klatka",
+      "name": "Ruch paradoksalny klatki piersiowej (wiotka klatka piersiowa)",
+      "shortHint": "Zapadanie się fragmentu ściany klatki na wdechu i uwypuklanie na wydechu.",
+      "aliases": [
+        "wiotka klatka",
+        "flail chest",
+        "złamanie żeber",
+        "ruch paradoksalny",
+        "stłuczenie płuca"
+      ],
+      "category": "urazy-ortopedia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Niezależny, przeciwny do reszty klatki piersiowej ruch wyłamanego fragmentu ściany klatki (złamanie co najmniej 2–3 sąsiednich żeber w co najmniej 2 miejscach). Fragment ten zapada się podczas wdechu i uwypukla podczas wydechu.",
+      "techniqueSteps": [
+        "Odsłoń całkowicie klatkę piersiową pacjenta po wysokoenergetycznym urazie tępym.",
+        "Obserwuj klatkę piersiową z boku i od strony stóp przez kilka pełnych cykli oddechowych, szukając asymetrii i zapadania się fragmentu ściany na wdechu.",
+        "Delikatnie połóż otwartą dłoń na podejrzanej okolicy, aby wyczuć nieprawidłową ruchomość i trzeszczenia odłamów.",
+        "Oceń wydolność oddechową (częstość oddechów, SpO2, sinicę, osłuchiwanie płuc) i przygotuj tlenoterapię, skuteczną analgezję oraz gotowość do wspomagania wentylacji."
+      ],
+      "doNotExamine": [
+        "Nie uciskaj mocno wyłamanego fragmentu i NIE zakładaj ciasnych bandaży okrężnych wokół klatki piersiowej (ograniczają wentylację i pogłębiają hipoksję!).",
+        "Nie przykładaj ciężkich worków z piaskiem na klatkę piersiową — to przestarzała, szkodliwa praktyka."
+      ],
+      "positiveMeaning": "Wiotka klatka piersiowa jest ciężkim, bezpośrednio zagrażającym życiu urazem klatki piersiowej, w którym głównym zagrożeniem jest współistniejące masywne stłuczenie płuca, silny ból ograniczający wentylację oraz wysokie ryzyko odmy lub krwiaka opłucnej. W ZRM wymaga pilnej tlenoterapii, skutecznego leczenia przeciwbólowego (poprawiającego wentylację), gotowości do wspomagania oddechu dodatnim ciśnieniem (który wewnętrznie stabilizuje ścianę klatki) oraz transportu do Centrum Urazowego. Czerwone flagi: narastająca hipoksemia, przyspieszony płytki oddech, wyczerpanie, hipotonia, współistniejąca odma prężna.",
+      "zrmPitfalls": [
+        "We wczesnej fazie silny skurcz mięśni międzyżebrowych z bólu może maskować ruch paradoksalny — wiotka klatka bywa wtedy wyczuwalna dopiero po kilku minutach lub przy zmęczeniu pacjenta.",
+        "U osób z rozwiniętym stłuczeniem płuca saturacja SpO2 potrafi gwałtownie spadać mimo podawania tlenu — nie lekceważ nawet niewielkiego przyspieszenia oddechu.",
+        "Uważaj z nadmierną podażą płynów dożylnych, jeśli pacjent nie jest we wstrząsie — przewodnienie pogarsza obrzęk stłuczonego płuca."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        },
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        },
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-odma-podskorna",
+          "name": "Trzeszczenie podskórne (odma podskórna)"
+        },
+        {
+          "symptomId": "sym-przesuniecie-tchawicy",
+          "name": "Przesunięcie tchawicy"
+        }
+      ]
+    },
+    {
+      "id": "sym-objaw-klawisza",
+      "name": "Objaw klawisza (zwichnięcie stawu barkowo-obojczykowego)",
+      "shortHint": "Sprężyste uginanie się uniesionego końca obojczyka jak klawisz pianina.",
+      "aliases": [
+        "klawisz pianina",
+        "staw barkowo-obojczykowy",
+        "obojczyk",
+        "uraz barku",
+        "AC"
+      ],
+      "category": "urazy-ortopedia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Objaw uszkodzenia więzadeł stawu barkowo-obojczykowego (AC), polegający na wyraźnym uniesieniu bocznego końca obojczyka, który przy delikatnym nacisku z góry ugina się jak klawisz fortepianu, a po zwolnieniu nacisku sprężyście wraca ku górze.",
+      "techniqueSteps": [
+        "Odsłoń oba barki pacjenta w pozycji siedzącej i porównaj symetrię zarysu obojczyków oraz stawów barkowo-obojczykowych.",
+        "Oceń, czy boczny koniec obojczyka wyraźnie wystaje ku górze ponad wyrostek barkowy (widoczny „schodek”).",
+        "Jedynie delikatnie uciśnij opuszką palca wystający koniec obojczyka od góry i sprawdź, czy sprężyście poddaje się i wraca po puszczeniu.",
+        "Obowiązkowo zbadaj ukrwienie (tętno promieniowe, CRT) i unerwienie obwodowe (czucie i ruchy palców) całej kończyny górnej przed i po unieruchomieniu."
+      ],
+      "doNotExamine": [
+        "Podejrzenie otwartego złamania obojczyka, zagrażającego przebicia skóry przez odłam lub urazu naczyń podobojczykowych (narastający krwiak, brak tętna).",
+        "Jeśli deformacja jest widoczna gołym okiem i silnie bolesna, nie naciskaj wielokrotnie wystającego obojczyka."
+      ],
+      "positiveMeaning": "Dodatni objaw klawisza wskazuje na zwichnięcie stawu barkowo-obojczykowego (rozerwanie więzadeł barkowo-obojczykowych i kruczo-obojczykowych, typowo po upadku na bark, np. z roweru lub na nartach). W ZRM wymaga oceny neuro-naczyniowej kończyny górnej, skutecznego łagodzenia bólu, unieruchomienia kończyny (chusta trójkątna / temblak / kamizelka Dessaulta) i transportu na SOR ortopedyczny. Czerwone flagi: blednięcie lub drętwienie dłoni, brak tętna na tętnicy promieniowej, napięta blada skóra nad obojczykiem (ryzyko martwicy i przebicia) lub współistniejący uraz klatki piersiowej.",
+      "zrmPitfalls": [
+        "Uraz barku po upadku z roweru lub motocykla często współistnieje ze złamaniem żeber lub odmą opłucnową — nie skupiaj się wyłącznie na widocznym obojczyku!",
+        "W pozycji leżącej na wznak objaw klawisza może być mniej widoczny niż w pozycji siedzącej.",
+        "Nie próbuj w ZRM nastawiać ani silnie dociskać obojczyka opatrunkiem uciskowym — wystarczy wygodne unieruchomienie kończyny w pozycji odciążającej."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-zespol-ciasnoty",
+          "name": "Objawy ostrego zespołu ciasnoty przedziałów powięziowych (reguła 5P/6P)"
+        }
+      ]
+    },
+    {
+      "id": "sym-zespol-ciasnoty",
+      "name": "Objawy ostrego zespołu ciasnoty przedziałów powięziowych (reguła 5P/6P)",
+      "shortHint": "Nieproporcjonalny ból, twardy obrzęk i zaburzenia czucia w kończynie.",
+      "aliases": [
+        "ciasnota przedziałów",
+        "5P",
+        "6P",
+        "niedokrwienie kończyny",
+        "złamanie podudzia",
+        "zmiażdżenie"
+      ],
+      "category": "urazy-ortopedia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Zespół objawów ostrego wzrostu ciśnienia wewnątrz zamkniętego przedziału powięziowego kończyny (najczęściej podudzia lub przedramienia), prowadzący do niedokrwienia mięśni i nerwów. Tradycyjnie opisywany regułą 5P/6P: ból, parestezje, bladość, porażenie, brak tętna oraz oziębienie.",
+      "techniqueSteps": [
+        "Oceń nasilenie bólu: kluczowym wczesnym objawem jest ból skrajnie silny, nieproporcjonalny do urazu, nieustępujący mimo unieruchomienia i analgezji.",
+        "Wykonaj delikatne bierne rozciągnięcie mięśni podejrzanego przedziału (np. bierne wyprostowanie palców stopy lub dłoni) — gwałtowne nasilenie bólu silnie wskazuje na ciasnotę.",
+        "Zbadaj palpacyjnie napięcie mięśni przedziału (twardy, „drewniany” obrzęk w porównaniu ze zdrową kończyną).",
+        "Oceń czucie obwodowe (parestezje, drętwienie), ruchomość czynną palców, ucieplenie, kolor skóry, CRT oraz tętno obwodowe."
+      ],
+      "doNotExamine": [
+        "Nie stosuj ciasnych bandaży elastycznych, nie uciskaj kończyny i nie unoś jej wysoko ponad poziom serca (uniesienie dodatkowo obniża ciśnienie perfuzji w przedziale — ułóż kończynę na poziomie serca!).",
+        "Nie obkładaj kończyny bezpośrednio lodem przy podejrzeniu ciasnoty lub ostrego niedokrwienia."
+      ],
+      "positiveMeaning": "Podejrzenie ostrego zespołu ciasnoty przedziałów powięziowych (po złamaniu kości długich, urazie zmiażdżeniowym, oparzeniu okrężnym, zbyt ciasnym opatrunku gipsowym lub po przywróceniu ukrwienia) jest pilnym stanem zagrożenia kończyny i życia (ryzyko martwicy mięśni, rabdomiolizy, hiperkaliemii i ostrej niewydolności nerek). Wymaga natychmiastowego rozluźnienia wszelkich uciskających opatrunków lub odzieży, ułożenia kończyny na poziomie serca, skutecznej analgezji i pilnego transportu na SOR z chirurgią urazową/naczyniową (do pilnej fasciotomii).",
+      "zrmPitfalls": [
+        "Brak tętna, bladość i porażenie to objawy PÓŹNE, świadczące często o nieodwracalnej martwicy — obecność wyczuwalnego tętna na stopie absolutnie NIE wyklucza zespołu ciasnoty!",
+        "Najważniejszymi wczesnymi sygnałami alarmowymi są nieproporcjonalny ból oraz ostry ból przy biernym rozciąganiu mięśni przedziału.",
+        "U pacjenta nieprzytomnego, znieczulonego lub po ciężkim urazie wielonarządowym ból nie ostrzeże zespołu — oceniaj napięcie przedziałów palpacyjnie."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-homans",
+          "name": "Objaw Homansa"
+        },
+        {
+          "symptomId": "sym-objaw-klawisza",
+          "name": "Objaw klawisza (zwichnięcie stawu barkowo-obojczykowego)"
+        }
+      ]
+    },
+    {
+      "id": "sym-trousseau",
+      "name": "Objaw Trousseau (tężyczka)",
+      "shortHint": "Skurcz dłoni w „rękę położnika” po napompowaniu mankietu ciśnieniomierza.",
+      "aliases": [
+        "tężyczka",
+        "ręka położnika",
+        "hipokalcemia",
+        "hiperwentylacja",
+        "zasadowica oddechowa"
+      ],
+      "category": "stany-nagle",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Objaw utajonej nadpobudliwości nerwowo-mięśniowej (tężyczki), polegający na wystąpieniu bolesnego skurczu mięśni dłoni i nadgarstka („ręka położnika”) podczas niedokrwienia kończyny wywołanego napompowaniem mankietu ciśnieniomierza powyżej ciśnienia skurczowego.",
+      "techniqueSteps": [
+        "Załóż mankiet ciśnieniomierza na ramię pacjenta i zmierz wyjściowe ciśnienie skurczowe.",
+        "Napompuj mankiet o około 20 mmHg powyżej ciśnienia skurczowego i utrzymuj ucisk przez maksymalnie 3 minuty (natychmiast wypuść powietrze, gdy pojawi się skurcz lub silny ból).",
+        "Obserwuj dłoń: wynik dodatni to zgięcie nadgarstka i stawów śródręczno-paliczkowych, wyprost palców w stawach międzypaliczkowych oraz przywiedzenie kciuka („ręka położnika”).",
+        "Po teście natychmiast zdejmij ucisk, oceń oddech pacjenta (częstość, hiperwentylacja), zapis EKG (wydłużenie odstępu QT) oraz zbierz wywiad (operacja tarczycy, choroby przytarczyc, silny stres)."
+      ],
+      "doNotExamine": [
+        "Pacjent z już obecnym, jawnym napadem tężyczki (skurcz dłoni już widać — nie ma sensu go dodatkowo prowokować).",
+        "Kończyna z urazem, przetoką dializacyjną, zakrzepicą lub zaburzeniami ukrwienia.",
+        "Niestabilność w ABCDE, podejrzenie OZW lub arytmii komorowej."
+      ],
+      "positiveMeaning": "Dodatni objaw Trousseau jest znacznie bardziej swoisty niż objaw Chwostka i wskazuje na hipokalcemię (spadek wapnia zjonizowanego), hipomagnezemię lub ostrą zasadowicę oddechową w przebiegu hiperwentylacji. W ZRM wymaga różnicowania między napadem hiperwentylacji na tle lękowym a realnymi zaburzeniami elektrolitowymi zagrażającymi życiu (np. po tyreoidektomii, w ostrym zapaleniu trzustki, chorobach nerek) oraz wykonania EKG pod kątem wydłużenia odstępu QT i ryzyka groźnych arytmii. Czerwone flagi: stridor (kurcz krtani!), drgawki uogólnione, wydłużone QT w EKG, zaburzenia świadomości lub brak poprawy po uspokojeniu oddechu.",
+      "zrmPitfalls": [
+        "Nie każdemu pacjentowi z drętwieniem palców i „ręką położnika” przypinaj od razu łatkę „nerwicy” — ciężka hipoksja, zatorowość płucna czy kwasica mogą najpierw wywołać hiperwentylację i wtórną tężyczkę.",
+        "Nigdy nie każ pacjentowi oddychać do papierowej lub foliowej torby — w razie hipoksji lub kwasicy grozi to gwałtownym pogorszeniem i zatrzymaniem krążenia.",
+        "Utrzymywanie mankietu przez 3 minuty jest nieprzyjemne; w ZRM objaw bywa zauważany spontanicznie już podczas zwykłego pomiaru ciśnienia tętniczego."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "11-pacjent-psychiatryczny-przymus",
+          "title": "Ćwicz w scenariuszu: Pacjent w kryzysie psychicznym"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-chwostek",
+          "name": "Objaw Chwostka"
+        },
+        {
+          "symptomId": "sym-kussmaul",
+          "name": "Oddech Kussmaula"
+        }
+      ]
+    },
+    {
+      "id": "sym-chwostek",
+      "name": "Objaw Chwostka",
+      "shortHint": "Drgnienie mięśni twarzy i kącika ust po opukaniu okolicy nerwu twarzowego.",
+      "aliases": [
+        "Chwostek",
+        "tężyczka",
+        "hipokalcemia",
+        "nerw twarzowy",
+        "skurcz twarzy"
+      ],
+      "category": "stany-nagle",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Objaw nadpobudliwości nerwowo-mięśniowej polegający na krótkim, odruchowym skurczu mięśni mimicznych po jednej stronie twarzy (zwłaszcza kącika ust) w odpowiedzi na delikatne opukiwanie pnia nerwu twarzowego przed uchem.",
+      "techniqueSteps": [
+        "Poproś pacjenta o rozluźnienie mięśni twarzy.",
+        "Zlokalizuj punkt około 2 cm do przodu od płatka ucha, tuż poniżej łuku jarzmowego (przebieg pnia nerwu twarzowego).",
+        "Delikatnie opukaj to miejsce opuszką palca lub młoteczkiem neurologicznym.",
+        "Obserwuj kącik ust, skrzydełko nosa i mięśnie wokół oka po badanej stronie — szybkie drgnięcie oznacza wynik dodatni."
+      ],
+      "doNotExamine": [
+        "Uraz twarzoczaszki, obrzęk lub bolesność okolicy przyusznej albo stawu skroniowo-żuchwowego.",
+        "Jawny napad drgawek lub niestabilność w ocenie ABCDE."
+      ],
+      "positiveMeaning": "Dodatni objaw Chwostka sugeruje zwiększoną pobudliwość nerwowo-mięśniową związaną z hipokalcemią, hipomagnezemią lub ostrą zasadowicą oddechową (tężyczka). Ma jednak istotnie niższą swoistość niż objaw Trousseau, dlatego w ZRM należy interpretować go wyłącznie w kontekście pełnego obrazu klinicznego (parestezje wokół ust i palców, skurcze kończyn, wywiad operacji tarczycy, zapis EKG). Czerwone flagi: stridor krtaniowy, drgawki, wydłużenie QT w EKG lub objawy ciężkiej choroby podstawowej (np. zapalenia trzustki).",
+      "zrmPitfalls": [
+        "Objaw Chwostka występuje nawet u około 10–25% zupełnie zdrowych osób z prawidłowym poziomem wapnia — sam dodatni wynik bez objawów klinicznych nie dowodzi tężyczki.",
+        "Jednocześnie u części pacjentów z ciężką hipokalcemią objaw Chwostka bywa ujemny.",
+        "Zawsze wyklucz inne przyczyny drętwienia twarzy i kończyn (np. udar mózgu, hipoglikemię, zatorowość płucną)."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "11-pacjent-psychiatryczny-przymus",
+          "title": "Ćwicz w scenariuszu: Pacjent w kryzysie psychicznym"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-trousseau",
+          "name": "Objaw Trousseau (tężyczka)"
+        }
+      ]
+    },
+    {
+      "id": "sym-fald-skorny",
+      "name": "Objaw fałdu skórnego (ocena turgoru i odwodnienia)",
+      "shortHint": "Powolne rozprostowywanie się uchwyconego fałdu skóry w ciężkim odwodnieniu.",
+      "aliases": [
+        "turgor",
+        "odwodnienie",
+        "fałd skórny",
+        "hipowolemia",
+        "skóra"
+      ],
+      "category": "stany-nagle",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Ocena elastyczności (turgoru) skóry polegająca na ujęciu i puszczeniu fałdu skórnego — w odwodnieniu i utracie płynu śródmiąższowego fałd rozprostowuje się powoli (powyżej 2 sekund) zamiast natychmiast wrócić do płaskiego ułożenia.",
+      "techniqueSteps": [
+        "Wybierz wiarygodne miejsce badania: skóra nad mostkiem lub w okolicy podobojczykowej (u dzieci także skóra brzucha z boku pępka) — unikaj grzbietu dłoni u seniorów.",
+        "Ujmij delikatnie fałd skóry między kciuk a palec wskazujący, unieś go na około 1–2 sekundy i puść.",
+        "Oceń szybkość powrotu skóry do pierwotnego kształtu (prawidłowo natychmiast; w odwodnieniu powoli, powyżej 2 sekund).",
+        "Połącz ocenę z badaniem wilgotności błon śluzowych jamy ustnej, nawrotu włośniczkowego (CRT), tętna, ciśnienia i wywiadu (wymioty, biegunka, gorączka, diureza)."
+      ],
+      "doNotExamine": [
+        "Skóra zmieniona chorobowo, poparzona, z ranami lub silnym obrzękiem.",
+        "Nie opieraj oceny wstrząsu wyłącznie na fałdzie skórnym — w nagłym krwotoku najpierw reagują tętno, CRT i świadomość."
+      ],
+      "positiveMeaning": "Powolne rozprostowywanie się fałdu skórnego nad mostkiem lub brzuchem (zwłaszcza u dzieci i dorosłych w młodszym/średnim wieku) wraz z suchymi śluzówkami, zapadniętymi gałkami ocznymi, wydłużonym CRT i tachykardią wskazuje na umiarkowane lub ciężkie odwodnienie (np. w ostrej biegunce, uporczywych wymiotach, cukrzycowej kwasicy ketonowej, udarze cieplnym lub sepsie). W ZRM uzasadnia wczesne wdrożenie oceny wydolności krążenia i pilny transport na SOR. Czerwone flagi: letarg lub splątanie, brak łez i bezmocz u dziecka, hipotonia, marmurkowatość skóry, oddech Kussmaula.",
+      "zrmPitfalls": [
+        "U osób starszych skóra na grzbiecie dłoni i przedramionach naturalnie traci elastynę — badanie na dłoni seniora daje masowe wyniki fałszywie dodatnie; zawsze badaj okolicę mostka lub podobojczykową.",
+        "U dzieci z nadwagą lub w hipernatremii skóra może zachowywać pozornie dobry turgor mimo groźnego odwodnienia.",
+        "W ostrym krwotoku urazowym turgor skóry bywa początkowo prawidłowy mimo głębokiego wstrząsu."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-pls-epals",
+          "title": "PLS / EPALS — Zaawansowane zabiegi resuscytacyjne u dzieci"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-nawrot-wlosniczkowy",
+          "name": "Nawrót włośniczkowy (CRT)"
+        },
+        {
+          "symptomId": "sym-marmurkowatosc",
+          "name": "Marmurkowatość skóry (objaw hipoperfuzji obwodowej)"
+        }
+      ]
+    },
+    {
+      "id": "sym-marmurkowatosc",
+      "name": "Marmurkowatość skóry (objaw hipoperfuzji obwodowej)",
+      "shortHint": "Plamiste, siateczkowate zasinienie skóry nad kolanami w ciężkim wstrząsie.",
+      "aliases": [
+        "mottling",
+        "hipoperfuzja",
+        "wstrząs septyczny",
+        "wstrząs kardiogenny",
+        "kolana"
+      ],
+      "category": "stany-nagle",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Nierównomierne, siateczkowate, plamisto-sine zabarwienie skóry (tzw. mottling), pojawiające się najwcześniej w okolicy kolan i szerzące na uda oraz tułów. Wynika z ciężkiego zaburzenia mikrokrążenia i skurczu naczyń skóry.",
+      "techniqueSteps": [
+        "Odsłoń kończyny dolne (zwłaszcza okolicę rzepek i ud) w ramach pełnej oceny C/E w schemacie ABCDE.",
+        "Oceń rozległość marmurkowatości (czy ogranicza się do samej rzepki, obejmuje kolana, czy sięga już pachwin i tułowia).",
+        "Sprawdź jednocześnie temperaturę skóry, centralny i obwodowy nawrót włośniczkowy (CRT), ciśnienie tętnicze, tętno, częstość oddechów oraz świadomość.",
+        "Po ocenie natychmiast okryj pacjenta, aby zapobiec dalszej utracie ciepła (ochrona przed hipotermią)."
+      ],
+      "doNotExamine": [
+        "Nie utrzymuj pacjenta odsłoniętego na zimnie — krótka inspekcja i natychmiastowe okrycie kocem termicznym.",
+        "Nie lekceważ marmurkowatości tylko dlatego, że ciśnienie na mankiecie jest jeszcze graniczne."
+      ],
+      "positiveMeaning": "Marmurkowatość skóry u dorosłego w stanie nagłym jest silnym, niekorzystnym prognostycznie objawem ciężkiej hipoperfuzji tkankowej i niewydolności mikrokrążenia — najczęściej we wstrząsie septycznym, wstrząsie kardiogennym, masywnej zatorowości płucnej, wstrząsie krwotocznym lub rozległym niedokrwieniu jelit. Im większy zasięg plam (powyżej kolan na uda i brzuch), tym wyższe ryzyko zgonu. W ZRM jest to natychmiastowy sygnał do pełnego monitorowania, tlenoterapii, zabezpieczenia dostępu naczyniowego, ochrony termicznej i pilnego transportu na SOR z prenotyfikacją.",
+      "zrmPitfalls": [
+        "Marmurkowatość potrafi wyprzedzić głęboki spadek ciśnienia skurczowego — „jeszcze przyzwoite” ciśnienie przy marmurkowych kolanach to nie stabilny pacjent, tylko skompensowany wstrząs.",
+        "U małych niemowląt łagodna, przejściowa marmurkowatość (cutis marmorata) może pojawić się z samego wychłodzenia po rozebraniu — zawsze sprawdź temperaturę, CRT, aktywność i oddech dziecka.",
+        "U osób z ciemniejszą karnacją marmurkowatość jest trudniejsza do zauważenia — polegaj wtedy mocniej na temperaturze kończyn, CRT i ocenie świadomości."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        },
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-nawrot-wlosniczkowy",
+          "name": "Nawrót włośniczkowy (CRT)"
+        },
+        {
+          "symptomId": "sym-sinica",
+          "name": "Sinica centralna i obwodowa"
+        },
+        {
+          "symptomId": "sym-triada-smierci",
+          "name": "Triada śmierci w urazach"
+        }
+      ]
+    },
+    {
+      "id": "sym-sinica",
+      "name": "Sinica centralna i obwodowa",
+      "shortHint": "Sine zabarwienie śluzówek języka (centralna) lub palców (obwodowa).",
+      "aliases": [
+        "sinica",
+        "hipoksemia",
+        "hipoksja",
+        "sine usta",
+        "SpO2",
+        "methemoglobinemia"
+      ],
+      "category": "stany-nagle",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Niebieskawe zabarwienie skóry i błon śluzowych wywołane zwiększonym stężeniem odtlenowanej hemoglobiny we krwi włośniczkowej. Rozróżnia się sinicę centralną (ciepły język, błona śluzowa jamy ustnej, wargi) oraz obwodową (chłodne palce, płatki uszu, czubek nosa przy różowym języku).",
+      "techniqueSteps": [
+        "Oceń zabarwienie błony śluzowej jamy ustnej i spodniej powierzchni języka w dobrym świetle (różnicowanie sinicy centralnej i obwodowej).",
+        "Porównaj kolor i ucieplenie palców rąk, stóp oraz płatków uszu.",
+        "Natychmiast zmierz saturację SpO2 pulsoksymetrem, oceń drożność dróg oddechowych, częstość i wysiłek oddechowy oraz osłuchaj płuca.",
+        "Wdróż celowaną tlenoterapię (z uwzględnieniem ryzyka hiperkapnii u pacjentów z POChP) i oceń reakcję na podaż tlenu."
+      ],
+      "doNotExamine": [
+        "Brak przeciwwskazań do oceny wzrokowej; nie zwlekaj z udrożnieniem dróg oddechowych i podaniem tlenu, jeśli sinicy centralnej towarzyszy duszność lub zaburzenia świadomości."
+      ],
+      "positiveMeaning": "Sinica centralna (siny język i błony śluzowe) jest późnym, alarmowym objawem ciężkiej hipoksemii (niewydolność oddechowa, niedrożność dróg oddechowych, obrzęk płuc, masywna zatorowość płucna, ciężkie zaostrzenie POChP/astmy, odma prężna, zatrucie opioidami lub sinicza wada serca). Sinica obwodowa (zimne, sine palce przy różowym języku) wskazuje na zwolniony przepływ i skurcz naczyń w chłodzie, wstrząsie lub niewydolności krążenia. Czerwone flagi: sinica centralna nieustępująca mimo tlenoterapii (podejrzenie przecieku lub methemoglobinemii!), narastająca senność, bradykardia, wyczerpanie oddechowe.",
+      "zrmPitfalls": [
+        "W ciężkiej niedokrwistości (niskie stężenie hemoglobiny) sinica może NIE pojawić się wcale mimo śmiertelnie groźnej hipoksji!",
+        "Zatrucie tlenkiem węgla (CO) daje fałszywie wysokie SpO2 na standardowym pulsoksymetrze i brak sinicy mimo ciężkiego niedotlenienia tkanek.",
+        "Sztuczne, żółte światło w mieszkaniu lub ciemna karnacja utrudniają ocenę sinicy na skórze — zawsze zaglądaj do jamy ustnej (język i śluzówki) oraz monitoruj SpO2."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "09-zaostrzenie-pochp",
+          "title": "Ćwicz w scenariuszu: Zaostrzenie POChP"
+        },
+        {
+          "scenarioId": "02-anafilaksja",
+          "title": "Ćwicz w scenariuszu: Anafilaksja"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-marmurkowatosc",
+          "name": "Marmurkowatość skóry (objaw hipoperfuzji obwodowej)"
+        },
+        {
+          "symptomId": "sym-triada-opioidowa",
+          "name": "Triada zatrucia opioidami"
+        }
+      ]
+    },
+    {
+      "id": "sym-triada-smierci",
+      "name": "Triada śmierci w urazach",
+      "shortHint": "Błędne koło hipotermii, kwasicy metabolicznej i koagulopatii w urazie.",
+      "aliases": [
+        "triada śmierci",
+        "hipotermia",
+        "kwasica",
+        "koagulopatia",
+        "uraz wielonarządowy",
+        "wstrząs krwotoczny"
+      ],
+      "category": "triady-zespoly",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Samonapędzające się błędne koło trzech zaburzeń w ciężkim urazie z masywnym krwotokiem: hipotermii, kwasicy metabolicznej i koagulopatii. Każda ze składowych nasila dwie pozostałe, gwałtownie zwiększając śmiertelność pacjenta urazowego.",
+      "triadComponents": [
+        {
+          "title": "Hipotermia (temperatura głęboka < 35°C)",
+          "detail": "Utrata ciepła na miejscu zdarzenia, mokra odzież i przetaczanie chłodnych płynów upośledzają enzymy krzepnięcia oraz funkcję płytek krwi."
+        },
+        {
+          "title": "Kwasica metaboliczna",
+          "detail": "Hipoperfuzja i niedotlenienie tkanek we wstrząsie krwotocznym prowadzą do metabolizmu beztlenowego, narastania mleczanów i spadku pH, co hamuje krzepnięcie i osłabia kurczliwość serca."
+        },
+        {
+          "title": "Koagulopatia pourazowa",
+          "detail": "Zużycie czynników krzepnięcia, rozcieńczenie krwi nadmiarem krystaloidów oraz wpływ wychłodzenia i kwasicy powodują niekontrolowane krwawienie ze wszystkich ran."
+        }
+      ],
+      "techniqueSteps": [
+        "Natychmiast zatamuj masywne krwotoki zewnętrzne (<C>: ucisk bezpośredni, opaska uciskowa, opatrunek hemostatyczny, pas miedniczy) — to główna przyczyna całego błędnego koła.",
+        "Oceń temperaturę ciała i aktywnie chroń pacjenta przed wychłodzeniem już na miejscu zdarzenia: zdejmij mokrą odzież, odizoluj od zimnego podłoża, okryj kocem termicznym i nagrzej przedział medyczny ambulansu.",
+        "Monitoruj objawy hipoperfuzji (tachykardia, hipotonia, wydłużony CRT, marmurkowatość, zaburzenia świadomości) i unikaj nadmiernej podaży chłodnych płynów dożylnych (zasada hipotensji permisywnej w odpowiednich wskazaniach).",
+        "Rozważ wczesne zastosowanie leku przeciwfibrynolitycznego (kwas traneksamowy, zgodnie z uprawnieniami i wskazaniami) oraz pilny transport do Centrum Urazowego."
+      ],
+      "doNotExamine": [
+        "Nie przedłużaj ekspozycji całego ciała (E w ABCDE) na mrozie lub wietrze — badaj odcinkowo i natychmiast przykrywaj ocenione partie ciała.",
+        "Nie czekaj w ZRM na wyniki laboratoryjne pH czy parametrów krzepnięcia — triadzie śmierci zapobiega się wyprzedzająco od pierwszej minuty u każdego pacjenta z ciężkim krwotokiem."
+      ],
+      "positiveMeaning": "Rozpoznanie ryzyka lub wczesnych cech triady śmierci u pacjenta po ciężkim urazie oznacza stan najwyższego zagrożenia życia wymagający strategii „damage control” w ZRM: bezwzględnego tamowania krwotoków, agresywnej ochrony przed hipotermią, ostrożnej płynoterapii (z ogrzanymi płynami, bez bezrefleksyjnego „zalewania” krystaloidami) oraz minimalizacji czasu na miejscu zdarzenia i pilnego transportu do Centrum Urazowego z powiadomieniem zespołu urazowego. Czerwone flagi: widoczne sączenie krwi z miejsc wkłuć, temperatura poniżej 35°C, postępujący wstrząs mimo wstępnych działań.",
+      "zrmPitfalls": [
+        "UWAGA: Brak pełnej triady (obecność tylko 1–2 elementów, np. samej hipotermii lub samego wstrząsu bez widocznej koagulopatii) NIE wyklucza stanu zagrożenia życia — w ZRM nie zmierzysz laboratoryjnie kwasicy ani krzepnięcia, więc działaj wyprzedzająco!",
+        "Hipotermia rozwija się nawet w ciepłe letnie dni u pacjenta we wstrząsie krwotocznym leżącego na asfalcie — ochrona termiczna jest obowiązkowa przez cały rok.",
+        "Przetaczanie dużych objętości zimnych krystaloidów jednocześnie pogłębia hipotermię i wywołuje koagulopatię z rozcieńczenia."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        },
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-stabilnosc-miednicy",
+          "name": "Ocena stabilności miednicy"
+        },
+        {
+          "symptomId": "sym-marmurkowatosc",
+          "name": "Marmurkowatość skóry (objaw hipoperfuzji obwodowej)"
+        }
+      ]
+    },
+    {
+      "id": "sym-triada-becka",
+      "name": "Triada Becka",
+      "shortHint": "Hipotonia, poszerzenie żył szyjnych i ciche tony serca w tamponadzie.",
+      "aliases": [
+        "Beck",
+        "tamponada serca",
+        "wstrząs obturacyjny",
+        "osierdzie",
+        "uraz klatki piersiowej"
+      ],
+      "category": "triady-zespoly",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Klasyczny zespół trzech objawów klinicznych wskazujących na ostrą tamponadę serca — stan wstrząsu obturacyjnego, w którym płyn lub krew w worku osierdziowym uciska jamy serca i uniemożliwia ich napełnianie.",
+      "triadComponents": [
+        {
+          "title": "Hipotonia tętnicza (i wąskie ciśnienie tętna)",
+          "detail": "Ucisk na jamy serca gwałtownie zmniejsza objętość wyrzutową i rzut serca, prowadząc do spadku ciśnienia skurczowego i wstrząsu."
+        },
+        {
+          "title": "Poszerzenie żył szyjnych (JVD)",
+          "detail": "Wzrost ciśnienia w worku osierdziowym blokuje powrót żylny do prawego przedsionka, powodując zastój w żyłach szyjnych."
+        },
+        {
+          "title": "Stłumione (ciche) tony serca",
+          "detail": "Warstwa płynu lub krwi w worku osierdziowym osłabia przewodzenie dźwięków pracy serca podczas osłuchiwania stetoskopem."
+        }
+      ],
+      "techniqueSteps": [
+        "Oceń mechanizm i wywiad: rana kłuta lub tępy uraz przedniej ściany klatki piersiowej, rozwarstwienie aorty, niedawny zabieg kardiologiczny, choroba nowotworowa lub zapalenie osierdzia.",
+        "Zmierz ciśnienie tętnicze i tętno (zwróć uwagę na hipotonię, tachykardię, zwężenie ciśnienia tętna i ewentualne tętno paradoksalne).",
+        "Obejrzyj żyły szyjne (poszerzenie) i osłuchaj płuca (symetryczny szmer pęcherzykowy pomaga odróżnić tamponadę od odmy opłucnowej prężnej).",
+        "Osłuchaj tony serca (ciche, odległe), wykonaj 12-odprowadzeniowe EKG (możliwy niski woltaż zespołów QRS lub alternans elektryczny) i przygotuj pilny transport."
+      ],
+      "doNotExamine": [
+        "Nie trać cennych minut w głośnej karetce na wielokrotne osłuchiwanie cichych tonów serca, jeśli pacjent z raną klatki piersiowej jest we wstrząsie — liczy się natychmiastowy transport na SOR / salę operacyjną.",
+        "Nie wyjmuj ciała obcego tkwiącego w klatce piersiowej — ustabilizuj je opatrunkiem."
+      ],
+      "positiveMeaning": "Obecność składowych triady Becka oznacza bezpośrednie zagrożenie zatrzymaniem krążenia (często w mechanizmie PEA — aktywności elektrycznej bez tętna) z powodu ostrej tamponady serca. W ZRM wymaga natychmiastowego różnicowania z odmą opłucnową prężną (w tamponadzie szmer oddechowy nad oboma płucami jest zwykle zachowany i symetryczny), zabezpieczenia ABCDE, ostrożnego wsparcia krążenia oraz bezwzględnie pilnego transportu z prenotyfikacją do Centrum Urazowego lub szpitala z możliwością natychmiastowego odbarczenia osierdzia (perikardiocentezy / torakotomii). Czerwone flagi: szybko spadające ciśnienie, narastająca tachykardia, niepokój lub utrata przytomności.",
+      "zrmPitfalls": [
+        "UWAGA: Brak pełnej triady Becka (obecność tylko 1–2 elementów) NIE wyklucza stanu zagrożenia życia — pełna triada występuje w mniejszości przypadków ostrej tamponady serca!",
+        "W hałasie miejsca zdarzenia lub jadącego ambulansu stłumienie tonów serca jest skrajnie trudne do wiarygodnego wychwycenia.",
+        "U pacjenta po urazie ze współistniejącym masywnym krwotokiem (hipowolemią) żyły szyjne mogą być zapadnięte mimo obecności tamponady serca."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        },
+        {
+          "algorithmId": "alg-als-nzk",
+          "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        },
+        {
+          "scenarioId": "01-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK dorosłych (VF)"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-poszerzenie-zyl-szyjnych",
+          "name": "Poszerzenie żył szyjnych (JVD)"
+        },
+        {
+          "symptomId": "sym-tetno-paradoksalne",
+          "name": "Tętno paradoksalne"
+        },
+        {
+          "symptomId": "sym-przesuniecie-tchawicy",
+          "name": "Przesunięcie tchawicy"
+        }
+      ]
+    },
+    {
+      "id": "sym-triada-virchowa",
+      "name": "Triada Virchowa",
+      "shortHint": "Trzy główne czynniki powstawania zakrzepicy żylnej i zatorowości płucnej.",
+      "aliases": [
+        "Virchow",
+        "zakrzepica",
+        "ZŻG",
+        "zatorowość płucna",
+        "ZP",
+        "czynniki ryzyka zakrzepicy"
+      ],
+      "category": "triady-zespoly",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Klasyczny model patofizjologiczny opisujący trzy główne mechanizmy prowadzące do zakrzepicy żył głębokich (ZŻG) i w konsekwencji do zagrażającej życiu zatorowości płucnej (ZP): zastój krwi, uszkodzenie śródbłonka naczyniowego oraz stan nadkrzepliwości.",
+      "triadComponents": [
+        {
+          "title": "Zastój (zwolnienie przepływu) krwi żylnej",
+          "detail": "Długotrwałe unieruchomienie, gips na kończynie, leżenie po operacji, wielogodzinna podróż, otyłość, niewydolność serca lub żylaki."
+        },
+        {
+          "title": "Uszkodzenie śródbłonka naczyniowego",
+          "detail": "Urazy kończyn i miednicy, niedawne zabiegi chirurgiczne, cewniki centralne, stany zapalne naczyń lub przebyta wcześniej zakrzepica."
+        },
+        {
+          "title": "Nadkrzepliwość krwi (trombofilia)",
+          "detail": "Choroba nowotworowa, ciąża i połóg, antykoncepcja hormonalna z estrogenami, wrodzone trombofilie, ciężkie zakażenia i odwodnienie."
+        }
+      ],
+      "techniqueSteps": [
+        "U każdego pacjenta z nagłą dusznością, bólem opłucnowym, krwiopluciem, tachykardią lub omdleniem aktywnie zapytaj w wywiadzie SAMPLE o elementy triady Virchowa (operacja w ostatnich tygodniach, gips, długa podróż, nowotwór, ciąża/połóg, hormony).",
+        "Obejrzyj obie kończyny dolne pod kątem jednostronnego obrzęku, ocieplenia, zaczerwienienia i bolesności łydki lub uda.",
+        "Oceń parametry układu oddechowego i krążenia (SpO2, częstość oddechów, tętno, ciśnienie, JVD) oraz wykonaj 12-odprowadzeniowe EKG (najczęściej tachykardia zatokowa; czasem cechy przeciążenia prawej komory).",
+        "Wdróż tlenoterapię przy hipoksemii, monitoruj stabilność hemodynamiczną i przekaż zebrane czynniki ryzyka na SOR."
+      ],
+      "doNotExamine": [
+        "Nie masuj ani nie ugniataj mocno obrzękniętej kończyny podejrzanej o zakrzepicę żył głębokich.",
+        "Nie stawiaj pacjenta z podejrzeniem zatorowości płucnej i tachykardią/hipotonią (ryzyko nagłego omdlenia i zatrzymania krążenia podczas wysiłku!)."
+      ],
+      "positiveMeaning": "Stwierdzenie czynników z triady Virchowa u pacjenta z nagłą dusznością, bólem w klatce piersiowej, niewyjaśnioną tachykardią lub omdleniem silnie podnosi prawdopodobieństwo zatorowości płucnej (ZP) — jednej z najczęstszych odwracalnych przyczyn nagłego zatrzymania krążenia. W ZRM wymaga potraktowania pacjenta jako wysokiego ryzyka, unikania wysiłku (transport wyłącznie na noszach), tlenoterapii przy spadku SpO2, stałego monitorowania EKG i pilnego transportu na SOR z diagnostyką angio-TK. Czerwone flagi: hipotonia (zatorowość wysokiego ryzyka), sinica, omdlenie, znaczny spadek SpO2 lub poszerzenie żył szyjnych.",
+      "zrmPitfalls": [
+        "UWAGA: Brak pełnej triady (obecność tylko 1–2 elementów, a nawet brak uchwytnych czynników w szybkim wywiadzie) NIE wyklucza stanu zagrożenia życia — już jeden silny czynnik (np. gips lub nowotwór) wystarczy do rozwoju masywnej zatorowości płucnej!",
+        "Prawidłowy wygląd obu łydek nie wyklucza zatorowości płucnej — skrzeplina może pochodzić z żył miednicy lub nie dawać jawnego obrzęku.",
+        "Prawidłowe EKG i przejściowo dobra saturacja SpO2 nie wykluczają zatorowości płucnej; zwróć szczególną uwagę na niewyjaśnioną tachykardię zatokową i przyspieszony oddech."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        },
+        {
+          "algorithmId": "alg-als-nzk",
+          "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "09-zaostrzenie-pochp",
+          "title": "Ćwicz w scenariuszu: Zaostrzenie POChP"
+        },
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-homans",
+          "name": "Objaw Homansa"
+        },
+        {
+          "symptomId": "sym-poszerzenie-zyl-szyjnych",
+          "name": "Poszerzenie żył szyjnych (JVD)"
+        }
+      ]
+    },
+    {
+      "id": "sym-triada-cushinga",
+      "name": "Triada Cushinga",
+      "shortHint": "Nadciśnienie, bradykardia i zaburzenia oddechu we wzroście ICP.",
+      "aliases": [
+        "Cushing",
+        "ciśnienie śródczaszkowe",
+        "ICP",
+        "wgłobienie",
+        "uraz głowy",
+        "krwiak śródczaszkowy"
+      ],
+      "category": "triady-zespoly",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Późny, wysoce alarmowy zespół objawów fizjologicznej odpowiedzi pnia mózgu na krytycznie wysokie ciśnienie śródczaszkowe (ICP) i zagrażające wgłobienie mózgu: wzrost ciśnienia skurczowego (z poszerzeniem ciśnienia tętna), bradykardia oraz nieregularny tor oddechowy.",
+      "triadComponents": [
+        {
+          "title": "Nadciśnienie tętnicze z poszerzeniem ciśnienia tętna",
+          "detail": "Organizm gwałtownie podnosi ciśnienie skurczowe, aby utrzymać przepływ krwi przez mózg mimo wysokiego ciśnienia wewnątrz czaszki."
+        },
+        {
+          "title": "Bradykardia",
+          "detail": "Odruchowe zwolnienie czynności serca przez baroreceptory i podrażnienie nerwu błędnego w odpowiedzi na wysokie ciśnienie i ucisk pnia mózgu."
+        },
+        {
+          "title": "Zaburzenia toru oddechowego",
+          "detail": "Nieregularne, zwolnione lub periodyczne oddychanie (np. Cheyne’a-Stokesa, oddech ataktyczny) aż do bezdechu wskutek ucisku ośrodka oddechowego."
+        }
+      ],
+      "techniqueSteps": [
+        "U pacjenta po urazie głowy, z udarem krwotocznym lub nagłym pogorszeniem świadomości monitoruj w sposób ciągły EKG (tętno), ciśnienie tętnicze (co 3–5 minut), częstość i rytm oddechów oraz SpO2.",
+        "Oceń stan neurologiczny w skali GCS oraz zbadaj wielkość i reakcję źrenic na światło (poszukuj anizokorii!).",
+        "Zabezpiecz drożność dróg oddechowych, zapobiegaj hipoksji i hipotonii (najgroźniejsze czynniki wtórnego uszkodzenia mózgu), utrzymaj głowę w osi neutralnej z uniesieniem wezgłowia o 30° (jeśli brak przeciwwskazań krążeniowych).",
+        "Natychmiast powiadom dyspozytora / SOR z oddziałem neurochirurgii lub Centrum Urazowe i prowadź pilny transport."
+      ],
+      "doNotExamine": [
+        "Nie wykonuj rutynowej, agresywnej hiperwentylacji profilaktycznej — krótkotrwała kontrolowana hiperwentylacja bywa wyłącznie doraźnym pomostem przy ewidentnych objawach wgłobienia zgodnie z lokalnymi procedurami i kapnografią.",
+        "Nie obniżaj gwałtownie ciśnienia tętniczego — wysokie ciśnienie w triadzie Cushinga jest ostatnim mechanizmem utrzymującym perfuzję mózgu!",
+        "Nie badaj objawów oponowych przy podejrzeniu urazu głowy i odcinka szyjnego."
+      ],
+      "positiveMeaning": "Pojawienie się triady Cushinga świadczy o krytycznym wzroście ciśnienia śródczaszkowego i bezpośrednio zagrażającym lub już dokonującym się wgłobieniu pnia mózgu (krwiak nad- lub podtwardówkowy, masywny udar krwotoczny, obrzęk mózgu, guz z krwawieniem). Jest to stan ekstremalnego zagrożenia życia grożący w każdej chwili bezdechem i zatrzymaniem krążenia. Wymaga natychmiastowej ochrony dróg oddechowych i natlenowania, utrzymania prawidłowej perfuzji bez hipotonii oraz natychmiastowego transportu do ośrodka z neurochirurgią / Centrum Urazowego. Czerwone flagi: szybko spadające GCS, anizokoria, prężenia odmóżdżeniowe lub odkorowaniowe.",
+      "zrmPitfalls": [
+        "UWAGA: Brak pełnej triady Cushinga (obecność tylko 1–2 elementów) NIE wyklucza stanu zagrożenia życia — triada jest objawem BARDZO PÓŹNYM, a ciężki wzrost ciśnienia śródczaszkowego rozwija się znacznie wcześniej!",
+        "W urazach wielonarządowych ze współistniejącym krwotokiem hipotonia może maskować składową nadciśnieniową triady.",
+        "Najczulszym wczesnym objawem narastającego ciśnienia śródczaszkowego w ZRM jest pogarszanie się stanu świadomości (spadek GCS o 2 punkty lub więcej) — oceniaj GCS regularnie."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-anizokoria",
+          "name": "Anizokoria (nierówność źrenic)"
+        },
+        {
+          "symptomId": "sym-cheyne-stokes",
+          "name": "Oddech Cheyne’a-Stokesa"
+        },
+        {
+          "symptomId": "sym-babinski",
+          "name": "Objaw Babińskiego"
+        }
+      ]
+    },
+    {
+      "id": "sym-triada-charcota",
+      "name": "Triada Charcota",
+      "shortHint": "Gorączka z dreszczami, ból w prawym podżebrzu i żółtaczka.",
+      "aliases": [
+        "Charcot",
+        "pentada Reynoldsa",
+        "zapalenie dróg żółciowych",
+        "żółtaczka",
+        "sepsa żółciowa"
+      ],
+      "category": "triady-zespoly",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Klasyczny zespół trzech objawów ostrego zapalenia dróg żółciowych (najczęściej wtórnego do zablokowania przewodu żółciowego wspólnego przez kamień): gorączki z dreszczami, bólu w prawym podżebrzu oraz żółtaczki.",
+      "triadComponents": [
+        {
+          "title": "Gorączka z dreszczami",
+          "detail": "Często wysoka, napadowa gorączka świadcząca o zakażeniu bakteryjnym w zastoinowych drogach żółciowych i ryzyku bakteriemii."
+        },
+        {
+          "title": "Ból w prawym podżebrzu",
+          "detail": "Ból kolkowy lub stały w prawym górnym kwadrancie brzucha (często z dodatnim objawem Chełmońskiego lub Murphy’ego)."
+        },
+        {
+          "title": "Żółtaczka",
+          "detail": "Zażółcenie twardówek oczu i skóry (często z ciemnym moczem i odbarwionym stolcem) spowodowane utrudnionym odpływem żółci."
+        }
+      ],
+      "techniqueSteps": [
+        "Obejrzyj twardówki oczu pacjenta w dobrym świetle (najwcześniejsze miejsce pojawienia się żółtaczki) oraz zabarwienie skóry.",
+        "Zmierz temperaturę ciała i zapytaj o dreszcze, ciemny mocz, jasny stolec oraz historię kamicy żółciowej.",
+        "Zbadaj delikatnie prawy górny kwadrant brzucha (tkliwość, objaw Chełmońskiego/Murphy’ego, obecność objawów otrzewnowych).",
+        "Obowiązkowo sprawdź ciśnienie tętnicze, tętno, częstość oddechów i stan świadomości (AVPU/GCS), aby wychwycić przejście w pentadę Reynoldsa (wstrząs septyczny!)."
+      ],
+      "doNotExamine": [
+        "Nie wykonuj bolesnych, forsownych prób wstrząsowych brzucha, jeśli pacjent ma już silną obronę mięśniową lub wstrząs.",
+        "Nie bagatelizuj stanu pacjenta i nie zostawiaj go w domu do „wizyty w POZ” przy podejrzeniu zapalenia dróg żółciowych."
+      ],
+      "positiveMeaning": "Obecność triady Charcota wskazuje z wysoką swoistością na ostre zapalenie dróg żółciowych — pilny stan zagrożenia życia obarczony bardzo wysokim ryzykiem szybkiego rozwoju sepsy i wstrząsu septycznego. Wymaga pilnego transportu na SOR chirurgiczno-gastroenterologiczny (do dożylnej antybiotykoterapii i pilnego odbarczenia dróg żółciowych metodą ERCP). Czerwone flagi (pentada Reynoldsa): dołączenie hipotonii (wstrząsu) oraz zaburzeń świadomości (splątania, senności) oznacza krytyczny wstrząs septyczny wymagający natychmiastowej resuscytacji płynowej i prenotyfikacji SOR.",
+      "zrmPitfalls": [
+        "UWAGA: Brak pełnej triady Charcota (obecność tylko 1–2 elementów, np. samej gorączki i bólu brzucha bez widocznej żółtaczki) NIE wyklucza stanu zagrożenia życia — pełna triada występuje tylko u części chorych z ostrym zapaleniem dróg żółciowych!",
+        "Zawsze szukaj dwóch dodatkowych objawów pentady Reynoldsa (hipotonia + splątanie/senność) — u osób starszych splątanie i gorączka potrafią dominować nad bólem brzucha.",
+        "W słabym, sztucznym świetle mieszkania łatwo przeoczyć lekkie zażółcenie twardówek — użyj białego światła latarki."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "10-kolka-nerkowa",
+          "title": "Ćwicz w scenariuszu: Kolka nerkowa"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-chelmonski",
+          "name": "Objaw Chełmońskiego"
+        },
+        {
+          "symptomId": "sym-murphy",
+          "name": "Objaw Murphy’ego"
+        },
+        {
+          "symptomId": "sym-marmurkowatosc",
+          "name": "Marmurkowatość skóry (objaw hipoperfuzji obwodowej)"
+        }
+      ]
+    },
+    {
+      "id": "sym-triada-opioidowa",
+      "name": "Triada zatrucia opioidami",
+      "shortHint": "Szpilkowate źrenice, depresja oddechowa i zaburzenia świadomości.",
+      "aliases": [
+        "opioidy",
+        "przedawkowanie",
+        "nalokson",
+        "szpilkowate źrenice",
+        "mioza",
+        "depresja oddechowa"
+      ],
+      "category": "triady-zespoly",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Klasyczny zespół objawów toksydromu opioidowego po przedawkowaniu opioidów (leki przeciwbólowe, substancje psychoaktywne): zwężenie źrenic (mioza), depresja oddechowa oraz zaburzenia świadomości aż do śpiączki.",
+      "triadComponents": [
+        {
+          "title": "Zwężenie źrenic (mioza, „źrenice szpilkowate”)",
+          "detail": "Obustronnie bardzo wąskie, punktowe źrenice słabo reagujące na światło (wynik pobudzenia receptorów opioidowych w OUN)."
+        },
+        {
+          "title": "Depresja oddechowa",
+          "detail": "Wyraźne zwolnienie (bradypnoe) i spłycenie oddechu aż do bezdechu, ze spadkiem SpO2 i narastającą hiperkapnią (najważniejsza przyczyna zgonu!)."
+        },
+        {
+          "title": "Zaburzenia świadomości",
+          "detail": "Od głębokiej senności i spowolnienia po brak reakcji na bodźce (śpiączka w skali AVPU/GCS)."
+        }
+      ],
+      "techniqueSteps": [
+        "Zadbaj najpierw o bezpieczeństwo zespołu (zwróć uwagę na ewentualne igły, strzykawki, plastry transdermalne lub podejrzane proszki na miejscu).",
+        "Oceń reakcję pacjenta (AVPU/GCS), drożność dróg oddechowych, częstość i głębokość oddechu oraz SpO2 — przy niewydolnym oddechu lub bezdechu natychmiast rozpocznij wspomaganie wentylacji workiem samorozprężalnym z tlenem.",
+        "Zbadaj obie źrenice (obustronna mioza), zmierz glikemię (wykluczenie hipoglikemii!) i obejrzyj skórę pacjenta (miejsca wkłuć, ewentualne plastry z opioidem, np. fentanylem — jeśli są, usuń je w rękawiczkach).",
+        "Po zabezpieczeniu wentylacji rozważ podanie swoistego antagonisty receptorów opioidowych (nalokson, zgodnie z wytycznymi i uprawnieniami — dawkowanie ćwiczymy wyłącznie w scenariuszach), pamiętając, że priorytetem ratującym życie jest natlenowanie i wentylacja."
+      ],
+      "doNotExamine": [
+        "Nie opóźniaj udrożnienia dróg oddechowych i wentylacji z tlenem na rzecz szukania opakowań po lekach lub sprawdzania źrenic.",
+        "Nie dotykaj gołymi dłońmi plastrów transdermalnych ani nieznanych substancji na miejscu zdarzenia — zawsze pracuj w rękawiczkach."
+      ],
+      "positiveMeaning": "Rozpoznanie triady zatrucia opioidami oznacza bezpośrednie zagrożenie zatrzymaniem oddechu i wtórnym zatrzymaniem krążenia z hipoksji. Kluczową interwencją ratującą życie w ZRM jest natychmiastowe udrożnienie dróg oddechowych, wentylacja wspomagana z tlenem oraz podanie antagonisty opioidowego (nalokson). Wymaga różnicowania z krwotokiem do mostu (również szpilkowate źrenice i śpiączka!), zatruciem związkami fosforoorganicznymi (toksydrom cholinergiczny), ciężką hipoglikemią oraz zatruciami mieszanymi (np. z benzodiazepinami lub alkoholem). Czerwone flagi: bezdech, sinica centralna, bradykardia, brak pełnego powrotu oddechu po interwencji lub nawrót sedacji po ustąpieniu działania antagonisty.",
+      "zrmPitfalls": [
+        "UWAGA: Brak pełnej triady (obecność tylko 1–2 elementów, np. samej depresji oddechowej bez szpilkowatych źrenic) NIE wyklucza stanu zagrożenia życia — w ciężkiej hipoksji, zatruciach mieszanych (np. ze stymulantami) lub po niektórych opioidach źrenice mogą być prawidłowe, a nawet rozszerzone!",
+        "Działanie naloksonu jest często krótsze niż działanie długo działających opioidów (np. metadonu, plastrów z fentanylem) — pacjent po wybudzeniu może ponownie zapaść w depresję oddechową, dlatego wymaga ścisłej obserwacji i transportu do szpitala.",
+        "Zbyt gwałtowne wybudzenie pacjenta uzależnionego grozi ostrym zespołem abstynencyjnym, pobudzeniem, wymiotami i agresją — zawsze dbaj o drożność dróg oddechowych i bezpieczeństwo zespołu."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-bls-aed",
+          "title": "BLS — Podstawowe zabiegi resuscytacyjne dorosłych z AED"
+        },
+        {
+          "algorithmId": "alg-als-nzk",
+          "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "01-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK dorosłych (VF)"
+        },
+        {
+          "scenarioId": "11-pacjent-psychiatryczny-przymus",
+          "title": "Ćwicz w scenariuszu: Pacjent w kryzysie psychicznym"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-anizokoria",
+          "name": "Anizokoria (nierówność źrenic)"
+        },
+        {
+          "symptomId": "sym-sinica",
+          "name": "Sinica centralna i obwodowa"
+        },
+        {
+          "symptomId": "sym-cheyne-stokes",
+          "name": "Oddech Cheyne’a-Stokesa"
+        }
+      ]
+    }
+  ]
+}

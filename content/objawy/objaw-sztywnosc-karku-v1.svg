@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Sztywność karku — schemat badania">
+  <style>
+    text { font-family: Atkinson Hyperlegible, system-ui, -apple-system, sans-serif; }
+    [data-step] { transition: opacity 260ms ease; }
+  </style>
+  <rect width="360" height="220" rx="14" fill="var(--zrm-svg-bg, #f8fafc)" />
+  
+  
+  <rect x="10" y="10" width="160.6" height="21" rx="10.5" fill="var(--zrm-svg-highlight, #facc15)" />
+  <text x="90.3" y="23.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1b1b1f" letter-spacing="0.25">KROK 1 → 2 · OPÓR KARKU</text>
+  <text x="348" y="23.5" text-anchor="end" font-size="9.6" font-weight="700" fill="var(--zrm-svg-muted, #64748b)">Zbliżenie · na wznak</text>
+  <!-- Couch -->
+  <rect x="20" y="178" width="320" height="10" rx="5" fill="var(--zrm-svg-muted, #64748b)" fill-opacity="0.22" />
+  <!-- Upper torso & chest close-up -->
+  <path d="M138 148 C166 130 226 128 296 144 L296 177 L134 177 Z" fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.10" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2.1" stroke-linejoin="round" />
+  <!-- Sternum landmark -->
+  <line x1="176" y1="136" x2="196" y2="134" stroke="var(--zrm-svg-muted, #64748b)" stroke-width="2.4" stroke-linecap="round" />
+  <text x="190" y="124" text-anchor="middle" font-size="9" font-weight="700" fill="var(--zrm-svg-muted, #64748b)">Mostek</text>
+
+  <g data-step="1">
+    <!-- Neutral supine head -->
+    <circle cx="96" cy="148" r="24" fill="var(--zrm-svg-accent, #1d4ed8)" fill-opacity="0.09" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="1.7" stroke-dasharray="4 3" />
+    <!-- Examiner hand under occiput -->
+    <path d="M62 162 C72 174 96 176 112 169" fill="none" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="6" stroke-linecap="round" />
+    <text x="16" y="72" font-size="9.5" font-weight="700" fill="var(--zrm-svg-accent, #1d4ed8)">1. Dłoń pod potylicą</text>
+    <text x="16" y="84" font-size="9" fill="var(--zrm-svg-muted, #64748b)">próba przygięcia brody</text>
+  </g>
+
+  <g data-step="2">
+    <!-- Slightly lifted head blocked by neck resistance -->
+    <circle cx="106" cy="138" r="24" fill="var(--zrm-svg-ink, #1b1b1f)" fill-opacity="0.12" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="2.2" />
+    <!-- Chin pointer -->
+    <path d="M126 126 L133 130 L127 136" fill="none" stroke="var(--zrm-svg-ink, #1b1b1f)" stroke-width="1.8" stroke-linejoin="round" />
+    <!-- Flexion arrow -->
+    <path d="M90 104 Q118 92 142 108" fill="none" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M135 101 L144 109 L134 112" fill="none" stroke="var(--zrm-svg-accent, #1d4ed8)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Stop / resistance barrier at neck -->
+    <line x1="150" y1="100" x2="150" y2="122" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="3.5" stroke-linecap="round" />
+    <!-- Pain highlight at posterior neck -->
+    <ellipse cx="122" cy="164" rx="18" ry="9" fill="var(--zrm-svg-warn, #dc2626)" fill-opacity="0.28" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.7" />
+    
+  <rect x="206" y="52" width="142" height="34" rx="8" fill="var(--zrm-svg-bg, #f8fafc)" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.35" />
+  <text x="277" y="65.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">2. Wyraźny opór karku</text>
+  <text x="277" y="77.5" text-anchor="middle" font-size="8.9" font-weight="700" fill="var(--zrm-svg-warn, #dc2626)">Broda nie sięga mostka (+)</text>
+    <line x1="154" y1="108" x2="206" y2="74" stroke="var(--zrm-svg-warn, #dc2626)" stroke-width="1.4" />
+  </g>
+
+</svg>

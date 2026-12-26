@@ -2,7 +2,7 @@
  * CACHE_VERSION podbija tools/bump-version.sh przy każdym wdrożeniu.
  * Nowy SW instaluje się w tle i CZEKA; aplikacja sama decyduje, kiedy go włączyć
  * (nigdy w trakcie scenariusza ani quizu) — wiadomość SKIP_WAITING. */
-const CACHE_VERSION = "zrm-trener-0.8.5-56";
+const CACHE_VERSION = "zrm-trener-0.8.5-57";
 const ASSETS = [
   "./",
   "./index.html",
@@ -107,6 +107,31 @@ const ASSETS = [
   "./content/osluchiwanie/audio/serce-norma-01.m4a",
   "./content/wiedza.json",
   "./content/leki-wiedza.json",
+  "./css/objawy.css",
+  "./js/screens/objawy.js",
+  "./js/screens/jednostki.js",
+  "./content/objawy-wiedza-v1.json",
+  "./content/jednostki-i-stezenia-v1.json",
+  "./content/objawy/objawy-svg-etap1-manifest-v1.json",
+  "./content/objawy/objaw-babinskiego-v1.svg",
+  "./content/objawy/objaw-blumberga-v1.svg",
+  "./content/objawy/objaw-brudzinskiego-karkowy-v1.svg",
+  "./content/objawy/objaw-chelmonskiego-v1.svg",
+  "./content/objawy/objaw-chvostka-v1.svg",
+  "./content/objawy/objaw-goldflama-v1.svg",
+  "./content/objawy/objaw-jaworskiego-v1.svg",
+  "./content/objawy/objaw-kerniga-v1.svg",
+  "./content/objawy/objaw-laseguea-v1.svg",
+  "./content/objawy/objaw-murphyego-v1.svg",
+  "./content/objawy/objaw-nawrot-kapilarny-crt-v1.svg",
+  "./content/objawy/objaw-rovsinga-v1.svg",
+  "./content/objawy/objaw-sztywnosc-karku-v1.svg",
+  "./content/objawy/objaw-trousseau-v1.svg",
+  "./content/objawy/triada-becka-v1.svg",
+  "./content/objawy/triada-charcota-v1.svg",
+  "./content/objawy/triada-cushinga-v1.svg",
+  "./content/objawy/triada-smierci-v1.svg",
+  "./content/objawy/triada-virchowa-v1.svg",
   "./icons/adaptive-background-432.png",
   "./icons/adaptive-background-432.svg",
   "./icons/adaptive-foreground-432.png",
