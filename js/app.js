@@ -8,7 +8,7 @@ import { humor } from "./core.js";
 import { APP_NAME, APP_VERSION, APP_BUILD } from "./config.js";
 import { initInstall } from "./screens/install.js";
 import { splash, onboarding } from "./screens/onboarding.js";
-import { startScreen, naukaScreen, pathScreen, lessonScreen, testyScreen, scenarioListScreen, examScreen, wiedzaScreen, wiedzaItemScreen, postepyScreen } from "./screens/tabs.js";
+import { startScreen, fitStartScreen, naukaScreen, pathScreen, lessonScreen, testyScreen, scenarioListScreen, examScreen, wiedzaScreen, wiedzaItemScreen, postepyScreen } from "./screens/tabs.js";
 import { briefingScreen, playScreen, debriefScreen, credibilityScreen } from "./screens/scenario.js";
 import { quizScreen, reviewsScreen, reviewSessionScreen } from "./screens/review.js";
 import { dailyQuizScreen } from "./screens/daily-quiz.js";
@@ -135,6 +135,7 @@ async function render() {
     document.querySelectorAll(".snackbar:not([data-update])").forEach((x) => x.remove()); // komunikaty nie przeżywają zmiany ekranu
     app.replaceChildren(el);
     current = el;
+    if (screenId === "start") fitStartScreen(el);
     window.scrollTo(0, 0);
     document.documentElement.style.removeProperty("--actionbar-h");
     const content = el.querySelector(".content");

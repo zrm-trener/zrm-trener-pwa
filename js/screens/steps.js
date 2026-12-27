@@ -3,6 +3,7 @@
  * Każdy renderer zwraca { el, refresh(snap) }; stan i ocena są w silniku (js/engine.js, js/interactive.js).
  * Zasady: nie zdradzamy w trakcie gry, co jest wymagane/poprawne; cele dotyku ≥ 48 px; nazwy leków tylko z pola label.
  */
+import { hintToggle } from "../wenfloniusz.js";
 import { h, icon } from "../ui.js";
 import { anatomySvg, stethoMark, stethoCursor, selectForNode } from "./anatomy-svg.js";
 import { hitPoint } from "../anatomy.js";
@@ -55,6 +56,7 @@ function questionBlock(node) {
     sit ? h("p", { class: "small ix-situation" }, sit) : null,
     h("p", { class: "question", id: "q", tabindex: "-1" }, q),
     hint ? h("p", { class: "xs muted", "data-testid": "q-hint" }, hint) : null,
+    hintToggle(hint || "Podpowiedź: przeczytaj uważnie pytanie i sprawdź parametry na monitorze."),
   ];
 }
 
