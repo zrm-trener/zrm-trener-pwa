@@ -42,10 +42,12 @@ function curveStrip({ kind, w, hgt, label, right, top = 16 }) {
   const lab = h("span", { class: "mon-strip-l" }, label);
   const rt = h("span", { class: "mon-strip-r" }, right || "");
   const el = h("div", { class: "mon-strip", "data-curve": kind, style: { height: `${hgt}px` } }, lab, rt, svg);
-  const state = { bpm: 0, on: false };
+  const state = { bpm: 0, on: false, wave: "auto" };
   const y = (v) => (hgt - pad - (v - mn) * sc).toFixed(1);
   function draw(tSec) {
-    if (!state.on || !(state.bpm > 0)) { path.setAttribute("d", `M0 ${y(0)} H${w}`); path.setAttribute("stroke-dasharray", "2 5"); return; }
+    if (kind === "ecg" && state.on && state.wave === "vf" && !(state.bpm > 0)) { drawVf(tSec); return; }
+    if (!state.on || !(state.bpm > 0)) { path.setAttribute("d", `M0 ${y(0)} H${w}`); path.setAttribute("stroke-dasharray", "2 5"); if (kind === "ecg") el.dataset.ecgWave = "flat"; return; }
+    if (kind === "ecg") el.dataset.ecgWave = "sinus";
     path.removeAttribute("stroke-dasharray");
     const period = (60 / state.bpm) * PPS;
     const still = reduceMotion();
@@ -59,7 +61,90 @@ function curveStrip({ kind, w, hgt, label, right, top = 16 }) {
     }
     path.setAttribute("d", d);
   }
-  return { el, lab, rt, draw, set: (bpm, on) => { state.bpm = Number(bpm); state.on = on; } };
+  /** Chaotyczna fala VF (tylko krzywa EKG, tylko gdy HR nie jest dodatnie). Skala pionowa: ±1 ≈ od góry do dołu paska. */
+  function drawVf(tSec) {
+    path.removeAttribute("stroke-dasharray");
+    el.dataset.ecgWave = "vf";
+    const mid = top + (hgt - pad - top) / 2, amp = (hgt - pad - top) / 2 - 0.5;
+    const still = reduceMotion();
+    const cur = still ? w + 1 : (tSec * PPS) % w;
+    let d = ""; let pen = false;
+    for (let x = 0; x <= w; x += 1.5) {
+      const behind = (((cur - x) % w) + w) % w;
+      if (!still && behind < GAP && x >= cur) { pen = false; continue; }
+      const t = still ? x / PPS : tSec - behind / PPS;
+      d += `${pen ? "L" : "M"}${x.toFixed(1)} ${(mid - vfSample(t) * amp).toFixed(1)} `; pen = true;
+    }
+    path.setAttribute("d", d);
+  }
+  return { el, lab, rt, draw, set: (bpm, on, wave = "auto") => { state.bpm = Number(bpm); state.on = on; state.wave = wave; } };
+}
+
+/* ---------- rytm na pasku EKG przy braku tętna (HR 0 / „—”) ----------
+ * Dotąd przy HR = 0 pasek EKG rysował płaską przerywaną linię — także w krokach, w których karta opisuje migotanie komór (VF),
+ * np. Karta 01 v2.0, kroki 2–6. Karty nie mają osobnego pola z rytmem, więc rodzaj zapisu ustalamy z opisu kroku w karcie
+ * (description + situation; nigdy nie pokazujemy tego jako etykiety):
+ *  - chaotyczny / falisty / migotanie komór / VF → surowa, chaotyczna fala VF (bez nazwy rytmu na ekranie),
+ *  - płaska linia / brak aktywności elektrycznej / asystolia → płaska linia,
+ *  - zorganizowany zapis, zespoły QRS, PEA → dotychczasowa płaska linia,
+ *  - krok bez opisu zapisu (np. farmakoterapia w trakcie RKO) → zapis z poprzedniego kroku tego podejścia.
+ * Opcjonalne pole karty ecgRhythm / rhythm / ecg.rhythm („vf” albo „asystole”…) ma pierwszeństwo przed opisem.
+ * Przy HR > 0 krzywa bez zmian (rytm zatokowy). */
+const VF_RE = /chaotyczn|falist|migotani\w* komór|\bVF\b|\bpVT\b/i;
+const FLAT_RE = /płask\w* lini|linia płaska|brak\w* (?:jakiejkolwiek )?aktywności elektrycznej|asystoli/i;
+const ORGANIZED_RE = /zorganizowan|zespoł\w* QRS|zespoły QRS|\bPEA\b|aktywność elektryczna bez tętna|szeroki\w*[,\s]+(?:zniekształcon\w*[,\s]+)?zespoł|zespoły w wolnym rytmie/i;
+const NOT_CONNECTED_RE = /nie jest (?:jeszcze )?podłączon|nie został (?:jeszcze )?podłączon|w trakcie przełączania|nie podłączono/i;
+function explicitRhythm(node) {
+  const raw = node?.ecgRhythm ?? node?.rhythm ?? node?.ecg?.rhythm ?? node?.ekg?.rhythm ?? node?.monitorRhythm;
+  if (typeof raw !== "string") return null;
+  const v = raw.trim().toLowerCase();
+  if (/^(vf|vf\/pvt|pvt|migotanie komór|migotanie komor|ventricular fibrillation)$/.test(v)) return "vf";
+  if (v) return "flat";
+  return null;
+}
+/** Opis zapisu w kroku: "vf" | "flat" | null (krok nic nie mówi o zapisie). */
+export function rhythmCueOf(node) {
+  if (!node) return null;
+  const ex = explicitRhythm(node);
+  if (ex) return ex;
+  const text = [node.description, node.situation].filter((t) => typeof t === "string").join(" ");
+  if (!text) return null;
+  if (FLAT_RE.test(text)) return "flat";
+  if (NOT_CONNECTED_RE.test(text) && !VF_RE.test(text)) return "flat";
+  if (ORGANIZED_RE.test(text) && !/bez (?:jakichkolwiek )?(?:wyodrębnionych |rozpoznawalnych )?zespołów QRS/i.test(text)) return "flat";
+  if (VF_RE.test(text)) return "vf";
+  return null;
+}
+const hrNumber = (v) => { const m = String(v ?? "").replace(",", ".").match(/-?\d+(?:\.\d+)?/); return m ? Number(m[0]) : NaN; };
+/**
+ * Rodzaj krzywej EKG dla bieżącego kroku: "sinus" (HR > 0), "vf" (chaotyczna fala) albo "flat" (płaska linia).
+ * @param {object} sc scenariusz  @param {object} snap snapshot silnika (node, history, params)
+ * @param {object} tracker tracker monitora (pamięta zapis między krokami)
+ */
+export function ecgWaveFor(sc, snap, tracker = {}) {
+  const tp = snap?.params?.tetno;
+  const measured = tp && tp.measured !== false;
+  const hr = measured ? hrNumber(tp.value) : NaN;
+  if (hr > 0) { tracker.ecgLast = "sinus"; tracker.ecgNode = snap?.nodeId; return "sinus"; }
+  if (!measured) return "flat";
+  const nodes = sc?.nodes || {};
+  // historia podejścia od najnowszego kroku + bieżący krok: pierwszy krok, który opisuje zapis, decyduje
+  const chain = [snap?.nodeId, ...[...(snap?.history || [])].reverse().map((hstep) => hstep?.nodeId)].filter(Boolean);
+  let wave = null;
+  for (const id of chain) {
+    const cue = rhythmCueOf(nodes[id] || (id === snap?.nodeId ? snap?.node : null));
+    if (cue) { wave = cue; break; }
+  }
+  if (!wave && tracker.ecgLast && tracker.ecgLast !== "sinus") wave = tracker.ecgLast;
+  wave = wave || "flat";
+  tracker.ecgLast = wave; tracker.ecgNode = snap?.nodeId;
+  return wave;
+}
+/** Surowa fala VF: suma niewspółmiernych składowych + wolna modulacja amplitudy → nieregularne oscylacje o zmiennej amplitudzie i częstotliwości. */
+export function vfSample(t) {
+  const env = 0.62 + 0.26 * Math.sin(2 * Math.PI * 0.37 * t + 0.4) + 0.12 * Math.sin(2 * Math.PI * 0.91 * t + 2.1);
+  const v = 0.55 * Math.sin(2 * Math.PI * 4.3 * t + 0.3) + 0.30 * Math.sin(2 * Math.PI * 6.7 * t + 1.7) + 0.18 * Math.sin(2 * Math.PI * 2.9 * t + 2.6) + 0.10 * Math.sin(2 * Math.PI * 9.1 * t + 0.9);
+  return Math.max(-1, Math.min(1, env * v * 1.25));
 }
 
 /* ---------- ślad czasu i poprzednich wartości (między krokami) ---------- */
@@ -262,8 +347,9 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
     }
     const val = (id) => (eff[id] && eff[id].measured !== false ? num(eff[id].value) : NaN);
     const meas = (id) => eff[id] && eff[id].measured !== false;
-    barEcg.set(val("tetno"), meas("tetno"));
-    if (strips.ecg) { strips.ecg.set(val("tetno"), meas("tetno")); strips.ecg.lab.textContent = meas("tetno") ? "EKG · odprowadzenie II" : "EKG · odprowadzenie II · brak sygnału"; }
+    const wave = tracker.ecgWave || "auto";
+    barEcg.set(val("tetno"), meas("tetno"), wave);
+    if (strips.ecg) { strips.ecg.set(val("tetno"), meas("tetno"), wave); strips.ecg.lab.textContent = meas("tetno") ? "EKG · odprowadzenie II" : "EKG · odprowadzenie II · brak sygnału"; }
     if (strips.pleth) { strips.pleth.set(val("tetno"), meas("spo2")); strips.pleth.lab.textContent = meas("spo2") ? "Pletyzmografia (SpO₂)" : "Pletyzmografia (SpO₂) · brak sygnału"; }
     if (strips.capno) { strips.capno.set(val("oddech"), meas("etco2")); strips.capno.lab.textContent = meas("etco2") ? "Kapnografia" : "Kapnografia · brak sygnału"; }
     if (reduceMotion()) frame();
@@ -314,6 +400,7 @@ export function monitorView(sc, tracker = createMonitorTracker()) {
 
   function refresh(params, snap = null) {
     tracker.tick(snap);
+    if (snap?.nodeId) tracker.ecgWave = ecgWaveFor(sc, { ...snap, params: snap.params || params }, tracker);
     if (tracker.tw) { for (const id of Object.keys(tracker.tw.items)) { const x = params[id]; if (!x || x.value !== tracker.tw.items[id].raw) { stopTween(); break; } } }
     else if (tracker.tweenUntil > tracker.activeMs) { const items = collectChanges(params); if (items) startTween(items); }
     const said = [];

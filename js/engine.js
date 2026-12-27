@@ -598,6 +598,23 @@ export function createEngine(scenario, options = {}) {
     return null;
   }
 
+  /**
+   * Krok leków bez `source` na węźle (np. Karta 04 v2.0 krok-5 i krok-7): źródło do omówienia bierzemy z podanych ampułek
+   * (źródło wybranej dawki, a gdy go nie ma — źródło ampułki). Bez tego omówienie pokazywało zastępczy znacznik „[źródło]”.
+   */
+  function drugSourcesOf(node, res) {
+    if (node?.type !== "drugSelection" || !Array.isArray(node.items)) return "";
+    const out = [];
+    for (const g of res?.details?.given || []) {
+      const it = node.items.find((x) => x.id === g.id);
+      if (!it) continue;
+      const dose = g.dose ? it.doseStep?.options?.find((o) => o.label === g.dose) : null;
+      const src = dose?.source || it.source;
+      if (typeof src === "string" && src.trim() && !out.includes(src)) out.push(src);
+    }
+    return out.join(" · ");
+  }
+
   /** Zakończenie kroku interaktywnego (przycisk „Zakończ …” albo koniec czasu). */
   function finishInteractive(at, timedOut, flags = {}) {
     const node = currentNode();
@@ -622,7 +639,7 @@ export function createEngine(scenario, options = {}) {
       points: 0,
       timeBonus: 0,
       explanation: (timedOut && t.explanation) || node.explanation || "",
-      source: (timedOut && t.source) || node.source || "",
+      source: (timedOut && t.source) || node.source || drugSourcesOf(node, res) || "",
       params: displayParams(at),
       maxPoints: 0,
       ...(chosen ? { variantSetBy: chosen.id, variantSet: variant } : {}),

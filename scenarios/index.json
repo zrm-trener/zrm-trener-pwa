@@ -27,22 +27,22 @@
       "title": "Nieprzytomny pacjent z cukrzycą – hipoglikemia",
       "status": "testowy",
       "category": "als",
-      "level": "Podstawowy",
-      "estimatedMinutes": 4,
+      "level": "Średniozaawansowany",
+      "estimatedMinutes": 14,
       "free": true,
-      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
-      "file": "03-hipoglikemia.json"
+      "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
+      "file": "03-hipoglikemia-v2.0.json"
     },
     {
       "id": "stemi-dolny-01",
       "title": "Ból w klatce piersiowej – STEMI ściany dolnej",
       "status": "testowy",
       "category": "als",
-      "level": "Średni",
-      "estimatedMinutes": 6,
+      "level": "Średni / zaawansowany",
+      "estimatedMinutes": 14,
       "free": true,
-      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
-      "file": "04-stemi-dolny.json"
+      "playerRole": "Kierownik ZRM (zespół dwuosobowy P)",
+      "file": "04-stemi-dolny-v2.0.json"
     },
     {
       "id": "stan-padaczkowy-01",

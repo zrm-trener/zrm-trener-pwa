@@ -213,7 +213,8 @@ export function applyDrift(state, det, ticks) {
 }
 
 /** Wynik akcji assessment: `resultByVariant`[wariant] (propozycja House'a, karta 10 r-skora) albo wspólny `result`. Bez pola w karcie działa jak dotąd. */
-export const resultOf = (a, variant) => a?.resultByVariant?.[variant] ?? a?.result ?? "";
+// Karty 02 i 03 v2.0 zapisują wynik pomiaru w polu `resultText` (zamiast `result`) — bez tego zapasowego odczytu wynik (np. glikemia 31 mg/dl) nie pokazywał się pod przyciskiem pomiaru.
+export const resultOf = (a, variant) => a?.resultByVariant?.[variant] ?? a?.result ?? a?.resultText ?? "";
 
 /** Jednolity czas pomiaru EKG we wszystkich kartach (decyzja Pawła, 19.12.2026): 10 s, niezależnie od "delaySec" w JSON karty. */
 export const EKG_MEASURE_DELAY_SEC = 10;
