@@ -157,12 +157,24 @@ export async function lekiPanel() {
       && (filter === "wszystkie" || (filter === "samodzielnie" && !isKons(d)) || (filter === "konsultacja" && isKons(d)) || (filter === "cwiczone" && isPracticed(L, d, done)))).sort(sortPl);
     const sam = items.filter((d) => !isKons(d)), kons = items.filter(isKons);
     const sec = (list, head) => (list.length ? [head, h("div", { class: "list lek-list" }, list.map((d) => row(d, isPracticed(L, d, done))))] : []);
+    let emptyState = null;
+    if (!items.length) {
+      emptyState = h("div", { class: "lek-empty-box", "data-testid": "leki-empty-box" }, h("p", { class: "muted", "data-testid": "leki-pusto", style: { textAlign: "center", padding: "24px" } }, filter === "cwiczone" && !q ? EMPTY_PRACTICED : "Nic nie znaleziono. Spróbuj innego słowa."));
+      // Build 0.8.5-70: wybrany filtr bez trafień, a w „Wszystkie” są leki pasujące do frazy — przycisk przełączenia na „Wszystkie”.
+      if (q && filter !== "wszystkie" && hits.size) emptyState.append(h("button", { type: "button", class: "btn btn-tonal lek-all-btn", "data-testid": "leki-pokaz-wszystkie", onclick: () => {
+        filter = "wszystkie"; sessionStorage.setItem("zrm-leki-filter", filter);
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.f === filter)));
+        refreshIcons();
+        draw();
+        listBox.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      } }, "Pokaż we wszystkich lekach (" + hits.size + ")"));
+    }
     listBox.replaceChildren(
       h("div", { class: "lek-mark-row lek-labels", "data-testid": "leki-etykiety" }, h("span", { class: "vf-mark", "data-testid": "verify-mark-list" }, L.data.status_etykieta || VERIFY_LABEL), h("span", { class: "lek-zastrz", "data-testid": "zastrzezenie-list" }, L.data.zastrzezenie || LEGAL_LINE), h("span", { class: "lek-zastrz lek-erc", "data-testid": "erc-formula-list" }, (typeof L.data.erc_formula === "string" && L.data.erc_formula.trim()) || ERC_FORMULA)),
       ...(items.length
         ? [...sec(sam, sectionHead("user", "Podajesz samodzielnie", "Wg wykazu, bez dodatkowego warunku.", sam.length)),
            ...sec(kons, sectionHead("phone", KONS_LABEL, "Tylko po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis.", kons.length))]
-        : [h("p", { class: "muted", "data-testid": "leki-pusto", style: { textAlign: "center", padding: "24px" } }, filter === "cwiczone" && !q ? EMPTY_PRACTICED : "Nic nie znaleziono. Spróbuj innego słowa.")]));
+        : [emptyState]));
   };
   const FILTERS = [["wszystkie", "Wszystkie"], ["samodzielnie", "Samodzielnie"], ["konsultacja", "Po konsultacji"], ["cwiczone", "Ćwiczone"]];
   const chips = FILTERS.map(([k, label]) => h("button", { class: "chip", type: "button", "data-f": k, "data-testid": `leki-chip-${k}`, "aria-pressed": String(k === filter), onclick: () => {
@@ -192,12 +204,25 @@ export async function lekiPanel() {
   };
   chips.forEach((c) => c.addEventListener("click", () => revealChip(c)));
   draw();
+  // Build 0.8.5-70: wyszukiwarka leków jako formularz z przyciskiem-lupką „Szukaj” i przyciskiem czyszczenia × (jak w Objawy/Badania/EKG).
+  const lekInput = h("input", { type: "search", "data-testid": "leki-szukaj", placeholder: "Szukaj leku po nazwie", autocomplete: "off", enterkeyhint: "search", "aria-label": "Szukaj leku po nazwie", oninput: (e) => { q = norm(e.target.value); lekClear.hidden = !e.target.value; draw(); } });
+  const lekClear = h("button", { type: "button", class: "lek-clear", "aria-label": "Wyczyść wyszukiwanie", "data-testid": "leki-clear", hidden: true, onclick: () => { lekInput.value = ""; q = ""; lekClear.hidden = true; draw(); lekInput.focus(); } }, "×");
+  const lekSearch = h("form", { class: "row lek-search", role: "search", onsubmit: (e) => {
+    e.preventDefault();
+    q = norm(lekInput.value);
+    if (!lekInput.value.trim()) { lekInput.focus(); return; }
+    draw();
+    lekInput.blur();
+    listBox.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  } },
+    h("button", { type: "submit", class: "lek-search-btn", "aria-label": "Szukaj", "data-testid": "leki-szukaj-btn" }, icon("search")),
+    lekInput,
+    lekClear);
   let jedCard = null;
   try { jedCard = jednostkiEntryCard(await loadJednostki()); } catch { jedCard = null; }
   return h("div", { class: "stack", "data-testid": "leki-panel" },
     jedCard,
-    h("label", { class: "row lek-search" }, icon("search"), h("span", { class: "sr-only" }, "Szukaj leku po nazwie"),
-      h("input", { type: "search", "data-testid": "leki-szukaj", placeholder: "Szukaj leku po nazwie", autocomplete: "off", oninput: (e) => { q = norm(e.target.value); draw(); } })),
+    lekSearch,
     h("div", { class: "lek-chips-wrap" }, chipsRow),
     listBox,
     h("p", { class: "small muted row", "data-testid": "leki-offline", style: { justifyContent: "center" } }, icon("download"), "Wszystko dostępne offline"));

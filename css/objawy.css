@@ -169,3 +169,12 @@
   .seg.seg-wiedza.seg-wiedza-6 button:nth-child(n+4) { border-top: 0; }
   .seg.seg-wiedza.seg-wiedza-6 button:nth-child(4) { border-left: 1px solid var(--outline); }
 }
+
+/* Build 0.8.5-70: lupka jako przycisk „Szukaj” (Objawy, Badania, EKG) + przycisk „Pokaż wyniki ze wszystkich działów”. */
+form.obj-search { margin: 0; padding-left: 2px; gap: 4px; }
+.obj-search-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.obj-search-btn svg { width: 24px; height: 24px; pointer-events: none; }
+.obj-search-btn:focus-visible, .obj-clear:focus-visible { outline: 3px solid var(--primary); outline-offset: -2px; }
+.obj-empty-box { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-bottom: 8px; }
+.obj-empty-box .obj-empty { padding-bottom: 8px; }
+.obj-all-btn { max-width: 100%; min-height: 48px; white-space: normal; text-align: center; }

@@ -110,7 +110,21 @@ export async function objawyPanel() {
     const n = items.length;
     count.textContent = words.length ? `${n} ${n === 1 ? "wynik" : n >= 2 && n <= 4 ? "wyniki" : "wyników"}` : "";
     count.hidden = !words.length;
-    list.replaceChildren(...(items.length ? items.map(card) : [h("p", { class: "muted obj-empty", "data-testid": "obj-empty" }, "Nic nie znaleziono. Spróbuj innego słowa.")]));
+    if (items.length) list.replaceChildren(...items.map(card));
+    else {
+      // Build 0.8.5-70: gdy wybrany dział nie ma trafień, a w „Wszystkie” są — przycisk przełączenia na „Wszystkie”.
+      const emptyBox = h("div", { class: "obj-empty-box", "data-testid": "obj-empty-box" }, h("p", { class: "muted obj-empty", "data-testid": "obj-empty" }, "Nic nie znaleziono. Spróbuj innego słowa."));
+      if (words.length && cat !== "all") {
+        const allHits = all.filter((s) => words.every((w) => hay.get(s.id).includes(w))).length;
+        if (allHits) emptyBox.append(h("button", { type: "button", class: "btn btn-tonal obj-all-btn", "data-testid": "obj-pokaz-wszystkie", onclick: () => {
+          cat = "all"; sessionStorage.setItem("zrm-obj-cat", cat);
+          chips.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+          draw();
+          list.querySelector(".obj-card")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        } }, "Pokaż wyniki ze wszystkich działów (" + allHits + ")"));
+      }
+      list.replaceChildren(emptyBox);
+    }
   };
 
   const chipDefs = [{ id: "all", label: `Wszystkie (${all.length})` }, ...raw.categories.map((c) => ({ id: c.id, label: c.chipLabel, c }))];
@@ -122,14 +136,27 @@ export async function objawyPanel() {
   // Układ D (decyzja Michała): chipy kategorii zawsze zawijają się w wiersze — bez poziomego przewijania, także przy 7 kategoriach.
   const chipsWrap = h("div", { class: "obj-chips obj-chips-wrap", role: "group", "aria-label": "Filtruj objawy według kategorii", "data-testid": "obj-chips" }, chips);
 
-  const input = h("input", { type: "search", "data-testid": "obj-szukaj", placeholder: "Szukaj objawu lub triady, np. Goldflam, Kernig, Becka...", autocomplete: "off", "aria-label": "Szukaj objawu lub triady" });
+  const input = h("input", { type: "search", "data-testid": "obj-szukaj", placeholder: "Szukaj objawu lub triady, np. Goldflam, Kernig, Becka...", autocomplete: "off", enterkeyhint: "search", "aria-label": "Szukaj objawu lub triady" });
   const clear = h("button", { type: "button", class: "obj-clear", "aria-label": "Wyczyść wyszukiwanie", "data-testid": "obj-clear", hidden: true, onclick: () => { input.value = ""; q = ""; clear.hidden = true; draw(); input.focus(); } }, "×");
   input.addEventListener("input", () => { q = input.value; clear.hidden = !q; draw(); });
   draw();
 
+  // Build 0.8.5-70: lupka jako przycisk „Szukaj” w formularzu — tapnięcie lupki przy pustym polu otwiera klawiaturę,
+  // a po wpisaniu frazy (lub klawisz Szukaj/Enter na klawiaturze) zatwierdza wyszukiwanie, chowa klawiaturę i pokazuje wyniki.
+  const submitSearch = (e) => {
+    e.preventDefault();
+    q = input.value;
+    if (!input.value.trim()) { input.focus(); return; }
+    draw();
+    input.blur();
+    list.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  const searchBtn = h("button", { type: "submit", class: "obj-search-btn", "aria-label": "Szukaj", "data-testid": "obj-szukaj-btn" }, icon("search"));
+  const searchForm = h("form", { class: "obj-search", role: "search", onsubmit: submitSearch }, searchBtn, input, clear);
+
   return h("div", { class: "stack obj-panel", "data-testid": "obj-panel" },
     banner(raw),
-    h("div", { class: "obj-search" }, icon("search"), input, clear),
+    searchForm,
     chipsWrap,
     count,
     list,

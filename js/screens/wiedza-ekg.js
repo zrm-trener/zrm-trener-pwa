@@ -87,7 +87,21 @@ export async function ekgPanel() {
     const n = found.length;
     count.textContent = words.length ? n + " " + (n === 1 ? "wynik" : n >= 2 && n <= 4 ? "wyniki" : "wyników") : "";
     count.hidden = !words.length;
-    list.replaceChildren(...(found.length ? found.map(card) : [h("p", { class: "muted obj-empty", "data-testid": "ekg-empty" }, "Nic nie znaleziono. Spróbuj innego słowa.")]));
+    if (found.length) list.replaceChildren(...found.map(card));
+    else {
+      // Build 0.8.5-70: gdy wybrany dział nie ma trafień, a w „Wszystkie” są — przycisk przełączenia na „Wszystkie”.
+      const emptyBox = h("div", { class: "obj-empty-box", "data-testid": "ekg-empty-box" }, h("p", { class: "muted obj-empty", "data-testid": "ekg-empty" }, "Nic nie znaleziono. Spróbuj innego słowa."));
+      if (words.length && cat !== "all") {
+        const allHits = all.filter((s) => words.every((w) => hay.get(s.id).includes(w))).length;
+        if (allHits) emptyBox.append(h("button", { type: "button", class: "btn btn-tonal obj-all-btn", "data-testid": "ekg-pokaz-wszystkie", onclick: () => {
+          cat = "all"; sessionStorage.setItem("zrm-ekg-cat", cat);
+          chips.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+          draw();
+          list.querySelector(".obj-card")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        } }, "Pokaż wyniki ze wszystkich działów (" + allHits + ")"));
+      }
+      list.replaceChildren(emptyBox);
+    }
   };
 
   const chipDefs = [
@@ -101,14 +115,27 @@ export async function ekgPanel() {
   } }, h("span", { class: "obj-chip-chk", "aria-hidden": "true" }, "✓"), d.label));
   const chipsWrap = h("div", { class: "obj-chips obj-chips-wrap ekg-chips", role: "group", "aria-label": "Filtruj zapisy EKG według działu", "data-testid": "ekg-chips" }, chips);
 
-  const input = h("input", { type: "search", "data-testid": "ekg-szukaj", placeholder: "Szukaj zapisu EKG, np. STEMI, Mobitz, VF...", autocomplete: "off", "aria-label": "Szukaj zapisu EKG" });
+  const input = h("input", { type: "search", "data-testid": "ekg-szukaj", placeholder: "Szukaj zapisu EKG, np. STEMI, Mobitz, VF...", autocomplete: "off", enterkeyhint: "search", "aria-label": "Szukaj zapisu EKG" });
   const clear = h("button", { type: "button", class: "obj-clear", "aria-label": "Wyczyść wyszukiwanie", "data-testid": "ekg-clear", hidden: true, onclick: () => { input.value = ""; q = ""; clear.hidden = true; draw(); input.focus(); } }, "×");
   input.addEventListener("input", () => { q = input.value; clear.hidden = !q; draw(); });
   draw();
 
+  // Build 0.8.5-70: lupka jako przycisk „Szukaj” w formularzu — tapnięcie lupki przy pustym polu otwiera klawiaturę,
+  // a po wpisaniu frazy (lub klawisz Szukaj/Enter na klawiaturze) zatwierdza wyszukiwanie, chowa klawiaturę i pokazuje wyniki.
+  const submitSearch = (e) => {
+    e.preventDefault();
+    q = input.value;
+    if (!input.value.trim()) { input.focus(); return; }
+    draw();
+    input.blur();
+    list.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  const searchBtn = h("button", { type: "submit", class: "obj-search-btn", "aria-label": "Szukaj", "data-testid": "ekg-szukaj-btn" }, icon("search"));
+  const searchForm = h("form", { class: "obj-search", role: "search", onsubmit: submitSearch }, searchBtn, input, clear);
+
   return h("div", { class: "stack obj-panel ekg-panel", "data-testid": "ekg-panel" },
     banner(raw),
-    h("div", { class: "obj-search" }, icon("search"), input, clear),
+    searchForm,
     chipsWrap,
     count,
     list,
