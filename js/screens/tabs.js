@@ -10,6 +10,7 @@ import { lekiPanel, lekCardScreen, loadLeki } from "./wiedza.js";
 import { algorytmyPanel, algorytmDetailScreen, loadAlgorytmy } from "./algorytmy.js";
 import { objawyPanel } from "./objawy.js";
 import { badaniaPanel } from "./badania.js";
+import { ekgPanel } from "./wiedza-ekg.js";
 import { dailyQuizEntryCard } from "./daily-quiz.js";
 import { prasowkaStartCard } from "./prasowka.js";
 import { startWelcome, fitStartWelcome, wenflCompact, wenflAvatar } from "../wenfloniusz.js";
@@ -412,7 +413,7 @@ export function examScreen() {
 }
 
 /* ---------------- Wiedza ---------------- */
-const WIEDZA_SEGMENTS = [["algorytmy", "Algorytmy"], ["leki", "Leki"], ["objawy", "Objawy"], ["badania", "Badania"], ["druk", "Do druku"]];
+const WIEDZA_SEGMENTS = [["algorytmy", "Algorytmy"], ["leki", "Leki"], ["objawy", "Objawy"], ["badania", "Badania"], ["ekg", "EKG"], ["druk", "Do druku"]];
 export async function wiedzaScreen() {
   const w = await loadJSON("./content/wiedza.json");
   let seg = sessionStorage.getItem("zrm-wiedza-seg");
@@ -431,10 +432,10 @@ export async function wiedzaScreen() {
     btns.forEach((b) => { const on = b.dataset.seg === seg; b.setAttribute("aria-pressed", String(on)); }); // 0.8.5 build 39: tylko aria-pressed; znacznik ✓ pokazuje/ukrywa CSS (.seg-wiedza), bez mutacji DOM
     await show();
   } }, icon("check"), label));
-  const show = async () => { body.replaceChildren(seg === "algorytmy" ? await algorytmyPanel() : seg === "leki" ? await lekiPanel() : seg === "objawy" ? await objawyPanel() : seg === "badania" ? await badaniaPanel() : staticPanel(seg)); };
+  const show = async () => { body.replaceChildren(seg === "algorytmy" ? await algorytmyPanel() : seg === "leki" ? await lekiPanel() : seg === "objawy" ? await objawyPanel() : seg === "badania" ? await badaniaPanel() : seg === "ekg" ? await ekgPanel() : staticPanel(seg)); };
   await show();
   return tabScreen("wiedza", "Wiedza", [
-    h("div", { class: "seg seg-wiedza seg-wiedza-5", role: "group", "aria-label": "Dział wiedzy" }, btns),
+    h("div", { class: "seg seg-wiedza seg-wiedza-6", role: "group", "aria-label": "Dział wiedzy" }, btns),
     body,
   ]);
 }
