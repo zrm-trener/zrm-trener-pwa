@@ -23,7 +23,33 @@
 .obj-clear[hidden] { display: none; }
 
 .obj-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.obj-chips.chips-scrollable { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; }
+/* Układ D (build 0.8.5-67): zawsze zawijanie w wiersze, bez poziomego przewijania. */
+.obj-chips, .obj-chips.obj-chips-wrap { flex-wrap: wrap; overflow-x: visible; max-width: 100%; }
+.obj-chips .obj-chip { min-height: 48px; max-width: 100%; white-space: normal; }
+
+/* 5 segmentów w Wiedzy (Algorytmy / Leki / Objawy / Badania / Do druku), build 0.8.5-67:
+   na telefonie 3 + 2 w dwóch wierszach (czytelne etykiety na 360 px), od 600 px jeden wiersz. */
+.seg.seg-wiedza.seg-wiedza-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); border-radius: 20px; }
+.seg.seg-wiedza.seg-wiedza-5 button { grid-column: span 2; }
+.seg.seg-wiedza.seg-wiedza-5 button:nth-child(4) { grid-column: span 3; border-left: 0; border-top: 1px solid var(--outline); }
+.seg.seg-wiedza.seg-wiedza-5 button:nth-child(5) { grid-column: span 3; border-top: 1px solid var(--outline); }
+@media (min-width: 600px) {
+  .seg.seg-wiedza.seg-wiedza-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 24px; }
+  .seg.seg-wiedza.seg-wiedza-5 button, .seg.seg-wiedza.seg-wiedza-5 button:nth-child(4), .seg.seg-wiedza.seg-wiedza-5 button:nth-child(5) { grid-column: span 1; border-top: 0; }
+  .seg.seg-wiedza.seg-wiedza-5 button:nth-child(4) { border-left: 1px solid var(--outline); }
+}
+
+/* Wiedza → Badania v1 (build 0.8.5-67): wspólne style z Objawami (obj-*), tu tylko bloki opisowe i czerwone flagi. */
+.bad-block-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bad-block-list li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
+.bad-block-label { flex: none; min-width: 44px; max-width: 45%; padding: 2px 8px; border-radius: 8px; background: var(--ocb-l, #e2e8f0); color: #1b1b1f; font-weight: 800; font-size: 13px; text-align: center; overflow-wrap: anywhere; }
+:root[data-mode="dark"] .bad-block-label { background: var(--ocb-d, #334155); color: #f1f3f8; }
+.bad-block-detail { min-width: 0; overflow-wrap: anywhere; }
+.obj-sec.red { border-left: 5px solid var(--error); }
+.obj-sec.red .obj-sec-t { color: var(--error); }
+.bad-sources { padding: 4px 2px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--on-surface-variant); }
+.bad-sources h2 { margin: 0; font-size: 14px; }
+.bad-sources ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; line-height: 1.4; }
 .obj-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 6px 9px; border-radius: 24px; border: 1.5px solid var(--oc, var(--outline)); background: var(--surface); color: var(--oc, var(--on-surface)); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .obj-chip .obj-chip-chk { display: none; font-weight: 900; }
 .obj-chip[aria-pressed="true"] { background: var(--ocb, var(--secondary-container)); border-color: var(--ocb, transparent); color: var(--oc, var(--on-surface)); }

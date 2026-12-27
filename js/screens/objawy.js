@@ -1,6 +1,7 @@
 /**
  * Wiedza → Objawy kliniczne v1 (spec Projektanta spec-wiedza-objawy-v1.md v1.1), build 0.8.5-55.
- * Dane: content/objawy-wiedza-v1.json (kopia 1:1 od Doktora House, md5 ee93199320a033008fe579d1ea87c59d).
+ * Dane: content/objawy-wiedza-v1.2.json (kopia 1:1 od Doktora House, md5 ca77172ae77cadfa47c57469c404b883) — build 0.8.5-67:
+ * 48 kart (41 dotychczasowych + GCS + 6 kart nowej kategorii „Rękoczyny”). Chipy kategorii zawsze zawijane w wiersze (układ D, bez przewijania poziomego).
  * SVG Etapu 1: content/objawy/ (19 plików + manifest, kopia 1:1 od Projektanta).
  *
  * Mapowanie SVG: JSON nie ma pola cardType ani nazwy pliku (svgAssetId to np. "svg-goldflam"), a triady i część
@@ -15,7 +16,7 @@ import { h, icon } from "../ui.js";
 import { subScreen, loadJSON, loadIndex, go } from "../core.js";
 import { loadAlgorytmy } from "./algorytmy.js";
 
-export const OBJAWY_URL = "./content/objawy-wiedza-v1.json";
+export const OBJAWY_URL = "./content/objawy-wiedza-v1.2.json";
 export const SVG_DIR = "./content/objawy/";
 export const MANIFEST_URL = SVG_DIR + "objawy-svg-etap1-manifest-v1.json";
 const SVG_ID_ALIASES = { "sym-chvostek": "sym-chwostek", "sym-crt": "sym-nawrot-wlosniczkowy" };
@@ -32,6 +33,9 @@ const SCENARIO_MAP = {
   "08-przedawkowanie-opioidow": "opioidy-01",
   "09-zaostrzenie-pochp": "pochp-01",
   "10-kolka-nerkowa": "kolka-01",
+  // build 0.8.5-67: karty v1.2 (np. Chwyt Rauteka) odsyłają też do kart 11 i 12
+  "11-pacjent-psychiatryczny-przymus": "psychiatria-przymus-01",
+  "12-triage-zdarzenie-masowe": "triage-masowe-01",
 };
 
 export const norm = (s) => String(s ?? "").toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
@@ -115,8 +119,8 @@ export async function objawyPanel() {
     chips.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
     draw();
   } }, h("span", { class: "obj-chip-chk", "aria-hidden": "true" }, "✓"), d.label));
-  // 7+ kategorii (+ Wszystkie): pasek przewijany poziomo (reguła skalowania ze specyfikacji 2.4)
-  const chipsWrap = h("div", { class: "obj-chips" + (raw.categories.length >= 7 ? " chips-scrollable" : ""), role: "group", "aria-label": "Filtruj objawy według kategorii", "data-testid": "obj-chips" }, chips);
+  // Układ D (decyzja Michała): chipy kategorii zawsze zawijają się w wiersze — bez poziomego przewijania, także przy 7 kategoriach.
+  const chipsWrap = h("div", { class: "obj-chips obj-chips-wrap", role: "group", "aria-label": "Filtruj objawy według kategorii", "data-testid": "obj-chips" }, chips);
 
   const input = h("input", { type: "search", "data-testid": "obj-szukaj", placeholder: "Szukaj objawu lub triady, np. Goldflam, Kernig, Becka...", autocomplete: "off", "aria-label": "Szukaj objawu lub triady" });
   const clear = h("button", { type: "button", class: "obj-clear", "aria-label": "Wyczyść wyszukiwanie", "data-testid": "obj-clear", hidden: true, onclick: () => { input.value = ""; q = ""; clear.hidden = true; draw(); input.focus(); } }, "×");
