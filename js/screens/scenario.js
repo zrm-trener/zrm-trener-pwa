@@ -60,11 +60,36 @@ export function limitText(sc, daily = false) {
   return t;
 }
 
+/**
+ * Czy tekst banera zaczyna się już od statusu recenzji (np. „Treść do weryfikacji · …”), niezależnie od wielkości liter
+ * i od kropki / dwukropka / myślnika po statusie. Wtedy statusu nie doklejamy drugi raz.
+ */
+export function bannerRepeatsStatus(status, banner) {
+  const norm = (t) => String(t || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
+  const st = norm(status).replace(/[\s.:;,·—–-]+$/u, "");
+  const bn = norm(banner);
+  if (!st || !bn.startsWith(st)) return false;
+  const rest = bn.slice(st.length);
+  return rest === "" || /^[\s.:;,·—–-]/u.test(rest);
+}
+/** Części banera: [status do pogrubienia albo null, tekst banera]. Baner jest zawsze widoczny — usuwamy tylko powtórzony prefiks. */
+export function reviewBannerParts(sc) {
+  const body = sc?.banner || "Treść w trakcie recenzji medycznej";
+  const status = sc?.reviewStatus || "";
+  return [status && !bannerRepeatsStatus(status, body) ? status : null, body];
+}
 /** Baner „treść w recenzji” — na briefingu, w omówieniu i na karcie wiarygodności (tekst z pliku scenariusza). */
 export function reviewBanner(sc) {
   if (!sc || (sc.status !== "testowy" && !sc.reviewStatus)) return null;
+  const [status, body] = reviewBannerParts(sc);
   return h("div", { class: "warn-box", role: "note", "data-testid": "review-banner" }, icon("warn"),
-    h("span", {}, sc.reviewStatus ? h("b", {}, `${sc.reviewStatus}. `) : null, sc.banner || "Treść w trakcie recenzji medycznej"));
+    h("span", {}, status ? h("b", {}, `${status}. `) : null, body));
+}
+/** Tekst banera do eksportu omówienia (ta sama deduplikacja co na ekranie). */
+export function reviewBannerLine(sc) {
+  if (!sc?.banner) return null;
+  const [status, body] = reviewBannerParts(sc);
+  return status ? `${status}. ${body}` : body;
 }
 
 /** Karta uproszczona (np. 07): widoczny znacznik i notka z pliku scenariusza — na briefingu, w omówieniu i na karcie wiarygodności. */
@@ -715,7 +740,7 @@ function debriefText(r, sc, sum) {
       ].filter(Boolean);
     }),
     withDot(sourceInfo(sc).short || T.ERC_LABEL),
-    sc?.banner ? `${sc.reviewStatus ? `${sc.reviewStatus}. ` : ""}${sc.banner}` : null,
+    reviewBannerLine(sc),
     `Treść: ${contentLabel(sc)}. ${T.T9short}`,
     T.T15,
     `Aplikacja ${APP_VERSION}`,

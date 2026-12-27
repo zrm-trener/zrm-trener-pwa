@@ -220,8 +220,23 @@ export const resultOf = (a, variant) => a?.resultByVariant?.[variant] ?? a?.resu
 export const EKG_MEASURE_DELAY_SEC = 10;
 /** Akcja pomiaru EKG: id a-ekg / r-ekg / ...-ekg-... albo etykieta zaczynająca się od "EKG". */
 export const isEkgAction = (a) => /(^|-)(ekg|ecg)(-|$)/i.test(String(a?.id || "")) || /^\s*(ponown\S*\s+)?(EKG|ECG)\b/i.test(String(a?.label || ""));
-/** Efektywny czas pomiaru (s): EKG zawsze EKG_MEASURE_DELAY_SEC, pozostałe akcje - delaySec z karty. */
-export const measureDelaySec = (a) => (isEkgAction(a) ? EKG_MEASURE_DELAY_SEC : Math.max(0, Number(a?.delaySec) || 0));
+/** Jednolity czas pomiaru ciśnienia tętniczego (RR / NIBP) we wszystkich kartach (decyzja Pawła, 27.12.2026): 10 s, niezależnie od "delaySec" w JSON karty. */
+export const NIBP_MEASURE_DELAY_SEC = 10;
+/**
+ * Akcja pomiaru ciśnienia tętniczego: id a-nibp / r-nibp / ...-rr-... / ...-cisnienie..., parametr "rr" / "nibp" / "bp" w reveals
+ * albo etykieta z "NIBP", "ciśnieniomierz" lub "pomiar(em) ciśnienia" (np. karta 07: r-krazenie „Powtórz pomiar ciśnienia…”).
+ * Ocena tętna / krążenia bez pomiaru ciśnienia (np. karta 06 a-tetno) nie jest tu łapana.
+ */
+export const isNibpAction = (a) => {
+  const id = String(a?.id || "");
+  const label = String(a?.label || "");
+  const reveals = Array.isArray(a?.reveals) ? a.reveals.map((k) => String(k).toLowerCase()) : [];
+  return /(^|-)(nibp|rr|bp|cisnienie|cisnieniomierz)(-|$)/i.test(id)
+    || reveals.some((k) => k === "rr" || k === "nibp" || k === "bp" || k === "cisnienie")
+    || /\bNIBP\b|ciśnieniomierz|cisnieniomierz|pomiar\S*\s+ci[śs]nienia/i.test(label);
+};
+/** Efektywny czas pomiaru (s): EKG zawsze EKG_MEASURE_DELAY_SEC, ciśnienie tętnicze zawsze NIBP_MEASURE_DELAY_SEC, pozostałe akcje - delaySec z karty. */
+export const measureDelaySec = (a) => (isEkgAction(a) ? EKG_MEASURE_DELAY_SEC : isNibpAction(a) ? NIBP_MEASURE_DELAY_SEC : Math.max(0, Number(a?.delaySec) || 0));
 
 /* ---------------- assessment ---------------- */
 /** Stan pomiarów w chwili `el` (ms od wejścia w krok). Pomiar w toku w chwili końca kroku przepada. */
