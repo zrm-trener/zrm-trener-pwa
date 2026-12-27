@@ -1,0 +1,51 @@
+/* Wenfloniusz — komponent maskotki v1. Tokeny ze specyfikacji Projektanta (WCAG). */
+.wenfl { --wenfl-container:#d8e2ff; --wenfl-on-container:#021a40; --wenfl-state:#005ac1; --wenfl-avatar-bg:#e8eef6;
+  color: var(--wenfl-on-container); background: var(--wenfl-container); border-radius: 16px; }
+.wenfl--start   { --wenfl-container:#d8e2ff; --wenfl-on-container:#021a40; --wenfl-state:#005ac1; }
+.wenfl--hint    { --wenfl-container:#b3ecf5; --wenfl-on-container:#001f23; --wenfl-state:#006973; }
+.wenfl--success { --wenfl-container:#bdeecc; --wenfl-on-container:#002111; --wenfl-state:#006d42; }
+.wenfl--warning { --wenfl-container:#ffdcc0; --wenfl-on-container:#2d1600; --wenfl-state:#b76900; }
+.wenfl--critical{ --wenfl-container:#ffdad6; --wenfl-on-container:#410002; --wenfl-state:#ba1a1a; }
+:root[data-mode="dark"] .wenfl { --wenfl-avatar-bg:#1f2937; }
+:root[data-mode="dark"] .wenfl--start   { --wenfl-container:#33466e; --wenfl-on-container:#d8e2ff; --wenfl-state:#adc6ff; }
+:root[data-mode="dark"] .wenfl--hint    { --wenfl-container:#0c4e56; --wenfl-on-container:#b3ecf5; --wenfl-state:#4aebfe; }
+:root[data-mode="dark"] .wenfl--success { --wenfl-container:#234f36; --wenfl-on-container:#bdeecc; --wenfl-state:#77daa1; }
+:root[data-mode="dark"] .wenfl--warning { --wenfl-container:#643e17; --wenfl-on-container:#ffdcc0; --wenfl-state:#ffb875; }
+:root[data-mode="dark"] .wenfl--critical{ --wenfl-container:#93000a; --wenfl-on-container:#ffdad6; --wenfl-state:#ff6154; }
+
+.wenfl--compact { display:flex; align-items:center; gap:12px; padding:8px; min-height:68px; }
+.wenfl__avatar { flex:0 0 52px; width:52px; height:52px; border-radius:50%; overflow:hidden;
+  background: var(--wenfl-avatar-bg); border:2px solid var(--wenfl-state); box-sizing:border-box; }
+.wenfl__avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+.wenfl__avatar--lg { flex-basis:72px; width:72px; height:72px; }
+.wenfl__avatar--xl { flex-basis:80px; width:80px; height:80px; }
+.wenfl__text { flex:1 1 auto; font-size:15px; line-height:20px; margin:0; min-width:0; overflow-wrap:anywhere; }
+.wenfl__close { flex:0 0 48px; width:48px; height:48px; border:0; background:transparent; color:inherit; font-size:26px; line-height:1; border-radius:12px; cursor:pointer; }
+.wenfl--oneline .wenfl__text { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+.wenfl--reaction { display:flex; align-items:center; gap:12px; padding:10px 12px; }
+.wenfl__figure { flex:0 0 144px; width:144px; }
+.wenfl__figure img { width:100%; height:auto; object-fit:contain; display:block; }
+.wenfl__body { flex:1 1 auto; min-width:0; }
+.wenfl__body > * + * { margin-top:6px; }
+.wenfl__title { display:block; font-size:16px; line-height:22px; }
+.wenfl--reaction .small, .wenfl--reaction p, .wenfl--reaction b { color: inherit; }
+@media (max-width: 379px) {
+  .wenfl__figure { flex-basis:120px; width:120px; }
+}
+
+.wenfl-hint-wrap { display:flex; flex-direction:column; align-items:stretch; gap:8px; }
+.wenfl-hint-btn { align-self:flex-start; min-height:48px; min-width:48px; }
+.wenfl[hidden] { display:none !important; }
+
+.wenfl-note { display:flex; align-items:flex-start; gap:12px; }
+.wenfl-note > .wenfl__avatar { margin-top:2px; }
+.wenfl-note > .wenfl-note__text { flex:1 1 auto; min-width:0; }
+
+@keyframes wenfl-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+.wenfl { animation: wenfl-in 200ms cubic-bezier(0.2, 0, 0, 1); }
+@media (prefers-reduced-motion: reduce) { .wenfl { animation:none; } }
+:root[data-motion="reduce"] .wenfl { animation:none; }
+
+.result-card .wenfl--debrief { margin-top:4px; }
+.wenfl--debrief .wenfl__body .h2 { color: inherit; }

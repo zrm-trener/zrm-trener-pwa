@@ -2,13 +2,25 @@
  * CACHE_VERSION podbija tools/bump-version.sh przy każdym wdrożeniu.
  * Nowy SW instaluje się w tle i CZEKA; aplikacja sama decyduje, kiedy go włączyć
  * (nigdy w trakcie scenariusza ani quizu) — wiadomość SKIP_WAITING. */
-const CACHE_VERSION = "zrm-trener-0.8.5-62";
+const CACHE_VERSION = "zrm-trener-0.8.5-64";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./css/themes.css",
   "./css/styles.css",
+  "./css/wenfloniusz.css",
+  "./js/wenfloniusz.js",
+  "./maskotka/wenfloniusz-powitanie-avatar-v1.webp",
+  "./maskotka/wenfloniusz-powitanie-karta-v1.webp",
+  "./maskotka/wenfloniusz-wskazowka-avatar-v1.webp",
+  "./maskotka/wenfloniusz-wskazowka-karta-v1.webp",
+  "./maskotka/wenfloniusz-sukces-avatar-v1.webp",
+  "./maskotka/wenfloniusz-sukces-karta-v1.webp",
+  "./maskotka/wenfloniusz-uwaga-avatar-v1.webp",
+  "./maskotka/wenfloniusz-uwaga-karta-v1.webp",
+  "./maskotka/wenfloniusz-blad-krytyczny-avatar-v1.webp",
+  "./maskotka/wenfloniusz-blad-krytyczny-karta-v1.webp",
   "./js/app.js",
   "./js/core.js",
   "./js/ui.js",

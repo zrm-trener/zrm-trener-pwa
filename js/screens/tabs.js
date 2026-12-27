@@ -11,6 +11,7 @@ import { algorytmyPanel, algorytmDetailScreen, loadAlgorytmy } from "./algorytmy
 import { objawyPanel } from "./objawy.js";
 import { dailyQuizEntryCard } from "./daily-quiz.js";
 import { prasowkaStartCard } from "./prasowka.js";
+import { startWelcome, fitStartWelcome, wenflCompact, wenflAvatar } from "../wenfloniusz.js";
 
 /* ---------------- Start ---------------- */
 /** Odmiana „dzień / dni” — jedna funkcja dla Startu i Postępów. */
@@ -54,6 +55,7 @@ export async function startScreen() {
 
   return tabScreen("start", "Start", [
     h("div", {}, h("h2", { class: "h1" }, greet), h("p", { class: "muted" }, sub)),
+    startWelcome(),
     installEntry(),
     h("section", { class: "card hero streak-card", "aria-label": "Seria i cel dnia" },
       h("div", { class: "row" }, h("b", { class: "grow" }, `Seria: ${dniLabel(streak)}`), h("span", { class: "small tnum" }, `Cel: ${Math.min(doneToday, goal)} z ${goal}`)),
@@ -78,6 +80,13 @@ export async function startScreen() {
       })),
     t15Footer(),
   ], { brand: true });
+}
+
+/** Po wstawieniu Startu do DOM: dymek nie może wypchnąć głównego CTA poza pierwszy ekran. */
+export function fitStartScreen(root) {
+  const bubble = root?.querySelector?.("[data-testid=wenfl-start]");
+  const cta = root?.querySelector?.("[data-testid=continue]");
+  if (bubble && cta) fitStartWelcome(bubble, cta);
 }
 
 /* ---------------- Nauka ---------------- */
@@ -275,7 +284,7 @@ function richLessonScreen(n, p, l) {
       if (last) finish();
       body.append(
         h("p", { class: ok ? "ok-box" : "bad-box", role: "status", "data-testid": "lesson-verdict" }, h("b", {}, ok ? "Poprawna odpowiedź. " : "Niepoprawna odpowiedź. "), ok ? "" : `Poprawna: ${q.options.find((x) => x.id === q.correctId)?.text || ""}`),
-        q.explanation ? h("div", { class: "card lesson-expl", "data-testid": "lesson-explanation" }, h("p", { class: "overline" }, "Wyjaśnienie"), h("p", {}, q.explanation)) : null,
+        q.explanation ? h("div", { class: "card lesson-expl wenfl-note", "data-testid": "lesson-explanation" }, wenflAvatar("wskazowka", 52), h("div", { class: "wenfl-note__text" }, h("p", { class: "overline" }, "Wyjaśnienie"), h("p", {}, q.explanation))) : null,
         q.source ? h("p", { class: "small lesson-source", "data-testid": "lesson-source" }, h("b", {}, "Źródło: "), q.source) : null,
         last ? back() : h("button", { class: "btn btn-filled btn-block", "data-testid": "lesson-quiz-next", onclick: () => showQuestion(qi + 1) }, `Następne pytanie (${qi + 2} z ${qs.length})`),
         multi ? h("p", { class: "small muted", "data-testid": "lesson-quiz-score" }, `Dotychczas poprawnie: ${score} z ${qi + 1}`) : null);
@@ -292,7 +301,9 @@ function richLessonScreen(n, p, l) {
       h("p", { class: "overline" }, s.heading), s.paragraphs.map((t) => h("p", {}, t)),
       s.bullets.length ? h("ul", { class: "lesson-list" }, s.bullets.map((b) => h("li", {}, b))) : null)
     : h("section", { class: "card lesson-section", "data-testid": `lesson-section-${i + 1}` },
-      s.heading ? h("h2", { class: "h3 lesson-h" }, s.heading) : null,
+      s.heading ? (/pułapk|uwaga|ostrzeż/i.test(s.heading)
+        ? h("div", { class: "wenfl-note", "data-testid": "wenfl-lesson-warning" }, wenflAvatar("uwaga", 52), h("h2", { class: "h3 lesson-h wenfl-note__text" }, s.heading))
+        : h("h2", { class: "h3 lesson-h" }, s.heading)) : null,
       s.paragraphs.map((t) => h("p", {}, t)),
       s.bullets.length ? h("ul", { class: "lesson-list" }, s.bullets.map((b) => h("li", {}, b))) : null)),
     kc ? h("aside", { class: "lesson-key", role: "note", "data-testid": "lesson-keychange" },

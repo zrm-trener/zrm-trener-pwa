@@ -4,6 +4,7 @@ import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSo
 import { isPlayable, isExtended, hasHiddenMonitor } from "../interactive.js";
 import { countDecisionSteps } from "../scoring.js";
 import { renderStep, interactiveDebrief, studentText, splitQuestion, situationAndQuestion } from "./steps.js";
+import { hintToggle, previousStepBanner, wenflReaction, wenflAvatar } from "../wenfloniusz.js";
 import { displayOrder } from "../shuffle.js";
 import { monitorView, createMonitorTracker } from "./monitor.js";
 /** Rola gracza z karty; placeholder w nawiasie kwadratowym („[… DO UZUPEŁNIENIA …]”) nie jest pokazywany uczniowi. */
@@ -223,6 +224,11 @@ export async function playScreen(id, query) {
     saveSession({ scenarioId: sc.id, daily: play.daily, runId: play.runId, engine: engine.serialize(), pendingTimeout });
   }
 
+  function revealStepBanner() {
+    if (!body.querySelector(".wenfl--step-banner")) return;
+    window.scrollTo(0, 0);
+  }
+
   function renderBody(snap) {
     const node = snap.node;
     renderedNode = snap.nodeId;
@@ -251,10 +257,13 @@ export async function playScreen(id, query) {
       h("section", { class: "monitor", "aria-label": "Monitor" },
         h("div", { class: "mgrid" }, shown.map(mp)),
         h("div", { class: "all" }, h("button", { onclick: () => allParams(snap), "data-testid": "all-params" }, `Wszystkie parametry (${sc.paramSchema.length}) ▾`))),
+      previousStepBanner(snap),
       h("p", { class: "question", id: "q" }, node.description),
+      hintToggle(splitQuestion(node.description).hint || "Podpowiedź: przeczytaj uważnie pytanie i sprawdź parametry na monitorze."),
       snap.unlimited ? h("p", { class: "small no-limit-note", "data-testid": "no-limit-note" }, icon("clock"), `Krok ${NO_LIMIT}.`) : null,
       nodeMarks.length ? h("div", { class: "rvrow", "data-testid": "node-marks" }, nodeMarks) : null,
       h("div", { class: "options", role: "group", "aria-labelledby": "q" }, opts));
+    revealStepBanner();
   }
 
   /** Format rozszerzony (karta 09+): monitor z ukrytymi parametrami, kroki interaktywne, ścieżka ALS. */
@@ -267,7 +276,8 @@ export async function playScreen(id, query) {
     const head = [
       devBanner(sc, snap),
       monView.el,
-      nzk ? h("div", { class: "crit-box", role: "alert", "data-testid": "nzk-banner" }, h("b", {}, "Nagłe zatrzymanie krążenia — ścieżka ALS."), h("p", { class: "xs" }, "Po NZK scenariusz jest niezaliczony; kroki ALS są oceniane i wliczane do wyniku.")) : null,
+      previousStepBanner(snap),
+      nzk ? h("div", { class: "crit-box wenfl-note", role: "alert", "data-testid": "nzk-banner" }, wenflAvatar("uwaga", 52), h("div", { class: "wenfl-note__text" }, h("b", {}, "Nagłe zatrzymanie krążenia — ścieżka ALS."), h("p", { class: "xs" }, "Po NZK scenariusz jest niezaliczony; kroki ALS są oceniane i wliczane do wyniku."))) : null,
     ];
     if (node.type === "decision") {
       const opts = displayOrder(node.options, node).map((o, i) => h("button", { class: "opt", "data-testid": `opt-${o.id}`, onclick: (e) => choose(o.id, e.currentTarget) },
@@ -278,8 +288,10 @@ export async function playScreen(id, query) {
         dsit ? h("p", { class: "small ix-situation" }, dsit) : null,
         h("p", { class: "question", id: "q", tabindex: "-1" }, dq.q),
         dq.hint ? h("p", { class: "xs muted" }, dq.hint) : null,
+        hintToggle(dq.hint || "Podpowiedź: przeczytaj uważnie pytanie i sprawdź parametry na monitorze."),
         h("div", { class: "options", role: "group", "aria-labelledby": "q" }, opts));
       body.classList.add("ix-body");
+      revealStepBanner();
       return;
     }
     stepView = renderStep(node, snap, {
@@ -289,6 +301,7 @@ export async function playScreen(id, query) {
     placeStatusText(snap, stepView.el);
     body.replaceChildren(...head.filter(Boolean), stepView.el);
     body.classList.add("ix-body");
+    revealStepBanner();
   }
 
   /** statusText zapisu poprzedniego kroku (np. komunikat kombinacji leków, paramsAfterCombos[].message): istniejący dymek stanu pacjenta (.patient-bubble, role=status, aria-live=polite)
@@ -394,7 +407,10 @@ export async function playScreen(id, query) {
         h("p", {}, `Krok ${stepNo} · limit ${node.timeLimitSec} s. Brak decyzji też jest decyzją: stan pacjenta zmienił się zgodnie z przebiegiem scenariusza.`),
         h("div", { class: "monitor", style: { padding: "12px 14px" } }, h("p", { class: "ml" }, "Zmiana parametrów"), h("p", { style: { fontWeight: 800, color: String(node.timeout?.consequence || "[").startsWith("[") ? "inherit" : "var(--mon-alarm)" } }, node.timeout?.consequence || "[zmiana stanu — po recenzji klinicznej]")),
         !crit ? h("p", { class: "small", "data-testid": "timeout-rule" }, "Koniec czasu w kroku oznacza wynik „Niezaliczony”.") : null,
-        crit ? h("div", { class: "crit-box" }, h("div", { class: "row" }, h("span", { style: { color: "var(--krytycznie-main)", "--ico-on": "var(--krytycznie-on)" } }, icon("octagon")), h("b", {}, "Błąd krytyczny")), h("p", { class: "small" }, `${node.timeout?.criticalLabel || "[nazwa błędu]"}. Błąd krytyczny wyklucza zaliczenie scenariusza; możesz go dokończyć, by przećwiczyć dalsze kroki.`)) : null,
+        crit ? wenflReaction("blad-krytyczny", [
+          h("b", { class: "wenfl__title" }, "Błąd krytyczny"),
+          h("p", { class: "small" }, `${node.timeout?.criticalLabel || "[nazwa błędu]"}. Błąd krytyczny wyklucza zaliczenie scenariusza; możesz go dokończyć, by przećwiczyć dalsze kroki.`),
+        ], { variant: "avatar", avatarSize: 72, role: "alert", testid: "wenfl-critical-timeout" }) : null,
         h("div", { class: "spacer" }),
         !nextIsEnd ? h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": "timeout-next", onclick: () => { ov.remove(); overlayOpen = false; pendingTimeout = null; engine.resume(); persist(); renderBody(engine.getSnapshot()); } }, `Dalej: krok ${stepNo + 1}`) : null,
         h("button", { class: `btn ${nextIsEnd ? "btn-filled btn-big" : "btn-outline"} btn-block`, "data-testid": "timeout-debrief", onclick: () => { ov.remove(); overlayOpen = false; pendingTimeout = null; if (!engine.getSnapshot().finished) engine.abort(); finish(engine.getSnapshot()); } }, nextIsEnd ? "Zobacz omówienie" : "Zakończ i zobacz omówienie"),
@@ -638,6 +654,8 @@ export async function debriefScreen(resultId) {
   } }, h("span", {}, `${restLabel} ⌄`)) : null;
   return subScreen("omowienie", "Omówienie", [
     h("section", { class: `result-card ${cls}`, "data-testid": "result" },
+      sum.passed ? wenflReaction("sukces", [h("b", { class: "wenfl__title" }, "Dobra robota, scenariusz zaliczony!")], { variant: "card", testid: "wenfl-success", className: "wenfl--debrief" })
+        : sum.critIdx >= 0 ? wenflReaction("blad-krytyczny", [h("b", { class: "wenfl__title" }, "Niezaliczony — błąd krytyczny"), h("p", { class: "small" }, "Zobacz, w którym kroku.")], { variant: "card", testid: "wenfl-critical-debrief", className: "wenfl--debrief" }) : null,
       h("div", { class: "row" }, icon(sum.passed ? "checkCircle" : sum.critIdx >= 0 ? "octagon" : "xSquare"), h("div", {}, h("b", { class: "h2", style: { display: "block" }, "data-testid": "verdict" }, sum.passed ? "Zaliczony" : "Niezaliczony"), h("span", { class: "small", "data-testid": "verdict-sub" }, sum.text.split(" / ").slice(1).join(" / ")))),
       h("div", { class: "nums" }, h("div", {}, h("b", {}, `${sum.verdict.correct} z ${sum.verdict.total}`), h("span", { class: "xs" }, "decyzji trafnych")), h("div", {}, h("b", {}, `${avg} s`), h("span", { class: "xs" }, "śr. czas decyzji"))),
       h("p", { class: "xs", "data-testid": "verdict-rule" },

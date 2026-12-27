@@ -6,6 +6,7 @@
 import { h, icon } from "../ui.js";
 import { subScreen, go, loadJSON, runtime, openFeedback, plural } from "../core.js";
 import { shuffle, displayOrder } from "../shuffle.js";
+import { wenflAvatar, wenflReaction } from "../wenfloniusz.js";
 import {
   getState,
   updateState,
@@ -360,9 +361,8 @@ export async function dailyQuizScreen(_, query) {
           ok ? "" : `Poprawna: ${correctOpt?.text || ""}`),
         q.explanation
           ? h("div", { class: "card lesson-expl", "data-testid": "dq-explanation" },
-              h("p", { class: "overline" }, "Wyjaśnienie"),
-              h("p", {}, q.explanation),
-              q.commonErrorNote ? h("p", { class: "small muted", style: { marginTop: "6px" } }, h("b", {}, "Częsta pułapka: "), q.commonErrorNote) : null)
+              h("div", { class: "wenfl-note", "data-testid": "wenfl-quiz-hint" }, wenflAvatar("wskazowka", 52), h("div", { class: "wenfl-note__text" }, h("p", { class: "overline" }, "Wyjaśnienie"), h("p", {}, q.explanation))),
+              q.commonErrorNote ? h("div", { class: "wenfl-note", style: { marginTop: "8px" }, "data-testid": "wenfl-quiz-warning" }, wenflAvatar("uwaga", 52), h("p", { class: "small muted wenfl-note__text", style: { marginTop: "6px" } }, h("b", {}, "Częsta pułapka: "), q.commonErrorNote)) : null)
           : null,
         q.source
           ? h("p", { class: "small lesson-source", "data-testid": "dq-source" }, h("b", {}, "Źródło: "), q.source)
@@ -405,6 +405,7 @@ export async function dailyQuizScreen(_, query) {
     body.replaceChildren(
       dailyQuizLabels(meta),
       h("section", { class: "card stack", "data-testid": "dq-summary" },
+        pct >= 50 ? wenflReaction("sukces", [h("b", { class: "wenfl__title" }, "Dobra robota, quiz zaliczony!")], { variant: "card", testid: "wenfl-quiz-success", className: "wenfl--debrief" }) : null,
         h("div", { class: "row", style: { alignItems: "center", gap: "10px" } },
           h("span", { class: "dq-done-check", "aria-hidden": "true" }, icon("check")),
           h("div", { class: "grow" },
