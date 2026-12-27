@@ -82,7 +82,7 @@ export async function startScreen() {
   ], { brand: true });
 }
 
-/** Po wstawieniu Startu do DOM: dymek nie może wypchnąć głównego CTA poza pierwszy ekran. */
+/** Po wstawieniu Startu do DOM: na niskim ekranie dymek dostaje kompaktowy jeden wiersz (nigdy nie jest usuwany automatycznie). */
 export function fitStartScreen(root) {
   const bubble = root?.querySelector?.("[data-testid=wenfl-start]");
   const cta = root?.querySelector?.("[data-testid=continue]");

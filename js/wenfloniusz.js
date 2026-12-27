@@ -86,7 +86,9 @@ export function startWelcome() {
   });
 }
 
-/** Jeśli dymek wypycha główne CTA poza pierwszy ekran: najpierw jeden wiersz, potem pominięcie. */
+/** Jeśli dymek wypycha główne CTA poza pierwszy ekran: kompaktowy jeden wiersz.
+ *  Dymek NIGDY nie jest usuwany automatycznie (decyzja Pawła: na telefonie Wenfloniusz na Starcie ma być zawsze widoczny) —
+ *  znika tylko po ręcznym zamknięciu krzyżykiem × (zapamiętanym w localStorage). */
 export function fitStartWelcome(bubble, cta) {
   if (!bubble || !cta || !bubble.isConnected) return;
   const nav = document.querySelector(".navbar, nav.bottom-nav, nav");
@@ -94,8 +96,6 @@ export function fitStartWelcome(bubble, cta) {
   const ctaBottom = () => cta.getBoundingClientRect().bottom;
   if (ctaBottom() <= limit) return;
   bubble.classList.add("wenfl--oneline");
-  if (ctaBottom() <= limit) return;
-  bubble.remove();
 }
 
 /** Przycisk „Podpowiedź” + dymek wskazówki, który pojawia się dopiero po kliknięciu. */
