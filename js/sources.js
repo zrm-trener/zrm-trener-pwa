@@ -36,7 +36,14 @@ function linksFrom(full) {
 }
 
 export function sourceInfo(sc) {
-  const sf = typeof sc?.sourceFormula === "string" ? { short: sc.sourceFormula, full: sc.sourceFormula } : (sc?.sourceFormula || {});
+  const rawSf = sc?.sourceFormula;
+  // Karty 02, 03, 05, 07 i 08 v2.0 zapisują formułę źródeł jako obiekt { erc, legalNote } (bez short/full).
+  // Bez tego karta wiarygodności pokazywała komunikat techniczny „brak … (pole sourceFormula.full)”.
+  // Traktujemy erc jak formułę tekstową, a legalNote dopisujemy do pełnej formuły. Pliki kart się nie zmieniają.
+  const sf = typeof rawSf === "string" ? { short: rawSf, full: rawSf }
+    : rawSf && typeof rawSf === "object" && !rawSf.short && !rawSf.full && typeof rawSf.erc === "string"
+      ? { short: rawSf.erc, full: [rawSf.erc, rawSf.legalNote].filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim().replace(/\.?$/, ".")).join(" ") }
+      : (rawSf || {});
   const short = String(sf.short || sc?.credibility?.guidelines || sc?.credibility?.ercFormula || sc?.guidelinesBasis || "").trim();
   const variant = sf.variant || (ERC_SHORT.test(short) ? "ERC" : null);
   const erc = variant === "ERC";

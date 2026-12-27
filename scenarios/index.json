@@ -49,44 +49,44 @@
       "title": "Drgawki trwające ponad 5 minut – stan padaczkowy",
       "status": "testowy",
       "category": "als",
-      "level": "Średni",
-      "estimatedMinutes": 5,
+      "level": "Średniozaawansowany",
+      "estimatedMinutes": 15,
       "free": true,
-      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
-      "file": "05-stan-padaczkowy.json"
+      "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
+      "file": "05-stan-padaczkowy-v2.0.json"
     },
     {
       "id": "pediatria-nzk-vf-01",
-      "title": "Pediatria – NZK u dziecka, VF, dawki na kg",
+      "title": "Pediatria – NZK u dziecka, dawki na kg",
       "status": "testowy",
       "category": "als",
       "level": "Zaawansowany",
-      "estimatedMinutes": 8,
+      "estimatedMinutes": 14,
       "free": true,
-      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
-      "file": "06-pediatria-nzk-vf.json"
+      "playerRole": "Ratownik medyczny – kierownik ZRM typu P",
+      "file": "06-pediatria-nzk-vf-v2.0.json"
     },
     {
       "id": "wstrzas-krwotoczny-01",
       "title": "Uraz – wstrząs krwotoczny po wypadku motocyklowym",
       "status": "testowy",
       "category": "urazy",
-      "level": "Średni",
-      "estimatedMinutes": 6,
+      "level": "Średniozaawansowany",
+      "estimatedMinutes": 15,
       "free": true,
-      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
-      "file": "07-wstrzas-krwotoczny.json"
+      "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
+      "file": "07-wstrzas-krwotoczny-v2.0.json"
     },
     {
       "id": "opioidy-01",
       "title": "Przedawkowanie opioidów – depresja oddechowa",
       "status": "testowy",
       "category": "als",
-      "level": "Podstawowy",
-      "estimatedMinutes": 5,
+      "level": "Średniozaawansowany",
+      "estimatedMinutes": 15,
       "free": true,
-      "playerRole": "[rola gracza — DO UZUPEŁNIENIA PRZEZ RECENZENTA]",
-      "file": "08-przedawkowanie-opioidow.json"
+      "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
+      "file": "08-przedawkowanie-opioidow-v2.0.json"
     },
     {
       "id": "pochp-01",
