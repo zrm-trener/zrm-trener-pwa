@@ -20,6 +20,7 @@ import { osluchiwanieHomeScreen, osluchiwanieLessonScreen, osluchiwanieQuizScree
 import { algorytmDetailScreen } from "./screens/algorytmy.js";
 import { objawDetailScreen } from "./screens/objawy.js";
 import { jednostkiScreen } from "./screens/jednostki.js";
+import { ekgDetailScreen } from "./screens/wiedza-ekg.js";
 
 const app = document.getElementById("app");
 const BOOT_AT = Date.now();
@@ -55,6 +56,8 @@ const ROUTES = [
   [/^\/wiedza\/objawy$/, () => { sessionStorage.setItem("zrm-wiedza-seg", "objawy"); return wiedzaScreen(); }],
   [/^\/wiedza\/objawy\/([\w-]+)$/, (m) => objawDetailScreen(m[1])],
   [/^\/wiedza\/jednostki-i-stezenia$/, () => jednostkiScreen()],
+  [/^\/wiedza\/ekg$/, () => { sessionStorage.setItem("zrm-wiedza-seg", "ekg"); return wiedzaScreen(); }],
+  [/^\/wiedza\/ekg\/([\w-]+)$/, (m) => ekgDetailScreen(m[1])],
   [/^\/wiedza\/([\w-]+)$/, (m) => wiedzaItemScreen(m[1])],
   [/^\/postepy$/, postepyScreen],
   [/^\/profil$/, profilScreen],

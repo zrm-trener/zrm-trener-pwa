@@ -1,0 +1,2755 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-27",
+  "module": "Wiedza → EKG",
+  "status": "Treść do weryfikacji",
+  "reviewStatus": "Treść do weryfikacji",
+  "banner": "Treść do weryfikacji · Materiał edukacyjny, nie do użytku przy pacjencie",
+  "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie.",
+  "ercFormula": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+  "p13Notice": "Karty leków (wskazania i przeciwwskazania) znajdziesz w dziale Leki, a dawkowanie ćwiczymy wyłącznie w podsumowaniach scenariuszy.",
+  "meta": {
+    "cardCount": 20,
+    "categoryCount": 6,
+    "categoryCounts": {
+      "rytm-zatokowy": 3,
+      "czestoskurcze": 3,
+      "stemi": 4,
+      "migotanie-trzepotanie": 2,
+      "bloki-av": 4,
+      "rytmy-nzk": 4
+    },
+    "static": true,
+    "calculator": false,
+    "reviewer": "Paweł Janowicz (Recenzent 1)",
+    "stripStandard": "Paski rytmu w odprowadzeniu II, zapisy 12-odprowadzeniowe dla STEMI; przesuw 25 mm/s, cecha 10 mm/mV; rysunki powstaną później według pola stripSpec."
+  },
+  "schemaNotes": {
+    "cards": "Lista kart EKG. Każda karta ma te same pola; kolejność w obrębie kategorii wyznacza pole order.",
+    "recognitionSteps": "Jak rozpoznać zapis krok po kroku, odpowiednik pola techniqueSteps w module Badania.",
+    "assessmentBlocks": "Bloki opisowe karty (cechy zapisu, różnicowanie, lokalizacja, przyczyny) jako tablica obiektów { title, items }, gdzie każdy element ma pola label i detail.",
+    "clinicalMeaning": "Znaczenie kliniczne i kierunek postępowania w ZRM, bez dawek leków i bez energii defibrylacji lub kardiowersji.",
+    "redFlags": "Czerwone flagi w ZRM jako osobna lista, wyświetlana wyróżniona.",
+    "zrmPitfalls": "Pułapki i ograniczenia interpretacji zapisu w ZRM.",
+    "relatedCards": "Powiązane karty tego samego modułu: { cardId, name }; w UI pokazywana jest tylko nazwa.",
+    "similarSymptoms": "Powiązane karty z działu Wiedza → Objawy: { symptomId, name } — ta sama konwencja co w objawy-wiedza-v1 i badania-wiedza-v1.",
+    "relatedScenarios": "Powiązane scenariusze: { scenarioId, title } — scenarioId to nazwa pliku scenariusza bez rozszerzenia i wersji, tak jak w modułach Objawy i Badania.",
+    "stripSpec": "Wytyczne dla Projektanta i Defibrylatora Kodu do docelowego rysunku paska EKG: recordingType, lead, paperSpeed, amplitude, grid, rateBpm, keyVisualFeatures, highlightsToAnnotate, styleNote. W v1 karty są tekstowe: hasAnimation false, svgSteps pusta tablica; rysunki można dodać później bez zmiany schematu.",
+    "categories": "Architektura pozwala dopisywać kolejne działy EKG jako nowe elementy categories bez zmiany pól kart."
+  },
+  "categories": [
+    {
+      "id": "rytm-zatokowy",
+      "name": "Rytm zatokowy",
+      "chipLabel": "Rytm zatokowy",
+      "cardCount": 3,
+      "accentLight": "#005ac1",
+      "bgLight": "#d8e2ff",
+      "accentDark": "#adc6ff",
+      "bgDark": "#33466e"
+    },
+    {
+      "id": "czestoskurcze",
+      "name": "Częstoskurcze",
+      "chipLabel": "Częstoskurcze",
+      "cardCount": 3,
+      "accentLight": "#b76900",
+      "bgLight": "#ffdcc0",
+      "accentDark": "#ffb875",
+      "bgDark": "#643e17"
+    },
+    {
+      "id": "stemi",
+      "name": "Zawał STEMI i lokalizacja",
+      "chipLabel": "STEMI",
+      "cardCount": 4,
+      "accentLight": "#a33b20",
+      "bgLight": "#ffdbd1",
+      "accentDark": "#ffb5a0",
+      "bgDark": "#5c1d0c"
+    },
+    {
+      "id": "migotanie-trzepotanie",
+      "name": "Migotanie i trzepotanie przedsionków",
+      "chipLabel": "AF i AFl",
+      "cardCount": 2,
+      "accentLight": "#3949ab",
+      "bgLight": "#dfe3ff",
+      "accentDark": "#b8c0ff",
+      "bgDark": "#2c3266"
+    },
+    {
+      "id": "bloki-av",
+      "name": "Bloki przedsionkowo-komorowe",
+      "chipLabel": "Bloki AV",
+      "cardCount": 4,
+      "accentLight": "#86419e",
+      "bgLight": "#fad7ff",
+      "accentDark": "#d489ec",
+      "bgDark": "#593c61"
+    },
+    {
+      "id": "rytmy-nzk",
+      "name": "Rytmy zatrzymania krążenia",
+      "chipLabel": "Rytmy NZK",
+      "cardCount": 4,
+      "accentLight": "#006973",
+      "bgLight": "#b3ecf5",
+      "accentDark": "#4aebfe",
+      "bgDark": "#0c4e56"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-erc-2025",
+      "citation": "Wytyczne Europejskiej Rady Resuscytacji (ERC) 2025 — zaawansowane zabiegi resuscytacyjne u dorosłych (rytmy do defibrylacji i nie do defibrylacji, przyczyny odwracalne 4H i 4T), zaburzenia rytmu z cechami niestabilności, postępowanie w ostrych zespołach wieńcowych. Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "usedFor": [
+        "ekg-rytm-zatokowy",
+        "ekg-bradykardia-zatokowa",
+        "ekg-tachykardia-zatokowa",
+        "ekg-svt",
+        "ekg-vt",
+        "ekg-tdp",
+        "ekg-stemi-kryteria",
+        "ekg-stemi-dolny",
+        "ekg-stemi-przedni-boczny",
+        "ekg-stemi-tylny",
+        "ekg-af",
+        "ekg-afl",
+        "ekg-blok-av-1",
+        "ekg-blok-av-2-mobitz1",
+        "ekg-blok-av-2-mobitz2",
+        "ekg-blok-av-3",
+        "ekg-vf",
+        "ekg-pvt",
+        "ekg-pea",
+        "ekg-asystolia"
+      ]
+    },
+    {
+      "id": "src-esc-acs-2023",
+      "citation": "Byrne R.A. i wsp., 2023 ESC Guidelines for the management of acute coronary syndromes, European Heart Journal 2023; 44(38): 3720–3826 — kryteria uniesienia ST, 12-odprowadzeniowe EKG w ciągu 10 minut od pierwszego kontaktu medycznego, odprowadzenia prawokomorowe i tylne.",
+      "usedFor": [
+        "ekg-stemi-kryteria",
+        "ekg-stemi-dolny",
+        "ekg-stemi-przedni-boczny",
+        "ekg-stemi-tylny"
+      ]
+    },
+    {
+      "id": "src-udmi-4",
+      "citation": "Thygesen K. i wsp., Fourth Universal Definition of Myocardial Infarction (2018), European Heart Journal 2019; 40(3): 237–269 — progi uniesienia ST w punkcie J, próg 0,5 mm w odprowadzeniach V7–V9 (1 mm u mężczyzn poniżej 40 lat).",
+      "usedFor": [
+        "ekg-stemi-kryteria",
+        "ekg-stemi-tylny",
+        "ekg-stemi-dolny"
+      ]
+    },
+    {
+      "id": "src-udmi-5",
+      "citation": "Fifth Universal Definition of Myocardial Infarction (ESC/ACC/AHA/WHF, 2026) — progi uniesienia ST w V2–V3 i pozostałych odprowadzeniach bez zmian względem czwartej definicji; definicja nie podaje liczbowego progu dla V7–V9.",
+      "usedFor": [
+        "ekg-stemi-kryteria",
+        "ekg-stemi-tylny"
+      ]
+    },
+    {
+      "id": "src-aha-ecg-2009",
+      "citation": "Wagner G.S. i wsp., AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram, Part VI: Acute Ischemia/Infarction, Circulation 2009 — odprowadzenia dodatkowe prawokomorowe i tylne.",
+      "usedFor": [
+        "ekg-stemi-dolny",
+        "ekg-stemi-tylny"
+      ]
+    },
+    {
+      "id": "src-ecg-books",
+      "citation": "Standardowe podręczniki elektrokardiografii i ratownictwa medycznego — rytm zatokowy, częstoskurcze, migotanie i trzepotanie przedsionków, bloki przedsionkowo-komorowe, rytmy zatrzymania krążenia, standardowy przesuw 25 mm/s i cecha 10 mm/mV.",
+      "usedFor": [
+        "ekg-rytm-zatokowy",
+        "ekg-bradykardia-zatokowa",
+        "ekg-tachykardia-zatokowa",
+        "ekg-svt",
+        "ekg-vt",
+        "ekg-tdp",
+        "ekg-stemi-kryteria",
+        "ekg-stemi-dolny",
+        "ekg-stemi-przedni-boczny",
+        "ekg-stemi-tylny",
+        "ekg-af",
+        "ekg-afl",
+        "ekg-blok-av-1",
+        "ekg-blok-av-2-mobitz1",
+        "ekg-blok-av-2-mobitz2",
+        "ekg-blok-av-3",
+        "ekg-vf",
+        "ekg-pvt",
+        "ekg-pea",
+        "ekg-asystolia"
+      ]
+    },
+    {
+      "id": "src-objawy-v12",
+      "citation": "ZRM Trener — Wiedza → Objawy kliniczne v1.2 (objawy-wiedza-v1.2): karta „Zmodyfikowany rękoczyn Valsalvy” w kategorii Rękoczyny oraz karty poszerzenia żył szyjnych, marmurkowatości, nawrotu włośniczkowego i triady Becka — zachowanie spójności merytorycznej i powiązań.",
+      "usedFor": [
+        "ekg-svt",
+        "ekg-stemi-dolny",
+        "ekg-pea"
+      ]
+    },
+    {
+      "id": "src-pwa-monitor",
+      "citation": "ZRM Trener — monitor aplikacji (pasek „EKG · odprowadzenie II”, krzywa zatokowa, fala VF i linia płaska) oraz scenariusz STEMI ściany dolnej v2.0 (odprowadzenia prawokomorowe V3R i V4R, teletransmisja) — spójność wytycznych do rysunków pasków EKG.",
+      "usedFor": [
+        "ekg-rytm-zatokowy",
+        "ekg-bradykardia-zatokowa",
+        "ekg-tachykardia-zatokowa",
+        "ekg-svt",
+        "ekg-vt",
+        "ekg-tdp",
+        "ekg-stemi-kryteria",
+        "ekg-stemi-dolny",
+        "ekg-stemi-przedni-boczny",
+        "ekg-stemi-tylny",
+        "ekg-af",
+        "ekg-afl",
+        "ekg-blok-av-1",
+        "ekg-blok-av-2-mobitz1",
+        "ekg-blok-av-2-mobitz2",
+        "ekg-blok-av-3",
+        "ekg-vf",
+        "ekg-pvt",
+        "ekg-pea",
+        "ekg-asystolia"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "ekg-rytm-zatokowy",
+      "order": 1,
+      "cardType": "ecg",
+      "name": "Prawidłowy rytm zatokowy",
+      "shortHint": "Miarowy rytm 60–100/min z dodatnim P w II przed każdym wąskim QRS.",
+      "aliases": [
+        "rytm zatokowy",
+        "norma EKG",
+        "sinus",
+        "załamek P",
+        "odstęp PR",
+        "QRS"
+      ],
+      "category": "rytm-zatokowy",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Rytm, w którym pobudzenie powstaje w węźle zatokowym i prawidłowo przechodzi przez przedsionki, węzeł przedsionkowo-komorowy i układ przewodzący komór. Jest punktem odniesienia, do którego porównuje się każdy inny zapis.",
+      "recognitionSteps": [
+        "Sprawdź ustawienia zapisu: przesuw 25 mm/s i cecha 10 mm/mV. Przy standardowym przesuwie jedna mała kratka (1 mm) odpowiada 0,04 s, a jedna duża kratka (5 mm) — 0,20 s.",
+        "Oceń częstość: przy rytmie miarowym policz duże kratki między dwoma kolejnymi załamkami R i podziel 300 przez tę liczbę. Prawidłowo wychodzi 60–100/min.",
+        "Oceń miarowość: odstępy między kolejnymi załamkami R są równe albo różnią się tylko nieznacznie (np. z oddechem).",
+        "Znajdź załamki P: w odprowadzeniu II są dodatnie, jednakowe i występują przed każdym zespołem QRS, a każdy QRS jest poprzedzony załamkiem P.",
+        "Zmierz odstęp PR od początku załamka P do początku zespołu QRS — jest stały i wynosi 0,12–0,20 s (3–5 małych kratek).",
+        "Zmierz szerokość zespołu QRS — jest wąski, poniżej 0,12 s (mniej niż 3 małe kratki)."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy prawidłowego rytmu zatokowego",
+          "items": [
+            {
+              "label": "Częstość",
+              "detail": "60–100/min u dorosłego w spoczynku."
+            },
+            {
+              "label": "Miarowość",
+              "detail": "Rytm miarowy; dopuszczalna niewielka zmienność związana z oddychaniem (niemiarowość oddechowa), częstsza u młodych osób."
+            },
+            {
+              "label": "Załamki P",
+              "detail": "Dodatnie w odprowadzeniu II, o jednakowym kształcie, jeden przed każdym zespołem QRS."
+            },
+            {
+              "label": "Odstęp PR",
+              "detail": "Stały, 0,12–0,20 s."
+            },
+            {
+              "label": "Zespół QRS",
+              "detail": "Wąski, poniżej 0,12 s."
+            }
+          ]
+        },
+        {
+          "title": "Systematyczna ocena każdego zapisu",
+          "items": [
+            {
+              "label": "Kolejność",
+              "detail": "Najpierw częstość, potem miarowość, załamki P, odstęp PR, szerokość QRS, a na końcu odcinek ST i załamki T."
+            },
+            {
+              "label": "Pacjent, nie tylko zapis",
+              "detail": "Ten sam zapis może oznaczać co innego u pacjenta stabilnego i u pacjenta we wstrząsie — zawsze oceniaj zapis razem ze stanem pacjenta w schemacie ABCDE."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Prawidłowy rytm zatokowy nie wyklucza choroby: pacjent z zawałem, zatorowością płucną czy krwawieniem może mieć rytm zatokowy. Zapis oceniaj razem z objawami, parametrami życiowymi i 12-odprowadzeniowym EKG, jeśli są wskazania.",
+      "redFlags": [
+        "Prawidłowy rytm zatokowy przy bólu w klatce piersiowej nie wyklucza ostrego zespołu wieńcowego — wykonaj 12-odprowadzeniowe EKG.",
+        "Prawidłowy rytm zatokowy u pacjenta z cechami wstrząsu lub dusznością wymaga szukania przyczyny, a nie uspokojenia się samym zapisem."
+      ],
+      "zrmPitfalls": [
+        "Niemiarowość oddechowa (przyspieszanie rytmu przy wdechu i zwalnianie przy wydechu) bywa mylona z migotaniem przedsionków — w niemiarowości oddechowej załamki P są zachowane.",
+        "Drżenia mięśniowe, ruch pacjenta lub źle przyklejone elektrody mogą zniekształcić zapis i utrudnić ocenę załamków P.",
+        "Przy nieprawidłowej cesze lub przesuwie szerokości i wysokości załamków wyglądają inaczej — zawsze sprawdź ustawienia zapisu."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-bradykardia-zatokowa",
+          "name": "Bradykardia zatokowa"
+        },
+        {
+          "cardId": "ekg-tachykardia-zatokowa",
+          "name": "Tachykardia zatokowa"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II (pasek rytmu); dla porównania można pokazać fragment zapisu 12-odprowadzeniowego.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Około 75/min (odstęp R–R około 4 duże kratki).",
+        "keyVisualFeatures": [
+          "Równe odstępy R–R.",
+          "Dodatni, jednakowy załamek P przed każdym zespołem QRS.",
+          "Stały odstęp PR w granicach 3–5 małych kratek.",
+          "Wąskie zespoły QRS, poniżej 3 małych kratek.",
+          "Odcinek ST w linii izoelektrycznej."
+        ],
+        "highlightsToAnnotate": [
+          "Jeden załamek P z podpisem „P”.",
+          "Odstęp PR zaznaczony klamrą z podpisem „PR 0,12–0,20 s”.",
+          "Szerokość jednego QRS zaznaczona klamrą z podpisem „QRS < 0,12 s”.",
+          "Odstęp R–R zaznaczony klamrą."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-bradykardia-zatokowa",
+      "order": 2,
+      "cardType": "ecg",
+      "name": "Bradykardia zatokowa",
+      "shortHint": "Rytm zatokowy poniżej 60/min — kiedy jest fizjologią, a kiedy alarmem.",
+      "aliases": [
+        "bradykardia",
+        "wolny rytm",
+        "sportowiec",
+        "bradykardia zatokowa"
+      ],
+      "category": "rytm-zatokowy",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Rytm zatokowy o częstości poniżej 60/min, w którym zachowane są wszystkie cechy pochodzenia zatokowego: dodatni załamek P przed każdym QRS, stały odstęp PR i zwykle wąski QRS.",
+      "recognitionSteps": [
+        "Policz częstość — jest niższa niż 60/min.",
+        "Sprawdź, czy przed każdym QRS jest dodatni załamek P w odprowadzeniu II i czy po każdym P występuje QRS.",
+        "Sprawdź, czy odstęp PR jest stały — jeśli PR się zmienia albo część załamków P nie jest przewiedziona, myśl o bloku przedsionkowo-komorowym.",
+        "Oceń pacjenta w schemacie ABCDE: ciśnienie, świadomość, ból w klatce piersiowej, objawy niewydolności serca, perfuzję obwodową.",
+        "Poszukaj przyczyny: leki zwalniające rytm, niedokrwienie ściany dolnej, hipotermia, hipoksja, wzmożone napięcie nerwu błędnego, wytrenowanie u sportowca."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "Blok AV II lub III stopnia",
+              "detail": "Część załamków P nie jest przewiedziona albo załamki P i zespoły QRS biegną niezależnie; w bradykardii zatokowej każdy P ma swój QRS, a każdy QRS swój P."
+            },
+            {
+              "label": "Rytm węzłowy (złącza)",
+              "detail": "Załamki P są niewidoczne albo ujemne i występują tuż przed QRS, w nim lub tuż po nim; QRS zwykle wąski, częstość zwykle około 40–60/min."
+            },
+            {
+              "label": "Fizjologia u sportowców",
+              "detail": "U osób wytrenowanych rytm zatokowy w spoczynku bywa wyraźnie wolniejszy niż 60/min, bez żadnych objawów."
+            }
+          ]
+        },
+        {
+          "title": "Cechy niestabilności przy bradykardii",
+          "items": [
+            {
+              "label": "Wstrząs",
+              "detail": "Niskie ciśnienie, bladość, zimna i spocona skóra, wydłużony nawrót włośniczkowy, zaburzenia świadomości."
+            },
+            {
+              "label": "Omdlenie",
+              "detail": "Omdlenie lub stan przedomdleniowy."
+            },
+            {
+              "label": "Niedokrwienie mięśnia sercowego",
+              "detail": "Ból w klatce piersiowej lub zmiany niedokrwienne w EKG."
+            },
+            {
+              "label": "Ostra niewydolność serca",
+              "detail": "Duszność, obrzęk płuc."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Bradykardia zatokowa bez objawów zwykle wymaga obserwacji i monitorowania. Przy cechach niestabilności postępuj według algorytmu bradykardii, szukaj i lecz przyczyny odwracalne oraz przygotuj się na elektrostymulację przezskórną, jeśli stan się nie poprawia. Kierunek postępowania opisują algorytmy i podsumowania scenariuszy.",
+      "redFlags": [
+        "Bradykardia z którąkolwiek cechą niestabilności: wstrząsem, omdleniem, niedokrwieniem mięśnia sercowego lub ostrą niewydolnością serca.",
+        "Bradykardia z wypadaniem zespołów QRS lub szerokimi QRS — podejrzenie bloku wysokiego stopnia.",
+        "Bradykardia z narastającymi zaburzeniami świadomości lub zatrzymaniem krążenia."
+      ],
+      "zrmPitfalls": [
+        "Wolny rytm u sportowca lub podczas snu może być fizjologiczny — decyduje stan pacjenta, nie sama liczba.",
+        "Bradykardia może być pierwszym objawem hipoksji, zwłaszcza u dzieci — zawsze oceń drożność dróg oddechowych, oddech i utlenowanie.",
+        "Leki zwalniające rytm (np. beta-adrenolityki) mogą maskować przyspieszenie rytmu jako reakcję na wstrząs."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-marmurkowatosc",
+          "name": "Marmurkowatość skóry (objaw hipoperfuzji obwodowej)"
+        },
+        {
+          "symptomId": "sym-nawrot-wlosniczkowy",
+          "name": "Nawrót włośniczkowy (CRT)"
+        }
+      ],
+      "relatedCards": [
+        {
+          "cardId": "ekg-rytm-zatokowy",
+          "name": "Prawidłowy rytm zatokowy"
+        },
+        {
+          "cardId": "ekg-blok-av-3",
+          "name": "Blok AV III stopnia (całkowity)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II (pasek rytmu).",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Około 45/min (odstęp R–R około 6–7 dużych kratek).",
+        "keyVisualFeatures": [
+          "Równe, wyraźnie wydłużone odstępy R–R.",
+          "Dodatni załamek P przed każdym zespołem QRS.",
+          "Stały, prawidłowy odstęp PR.",
+          "Wąskie zespoły QRS."
+        ],
+        "highlightsToAnnotate": [
+          "Odstęp R–R zaznaczony klamrą z podpisem częstości.",
+          "Załamki P podpisane „P”.",
+          "Mała ramka porównawcza obok: blok AV z załamkami P bez QRS, podpisana „dla porównania: blok AV”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-tachykardia-zatokowa",
+      "order": 3,
+      "cardType": "ecg",
+      "name": "Tachykardia zatokowa",
+      "shortHint": "Rytm zatokowy powyżej 100/min — zawsze szukaj przyczyny wtórnej.",
+      "aliases": [
+        "tachykardia",
+        "szybki rytm",
+        "tachykardia zatokowa",
+        "przyczyna wtórna"
+      ],
+      "category": "rytm-zatokowy",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Rytm zatokowy o częstości powyżej 100/min u dorosłego, z zachowanymi cechami pochodzenia zatokowego. W ZRM jest najczęściej reakcją na inną przyczynę, dlatego najważniejsze jest jej znalezienie.",
+      "recognitionSteps": [
+        "Policz częstość — jest wyższa niż 100/min; u dorosłych tachykardia zatokowa rzadko przekracza około 150–180/min, a im szybszy rytm, tym bardziej myśl o innym częstoskurczu.",
+        "Sprawdź miarowość — rytm jest miarowy lub prawie miarowy.",
+        "Znajdź zatokowe załamki P przed każdym QRS; przy bardzo szybkim rytmie załamek P może chować się w poprzednim załamku T.",
+        "Sprawdź, czy QRS jest wąski.",
+        "Oceń pacjenta w schemacie ABCDE i poszukaj przyczyny wtórnej."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Przyczyny wtórne, których szukasz w ZRM",
+          "items": [
+            {
+              "label": "Hipowolemia i krwawienie",
+              "detail": "Uraz, krwawienie zewnętrzne lub wewnętrzne, odwodnienie."
+            },
+            {
+              "label": "Hipoksja i niewydolność oddechowa",
+              "detail": "Niska saturacja, duszność, sinica."
+            },
+            {
+              "label": "Ból, gorączka, lęk",
+              "detail": "Silny ból, zakażenie z gorączką, pobudzenie."
+            },
+            {
+              "label": "Zatorowość płucna",
+              "detail": "Nagła duszność, ból w klatce piersiowej, tachykardia bez innej przyczyny."
+            },
+            {
+              "label": "Sepsa",
+              "detail": "Gorączka lub hipotermia, zaburzenia świadomości, cechy hipoperfuzji."
+            },
+            {
+              "label": "Inne",
+              "detail": "Niedokrwistość, nadczynność tarczycy, substancje pobudzające, odstawienie leków."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "SVT",
+              "detail": "Zwykle nagły początek i koniec, częstość zwykle powyżej 150/min, brak zatokowych załamków P lub wsteczne załamki P; tachykardia zatokowa narasta i ustępuje stopniowo."
+            },
+            {
+              "label": "Trzepotanie przedsionków 2:1",
+              "detail": "Czynność komór około 150/min; szukaj fal F o kształcie zębów piły, najlepiej w odprowadzeniach II, III, aVF i V1."
+            },
+            {
+              "label": "Migotanie przedsionków",
+              "detail": "Rytm całkowicie niemiarowy, bez załamków P."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Tachykardii zatokowej nie leczy się jak pierwotnego zaburzenia rytmu — leczy się jej przyczynę: uzupełnia utlenowanie, tamuje krwawienie, łagodzi ból, ocenia w kierunku sepsy lub zatorowości. Zwolnienie rytmu bez znalezienia przyczyny może pogorszyć stan pacjenta.",
+      "redFlags": [
+        "Tachykardia z cechami wstrząsu, zaburzeniami świadomości lub bólem w klatce piersiowej.",
+        "Tachykardia z dusznością i niską saturacją.",
+        "Częstość wyraźnie powyżej 150/min lub nagły początek — rozważ SVT lub trzepotanie przedsionków."
+      ],
+      "zrmPitfalls": [
+        "U dzieci tachykardia jest częstą odpowiedzią na gorączkę, ból i odwodnienie, ale narastająca tachykardia z innymi cechami wstrząsu jest sygnałem alarmowym.",
+        "U pacjenta przyjmującego leki zwalniające rytm tachykardia może być słabiej wyrażona mimo ciężkiego stanu.",
+        "Szybki rytm zatokowy z widocznymi załamkami P łatwo przeoczyć, jeśli ocenia się tylko liczbę na monitorze."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        },
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        },
+        {
+          "scenarioId": "09-zaostrzenie-pochp",
+          "title": "Ćwicz w scenariuszu: Zaostrzenie POChP"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-marmurkowatosc",
+          "name": "Marmurkowatość skóry (objaw hipoperfuzji obwodowej)"
+        },
+        {
+          "symptomId": "sym-nawrot-wlosniczkowy",
+          "name": "Nawrót włośniczkowy (CRT)"
+        }
+      ],
+      "relatedCards": [
+        {
+          "cardId": "ekg-rytm-zatokowy",
+          "name": "Prawidłowy rytm zatokowy"
+        },
+        {
+          "cardId": "ekg-svt",
+          "name": "Częstoskurcz nadkomorowy (SVT)"
+        },
+        {
+          "cardId": "ekg-afl",
+          "name": "Trzepotanie przedsionków (AFl)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II (pasek rytmu).",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Około 125/min.",
+        "keyVisualFeatures": [
+          "Równe, skrócone odstępy R–R.",
+          "Zatokowy załamek P przed każdym zespołem QRS, czasem częściowo nałożony na poprzedni załamek T.",
+          "Wąskie zespoły QRS."
+        ],
+        "highlightsToAnnotate": [
+          "Załamki P podpisane „P”.",
+          "Podpis częstości.",
+          "Mała ramka porównawcza z trzepotaniem 2:1 i falami F, podpisana „dla porównania: trzepotanie 2:1”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-svt",
+      "order": 1,
+      "cardType": "ecg",
+      "name": "Częstoskurcz nadkomorowy (SVT)",
+      "shortHint": "Miarowy częstoskurcz z wąskimi QRS, zwykle powyżej 150/min.",
+      "aliases": [
+        "SVT",
+        "częstoskurcz nadkomorowy",
+        "wąskozespołowy",
+        "AVNRT",
+        "napadowy częstoskurcz"
+      ],
+      "category": "czestoskurcze",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Miarowy częstoskurcz z wąskimi zespołami QRS, którego mechanizm leży powyżej rozgałęzień pęczka Hisa. Typowo zaczyna się i kończy nagle.",
+      "recognitionSteps": [
+        "Policz częstość — zwykle powyżej 150/min u dorosłego.",
+        "Oceń miarowość — odstępy R–R są równe.",
+        "Zmierz QRS — jest wąski, poniżej 0,12 s (wyjątek: SVT z aberracją przewodzenia lub blokiem odnogi, wtedy QRS jest szeroki).",
+        "Poszukaj załamków P: zatokowych załamków P zwykle nie widać; mogą być widoczne wsteczne załamki P tuż za QRS, np. jako małe zazębienie.",
+        "Oceń pacjenta pod kątem cech niestabilności.",
+        "Jeśli pacjent jest stabilny, można rozważyć rękoczyny zwiększające napięcie nerwu błędnego, np. zmodyfikowany rękoczyn Valsalvy opisany w dziale Objawy."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "Tachykardia zatokowa",
+              "detail": "Widoczne zatokowe załamki P, stopniowy początek, zwykle obecna przyczyna wtórna."
+            },
+            {
+              "label": "Trzepotanie przedsionków 2:1",
+              "detail": "Czynność komór około 150/min, fale F o kształcie zębów piły."
+            },
+            {
+              "label": "Migotanie przedsionków",
+              "detail": "Rytm całkowicie niemiarowy."
+            }
+          ]
+        },
+        {
+          "title": "Cechy niestabilności przy częstoskurczu",
+          "items": [
+            {
+              "label": "Wstrząs",
+              "detail": "Niskie ciśnienie, bladość, zimny pot, zaburzenia świadomości."
+            },
+            {
+              "label": "Omdlenie",
+              "detail": "Omdlenie lub stan przedomdleniowy."
+            },
+            {
+              "label": "Niedokrwienie mięśnia sercowego",
+              "detail": "Ból w klatce piersiowej, zmiany niedokrwienne w EKG."
+            },
+            {
+              "label": "Ostra niewydolność serca",
+              "detail": "Duszność, obrzęk płuc."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "U pacjenta stabilnego kierunek postępowania to zapis 12-odprowadzeniowego EKG, monitorowanie i rękoczyny wagalne, a przy braku efektu dalsze leczenie według algorytmu częstoskurczu. U pacjenta niestabilnego konieczna jest pilna kardiowersja. Szczegóły leczenia ćwiczymy w podsumowaniach scenariuszy.",
+      "redFlags": [
+        "SVT z którąkolwiek cechą niestabilności — wskazanie do pilnej kardiowersji.",
+        "Bardzo szybki rytm z utratą przytomności lub zatrzymaniem krążenia.",
+        "Szerokie, niemiarowe QRS u pacjenta z kołataniem — podejrzenie migotania przedsionków w zespole preekscytacji."
+      ],
+      "zrmPitfalls": [
+        "Trzepotanie przedsionków 2:1 z czynnością komór około 150/min bardzo łatwo pomylić z SVT.",
+        "SVT z aberracją daje szerokie QRS i może wyglądać jak częstoskurcz komorowy — miarowy częstoskurcz z szerokimi QRS traktuj jak VT, dopóki nie udowodnisz inaczej.",
+        "Rękoczyny wagalne dotyczą pacjenta stabilnego; przy niestabilności nie opóźniają kardiowersji."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-valsalva",
+          "name": "Zmodyfikowany rękoczyn Valsalvy"
+        }
+      ],
+      "relatedCards": [
+        {
+          "cardId": "ekg-tachykardia-zatokowa",
+          "name": "Tachykardia zatokowa"
+        },
+        {
+          "cardId": "ekg-afl",
+          "name": "Trzepotanie przedsionków (AFl)"
+        },
+        {
+          "cardId": "ekg-vt",
+          "name": "Częstoskurcz komorowy (VT)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II (pasek rytmu), dodatkowo zapis 12-odprowadzeniowy do oceny szerokości QRS.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Około 180/min.",
+        "keyVisualFeatures": [
+          "Bardzo równe, krótkie odstępy R–R.",
+          "Wąskie zespoły QRS.",
+          "Brak widocznych zatokowych załamków P; ewentualnie drobne wsteczne zazębienie tuż za QRS."
+        ],
+        "highlightsToAnnotate": [
+          "Podpis częstości.",
+          "Szerokość QRS zaznaczona klamrą.",
+          "Wsteczny załamek P oznaczony strzałką z podpisem „wsteczne P”, jeśli jest pokazany."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-vt",
+      "order": 2,
+      "cardType": "ecg",
+      "name": "Częstoskurcz komorowy (VT)",
+      "shortHint": "Miarowy częstoskurcz z szerokimi QRS — traktuj jak VT do wykluczenia.",
+      "aliases": [
+        "VT",
+        "częstoskurcz komorowy",
+        "szerokozespołowy",
+        "jednokształtny",
+        "rozkojarzenie przedsionkowo-komorowe"
+      ],
+      "category": "czestoskurcze",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Częstoskurcz powstający w komorach, z szerokimi zespołami QRS. Najczęstsza postać to VT jednokształtny — miarowy, z zespołami QRS o takim samym kształcie.",
+      "recognitionSteps": [
+        "Oceń pacjenta i sprawdź tętno na tętnicy centralnej — od tego zależy, czy to VT z tętnem, czy zatrzymanie krążenia w mechanizmie częstoskurczu komorowego bez tętna.",
+        "Policz częstość — zwykle około 120–200/min.",
+        "Oceń miarowość — VT jednokształtny jest miarowy.",
+        "Zmierz QRS — jest szeroki, 0,12 s lub więcej.",
+        "Poszukaj cech rozkojarzenia przedsionkowo-komorowego: niezależnych załamków P, pobudzeń przechwyconych (pojedynczy wąski QRS) i pobudzeń zsumowanych (QRS o kształcie pośrednim).",
+        "Oceń cechy niestabilności."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Złota zasada ZRM",
+          "items": [
+            {
+              "label": "Szerokie QRS + miarowy częstoskurcz",
+              "detail": "Każdy miarowy częstoskurcz z szerokimi zespołami QRS traktuj jak VT, dopóki nie udowodnisz inaczej."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "SVT z aberracją przewodzenia",
+              "detail": "Częstoskurcz nadkomorowy z blokiem odnogi lub drogą dodatkową; w praktyce ZRM i tak postępuj jak w VT."
+            },
+            {
+              "label": "Hiperkaliemia",
+              "detail": "Może dawać szerokie, zniekształcone QRS i rytm przypominający VT; weź pod uwagę niewydolność nerek, dializy i obraz kliniczny."
+            },
+            {
+              "label": "Rytm ze stymulatora",
+              "detail": "Widoczne iglice stymulacji przed zespołami QRS."
+            }
+          ]
+        },
+        {
+          "title": "Z tętnem czy bez tętna",
+          "items": [
+            {
+              "label": "VT z tętnem",
+              "detail": "Pacjent ma oznaki życia i tętno; oceniasz stabilność i postępujesz według algorytmu częstoskurczu."
+            },
+            {
+              "label": "VT bez tętna",
+              "detail": "Brak oznak życia i tętna centralnego — to zatrzymanie krążenia, rytm do defibrylacji."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Przy VT z tętnem i cechach niestabilności konieczna jest pilna kardiowersja; u pacjenta stabilnego dalsze postępowanie według algorytmu częstoskurczu. Przy braku tętna natychmiast rozpocznij resuscytację i defibrylację. VT może przejść w migotanie komór, dlatego pacjent wymaga ciągłego monitorowania i przygotowanego defibrylatora.",
+      "redFlags": [
+        "VT bez tętna — zatrzymanie krążenia, rytm do defibrylacji.",
+        "VT z tętnem i cechami niestabilności — pilna kardiowersja.",
+        "VT w przebiegu zawału lub z bólem w klatce piersiowej.",
+        "Zmiana kształtu QRS na wielokształtny lub przejście w migotanie komór."
+      ],
+      "zrmPitfalls": [
+        "Ocena samego monitora bez sprawdzenia tętna prowadzi do błędów — zawsze oceniaj pacjenta.",
+        "Artefakty od ruchu lub drżeń mogą przypominać częstoskurcz; sprawdź elektrody i porównaj z tętnem oraz pletyzmografią.",
+        "Wolniejszy rytm z szerokimi QRS może być rytmem zastępczym komorowym, a nie VT — oceń częstość i stan pacjenta."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-als-nzk",
+          "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "01-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK dorosłych (VF)"
+        },
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-svt",
+          "name": "Częstoskurcz nadkomorowy (SVT)"
+        },
+        {
+          "cardId": "ekg-tdp",
+          "name": "Torsades de Pointes"
+        },
+        {
+          "cardId": "ekg-pvt",
+          "name": "Częstoskurcz komorowy bez tętna (pVT)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II (pasek rytmu), dodatkowo zapis 12-odprowadzeniowy.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Około 170/min.",
+        "keyVisualFeatures": [
+          "Miarowe, szybkie, szerokie zespoły QRS o jednakowym kształcie.",
+          "Szerokość QRS co najmniej 3 małe kratki.",
+          "Niezależne załamki P, jeśli są widoczne.",
+          "Pojedyncze pobudzenie przechwycone lub zsumowane, jeśli mieści się na pasku."
+        ],
+        "highlightsToAnnotate": [
+          "Szerokość QRS zaznaczona klamrą z podpisem „QRS ≥ 0,12 s”.",
+          "Niezależne załamki P oznaczone strzałkami.",
+          "Pobudzenie przechwycone podpisane „pobudzenie przechwycone”.",
+          "Podpis „zawsze sprawdź tętno”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-tdp",
+      "order": 3,
+      "cardType": "ecg",
+      "name": "Torsades de Pointes",
+      "shortHint": "Wielokształtny VT ze skręcaniem osi QRS wokół linii izoelektrycznej.",
+      "aliases": [
+        "torsade",
+        "Torsades de Pointes",
+        "balet serca",
+        "wielokształtny VT",
+        "wydłużony QT"
+      ],
+      "category": "czestoskurcze",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Szczególna postać wielokształtnego częstoskurczu komorowego, w której amplituda i kierunek zespołów QRS zmieniają się tak, jakby zespoły skręcały się wokół linii izoelektrycznej. Występuje przy wydłużonym odstępie QT.",
+      "recognitionSteps": [
+        "Oceń pacjenta i tętno — Torsades de Pointes może być krótkotrwały i samoograniczający się albo przejść w migotanie komór.",
+        "Zobacz, czy zespoły QRS są szerokie, szybkie i zmieniają amplitudę oraz kierunek.",
+        "Poszukaj skręcania osi: grupy zespołów skierowanych w górę przechodzą w grupy skierowane w dół.",
+        "Na wcześniejszym zapisie, przed napadem, poszukaj wydłużonego odstępu QT i wolnego rytmu.",
+        "Poszukaj czynników wywołujących w wywiadzie i lekach pacjenta."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Czynniki wywołujące",
+          "items": [
+            {
+              "label": "Leki wydłużające QT",
+              "detail": "Niektóre leki przeciwarytmiczne, przeciwpsychotyczne, przeciwdepresyjne, przeciwwymiotne i antybiotyki."
+            },
+            {
+              "label": "Zaburzenia elektrolitowe",
+              "detail": "Hipomagnezemia i hipokaliemia."
+            },
+            {
+              "label": "Bradykardia",
+              "detail": "Wolny rytm sprzyja wydłużeniu QT i wystąpieniu napadu."
+            },
+            {
+              "label": "Wrodzony zespół wydłużonego QT",
+              "detail": "Wywiad rodzinny nagłych zgonów lub omdleń."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "VT jednokształtny",
+              "detail": "Zespoły QRS mają stały kształt i amplitudę."
+            },
+            {
+              "label": "Migotanie komór",
+              "detail": "Całkowicie chaotyczna fala bez dających się wyróżnić zespołów QRS."
+            },
+            {
+              "label": "Migotanie przedsionków z preekscytacją",
+              "detail": "Szerokie QRS, ale rytm niemiarowy i pacjent zwykle ma tętno."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Torsades de Pointes grozi szybkim przejściem w migotanie komór, dlatego pacjent wymaga ciągłego monitorowania i przygotowanego defibrylatora. Przy braku tętna postępuj jak w zatrzymaniu krążenia w rytmie do defibrylacji. Leczenie przyczynowe i wyrównanie zaburzeń elektrolitowych opisują algorytmy i podsumowania scenariuszy.",
+      "redFlags": [
+        "Utrata tętna lub przytomności — zatrzymanie krążenia.",
+        "Nawracające napady Torsades de Pointes.",
+        "Wydłużony QT z omdleniami w wywiadzie."
+      ],
+      "zrmPitfalls": [
+        "Krótki napad może sam ustąpić, a zapis między napadami wyglądać spokojnie — nie lekceważ wywiadu o kołataniu i omdleniach.",
+        "Odstęp QT zależy od częstości rytmu; oceniaj go na zapisie 12-odprowadzeniowym.",
+        "Lista leków pacjenta pomaga znaleźć przyczynę — zapytaj o nią rodzinę lub sprawdź opakowania."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-als-nzk",
+          "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "01-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK dorosłych (VF)"
+        }
+      ],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-vt",
+          "name": "Częstoskurcz komorowy (VT)"
+        },
+        {
+          "cardId": "ekg-vf",
+          "name": "Migotanie komór (VF)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II (pasek rytmu); dodatkowo fragment wcześniejszego zapisu z wydłużonym QT.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Podczas napadu około 200/min lub więcej; rytm niemiarowy.",
+        "keyVisualFeatures": [
+          "Szerokie zespoły QRS o zmiennej amplitudzie.",
+          "Stopniowa zmiana kierunku zespołów z dodatniego na ujemny i odwrotnie, sprawiająca wrażenie skręcania wokół linii izoelektrycznej.",
+          "Na fragmencie przed napadem wydłużony odstęp QT."
+        ],
+        "highlightsToAnnotate": [
+          "Linia izoelektryczna zaznaczona delikatnie.",
+          "Strzałka pokazująca zmianę kierunku zespołów.",
+          "Odstęp QT na fragmencie przed napadem zaznaczony klamrą z podpisem „wydłużony QT”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-stemi-kryteria",
+      "order": 1,
+      "cardType": "ecg",
+      "name": "Kryteria uniesienia odcinka ST i odprowadzenia lustrzane",
+      "shortHint": "Progi uniesienia ST w punkcie J i znaczenie obniżeń lustrzanych.",
+      "aliases": [
+        "STEMI",
+        "uniesienie ST",
+        "punkt J",
+        "zawał",
+        "odprowadzenia lustrzane",
+        "OZW"
+      ],
+      "category": "stemi",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Rozpoznanie robocze STEMI stawia się u pacjenta z objawami niedokrwienia i przetrwałym uniesieniem odcinka ST lub obrazem równoważnym. Uniesienie mierzy się w punkcie J, czyli w miejscu przejścia zespołu QRS w odcinek ST.",
+      "recognitionSteps": [
+        "U pacjenta z bólem w klatce piersiowej lub objawem równoważnym wykonaj 12-odprowadzeniowe EKG i oceń je jak najszybciej, w ciągu 10 minut od pierwszego kontaktu medycznego.",
+        "Znajdź punkt J w każdym odprowadzeniu.",
+        "Oceń, czy uniesienie ST jest nowe i występuje w co najmniej 2 sąsiednich odprowadzeniach.",
+        "Porównaj wysokość uniesienia z progami zależnymi od odprowadzenia, płci i wieku.",
+        "Poszukaj obniżeń lustrzanych ST w odprowadzeniach przeciwległych — zwiększają pewność rozpoznania.",
+        "Jeśli obraz jest niejednoznaczny, a objawy trwają, powtórz zapis i rozważ odprowadzenia dodatkowe.",
+        "Prześlij zapis drogą teletransmisji i zapowiedz pacjenta w ośrodku z pracownią hemodynamiki."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Progi uniesienia ST w punkcie J",
+          "items": [
+            {
+              "label": "V2–V3, mężczyźni poniżej 40 lat",
+              "detail": "Uniesienie co najmniej 2,5 mm."
+            },
+            {
+              "label": "V2–V3, mężczyźni w wieku 40 lat i starsi",
+              "detail": "Uniesienie co najmniej 2 mm."
+            },
+            {
+              "label": "V2–V3, kobiety w każdym wieku",
+              "detail": "Uniesienie co najmniej 1,5 mm."
+            },
+            {
+              "label": "Pozostałe odprowadzenia",
+              "detail": "Uniesienie co najmniej 1 mm, przy braku przerostu lewej komory i bloku lewej odnogi pęczka Hisa."
+            },
+            {
+              "label": "Warunek wspólny",
+              "detail": "Nowe uniesienie w co najmniej 2 sąsiednich odprowadzeniach, u pacjenta z objawami niedokrwienia."
+            }
+          ]
+        },
+        {
+          "title": "Odprowadzenia lustrzane",
+          "items": [
+            {
+              "label": "Czym są",
+              "detail": "Obniżenia ST w odprowadzeniach położonych naprzeciw obszaru zawału, będące odbiciem uniesień."
+            },
+            {
+              "label": "Znaczenie",
+              "detail": "Obecność obniżeń lustrzanych wspiera rozpoznanie STEMI i pomaga odróżnić uniesienie zawałowe od innych przyczyn uniesienia ST."
+            }
+          ]
+        },
+        {
+          "title": "Czas i teletransmisja",
+          "items": [
+            {
+              "label": "10 minut",
+              "detail": "12-odprowadzeniowe EKG powinno być wykonane i ocenione w ciągu 10 minut od pierwszego kontaktu medycznego."
+            },
+            {
+              "label": "Teletransmisja",
+              "detail": "Przesłanie zapisu do ośrodka hemodynamicznego skraca czas do leczenia reperfuzyjnego."
+            },
+            {
+              "label": "Powtarzanie zapisu",
+              "detail": "Pierwszy zapis bez zmian nie wyklucza zawału — przy utrzymujących się objawach powtarzaj EKG."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Rozpoznanie STEMI uruchamia pilną ścieżkę reperfuzyjną: teletransmisję, zapowiedź w ośrodku z pracownią hemodynamiki i transport. W ZRM monitoruj rytm, bo zawał grozi nagłymi zaburzeniami rytmu, i bądź przygotowany na resuscytację.",
+      "redFlags": [
+        "Uniesienia ST spełniające kryteria u pacjenta z objawami niedokrwienia.",
+        "Ból w klatce piersiowej z cechami wstrząsu, obrzękiem płuc lub zaburzeniami rytmu.",
+        "Utrata przytomności lub zatrzymanie krążenia w przebiegu zawału.",
+        "Utrzymujące się objawy przy niejednoznacznym pierwszym zapisie — powtórz EKG i rozważ odprowadzenia dodatkowe."
+      ],
+      "zrmPitfalls": [
+        "Uniesienie ST może występować także w zapaleniu osierdzia, wczesnej repolaryzacji, przeroście lewej komory, bloku lewej odnogi czy tętniaku lewej komory — oceniaj zapis razem z objawami.",
+        "Zawał może przebiegać bez typowego bólu, zwłaszcza u osób starszych, kobiet i chorych na cukrzycę — objawem równoważnym bywa duszność, osłabienie lub ból nadbrzusza.",
+        "Źle rozmieszczone elektrody przedsercowe zmieniają obraz zapisu.",
+        "Blok lewej odnogi utrudnia ocenę odcinka ST — przy silnym podejrzeniu niedokrwienia nie zwlekaj z konsultacją."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-stemi-dolny",
+          "name": "STEMI ściany dolnej i odprowadzenia prawokomorowe"
+        },
+        {
+          "cardId": "ekg-stemi-przedni-boczny",
+          "name": "STEMI ściany przedniej i bocznej"
+        },
+        {
+          "cardId": "ekg-stemi-tylny",
+          "name": "STEMI ściany tylnej i odprowadzenia tylne"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "zapis 12-odprowadzeniowy",
+        "lead": "Zapis 12-odprowadzeniowy w standardowym układzie: odprowadzenia kończynowe I, II, III, aVR, aVL, aVF oraz przedsercowe V1–V6.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Rytm zatokowy, zwykle 60–100/min, o ile nie ma zaburzeń rytmu.",
+        "keyVisualFeatures": [
+          "Uniesienie odcinka ST w punkcie J w co najmniej 2 sąsiednich odprowadzeniach.",
+          "Obniżenia lustrzane ST w odprowadzeniach przeciwległych.",
+          "Punkt J widoczny jako miejsce przejścia QRS w odcinek ST."
+        ],
+        "highlightsToAnnotate": [
+          "Punkt J oznaczony kropką z podpisem „punkt J”.",
+          "Wysokość uniesienia ST zmierzona od linii izoelektrycznej i podpisana w mm.",
+          "Odprowadzenia z uniesieniem wyróżnione ramką.",
+          "Odprowadzenia z obniżeniem lustrzanym wyróżnione innym kolorem ramki z podpisem „obniżenie lustrzane”.",
+          "Linia izoelektryczna zaznaczona w odcinku PR."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-stemi-dolny",
+      "order": 2,
+      "cardType": "ecg",
+      "name": "STEMI ściany dolnej i odprowadzenia prawokomorowe",
+      "shortHint": "Uniesienia ST w II, III i aVF — zawsze sprawdź prawą komorę.",
+      "aliases": [
+        "STEMI dolny",
+        "ściana dolna",
+        "V4R",
+        "V3R",
+        "prawa komora",
+        "zawał prawej komory"
+      ],
+      "category": "stemi",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Zawał ściany dolnej lewej komory, widoczny jako uniesienia ST w odprowadzeniach II, III i aVF. Często towarzyszy mu zajęcie prawej komory, dlatego przy każdym STEMI ściany dolnej wykonuje się odprowadzenia prawokomorowe.",
+      "recognitionSteps": [
+        "Oceń odprowadzenia II, III i aVF — szukaj uniesień ST spełniających kryteria.",
+        "Oceń odprowadzenia I i aVL — szukaj obniżeń lustrzanych ST.",
+        "Przy każdym STEMI ściany dolnej wykonaj odprowadzenia prawokomorowe, przede wszystkim V4R, a także V3R.",
+        "Oceń V4R: uniesienie ST w V4R wskazuje na zawał prawej komory.",
+        "Oceń ciśnienie i poszukaj cech niskiego rzutu: hipotensji, poszerzonych żył szyjnych i czystych pól płucnych.",
+        "Wykonaj teletransmisję i zapowiedz pacjenta."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Obraz w zapisie",
+          "items": [
+            {
+              "label": "Uniesienia ST",
+              "detail": "W odprowadzeniach II, III i aVF."
+            },
+            {
+              "label": "Obniżenia lustrzane",
+              "detail": "W odprowadzeniach I i aVL."
+            },
+            {
+              "label": "Odprowadzenia prawokomorowe",
+              "detail": "V4R to elektroda V4 przełożona na prawą stronę klatki piersiowej, w piątej przestrzeni międzyżebrowej w prawej linii środkowo-obojczykowej; V3R leży między V1R a V4R."
+            }
+          ]
+        },
+        {
+          "title": "Zawał prawej komory",
+          "items": [
+            {
+              "label": "Kiedy podejrzewać",
+              "detail": "STEMI ściany dolnej, zwłaszcza gdy uniesienie ST w III jest większe niż w II, przy niskim ciśnieniu i czystych polach płucnych."
+            },
+            {
+              "label": "Ostrzeżenie kliniczne",
+              "detail": "Prawa komora w zawale jest zależna od wypełnienia, dlatego spadek obciążenia wstępnego może wywołać gwałtowny spadek ciśnienia. Zachowaj szczególną ostrożność wobec leków i sytuacji zmniejszających obciążenie wstępne."
+            },
+            {
+              "label": "Dlaczego to ważne",
+              "detail": "Potwierdzenie zawału prawej komory zmienia postępowanie hemodynamiczne, dlatego odprowadzenia prawokomorowe wykonuje się przed podjęciem decyzji o leczeniu."
+            }
+          ]
+        },
+        {
+          "title": "Zaburzenia przewodzenia",
+          "items": [
+            {
+              "label": "Bradykardia i bloki AV",
+              "detail": "Zawał ściany dolnej często przebiega z bradykardią zatokową lub blokami przedsionkowo-komorowymi, zwykle na poziomie węzła AV."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "STEMI ściany dolnej wymaga tej samej pilnej ścieżki reperfuzyjnej co inne lokalizacje, ale dodatkowo oceny prawej komory i uważnego monitorowania ciśnienia oraz rytmu. Kierunek postępowania opisują algorytm OZW i podsumowanie scenariusza STEMI ściany dolnej.",
+      "redFlags": [
+        "STEMI ściany dolnej z hipotensją — podejrzenie zawału prawej komory.",
+        "Bradykardia lub blok AV z cechami niestabilności.",
+        "Nagłe zaburzenia rytmu, utrata przytomności lub zatrzymanie krążenia."
+      ],
+      "zrmPitfalls": [
+        "Pominięcie odprowadzeń prawokomorowych może sprawić, że zawał prawej komory zostanie przeoczony.",
+        "Uniesienie ST w V4R może być przemijające, dlatego zapis warto wykonać wcześnie.",
+        "Zawał ściany dolnej może dawać ból w nadbrzuszu, nudności i wymioty, co bywa mylone z chorobą żołądka."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-poszerzenie-zyl-szyjnych",
+          "name": "Poszerzenie żył szyjnych (JVD)"
+        }
+      ],
+      "relatedCards": [
+        {
+          "cardId": "ekg-stemi-kryteria",
+          "name": "Kryteria uniesienia odcinka ST i odprowadzenia lustrzane"
+        },
+        {
+          "cardId": "ekg-blok-av-2-mobitz1",
+          "name": "Blok AV II stopnia Mobitz I (Wenckebach)"
+        },
+        {
+          "cardId": "ekg-bradykardia-zatokowa",
+          "name": "Bradykardia zatokowa"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "zapis 12-odprowadzeniowy z odprowadzeniami prawokomorowymi",
+        "lead": "Zapis 12-odprowadzeniowy oraz dodatkowy zapis odprowadzeń prawokomorowych V3R i V4R.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Rytm zatokowy, często zwolniony, np. około 55/min.",
+        "keyVisualFeatures": [
+          "Uniesienia ST w II, III i aVF.",
+          "Obniżenia lustrzane ST w I i aVL.",
+          "Uniesienie ST w V4R na zapisie prawokomorowym."
+        ],
+        "highlightsToAnnotate": [
+          "II, III i aVF wyróżnione ramką z podpisem „uniesienie ST”.",
+          "I i aVL wyróżnione z podpisem „obniżenie lustrzane”.",
+          "V4R wyróżnione z podpisem „prawa komora”.",
+          "Mały schemat położenia elektrody V4R na prawej stronie klatki piersiowej."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-stemi-przedni-boczny",
+      "order": 3,
+      "cardType": "ecg",
+      "name": "STEMI ściany przedniej i bocznej",
+      "shortHint": "Uniesienia ST w odprowadzeniach przednich i bocznych — ryzyko wstrząsu.",
+      "aliases": [
+        "STEMI przedni",
+        "przednio-przegrodowy",
+        "ściana boczna",
+        "V1–V4",
+        "aVL"
+      ],
+      "category": "stemi",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Zawał ściany przedniej lub bocznej lewej komory. Zawał przedni często obejmuje duży obszar mięśnia i wiąże się z wysokim ryzykiem wstrząsu kardiogennego oraz nagłych zaburzeń rytmu.",
+      "recognitionSteps": [
+        "Oceń odprowadzenia przedsercowe V1–V4 — uniesienia ST wskazują na ścianę przednio-przegrodową; pamiętaj o progach dla V2–V3.",
+        "Oceń, czy uniesienia obejmują także V5–V6 oraz I i aVL — to obraz rozległego zawału przedniego.",
+        "Oceń I, aVL, V5 i V6 — uniesienia w tych odprowadzeniach wskazują na ścianę boczną.",
+        "Poszukaj obniżeń lustrzanych, np. w odprowadzeniach ściany dolnej przy zawale przednim lub bocznym.",
+        "Oceń pacjenta pod kątem niewydolności serca i wstrząsu.",
+        "Wykonaj teletransmisję i zapowiedz pacjenta."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Lokalizacja według odprowadzeń",
+          "items": [
+            {
+              "label": "Przednio-przegrodowy",
+              "detail": "Uniesienia ST w V1–V4."
+            },
+            {
+              "label": "Przedni rozległy",
+              "detail": "Uniesienia ST w V1–V6 oraz w I i aVL."
+            },
+            {
+              "label": "Boczny",
+              "detail": "Uniesienia ST w I, aVL, V5 i V6."
+            }
+          ]
+        },
+        {
+          "title": "Ryzyko",
+          "items": [
+            {
+              "label": "Wstrząs kardiogenny",
+              "detail": "Duży obszar uszkodzenia ściany przedniej może szybko doprowadzić do niewydolności serca i wstrząsu."
+            },
+            {
+              "label": "Zaburzenia rytmu",
+              "detail": "Wysokie ryzyko nagłych zaburzeń rytmu, w tym częstoskurczu i migotania komór."
+            },
+            {
+              "label": "Zaburzenia przewodzenia",
+              "detail": "Nowy blok odnogi lub blok AV wysokiego stopnia w zawale przednim jest niekorzystnym objawem."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "STEMI przedni lub boczny wymaga pilnej ścieżki reperfuzyjnej, ciągłego monitorowania rytmu i oceny w kierunku niewydolności serca. Defibrylator powinien być przygotowany.",
+      "redFlags": [
+        "Uniesienia ST w odprowadzeniach przednich z dusznością, trzeszczeniami nad płucami lub cechami wstrząsu.",
+        "Częstoskurcz komorowy lub migotanie komór.",
+        "Nowy blok przewodzenia z cechami niestabilności."
+      ],
+      "zrmPitfalls": [
+        "Wysokie odejście ST w V2–V3 może być prawidłowe, zwłaszcza u młodych mężczyzn — porównaj z progami zależnymi od płci i wieku.",
+        "Zawał boczny bywa słabo widoczny, bo aVL jest małym odprowadzeniem — zwracaj uwagę nawet na niewielkie uniesienia.",
+        "Rozmieszczenie elektrod V1–V2 zbyt wysoko zmienia obraz przegrody."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-als-nzk",
+          "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-sinica",
+          "name": "Sinica centralna i obwodowa"
+        }
+      ],
+      "relatedCards": [
+        {
+          "cardId": "ekg-stemi-kryteria",
+          "name": "Kryteria uniesienia odcinka ST i odprowadzenia lustrzane"
+        },
+        {
+          "cardId": "ekg-stemi-tylny",
+          "name": "STEMI ściany tylnej i odprowadzenia tylne"
+        },
+        {
+          "cardId": "ekg-vf",
+          "name": "Migotanie komór (VF)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "zapis 12-odprowadzeniowy",
+        "lead": "Zapis 12-odprowadzeniowy.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Rytm zatokowy, często przyspieszony, np. około 100/min.",
+        "keyVisualFeatures": [
+          "Uniesienia ST w V1–V4 dla postaci przednio-przegrodowej.",
+          "Wariant rozległy: uniesienia w V1–V6 oraz I i aVL.",
+          "Wariant boczny: uniesienia w I, aVL, V5 i V6.",
+          "Możliwe obniżenia lustrzane w odprowadzeniach dolnych."
+        ],
+        "highlightsToAnnotate": [
+          "Odprowadzenia z uniesieniem wyróżnione ramką.",
+          "Podpis lokalizacji: „przednio-przegrodowy”, „przedni rozległy” albo „boczny”.",
+          "Obniżenia lustrzane podpisane „obniżenie lustrzane”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-stemi-tylny",
+      "order": 4,
+      "cardType": "ecg",
+      "name": "STEMI ściany tylnej i odprowadzenia tylne",
+      "shortHint": "Obniżenia ST w V1–V3 mogą być lustrzanym obrazem zawału tylnego.",
+      "aliases": [
+        "STEMI tylny",
+        "ściana tylna",
+        "V7",
+        "V8",
+        "V9",
+        "odprowadzenia tylne"
+      ],
+      "category": "stemi",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Zawał tylnej ściany lewej komory, który w standardowym 12-odprowadzeniowym EKG daje obraz lustrzany w V1–V3, a nie uniesienia ST. Dlatego jest często przeoczany.",
+      "recognitionSteps": [
+        "W standardowym zapisie obejrzyj V1–V3: szukaj poziomych obniżeń ST.",
+        "Oceń załamki R w V1–V2 — mogą być wysokie i szerokie.",
+        "Oceń załamki T w V1–V3 — mogą być dodatnie.",
+        "Sprawdź, czy zawałowi tylnemu towarzyszą cechy zawału dolnego lub bocznego.",
+        "Przy podejrzeniu zawału tylnego wykonaj odprowadzenia tylne V7–V9.",
+        "Oceń V7–V9: uniesienie ST co najmniej 0,5 mm potwierdza podejrzenie.",
+        "Wykonaj teletransmisję i zapowiedz pacjenta."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Obraz lustrzany w standardowym EKG",
+          "items": [
+            {
+              "label": "Obniżenia ST",
+              "detail": "Poziome obniżenia ST w V1–V3."
+            },
+            {
+              "label": "Załamki R",
+              "detail": "Wysokie załamki R w V1–V2."
+            },
+            {
+              "label": "Załamki T",
+              "detail": "Dodatnie załamki T w V1–V3."
+            },
+            {
+              "label": "Dlaczego przeoczany",
+              "detail": "Brak uniesień ST w standardowych odprowadzeniach sprawia, że zapis może wyglądać na zawał bez uniesienia ST."
+            }
+          ]
+        },
+        {
+          "title": "Odprowadzenia tylne V7–V9",
+          "items": [
+            {
+              "label": "Położenie",
+              "detail": "Na plecach, na tej samej wysokości co V6: V7 w lewej tylnej linii pachowej, V8 pod dolnym kątem lewej łopatki, V9 przy lewej linii przykręgosłupowej."
+            },
+            {
+              "label": "Próg",
+              "detail": "Uniesienie ST co najmniej 0,5 mm w V7–V9; u mężczyzn poniżej 40 lat bardziej swoiste jest uniesienie co najmniej 1 mm."
+            },
+            {
+              "label": "Kiedy wykonać",
+              "detail": "Przy obniżeniach ST w V1–V3 i utrzymujących się objawach niedokrwienia, zwłaszcza gdy standardowy zapis jest niejednoznaczny."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Potwierdzony zawał tylny traktuje się jak STEMI i uruchamia pilną ścieżkę reperfuzyjną z teletransmisją. Warto zaznaczyć na przesłanym zapisie, że wykonano odprowadzenia tylne.",
+      "redFlags": [
+        "Poziome obniżenia ST w V1–V3 z utrzymującym się bólem w klatce piersiowej.",
+        "Uniesienie ST w V7–V9 spełniające próg.",
+        "Zawał tylny z cechami wstrząsu lub zaburzeniami rytmu."
+      ],
+      "zrmPitfalls": [
+        "Obniżenia ST w V1–V3 mogą być też cechą niedokrwienia podwsierdziowego — odprowadzenia tylne pomagają to rozstrzygnąć.",
+        "Aby wykonać V7–V9, trzeba ostrożnie obrócić lub pochylić pacjenta; rób to tylko wtedy, gdy pozwala na to jego stan.",
+        "Zawał tylny często współistnieje z zawałem dolnym — obejrzyj także II, III i aVF."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-stemi-kryteria",
+          "name": "Kryteria uniesienia odcinka ST i odprowadzenia lustrzane"
+        },
+        {
+          "cardId": "ekg-stemi-dolny",
+          "name": "STEMI ściany dolnej i odprowadzenia prawokomorowe"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "zapis 12-odprowadzeniowy z odprowadzeniami tylnymi",
+        "lead": "Zapis 12-odprowadzeniowy oraz dodatkowy zapis odprowadzeń tylnych V7–V9.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Rytm zatokowy, zwykle 60–100/min.",
+        "keyVisualFeatures": [
+          "Poziome obniżenia ST w V1–V3.",
+          "Wysokie załamki R w V1–V2.",
+          "Dodatnie załamki T w V1–V3.",
+          "Uniesienia ST w V7–V9 na zapisie tylnym."
+        ],
+        "highlightsToAnnotate": [
+          "V1–V3 wyróżnione z podpisem „obraz lustrzany”.",
+          "Wysoki R w V1 podpisany „wysoki R”.",
+          "V7–V9 wyróżnione z podpisem „uniesienie ST”.",
+          "Mały schemat położenia V7–V9 na plecach."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-af",
+      "order": 1,
+      "cardType": "ecg",
+      "name": "Migotanie przedsionków (AF)",
+      "shortHint": "Niemiarowość zupełna bez załamków P — migotanie przedsionków.",
+      "aliases": [
+        "AF",
+        "migotanie przedsionków",
+        "niemiarowość zupełna",
+        "fala f",
+        "FA"
+      ],
+      "category": "migotanie-trzepotanie",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Najczęstsze utrwalone zaburzenie rytmu, w którym przedsionki pobudzają się chaotycznie, a węzeł przedsionkowo-komorowy przewodzi pobudzenia do komór w sposób nieregularny.",
+      "recognitionSteps": [
+        "Oceń miarowość — odstępy R–R są całkowicie nierówne, bez żadnego wzoru; to tzw. niemiarowość zupełna.",
+        "Poszukaj załamków P — nie ma ich.",
+        "Między zespołami QRS może być widoczna nieregularna fala migotania (fala f), najlepiej w V1.",
+        "Oceń szerokość QRS — zwykle jest wąski.",
+        "Oceń częstość rytmu komór i stan pacjenta."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "Trzepotanie przedsionków ze zmiennym blokiem",
+              "detail": "Rytm komór może być niemiarowy, ale widać regularne fale F o kształcie zębów piły."
+            },
+            {
+              "label": "Wieloogniskowy częstoskurcz przedsionkowy",
+              "detail": "Rytm niemiarowy, ale przed zespołami QRS są załamki P o co najmniej trzech różnych kształtach."
+            },
+            {
+              "label": "Niemiarowość oddechowa",
+              "detail": "Zmienność związana z oddechem, załamki P zatokowe zachowane."
+            }
+          ]
+        },
+        {
+          "title": "Pułapka: preekscytacja",
+          "items": [
+            {
+              "label": "AF w zespole WPW",
+              "detail": "Szybki, niemiarowy rytm z szerokimi zespołami QRS o zmiennym kształcie. Może przejść w migotanie komór; wymaga pilnej oceny i nie jest leczony jak zwykłe AF."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Migotanie przedsionków zwiększa ryzyko udaru niedokrwiennego. W ZRM najważniejsza jest ocena stabilności: szybka odpowiedź komór z cechami niestabilności wymaga pilnego postępowania według algorytmu częstoskurczu, a pacjent stabilny — monitorowania, zapisu 12-odprowadzeniowego EKG i transportu.",
+      "redFlags": [
+        "Szybka odpowiedź komór z cechami niestabilności: wstrząsem, omdleniem, niedokrwieniem lub obrzękiem płuc.",
+        "Szybki, niemiarowy rytm z szerokimi QRS — podejrzenie preekscytacji.",
+        "Objawy udaru mózgu u pacjenta z migotaniem przedsionków."
+      ],
+      "zrmPitfalls": [
+        "Drżenia mięśniowe lub artefakty mogą udawać falę migotania.",
+        "Migotanie przedsionków może być wcześniej rozpoznane i leczone przez pacjenta — zapytaj o leki przeciwkrzepliwe.",
+        "Niemiarowe tętno na obwodzie nie zawsze oznacza AF — potwierdź zapisem EKG."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-afl",
+          "name": "Trzepotanie przedsionków (AFl)"
+        },
+        {
+          "cardId": "ekg-svt",
+          "name": "Częstoskurcz nadkomorowy (SVT)"
+        },
+        {
+          "cardId": "ekg-rytm-zatokowy",
+          "name": "Prawidłowy rytm zatokowy"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II (pasek rytmu), dodatkowo V1 dla fali migotania.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Czynność komór zmienna, np. około 110–140/min.",
+        "keyVisualFeatures": [
+          "Całkowicie nierówne odstępy R–R.",
+          "Brak załamków P.",
+          "Nieregularna, drobna fala linii izoelektrycznej.",
+          "Wąskie zespoły QRS."
+        ],
+        "highlightsToAnnotate": [
+          "Kilka odstępów R–R zaznaczonych klamrami o różnej długości z podpisem „niemiarowość zupełna”.",
+          "Podpis „brak załamków P”.",
+          "Mała ramka porównawcza: szybkie, niemiarowe, szerokie QRS z podpisem „pułapka: AF z preekscytacją”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-afl",
+      "order": 2,
+      "cardType": "ecg",
+      "name": "Trzepotanie przedsionków (AFl)",
+      "shortHint": "Fale F jak zęby piły, często przewodzenie 2:1 około 150/min.",
+      "aliases": [
+        "AFl",
+        "trzepotanie przedsionków",
+        "zęby piły",
+        "fale F",
+        "2:1"
+      ],
+      "category": "migotanie-trzepotanie",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Zaburzenie rytmu, w którym w przedsionkach krąży regularna fala pobudzenia, dająca charakterystyczne fale trzepotania F. Do komór przechodzi zwykle co drugie lub co któreś pobudzenie.",
+      "recognitionSteps": [
+        "Oceń czynność komór — przy przewodzeniu 2:1 wynosi zwykle około 150/min.",
+        "Oceń miarowość — przy stałym przewodzeniu rytm komór jest miarowy, przy zmiennym niemiarowy.",
+        "Poszukaj fal F o kształcie zębów piły, najlepiej w II, III, aVF i V1; między zespołami QRS nie ma linii izoelektrycznej.",
+        "Oceń częstość przedsionków — zwykle około 250–350/min.",
+        "Oceń szerokość QRS — zwykle wąski."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "SVT",
+              "detail": "Częstość podobna, ale nie ma fal F o kształcie zębów piły."
+            },
+            {
+              "label": "Tachykardia zatokowa",
+              "detail": "Widoczne zatokowe załamki P i linia izoelektryczna między nimi."
+            },
+            {
+              "label": "Migotanie przedsionków",
+              "detail": "Fala przedsionków nieregularna, a rytm komór całkowicie niemiarowy."
+            }
+          ]
+        },
+        {
+          "title": "Pułapka 150/min",
+          "items": [
+            {
+              "label": "AFl 2:1",
+              "detail": "Trzepotanie przedsionków 2:1 z czynnością komór około 150/min bardzo łatwo pomylić z SVT lub tachykardią zatokową. Przy każdym miarowym częstoskurczu około 150/min obejrzyj dokładnie II, III, aVF i V1."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Trzepotanie przedsionków, podobnie jak migotanie, zwiększa ryzyko udaru. Postępowanie zależy od stabilności pacjenta: przy niestabilności pilna kardiowersja, przy stabilności monitorowanie, zapis 12-odprowadzeniowy i dalsze leczenie według algorytmu.",
+      "redFlags": [
+        "Trzepotanie przedsionków z cechami niestabilności.",
+        "Bardzo szybka czynność komór, np. przewodzenie 1:1.",
+        "Szerokie QRS przy trzepotaniu — różnicuj z częstoskurczem komorowym."
+      ],
+      "zrmPitfalls": [
+        "Fale F mogą być ukryte w zespołach QRS lub załamkach T.",
+        "Przy zmiennym przewodzeniu trzepotanie może wyglądać jak migotanie przedsionków.",
+        "Rękoczyny wagalne mogą chwilowo zwiększyć blok przewodzenia i uwidocznić fale F."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-af",
+          "name": "Migotanie przedsionków (AF)"
+        },
+        {
+          "cardId": "ekg-svt",
+          "name": "Częstoskurcz nadkomorowy (SVT)"
+        },
+        {
+          "cardId": "ekg-tachykardia-zatokowa",
+          "name": "Tachykardia zatokowa"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II (pasek rytmu), dodatkowo V1.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Czynność komór około 150/min przy przewodzeniu 2:1; czynność przedsionków około 300/min.",
+        "keyVisualFeatures": [
+          "Regularne fale F o kształcie zębów piły, bez linii izoelektrycznej.",
+          "Dwie fale F na jeden zespół QRS przy przewodzeniu 2:1.",
+          "Miarowe, wąskie zespoły QRS."
+        ],
+        "highlightsToAnnotate": [
+          "Fale F oznaczone strzałkami z podpisem „fale F”.",
+          "Podpis „przewodzenie 2:1”.",
+          "Podpis częstości komór „około 150/min”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-blok-av-1",
+      "order": 1,
+      "cardType": "ecg",
+      "name": "Blok AV I stopnia",
+      "shortHint": "Stałe wydłużenie PR powyżej 0,20 s przy przewiedzionym każdym P.",
+      "aliases": [
+        "blok AV I stopnia",
+        "blok pierwszego stopnia",
+        "wydłużony PR",
+        "odstęp PR"
+      ],
+      "category": "bloki-av",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Zwolnienie przewodzenia przedsionkowo-komorowego, w którym odstęp PR jest stale wydłużony, ale każde pobudzenie przedsionkowe dociera do komór.",
+      "recognitionSteps": [
+        "Znajdź załamki P i sprawdź, czy po każdym P występuje zespół QRS.",
+        "Zmierz odstęp PR — jest dłuższy niż 0,20 s (ponad 5 małych kratek).",
+        "Sprawdź, czy odstęp PR jest taki sam w kolejnych ewolucjach.",
+        "Oceń szerokość QRS i poszukaj cech niedokrwienia."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy zapisu",
+          "items": [
+            {
+              "label": "PR",
+              "detail": "Stałe wydłużenie odstępu PR powyżej 0,20 s."
+            },
+            {
+              "label": "Przewodzenie",
+              "detail": "Po każdym załamku P występuje zespół QRS — nie ma wypadania pobudzeń."
+            }
+          ]
+        },
+        {
+          "title": "Tło, którego warto szukać w ZRM",
+          "items": [
+            {
+              "label": "Niedokrwienie",
+              "detail": "Zwłaszcza zawał ściany dolnej."
+            },
+            {
+              "label": "Zaburzenia elektrolitowe",
+              "detail": "Np. zaburzenia stężenia potasu."
+            },
+            {
+              "label": "Leki zwalniające przewodzenie",
+              "detail": "Np. beta-adrenolityki, niektóre leki blokujące kanał wapniowy, digoksyna."
+            },
+            {
+              "label": "Wzmożone napięcie nerwu błędnego",
+              "detail": "Np. u sportowców."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Blok AV I stopnia jest zwykle łagodny i sam nie wymaga leczenia, ale w ZRM warto poszukać jego tła i monitorować rytm, bo może towarzyszyć innym zaburzeniom przewodzenia.",
+      "redFlags": [
+        "Blok AV I stopnia z bólem w klatce piersiowej lub cechami zawału.",
+        "Współistnienie z blokiem odnogi lub przechodzenie w blok wyższego stopnia.",
+        "Bradykardia z cechami niestabilności."
+      ],
+      "zrmPitfalls": [
+        "Bardzo długi odstęp PR może sprawić, że załamek P schowa się w poprzednim załamku T.",
+        "Sam wydłużony PR nie oznacza zagrożenia — liczy się stan pacjenta i współistniejące zmiany."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-blok-av-2-mobitz1",
+          "name": "Blok AV II stopnia Mobitz I (Wenckebach)"
+        },
+        {
+          "cardId": "ekg-rytm-zatokowy",
+          "name": "Prawidłowy rytm zatokowy"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II (pasek rytmu).",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Rytm zatokowy, np. około 70/min.",
+        "keyVisualFeatures": [
+          "Po każdym załamku P występuje zespół QRS.",
+          "Odstęp PR wyraźnie dłuższy niż 5 małych kratek i taki sam w kolejnych ewolucjach.",
+          "Wąskie zespoły QRS."
+        ],
+        "highlightsToAnnotate": [
+          "Odstęp PR zaznaczony klamrą z podpisem „PR > 0,20 s”.",
+          "Załamki P podpisane „P”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-blok-av-2-mobitz1",
+      "order": 2,
+      "cardType": "ecg",
+      "name": "Blok AV II stopnia Mobitz I (Wenckebach)",
+      "shortHint": "Stopniowe wydłużanie PR aż do wypadnięcia QRS — periodyka Wenckebacha.",
+      "aliases": [
+        "Mobitz I",
+        "Wenckebach",
+        "periodyka",
+        "blok AV II stopnia"
+      ],
+      "category": "bloki-av",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Blok przedsionkowo-komorowy II stopnia, w którym przewodzenie stopniowo się pogarsza, aż jedno pobudzenie przedsionkowe nie zostanie przewiedzione, po czym cykl zaczyna się od nowa.",
+      "recognitionSteps": [
+        "Znajdź załamki P i sprawdź, czy występują regularnie.",
+        "Porównaj kolejne odstępy PR — wydłużają się z ewolucji na ewolucję.",
+        "Znajdź załamek P, po którym nie ma zespołu QRS.",
+        "Sprawdź, czy po wypadnięciu QRS odstęp PR wraca do krótszej wartości i cykl się powtarza.",
+        "Oceń szerokość QRS — zwykle wąski, bo blok jest zwykle na poziomie węzła AV.",
+        "Oceń stan pacjenta."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy zapisu",
+          "items": [
+            {
+              "label": "Periodyka Wenckebacha",
+              "detail": "Stopniowe wydłużanie odstępu PR w kolejnych ewolucjach aż do wypadnięcia jednego zespołu QRS, następnie cykl zaczyna się od nowa."
+            },
+            {
+              "label": "Poziom bloku",
+              "detail": "Zwykle węzeł przedsionkowo-komorowy."
+            },
+            {
+              "label": "Kontekst",
+              "detail": "Często występuje w STEMI ściany dolnej."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "Mobitz II",
+              "detail": "Odstęp PR w przewiedzionych ewolucjach jest stały, a QRS wypada nagle, bez zapowiedzi."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Mobitz I jest zwykle lepiej rokowany niż Mobitz II, ale w ZRM wymaga monitorowania, oceny przyczyny i obserwacji, czy nie przechodzi w blok wyższego stopnia. Przy cechach niestabilności postępuj według algorytmu bradykardii.",
+      "redFlags": [
+        "Mobitz I z cechami niestabilności: wstrząsem, omdleniem, niedokrwieniem lub niewydolnością serca.",
+        "Przechodzenie w blok AV III stopnia.",
+        "Bardzo wolna czynność komór."
+      ],
+      "zrmPitfalls": [
+        "Przy przewodzeniu 2:1 nie da się ocenić, czy PR się wydłuża — wtedy odróżnienie Mobitz I od Mobitz II jest trudne.",
+        "Wypadnięcie QRS może wyglądać jak pauza zatokowa — sprawdź, czy przed pauzą jest załamek P."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-blok-av-2-mobitz2",
+          "name": "Blok AV II stopnia Mobitz II"
+        },
+        {
+          "cardId": "ekg-blok-av-1",
+          "name": "Blok AV I stopnia"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II (pasek rytmu).",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Czynność przedsionków około 75/min; czynność komór mniejsza z powodu wypadania QRS.",
+        "keyVisualFeatures": [
+          "Regularne załamki P.",
+          "Odstęp PR coraz dłuższy w kolejnych ewolucjach.",
+          "Załamek P bez następującego zespołu QRS.",
+          "Po wypadnięciu QRS krótszy odstęp PR i powtórzenie cyklu."
+        ],
+        "highlightsToAnnotate": [
+          "Kolejne odstępy PR zaznaczone klamrami z podpisami pokazującymi wydłużanie.",
+          "Nieprzewiedziony załamek P oznaczony strzałką z podpisem „P bez QRS”.",
+          "Klamra obejmująca jeden cykl periodyki."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-blok-av-2-mobitz2",
+      "order": 3,
+      "cardType": "ecg",
+      "name": "Blok AV II stopnia Mobitz II",
+      "shortHint": "Stały PR i nagłe wypadanie QRS — ryzyko bloku całkowitego.",
+      "aliases": [
+        "Mobitz II",
+        "blok AV II stopnia",
+        "wypadanie QRS",
+        "blok podwęzłowy"
+      ],
+      "category": "bloki-av",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Blok przedsionkowo-komorowy II stopnia, w którym przewodzenie zawodzi nagle, bez wcześniejszego wydłużania odstępu PR. Zwykle oznacza uszkodzenie układu przewodzącego poniżej węzła AV.",
+      "recognitionSteps": [
+        "Znajdź załamki P i sprawdź, czy występują regularnie.",
+        "Zmierz odstęp PR w przewiedzionych ewolucjach — jest stały.",
+        "Znajdź załamki P, po których nagle nie ma zespołu QRS.",
+        "Oceń szerokość QRS — często jest poszerzony z powodu bloku odnogi.",
+        "Oceń stosunek załamków P do zespołów QRS, np. 3:1 lub 4:1, i stan pacjenta."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy zapisu",
+          "items": [
+            {
+              "label": "Stały PR",
+              "detail": "Stały odstęp PR w ewolucjach przewiedzionych."
+            },
+            {
+              "label": "Nagłe wypadanie",
+              "detail": "Nagłe, nieprzewidywalne wypadanie zespołów QRS."
+            },
+            {
+              "label": "Poziom bloku",
+              "detail": "Poniżej węzła AV, często z poszerzonym QRS."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "Mobitz I",
+              "detail": "PR stopniowo się wydłuża przed wypadnięciem QRS."
+            },
+            {
+              "label": "Blok AV III stopnia",
+              "detail": "Brak jakiejkolwiek stałej relacji między załamkami P a zespołami QRS."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Mobitz II jest czerwoną flagą: grozi nagłą progresją do bloku całkowitego i asystolii. Pacjent wymaga ciągłego monitorowania, przygotowania do elektrostymulacji przezskórnej i transportu.",
+      "redFlags": [
+        "Każdy blok AV II stopnia Mobitz II — wysokie ryzyko nagłej progresji do bloku całkowitego III stopnia i asystolii.",
+        "Mobitz II z cechami niestabilności.",
+        "Przewodzenie 3:1 lub większe z wolną czynnością komór."
+      ],
+      "zrmPitfalls": [
+        "Mobitz II może być przerywany i łatwy do przeoczenia na krótkim pasku — obserwuj monitor dłużej.",
+        "Przy przewodzeniu 2:1 odróżnienie od Mobitz I bywa niemożliwe; poszerzony QRS przemawia za Mobitz II."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        },
+        {
+          "algorithmId": "alg-als-nzk",
+          "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-blok-av-2-mobitz1",
+          "name": "Blok AV II stopnia Mobitz I (Wenckebach)"
+        },
+        {
+          "cardId": "ekg-blok-av-3",
+          "name": "Blok AV III stopnia (całkowity)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II (pasek rytmu).",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Czynność przedsionków około 80/min; czynność komór zależna od liczby wypadnięć.",
+        "keyVisualFeatures": [
+          "Regularne załamki P.",
+          "Stały odstęp PR w przewiedzionych ewolucjach.",
+          "Nagłe wypadnięcie zespołu QRS po załamku P.",
+          "Często poszerzone zespoły QRS."
+        ],
+        "highlightsToAnnotate": [
+          "Odstępy PR zaznaczone klamrami z podpisem „PR stały”.",
+          "Nieprzewiedzione załamki P oznaczone strzałkami z podpisem „wypadnięcie QRS”.",
+          "Szerokość QRS zaznaczona, jeśli jest poszerzony."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-blok-av-3",
+      "order": 4,
+      "cardType": "ecg",
+      "name": "Blok AV III stopnia (całkowity)",
+      "shortHint": "Pełne rozkojarzenie P i QRS — blok przedsionkowo-komorowy całkowity.",
+      "aliases": [
+        "blok całkowity",
+        "blok AV III stopnia",
+        "rozkojarzenie przedsionkowo-komorowe",
+        "rytm zastępczy"
+      ],
+      "category": "bloki-av",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Całkowite przerwanie przewodzenia między przedsionkami a komorami. Przedsionki i komory pracują niezależnie, każde we własnym rytmie.",
+      "recognitionSteps": [
+        "Znajdź załamki P i oceń ich rytm — występują regularnie, we własnym tempie.",
+        "Znajdź zespoły QRS i oceń ich rytm — występują regularnie, ale wolno, jako rytm zastępczy.",
+        "Sprawdź relację P–QRS — nie ma stałej relacji; odstępy PR zmieniają się bez wzoru.",
+        "Oceń rytm zastępczy: wąskie QRS sugerują rytm węzłowy, zwykle szybszy; szerokie QRS sugerują rytm komorowy, zwykle wolniejszy i mniej stabilny.",
+        "Oceń stan pacjenta i cechy niestabilności."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy zapisu",
+          "items": [
+            {
+              "label": "Rozkojarzenie",
+              "detail": "Załamki P idą własnym rytmem, zespoły QRS własnym wolnym rytmem zastępczym, bez stałej relacji P–QRS."
+            },
+            {
+              "label": "Rytm węzłowy",
+              "detail": "Zwykle wąskie QRS, częstość zwykle około 40–60/min."
+            },
+            {
+              "label": "Rytm komorowy",
+              "detail": "Szerokie QRS, częstość zwykle około 20–40/min, większe ryzyko asystolii."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "Blok AV II stopnia z przewodzeniem 2:1",
+              "detail": "Relacja P–QRS jest stała, np. co drugi P jest przewiedziony."
+            },
+            {
+              "label": "Rozkojarzenie z rytmem węzłowym lub komorowym",
+              "detail": "Gdy rytm zastępczy jest szybszy niż rytm przedsionków, obraz może być podobny; decyduje ocena relacji i stanu pacjenta."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Blok całkowity wiąże się z wysoką śmiertelnością bez zabezpieczenia. Przy cechach niestabilności postępuj według algorytmu bradykardii i bądź gotowy do elektrostymulacji przezskórnej. Pacjent wymaga ciągłego monitorowania i transportu.",
+      "redFlags": [
+        "Blok AV III stopnia z cechami niestabilności: wstrząsem, omdleniem, niedokrwieniem lub niewydolnością serca.",
+        "Szeroki, wolny rytm zastępczy komorowy.",
+        "Pauzy, asystolia lub zatrzymanie krążenia."
+      ],
+      "zrmPitfalls": [
+        "Załamki P mogą nakładać się na QRS lub załamki T i być trudne do zauważenia — przejrzyj cały pasek.",
+        "Wolny rytm zastępczy może być jedynym rytmem podtrzymującym krążenie — nie lecz go jak zwykłej bradykardii bez oceny.",
+        "W zawale ściany dolnej blok całkowity bywa przemijający, w zawale przednim częściej oznacza rozległe uszkodzenie."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        },
+        {
+          "algorithmId": "alg-als-nzk",
+          "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-gcs",
+          "name": "Badanie skali GCS (Glasgow Coma Scale)"
+        }
+      ],
+      "relatedCards": [
+        {
+          "cardId": "ekg-blok-av-2-mobitz2",
+          "name": "Blok AV II stopnia Mobitz II"
+        },
+        {
+          "cardId": "ekg-bradykardia-zatokowa",
+          "name": "Bradykardia zatokowa"
+        },
+        {
+          "cardId": "ekg-asystolia",
+          "name": "Asystolia"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II (pasek rytmu).",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Czynność przedsionków około 90/min; rytm zastępczy komór około 35/min.",
+        "keyVisualFeatures": [
+          "Regularne załamki P w jednym tempie.",
+          "Regularne, wolne zespoły QRS w innym tempie.",
+          "Zmienne odstępy między załamkami P a zespołami QRS.",
+          "Szerokie QRS przy rytmie zastępczym komorowym."
+        ],
+        "highlightsToAnnotate": [
+          "Załamki P oznaczone strzałkami z podpisem „P”.",
+          "Zespoły QRS podpisane „rytm zastępczy”.",
+          "Podpis „brak stałej relacji P–QRS”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-vf",
+      "order": 1,
+      "cardType": "ecg",
+      "name": "Migotanie komór (VF)",
+      "shortHint": "Chaotyczna fala bez QRS — rytm do defibrylacji w zatrzymaniu krążenia.",
+      "aliases": [
+        "VF",
+        "migotanie komór",
+        "rytm do defibrylacji",
+        "drobnofaliste VF"
+      ],
+      "category": "rytmy-nzk",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Chaotyczna, nieskoordynowana aktywność elektryczna komór, przy której serce nie tłoczy krwi. To rytm zatrzymania krążenia do defibrylacji.",
+      "recognitionSteps": [
+        "Potwierdź zatrzymanie krążenia: brak przytomności i brak prawidłowego oddechu.",
+        "Na monitorze zobacz chaotyczną, nieregularną falę o zmiennej amplitudzie i kształcie.",
+        "Sprawdź, czy nie ma dających się wyróżnić załamków P ani zespołów QRS.",
+        "Rozpocznij resuscytację i przygotuj defibrylację zgodnie z algorytmem ALS.",
+        "Oceniaj rytm w krótkich przerwach, ograniczając przerwy w uciśnięciach."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Klasyfikacja rytmu",
+          "items": [
+            {
+              "label": "Rytm do defibrylacji",
+              "detail": "Migotanie komór jest rytmem do defibrylacji."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "Drobnofaliste VF a asystolia",
+              "detail": "Drobne migotanie komór może wyglądać jak prawie płaska linia; zwiększ wzmocnienie i zmień odprowadzenie."
+            },
+            {
+              "label": "Artefakty",
+              "detail": "Uciśnięcia klatki piersiowej, drżenia mięśniowe lub ruch elektrod mogą dawać falę przypominającą VF; rytm oceniaj po krótkim przerwaniu uciśnięć."
+            },
+            {
+              "label": "Torsades de Pointes",
+              "detail": "Widać szerokie zespoły QRS skręcające się wokół linii izoelektrycznej."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Przy VF kluczowe są wysokiej jakości uciśnięcia klatki piersiowej z minimalnymi przerwami i wczesna defibrylacja. Po defibrylacji natychmiast wznów uciśnięcia, nie sprawdzając od razu rytmu. Szukaj przyczyn odwracalnych.",
+      "redFlags": [
+        "Każde migotanie komór — zatrzymanie krążenia, rytm do defibrylacji.",
+        "Nawracające VF po skutecznej defibrylacji.",
+        "Drobnofaliste VF mylone z asystolią."
+      ],
+      "zrmPitfalls": [
+        "Ocena rytmu podczas uciśnięć jest niewiarygodna z powodu artefaktów.",
+        "Elektrody lub łyżki źle przylegające do skóry mogą zniekształcić zapis.",
+        "U dzieci VF jest rzadsze niż rytmy nie do defibrylacji, ale postępowanie również obejmuje defibrylację."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-als-nzk",
+          "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)"
+        },
+        {
+          "algorithmId": "alg-bls-aed",
+          "title": "BLS — Podstawowe zabiegi resuscytacyjne dorosłych z AED"
+        },
+        {
+          "algorithmId": "alg-pls-epals",
+          "title": "PLS / EPALS — Zaawansowane zabiegi resuscytacyjne u dzieci"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "01-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK dorosłych (VF)"
+        },
+        {
+          "scenarioId": "06-pediatria-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK u dziecka"
+        }
+      ],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-pvt",
+          "name": "Częstoskurcz komorowy bez tętna (pVT)"
+        },
+        {
+          "cardId": "ekg-asystolia",
+          "name": "Asystolia"
+        },
+        {
+          "cardId": "ekg-tdp",
+          "name": "Torsades de Pointes"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II z elektrod lub łyżek defibrylatora.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Brak możliwej do policzenia częstości; chaotyczna fala.",
+        "keyVisualFeatures": [
+          "Chaotyczna, nieregularna fala o zmiennej amplitudzie i kształcie.",
+          "Brak załamków P i zespołów QRS.",
+          "Wariant drobnofalisty: fala o małej amplitudzie, bliska linii płaskiej."
+        ],
+        "highlightsToAnnotate": [
+          "Podpis „rytm do defibrylacji”.",
+          "Mała ramka porównawcza z drobnofalistym VF i asystolią, podpisana „drobne VF czy asystolia?”.",
+          "Brak oznaczeń energii defibrylacji na rysunku."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-pvt",
+      "order": 2,
+      "cardType": "ecg",
+      "name": "Częstoskurcz komorowy bez tętna (pVT)",
+      "shortHint": "Szybki szeroki rytm bez tętna — rytm do defibrylacji w NZK.",
+      "aliases": [
+        "pVT",
+        "VT bez tętna",
+        "częstoskurcz komorowy bez tętna",
+        "rytm do defibrylacji"
+      ],
+      "category": "rytmy-nzk",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Częstoskurcz komorowy, przy którym serce nie wytwarza skutecznego rzutu. Pacjent nie ma oznak życia ani tętna centralnego — to zatrzymanie krążenia w rytmie do defibrylacji.",
+      "recognitionSteps": [
+        "Oceń pacjenta: brak przytomności i brak prawidłowego oddechu oznaczają zatrzymanie krążenia.",
+        "Na monitorze zobacz szybki, regularny rytm z szerokimi zespołami QRS.",
+        "Nie oceniaj tętna, jeśli to opóźnia resuscytację; jeśli masz wątpliwości, sprawdź oznaki życia.",
+        "Rozpocznij resuscytację i defibrylację zgodnie z algorytmem ALS."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Kluczowa zasada",
+          "items": [
+            {
+              "label": "Oceniaj pacjenta, nie sam monitor",
+              "detail": "Ten sam zapis z tętnem to VT z tętnem, a bez tętna to zatrzymanie krążenia w mechanizmie pVT."
+            }
+          ]
+        },
+        {
+          "title": "Klasyfikacja rytmu",
+          "items": [
+            {
+              "label": "Rytm do defibrylacji",
+              "detail": "Częstoskurcz komorowy bez tętna jest rytmem do defibrylacji, tak jak migotanie komór."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "VT z tętnem",
+              "detail": "Ten sam obraz EKG, ale pacjent ma oznaki życia i tętno."
+            },
+            {
+              "label": "SVT z aberracją bez tętna",
+              "detail": "Rzadkie; w zatrzymaniu krążenia szybki szeroki rytm traktuj jak pVT."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Postępowanie jest takie samo jak w migotaniu komór: wysokiej jakości resuscytacja i wczesna defibrylacja, z poszukiwaniem przyczyn odwracalnych.",
+      "redFlags": [
+        "Szybki szerokozespołowy rytm u pacjenta bez oznak życia — zatrzymanie krążenia, rytm do defibrylacji.",
+        "Przejście pVT w migotanie komór lub asystolię."
+      ],
+      "zrmPitfalls": [
+        "Pacjent z VT może stracić tętno w trakcie obserwacji — monitoruj oznaki życia.",
+        "Artefakty mogą zniekształcić zapis; sprawdź elektrody."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-als-nzk",
+          "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)"
+        },
+        {
+          "algorithmId": "alg-bls-aed",
+          "title": "BLS — Podstawowe zabiegi resuscytacyjne dorosłych z AED"
+        },
+        {
+          "algorithmId": "alg-pls-epals",
+          "title": "PLS / EPALS — Zaawansowane zabiegi resuscytacyjne u dzieci"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "01-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK dorosłych (VF)"
+        },
+        {
+          "scenarioId": "06-pediatria-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK u dziecka"
+        }
+      ],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-vt",
+          "name": "Częstoskurcz komorowy (VT)"
+        },
+        {
+          "cardId": "ekg-vf",
+          "name": "Migotanie komór (VF)"
+        },
+        {
+          "cardId": "ekg-pea",
+          "name": "Aktywność elektryczna bez tętna (PEA)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II z elektrod lub łyżek defibrylatora.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Około 180/min.",
+        "keyVisualFeatures": [
+          "Szybkie, regularne, szerokie zespoły QRS o jednakowym kształcie.",
+          "Równe odstępy R–R.",
+          "Obraz taki sam jak w VT z tętnem."
+        ],
+        "highlightsToAnnotate": [
+          "Podpis „rytm do defibrylacji”.",
+          "Podpis „oceniaj pacjenta, nie sam monitor”.",
+          "Dwie ramki obok siebie z tym samym zapisem: „z tętnem: VT” i „bez tętna: pVT”.",
+          "Brak oznaczeń energii defibrylacji na rysunku."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-pea",
+      "order": 3,
+      "cardType": "ecg",
+      "name": "Aktywność elektryczna bez tętna (PEA)",
+      "shortHint": "Zorganizowany rytm na monitorze bez tętna — rytm nie do defibrylacji.",
+      "aliases": [
+        "PEA",
+        "aktywność elektryczna bez tętna",
+        "rozkojarzenie elektromechaniczne",
+        "rytm nie do defibrylacji"
+      ],
+      "category": "rytmy-nzk",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Sytuacja, w której na monitorze widać zorganizowany rytm elektryczny, który powinien dawać rzut serca, ale pacjent nie ma oznak życia ani wyczuwalnego tętna centralnego.",
+      "recognitionSteps": [
+        "Potwierdź zatrzymanie krążenia: brak przytomności i brak prawidłowego oddechu.",
+        "Na monitorze zobacz zorganizowany rytm, np. rytm z wąskimi lub szerokimi QRS.",
+        "Stwierdź brak oznak życia; tętna nie sprawdzaj, jeśli opóźnia to resuscytację.",
+        "Rozpocznij wysokiej jakości resuscytację.",
+        "Aktywnie szukaj odwracalnych przyczyn."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Klasyfikacja rytmu",
+          "items": [
+            {
+              "label": "Rytm nie do defibrylacji",
+              "detail": "PEA jest rytmem nie do defibrylacji."
+            }
+          ]
+        },
+        {
+          "title": "Odwracalne przyczyny 4H i 4T",
+          "items": [
+            {
+              "label": "4H",
+              "detail": "Hipoksja, hipowolemia, hipo- lub hiperkaliemia i inne zaburzenia metaboliczne, hipotermia."
+            },
+            {
+              "label": "4T",
+              "detail": "Odma prężna, tamponada serca, zakrzepica wieńcowa lub płucna, toksyny."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "Asystolia",
+              "detail": "Brak zorganizowanej aktywności elektrycznej komór."
+            },
+            {
+              "label": "Pacjent z tętnem",
+              "detail": "Ten sam zapis przy obecnym tętnie nie jest PEA."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "W PEA kluczowe są wysokiej jakości uciśnięcia klatki piersiowej, wentylacja i aktywne szukanie oraz leczenie odwracalnych przyczyn 4H i 4T. Wywiad od świadków i badanie pacjenta pomagają znaleźć przyczynę.",
+      "redFlags": [
+        "Każda PEA — zatrzymanie krążenia.",
+        "PEA z wolnym, szerokim rytmem — często oznacza ciężką przyczynę i złe rokowanie.",
+        "Podejrzenie odwracalnej przyczyny, np. odmy prężnej lub hipowolemii, którą można leczyć na miejscu."
+      ],
+      "zrmPitfalls": [
+        "PEA może wyglądać jak prawidłowy rytm zatokowy — o rozpoznaniu decyduje brak oznak życia.",
+        "Nie trać czasu na długie sprawdzanie tętna, jeśli pacjent nie oddycha prawidłowo."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-als-nzk",
+          "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)"
+        },
+        {
+          "algorithmId": "alg-bls-aed",
+          "title": "BLS — Podstawowe zabiegi resuscytacyjne dorosłych z AED"
+        },
+        {
+          "algorithmId": "alg-pls-epals",
+          "title": "PLS / EPALS — Zaawansowane zabiegi resuscytacyjne u dzieci"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "01-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK dorosłych (VF)"
+        },
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-triada-becka",
+          "name": "Triada Becka"
+        }
+      ],
+      "relatedCards": [
+        {
+          "cardId": "ekg-asystolia",
+          "name": "Asystolia"
+        },
+        {
+          "cardId": "ekg-pvt",
+          "name": "Częstoskurcz komorowy bez tętna (pVT)"
+        },
+        {
+          "cardId": "ekg-rytm-zatokowy",
+          "name": "Prawidłowy rytm zatokowy"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II z elektrod defibrylatora.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Zorganizowany rytm, np. około 40–80/min.",
+        "keyVisualFeatures": [
+          "Zorganizowane zespoły QRS, wąskie lub szerokie.",
+          "Rytm może przypominać rytm zatokowy lub bradykardię.",
+          "Brak cech migotania komór."
+        ],
+        "highlightsToAnnotate": [
+          "Podpis „rytm nie do defibrylacji”.",
+          "Podpis „brak oznak życia i tętna”.",
+          "Podpis „szukaj przyczyn 4H i 4T”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    },
+    {
+      "id": "ekg-asystolia",
+      "order": 4,
+      "cardType": "ecg",
+      "name": "Asystolia",
+      "shortHint": "Prawie płaska linia bez QRS — wyklucz rzekomą asystolię i drobne VF.",
+      "aliases": [
+        "asystolia",
+        "linia płaska",
+        "rzekoma asystolia",
+        "rytm nie do defibrylacji"
+      ],
+      "category": "rytmy-nzk",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Brak aktywności elektrycznej komór, widoczny jako niemal płaska linia izoelektryczna. To rytm zatrzymania krążenia nie do defibrylacji.",
+      "recognitionSteps": [
+        "Potwierdź zatrzymanie krążenia: brak przytomności i brak prawidłowego oddechu.",
+        "Na monitorze zobacz niemal płaską linię; sporadycznie mogą być widoczne pojedyncze załamki P bez zespołów QRS.",
+        "Wyklucz rzekomą asystolię: sprawdź przyklejenie elektrod i połączenie przewodów, zwiększ wzmocnienie i zmień odprowadzenie, żeby nie przeoczyć drobnofalistego VF.",
+        "Rozpocznij wysokiej jakości resuscytację.",
+        "Szukaj odwracalnych przyczyn 4H i 4T."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Klasyfikacja rytmu",
+          "items": [
+            {
+              "label": "Rytm nie do defibrylacji",
+              "detail": "Asystolia jest rytmem nie do defibrylacji."
+            }
+          ]
+        },
+        {
+          "title": "Obowiązkowa zasada",
+          "items": [
+            {
+              "label": "Wykluczenie rzekomej asystolii",
+              "detail": "Sprawdź przyklejenie elektrod i przewody, zwiększ wzmocnienie i zmień odprowadzenie, żeby nie przeoczyć drobnego VF, które jest rytmem do defibrylacji."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "Drobnofaliste VF",
+              "detail": "Drobna, nieregularna fala zamiast płaskiej linii; widoczna po zwiększeniu wzmocnienia lub zmianie odprowadzenia."
+            },
+            {
+              "label": "Odłączona elektroda",
+              "detail": "Płaska linia z powodu braku sygnału, często z komunikatem monitora o odłączonej elektrodzie."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "W asystolii kluczowe są wysokiej jakości uciśnięcia klatki piersiowej, wentylacja i szukanie przyczyn odwracalnych. Asystolia ma złe rokowanie, ale odwracalna przyczyna może być do leczenia.",
+      "redFlags": [
+        "Każda asystolia — zatrzymanie krążenia.",
+        "Płaska linia, która po zmianie odprowadzenia okazuje się drobnofalistym VF — zmiana rytmu na rytm do defibrylacji."
+      ],
+      "zrmPitfalls": [
+        "Płaska linia nie zawsze oznacza asystolię — zawsze sprawdź elektrody i przewody.",
+        "Pojedyncze załamki P bez QRS to nadal asystolia komór.",
+        "Agonalne oddechy mogą być mylone z prawidłowym oddechem — oceniaj oddech razem z przytomnością."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-als-nzk",
+          "title": "ALS — Nagłe zatrzymanie krążenia dorosłych (ZRM)"
+        },
+        {
+          "algorithmId": "alg-bls-aed",
+          "title": "BLS — Podstawowe zabiegi resuscytacyjne dorosłych z AED"
+        },
+        {
+          "algorithmId": "alg-pls-epals",
+          "title": "PLS / EPALS — Zaawansowane zabiegi resuscytacyjne u dzieci"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "01-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK dorosłych (VF)"
+        },
+        {
+          "scenarioId": "06-pediatria-nzk-vf",
+          "title": "Ćwicz w scenariuszu: NZK u dziecka"
+        }
+      ],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-vf",
+          "name": "Migotanie komór (VF)"
+        },
+        {
+          "cardId": "ekg-pea",
+          "name": "Aktywność elektryczna bez tętna (PEA)"
+        },
+        {
+          "cardId": "ekg-blok-av-3",
+          "name": "Blok AV III stopnia (całkowity)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "pasek rytmu",
+        "lead": "Odprowadzenie II z elektrod defibrylatora; dodatkowo to samo odprowadzenie po zwiększeniu wzmocnienia.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Brak czynności komór.",
+        "keyVisualFeatures": [
+          "Niemal płaska linia izoelektryczna.",
+          "Sporadycznie pojedyncze załamki P bez zespołów QRS.",
+          "Brak zespołów QRS."
+        ],
+        "highlightsToAnnotate": [
+          "Podpis „rytm nie do defibrylacji”.",
+          "Pojedynczy załamek P podpisany „P bez QRS”, jeśli jest pokazany.",
+          "Mała ramka obok: drobnofaliste VF po zwiększeniu wzmocnienia, podpisana „wyklucz drobne VF”.",
+          "Podpis „sprawdź elektrody i przewody”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      }
+    }
+  ]
+}

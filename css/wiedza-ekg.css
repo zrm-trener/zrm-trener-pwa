@@ -1,0 +1,75 @@
+/* Wiedza → EKG v1 (build 0.8.5-68, gałąź testowa feature/wiedza-ekg-v1). Wspólne klasy obj-* z Wiedza → Objawy. */
+
+/* Układ D: chipy działów zawsze zawijane w wiersze, bez poziomego przewijania. */
+.ekg-chips, .obj-chips.ekg-chips { display: flex; flex-wrap: wrap; overflow-x: visible; max-width: 100%; }
+.ekg-chips .obj-chip { min-height: 48px; max-width: 100%; white-space: normal; }
+
+/* 5 segmentów w Wiedzy (Algorytmy / Leki / Objawy / EKG / Do druku): na telefonie 3 + 2, od 600 px jeden wiersz. */
+.seg.seg-wiedza.seg-wiedza-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); border-radius: 20px; }
+.seg.seg-wiedza.seg-wiedza-5 button { grid-column: span 2; }
+.seg.seg-wiedza.seg-wiedza-5 button:nth-child(4) { grid-column: span 3; border-left: 0; border-top: 1px solid var(--outline); }
+.seg.seg-wiedza.seg-wiedza-5 button:nth-child(5) { grid-column: span 3; border-top: 1px solid var(--outline); }
+@media (min-width: 600px) {
+  .seg.seg-wiedza.seg-wiedza-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 24px; }
+  .seg.seg-wiedza.seg-wiedza-5 button, .seg.seg-wiedza.seg-wiedza-5 button:nth-child(4), .seg.seg-wiedza.seg-wiedza-5 button:nth-child(5) { grid-column: span 1; border-top: 0; }
+  .seg.seg-wiedza.seg-wiedza-5 button:nth-child(4) { border-left: 1px solid var(--outline); }
+}
+
+.bad-block-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bad-block-list li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
+.bad-block-label { flex: none; min-width: 44px; max-width: 45%; padding: 2px 8px; border-radius: 8px; background: var(--ocb-l, #e2e8f0); color: #1b1b1f; font-weight: 800; font-size: 13px; text-align: center; overflow-wrap: anywhere; }
+:root[data-mode="dark"] .bad-block-label { background: var(--ocb-d, #334155); color: #f1f3f8; }
+.bad-block-detail { min-width: 0; overflow-wrap: anywhere; }
+.obj-sec.red { border-left: 5px solid var(--error); }
+.obj-sec.red .obj-sec-t { color: var(--error); }
+.bad-sources { padding: 4px 2px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--on-surface-variant); }
+.bad-sources h2 { margin: 0; font-size: 14px; }
+.bad-sources ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; line-height: 1.4; }
+
+/* ---------- pasek EKG ---------- */
+.ekg-fig { margin: 0; display: flex; flex-direction: column; gap: 4px; max-width: 100%; }
+.ekg-svg { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 10px; border: 1px solid var(--outline-variant); }
+.ekg-cap { font-size: 12px; color: var(--on-surface-variant); padding: 0 2px; }
+
+.ekg-svg { --ekg-paper: #fff7f6; --ekg-grid1: #f6c9c4; --ekg-grid5: #e58f86; --ekg-trace: #1b1b1f; --ekg-lbl: #1b1b1f; --ekg-lblbg: rgba(255, 247, 246, 0.88); --ekg-ann: #0b3d91; --ekg-lead: #5a2a26; --ekg-inset: #6b3a34; --ekg-st: #b3261e; --ekg-mirror: #0b57d0; --ekg-post: #6a3aa0; --ekg-rv: #00695c; }
+:root[data-mode="dark"] .ekg-svg { --ekg-paper: #1a1416; --ekg-grid1: #3d2a2c; --ekg-grid5: #6b3f42; --ekg-trace: #7dffa8; --ekg-lbl: #f4f1ea; --ekg-lblbg: rgba(26, 20, 22, 0.86); --ekg-ann: #ffd666; --ekg-lead: #f0c9c4; --ekg-inset: #e0a9a2; --ekg-st: #ff8a80; --ekg-mirror: #8ab4ff; --ekg-post: #d7b3ff; --ekg-rv: #6fe0cf; }
+
+.ekg-paper { fill: var(--ekg-paper); }
+.ekg-grid-1 { stroke: var(--ekg-grid1); stroke-width: 0.6; }
+.ekg-grid-5 { stroke: var(--ekg-grid5); stroke-width: 1.1; }
+.ekg-trace { stroke: var(--ekg-trace); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.ekg-trace-inset { stroke-width: 1.5; }
+.ekg-cal { stroke-width: 1.6; }
+.ekg-lead { fill: var(--ekg-lead); font-size: 12px; font-weight: 800; font-family: inherit; }
+.ekg-lead-name { fill: var(--ekg-lead); font-size: 13px; font-weight: 800; font-family: inherit; }
+.ekg-calib-note { fill: var(--ekg-lead); font-size: 11px; font-weight: 700; font-family: inherit; }
+.ekg-lbl { fill: var(--ekg-lbl); font-size: 13px; font-weight: 800; font-family: inherit; }
+.ekg-lbl-sm { font-size: 11.5px; }
+.ekg-lbl-bg { fill: var(--ekg-lblbg); }
+.ekg-ann { stroke: var(--ekg-ann); stroke-width: 1.6; fill: none; }
+.ekg-arrowhead { fill: var(--ekg-ann); }
+.ekg-inset { fill: var(--ekg-paper); stroke: var(--ekg-inset); stroke-width: 1.4; }
+.ekg-inset-title { fill: var(--ekg-lbl); font-size: 12px; font-weight: 800; font-family: inherit; }
+.ekg-iso { stroke: var(--ekg-ann); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.7; }
+.ekg-iso-strong { stroke: var(--ekg-ann); stroke-width: 1.6; stroke-dasharray: 3 2; }
+.ekg-measure { stroke: var(--ekg-ann); stroke-width: 1.6; }
+.ekg-jdot { fill: var(--ekg-ann); }
+.ekg-panel-border { stroke: var(--ekg-grid5); stroke-width: 0.6; opacity: 0.6; }
+.ekg-frame { fill: none; stroke-width: 2.4; }
+.ekg-frame-st { stroke: var(--ekg-st); }
+.ekg-frame-mirror { stroke: var(--ekg-mirror); stroke-dasharray: 6 3; }
+.ekg-frame-post { stroke: var(--ekg-post); stroke-dasharray: 6 3; }
+.ekg-frame-rv { stroke: var(--ekg-rv); }
+.ekg-tag-st { fill: var(--ekg-st); }
+.ekg-tag-mirror { fill: var(--ekg-mirror); }
+.ekg-tag-post { fill: var(--ekg-post); }
+.ekg-tag-rv { fill: var(--ekg-rv); }
+.ekg-schem-body { fill: none; stroke: var(--ekg-lead); stroke-width: 1.6; }
+.ekg-schem-mid { stroke: var(--ekg-lead); stroke-width: 1; stroke-dasharray: 3 3; }
+.ekg-schem-dot { fill: var(--ekg-lead); }
+.ekg-schem-dot.on { fill: var(--ekg-st); }
+.ekg-schem-lbl { fill: var(--ekg-lbl); font-size: 10.5px; font-weight: 700; font-family: inherit; }
+
+/* Kontrast WCAG AA chipa „Częstoskurcze” w jasnym motywie: kolor z JSON (#b76900) daje 3,97:1 na tle powierzchni.
+   Plik danych zostaje 1:1 — przyciemnienie tylko tekstu i obramowania nieaktywnego chipa w UI. */
+:root[data-mode="light"] .ekg-chips .obj-chip[data-cat="czestoskurcze"] { --oc: #8f5200; }
