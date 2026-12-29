@@ -146,3 +146,124 @@ export function naukaFieldOfPin(view, pin) {
   if (view === "przod" && pin === "K") return NAUKA_OUTSIDE;
   return NAUKA_PIN_FIELD[view + "|" + pin] ?? null;
 }
+
+/** QA Nauki 29.12.2026: każdy klip l1–l6, klucz "<lekcja>|<numer pytania>|<numer klipu>" (liczone od 1).
+ * Klip opisujący kilka miejsc należy do wszystkich tych miejsc. Tylko pin K (krtań/tchawica) jest poza polami płuc. */
+export const NAUKA_CLIP_PINS = Object.freeze({
+  "l1|1|1": Object.freeze({"label": "Podstawa płuca prawego, tył", "pins": ["tyl|4P"]}),
+  "l1|2|1": Object.freeze({"label": "Punkt A — pole górne prawe, tył", "pins": ["tyl|2P"]}),
+  "l1|2|2": Object.freeze({"label": "Punkt B — podstawa płuca prawego, tył", "pins": ["tyl|4P"]}),
+  "l1|3|1": Object.freeze({"label": "Wzorzec prawidłowego szmeru w górnym polu płucnym", "pins": ["tyl|1P", "tyl|1L"]}),
+  "l1|4|1": Object.freeze({"label": "Prawidłowy szmer po odsunięciu łopatek", "pins": ["tyl|3P", "tyl|3L"]}),
+  "l1|5|1": Object.freeze({"label": "Podstawa płuca prawego, tył", "pins": ["tyl|4P"]}),
+  "l2|1|1": Object.freeze({"label": "Pole górne lewe, tył", "pins": ["tyl|2L"]}),
+  "l2|2|1": Object.freeze({"label": "Pacjent A — świsty wydechowe", "pins": ["tyl|4L"]}),
+  "l2|2|2": Object.freeze({"label": "Pacjent B — świsty wdechowo-wydechowe", "pins": ["tyl|4L"]}),
+  "l2|3|1": Object.freeze({"label": "Zjawisko: „cicha klatka piersiowa” (próbka w przygotowaniu)", "pins": ["przod|1P", "przod|1L", "tyl|4P", "tyl|4L"]}),
+  "l2|4|1": Object.freeze({"label": "Rozlane świsty wydechowe nad polami płucnymi", "pins": ["przod|1P", "przod|1L"]}),
+  "l2|5|1": Object.freeze({"label": "Podstawa płuca lewego, tył — zaostrzenie POChP", "pins": ["tyl|4L"]}),
+  "l3|1|1": Object.freeze({"label": "Zjawisko: furczenia (próbka w przygotowaniu)", "pins": ["przod|2P", "przod|2L"]}),
+  "l3|2|1": Object.freeze({"label": "Zjawisko A — stridor wdechowy nad krtanią (próbka w przygotowaniu)", "pins": ["przod|K"]}),
+  "l3|2|2": Object.freeze({"label": "Nagranie B — świsty wydechowe nad płucami", "pins": ["tyl|2L"]}),
+  "l3|3|1": Object.freeze({"label": "Zjawisko: stridor wdechowy (próbka w przygotowaniu)", "pins": ["przod|K"]}),
+  "l3|4|1": Object.freeze({"label": "Zjawisko: głośny stridor wdechowy w obrzęku krtani (próbka w przygotowaniu)", "pins": ["przod|K"]}),
+  "l3|5|1": Object.freeze({"label": "Zjawisko: stridor wdechowy spoczynkowy u dziecka (próbka w przygotowaniu)", "pins": ["przod|K"]}),
+  "l4|1|1": Object.freeze({"label": "Podstawa płuca prawego, tył", "pins": ["tyl|4P"]}),
+  "l4|2|1": Object.freeze({"label": "Punkt A — pole górne prawe, tył", "pins": ["tyl|2P"]}),
+  "l4|2|2": Object.freeze({"label": "Punkt B — podstawa płuca prawego, tył", "pins": ["tyl|4P"]}),
+  "l4|3|1": Object.freeze({"label": "Punkt A — pole środkowe prawe, tył", "pins": ["tyl|3P"]}),
+  "l4|3|2": Object.freeze({"label": "Punkt B — podstawa lewa, tył", "pins": ["tyl|4L"]}),
+  "l4|4|1": Object.freeze({"label": "Podstawa płuca, tył — obraz mieszany", "pins": ["tyl|4P", "tyl|4L"]}),
+  "l4|5|1": Object.freeze({"label": "Podstawa płuca, tył — obrzęk płuc", "pins": ["tyl|4P", "tyl|4L"]}),
+  "l5|1|1": Object.freeze({"label": "Strona lewa — prawidłowy szmer pęcherzykowy", "pins": ["przod|1L"]}),
+  "l5|1|2": Object.freeze({"label": "Strona prawa — zniesienie szmeru (próbka w przygotowaniu)", "pins": ["przod|1P"]}),
+  "l5|2|1": Object.freeze({"label": "Zjawisko: zniesienie szmeru po stronie prawej przed odbarczeniem (próbka w przygotowaniu)", "pins": ["przod|3P"]}),
+  "l5|3|1": Object.freeze({"label": "Zjawisko: ściszenie szmeru u podstawy z wypukiem stłumionym (próbka w przygotowaniu)", "pins": ["tyl|4L"]}),
+  "l5|4|1": Object.freeze({"label": "Zjawisko: tarcie opłucnowe (próbka w przygotowaniu)", "pins": ["przod|3P"]}),
+  "l5|5|1": Object.freeze({"label": "Zjawisko: różnicowanie tarcia opłucnowego i osierdziowego (próbka w przygotowaniu)", "pins": ["przod|2L"]}),
+  "l6|1|1": Object.freeze({"label": "Wzorzec prawidłowego szmeru wentylacji nad polem płucnym", "pins": ["przod|1P", "przod|1L", "przod|3P", "przod|3L"]}),
+  "l6|2|1": Object.freeze({"label": "Pacha prawa — głośny szmer wentylacji", "pins": ["przod|3P"]}),
+  "l6|2|2": Object.freeze({"label": "Pacha lewa — ściszenie/brak szmeru (próbka w przygotowaniu)", "pins": ["przod|3L"]}),
+  "l6|3|1": Object.freeze({"label": "Wzorzec symetrycznego szmeru płucnego (uzupełnienie EtCO2)", "pins": ["przod|1P", "przod|1L", "przod|3P", "przod|3L"]}),
+  "l6|4|1": Object.freeze({"label": "Ponowne osłuchanie po nebulizacji — wyraźne świsty wydechowe", "pins": ["tyl|2P", "tyl|2L"]}),
+  "l6|5|1": Object.freeze({"label": "Wzorzec symetrycznej wentylacji po przeniesieniu pacjenta", "pins": ["przod|1P", "przod|1L", "przod|3P", "przod|3L"]}),
+});
+
+const normDesc = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
+/** Klucz unikalności: plik audio, a przy braku pliku — treść opisu. */
+export function clipUniqueKey(clip) {
+  return clip?.file ? "audio:" + clip.file : "opis:" + normDesc(clip?.textDescription);
+}
+
+export function fieldClipLabels(field, items) {
+  const title = field === NAUKA_OUTSIDE ? "Krtań i tchawica" : FIELD_LABEL[field];
+  const totals = { true: items.filter((x) => x.hasAudio).length, false: items.filter((x) => !x.hasAudio).length };
+  const counts = { true: 0, false: 0 };
+  return items.map((x) => {
+    const k = String(Boolean(x.hasAudio));
+    counts[k] += 1;
+    return title + " – " + (x.hasAudio ? "nagranie " : "opis ") + counts[k] + "/" + totals[k];
+  });
+}
+
+/** Wszystkie wystąpienia klipów lekcji płuc, rozwinięte na pola i deduplikowane osobno w każdym polu. */
+export function collectLungLessonClips(lesson) {
+  const clips = [];
+  const seen = new Map();
+  (lesson.quizzes || []).forEach((q, qi) => {
+    (q.audioClips || []).forEach((c, ci) => {
+      const source = lesson.id + "|" + (qi + 1) + "|" + (ci + 1);
+      const entry = NAUKA_CLIP_PINS[source];
+      const pins = entry?.pins || [];
+      for (const pinRef of pins) {
+        const [view, pin] = pinRef.split("|");
+        const field = naukaFieldOfPin(view, pin);
+        const key = field + "\u0000" + clipUniqueKey(c);
+        if (seen.has(key)) {
+          const prev = clips[seen.get(key)];
+          prev._sources.push({ source, label: c.label, view, pin, textDescription: c.textDescription || "" });
+          continue;
+        }
+        seen.set(key, clips.length);
+        clips.push({ ...c, _points: q.auscultationPoints || [], _view: view, _pin: pin, _field: field,
+          _sources: [{ source, label: c.label, view, pin, textDescription: c.textDescription || "" }] });
+      }
+    });
+  });
+  for (const f of [...FIELDS, NAUKA_OUTSIDE]) {
+    const group = clips.filter((c) => c._field === f);
+    const labels = fieldClipLabels(f, group.map((c) => ({ hasAudio: Boolean(c.file) })));
+    group.forEach((c, i) => { c._displayLabel = labels[i]; });
+  }
+  return clips;
+}
+
+/** Etykieta dotychczasowej grupy w debriefie → nazwy 4 pól, do których należą jej punkty. */
+export function fieldGroupLabel(node, groupId, fallback = "") {
+  const pts = (node?.points || []).filter((p) => p.group === groupId);
+  const fs = FIELDS.filter((f) => pts.some((p) => fieldOfPoint(p.id) === f));
+  if (!fs.length) return lungDisplayText(fallback);
+  if (fs.length === 2 && fs.every((f) => f.startsWith("szczyt"))) return "Szczyty płuc";
+  if (fs.length === 2 && fs.every((f) => f.startsWith("podstawa"))) return "Podstawy płuc";
+  if (fs.length === 4) return "Wszystkie pola płuc";
+  return fs.map((f) => FIELD_LABEL[f]).join(", ");
+}
+
+/** Zamiana wskazówek kierunkowych w tekstach interfejsu 4 pól; oryginalne dane pozostają bez zmian. */
+const DISPLAY_TEXT = [
+  ["Pacjentka siedzi pochylona do przodu; masz dostęp do klatki z przodu i z tyłu.", "Pacjentka siedzi pochylona; masz dostęp do klatki piersiowej."],
+  ["Masz dostęp do klatki z przodu i z tyłu.", "Masz dostęp do klatki piersiowej."],
+  [" (przód i tył)", ""],
+  [" z przodu i z tyłu", " we wszystkich polach"],
+  ["obu stron, przód i tył, w tym podstawy płuc", "szczytów i podstaw obu płuc"],
+  ["górne pola z dolnymi i przód z tyłem; tył i podstawy płuc wymagają osłuchania, bo wiele zmian słychać tylko tam.", "górne pola z dolnymi; podstawy płuc wymagają osłuchania, bo wiele zmian słychać tylko tam."],
+];
+export function lungDisplayText(text) {
+  if (typeof text !== "string") return text;
+  let out = text;
+  for (const [a, b] of DISPLAY_TEXT) out = out.replace(a, b);
+  return out
+    .replace(/,?\s*\((?:przód|tył|pacha|linie pachowe)\)/giu, "")
+    .replace(/,\s*(?:przód|tył|pacha|plecy)(?=[,;.]|$)/giu, "")
+    .replace(/(?<![\p{L}])(?:przód|tył|pacha)(?![\p{L}])/giu, "");
+}

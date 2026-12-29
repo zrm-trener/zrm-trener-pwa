@@ -8,7 +8,7 @@ import { h, icon } from "../ui.js";
 import { anatomySvg, stethoMark, stethoCursor, selectForNode } from "./anatomy-svg.js";
 import { hitPoint } from "../anatomy.js";
 import { drawingBox, zoneOf } from "../anatomy.js";
-import { FIELDS, FIELD_LABEL, SIDE_LABEL, REVIEW_CONFLICT_MARK, isLungAuscultation, pointsOfField, fieldRequired, fieldResult, heardFields } from "../osluchiwanie-4-pola.js";
+import { FIELDS, FIELD_LABEL, SIDE_LABEL, REVIEW_CONFLICT_MARK, isLungAuscultation, pointsOfField, fieldRequired, fieldResult, heardFields, fieldClipLabels, fieldGroupLabel, lungDisplayText, fieldOfPoint } from "../osluchiwanie-4-pola.js";
 import { reviewModeOn } from "../core.js";
 import { flowValues, findingOf, needsDose, resultOf } from "../interactive.js";
 import { renderBag, deviceSvg, butlaSvg } from "./ampularium.js";
@@ -53,7 +53,10 @@ export function situationAndQuestion(node) {
 }
 /** Sytuacja, pytanie i (opcjonalnie) tekst pomocniczy. Opis węzła („description”) jest notatką dla zespołu i nie jest pokazywany uczniowi (poza zapasem, gdy brak „question”). */
 function questionBlock(node) {
-  const { sit, q, hint } = situationAndQuestion(node);
+  let { sit, q, hint } = situationAndQuestion(node);
+  if (isLungAuscultation(node)) {
+    sit = lungDisplayText(sit); q = lungDisplayText(q); hint = lungDisplayText(hint);
+  }
   return [
     sit ? h("p", { class: "small ix-situation" }, sit) : null,
     h("p", { class: "question", id: "q", tabindex: "-1" }, q),
@@ -122,19 +125,46 @@ function renderAssessment(node, snap, api, sc) {
  */
 const FIELD_POS = { "szczyt-p": [0, 0], "szczyt-l": [1, 0], "podstawa-p": [0, 1], "podstawa-l": [1, 1] };
 function fieldName(f) { return FIELD_LABEL[f]; }
+/** Kopia rysunku dla 4 pól: bez podpisów określających widok; plik SVG pozostaje bez zmian. */
+function lungSvg() {
+  const svg = anatomySvg("front");
+  for (const t of svg.querySelectorAll("text")) {
+    if (/^(przód|tył|pacha|pachy)$/i.test(t.textContent.trim())) t.remove();
+  }
+  for (const el of [svg, ...svg.querySelectorAll("[aria-label]")]) {
+    if (el.hasAttribute("aria-label")) el.setAttribute("aria-label", lungDisplayText(el.getAttribute("aria-label")).replace(/,?\s*widok z przodu/gi, ""));
+  }
+  for (const t of svg.querySelectorAll("title, desc")) {
+    if (/(przód|przodu|tył|tyłu|pach)/i.test(t.textContent)) t.textContent = t.textContent.replace(", widok z przodu", "");
+  }
+  return svg;
+}
 
 /** Treść wyniku pola dla ucznia: jeden wynik albo (konflikt bez rozstrzygnięcia) wszystkie różne wyniki punktów źródłowych w stałej kolejności. */
 function fieldResultNodes(node, field, variant, sc, { withAudio = true } = {}) {
   const r = fieldResult(node, field, variant, sc?.id ?? null);
   const out = [];
-  r.shown.forEach((res, i) => {
-    out.push(h("p", { class: "small f4-res", "data-testid": `f4-result-${field}-${i}` }, studentText(res.finding)));
-    if (withAudio && res.audio) {
-      const file = audioFileFor({ audio: res.audio });
-      out.push(file ? audioPlayer(file, fieldName(field)) : h("p", { class: "small muted", "data-testid": "audio-missing" }, NO_RECORDING));
-    }
+  // Zachowaj wszystkie różne wyniki medyczne oczekujące na decyzję; ten sam dźwięk odtwarzaj tylko raz.
+  const norm = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
+  const entries = [];
+  const seenFiles = new Set();
+  for (const res of r.shown) {
+    const file = audioFileFor({ audio: res.audio });
+    if (entries.some((x) => norm(x.res.finding) === norm(res.finding) && x.file === file)) continue;
+    const hasAudio = Boolean(file && !seenFiles.has(file));
+    if (file) seenFiles.add(file);
+    entries.push({ res, file, hasAudio });
+  }
+  const labels = fieldClipLabels(field, entries);
+  entries.forEach(({ res, file, hasAudio }, i) => {
+    const label = labels[i];
+    out.push(h("div", { class: "f4-result-item", "data-testid": "f4-item-" + field + "-" + i },
+      h("p", { class: "xs f4-result-label", "data-testid": "f4-label-" + field + "-" + i }, h("b", {}, label)),
+      h("p", { class: "small f4-res", "data-testid": "f4-result-" + field + "-" + i }, lungDisplayText(studentText(res.finding))),
+      withAudio && hasAudio ? audioPlayer(file, label) : null,
+      withAudio && res.audio && !file ? h("p", { class: "small muted", "data-testid": "audio-missing" }, NO_RECORDING) : null));
   });
-  if (r.conflict && !r.resolved && reviewModeOn()) out.push(h("p", { class: "xs f4-conflict", "data-testid": `f4-conflict-${field}` }, REVIEW_CONFLICT_MARK));
+  if (r.conflict && !r.resolved && reviewModeOn()) out.push(h("p", { class: "xs f4-conflict", "data-testid": "f4-conflict-" + field }, REVIEW_CONFLICT_MARK));
   return { nodes: out, r };
 }
 
@@ -161,7 +191,7 @@ function lungGrid({ interactive, onField = null }) {
 
 function renderLungFields(node, snap, api, sc) {
   selectForNode(node);
-  const svg = anatomySvg("front");
+  const svg = lungSvg();
   svg.setAttribute("data-testid", "ausk-svg-front");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
@@ -228,7 +258,7 @@ function renderLungFields(node, snap, api, sc) {
 /** Mapa 4 pól w omówieniu: osłuchane, pominięte wymagane (pole wymagane = zawiera wymagany punkt), pominięte nieobowiązkowe. */
 function lungFieldsMap(node, d, s, sc) {
   selectForNode(node);
-  const svg = anatomySvg("front");
+  const svg = lungSvg();
   svg.setAttribute("data-testid", "ausk-map-front");
   svg.setAttribute("aria-hidden", "true");
   svg.style.pointerEvents = "none";
@@ -739,6 +769,36 @@ function lungFindingsDetails(node, d, s, sc) {
     return h("li", {}, h("b", {}, FIELD_LABEL[f] + ": "), ...nodes);
   })));
 }
+/** Debrief 4 pól: stan dawnych grup pokazany dla 4 pól. Ocena pozostaje w silniku. */
+function debriefGroups(gr, node, d) {
+  if (!isLungAuscultation(node)) return gr;
+  const heard = new Set(d.heardIds || []);
+  return FIELDS.filter((f) => pointsOfField(node, f).length).map((f) => {
+    const pts = pointsOfField(node, f);
+    const done = pts.some((p) => heard.has(p.id));
+    const requiredGroups = gr.filter((g) => g.required && pts.some((p) => p.group === g.id));
+    return {
+      id: f, label: FIELD_LABEL[f], done,
+      required: fieldRequired(node, f) || requiredGroups.length > 0,
+      missingCritical: requiredGroups.some((g) => g.missingCritical),
+    };
+  });
+}
+function debriefErrorLabel(e, node) {
+  if (!isLungAuscultation(node)) return e.label;
+  if (e.kind === "group") return "Nie osłuchano: " + fieldGroupLabel(node, e.id, e.label);
+  let label = String(e.label ?? "");
+  const pts = [...(node.points || []), ...(node.groups || [])].sort((a, b) => String(b.label || "").length - String(a.label || "").length);
+  for (const pt of pts) {
+    if (pt.label && label.includes(pt.label)) {
+      const f = fieldOfPoint(pt.id);
+      const replacement = f ? FIELD_LABEL[f] : fieldGroupLabel(node, pt.id, pt.label);
+      label = label.split(pt.label).join(replacement);
+    }
+  }
+  return lungDisplayText(label);
+}
+
 export function interactiveDebrief(s, node, sc) {
   const gr = s.groups || [];
   const errs = s.errors || [];
@@ -746,12 +806,12 @@ export function interactiveDebrief(s, node, sc) {
   return [
     gr.length ? h("div", { class: "ix-groups", "data-testid": "groups-report" },
       h("p", { class: "small" }, h("b", {}, node?.type === "checklist" || node?.type === "handover" ? "Pozycje wymagane" : "Grupy czynności")),
-      h("ul", { class: "small" }, gr.map((g) => h("li", { "data-done": g.done ? "1" : "0" },
+      h("ul", { class: "small" }, debriefGroups(gr, node, d).map((g) => h("li", { "data-done": g.done ? "1" : "0" },
         g.done ? "✓ zrobione: " : g.required ? "✗ pominięte: " : "– nieobowiązkowe, pominięte: ", g.label,
         g.required && !g.done && g.missingCritical ? " (błąd krytyczny)" : "")))) : null,
     errs.length ? h("div", { class: "bad-box", "data-testid": "errors-list" },
       h("p", { class: "small box-title" }, `Błędy w kroku (${errs.length})`),
-      h("ul", { class: "small" }, errs.map((e) => h("li", {}, h("b", {}, e.severity === "krytyczny" ? "Błąd krytyczny: " : "Błąd niekrytyczny: "), e.label, e.explanation ? ` — ${e.explanation}` : "")))) : null,
+      h("ul", { class: "small" }, errs.map((e) => h("li", {}, h("b", {}, e.severity === "krytyczny" ? "Błąd krytyczny: " : "Błąd niekrytyczny: "), debriefErrorLabel(e, node), (isLungAuscultation(node) ? lungDisplayText(e.explanation) : e.explanation) ? ` — ${(isLungAuscultation(node) ? lungDisplayText(e.explanation) : e.explanation)}` : "")))) : null,
     d.given?.length ? h("p", { class: "small", "data-testid": "given-report" }, h("b", {}, "Podane leki: "), d.given.map((g) => `${g.label}${g.dose ? ` — ${g.dose}` : ""}${g.doseNote ? ` (${g.doseNote})` : ""}`).join("; ")) : null,
     d.lost?.length ? h("p", { class: "small", "data-testid": "lost-measurements" }, h("b", {}, "Pomiary przerwane (bez wyniku): "), d.lost.join("; ")) : null,
     d.results?.length ? h("ul", { class: "small" }, d.results.map((r) => h("li", {}, h("b", {}, `${r.label}: `), studentText(r.result)))) : null,
