@@ -348,7 +348,7 @@ function evalAuscultation(node, work, ctx) {
   const order = work.clicked || [];
   return {
     errors, groups,
-    paramsAfter: node.paramsAfterByVariant?.[ctx.variant] ?? node.paramsAfter ?? null,
+    paramsAfter: node.paramsAfterByVariant?.[ctx.variant] ?? (anyMissing && node.paramsAfterIfMissingRequired) ?? node.paramsAfter ?? null,
     summary: order.length ? (isLungAuscultation(node) ? `Osłuchane pola: ${heardFields(node, order).length}` : `Osłuchane miejsca: ${order.length}`) : "Nie osłuchano żadnego miejsca",
     details: { heardIds: order.slice(), taps: (work.taps || []).slice(), extraTaps: (work.taps || []).filter((t) => !t.id).length, findings: order.map((id) => pts.find((p) => p.id === id)).filter(Boolean).map((p) => ({ id: p.id, label: p.label, finding: findingOf(p, ctx.variant) })) },
   };
