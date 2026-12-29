@@ -12,7 +12,7 @@ const roleOk = (sc) => typeof sc.playerRole === "string" && sc.playerRole.trim()
 import { loadGrafika } from "./ampularium.js";
 import { loadDesigner, setChestKey, selectDrawing } from "./anatomy-svg.js";
 import { verdict, ruleText } from "../scoring.js";
-import { sourceInfo, withDot } from "../sources.js";
+import { sourceInfo, withDot, normalizeReviewers, credibilityText, credibilityList } from "../sources.js";
 import { dispatchOf, createEngine } from "../engine.js";
 import { getState, updateState, saveResult, resultFromSnapshot, saveSession, loadSession, clearSession, loadResults, addReview, markActiveToday, todayKey } from "../storage.js";
 import { T } from "../legal.js";
@@ -566,7 +566,18 @@ export function sourceBlock(sc, { full = true } = {}) {
     full && src.links.length ? h("p", { class: "small", "data-testid": "src-links" }, src.links.map((l, i) => [i ? " · " : "", h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer" }, l.label || l.url)])) : null);
 }
 function sourceSection(sc) {
-  return h("section", { class: "card", "data-testid": "cred-sources" }, h("b", {}, "Źródła tego scenariusza"), sourceBlock(sc));
+  const block = sourceBlock(sc);
+  // Karta wiarygodności dla ucznia: usuń wyłącznie techniczne odwołanie do wewnętrznego pola chplVersions.
+  // Treść źródłowa w JSON i pozostałe ekrany pozostają bez zmian.
+  for (const el of block.querySelectorAll('[data-testid="src-short"], [data-testid="src-full"]')) {
+    el.textContent = el.textContent.replace(/\s*\([^()]*\bsourceFormula\.chplVersions\b[^()]*\)/g, "");
+  }
+  const missing = block.querySelector('[data-testid="src-missing"]');
+  if (missing) missing.textContent = "Pełna formuła źródeł nie jest dostępna dla tego scenariusza.";
+  const doi = block.querySelector('[data-testid="src-doi"]');
+  const ids = sourceInfo(sc).doi;
+  if (doi && Array.isArray(ids)) doi.textContent = "DOI: " + ids.join(", ");
+  return h("section", { class: "card", "data-testid": "cred-sources" }, h("b", {}, "Źródła tego scenariusza"), block);
 }
 
 /** Uwagi recenzji na poziomie scenariusza (otwarte punkty, propozycje) — rozwijane. */
@@ -771,7 +782,15 @@ export async function credibilityScreen(id) {
   const sc = await loadScenario(id);
   setIdNames(sc);
   runtime.currentScenarioId = sc.id;
-  const c = sc.credibility || {};
+  const c = sc.credibility && typeof sc.credibility === "object" && !Array.isArray(sc.credibility) ? sc.credibility : {};
+  const txt = credibilityText;
+  const reviewers = normalizeReviewers(c.reviewers);
+  const drugListLp = credibilityList(c.drugListLp);
+  const unverified = credibilityList(c.unverified);
+  const divergences = credibilityList(c.sourceDivergences);
+  const guidelineChapter = txt(c.guidelineChapter);
+  const guidelinesNote = txt(c.guidelinesNote);
+  const guidelinesFormulaNote = txt(c.guidelinesFormulaNote);
   const kv = (k, v, testid) => h("div", { class: "kv", "data-testid": testid }, h("dt", {}, k), h("dd", {}, v));
   const STATUSES = ["szkic", "w recenzji", "zweryfikowany", "opublikowany", "do aktualizacji", "wycofany"];
   return subScreen("karta-wiarygodnosci", "Karta wiarygodności", [
@@ -779,22 +798,28 @@ export async function credibilityScreen(id) {
     simplifiedBlock(sc),
     h("div", { class: "row" }, catChip(sc.category), h("b", { class: "grow" }, sc.title)),
     h("dl", { class: "card" },
-      kv("Wersja karty / status", h("span", {}, `${c.cardVersion || sc.cardVersion || "—"} · `, h("span", { class: "tag", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } }, c.cardStatus || c.status || sc.reviewStatus || "szkic")), "cred-status"),
-      kv("Wytyczne", `${c.guidelines || sc.guidelinesBasis || c.ercFormula || T.ERC_LABEL}${c.guidelineChapter ? ` · ${c.guidelineChapter}` : ""}`),
-      kv("Wykaz leków", `${c.drugList || "Dz.U. 2025 poz. 576"}${(c.drugListLp || []).length ? ` · ${c.drugListLp.join(", ")}` : ""}`),
-      kv("Zespół", `${c.team || sc.team || "—"} · rola: ${c.teamRole || sc.playerRole || "—"}`),
+      kv("Wersja karty / status", h("span", {}, `${txt(c.cardVersion, sc.cardVersion) || "—"} · `, h("span", { class: "tag", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } }, txt(c.cardStatus, c.status, sc.reviewStatus) || "szkic")), "cred-status"),
+      kv("Wytyczne", `${txt(c.guidelines, sc.guidelinesBasis, c.ercFormula, T.ERC_LABEL)}${guidelineChapter ? ` · ${guidelineChapter}` : ""}`),
+      kv("Wykaz leków", `${txt(c.drugList, c.drugListRef, "Dz.U. 2025 poz. 576")}${drugListLp.length ? ` · ${drugListLp.join(", ")}` : ""}`),
+      kv("Zespół", `${txt(c.team, sc.team) || "—"} · rola: ${txt(c.teamRole, sc.playerRole) || "—"}`),
       h("div", { class: "kv" },
-        h("details", { class: "cred-reviewers" },
-          h("summary", {}, `Recenzenci (${(c.reviewers || []).length}) — rozwiń`),
-          (c.reviewers || []).map((rv, i) => kv(`Recenzent ${i + 1}`, h("span", {}, rv.name, h("br"), h("span", { class: "small muted", style: { fontWeight: 400 } }, rv.role)))))),
-      kv("Przegląd: ostatni / następny", `${c.reviewDate || c.legalVerifiedDate || "—"} / ${c.nextReviewDate || "—"}`),
-      kv("Wersja scenariusza / aktualizacja treści", `${sc.version} · ${sc.contentUpdated || "—"}`)),
+        reviewers.length
+          ? h("details", { class: "cred-reviewers" },
+              h("summary", {}, "Recenzenci (" + reviewers.length + ") — rozwiń"),
+              reviewers.map((rv, i) => kv("Recenzent " + (i + 1), h("span", {}, rv.name,
+                rv.role ? [h("br"), h("span", { class: "small muted", style: { fontWeight: 400 } }, rv.role)] : null,
+                rv.details.map((d) => [h("br"), h("span", { class: "small muted", style: { fontWeight: 400 } }, d)])), "cred-reviewer")))
+          : h("div", { class: "cred-reviewers", "data-testid": "cred-reviewers-empty" },
+              h("dt", {}, "Recenzenci"),
+              h("dd", { class: "small muted" }, "Brak informacji o recenzentach tej karty."))),
+      kv("Przegląd: ostatni / następny", `${txt(c.reviewDate, c.legalVerifiedDate) || "—"} / ${txt(c.nextReviewDate) || "—"}`),
+      kv("Wersja scenariusza / aktualizacja treści", `${txt(sc.version)} · ${txt(sc.contentUpdated) || "—"}`)),
     h("section", { class: "card", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } },
-      h("div", { class: "row" }, h("span", { style: { color: "var(--uwaga-main)", "--ico-on": "var(--uwaga-container)" } }, icon("warn")), h("b", {}, `Niezweryfikowane (${(c.unverified || []).length})`)),
-      h("ul", { style: { margin: "8px 0 0", paddingLeft: "20px" } }, (c.unverified || []).map((u) => h("li", { class: "small" }, u)))),
-    (c.sourceDivergences || []).length ? h("section", { class: "card", "data-testid": "cred-divergences" }, h("b", {}, `Rozbieżności źródeł (${c.sourceDivergences.length})`), h("ul", { style: { margin: "8px 0 0", paddingLeft: "20px" } }, c.sourceDivergences.map((u) => h("li", { class: "small" }, u)))) : null,
+      h("div", { class: "row" }, h("span", { style: { color: "var(--uwaga-main)", "--ico-on": "var(--uwaga-container)" } }, icon("warn")), h("b", {}, `Niezweryfikowane (${unverified.length})`)),
+      h("ul", { style: { margin: "8px 0 0", paddingLeft: "20px" } }, unverified.map((u) => h("li", { class: "small" }, u)))),
+    divergences.length ? h("section", { class: "card", "data-testid": "cred-divergences" }, h("b", {}, `Rozbieżności źródeł (${divergences.length})`), h("ul", { style: { margin: "8px 0 0", paddingLeft: "20px" } }, divergences.map((u) => h("li", { class: "small" }, u)))) : null,
     sourceSection(sc),
-    c.guidelinesNote || c.guidelinesFormulaNote ? h("p", { class: "small", "data-testid": "cred-guidelines-note" }, c.guidelinesNote, c.guidelinesNote && c.guidelinesFormulaNote ? " " : "", c.guidelinesFormulaNote) : null,
+    guidelinesNote || guidelinesFormulaNote ? h("p", { class: "small", "data-testid": "cred-guidelines-note" }, guidelinesNote, guidelinesNote && guidelinesFormulaNote ? " " : "", guidelinesFormulaNote) : null,
     reviewNotes(sc),
     h("p", { class: "xs muted" }, `Możliwe statusy karty: ${STATUSES.join(" / ")}.`),
     h("div", { class: "row" },

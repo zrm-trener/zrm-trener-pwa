@@ -1146,3 +1146,9 @@ form.lek-search { margin: 0; padding: 0 4px 0 6px; gap: 4px; }
 .lek-clear[hidden] { display: none; }
 .lek-empty-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .lek-all-btn { max-width: 100%; min-height: 48px; white-space: normal; text-align: center; }
+
+/* Build 0.8.5-71: karta wiarygodności — zawijanie długich identyfikatorów źródeł i nazw recenzentów. */
+.screen[data-screen="karta-wiarygodnosci"] .src-formula,
+.screen[data-screen="karta-wiarygodnosci"] .kv {
+  overflow-wrap: anywhere;
+}
