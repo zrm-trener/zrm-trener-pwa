@@ -503,6 +503,17 @@ export function createEngine(scenario, options = {}) {
       } else if (e.kind === "schema") {
         obj = (node.schemaOptions || []).find((x) => x.id === work.schema) || null; key = "schema:" + (work.schema || "");
       } else if (e.kind === "group") { key = "brak-grupy:" + e.id; obj = (node.groups || []).find((g) => g.id === e.id) || null; }
+      if (e.kind === "skip") {
+        // Pominięcie całego kroku: criticalOutcome z node.scoring, a gdy go nie ma — z pominiętych grup (node.scoring.criticalOutcome, karty od 29.12).
+        if (node.scoring?.criticalOutcome) obj = node.scoring;
+        else {
+          const miss = (node.groups || []).filter((g) => (e.missing || []).includes(g.id) && g.criticalOutcome);
+          if (miss.length) {
+            for (const g of miss) out.push({ key: "brak-grupy:" + g.id, obj: g, error: e });
+            continue;
+          }
+        }
+      }
       out.push({ key, obj, error: e });
     }
     return out;
@@ -564,6 +575,13 @@ export function createEngine(scenario, options = {}) {
     if (delta < 0) stage = Math.min(arrestStage(scenario)?.id ?? 3, stage - delta);
     const cap = maxStageFor(scenario, variant, node); // karta 10/11: limit etapu drabiny dla wariantu lub gałęzi
     if (cap != null && stage > cap) stage = Math.max(stageBefore, cap);
+    // Clamp (29.12): drabina pogorszenia nie wprowadza do NZK przez sumowanie stageDelta.
+    // Etap zatrzymuje się na etapie przed NZK; do nzk-1 prowadzi tylko criticalOutcome "nzk" albo jawne przejście w danych.
+    const arrC = arrestStage(scenario);
+    if (ladder && arrC && !arrested && !isAlsNode(node) && stage >= arrC.id) {
+      const clamped = Math.max(stageBefore, arrC.id - 1);
+      if (clamped < stage) { step.stageClampedFrom = stage; stage = clamped; }
+    }
     Object.assign(step, { als: isAlsNode(node), stageBefore, stageAfter: stage, stageDelta: delta, driftTicks: ticks, variant, ...(flags.arrestMidStep ? { arrestMidStep: true } : {}) });
     history = [...history, step];
     if (step.critical) hadCritical = true;
@@ -573,6 +591,14 @@ export function createEngine(scenario, options = {}) {
     let nextId = res.next;
     let viaArrest = false;
     const arr = arrestStage(scenario);
+    // criticalOutcome "nzk": po zakończeniu kroku przejście do nzk-1 tej karty (jeśli karta ma taki węzeł i nie jest już w gałęzi NZK).
+    const nzkNode = scenario.nodes?.["nzk-1"];
+    if (step.critical && step.criticalOutcome === "nzk" && nzkNode && !arrested && !isAlsNode(node)) {
+      arrested = true; viaArrest = true;
+      if (arr) stage = arr.id;
+      nextId = "nzk-1";
+      step.nzkRedirect = true;
+    }
     if (ladder && arr && !arrested && (stage >= arr.id || nextId === arr.node)) { arrested = true; viaArrest = true; stage = arr.id; nextId = arr.node; }
     // v5.2 carryForward: nowy carry tworzy tylko krok z pasującą kombinacją (res.carryForward = null przy timeout/błędzie/braku decyzji) i bez NZK;
     // wzrost etapu drabiny albo NZK kasuje istniejący carry; w pozostałych przypadkach węzeł sprawdza zdarzenie (carryCheck)
@@ -757,7 +783,8 @@ export function createEngine(scenario, options = {}) {
     const worstCritical = Math.min(0, ...committed.map((e) => Number(e.stageDelta) || 0));
     const capM = maxStageFor(scenario, variant);
     if (capM != null && capM < arr.id) return; // wariant bez NZK (karta 10, A)
-    if (worstCritical < 0 && stage - worstCritical >= arr.id) finishInteractive(nowFn(), false, { arrestMidStep: true });
+    // Clamp: błąd krytyczny w trakcie kroku nie przerywa kroku przejściem do NZK; ocena i ewentualne przekierowanie "nzk" następują po zatwierdzeniu kroku.
+    if (worstCritical < 0 && stage - worstCritical >= arr.id && lad.nzkMidStepAllowed === true) finishInteractive(nowFn(), false, { arrestMidStep: true });
   }
 
   function timeoutOption() {

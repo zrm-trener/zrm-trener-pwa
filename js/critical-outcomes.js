@@ -22,9 +22,8 @@
  */
 
 export const CRITICAL_OUTCOMES = Object.freeze({
-  // Karta 02 (anafilaksja), krok-3 (pierwsza dawka adrenaliny): zatwierdzenie bez podania żadnego leku — „brak adrenaliny”.
-  "anafilaksja-01|krok-3|noSelection": "nzk",
-  "02-anafilaksja|krok-3|noSelection": "nzk",
+  // Pusta od kart 01–08 v2.1, 09 v5.9, 10 v2.4, 11 v1.1, 12 v1.1: criticalOutcome jest w JSON kart.
+  // Mechanizm zostaje dla ewentualnych wyjątków spoza JSON.
 });
 
 const norm = (v) => (v === "nzk" || v === "end" || v === "continue" ? v : null);
@@ -54,9 +53,9 @@ export function criticalOutcomeFor(scenarioId, cardId, nodeId, causes) {
     }
     return "continue";
   });
-  // Kilka przyczyn w jednym kroku: „end” tylko gdy każda przyczyna kończy; „nzk”, gdy któraś prowadzi do NZK i żadna nie jest zwykłym „continue”.
+  // Kilka przyczyn w jednym kroku — pierwszeństwo z tabeli v3: NZK → DALEJ → KONIEC.
+  // „nzk”, gdy choć jedna przyczyna prowadzi do NZK; „end” tylko gdy każda przyczyna kończy; w pozostałych przypadkach „continue”.
+  if (resolved.some((x) => x === "nzk")) return "nzk";
   if (resolved.every((x) => x === "end")) return "end";
-  if (resolved.some((x) => x === "nzk") && !resolved.some((x) => x === "continue")) return "nzk";
-  if (resolved.some((x) => x === "nzk") && resolved.every((x) => x === "nzk" || x === "end")) return "nzk";
   return "continue";
 }
