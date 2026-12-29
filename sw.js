@@ -96,6 +96,7 @@ const ASSETS = [
   "./scenarios/grafika/tlen/sposob-kaniule-v3.svg",
   "./scenarios/grafika/tlen/sposob-maska-rezerwuar-v4.svg",
   "./scenarios/grafika/tlen/sposob-nebulizator-v4.svg",
+  "./scenarios/audio/szmer-pecherzykowy-sciszony.m4a", // ściszony szmer, treść do weryfikacji (KAUH, CC BY 4.0)
   "./scenarios/audio/swisty-wydechowe.m4a", // etap 2: dźwięk osłuchowy (KAUH, CC BY 4.0), 28 punktów swisty-wydechowe
   "./scenarios/grafika/klatka-przod-v6b.svg", // przód v6b (zaakceptowany 13.12), tył v4 poniżej
   "./scenarios/grafika/klatka-tyl-v4.svg", // awaryjny tył (?dev=09&rysunek=tylv4)

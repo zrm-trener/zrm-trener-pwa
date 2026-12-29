@@ -8,6 +8,7 @@ import { loadJSON, navbar, subScreen, go, back, runtime, plural } from "../core.
 import { getState, updateState, markActiveToday } from "../storage.js";
 import { shuffle } from "../shuffle.js";
 import { APP_NAME_TM } from "../config.js";
+import { SCISZONY_ATTRIBUTION_FULL, SCISZONY_STATUS } from "../audio.js";
 import { FIELDS, FIELD_LABEL, SIDE_LABEL, NAUKA_OUTSIDE, NAUKA_CLIP_PINS, naukaFieldOfPin, collectLungLessonClips, fieldClipLabels, clipUniqueKey } from "../osluchiwanie-4-pola.js";
 
 const DATA_URL = "./content/osluchiwanie/nauka-osluchiwanie-v1.json";
@@ -1143,6 +1144,10 @@ export async function osluchiwanieLicensesScreen() {
             h("a", { href: c.licenseUrl, target: "_blank", rel: "noopener noreferrer" }, c.license),
             c.sourceUrl ? [" · ", h("a", { href: c.sourceUrl, target: "_blank", rel: "noopener noreferrer" }, "Strona źródła")] : null),
           c.changesApplied ? h("p", { class: "small muted" }, `Obróbka: ${c.changesApplied}`) : null))),
+      h("article", { class: "osl-lic-card", "data-testid": "osl-lic-szmer-pecherzykowy-sciszony" },
+        h("b", {}, "Szmer pęcherzykowy ściszony (ZRM-OSL-09-S01)"),
+        h("p", { class: "small" }, SCISZONY_ATTRIBUTION_FULL),
+        h("p", { class: "xs muted" }, SCISZONY_STATUS)),
       disclaimerEl(),
     ],
     { backTo: "#/nauka/osluchiwanie" }
