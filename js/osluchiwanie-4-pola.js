@@ -40,7 +40,22 @@ export const SOURCE_ORDER = ["przod-01", "przod-02", "tyl-01", "tyl-02", "przod-
  * Wartość: { point: "<id punktu źródłowego, którego wynik pokazuje pole>" } albo { finding: "<tekst wskazany przez House>", audio: "<id audio lub null>" }.
  * Pusta tabela = brak rozstrzygnięć: pole z konfliktem pokazuje wszystkie różne wyniki punktów źródłowych.
  */
-export const OVERRIDES = Object.freeze({});
+export const OVERRIDES = Object.freeze({
+  "anafilaksja-01|krok-1b|*|podstawa-p": {"finding":"Obustronne rozlane świsty wydechowe, osłabiony szmer pęcherzykowy u podstawy obu płuc, bez trzeszczeń i rzężeń zastoinowych.","audio":"swisty-wydechowe"},
+  "anafilaksja-01|krok-1b|*|podstawa-l": {"finding":"Obustronne rozlane świsty wydechowe, osłabiony szmer pęcherzykowy u podstawy obu płuc, bez trzeszczeń i rzężeń zastoinowych.","audio":"swisty-wydechowe"},
+  "hipoglikemia-01|krok-1b|*|podstawa-p": {"finding":"Szmer pęcherzykowy symetryczny, nieco osłabiony; pojedyncze furczenia, które zmieniają się po odessaniu wydzieliny z jamy ustnej. Bez świstów i bez trzeszczeń.","audio":null},
+  "hipoglikemia-01|krok-1b|*|podstawa-l": {"finding":"Szmer pęcherzykowy symetryczny, nieco osłabiony; pojedyncze furczenia, które zmieniają się po odessaniu wydzieliny z jamy ustnej. Bez świstów i bez trzeszczeń.","audio":null},
+  "stan-padaczkowy-01|krok-1b|*|podstawa-p": {"finding":"Szmer pęcherzykowy symetryczny, nieco osłabiony; pojedyncze furczenia, które zmieniają się po odessaniu śliny. Bez trzeszczeń.","audio":null},
+  "stan-padaczkowy-01|krok-1b|*|podstawa-l": {"finding":"Szmer pęcherzykowy symetryczny, nieco osłabiony; pojedyncze furczenia, które zmieniają się po odessaniu śliny. Bez trzeszczeń.","audio":null},
+  "pochp-01|krok-1b|*|szczyt-p": {"finding":"Świsty wydechowe rozsiane, wydech wydłużony. Obustronnie symetrycznie, bez trzeszczeń.","audio":"swisty-wydechowe"},
+  "pochp-01|krok-1b|*|szczyt-l": {"finding":"Świsty wydechowe rozsiane, wydech wydłużony. Obustronnie symetrycznie, bez trzeszczeń.","audio":"swisty-wydechowe"},
+  "pochp-01|krok-1b|*|podstawa-p": {"finding":"Szmer pęcherzykowy wyraźnie ściszony, wydech wydłużony, pojedyncze świsty wydechowe. Obustronnie symetrycznie, bez trzeszczeń.","audio":"szmer-pecherzykowy-sciszony"},
+  "pochp-01|krok-1b|*|podstawa-l": {"finding":"Szmer pęcherzykowy wyraźnie ściszony, wydech wydłużony, pojedyncze świsty wydechowe. Obustronnie symetrycznie, bez trzeszczeń.","audio":"szmer-pecherzykowy-sciszony"},
+  "pochp-01|krok-3s|A|podstawa-p": {"finding":"Szmer pęcherzykowy nadal nieco ściszony na podstawach, świsty słabsze i rzadsze, wydech prawie prawidłowy. Obustronnie, bez trzeszczeń.","audio":"szmer-pecherzykowy-sciszony"},
+  "pochp-01|krok-3s|A|podstawa-l": {"finding":"Szmer pęcherzykowy nadal nieco ściszony na podstawach, świsty słabsze i rzadsze, wydech prawie prawidłowy. Obustronnie, bez trzeszczeń.","audio":"szmer-pecherzykowy-sciszony"},
+  "pochp-01|krok-3s|B|podstawa-p": {"finding":"Szmer pęcherzykowy wyraźnie ściszony, wydech wydłużony, pojedyncze świsty wydechowe. Obustronnie, bez trzeszczeń.","audio":"szmer-pecherzykowy-sciszony"},
+  "pochp-01|krok-3s|B|podstawa-l": {"finding":"Szmer pęcherzykowy wyraźnie ściszony, wydech wydłużony, pojedyncze świsty wydechowe. Obustronnie, bez trzeszczeń.","audio":"szmer-pecherzykowy-sciszony"},
+});
 
 export const REVIEW_CONFLICT_MARK = "konflikt mapowania – czeka na decyzję";
 
