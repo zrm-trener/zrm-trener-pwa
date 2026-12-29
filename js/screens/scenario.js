@@ -196,6 +196,7 @@ export async function playScreen(id, query) {
   const daily = query.get("dzienna") === "1";
   let engine;
   let restoredTimeout = null; // B5: ekran „Czas na decyzję minął” przeżywa odświeżenie
+  let restoredCritical = null; // ekran wyjaśnienia błędu krytycznego przeżywa odświeżenie
   if (runtime.play && runtime.play.scenario.id === sc.id && !runtime.play.finished) {
     engine = runtime.play.engine;
   } else {
@@ -203,6 +204,7 @@ export async function playScreen(id, query) {
     if (saved && saved.scenarioId === sc.id) {
       engine = createEngine(sc, { restore: saved.engine });
       restoredTimeout = saved.pendingTimeout || null;
+      restoredCritical = saved.pendingCritical || null;
       runtime.play = { engine, scenario: sc, daily: saved.daily, runId: saved.runId || newRunId() };
     } else {
       engine = createEngine(sc, { variant: isDevScenario(sc.id) ? devInfo().variant || undefined : undefined }); // bez wymuszenia: courseVariants.assignmentMode (karta 09: losowanie raz na start)
@@ -246,8 +248,9 @@ export async function playScreen(id, query) {
   const monTracker = createMonitorTracker(); // „było N” i „pomiar m:ss temu” przeżywają zmianę kroku
 
   let pendingTimeout = null;
+  let pendingCritical = null;
   function persist() {
-    saveSession({ scenarioId: sc.id, daily: play.daily, runId: play.runId, engine: engine.serialize(), pendingTimeout });
+    saveSession({ scenarioId: sc.id, daily: play.daily, runId: play.runId, engine: engine.serialize(), pendingTimeout, pendingCritical });
   }
 
   function revealStepBanner() {
@@ -370,11 +373,13 @@ export async function playScreen(id, query) {
     engine.choose(optId); // decyzja zapisana natychmiast (czas liczony do tapnięcia)
     lastHistLen = engine.getSnapshot().history.length;
     persist();
+    if (engine.getSnapshot().criticalEnded) return afterStep(); // natychmiastowy koniec bez opóźnienia
     setTimeout(() => afterStep(), getState().settings.reduceMotion ? 0 : 260);
   }
 
   function afterStep() {
     const snap = engine.getSnapshot();
+    if (snap.criticalEnded && snap.finished) return showCriticalEnd(snap.history[snap.history.length - 1]);
     if (play.daily && snap.history.length >= 1 && !snap.finished) engine.abort();
     const s2 = engine.getSnapshot();
     if (s2.finished) return finish(s2);
@@ -413,6 +418,44 @@ export async function playScreen(id, query) {
     runtime.lastResult = result;
     // B1 (test iOS 16.12): wpis #/gra/... zastępujemy omówieniem — Wstecz z omówienia nie otwiera od nowa ukończonego scenariusza
     go(`#/omowienie/${result.id}`, { replace: location.hash.startsWith("#/gra/") });
+  }
+
+  /**
+   * Ekran po błędzie krytycznym, który kończy scenariusz (wersja mieszana, Paweł 29.12.2026):
+   * wyjaśnienie i źródło wyłącznie z pól JSON tej opcji/kroku, poza Wenfloniusza blad-krytyczny, wynik „Nie zaliczono”.
+   * Przycisk prowadzi do omówienia.
+   */
+  function showCriticalEnd(step) {
+    if (!step) return finish(engine.getSnapshot());
+    if (play.finished || root.querySelector("[data-screen=blad-krytyczny]")) return;
+    document.querySelectorAll(".scrim").forEach((x) => x.remove());
+    overlayOpen = true;
+    pendingCritical = step;
+    persist();
+    const snapNow = engine.getSnapshot();
+    const idx = snapNow.history.indexOf(step) >= 0 ? snapNow.history.indexOf(step) : snapNow.history.length - 1;
+    const expl = (step.criticalExplain || []).filter((t) => typeof t === "string" && t.trim());
+    const srcs = (step.criticalSources || []).filter((t) => typeof t === "string" && t.trim());
+    const chosen = step.timedOut ? "Brak decyzji (upłynął limit czasu)" : step.optionLabel;
+    const ov = h("div", { class: "screen critical-end", "data-screen": "blad-krytyczny", style: { position: "fixed", inset: 0, zIndex: 30, background: "var(--surface)", overflow: "auto" }, role: "alertdialog", "aria-labelledby": "ce-title" },
+      h("div", { class: "state-hero", style: { flex: 1 } },
+        reviewBanner(sc),
+        h("span", { class: "state-icon", style: { color: "var(--krytycznie-main)", "--ico-on": "var(--krytycznie-on)" } }, icon("octagon", "ico big")),
+        h("h1", { class: "h1", id: "ce-title", tabindex: "-1", "data-testid": "critical-end-title" }, "Nie zaliczono"),
+        h("p", { class: "small", "data-testid": "critical-end-step" }, `Krok ${idx + 1} · błąd krytyczny. Scenariusz został zakończony.`),
+        wenflReaction("blad-krytyczny", [
+          h("b", { class: "wenfl__title" }, "Błąd krytyczny"),
+          chosen ? h("p", { class: "small", "data-testid": "critical-end-choice" }, chosen) : null,
+        ], { variant: "card", role: "alert", testid: "wenfl-critical-end", className: "wenfl--critical-end" }),
+        expl.length ? h("div", { class: "crit-box", "data-testid": "critical-end-explain" }, expl.map((t) => h("p", { class: "small" }, t))) : null,
+        srcs.length ? h("div", { class: "row", style: { flexWrap: "wrap", gap: "6px" }, "data-testid": "critical-end-source" }, srcs.map((t) => h("span", { class: "src-chip" }, icon("doc"), t))) : null,
+        h("p", { class: "xs", "data-testid": "critical-end-note" }, PASS_RULE.note),
+        h("div", { class: "spacer" }),
+        h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": "critical-end-debrief", onclick: () => { ov.remove(); overlayOpen = false; pendingCritical = null; finish(engine.getSnapshot()); } }, "Zobacz omówienie"),
+        h("p", { class: "mock-label" }, T.NOT_FOR_PATIENT),
+        mockFooter()));
+    root.append(ov);
+    ov.querySelector("#ce-title").focus();
   }
 
   function showTimeout(step) {
@@ -470,6 +513,10 @@ export async function playScreen(id, query) {
     if (snap.history.length > lastHistLen) {
       const step = snap.history[snap.history.length - 1];
       lastHistLen = snap.history.length;
+      if (snap.criticalEnded && snap.finished) {
+        showCriticalEnd(step);
+        return;
+      }
       if (step.timedOut) {
         if (play.daily && !snap.finished) engine.abort();
         showTimeout(step);
@@ -477,7 +524,12 @@ export async function playScreen(id, query) {
         return;
       }
     }
-    if (snap.finished) return overlayOpen ? null : finish(snap);
+    if (snap.finished) {
+      if (overlayOpen) return null;
+      // choose() aktualizuje lastHistLen od razu i odracza afterStep(); pętla timera nie może pominąć ekranu końca
+      if (snap.criticalEnded) return showCriticalEnd(snap.history[snap.history.length - 1]);
+      return finish(snap);
+    }
     if (snap.nodeId !== renderedNode) renderBody(snap);
     else if (EXT) { stepView?.refresh(snap); monView?.refresh(snap.params, snap); }
     const ph = snap.timerPhase;
@@ -532,11 +584,11 @@ export async function playScreen(id, query) {
   window.__zrmExpire = () => { engine.expireTimer(); update(); };
 
   const snap0 = engine.getSnapshot();
-  if (snap0.finished && !restoredTimeout) {
+  if (snap0.finished && !restoredTimeout && !restoredCritical) {
     finish(snap0);
     return h("div", { "data-screen": "decyzja" });
   }
-  if (restoredTimeout) overlayOpen = true; // zanim ruszy update(): inaczej zakończyłby scenariusz
+  if (restoredTimeout || restoredCritical) overlayOpen = true; // zanim ruszy update(): inaczej zakończyłby scenariusz
   if (!snap0.finished) renderBody(snap0);
   update();
   timer = setInterval(update, 200);
@@ -551,7 +603,8 @@ export async function playScreen(id, query) {
     stop();
     runtime.inSession = false;
   };
-  if (restoredTimeout) setTimeout(() => showTimeout(restoredTimeout), 0);
+  if (restoredCritical) setTimeout(() => showCriticalEnd(restoredCritical), 0);
+  else if (restoredTimeout) setTimeout(() => showTimeout(restoredTimeout), 0);
   else if (snap0.paused) setTimeout(() => { engine.resume(); openPause(); }, 50);
   return root;
 }
@@ -627,8 +680,8 @@ function critMessage(r, sc, idx) {
   const what = st.timedOut && !critErrs.length ? (sc?.nodes[st.nodeId]?.timeout?.criticalLabel || "brak decyzji w limicie czasu") : critErrs.length ? critErrs.map((e) => e.label).join("; ") : st.optionLabel;
   return h("div", { class: "crit-box", role: "alert", "data-testid": "crit-msg" },
     h("div", { class: "row" }, h("span", { style: { color: "var(--krytycznie-main)", "--ico-on": "var(--krytycznie-on)" } }, icon("octagon")), h("b", {}, `Błąd krytyczny w kroku ${idx + 1}`)),
-    h("p", { class: "small" }, `${what}. `, h("b", {}, "Dlaczego: "), critErrs.find((e) => e.explanation)?.explanation || co?.explanation || st.explanation || "[wyjaśnienie — po recenzji klinicznej]"),
-    st.source ? h("span", { class: "src-chip" }, icon("doc"), st.source) : null);
+    h("p", { class: "small" }, `${what}. `, h("b", {}, "Dlaczego: "), (st.criticalExplain || []).find((t) => typeof t === "string" && t.trim()) || critErrs.find((e) => e.explanation)?.explanation || co?.explanation || st.explanation || "[wyjaśnienie — po recenzji klinicznej]"),
+    (() => { const srcs = [...new Set([...(st.criticalSources || []), st.source, ...critErrs.map((e) => e.source)].filter((t) => typeof t === "string" && t.trim()))]; return srcs.length ? h("div", { class: "row", style: { flexWrap: "wrap", gap: "6px" } }, srcs.map((t) => h("span", { class: "src-chip", "data-testid": "crit-source" }, icon("doc"), t))) : null; })());
 }
 
 export async function debriefScreen(resultId) {
@@ -700,8 +753,8 @@ export async function debriefScreen(resultId) {
   return subScreen("omowienie", "Omówienie", [
     h("section", { class: `result-card ${cls}`, "data-testid": "result" },
       sum.passed ? wenflReaction("sukces", [h("b", { class: "wenfl__title" }, "Dobra robota, scenariusz zaliczony!")], { variant: "card", testid: "wenfl-success", className: "wenfl--debrief" })
-        : sum.critIdx >= 0 ? wenflReaction("blad-krytyczny", [h("b", { class: "wenfl__title" }, "Niezaliczony — błąd krytyczny"), h("p", { class: "small" }, "Zobacz, w którym kroku.")], { variant: "card", testid: "wenfl-critical-debrief", className: "wenfl--debrief" }) : null,
-      h("div", { class: "row" }, icon(sum.passed ? "checkCircle" : sum.critIdx >= 0 ? "octagon" : "xSquare"), h("div", {}, h("b", { class: "h2", style: { display: "block" }, "data-testid": "verdict" }, sum.passed ? "Zaliczony" : "Niezaliczony"), h("span", { class: "small", "data-testid": "verdict-sub" }, sum.text.split(" / ").slice(1).join(" / ")))),
+        : sum.critIdx >= 0 ? wenflReaction("blad-krytyczny", [h("b", { class: "wenfl__title" }, "Nie zaliczono — błąd krytyczny"), h("p", { class: "small" }, "Zobacz, w którym kroku.")], { variant: "card", testid: "wenfl-critical-debrief", className: "wenfl--debrief" }) : null,
+      h("div", { class: "row" }, icon(sum.passed ? "checkCircle" : sum.critIdx >= 0 ? "octagon" : "xSquare"), h("div", {}, h("b", { class: "h2", style: { display: "block" }, "data-testid": "verdict" }, sum.passed ? "Zaliczony" : sum.critIdx >= 0 ? "Nie zaliczono" : "Niezaliczony"), h("span", { class: "small", "data-testid": "verdict-sub" }, sum.text.split(" / ").slice(1).join(" / ")))),
       h("div", { class: "nums" }, h("div", {}, h("b", {}, `${sum.verdict.correct} z ${sum.verdict.total}`), h("span", { class: "xs" }, "decyzji trafnych")), h("div", {}, h("b", {}, `${avg} s`), h("span", { class: "xs" }, "śr. czas decyzji"))),
       h("p", { class: "xs", "data-testid": "verdict-rule" },
         `${ruleText()}${sum.verdict.noDecision ? ` Brak decyzji (${sum.verdict.noDecision}) liczy się jak krok błędny i daje Niezaliczony.` : ""}`,
@@ -729,7 +782,7 @@ export async function debriefScreen(resultId) {
         download(`omowienie-${r.scenarioId}-${r.finishedAt?.slice(0, 10) || "wynik"}.txt`, text);
         snackbar("Zapisano omówienie jako plik tekstowy.");
       } }, icon("share"), "Eksportuj")),
-    h("a", { class: "btn btn-filled btn-big btn-block no-print", href: `#/scenariusz/${r.scenarioId}`, "data-testid": "again" }, "Powtórz scenariusz"),
+    h("a", { class: "btn btn-filled btn-big btn-block no-print", href: `#/scenariusz/${r.scenarioId}`, "data-testid": "again" }, sum.critIdx >= 0 ? "Spróbuj ponownie" : "Powtórz scenariusz"),
     h("button", { class: "btn btn-text no-print", onclick: () => openFeedback({ type: "blad-tresc", screen: "omowienie", scenarioId: r.scenarioId }), "data-testid": "idea" }, icon("flag"), "Zgłoś pomysł lub błąd"),
     h("p", { class: "mock-label" }, `${T.T9short} · `, h("b", {}, contentLabel(sc))),
     h("div", { class: "actionbar no-print" }, toggleBtn,

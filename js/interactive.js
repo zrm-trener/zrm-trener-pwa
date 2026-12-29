@@ -538,10 +538,26 @@ function evalChecklist(node, work, ctx) {
   const chosen = new Set(work.checked || []);
   const { errors, groups } = itemsErrors(node.items || [], chosen, node.requiredItemIds, ctx.transitions);
   const picked = (node.items || []).filter((i) => chosen.has(i.id));
+  // Podkrok `choiceStep` pozycji (karta 10, krok-z / z-leki): oceniane są zaznaczone opcje podkroku, gdy pozycja jest zaznaczona.
+  const choices = [];
+  for (const it of node.items || []) {
+    const opts = it.choiceStep?.options;
+    if (!Array.isArray(opts) || !chosen.has(it.id)) continue;
+    const sel = new Set((work.choices && work.choices[it.id]) || []);
+    for (const o of opts) {
+      if (!sel.has(o.id)) continue;
+      choices.push({ itemId: it.id, id: o.id, label: o.label });
+      const g = sev(o.grade);
+      const critical = o.critical === true || g === "krytyczny";
+      if (critical || (o.correct === false && g !== "poprawna" && g !== "bez oceny")) {
+        errors.push({ kind: "choice", id: `${it.id}/${o.id}`, severity: critical ? "krytyczny" : "niekrytyczny", label: `Podkrok „${it.label}”: ${o.label}`, explanation: o.explanation, source: o.source, stageDelta: Number.isFinite(o.stageDelta) ? o.stageDelta : 0 });
+      }
+    }
+  }
   return {
     errors, groups, paramsAfter: node.paramsAfter ?? null,
-    summary: picked.length ? `Zaznaczone: ${picked.length} z ${(node.items || []).length}` : "Nic nie zaznaczono",
-    details: { answers: picked.filter((i) => i.answer).map((i) => ({ label: i.label, answer: i.answer })) },
+    summary: (picked.length ? `Zaznaczone: ${picked.length} z ${(node.items || []).length}` : "Nic nie zaznaczono") + (choices.length ? ` · podkrok: ${choices.map((c) => c.label).join("; ")}` : ""),
+    details: { answers: picked.filter((i) => i.answer).map((i) => ({ label: i.label, answer: i.answer })), ...(choices.length ? { choices } : {}) },
     ladderNeutral: true,
   };
 }

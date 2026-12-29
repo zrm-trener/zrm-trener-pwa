@@ -4,6 +4,7 @@
  */
 
 import { PASS_RULE } from "./config.js";
+import { criticalOutcomeFor, timeoutIsCritical, isCriticalGrade } from "./critical-outcomes.js";
 import { hitPoint } from "./anatomy.js";
 import { verdict, countDecisionSteps } from "./scoring.js";
 import {
@@ -307,6 +308,7 @@ export function createEngine(scenario, options = {}) {
   let history = [];
   let hadCritical = false;
   let aborted = false;
+  let criticalEnded = false; // scenariusz zakończony od razu po błędzie krytycznym (wersja mieszana)
   let lastParams = collectParams(scenario.nodes[scenario.startNodeId], {});
   let pausedAt = null; // znacznik czasu pauzy (zegar stoi)
   let pauses = []; // { nodeId, remainingMs, reason, durationMs }
@@ -327,7 +329,7 @@ export function createEngine(scenario, options = {}) {
   let carry = null; // v5.2: { stage, values: { pole: {value, trend} } } — wartości z paramsAfterCombos[].carryForward utrzymywane w kolejnych węzłach (zapisywane w ext)
 
   function emptyWork() {
-    return { started: {}, clicked: [], taps: [], checked: [], schema: null, device: null, flow: null, drugs: [], firstActiveMs: null };
+    return { started: {}, clicked: [], taps: [], checked: [], choices: {}, schema: null, device: null, flow: null, drugs: [], firstActiveMs: null };
   }
 
   function collectParams(node, previous) {
@@ -467,6 +469,96 @@ export function createEngine(scenario, options = {}) {
     enteredAt = at;
   }
 
+
+  /**
+   * Przyczyny błędu krytycznego w kroku interaktywnym — do rozstrzygnięcia criticalOutcome i do tekstu wyjaśnienia.
+   * Zwraca [{ key, obj, error }].
+   */
+  function interactiveCriticalCauses(node, step, timedOut) {
+    const out = [];
+    if (timedOut) out.push({ key: "timeout", obj: node.timeout || null, error: null });
+    for (const e of step.errors || []) {
+      if (e.severity !== "krytyczny") continue;
+      let key = "pominiecie", obj = null;
+      if (node.type === "drugSelection") {
+        if (e.kind === "skip") { key = "noSelection"; obj = node.noSelection || null; }
+        else if (e.kind === "drug") { key = e.id; obj = (node.items || []).find((x) => x.id === e.id) || null; }
+        else if (e.kind === "dose") {
+          key = e.id; const [iid, did] = String(e.id).split(":");
+          const it = (node.items || []).find((x) => x.id === iid);
+          obj = it?.doseStep?.options?.find((o) => o.id === did) || null;
+        } else if (e.kind === "group") { key = "brak-grupy:" + e.id; obj = (node.groups || []).find((g) => g.id === e.id) || null; }
+      } else if (node.type === "oxygenTherapy") {
+        const dev = (node.devices || []).find((d) => d.id === work.device) || null;
+        const band = dev ? bandForSafe(dev, work.flow) : null;
+        if (band && (band.severity === "krytyczny")) { key = `flow:${dev.id}:${band.min}-${band.max}`; obj = band; }
+        else if (dev) { key = "dev:" + dev.id; obj = dev; }
+      } else if (e.kind === "choice") {
+        key = e.id; const [iid, oid] = String(e.id).split("/");
+        const it = (node.items || []).find((x) => x.id === iid);
+        obj = it?.choiceStep?.options?.find((o) => o.id === oid) || null;
+      } else if (e.kind === "missing" || e.kind === "distractor") {
+        key = e.id; const list = node.type === "handover" ? node.elements : node.items;
+        obj = (list || []).find((x) => x.id === e.id) || null;
+      } else if (e.kind === "schema") {
+        obj = (node.schemaOptions || []).find((x) => x.id === work.schema) || null; key = "schema:" + (work.schema || "");
+      } else if (e.kind === "group") { key = "brak-grupy:" + e.id; obj = (node.groups || []).find((g) => g.id === e.id) || null; }
+      if (e.kind === "skip") {
+        // Pominięcie całego kroku: criticalOutcome z node.scoring, a gdy go nie ma — z pominiętych grup (node.scoring.criticalOutcome, karty od 29.12).
+        if (node.scoring?.criticalOutcome) obj = node.scoring;
+        else {
+          const miss = (node.groups || []).filter((g) => (e.missing || []).includes(g.id) && g.criticalOutcome);
+          if (miss.length) {
+            for (const g of miss) out.push({ key: "brak-grupy:" + g.id, obj: g, error: e });
+            continue;
+          }
+        }
+      }
+      out.push({ key, obj, error: e });
+    }
+    return out;
+  }
+  function bandForSafe(dev, flow) {
+    const f = Number(flow);
+    return (dev.flowBands || []).find((b) => (Array.isArray(b.values) ? b.values.includes(f) : f >= b.min && f <= b.max)) || null;
+  }
+
+  /** Teksty wyjaśnienia błędu krytycznego — wyłącznie z pól JSON (explanation / feedback / debrief / source). */
+  function criticalTexts(step, causes) {
+    const texts = [];
+    const sources = [];
+    const addT = (t) => { if (typeof t === "string" && t.trim() && !texts.includes(t.trim())) texts.push(t.trim()); };
+    const addS = (t) => {
+      if (typeof t === "string" && t.trim() && !sources.includes(t.trim())) sources.push(t.trim());
+      else if (Array.isArray(t)) t.forEach(addS);
+    };
+    for (const c of causes) {
+      const o = c.obj || {};
+      const e = c.error || {};
+      const before = texts.length;
+      addT(o.debrief); addT(o.feedback); addT(e.explanation); addT(o.explanation); addT(o.deviceExplanation);
+      if (texts.length === before && typeof e.label === "string") addT(e.label);
+      addS(o.source); addS(o.sources); addS(e.source); addS(o.deviceSource);
+    }
+    if (!texts.length) addT(step.explanation);
+    if (!sources.length) addS(step.source);
+    return { explanations: texts, sources };
+  }
+
+  /** Po zapisie kroku: domyślnie "continue" (scenariusz idzie dalej, wynik „Nie zaliczono”); "end" kończy od razu. */
+  function applyCriticalOutcome(step, causes, at) {
+    if (!step.critical) return false;
+    const outcome = criticalOutcomeFor(scenario.id, scenario.cardId, step.nodeId, causes.map(({ key, obj }) => ({ key, obj })));
+    const t = criticalTexts(step, causes);
+    Object.assign(step, { criticalOutcome: outcome, criticalExplain: t.explanations, criticalSources: t.sources });
+    if (outcome !== "end") return false;
+    criticalEnded = true;
+    phase = "debrief";
+    finishedAt = at;
+    enteredAt = 0;
+    return true;
+  }
+
   /** Zapis kroku w formacie rozszerzonym + drabina + przejście dalej. */
   function completeExtended(step, res, at, flags = {}) {
     const node = currentNode();
@@ -483,13 +575,30 @@ export function createEngine(scenario, options = {}) {
     if (delta < 0) stage = Math.min(arrestStage(scenario)?.id ?? 3, stage - delta);
     const cap = maxStageFor(scenario, variant, node); // karta 10/11: limit etapu drabiny dla wariantu lub gałęzi
     if (cap != null && stage > cap) stage = Math.max(stageBefore, cap);
+    // Clamp (29.12): drabina pogorszenia nie wprowadza do NZK przez sumowanie stageDelta.
+    // Etap zatrzymuje się na etapie przed NZK; do nzk-1 prowadzi tylko criticalOutcome "nzk" albo jawne przejście w danych.
+    const arrC = arrestStage(scenario);
+    if (ladder && arrC && !arrested && !isAlsNode(node) && stage >= arrC.id) {
+      const clamped = Math.max(stageBefore, arrC.id - 1);
+      if (clamped < stage) { step.stageClampedFrom = stage; stage = clamped; }
+    }
     Object.assign(step, { als: isAlsNode(node), stageBefore, stageAfter: stage, stageDelta: delta, driftTicks: ticks, variant, ...(flags.arrestMidStep ? { arrestMidStep: true } : {}) });
     history = [...history, step];
     if (step.critical) hadCritical = true;
+    if (step.critical && applyCriticalOutcome(step, step.__causes || [], at)) { delete step.__causes; return; }
+    delete step.__causes;
     if (res.paramsLater) pendingLater = { params: res.paramsLater, due: history.length + 1 };
     let nextId = res.next;
     let viaArrest = false;
     const arr = arrestStage(scenario);
+    // criticalOutcome "nzk": po zakończeniu kroku przejście do nzk-1 tej karty (jeśli karta ma taki węzeł i nie jest już w gałęzi NZK).
+    const nzkNode = scenario.nodes?.["nzk-1"];
+    if (step.critical && step.criticalOutcome === "nzk" && nzkNode && !arrested && !isAlsNode(node)) {
+      arrested = true; viaArrest = true;
+      if (arr) stage = arr.id;
+      nextId = "nzk-1";
+      step.nzkRedirect = true;
+    }
     if (ladder && arr && !arrested && (stage >= arr.id || nextId === arr.node)) { arrested = true; viaArrest = true; stage = arr.id; nextId = arr.node; }
     // v5.2 carryForward: nowy carry tworzy tylko krok z pasującą kombinacją (res.carryForward = null przy timeout/błędzie/braku decyzji) i bez NZK;
     // wzrost etapu drabiny albo NZK kasuje istniejący carry; w pozostałych przypadkach węzeł sprawdza zdarzenie (carryCheck)
@@ -522,7 +631,7 @@ export function createEngine(scenario, options = {}) {
       timeLimitSec: node.timeLimitSec ?? 0,
       timedOut,
     });
-    const critical = Boolean(option.critical);
+    const critical = Boolean(option.critical) || isCriticalGrade(option.grade);
     return {
       nodeId: node.id,
       nodeDescription: node.description || node.question,
@@ -570,12 +679,14 @@ export function createEngine(scenario, options = {}) {
         : Number.isFinite(o.stageDelta) ? o.stageDelta : deltaFor(severity, transitions);
       const paramsAfter = timedOut ? afterFor(node.timeout, variant) : afterFor(o, variant);
       const variantSpecific = Boolean(option.gradeByVariant?.[variant] || hasVariantAfter(option, variant));
+      step.__causes = [{ key: timedOut ? "timeout" : o.id, obj: timedOut ? (node.timeout || null) : o, error: null }];
       completeExtended(step, { next: nextId, stageDelta, paramsAfter, paramsLater: timedOut ? null : o.paramsLater || null, variantSpecific }, at);
       return;
     }
     const step = buildStep({ option, timedOut, at });
     history = [...history, step];
     if (step.critical) hadCritical = true;
+    if (step.critical && applyCriticalOutcome(step, [{ key: timedOut ? "timeout" : option.id, obj: timedOut ? (node.timeout || null) : option, error: null }], at)) return;
     let nextId = timedOut ? currentNode().timeoutNext : option.next;
     // criticalEndsScenario: false → opcja krytyczna nie przerywa scenariusza (przeskok do węzła końcowego zamieniamy na następny krok)
     if (!timedOut && option.critical && PASS_RULE.criticalEndsScenario === false
@@ -630,7 +741,7 @@ export function createEngine(scenario, options = {}) {
       optionLabel: timedOut ? `Brak decyzji (upłynął limit czasu) · ${res.summary}` : res.summary,
       timedOut: Boolean(timedOut),
       correct: res.correct && !timedOut,
-      critical: res.critical || Boolean(timedOut && t.critical),
+      critical: res.critical || Boolean(timedOut && timeoutIsCritical(t)),
       nonCriticalErrors: res.nonCriticalErrors,
       errors: res.errors,
       groups: res.groups,
@@ -651,6 +762,7 @@ export function createEngine(scenario, options = {}) {
       if (!(node.type === "oxygenTherapy" && !res.incomplete)) paramsAfter = afterFor(t, variant) ?? paramsAfter;
       stageDelta = Math.min(stageDelta, Number.isFinite(t.stageDelta) ? t.stageDelta : transitions.timeout);
     }
+    step.__causes = interactiveCriticalCauses(node, step, timedOut);
     completeExtended(step, { next: nextOf(node, variant, timedOut), stageDelta, paramsAfter, paramsLater: res.paramsLater || null, variantSpecific: true, incomplete: res.incomplete, carryForward: timedOut || res.incomplete ? null : res.carryForward || null }, at, flags);
   }
 
@@ -671,7 +783,8 @@ export function createEngine(scenario, options = {}) {
     const worstCritical = Math.min(0, ...committed.map((e) => Number(e.stageDelta) || 0));
     const capM = maxStageFor(scenario, variant);
     if (capM != null && capM < arr.id) return; // wariant bez NZK (karta 10, A)
-    if (worstCritical < 0 && stage - worstCritical >= arr.id) finishInteractive(nowFn(), false, { arrestMidStep: true });
+    // Clamp: błąd krytyczny w trakcie kroku nie przerywa kroku przejściem do NZK; ocena i ewentualne przekierowanie "nzk" następują po zatwierdzeniu kroku.
+    if (worstCritical < 0 && stage - worstCritical >= arr.id && lad.nzkMidStepAllowed === true) finishInteractive(nowFn(), false, { arrestMidStep: true });
   }
 
   function timeoutOption() {
@@ -682,7 +795,7 @@ export function createEngine(scenario, options = {}) {
       label: "Brak decyzji (upłynął limit czasu)",
       next: node.timeoutNext,
       correct: false,
-      critical: Boolean(t.critical),
+      critical: timeoutIsCritical(t),
       points: Number(t.points) || 0,
       timeBonusMax: 0,
       explanation: t.explanation || "Upłynął limit czasu na decyzję.",
@@ -753,6 +866,7 @@ export function createEngine(scenario, options = {}) {
       history,
       hadCritical,
       aborted,
+      criticalEnded,
       finished,
       passed,
       score,
@@ -796,6 +910,7 @@ export function createEngine(scenario, options = {}) {
     history = Array.isArray(r.history) ? r.history : [];
     hadCritical = Boolean(r.hadCritical);
     aborted = Boolean(r.aborted);
+    criticalEnded = Boolean(r.criticalEnded);
     lastParams = r.lastParams || lastParams;
     pauses = Array.isArray(r.pauses) ? r.pauses : [];
     enteredAt = at - (Number(r.elapsedInNodeMs) || 0);
@@ -942,6 +1057,22 @@ export function createEngine(scenario, options = {}) {
       midStepArrestCheck();
       return snapshot();
     },
+    /** checklist: opcja podkroku `choiceStep` pozycji (karta 10, krok-z / z-leki). Zaznaczenie opcji zaznacza też pozycję. */
+    toggleChoice(itemId, optionId) {
+      maybeTimeout();
+      const node = currentNode();
+      if (phase !== "decision" || pausedAt != null || node?.type !== "checklist") return snapshot();
+      const it = (node.items || []).find((i) => i.id === itemId);
+      const opts = it?.choiceStep?.options || [];
+      if (!opts.some((o) => o.id === optionId)) throw new ScenarioError(`Nieznana opcja podkroku „${itemId}/${optionId}” w węźle „${node.id}”.`);
+      const cur = (work.choices && work.choices[itemId]) || [];
+      const on = cur.includes(optionId);
+      const next = on ? cur.filter((x) => x !== optionId) : it.choiceStep.multi === false ? [optionId] : [...cur, optionId];
+      work.choices = { ...(work.choices || {}), [itemId]: next };
+      if (!on && !work.checked.includes(itemId)) work.checked = [...work.checked, itemId];
+      midStepArrestCheck();
+      return snapshot();
+    },
     setSchema(schemaId) {
       return act("handover", (node) => {
         if (!(node.schemaOptions || []).some((x) => x.id === schemaId)) throw new ScenarioError(`Nieznany schemat „${schemaId}”.`);
@@ -1070,6 +1201,7 @@ export function createEngine(scenario, options = {}) {
         history,
         hadCritical,
         aborted,
+        criticalEnded,
         lastParams,
         pauses,
         ...(EXT ? { ext: { variant, variantMode, stage, arrested, patient, revealed: [...revealed], frozen, work, pendingLater, hold, carry } } : {}),

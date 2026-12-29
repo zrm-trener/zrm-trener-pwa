@@ -693,21 +693,33 @@ function renderDrugs(node, snap, api) {
 /* ---------------- checklist ---------------- */
 function renderChecklist(node, snap, api) {
   const showAnswers = node.subtype === "history";
+  const subBtns = [];
   const rows = displayOrder(node.items, node).map((it) => { // wywiad i zalecenia: losowa kolejność przy każdym wyświetleniu (wymagane nie stoją po kolei)
     const ans = h("span", { class: "xs ix-status" });
     const b = h("button", { class: "ix-btn", role: "checkbox", "aria-checked": "false", "data-testid": `item-${it.id}`, onclick: () => api.act((e) => e.toggleItem(it.id)) }, h("span", { class: "ix-main" }, h("span", {}, it.label), ans));
-    return { it, b, ans };
+    const sub = it.choiceStep?.options?.length ? h("div", { class: "ix-dose", "data-testid": `choice-${it.id}`, hidden: true },
+      h("p", { class: "small", id: `cq-${it.id}` }, h("b", {}, it.choiceStep.question || it.label)),
+      h("div", { class: "ix-list", role: "group", "aria-labelledby": `cq-${it.id}` },
+        displayOrder(it.choiceStep.options, it.choiceStep).map((o) => {
+          const ob = h("button", { class: "ix-btn", role: "checkbox", "aria-checked": "false", "data-testid": `choice-${it.id}-${o.id}`, onclick: () => api.act((e) => e.toggleChoice(it.id, o.id)) }, o.label);
+          subBtns.push({ itemId: it.id, id: o.id, b: ob });
+          return ob;
+        }))) : null;
+    return { it, b, ans, sub };
   });
   const el = h("div", { class: "ix", "data-ix": "checklist" },
     questionBlock(node),
-    h("div", { class: "ix-list", role: "group", "aria-labelledby": "q" }, rows.map((r) => r.b)),
+    h("div", { class: "ix-list", role: "group", "aria-labelledby": "q" }, rows.flatMap((r) => (r.sub ? [r.b, r.sub] : [r.b]))),
     stickyFoot(finishBtn(node.finish?.label || "Zakończ", () => api.finish())));
   function refresh(s) {
     const on = new Set(s.interactive?.work?.checked || []);
     for (const r of rows) {
       r.b.setAttribute("aria-checked", on.has(r.it.id) ? "true" : "false");
       r.ans.textContent = showAnswers && on.has(r.it.id) && r.it.answer ? r.it.answer : "";
+      if (r.sub) r.sub.hidden = !on.has(r.it.id);
     }
+    const ch = s.interactive?.work?.choices || {};
+    for (const sb of subBtns) sb.b.setAttribute("aria-checked", (ch[sb.itemId] || []).includes(sb.id) ? "true" : "false");
   }
   refresh(snap);
   return { el, refresh };
