@@ -19,6 +19,28 @@ export const FIELD_LABEL = {
 /** Etykiety stron jak dotąd w widoku od przodu: prawa strona pacjenta po lewej stronie ekranu. */
 export const SIDE_LABEL = { p: "P · prawa", l: "L · lewa" };
 
+/** Wspólne oznaczenie stron pacjenta: krok scenariusza, omówienie i Nauka. */
+export function lungSideLabels({ overlay = false } = {}) {
+  const box = document.createElement("div");
+  box.className = "f4-sides xs" + (overlay ? " f4-sides-overlay" : "");
+  box.setAttribute("aria-hidden", "true");
+  box.setAttribute("data-testid", "f4-sides");
+  for (const side of ["p", "l"]) {
+    const label = document.createElement("span");
+    label.className = "f4-side-label f4-side-label-" + side;
+    label.textContent = SIDE_LABEL[side];
+    if (overlay) {
+      label.classList.add("osl-side-label", side === "p" ? "left" : "right");
+      label.setAttribute("data-testid", side === "p" ? "osl-side-left" : "osl-side-right");
+    } else {
+      label.setAttribute("data-testid", side === "p" ? "f4-side-p" : "f4-side-l");
+    }
+    if (side === "l") box.append(document.createTextNode(" "));
+    box.append(label);
+  }
+  return box;
+}
+
 /** Podstawa identyfikatora punktu → poziom (góra = szczyt, dół = podstawa). */
 export const LEVEL_BY_BASE = Object.freeze({
   "przod-01": "szczyt",

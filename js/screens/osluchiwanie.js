@@ -9,7 +9,7 @@ import { getState, updateState, markActiveToday } from "../storage.js";
 import { shuffle } from "../shuffle.js";
 import { APP_NAME_TM } from "../config.js";
 import { SCISZONY_ATTRIBUTION_FULL, SCISZONY_STATUS } from "../audio.js";
-import { FIELDS, FIELD_LABEL, SIDE_LABEL, NAUKA_OUTSIDE, NAUKA_CLIP_PINS, naukaFieldOfPin, collectLungLessonClips, fieldClipLabels, clipUniqueKey } from "../osluchiwanie-4-pola.js";
+import { FIELDS, FIELD_LABEL, SIDE_LABEL, lungSideLabels, NAUKA_OUTSIDE, NAUKA_CLIP_PINS, naukaFieldOfPin, collectLungLessonClips, fieldClipLabels, clipUniqueKey } from "../osluchiwanie-4-pola.js";
 
 const DATA_URL = "./content/osluchiwanie/nauka-osluchiwanie-v1.json";
 const LIC_URL = "./content/osluchiwanie/rejestr-audio-licencje-v1.json";
@@ -292,8 +292,7 @@ const F4_POS = { "szczyt-p": [1, 1], "szczyt-l": [2, 1], "podstawa-p": [1, 2], "
 /** Jeden widok klatki (przód, czysta baza skóry) z 4 rozłącznymi polami. activeFields: pola wyróżnione; onSelect(field) dla pól klikalnych. */
 function buildLungFieldsMap({ activeFields = [], interactive = true, compact = false, onSelect = null, chipText = null } = {}) {
   const stage = h("div", { class: `osl-map-stage f4-nauka${compact ? " is-compact" : ""}`, "data-testid": "osl-map-stage", "data-view": "pola4" },
-    h("span", { class: "osl-side-label left", "data-testid": "osl-side-left" }, SIDE_LABEL.p),
-    h("span", { class: "osl-side-label right", "data-testid": "osl-side-right" }, SIDE_LABEL.l),
+    lungSideLabels({ overlay: true }),
     h("img", { class: "osl-map-img", src: IMG_FRONT, alt: "Czysta baza anatomiczna klatki piersiowej (perspektywa pacjenta: P po lewej, L po prawej)", width: "800", height: "1120", draggable: "false" }));
   const grid = h("div", { class: "f4-grid f4-grid-nauka", "data-testid": "f4-grid", role: interactive ? "group" : null, "aria-label": interactive ? "Pola osłuchiwania klatki piersiowej" : null });
   for (const f of FIELDS) {

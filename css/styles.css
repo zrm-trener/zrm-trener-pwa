@@ -1154,7 +1154,16 @@ form.lek-search { margin: 0; padding: 0 4px 0 6px; gap: 4px; }
 }
 
 /* ---------- Osłuchiwanie płuc w 4 polach (0.8.5-74) ---------- */
-.f4-sides { display: flex; justify-content: space-between; max-width: 380px; margin: 2px auto 4px; padding: 0 14%; font-weight: 700; letter-spacing: .02em; }
+.f4-sides { display: flex; flex: none; justify-content: space-between; align-items: center; gap: 24px; box-sizing: border-box; width: 100%; max-width: 380px; margin: 2px auto 4px; padding: 0; font-weight: 700; letter-spacing: .02em; }
+/* Elementy pomocnicze liczą procent względem szerokości mapy, a nie nadrzędnego ekranu. */
+.f4-sides:not(.f4-sides-overlay) { gap: 0; }
+.f4-sides:not(.f4-sides-overlay)::before,
+.f4-sides:not(.f4-sides-overlay)::after { content: ""; display: block; flex: 0 0 5%; }
+.f4-side-label { display: block; flex: none; white-space: nowrap; }
+.f4-side-label-p { text-align: left; margin-right: auto; }
+.f4-side-label-l { text-align: right; margin-left: auto; }
+.f4-sides.f4-sides-overlay { position: absolute; top: 6px; left: 0; max-width: none; margin: 0; padding: 0 2px; z-index: 2; pointer-events: none; }
+.f4-sides-overlay .f4-side-label.osl-side-label { position: static; }
 .f4-stage { position: relative; width: 100%; max-width: 380px; margin: 0 auto; }
 .f4-stage .ausk-svg { width: 100%; max-width: none; margin: 0; pointer-events: none; }
 /* Siatka 4 pól nad klatką: pola rozłączne, rozdzielone przerwą (--f4-gap); prawa pacjenta po lewej. */

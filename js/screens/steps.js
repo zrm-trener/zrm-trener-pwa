@@ -8,7 +8,7 @@ import { h, icon } from "../ui.js";
 import { anatomySvg, stethoMark, stethoCursor, selectForNode } from "./anatomy-svg.js";
 import { hitPoint } from "../anatomy.js";
 import { drawingBox, zoneOf } from "../anatomy.js";
-import { FIELDS, FIELD_LABEL, SIDE_LABEL, REVIEW_CONFLICT_MARK, isLungAuscultation, pointsOfField, fieldRequired, fieldResult, heardFields, fieldClipLabels, fieldGroupLabel, lungDisplayText, fieldOfPoint } from "../osluchiwanie-4-pola.js";
+import { FIELDS, FIELD_LABEL, SIDE_LABEL, lungSideLabels, REVIEW_CONFLICT_MARK, isLungAuscultation, pointsOfField, fieldRequired, fieldResult, heardFields, fieldClipLabels, fieldGroupLabel, lungDisplayText, fieldOfPoint } from "../osluchiwanie-4-pola.js";
 import { reviewModeOn } from "../core.js";
 import { flowValues, findingOf, needsDose, resultOf } from "../interactive.js";
 import { renderBag, deviceSvg, butlaSvg } from "./ampularium.js";
@@ -206,7 +206,7 @@ function renderLungFields(node, snap, api, sc) {
     if (ev.target.closest(".f4-field")) return;
     api.act((e) => e.tapField(null, []));
   });
-  const sides = h("div", { class: "f4-sides xs", "aria-hidden": "true" }, h("span", {}, SIDE_LABEL.p), h("span", {}, SIDE_LABEL.l));
+  const sides = lungSideLabels();
   const log = h("div", { class: "small ix-finding f4-finding", "aria-live": "polite", "data-testid": "ausk-finding" });
   const heard = h("div", { class: "ausk-heard", "data-testid": "ausk-heard", hidden: true });
   const el = h("div", { class: "ix", "data-ix": "auscultation", "data-f4": "1" },
@@ -277,7 +277,7 @@ function lungFieldsMap(node, d, s, sc) {
   const li = (state, txt) => h("li", { "data-legend": state }, h("span", { class: `f4-legend-sw ${state}`, "aria-hidden": "true" }, state === "heard" ? "✓" : state === "missed" ? "!" : "–"), h("span", {}, txt));
   return h("div", { class: "ausk-map f4-map-wrap", "data-testid": "ausk-map" },
     h("p", { class: "small" }, h("b", {}, "Mapa pól osłuchiwania")),
-    h("div", { class: "f4-sides xs", "aria-hidden": "true" }, h("span", {}, SIDE_LABEL.p), h("span", {}, SIDE_LABEL.l)),
+    lungSideLabels(),
     h("div", { class: "f4-stage" }, svg, grid),
     h("ul", { class: "ausk-legend xs", "data-testid": "ausk-map-legend" },
       li("heard", "osłuchane (✓)"), li("missed", "pominięte wymagane (!)"), li("optional", "pominięte nieobowiązkowe"),
