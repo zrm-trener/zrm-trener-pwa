@@ -8,6 +8,8 @@ import { loadJSON, navbar, subScreen, go, back, runtime, plural } from "../core.
 import { getState, updateState, markActiveToday } from "../storage.js";
 import { shuffle } from "../shuffle.js";
 import { APP_NAME_TM } from "../config.js";
+import { SCISZONY_ATTRIBUTION_FULL, SCISZONY_STATUS } from "../audio.js";
+import { FIELDS, FIELD_LABEL, SIDE_LABEL, lungSideLabels, NAUKA_OUTSIDE, NAUKA_CLIP_PINS, naukaFieldOfPin, collectLungLessonClips, fieldClipLabels, clipUniqueKey } from "../osluchiwanie-4-pola.js";
 
 const DATA_URL = "./content/osluchiwanie/nauka-osluchiwanie-v1.json";
 const LIC_URL = "./content/osluchiwanie/rejestr-audio-licencje-v1.json";
@@ -282,6 +284,31 @@ function buildSkinMap({ view, activeLabels = [], correctLabels = [], interactive
   return h("div", { class: "osl-map-card", "data-testid": "osl-map-card" },
     stage,
     h("div", { class: "osl-pin-chip", "data-testid": "osl-pin-chip" }, chipText));
+}
+
+
+/* ---------- 4 pola osłuchiwania płuc w Nauce (29.12.2026, decyzja Pawła) ---------- */
+const F4_POS = { "szczyt-p": [1, 1], "szczyt-l": [2, 1], "podstawa-p": [1, 2], "podstawa-l": [2, 2] };
+/** Jeden widok klatki (przód, czysta baza skóry) z 4 rozłącznymi polami. activeFields: pola wyróżnione; onSelect(field) dla pól klikalnych. */
+function buildLungFieldsMap({ activeFields = [], interactive = true, compact = false, onSelect = null, chipText = null } = {}) {
+  const stage = h("div", { class: `osl-map-stage f4-nauka${compact ? " is-compact" : ""}`, "data-testid": "osl-map-stage", "data-view": "pola4" },
+    lungSideLabels({ overlay: true }),
+    h("img", { class: "osl-map-img", src: IMG_FRONT, alt: "Czysta baza anatomiczna klatki piersiowej (perspektywa pacjenta: P po lewej, L po prawej)", width: "800", height: "1120", draggable: "false" }));
+  const grid = h("div", { class: "f4-grid f4-grid-nauka", "data-testid": "f4-grid", role: interactive ? "group" : null, "aria-label": interactive ? "Pola osłuchiwania klatki piersiowej" : null });
+  for (const f of FIELDS) {
+    const [c, r] = F4_POS[f];
+    const on = activeFields.includes(f);
+    const side = f.endsWith("-p") ? "p" : "l";
+    const level = f.startsWith("szczyt") ? "Szczyt" : "Podstawa";
+    const attrs = { class: `f4-field${on ? " is-active" : ""}`, style: { gridColumn: String(c), gridRow: String(r) }, "data-field": f, "data-testid": `f4-field-${f}` };
+    const kids = [h("span", { class: "f4-level" }, level), h("span", { class: "f4-side" }, SIDE_LABEL[side])];
+    grid.append(interactive
+      ? h("button", { type: "button", ...attrs, "aria-pressed": on ? "true" : "false", "aria-label": `${level}, ${side === "p" ? "strona prawa" : "strona lewa"} pacjenta`, onclick: onSelect ? () => onSelect(f) : undefined }, kids)
+      : h("div", { ...attrs }, kids));
+  }
+  stage.append(grid);
+  return h("div", { class: "osl-map-card", "data-testid": "osl-map-card" }, stage,
+    chipText ? h("div", { class: "osl-pin-chip", "data-testid": "osl-pin-chip" }, chipText) : null);
 }
 
 /** Otwiera arkusz ze źródłem i licencją konkretnego nagrania. */
@@ -635,8 +662,8 @@ export async function osluchiwanieLessonScreen(lessonId) {
 
   const lessonIdx = lessons.indexOf(lesson) + 1;
   const isHeart = lessonSection(lesson) === "serce";
-  const clips = collectLessonClips(lesson);
-  const targets = clips.map((c) => clipTarget(lesson.id, c, isHeart));
+  const clips = isHeart ? collectLessonClips(lesson) : collectLungLessonClips(lesson);
+  const targets = clips.map((c) => isHeart ? clipTarget(lesson.id, c, isHeart) : { view: c._view, pin: c._pin });
 
   let selectedClipIdx = 0;
   let currentView = targets[0]?.view || (isHeart ? "serce" : "przod");
@@ -649,6 +676,10 @@ export async function osluchiwanieLessonScreen(lessonId) {
 
   function selectClip(idx) {
     selectedClipIdx = idx;
+    if (isHeart) lungMode = targets[idx].view !== "serce";
+    if (clipField(idx) !== NAUKA_OUTSIDE) outsideSel = false;
+    emptyField = null;
+    playerMount.hidden = false;
     currentView = targets[idx].view;
     activePin = targets[idx].pin;
     renderMap();
@@ -663,27 +694,74 @@ export async function osluchiwanieLessonScreen(lessonId) {
     renderMap();
   }
 
+  const clipField = (i) => naukaFieldOfPin(targets[i].view, targets[i].pin);
+  const lessonHasLung = !isHeart || targets.some((t) => t.view !== "serce");
+  let lungMode = !isHeart; // lekcje płuc: zawsze 4 pola; lekcje serca: ognisko serca albo 4 pola dla klipu płucnego
+  let outsideSel = false; // wybrany klip krtani/tchawicy (poza polami płuc)
+  let emptyField = null; // dotknięte pole bez nagrań w tej lekcji (zaznaczone, bez zmiany klipu)
+
+  const displayLabel = (i) => {
+    const c = clips[i];
+    if (c._displayLabel) return c._displayLabel;
+    const f = clipField(i);
+    if (f === null) return c.label || "Nagranie " + (i + 1);
+    const group = clips.map((_, j) => j).filter((j) => clipField(j) === f);
+    return fieldClipLabels(f, group.map((j) => ({ hasAudio: Boolean(clips[j].file) })))[group.indexOf(i)];
+  };
+
+  function renderLungLessonMap() {
+    const f = clipField(selectedClipIdx);
+    const active = emptyField ? [emptyField] : (!outsideSel && FIELDS.includes(f) ? [f] : []);
+    const inField = FIELDS.includes(f) ? clips.map((c, i) => i).filter((i) => clipField(i) === f) : [];
+    const outside = clips.map((c, i) => i).filter((i) => clipField(i) === NAUKA_OUTSIDE);
+    const countText = (n) => n + " " + plural(n, "nagranie lub opis", "nagrania lub opisy", "nagrań lub opisów") + " w tej lekcji";
+    let chip;
+    if (emptyField) chip = FIELD_LABEL[emptyField] + ": " + countText(0);
+    else if (outsideSel || f === NAUKA_OUTSIDE) chip = "Krtań i tchawica (poza polami płuc): " + countText(outside.length);
+    else if (FIELDS.includes(f)) chip = FIELD_LABEL[f] + ": " + countText(inField.length);
+    else chip = "Dotknij pola klatki piersiowej";
+    const map = buildLungFieldsMap({ activeFields: active, interactive: true, chipText: chip, onSelect: (fld) => {
+      const current = clipField(selectedClipIdx) === fld && !emptyField && !outsideSel;
+      outsideSel = false;
+      const idx = clips.findIndex((c, i) => clipField(i) === fld);
+      if (current) { renderMap(); }
+      else if (idx >= 0) { emptyField = null; selectClip(idx); }
+      else { emptyField = fld; stopActiveAudio(); playerMount.hidden = true; renderMap(); }
+    } });
+    map.querySelector("[data-testid=osl-map-stage]")?.setAttribute("data-active-field", active[0] || "");
+    const chipButton = (i, prefix) => h("button", {
+      type: "button", class: "osl-clip-tab",
+      "aria-pressed": i === selectedClipIdx ? "true" : "false",
+      "data-testid": prefix + i,
+      "data-source": (clips[i]._sources || []).map((x) => x.source).join(","),
+      "data-content-key": clipUniqueKey(clips[i]),
+      onclick: () => selectClip(i),
+    }, displayLabel(i));
+    const fieldClips = !emptyField && !outsideSel && FIELDS.includes(f) && inField.length > 0
+      ? h("div", { class: "osl-clip-tabs f4-field-clips", role: "group", "aria-label": "Nagrania i opisy tego pola", "data-testid": "f4-field-clips" },
+          inField.map((i) => chipButton(i, "f4-field-clip-")))
+      : null;
+    const outsideRow = outside.length
+      ? h("div", { class: "osl-clip-tabs f4-outside", role: "group", "aria-label": "Nagrania spoza pól płuc", "data-testid": "f4-outside" },
+          outside.map((i) => chipButton(i, "f4-outside-clip-")))
+      : null;
+    const toHeart = isHeart
+      ? h("div", { class: "osl-segmented", role: "group", "aria-label": "Widok osłuchiwania" }, h("button", { type: "button", class: "osl-seg-btn", "data-testid": "osl-view-serce", onclick: () => { const idx = targets.findIndex((t) => t.view === "serce"); lungMode = false; if (idx >= 0) selectClip(idx); else renderMap(); } }, "Serce (A–M)"))
+      : null;
+    mapMount.append(h("div", { class: "stack", style: { gap: "10px" } }, toHeart, map, fieldClips, outsideRow));
+  }
+
   function renderMap() {
     mapMount.innerHTML = "";
+    if (lungMode) { renderLungLessonMap(); return; }
     const pts = OSL_POINTS[currentView] || OSL_POINTS.przod;
     if (!pts.some((p) => p.label === activePin)) activePin = pts[0].label;
-    const seg = h("div", { class: "osl-segmented", role: "group", "aria-label": "Widok klatki piersiowej" },
-      ["przod", "tyl", "serce"].map((v) => {
-        const lbl = v === "przod" ? "Przód" : v === "tyl" ? "Tył" : "Serce (A–M)";
-        return h("button", {
-          type: "button", class: "osl-seg-btn",
-          "aria-pressed": currentView === v ? "true" : "false",
-          "data-testid": "osl-view-" + v,
-          onclick: () => {
-            const idx = targets.findIndex((t) => t.view === v);
-            if (idx >= 0) selectClip(idx);
-            else { currentView = v; activePin = OSL_POINTS[v][0].label; renderMap(); }
-          },
-        }, currentView === v ? "✓ " + lbl : lbl);
-      }));
     const map = buildSkinMap({ view: currentView, activeLabels: [activePin], interactive: true, onSelectPin: (p) => selectPin(currentView, p.label) });
     map.querySelector("[data-testid=osl-map-stage]")?.setAttribute("data-active-pin", activePin);
-    mapMount.append(h("div", { class: "stack", style: { gap: "10px" } }, seg, map));
+    const toLungs = lessonHasLung
+      ? h("button", { type: "button", class: "osl-seg-btn", "data-testid": "osl-view-pluca", onclick: () => { const idx = targets.findIndex((t) => t.view !== "serce"); lungMode = true; if (idx >= 0) selectClip(idx); else renderMap(); } }, "Płuca · 4 pola")
+      : null;
+    mapMount.append(h("div", { class: "stack", style: { gap: "10px" } }, toLungs ? h("div", { class: "osl-segmented", role: "group", "aria-label": "Widok osłuchiwania" }, toLungs) : null, map));
   }
 
   function renderPlayer() {
@@ -692,25 +770,37 @@ export async function osluchiwanieLessonScreen(lessonId) {
     if (!clips.length) return;
     const clip = clips[selectedClipIdx] || clips[0];
     const normalRef = isHeart ? "audio/serce-norma-01.m4a" : "audio/pluca-norma-01.m4a";
-    const clipTabs = clips.length > 1
+    // W widoku 4 pól jedyna lista chipów jest przy wybranym polu; ogólna lista dublowała klipy i pokazywała inne pola.
+    const clipTabs = !lungMode && clips.length > 1
       ? h("div", { class: "osl-clip-tabs", role: "group", "aria-label": "Wybór nagrania w lekcji" },
           clips.map((c, idx) => h("button", {
             type: "button", class: "osl-clip-tab",
             "aria-pressed": idx === selectedClipIdx ? "true" : "false",
             "data-testid": "osl-clip-tab-" + idx,
             onclick: () => selectClip(idx),
-          }, c.label || "Nagranie " + (idx + 1))))
+          }, isHeart ? displayLabel(idx) : (c.label || "Nagranie " + (idx + 1)))))
       : null;
     const mirrorHandler = () => {
+      if (lungMode) {
+        const f = clipField(selectedClipIdx);
+        if (FIELDS.includes(f)) {
+          const mirror = f.slice(0, -1) + (f.endsWith("p") ? "l" : "p");
+          const idx = clips.findIndex((c, i) => clipField(i) === mirror);
+          if (idx >= 0) selectClip(idx);
+          else snackbar("Druga strona nie ma nagrania ani opisu w tym polu w tej lekcji.");
+        } else snackbar("Nagranie dotyczy okolicy krtani i tchawicy.");
+        return;
+      }
       const cur = (OSL_POINTS[currentView] || []).find((p) => p.label === activePin);
       if (cur && cur.mirror) selectPin(currentView, cur.mirror);
       else snackbar("Ten punkt leży w linii środkowej lub należy do ognisk serca (A–M).");
     };
+    const shownClip = clipField(selectedClipIdx) !== null ? { ...clip, label: displayLabel(selectedClipIdx) } : clip;
     const player = clip.file
-      ? buildAudioPlayer(clip, { hideDescByDefault: false, isHeart, showCompare: clip.file !== normalRef, compareNormalFile: normalRef, onMirror: mirrorHandler, showLicenseLink: true })
-      : buildAudioPlayer(clip, {});
+      ? buildAudioPlayer(shownClip, { hideDescByDefault: false, isHeart, showCompare: clip.file !== normalRef, compareNormalFile: normalRef, onMirror: mirrorHandler, showLicenseLink: true })
+      : buildAudioPlayer(shownClip, {});
     player.setAttribute("data-active-clip", String(selectedClipIdx));
-    player.setAttribute("data-clip-label", clip.label || "");
+    player.setAttribute("data-clip-label", shownClip.label || "");
     playerMount.append(h("div", { class: "stack", style: { gap: "10px" } }, clipTabs, player));
   }
 
@@ -735,6 +825,32 @@ export async function osluchiwanieLessonScreen(lessonId) {
 }
 
 /* ==================== EKRAN 4: PYTANIA (4 TYPY) + PODSUMOWANIE LEKCJI ==================== */
+function quizLungFields(q, isHeart, lessonId, qIdx) {
+  const fields = new Set();
+  let outside = false;
+  for (const ap of q.auscultationPoints || []) {
+    // Alternatywne miejsce odbarczenia nie zmienia miejsca, w którym osłuchano dźwięk.
+    const primary = { ...ap, point: String(ap.point || "").replace(/\s*\(alternatywnie[^)]*\)/gi, "") };
+    let r = resolvePointsFromJson([primary], isHeart);
+    if (!isHeart && r.view === "serce" && /płuc|pola górne|pola środkowe|pola dolne/i.test(primary.point)) {
+      r = resolvePointsFromJson([{ ...primary, point: primary.point.replace(/okolica przedsercowa|przedsercow\w*/gi, "") }], false);
+    }
+    for (const lab of r.labels || []) {
+      const f = naukaFieldOfPin(r.view, lab);
+      if (FIELDS.includes(f)) fields.add(f);
+      if (f === NAUKA_OUTSIDE) outside = true;
+    }
+  }
+  if (!isHeart && lessonId === "l6" && qIdx === 2) {
+    // 5-punktowe osłuchiwanie: pola górne i dolne boczne obu stron (opis w pytaniu 1 tej lekcji).
+    for (const pin of NAUKA_CLIP_PINS["l6|3|1"].pins) {
+      const [view, lab] = pin.split("|");
+      fields.add(naukaFieldOfPin(view, lab));
+    }
+  }
+  return { fields: FIELDS.filter((f) => fields.has(f)), outside };
+}
+
 export async function osluchiwanieQuizScreen(lessonId) {
   stopActiveAudio();
   runtime.inSession = true;
@@ -776,12 +892,24 @@ export async function osluchiwanieQuizScreen(lessonId) {
     topPill.textContent = `${isHeart ? "Serce" : "Płuca"} · ${typeName}`;
 
     const pct = Math.round(((qIdx + 1) / questions.length) * 100);
-    const resolved = resolvePointsFromJson(q.auscultationPoints || [], isHeart);
+    let resolved = resolvePointsFromJson(q.auscultationPoints || [], isHeart);
+    // Lekcje płuc: pytanie o pola płuc zawsze na 4 polach (np. l5, pole środkowe płuca w okolicy przedsercowej).
+    if (!isHeart && resolved.view === "serce" && (q.auscultationPoints || []).some((ap) => /płuc|pola górne|pola środkowe|pola dolne/i.test(String(ap.point || "")))) {
+      resolved = { ...resolved, view: "przod" };
+    }
     const isPointQuestion = q.questionType === "wskaz_punkt";
 
     const mapWrap = h("div", {});
     const renderQMap = () => {
       mapWrap.innerHTML = "";
+      if (resolved.view !== "serce") {
+        // Osłuchiwanie płuc: 4 pola; każdy punkt pytania jest przeliczany w swoim własnym widoku.
+        const { fields, outside } = quizLungFields(q, isHeart, lesson.id, qIdx);
+        const chipParts = [...fields.map((f) => FIELD_LABEL[f]), ...(outside ? ["Krtań i tchawica"] : [])];
+        const chip = chipParts.join(" · ") || null;
+        mapWrap.append(buildLungFieldsMap({ activeFields: fields, interactive: false, compact: true, chipText: chip || (outside ? "Okolica krtani i tchawicy (poza polami płuc)" : null) }));
+        return;
+      }
       if (isPointQuestion) {
         mapWrap.append(buildSkinMap({
           view: resolved.view,
@@ -810,14 +938,44 @@ export async function osluchiwanieQuizScreen(lessonId) {
     renderQMap();
 
     // Odtwarzacze klipów z domyślnie ukrytym opisem słownym (dla nagrań z plikiem)
-    const players = (q.audioClips || []).map((clip) =>
-      buildAudioPlayer(clip, {
+    const quizLabels = (q.audioClips || []).map((clip) => clip.label);
+    const byField = new Map();
+    (q.audioClips || []).forEach((clip, ci) => {
+      const entry = !isHeart ? NAUKA_CLIP_PINS[lesson.id + "|" + (qIdx + 1) + "|" + (ci + 1)] : null;
+      let fs;
+      if (entry) fs = [...new Set(entry.pins.map((x) => naukaFieldOfPin(...x.split("|"))))];
+      else {
+        const t = clipTarget(lesson.id, { ...clip, _points: q.auscultationPoints || [] }, isHeart);
+        const f = naukaFieldOfPin(t.view, t.pin);
+        fs = f === null ? [] : [f];
+      }
+      if (!fs.length) return;
+      const titleKey = fs.join(",");
+      if (!byField.has(titleKey)) byField.set(titleKey, []);
+      byField.get(titleKey).push(ci);
+    });
+    for (const [key, indices] of byField) {
+      const fs = key.split(",");
+      const clipsQ = (q.audioClips || []);
+      const labels = fieldClipLabels(fs[0], indices.map((ci) => ({ hasAudio: Boolean(clipsQ[ci].file) })));
+      indices.forEach((ci, j) => {
+        const title = fs.map((f) => f === NAUKA_OUTSIDE ? "Krtań i tchawica" : FIELD_LABEL[f]).join(", ");
+        quizLabels[ci] = title + labels[j].slice(labels[j].lastIndexOf(" – "));
+      });
+    }
+    let quizPlayerIdx = 0;
+    const players = (q.audioClips || []).map((original) => {
+      const ci = quizPlayerIdx++;
+      const generated = quizLabels[ci];
+      const ab = (q.audioClips || []).length > 1 && generated !== original.label ? String.fromCharCode(65 + ci) + " · " : "";
+      const clip = { ...original, label: ab + generated };
+      return buildAudioPlayer(clip, {
         hideDescByDefault: clip.textDescriptionHiddenByDefault !== false,
         isHeart,
         showCompare: false,
         showLicenseLink: false,
-      })
-    );
+      });
+    });
 
     // Tasowanie opcji Fisher–Yates przy każdym wyświetleniu (ocenianie po kluczu opt.key)
     const shuffledOptions = shuffle(q.options || []);
@@ -985,6 +1143,10 @@ export async function osluchiwanieLicensesScreen() {
             h("a", { href: c.licenseUrl, target: "_blank", rel: "noopener noreferrer" }, c.license),
             c.sourceUrl ? [" · ", h("a", { href: c.sourceUrl, target: "_blank", rel: "noopener noreferrer" }, "Strona źródła")] : null),
           c.changesApplied ? h("p", { class: "small muted" }, `Obróbka: ${c.changesApplied}`) : null))),
+      h("article", { class: "osl-lic-card", "data-testid": "osl-lic-szmer-pecherzykowy-sciszony" },
+        h("b", {}, "Szmer pęcherzykowy ściszony (ZRM-OSL-09-S01)"),
+        h("p", { class: "small" }, SCISZONY_ATTRIBUTION_FULL),
+        h("p", { class: "xs muted" }, SCISZONY_STATUS)),
       disclaimerEl(),
     ],
     { backTo: "#/nauka/osluchiwanie" }

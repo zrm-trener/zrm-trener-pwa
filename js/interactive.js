@@ -1,3 +1,4 @@
+import { isLungAuscultation, heardFields } from "./osluchiwanie-4-pola.js";
 /**
  * Kroki interaktywne silnika ZRM Trener (od karty 09): assessment, auscultation,
  * oxygenTherapy, drugSelection, checklist, handover. Czyste funkcje: bez DOM, bez sieci, bez zegara.
@@ -348,7 +349,7 @@ function evalAuscultation(node, work, ctx) {
   return {
     errors, groups,
     paramsAfter: node.paramsAfterByVariant?.[ctx.variant] ?? node.paramsAfter ?? null,
-    summary: order.length ? `Osłuchane miejsca: ${order.length}` : "Nie osłuchano żadnego miejsca",
+    summary: order.length ? (isLungAuscultation(node) ? `Osłuchane pola: ${heardFields(node, order).length}` : `Osłuchane miejsca: ${order.length}`) : "Nie osłuchano żadnego miejsca",
     details: { heardIds: order.slice(), taps: (work.taps || []).slice(), extraTaps: (work.taps || []).filter((t) => !t.id).length, findings: order.map((id) => pts.find((p) => p.id === id)).filter(Boolean).map((p) => ({ id: p.id, label: p.label, finding: findingOf(p, ctx.variant) })) },
   };
 }

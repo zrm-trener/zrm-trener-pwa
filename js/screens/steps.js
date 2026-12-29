@@ -8,6 +8,8 @@ import { h, icon } from "../ui.js";
 import { anatomySvg, stethoMark, stethoCursor, selectForNode } from "./anatomy-svg.js";
 import { hitPoint } from "../anatomy.js";
 import { drawingBox, zoneOf } from "../anatomy.js";
+import { FIELDS, FIELD_LABEL, SIDE_LABEL, lungSideLabels, REVIEW_CONFLICT_MARK, isLungAuscultation, pointsOfField, fieldRequired, fieldResult, heardFields, fieldClipLabels, fieldGroupLabel, lungDisplayText, fieldOfPoint } from "../osluchiwanie-4-pola.js";
+import { reviewModeOn } from "../core.js";
 import { flowValues, findingOf, needsDose, resultOf } from "../interactive.js";
 import { renderBag, deviceSvg, butlaSvg } from "./ampularium.js";
 import { openLayer, closeLayer } from "../backlayers.js";
@@ -51,7 +53,10 @@ export function situationAndQuestion(node) {
 }
 /** Sytuacja, pytanie i (opcjonalnie) tekst pomocniczy. Opis węzła („description”) jest notatką dla zespołu i nie jest pokazywany uczniowi (poza zapasem, gdy brak „question”). */
 function questionBlock(node) {
-  const { sit, q, hint } = situationAndQuestion(node);
+  let { sit, q, hint } = situationAndQuestion(node);
+  if (isLungAuscultation(node)) {
+    sit = lungDisplayText(sit); q = lungDisplayText(q); hint = lungDisplayText(hint);
+  }
   return [
     sit ? h("p", { class: "small ix-situation" }, sit) : null,
     h("p", { class: "question", id: "q", tabindex: "-1" }, q),
@@ -111,6 +116,175 @@ function renderAssessment(node, snap, api, sc) {
   return { el, refresh };
 }
 
+
+/* ---------------- osłuchiwanie płuc w 4 polach (29.12.2026, decyzja Pawła) ---------------- */
+/**
+ * Jeden widok klatki (przód) z 4 dużymi, rozłącznymi polami: szczyt prawy/lewy (góra), podstawa prawa/lewa (dół).
+ * Prawa strona pacjenta po lewej stronie ekranu. Pola są widoczne jako obszary dotyku, ale nie zdradzają wyniku ani tego, co jest wymagane.
+ * Dotknięcie pola osłuchuje wszystkie dotychczasowe punkty tego pola (silnik: tapField), więc ocena grup zostaje bez zmian.
+ */
+const FIELD_POS = { "szczyt-p": [0, 0], "szczyt-l": [1, 0], "podstawa-p": [0, 1], "podstawa-l": [1, 1] };
+function fieldName(f) { return FIELD_LABEL[f]; }
+/** Kopia rysunku dla 4 pól: bez podpisów określających widok; plik SVG pozostaje bez zmian. */
+function lungSvg() {
+  const svg = anatomySvg("front");
+  for (const t of svg.querySelectorAll("text")) {
+    if (/^(przód|tył|pacha|pachy)$/i.test(t.textContent.trim())) t.remove();
+  }
+  for (const el of [svg, ...svg.querySelectorAll("[aria-label]")]) {
+    if (el.hasAttribute("aria-label")) el.setAttribute("aria-label", lungDisplayText(el.getAttribute("aria-label")).replace(/,?\s*widok z przodu/gi, ""));
+  }
+  for (const t of svg.querySelectorAll("title, desc")) {
+    if (/(przód|przodu|tył|tyłu|pach)/i.test(t.textContent)) t.textContent = t.textContent.replace(", widok z przodu", "");
+  }
+  return svg;
+}
+
+/** Treść wyniku pola dla ucznia: jeden wynik albo (konflikt bez rozstrzygnięcia) wszystkie różne wyniki punktów źródłowych w stałej kolejności. */
+function fieldResultNodes(node, field, variant, sc, { withAudio = true } = {}) {
+  const r = fieldResult(node, field, variant, sc?.id ?? null);
+  const out = [];
+  // Zachowaj wszystkie różne wyniki medyczne oczekujące na decyzję; ten sam dźwięk odtwarzaj tylko raz.
+  const norm = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
+  const entries = [];
+  const seenFiles = new Set();
+  for (const res of r.shown) {
+    const file = audioFileFor({ audio: res.audio });
+    if (entries.some((x) => norm(x.res.finding) === norm(res.finding) && x.file === file)) continue;
+    const hasAudio = Boolean(file && !seenFiles.has(file));
+    if (file) seenFiles.add(file);
+    entries.push({ res, file, hasAudio });
+  }
+  const labels = fieldClipLabels(field, entries);
+  entries.forEach(({ res, file, hasAudio }, i) => {
+    const label = labels[i];
+    out.push(h("div", { class: "f4-result-item", "data-testid": "f4-item-" + field + "-" + i },
+      h("p", { class: "xs f4-result-label", "data-testid": "f4-label-" + field + "-" + i }, h("b", {}, label)),
+      h("p", { class: "small f4-res", "data-testid": "f4-result-" + field + "-" + i }, lungDisplayText(studentText(res.finding))),
+      withAudio && hasAudio ? audioPlayer(file, label) : null,
+      withAudio && res.audio && !file ? h("p", { class: "small muted", "data-testid": "audio-missing" }, NO_RECORDING) : null));
+  });
+  if (r.conflict && !r.resolved && reviewModeOn()) out.push(h("p", { class: "xs f4-conflict", "data-testid": "f4-conflict-" + field }, REVIEW_CONFLICT_MARK));
+  return { nodes: out, r };
+}
+
+function lungGrid({ interactive, onField = null }) {
+  const grid = h("div", { class: "f4-grid", role: interactive ? "group" : null, "aria-label": interactive ? "Pola osłuchiwania klatki piersiowej" : null, "data-testid": "f4-grid" });
+  const cells = new Map();
+  for (const f of FIELDS) {
+    const [cx, cy] = FIELD_POS[f];
+    const side = f.endsWith("-p") ? "p" : "l";
+    const level = f.startsWith("szczyt") ? "Szczyt" : "Podstawa";
+    const attrs = {
+      class: `f4-field f4-${level === "Szczyt" ? "top" : "bottom"}`, "data-field": f, "data-testid": `f4-field-${f}`,
+      style: { gridColumn: String(cx + 1), gridRow: String(cy + 1) },
+    };
+    const content = [h("span", { class: "f4-level" }, level), h("span", { class: "f4-side" }, SIDE_LABEL[side]), h("span", { class: "f4-state", "aria-hidden": "true" })];
+    const cell = interactive
+      ? h("button", { type: "button", ...attrs, "aria-pressed": "false", "aria-label": `${level}, ${side === "p" ? "strona prawa" : "strona lewa"} pacjenta`, onclick: () => onField(f) }, content)
+      : h("div", { ...attrs }, content);
+    cells.set(f, cell);
+    grid.append(cell);
+  }
+  return { grid, cells };
+}
+
+function renderLungFields(node, snap, api, sc) {
+  selectForNode(node);
+  const svg = lungSvg();
+  svg.setAttribute("data-testid", "ausk-svg-front");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.style.pointerEvents = "none";
+  const { grid, cells } = lungGrid({ interactive: true, onField: (f) => {
+    const ids = pointsOfField(node, f).map((p) => p.id);
+    api.act((e) => e.tapField(f, ids));
+  } });
+  // dotknięcie w przerwie między polami albo w marginesie rysunku = przyłożenie poza polami (bez konsekwencji)
+  const stage = h("div", { class: "f4-stage", "data-testid": "f4-stage" }, svg, grid);
+  stage.addEventListener("click", (ev) => {
+    if (ev.target.closest(".f4-field")) return;
+    api.act((e) => e.tapField(null, []));
+  });
+  const sides = lungSideLabels();
+  const log = h("div", { class: "small ix-finding f4-finding", "aria-live": "polite", "data-testid": "ausk-finding" });
+  const heard = h("div", { class: "ausk-heard", "data-testid": "ausk-heard", hidden: true });
+  const el = h("div", { class: "ix", "data-ix": "auscultation", "data-f4": "1" },
+    questionBlock(node),
+    h("p", { class: "small" }, "Dotknij pola klatki piersiowej, które osłuchujesz."),
+    sides,
+    stage,
+    h("p", { class: "xs muted", "data-testid": "ausk-placeholder" }, "Rysunek poglądowy · wersja robocza"),
+    log, heard,
+    stickyFoot(finishBtn(node.finish?.label || "Zakończ osłuchiwanie", () => { stopAudio(); api.finish(); })));
+  let lastTaps = -1;
+  function refresh(s) {
+    const work = s.interactive?.work || {};
+    const taps = work.taps || [];
+    const heardSet = new Set(heardFields(node, work.clicked || []));
+    const last = taps[taps.length - 1];
+    const active = last && last.field ? last.field : null;
+    for (const [f, c] of cells) {
+      c.classList.toggle("is-heard", heardSet.has(f));
+      c.classList.toggle("is-active", f === active);
+      c.setAttribute("aria-pressed", f === active ? "true" : "false");
+      c.querySelector(".f4-state").textContent = heardSet.has(f) ? "✓" : "";
+    }
+    if (taps.length !== lastTaps) {
+      if (last && taps.length > lastTaps && lastTaps >= 0) {
+        stopAudio();
+        log.replaceChildren();
+        if (last.field) {
+          const { nodes } = fieldResultNodes(node, last.field, s.variant, sc);
+          log.append(h("p", { class: "small" }, h("b", {}, fieldName(last.field) + ": ")), ...nodes);
+        } else {
+          log.append(h("p", { class: "small" }, "Dotknięcie poza polami osłuchiwania."));
+        }
+      }
+      lastTaps = taps.length;
+    }
+    const hf = FIELDS.filter((f) => heardSet.has(f));
+    heard.hidden = hf.length === 0;
+    heard.replaceChildren(...(hf.length ? [h("p", { class: "overline" }, "Osłuchane pola:"),
+      h("ul", { class: "small ix-heard-list" }, hf.map((f) => {
+        const { nodes } = fieldResultNodes(node, f, s.variant, sc, { withAudio: false });
+        return h("li", { "data-testid": `heard-${f}` }, h("b", {}, fieldName(f) + ": "), ...nodes);
+      }))] : []));
+  }
+  refresh(snap);
+  return { el, refresh };
+}
+
+/** Mapa 4 pól w omówieniu: osłuchane, pominięte wymagane (pole wymagane = zawiera wymagany punkt), pominięte nieobowiązkowe. */
+function lungFieldsMap(node, d, s, sc) {
+  selectForNode(node);
+  const svg = lungSvg();
+  svg.setAttribute("data-testid", "ausk-map-front");
+  svg.setAttribute("aria-hidden", "true");
+  svg.style.pointerEvents = "none";
+  const { grid, cells } = lungGrid({ interactive: false });
+  const heardSet = new Set(heardFields(node, d.heardIds || []));
+  const list = [];
+  for (const [f, c] of cells) {
+    const state = heardSet.has(f) ? "heard" : fieldRequired(node, f) ? "missed" : "optional";
+    c.classList.add("f4-map", state);
+    c.setAttribute("data-state", state);
+    c.querySelector(".f4-state").textContent = state === "heard" ? "✓" : state === "missed" ? "!" : "–";
+    const { nodes } = fieldResultNodes(node, f, s?.variant, sc, { withAudio: false });
+    list.push(h("li", { "data-testid": `f4-map-${f}`, "data-state": state }, h("b", {}, `${fieldName(f)} — ${STATE_TXT[state]}`), state === "heard" ? nodes : null));
+  }
+  const extra = (d.taps || []).filter((t) => !t.field).length;
+  const li = (state, txt) => h("li", { "data-legend": state }, h("span", { class: `f4-legend-sw ${state}`, "aria-hidden": "true" }, state === "heard" ? "✓" : state === "missed" ? "!" : "–"), h("span", {}, txt));
+  return h("div", { class: "ausk-map f4-map-wrap", "data-testid": "ausk-map" },
+    h("p", { class: "small" }, h("b", {}, "Mapa pól osłuchiwania")),
+    lungSideLabels(),
+    h("div", { class: "f4-stage" }, svg, grid),
+    h("ul", { class: "ausk-legend xs", "data-testid": "ausk-map-legend" },
+      li("heard", "osłuchane (✓)"), li("missed", "pominięte wymagane (!)"), li("optional", "pominięte nieobowiązkowe"),
+      h("li", { "data-legend": "extra" }, h("span", {}, `dotknięcia poza polami (${extra}) — bez konsekwencji punktowych`))),
+    h("ul", { class: "small f4-map-list", "data-testid": "f4-map-list" }, list));
+}
+
 /* ---------------- auscultation ---------------- */
 const VIEW_LABEL = { front: "Przód", back: "Tył" };
 const VIEW_ARIA = { front: "z przodu", back: "z tyłu" };
@@ -129,6 +303,7 @@ function toDrawing(svg, clientX, clientY) {
  * po trafieniu w strefę pokazujemy opis punktu i oznaczamy go jako osłuchany.
  */
 function renderAuscultation(node, snap, api, sc) {
+  if (isLungAuscultation(node)) return renderLungFields(node, snap, api, sc);
   selectForNode(node);
   const PALP = node.subtype === "palpation"; // karta 10: badanie brzucha (S1: okolica → menu „Jak badasz?”)
   const views = node.views || ["front", "back"];
@@ -585,6 +760,45 @@ function assessResults(s, node, sc) {
   return out;
 }
 
+/** Omówienie: osłuchane pola (4 pola) zamiast listy dotychczasowych punktów. */
+function lungFindingsDetails(node, d, s, sc) {
+  const hf = FIELDS.filter((f) => heardFields(node, d.heardIds || []).includes(f));
+  if (!hf.length) return null;
+  return h("details", { class: "rv-details", "data-testid": "f4-findings" }, h("summary", {}, `Osłuchane pola (${hf.length})`), h("ul", { class: "small" }, hf.map((f) => {
+    const { nodes } = fieldResultNodes(node, f, s?.variant, sc, { withAudio: false });
+    return h("li", {}, h("b", {}, FIELD_LABEL[f] + ": "), ...nodes);
+  })));
+}
+/** Debrief 4 pól: stan dawnych grup pokazany dla 4 pól. Ocena pozostaje w silniku. */
+function debriefGroups(gr, node, d) {
+  if (!isLungAuscultation(node)) return gr;
+  const heard = new Set(d.heardIds || []);
+  return FIELDS.filter((f) => pointsOfField(node, f).length).map((f) => {
+    const pts = pointsOfField(node, f);
+    const done = pts.some((p) => heard.has(p.id));
+    const requiredGroups = gr.filter((g) => g.required && pts.some((p) => p.group === g.id));
+    return {
+      id: f, label: FIELD_LABEL[f], done,
+      required: fieldRequired(node, f) || requiredGroups.length > 0,
+      missingCritical: requiredGroups.some((g) => g.missingCritical),
+    };
+  });
+}
+function debriefErrorLabel(e, node) {
+  if (!isLungAuscultation(node)) return e.label;
+  if (e.kind === "group") return "Nie osłuchano: " + fieldGroupLabel(node, e.id, e.label);
+  let label = String(e.label ?? "");
+  const pts = [...(node.points || []), ...(node.groups || [])].sort((a, b) => String(b.label || "").length - String(a.label || "").length);
+  for (const pt of pts) {
+    if (pt.label && label.includes(pt.label)) {
+      const f = fieldOfPoint(pt.id);
+      const replacement = f ? FIELD_LABEL[f] : fieldGroupLabel(node, pt.id, pt.label);
+      label = label.split(pt.label).join(replacement);
+    }
+  }
+  return lungDisplayText(label);
+}
+
 export function interactiveDebrief(s, node, sc) {
   const gr = s.groups || [];
   const errs = s.errors || [];
@@ -592,18 +806,18 @@ export function interactiveDebrief(s, node, sc) {
   return [
     gr.length ? h("div", { class: "ix-groups", "data-testid": "groups-report" },
       h("p", { class: "small" }, h("b", {}, node?.type === "checklist" || node?.type === "handover" ? "Pozycje wymagane" : "Grupy czynności")),
-      h("ul", { class: "small" }, gr.map((g) => h("li", { "data-done": g.done ? "1" : "0" },
+      h("ul", { class: "small" }, debriefGroups(gr, node, d).map((g) => h("li", { "data-done": g.done ? "1" : "0" },
         g.done ? "✓ zrobione: " : g.required ? "✗ pominięte: " : "– nieobowiązkowe, pominięte: ", g.label,
         g.required && !g.done && g.missingCritical ? " (błąd krytyczny)" : "")))) : null,
     errs.length ? h("div", { class: "bad-box", "data-testid": "errors-list" },
       h("p", { class: "small box-title" }, `Błędy w kroku (${errs.length})`),
-      h("ul", { class: "small" }, errs.map((e) => h("li", {}, h("b", {}, e.severity === "krytyczny" ? "Błąd krytyczny: " : "Błąd niekrytyczny: "), e.label, e.explanation ? ` — ${e.explanation}` : "")))) : null,
+      h("ul", { class: "small" }, errs.map((e) => h("li", {}, h("b", {}, e.severity === "krytyczny" ? "Błąd krytyczny: " : "Błąd niekrytyczny: "), debriefErrorLabel(e, node), (isLungAuscultation(node) ? lungDisplayText(e.explanation) : e.explanation) ? ` — ${(isLungAuscultation(node) ? lungDisplayText(e.explanation) : e.explanation)}` : "")))) : null,
     d.given?.length ? h("p", { class: "small", "data-testid": "given-report" }, h("b", {}, "Podane leki: "), d.given.map((g) => `${g.label}${g.dose ? ` — ${g.dose}` : ""}${g.doseNote ? ` (${g.doseNote})` : ""}`).join("; ")) : null,
     d.lost?.length ? h("p", { class: "small", "data-testid": "lost-measurements" }, h("b", {}, "Pomiary przerwane (bez wyniku): "), d.lost.join("; ")) : null,
     d.results?.length ? h("ul", { class: "small" }, d.results.map((r) => h("li", {}, h("b", {}, `${r.label}: `), studentText(r.result)))) : null,
     assessResults(s, node, sc).length ? h("ul", { class: "small", "data-testid": "assess-results" }, assessResults(s, node, sc).map((r) => h("li", {}, h("b", {}, `${r.label}: `), r.text))) : null,
-    node?.type === "auscultation" ? auscultationMap(node, d) : null,
-    d.findings?.length ? h("details", { class: "rv-details" }, h("summary", {}, `Osłuchane miejsca (${d.findings.length})`), h("ul", { class: "small" }, d.findings.map((f) => h("li", {}, h("b", {}, `${f.label}: `), f.finding)))) : null,
+    node?.type === "auscultation" ? (isLungAuscultation(node) ? lungFieldsMap(node, d, s, sc) : auscultationMap(node, d)) : null,
+    d.findings?.length ? (isLungAuscultation(node) ? lungFindingsDetails(node, d, s, sc) : h("details", { class: "rv-details" }, h("summary", {}, `Osłuchane miejsca (${d.findings.length})`), h("ul", { class: "small" }, d.findings.map((f) => h("li", {}, h("b", {}, `${f.label}: `), f.finding))))) : null,
     d.answers?.length ? h("details", { class: "rv-details" }, h("summary", {}, `Odpowiedzi (${d.answers.length})`), h("ul", { class: "small" }, d.answers.map((a) => h("li", {}, h("b", {}, `${a.label} `), a.answer)))) : null,
     d.band?.explanation ? h("p", { class: "small" }, h("b", {}, "Przepływ: "), d.band.explanation) : null,
     d.device?.explanation ? h("p", { class: "small" }, h("b", {}, "Sposób podania: "), d.device.explanation) : null,

@@ -2,6 +2,7 @@
 import { h, icon, catChip, openModal, snackbar, fmtSec, download } from "../ui.js";
 import { subScreen, go, runtime, loadScenario, mockFooter, openFeedback, soundSourceSheet, nDecyzji, vibrationSupported, scenarioLocked, contentLabel, isDevScenario, devInfo, reviewModeOn } from "../core.js";
 import { isPlayable, isExtended, hasHiddenMonitor } from "../interactive.js";
+import { isLungAuscultation, lungDisplayText } from "../osluchiwanie-4-pola.js";
 import { countDecisionSteps } from "../scoring.js";
 import { renderStep, interactiveDebrief, studentText, splitQuestion, situationAndQuestion } from "./steps.js";
 import { hintToggle, previousStepBanner, wenflReaction, wenflAvatar } from "../wenfloniusz.js";
@@ -673,8 +674,8 @@ export async function debriefScreen(resultId) {
       s.als ? h("p", { class: "xs muted" }, "Krok ścieżki ALS (po NZK).") : null,
       s.arrestMidStep ? h("p", { class: "info-box small", "data-testid": `arrest-midstep-${i + 1}` }, icon("warn"), h("span", {}, "Nagłe zatrzymanie krążenia nastąpiło w trakcie tego kroku — po błędzie krytycznym krok został przerwany.")) : null,
       // uzasadnienia dosłownie z pliku (także „[BRAK UZASADNIENIA W KARCIE…]” i „[Wyprowadzone…]”)
-      s.correct ? h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, "Dlaczego: "), s.explanation)
-        : [h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, s.timedOut ? "Brak decyzji: " : "Dlaczego Twoja decyzja jest błędna: "), s.explanation),
+      s.correct ? h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, "Dlaczego: "), (isLungAuscultation(node) ? lungDisplayText(s.explanation) : s.explanation))
+        : [h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, s.timedOut ? "Brak decyzji: " : "Dlaczego Twoja decyzja jest błędna: "), (isLungAuscultation(node) ? lungDisplayText(s.explanation) : s.explanation)),
           co ? h("p", { class: "small", "data-testid": `why-ok-${i + 1}` }, h("b", {}, "Dlaczego poprawne: "), co.explanation) : null],
       // karta 04: wybór dydaktyczny scenariusza; karta 05: pochodzenie dawki (pola didacticChoice / doseOrigin z eksportu)
       [chosen, wrong && co !== chosen ? co : null].filter(Boolean).flatMap((o) => [
@@ -766,11 +767,13 @@ function debriefText(r, sc, sum) {
     "",
     ...(r.steps || []).flatMap((s, i) => {
       const co = sc ? correctOption(sc, s.nodeId) : null;
+      const lung = isLungAuscultation(sc?.nodes[s.nodeId]);
+      const shown = (v) => lung ? lungDisplayText(v) : v;
       return [
-        `Krok ${i + 1}: ${s.nodeDescription}`,
+        `Krok ${i + 1}: ${shown(s.nodeDescription)}`,
         `  Twoja decyzja: ${s.optionLabel}${s.correct ? " (poprawna)" : s.critical ? " (błąd krytyczny)" : " (błędna)"} · ${(s.decisionMs / 1000).toFixed(1)} s`,
         !s.correct && co ? `  Poprawne postępowanie: ${co.label}` : null,
-        s.correct ? `  Dlaczego: ${s.explanation}` : `  Dlaczego Twoja decyzja jest błędna: ${s.explanation}`,
+        s.correct ? `  Dlaczego: ${shown(s.explanation)}` : `  Dlaczego Twoja decyzja jest błędna: ${shown(s.explanation)}`,
         !s.correct && co ? `  Dlaczego poprawne: ${co.explanation}` : null,
         `  Źródło: ${s.source}`,
         "",
