@@ -1192,3 +1192,12 @@ form.lek-search { margin: 0; padding: 0 4px 0 6px; gap: 4px; }
 .f4-map-list .f4-res { margin: 2px 0; }
 .f4-finding .f4-res { margin: 2px 0; }
 .f4-conflict { display: inline-block; margin: 4px 0 0; padding: 1px 6px; border: 1px dashed var(--outline, #888); border-radius: 6px; opacity: .8; }
+
+/* Wąskie ekrany Start: trzy równe kafle szybkiego scenariusza bez poziomego overflow. */
+@media (max-width: 359px) {
+  [data-screen="start"] .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  [data-screen="start"] .grid3 > .quick { min-width: 0; padding: 12px 4px; }
+  [data-screen="start"] .grid3 > .quick > * { min-width: 0; }
+  [data-screen="start"] .grid3 > .quick .cat { padding: 4px; gap: 2px; justify-content: center; white-space: nowrap; }
+  [data-screen="start"] .grid3 > .quick .cat svg { flex: none; }
+}
