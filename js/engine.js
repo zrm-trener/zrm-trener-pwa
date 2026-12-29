@@ -901,6 +901,20 @@ export function createEngine(scenario, options = {}) {
       });
     },
     /**
+     * auscultation w 4 polach (29.12.2026): dotknięcie pola „szczyt-p|szczyt-l|podstawa-p|podstawa-l” oznacza jako osłuchane
+     * wszystkie dotychczasowe punkty tego pola (mapowanie w js/osluchiwanie-4-pola.js), więc ocena grup i punktacja działają jak dotąd.
+     * fieldId = null: dotknięcie poza polami (bez konsekwencji, zapisane do mapy w omówieniu).
+     */
+    tapField(fieldId, pointIds = []) {
+      return act("auscultation", (node) => {
+        if (node.subtype === "palpation") return;
+        const ids = fieldId == null ? [] : (Array.isArray(pointIds) ? pointIds : []).filter((id) => (node.points || []).some((p) => p.id === id));
+        if (fieldId != null && !ids.length) return;
+        if (work.taps.length < 300) work.taps.push({ view: "front", field: fieldId ?? null, id: ids[0] ?? null, ids });
+        for (const id of ids) if (!work.clicked.includes(id)) work.clicked.push(id);
+      });
+    },
+    /**
      * auscultation z subtype "palpation" (karta 10, wariant S1): dotknięcie (x, y) trafia w okolicę (najbliższy środek),
      * a gracz wybiera w menu „Jak badasz?” próbę pointId (sama okolica = palpacja, albo próba ob-* z karty).
      * Próba bez trafionej okolicy nie jest zapisywana.

@@ -657,3 +657,8 @@
   border-width: 1.5px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
+
+/* ---------- 4 pola osłuchiwania płuc w Nauce (0.8.5-74) ---------- */
+.osl-map-stage.f4-nauka .f4-grid-nauka { position: absolute; left: 15%; right: 15%; top: 21%; bottom: 27%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 5px; }
+.osl-map-stage.f4-nauka .f4-field { min-width: 44px; min-height: 44px; }
+.osl-map-stage.f4-nauka.is-compact .f4-grid-nauka { left: 14%; right: 14%; }

@@ -1152,3 +1152,28 @@ form.lek-search { margin: 0; padding: 0 4px 0 6px; gap: 4px; }
 .screen[data-screen="karta-wiarygodnosci"] .kv {
   overflow-wrap: anywhere;
 }
+
+/* ---------- Osłuchiwanie płuc w 4 polach (0.8.5-74) ---------- */
+.f4-sides { display: flex; justify-content: space-between; max-width: 380px; margin: 2px auto 4px; padding: 0 14%; font-weight: 700; letter-spacing: .02em; }
+.f4-stage { position: relative; width: 100%; max-width: 380px; margin: 0 auto; }
+.f4-stage .ausk-svg { width: 100%; max-width: none; margin: 0; pointer-events: none; }
+/* Siatka 4 pól nad klatką: pola rozłączne, rozdzielone przerwą (--f4-gap); prawa pacjenta po lewej. */
+.f4-grid { position: absolute; left: 11%; right: 11%; top: 13%; bottom: 17%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--f4-gap, 6px); }
+.f4-field { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 44px; min-height: 44px; margin: 0; padding: 4px; border: 2px solid var(--secondary, #2f6f8f); border-radius: 14px; background: color-mix(in srgb, var(--secondary, #2f6f8f) 10%, transparent); color: var(--on-surface, #1b1b1b); font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background .12s, border-color .12s, box-shadow .12s; }
+.f4-field .f4-level { font-weight: 800; font-size: var(--fs-small, 14px); line-height: 1.2; }
+.f4-field .f4-side { font-size: var(--fs-xs, 12px); opacity: .85; }
+.f4-field .f4-state { position: absolute; top: 4px; right: 6px; font-weight: 800; font-size: 14px; }
+.f4-field.is-heard { background: color-mix(in srgb, var(--secondary, #2f6f8f) 20%, transparent); }
+.f4-field.is-active { border-width: 4px; border-color: #0b57d0; background: rgba(11, 87, 208, .26); box-shadow: 0 0 0 3px rgba(11, 87, 208, .35); }
+.f4-field:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+:root[data-mode="dark"] .f4-field { border-color: #8fc7e6; background: rgba(143, 199, 230, .12); color: #f1f1f1; }
+:root[data-mode="dark"] .f4-field.is-heard { background: rgba(143, 199, 230, .24); }
+:root[data-mode="dark"] .f4-field.is-active { border-color: #ffd166; background: rgba(255, 209, 102, .34); box-shadow: 0 0 0 3px rgba(255, 209, 102, .45); }
+.f4-field.f4-map { cursor: default; }
+.f4-field.f4-map.heard { border-color: var(--poprawna-main, #2e7d32); }
+.f4-field.f4-map.missed { border-color: var(--krytycznie-main, #b3261e); border-style: dashed; }
+.f4-legend-sw { display: inline-grid; place-items: center; width: 20px; height: 20px; border: 2px solid currentColor; border-radius: 5px; font-weight: 800; }
+.f4-map-list { margin: 6px 0 0; padding-left: 18px; }
+.f4-map-list .f4-res { margin: 2px 0; }
+.f4-finding .f4-res { margin: 2px 0; }
+.f4-conflict { display: inline-block; margin: 4px 0 0; padding: 1px 6px; border: 1px dashed var(--outline, #888); border-radius: 6px; opacity: .8; }
