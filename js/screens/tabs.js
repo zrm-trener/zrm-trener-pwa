@@ -370,7 +370,7 @@ export async function testyScreen() {
       h("button", { class: "btn btn-filled", onclick: () => go(`#/gra/${meta.id}?wznow=1`), "data-testid": "resume" }, "Wznów")) : null,
     h("div", { class: "list" },
       mode("timer", "Scenariusz na czas", "limit na każdy krok, parametry zmieniają się", "#/scenariusze"),
-      mode("help", "Szybki quiz", "5–10 pytań · ok. 2 min", "#/quiz", null, "cat-torba"),
+      mode("help", "Szybki quiz", "3 lub 5 pytań · ok. 1–2 min", "#/szybki-quiz", null, "cat-torba"),
       mode("doc", "Egzamin próbny", "w przygotowaniu — nie jest jeszcze dostępny", "#/egzamin"),
       listItem({ href: "#/powtorki", lead: icon("refresh"), title: "Powtórki błędów", sub: "opanowane po 2 poprawnych z rzędu", trailing: reviews ? h("span", { class: "badge", style: { position: "static" } }, String(reviews)) : undefined, testid: "mode-powtorki" }),
       mode("bag", "Torba ZRM", "Lekcje: leki z wykazu (zał. 1 pkt 31)", "#/nauka/torba", lessonsTag()),

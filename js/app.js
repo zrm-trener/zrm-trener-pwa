@@ -10,7 +10,7 @@ import { initInstall } from "./screens/install.js";
 import { splash, onboarding } from "./screens/onboarding.js";
 import { startScreen, fitStartScreen, naukaScreen, pathScreen, lessonScreen, testyScreen, scenarioListScreen, examScreen, wiedzaScreen, wiedzaItemScreen, postepyScreen } from "./screens/tabs.js";
 import { briefingScreen, playScreen, debriefScreen, credibilityScreen } from "./screens/scenario.js";
-import { quizScreen, reviewsScreen, reviewSessionScreen } from "./screens/review.js";
+import { reviewsScreen, reviewSessionScreen } from "./screens/review.js";
 import { dailyQuizScreen } from "./screens/daily-quiz.js";
 import { remindersScreen } from "./screens/reminders.js";
 import { prasowkaScreen, prasowkaArchiveScreen } from "./screens/prasowka.js";
@@ -43,7 +43,6 @@ const ROUTES = [
   [/^\/gra\/([\w-]+)$/, (m, q) => playScreen(m[1], q)],
   [/^\/omowienie\/([\w-]+)$/, (m) => debriefScreen(m[1])],
   [/^\/karta\/([\w-]+)$/, (m) => credibilityScreen(m[1])],
-  [/^\/quiz$/, quizScreen],
   [/^\/szybki-quiz$/, dailyQuizScreen],
   [/^\/przypomnienia$/, remindersScreen],
   [/^\/prasowka$/, prasowkaScreen],
@@ -104,6 +103,9 @@ async function render() {
   poppedFrom = null;
   const [path, qs] = raw.split("?");
   const query = new URLSearchParams(qs || "");
+  // Stare wejście „Szybki quiz” z Testów, Powtórek i zapisanych skrótów PWA otwierało makietę.
+  // Wszystkie wejścia kierujemy do quizu z pulą pytań content/quiz-przypomnienia.json.
+  if (path === "/quiz") return go("#/szybki-quiz" + (qs ? "?" + qs : ""), { replace: true });
   let route = ROUTES.find(([re]) => re.test(path));
   const s = getState();
   if (!s.onboarded && !(route && route[2]?.public)) {

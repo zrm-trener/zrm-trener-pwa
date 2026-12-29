@@ -60,7 +60,7 @@
     },
     {
       "name": "Szybki quiz",
-      "url": "./#/quiz",
+      "url": "./#/szybki-quiz",
       "icons": [
         {
           "src": "./icons/icon-192.png",
