@@ -678,6 +678,7 @@ export async function osluchiwanieLessonScreen(lessonId) {
     selectedClipIdx = idx;
     if (isHeart) lungMode = targets[idx].view !== "serce";
     if (clipField(idx) !== NAUKA_OUTSIDE) outsideSel = false;
+    emptyField = null;
     currentView = targets[idx].view;
     activePin = targets[idx].pin;
     renderMap();
@@ -696,24 +697,26 @@ export async function osluchiwanieLessonScreen(lessonId) {
   const lessonHasLung = !isHeart || targets.some((t) => t.view !== "serce");
   let lungMode = !isHeart; // lekcje płuc: zawsze 4 pola; lekcje serca: ognisko serca albo 4 pola dla klipu płucnego
   let outsideSel = false; // wybrany klip krtani/tchawicy (poza polami płuc)
+  let emptyField = null; // dotknięte pole bez nagrań w tej lekcji (zaznaczone, bez zmiany klipu)
 
   function renderLungLessonMap() {
     const f = clipField(selectedClipIdx);
-    const active = !outsideSel && FIELDS.includes(f) ? [f] : [];
+    const active = emptyField ? [emptyField] : (!outsideSel && FIELDS.includes(f) ? [f] : []);
     const inField = FIELDS.includes(f) ? clips.map((c, i) => i).filter((i) => clipField(i) === f) : [];
     const outside = clips.map((c, i) => i).filter((i) => clipField(i) === NAUKA_OUTSIDE);
     let chip;
-    if (outsideSel || f === NAUKA_OUTSIDE) chip = "Nagranie spoza pól płuc (okolica krtani i tchawicy).";
+    if (emptyField) chip = `${FIELD_LABEL[emptyField]}: brak nagrań i opisów w tej lekcji`;
+    else if (outsideSel || f === NAUKA_OUTSIDE) chip = "Nagranie spoza pól płuc (okolica krtani i tchawicy).";
     else if (FIELDS.includes(f)) chip = `${FIELD_LABEL[f]}: ${inField.length} ${plural(inField.length, "nagranie lub opis", "nagrania lub opisy", "nagrań lub opisów")} w tej lekcji`;
     else chip = "Dotknij pola klatki piersiowej";
     const map = buildLungFieldsMap({ activeFields: active, interactive: true, chipText: chip, onSelect: (fld) => {
       outsideSel = false;
       const idx = clips.findIndex((c, i) => clipField(i) === fld);
-      if (idx >= 0) selectClip(idx);
-      else { renderMap(); }
+      if (idx >= 0) { emptyField = null; selectClip(idx); }
+      else { emptyField = fld; renderMap(); }
     } });
     map.querySelector("[data-testid=osl-map-stage]")?.setAttribute("data-active-field", active[0] || "");
-    const fieldClips = !outsideSel && FIELDS.includes(f) && inField.length > 1
+    const fieldClips = !emptyField && !outsideSel && FIELDS.includes(f) && inField.length > 1
       ? h("div", { class: "osl-clip-tabs f4-field-clips", role: "group", "aria-label": "Nagrania i opisy tego pola", "data-testid": "f4-field-clips" },
           inField.map((i) => h("button", { type: "button", class: "osl-clip-tab", "aria-pressed": i === selectedClipIdx ? "true" : "false", "data-testid": "f4-field-clip-" + i, onclick: () => selectClip(i) }, clips[i].label || "Nagranie " + (i + 1))))
       : null;
