@@ -82,7 +82,7 @@ export async function reviewsScreen() {
       h("p", { class: "muted", style: { textAlign: "center" } }, "Na dziś nie ma powtórek. Błędy ze scenariuszy, quizu i lekcji pojawią się tutaj."),
       h("div", { class: "spacer" }),
       h("a", { class: "btn btn-filled btn-big btn-block", href: `#/scenariusz/${daily.id}?dzienna=1`, "data-testid": "reviews-daily" }, `Jedna decyzja dziennie · ${daily.limit} s`),
-      h("a", { class: "btn btn-outline btn-block", href: "#/quiz" }, "Szybki quiz"),
+      h("a", { class: "btn btn-outline btn-block", href: "#/szybki-quiz" }, "Szybki quiz"),
     ], { backTo: "#/testy" });
   }
   const md = getState().masteredToday;
