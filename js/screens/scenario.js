@@ -372,6 +372,7 @@ export async function playScreen(id, query) {
     engine.choose(optId); // decyzja zapisana natychmiast (czas liczony do tapnięcia)
     lastHistLen = engine.getSnapshot().history.length;
     persist();
+    if (engine.getSnapshot().criticalEnded) return afterStep(); // natychmiastowy koniec bez opóźnienia
     setTimeout(() => afterStep(), getState().settings.reduceMotion ? 0 : 260);
   }
 
@@ -425,6 +426,7 @@ export async function playScreen(id, query) {
    */
   function showCriticalEnd(step) {
     if (!step) return finish(engine.getSnapshot());
+    if (play.finished || root.querySelector("[data-screen=blad-krytyczny]")) return;
     document.querySelectorAll(".scrim").forEach((x) => x.remove());
     overlayOpen = true;
     pendingCritical = step;
@@ -521,7 +523,12 @@ export async function playScreen(id, query) {
         return;
       }
     }
-    if (snap.finished) return overlayOpen ? null : finish(snap);
+    if (snap.finished) {
+      if (overlayOpen) return null;
+      // choose() aktualizuje lastHistLen od razu i odracza afterStep(); pętla timera nie może pominąć ekranu końca
+      if (snap.criticalEnded) return showCriticalEnd(snap.history[snap.history.length - 1]);
+      return finish(snap);
+    }
     if (snap.nodeId !== renderedNode) renderBody(snap);
     else if (EXT) { stepView?.refresh(snap); monView?.refresh(snap.params, snap); }
     const ph = snap.timerPhase;
