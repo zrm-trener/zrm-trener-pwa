@@ -12,7 +12,7 @@ const roleOk = (sc) => typeof sc.playerRole === "string" && sc.playerRole.trim()
 import { loadGrafika } from "./ampularium.js";
 import { loadDesigner, setChestKey, selectDrawing } from "./anatomy-svg.js";
 import { verdict, ruleText } from "../scoring.js";
-import { sourceInfo, withDot, normalizeReviewers, credibilityText, credibilityList } from "../sources.js";
+import { sourceInfo, withDot, createSourceDeduplicator, normalizeReviewers, credibilityText, credibilityList } from "../sources.js";
 import { dispatchOf, createEngine } from "../engine.js";
 import { getState, updateState, saveResult, resultFromSnapshot, saveSession, loadSession, clearSession, loadResults, addReview, markActiveToday, todayKey } from "../storage.js";
 import { T } from "../legal.js";
@@ -577,6 +577,14 @@ function sourceSection(sc) {
   const doi = block.querySelector('[data-testid="src-doi"]');
   const ids = sourceInfo(sc).doi;
   if (doi && Array.isArray(ids)) doi.textContent = "DOI: " + ids.join(", ");
+  // Krótka i pełna formuła często zawierają te same zdania. Zachowaj pierwsze wystąpienie,
+  // a unikalne zdania (w tym notę prawną) pozostaw widoczne. Linki i inne ekrany bez zmian.
+  const dedupe = createSourceDeduplicator();
+  for (const el of block.querySelectorAll('[data-testid="src-short"], [data-testid="src-full"]')) {
+    const unique = dedupe(el.textContent);
+    if (!unique.trim()) el.remove();
+    else if (unique !== el.textContent) el.textContent = unique;
+  }
   return h("section", { class: "card", "data-testid": "cred-sources" }, h("b", {}, "Źródła tego scenariusza"), block);
 }
 

@@ -144,3 +144,116 @@ export function sourceInfo(sc) {
 }
 /** Krótka formuła z kropką na końcu. */
 export const withDot = (s) => (/[.!?]$/.test(s) ? s : `${s}.`);
+
+
+/** Porównanie zdań w sekcji źródeł: bez różnic w białych znakach, końcowej kropce i wielkości liter. */
+export const sourceSentenceKey = (value) => String(value ?? "")
+  .replace(/\s+/g, " ")
+  .trim()
+  .replace(/\.+$/u, "")
+  .trim()
+  .toLocaleLowerCase("pl");
+
+/** Drobne granice służą tylko do dopasowania wcześniej wyświetlonych, całych zdań. */
+function sourceFragments(value) {
+  const text = String(value ?? "");
+  const parts = [];
+  const re = /([.!?]+[”"»’')\]]*)(\s+)|(\r?\n\s*)/gu;
+  let start = 0;
+  for (const m of text.matchAll(re)) {
+    const newline = m[3] !== undefined;
+    const end = newline ? m.index : m.index + m[1].length;
+    const next = m.index + m[0].length;
+    parts.push({ text: text.slice(start, end), sep: text.slice(end, next), newline });
+    start = next;
+  }
+  if (start < text.length) parts.push({ text: text.slice(start), sep: "", newline: false });
+  return parts;
+}
+
+const ABBREVIATION = /(?:^|[\s(\[„"«])(?:dz\.u|poz|art|ust|pkt|lit|np|m\.in|tzw|tj|tzn|ok|str|red|wyd|rozdz|zob|por|prof|dr|lek|mgr|inj|zał|al|vol)\.$/iu;
+const INITIALS = /(?:^|[\s(\[„"«])(?:\p{Lu}\.)+$/u;
+
+/** Zwykłe granice zdań z pominięciem skrótów, inicjałów i nawiasów w cytowaniach. */
+function isSentenceBoundary(part, prefix) {
+  if (part.newline || part.next === undefined || part.next === "") return true;
+  if (/^[\p{Ll}\p{N}(]/u.test(part.next)) return false;
+  const end = prefix.trimEnd();
+  if (ABBREVIATION.test(end) || INITIALS.test(end)) return false;
+  const depth = [...prefix].reduce((n, ch) => ch === "(" ? n + 1 : ch === ")" ? Math.max(0, n - 1) : n, 0);
+  return depth === 0;
+}
+
+function sentenceLength(parts, i) {
+  let prefix = "";
+  for (let j = i; j < parts.length; j++) {
+    prefix += parts[j].text;
+    const p = { ...parts[j], next: parts[j + 1]?.text.replace(/^[„"«“]/u, "") ?? "" };
+    if (isSentenceBoundary(p, prefix)) return j - i + 1;
+    prefix += parts[j].sep;
+  }
+  return parts.length - i;
+}
+
+const joinParts = (parts) => parts.map((p) => p.text + p.sep).join("");
+
+export function splitSourceSentences(value) {
+  const parts = sourceFragments(value);
+  const out = [];
+  for (let i = 0; i < parts.length;) {
+    const n = sentenceLength(parts, i);
+    out.push(joinParts(parts.slice(i, i + n)).trim());
+    i += n;
+  }
+  return out.filter(Boolean);
+}
+
+/** Wspólna deduplikacja akapitów sekcji źródeł; zostaje pierwsze wystąpienie każdego zdania. */
+export function createSourceDeduplicator() {
+  const seen = new Set();
+  return (value) => {
+    const original = String(value ?? "");
+    const parts = sourceFragments(original);
+    let result = "";
+    let removed = false;
+    for (let i = 0; i < parts.length;) {
+      let duplicateEnd = -1;
+      if (seen.size) {
+        let candidate = "";
+        for (let j = i; j < parts.length; j++) {
+          candidate += parts[j].text;
+          const key = sourceSentenceKey(candidate);
+          if (key && seen.has(key)) duplicateEnd = j;
+          candidate += parts[j].sep;
+        }
+      }
+      if (duplicateEnd >= 0) {
+        removed = true;
+        i = duplicateEnd + 1;
+        continue;
+      }
+      // Zapisz bieżące zdanie, zatrzymując się także przed wcześniejszym zdaniem w środku akapitu.
+      let n = sentenceLength(parts, i);
+      for (let k = i + 1; k < i + n; k++) {
+        let candidate = "";
+        let found = false;
+        for (let j = k; j < parts.length && !found; j++) {
+          candidate += parts[j].text;
+          const key = sourceSentenceKey(candidate);
+          found = Boolean(key && seen.has(key));
+          candidate += parts[j].sep;
+        }
+        if (found) {
+          n = k - i;
+          break;
+        }
+      }
+      const sentence = joinParts(parts.slice(i, i + n));
+      const key = sourceSentenceKey(sentence);
+      if (key) seen.add(key);
+      result += sentence;
+      i += n;
+    }
+    return removed ? result.trim() : original;
+  };
+}
