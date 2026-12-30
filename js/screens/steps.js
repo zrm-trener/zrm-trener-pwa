@@ -831,7 +831,8 @@ export function interactiveDebrief(s, node, sc) {
     gr.length ? h("div", { class: "ix-groups", "data-testid": "groups-report" },
       h("p", { class: "small" }, h("b", {}, node?.type === "checklist" || node?.type === "handover" ? "Pozycje wymagane" : "Grupy czynności")),
       h("ul", { class: "small" }, debriefGroups(gr, node, d).map((g) => h("li", { "data-done": g.done ? "1" : "0" },
-        g.done ? "✓ zrobione: " : g.required ? "✗ pominięte: " : "– nieobowiązkowe, pominięte: ", g.label,
+        g.done ? "✓ zrobione: " : g.wrongDose ? "✗ niewykonane prawidłowo: " : g.required ? "✗ pominięte: " : "– nieobowiązkowe, pominięte: ", g.label,
+        !g.done && g.wrongDose ? " (nieprawidłowa dawka lub droga podania)" :
         g.required && !g.done && g.missingCritical ? " (błąd krytyczny)" : "")))) : null,
     errs.length ? h("div", { class: "bad-box", "data-testid": "errors-list" },
       h("p", { class: "small box-title" }, `Błędy w kroku (${errs.length})`),

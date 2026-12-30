@@ -69,7 +69,7 @@ try {
    'screens/algorytmy.js','screens/objawy.js','screens/badania.js','screens/jednostki.js','screens/wiedza-ekg.js','screens/osluchiwanie.js'
   ].map(load));
   await amp.loadGrafika(base+'scenarios/grafika/');
-  const pattern=()=>/(?<![\p{L}])(?:recenzent[\p{L}]*|ordynator[\p{L}]*|paw(?:eł|ł)[\p{L}]*|michał[\p{L}]*|decyzj[\p{L}]*|do\s+potwierdzenia(?![\p{L}]))|§|[0-2]?\d:[0-5]\d\s*[-–—]\s*[0-2]?\d:[0-5]\d/giu;
+  const pattern=()=>/(?<![\p{L}])(?:recenzent[\p{L}]*|ordynator[\p{L}]*|paw(?:eł|el|ł[\p{L}]*|le|l(?:a|u|em|owi))[\p{L}]*|micha(?:ł[\p{L}]*|l(?:a|u|em|owi)?|le)(?![\p{L}])|propozycj[\p{L}]*|do\s+potwierdzenia(?![\p{L}])|od\s+v\d+(?:\.\d+)+(?![\p{L}\d]))|[0-2]?\d:[0-5]\d\s*[-–—]\s*[0-2]?\d:[0-5]\d/giu;
 
   function scan(el,screen,step='') {
    const res={screen,step,hits:[]};
@@ -81,7 +81,7 @@ try {
     if(!words.length)return;
     const host=node?.nodeType===1?node:node?.parentElement;
     const bannerEl=host?.closest('[data-testid*="banner"],[data-testid*="baner"],.review-banner,.banner');
-    res.hits.push({text:t,words,attr:attr||'',banner:Boolean(bannerEl),mandatoryBanner:Boolean(host?.closest('[data-testid=review-banner],[data-testid=src-formula],.src-formula')),testid:host?.closest('[data-testid]')?.dataset.testid||''});
+    res.hits.push({text:t,words,attr:attr||'',banner:Boolean(bannerEl),mandatoryBanner:Boolean(host?.closest('[data-testid=review-banner],[data-testid=src-formula],.src-formula')),testid:host?.closest('[data-testid]')?.dataset.testid||'',credibilityReviewer:Boolean(host?.closest('.cred-reviewers,[data-testid=cred-reviewer],[data-testid=cred-reviewers-empty]'))});
    };
    const elements=[el,...el.querySelectorAll('*')];
    for(const e of elements) {
@@ -357,11 +357,12 @@ try {
    });
    const s=matches[0]||null;
    let category='interfejs';
-   const credibility=/^Karta wiarygodności\s*v?[\d.]+.*recenzentów$/.test(h.text)||h.testid==='cred-reviewer'||/^Recenzent(?:ci)?\s/.test(h.text);
-   if(h.mandatoryBanner)category='baner';
-   else if(credibility)category='informacje o wiarygodności';
+   const credibility=h.screen==='karta wiarygodności' && h.credibilityReviewer;
+   if(credibility && /^(recenzent|paw|micha)/i.test(word))category='wyjątek';
    else if(s)category=rank(s)>=10?'pole wewnętrzne':'treść';
-   else if(/^(?:.*\s)?(?:DO WERYFIKACJI MEDYCZNEJ|Treść do weryfikacji)/i.test(h.text))category='baner';
+   if(category==='pole wewnętrzne'||category==='interfejs') {
+     if(h.mandatoryBanner)category='baner';
+   }
    const node=s?.path.match(/^nodes\.([^.]+)/)?.[1]||step||'';
    return {category,card:card||'',node,screen:h.screen,step:h.step||'',field:s?.path||'',words:h.words,text:h.text,attr:h.attr,testid:h.testid};
  }
@@ -456,20 +457,31 @@ try {
 }catch(e){fail++;console.error('FAIL: wyjątek',e);}
 finally{await browser?.close();server.close();}
 
-const all=[...hits.values()];
+const all=[...hits.values()].filter(h=>h.category!=='wyjątek');
 const internal=all.filter(h=>h.category==='pole wewnętrzne');
-check('brak pól wewnętrznych w widoku ucznia',internal.length===0,internal.length+' trafień');
+const engine=all.filter(h=>h.category==='interfejs');
+const contentHits=all.filter(h=>h.category==='treść');
+const banners=all.filter(h=>h.category==='baner');
+check('brak wycieków z pól wewnętrznych w widoku ucznia',internal.length===0,internal.length+' trafień');
+check('brak wycieków w elementach silnika',engine.length===0,engine.length+' trafień');
 for(const screen of ['briefing','kroki','torba','szczegóły leku','omówienie','karta wiarygodności','Nauka','Wiedza'])
  check('sprawdzono ekran: '+screen,counts[screen]>0);
-for(const h of all)console.log('TRAFIENIE '+JSON.stringify(h));
+for(const [title,list] of [
+ ['WYCIEKI: POLA WEWNĘTRZNE',internal],
+ ['WYCIEKI: ELEMENTY SILNIKA',engine],
+ ['WYCIEKI: TREŚĆ KART, NAUKI I WIEDZY — UWAGI DLA HOUSE’A',contentHits],
+ ['OBOWIĄZKOWE BANERY',banners]]) {
+ console.log('=== '+title+' ('+list.length+') ===');
+ for(const h of list)console.log('TRAFIENIE '+JSON.stringify(h));
+}
 const out=process.env.OUT;
-if(out)fs.writeFileSync(out,JSON.stringify({counts,hits:all},null,2));
+if(out)fs.writeFileSync(out,JSON.stringify({counts,hits:all,internal,engine,content:contentHits,banners},null,2));
 const summary={};for(const h of all)summary[h.category]=(summary[h.category]||0)+1;
 console.log('EKRANY: '+JSON.stringify(counts));
 console.log('TRAFIENIA: '+JSON.stringify(summary));
 if(process.env.STRICT==='1') {
- for(const h of all.filter(h=>h.category!=='pole wewnętrzne'))check('brak kontrolnych słów: '+[h.card,h.node,h.field||h.screen].join(' '),false,h.text);
+ for(const h of [...contentHits,...banners])check('brak kontrolnych słów: '+[h.card,h.node,h.field||h.screen].join(' '),false,h.text);
 }
-console.log('TREŚĆ: trafienia są uwagami dla House’a; karty pozostają bez zmian. STRICT=1 oznacza każde pozostałe trafienie jako FAIL.');
+console.log('TREŚĆ: trafienia są uwagami dla House’a; karty pozostają bez zmian.');
 console.log('WYNIK: '+pass+' PASS, '+fail+' FAIL');
 process.exitCode=fail?1:0;

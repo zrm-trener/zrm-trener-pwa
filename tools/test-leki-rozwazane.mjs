@@ -88,6 +88,9 @@ function phaseOpen(e,nid){const s=e.serialize();return s.phase==='decision'&&s.n
 function strip(x) {
  const c=structuredClone(x);
  for(const h of c.history||[])delete h.consideredDrugs;
+ // Od -84 omówienie nie odhacza leku podanego w złej dawce lub niewłaściwą drogą.
+ // Przy porównaniu ze starszym silnikiem odtwarzamy wyłącznie tę zmianę widoku.
+ for(const h of c.history||[])for(const g of h.groups||[])if(g.wrongDose){g.done=true;delete g.wrongDose;}
  return c;
 }
 function internalFree(s){return JSON.stringify(s);}

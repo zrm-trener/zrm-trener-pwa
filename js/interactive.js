@@ -442,6 +442,17 @@ export function carryFieldsFor(combo, variant) {
   if (byV && typeof byV === "object" && !Array.isArray(byV) && Array.isArray(byV[variant])) return byV[variant];
   return combo?.carryForward;
 }
+/** Czy wybrana opcja podkroku zalicza punkt listy kontrolnej dla leku. */
+export function drugDoseCompletesGroup(item, doseId) {
+  if (!needsDose(item)) return true;
+  const options = item.doseStep.options;
+  const dose = options.find((o) => o.id === doseId);
+  if (!dose) return false;
+  if (options.some((o) => typeof o.correct === "boolean")) return dose.correct === true;
+  const marked = options.filter((o) => sev(o.grade) === "poprawna");
+  return marked.length === 1 && marked[0].id === dose.id;
+}
+
 function evalDrugs(node, work, ctx) {
   const items = node.items || [];
   const given = (work.drugs || []).map((d) => ({ ...d, item: items.find((i) => i.id === d.itemId) }))
@@ -478,6 +489,12 @@ function evalDrugs(node, work, ctx) {
     } else { okAfter.push(afterFor(it, ctx.variant)); okItems.push({ id: it.id, after: okAfter[okAfter.length - 1] }); }
   }
   const groups = groupReport(node.groups, (g) => given.some((d) => d.item.correct && d.item.group === g.id));
+  // Lista w omówieniu: poprawny lek z tej grupy oraz poprawna droga i dawka.
+  // Ocena pozostaje oparta na dotychczasowych błędach; błędna dawka ma już własny błąd.
+  const debriefGroups = groupReport(node.groups, (g) => given.some((d) => d.item.correct && d.item.group === g.id && drugDoseCompletesGroup(d.item, d.doseId)));
+  debriefGroups.forEach((g, i) => {
+    if (!g.done && groups[i].done) g.wrongDose = true;
+  });
   const noneGiven = !given.some((d) => !d.item.neutral);
   let paramsAfter;
   if (noneGiven) {
@@ -514,7 +531,7 @@ function evalDrugs(node, work, ctx) {
     }
   }
   return {
-    errors, groups,
+    errors, groups: debriefGroups,
     paramsAfter,
     message: comboMessage,
     carryForward,
