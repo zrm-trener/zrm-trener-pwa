@@ -239,7 +239,7 @@ try {
               if (!uniform) {
                 if (!dose && !route) eq("dawka i droga do wyboru", r.initial["Dawka i droga podania"], "do wyboru poniżej");
                 else {
-                  eq("dawka do wyboru", r.initial["Dawka"], dose || "do wyboru poniżej");
+                  eq("dawka do wyboru", r.initial["Dawka"], (cleaned[dose] || dose) || "do wyboru poniżej");
                   eq("droga do wyboru", r.initial["Droga podania"], route || "do wyboru poniżej");
                 }
               }
@@ -350,11 +350,11 @@ try {
         const {h,icon}=await import(base+"js/ui.js");
         const {needsDose}=await import(base+"js/interactive.js");
         const {reviewModeOn}=await import(base+"js/core.js");
-        const {studentDrugText}=window.ampTest;
+        const {studentDrugText,drugFinishLock}=window.ampTest;
         const el=()=>document.createElement("div");
-        const fn=new Function("orderMemo","renderBag","questionBlock","stickyFoot","finishBtn","seededOrder","studentText","reviewModeOn","studentDrugText","h","icon","needsDose",
+        const fn=new Function("orderMemo","renderBag","questionBlock","stickyFoot","finishBtn","seededOrder","studentText","reviewModeOn","studentDrugText","h","icon","needsDose","drugFinishLock",
           source.slice(start,end)+"\nreturn renderDrugs;");
-        const render=fn(()=>(list)=>[...list],()=>null,el,el,el,()=>[],v=>v,reviewModeOn,studentDrugText,h,icon,needsDose);
+        const render=fn(()=>(list)=>[...list],()=>null,el,el,el,()=>[],v=>v,reviewModeOn,studentDrugText,h,icon,needsDose,drugFinishLock);
         const state={startedAt:1,interactive:{work:{drugs:node.items.map(i=>({itemId:i.id}))}}};
         const view=render(node,state,{act(){}});
         return [...node.items].map(i=>({
