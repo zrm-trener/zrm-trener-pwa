@@ -566,11 +566,21 @@ export function createEngine(scenario, options = {}) {
     const el = elapsed(at);
     const prevDisplay = displayParams(at);
     if (work.firstActiveMs == null) work.firstActiveMs = el;
-    const ticks = driftTicks(node, el);
-    patient = livePatient(at); // zwłoka i pogorszenie w tle zostają w stanie pacjentki
+    // Timeout: jedna kara. Zwłoka i pogorszenie w tle nie dodają się ani do stageDelta, ani do stanu pacjentki.
+    const timedOut = Boolean(step.timedOut);
+    const ticks = timedOut ? 0 : driftTicks(node, el);
+    if (!timedOut) patient = livePatient(at); // zwłoka i pogorszenie w tle zostają w stanie pacjentki
     if (node.type === "assessment") assessmentState(node, work, el).revealedKeys.forEach((k) => revealed.add(k));
     const driftDelta = Math.floor(ticks / DRIFT_TICKS_PER_STAGE) * (Number(transitions.bezczynnoscCoEverySec) || 0);
     let delta = (Number(res.stageDelta) || 0) + driftDelta;
+    if (timedOut) {
+      const omittedCritical = (step.errors || []).some((e) => e.severity === "krytyczny" && ["skip", "group", "missing"].includes(e.kind));
+      if (omittedCritical && delta < -2) delta = -2;
+      step.timeBonus = 0;
+      // Ujemne punkty nie sumują się: zachowujemy jedną wartość, nie gorszą niż -2 przy krytycznym pominięciu.
+      if (omittedCritical && Number(step.points) < -2) step.points = -2;
+      if (step.nodeType) step.nonCriticalErrors = step.critical ? 0 : Math.min(1, Number(step.nonCriticalErrors) || 0);
+    }
     if (!ladder || arrested || isAlsNode(node)) delta = 0;
     const stageBefore = stage;
     if (delta < 0) stage = Math.min(arrestStage(scenario)?.id ?? 3, stage - delta);
@@ -767,8 +777,21 @@ export function createEngine(scenario, options = {}) {
     let paramsAfter = res.paramsAfter;
     let stageDelta = res.stageDelta;
     if (timedOut) {
-      if (!(node.type === "oxygenTherapy" && !res.incomplete)) paramsAfter = afterFor(t, variant) ?? paramsAfter;
-      stageDelta = Math.min(stageDelta, Number.isFinite(t.stageDelta) ? t.stageDelta : transitions.timeout);
+      const timeoutDelta = Number.isFinite(t.stageDelta) ? t.stageDelta : transitions.timeout;
+      const actionDelta = Number(stageDelta) || 0;
+      if (!(node.type === "oxygenTherapy" && !res.incomplete)) {
+        const timeoutParams = afterFor(t, variant);
+        // Przy gorszej karze za pominięcie stosuje się jej jawne parametry, jeśli karta je podaje.
+        const omitted = (res.errors || []).some((e) => ["skip", "group", "missing"].includes(e.kind));
+        const variantParams = node.paramsAfterByVariant?.[variant];
+        const missingParams = variantParams ?? node.paramsAfterIfMissingRequired ??
+          (node.type === "drugSelection" && (res.errors || []).some((e) => e.kind === "skip") ? afterFor(node.noSelection, variant) : null);
+        paramsAfter = actionDelta < (Number(timeoutDelta) || 0) && omitted && missingParams
+          ? missingParams : (timeoutParams ?? paramsAfter);
+      }
+      stageDelta = Math.min(actionDelta, Number(timeoutDelta) || 0);
+      const omittedCritical = (res.errors || []).some((e) => e.severity === "krytyczny" && ["skip", "group", "missing"].includes(e.kind));
+      if (omittedCritical && stageDelta < -2) stageDelta = -2;
     }
     step.__causes = interactiveCriticalCauses(node, step, timedOut);
     completeExtended(step, { next: nextOf(node, variant, timedOut), stageDelta, paramsAfter, paramsLater: res.paramsLater || null, variantSpecific: true, incomplete: res.incomplete, carryForward: timedOut || res.incomplete ? null : res.carryForward || null }, at, flags);
