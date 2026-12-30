@@ -342,7 +342,19 @@ try {
    const step=(h.step||'').split('/')[0];
    const rank=s=>(internalKey.test(fieldOf(s.path).at(-1)||'')||fieldOf(s.path).some(k=>internalKey.test(k))?10:0)
       +(step&&s.path.startsWith('nodes.'+step+'.')?0:1);
-   matches.sort((a,b)=>rank(a)-rank(b));
+   // Najpierw preferuj pole zawierające cały wyświetlony tekst, potem najdłuższy zgodny fragment.
+   const matchQuality=s=>{
+     const st=normalize(s.text).toLowerCase();
+     if(st===ht)return 0;
+     if(st.includes(ht))return 1;
+     if(st.length>=12&&ht.includes(st))return 2;
+     return 3;
+   };
+   matches.sort((a,b)=>{
+     const ai=rank(a)>=10?1:0,bi=rank(b)>=10?1:0;
+     return ai-bi||matchQuality(a)-matchQuality(b)||rank(a)-rank(b)||
+       (matchQuality(a)===1?normalize(a.text).length-normalize(b.text).length:normalize(b.text).length-normalize(a.text).length);
+   });
    const s=matches[0]||null;
    let category='interfejs';
    const credibility=/^Karta wiarygodności\s*v?[\d.]+.*recenzentów$/.test(h.text)||h.testid==='cred-reviewer'||/^Recenzent(?:ci)?\s/.test(h.text);
