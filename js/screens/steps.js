@@ -11,7 +11,7 @@ import { drawingBox, zoneOf } from "../anatomy.js";
 import { FIELDS, FIELD_LABEL, SIDE_LABEL, lungSideLabels, REVIEW_CONFLICT_MARK, isLungAuscultation, pointsOfField, fieldRequired, fieldResult, heardFields, fieldClipLabels, fieldGroupLabel, lungDisplayText, fieldOfPoint } from "../osluchiwanie-4-pola.js";
 import { reviewModeOn } from "../core.js";
 import { flowValues, findingOf, needsDose, resultOf } from "../interactive.js";
-import { renderBag, deviceSvg, butlaSvg } from "./ampularium.js";
+import { renderBag, deviceSvg, butlaSvg, studentDrugText } from "./ampularium.js";
 import { openLayer, closeLayer } from "../backlayers.js";
 import { audioFileFor, audioPlayer, stopAudio, NO_RECORDING } from "../audio.js";
 import { displayOrder, orderMemo } from "../shuffle.js";
@@ -657,8 +657,9 @@ function renderDrugs(node, snap, api) {
   const memo = orderMemo(); // kolejność opcji dawki: losowana przy każdym wyświetleniu kroku, stała do jego zamknięcia (odświeżenie nie tasuje przycisków)
   const bag = renderBag(node, snap, api, { questionBlock, stickyFoot, finishBtn, seeded: seededOrder, order: memo, studentText });
   if (bag) return bag;
+  const drugLabel = (v) => reviewModeOn() ? v : (studentDrugText(v) || "");
   // Zapas, gdy plików rysunków nie ma (np. brak sieci przy pierwszym uruchomieniu): zwykła lista, bez wyszukiwarki i bez licznika limitu.
-  const btns = (node.items || []).filter((it) => !it.neutral).map((it) => ({ it, b: h("button", { class: "ix-btn", "data-testid": `drug-${it.id}`, "aria-pressed": "false", onclick: () => api.act((e) => e.pickDrug(it.id)) }, h("span", {}, it.label)) }));
+  const btns = (node.items || []).filter((it) => !it.neutral).map((it) => ({ it, b: h("button", { class: "ix-btn", "data-testid": `drug-${it.id}`, "aria-pressed": "false", onclick: () => api.act((e) => e.pickDrug(it.id)) }, h("span", {}, drugLabel(it.label))) }));
   const given = h("div", { class: "stack", "data-testid": "drug-given" });
   const pendingNote = h("p", { class: "xs muted", hidden: true, "data-testid": "dose-pending" }, "Wybierz dawkę dla każdego wybranego leku albo zakończ — lek bez wybranej dawki nie zostanie podany.");
   const el = h("div", { class: "ix", "data-ix": "drugSelection" },
@@ -675,13 +676,13 @@ function renderDrugs(node, snap, api) {
       sig = nsig;
       given.replaceChildren(...(drugs.length ? drugs.map((d) => {
         const it = node.items.find((i) => i.id === d.itemId);
-        if (!needsDose(it)) return h("div", { class: "ix-dose", "data-testid": `given-${it.id}` }, h("p", { class: "small" }, icon("check"), ` ${it.label}`));
+        if (!needsDose(it)) return h("div", { class: "ix-dose", "data-testid": `given-${it.id}` }, h("p", { class: "small" }, icon("check"), ` ${drugLabel(it.label)}`));
         const chosen = it.doseStep.options.find((o) => o.id === d.doseId);
-        return h("div", { class: "ix-dose", "data-testid": `dose-${it.id}` }, h("p", { class: "small" }, h("b", {}, it.label)),
-          chosen ? h("p", { class: "small" }, icon("check"), ` ${chosen.label}`)
-            : [h("p", { class: "small", id: `dq-${it.id}` }, it.doseStep.question || "Dawka i droga podania"),
+        return h("div", { class: "ix-dose", "data-testid": `dose-${it.id}` }, h("p", { class: "small" }, h("b", {}, drugLabel(it.label))),
+          chosen ? h("p", { class: "small" }, icon("check"), ` ${drugLabel(chosen.label)}`)
+            : [h("p", { class: "small", id: `dq-${it.id}` }, drugLabel(it.doseStep.question) || "Dawka i droga podania"),
               h("div", { class: "ix-list", role: "group", "aria-labelledby": `dq-${it.id}` },
-                memo(`dose:${it.id}`, it.doseStep.options, it.doseStep).map((o) => h("button", { class: "ix-btn", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, o.label)))]);
+                memo(`dose:${it.id}`, it.doseStep.options, it.doseStep).map((o) => h("button", { class: "ix-btn", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, drugLabel(o.label))))]);
       }) : [h("p", { class: "xs muted" }, "Nie wybrano jeszcze żadnego leku.")]));
     }
     pendingNote.hidden = !drugs.some((d) => needsDose(node.items.find((i) => i.id === d.itemId)) && !d.doseId);

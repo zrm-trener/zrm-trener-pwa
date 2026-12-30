@@ -214,7 +214,54 @@ try {
     }, node);
   }
 
+  // Niezależne oczekiwania: część kliniczna stężenia widoczna dla ucznia.
+  const cleanConcentrations = new Map([
+    ["20 mg/ml (ampułka 2 ml = 40 mg) – ChPL drotaweryna, pkt 2", "20 mg/ml (ampułka 2 ml = 40 mg)"],
+    ["1 mg/1 ml (ampułka w ZRM – decyzja recenzenta 2026-12-05)", "1 mg/1 ml"],
+    ["50 mg/ml (ampułka 2 ml = 100 mg) – ChPL ketoprofen, pkt 2", "50 mg/ml (ampułka 2 ml = 100 mg)"],
+    ["20 mg/ml (2%; ampułka 2 ml = 40 mg) – ChPL lidokaina 2%, pkt 2; opakowanie i dawka w worku potwierdzone przez recenzenta (2026-12-06, 02:53–02:56)", "20 mg/ml (2%; ampułka 2 ml = 40 mg)"],
+    ["500 mg/ml (ampułka 2 ml = 1 g, 5 ml = 2,5 g) – ChPL metamizolu, roztwór do wstrzykiwań (Rejestr Produktów Leczniczych: opakowania 5 amp. 2 ml i 5 amp. 5 ml)", "500 mg/ml (ampułka 2 ml = 1 g, 5 ml = 2,5 g)"],
+    ["10 mg/ml, butelka 100 ml = 1000 mg, gotowa do infuzji (butelka z karetki – decyzja recenzenta 2026-12-06; ChPL paracetamol, pkt 2)", "10 mg/ml, butelka 100 ml = 1000 mg, gotowa do infuzji"],
+  ]);
+  function expectedConcentration(it) {
+    if (!it.concentration) return "brak danych w karcie";
+    if (it.concentrationConfirmed !== true) return "do potwierdzenia";
+    if (cleanConcentrations.has(it.concentration)) return cleanConcentrations.get(it.concentration);
+    if (it.concentration === "wg zaopatrzenia ZRM (Dz.U. 2025 poz. 576)") {
+      if (it.name === "Sodu wodorowęglan 8,4%") return "8,4%";
+      if (it.name === "Glukoza 5%") return "5%";
+      return "";
+    }
+    return it.concentration;
+  }
+  const internalPattern = () => /recenz|do\s+(?:weryfikacji|uzupełnienia)|stężenie niepotwierdzone|niepotwierdz|TODO|FIXME|pawe[łl]|paw[łl]|house|chpl|uwaga\s*:|uwagi\s*:|\[|\]|PROPOZYCJA|\bP\d{2}-\d+\b|wg zaopatrzenia|rejestr produktów|Dz\.\s*U\.|\b\d{4}-\d{2}-\d{2}\b/iu;
+  async function findInternal() {
+    return page.evaluate((source) => {
+      const re = new RegExp(source[0], source[1]);
+      const found = [];
+      const root = document.querySelector("body > .ix");
+      if (!root) return ["brak widoku torby"];
+      for (const el of [root, ...root.querySelectorAll("*")]) {
+        // „do potwierdzenia” w szczegółach jest dozwolonym komunikatem dla ucznia.
+        const own = [...el.childNodes].filter(n => n.nodeType === Node.TEXT_NODE).map(n => n.textContent).join(" ");
+        if (re.test(own)) found.push(own);
+        for (const a of el.attributes) {
+          if (!["aria-label", "title", "alt", "data-dose", "data-route", "data-missing"].includes(a.name)) continue;
+          let value = a.value;
+          if (a.name === "data-dose" || a.name === "data-route") { try { value = JSON.parse(value); } catch {} }
+          const visit = (v, key = "") => {
+            if (typeof v === "string") { if (key !== "id" && re.test(v)) found.push(a.name + "=" + v); }
+            else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) visit(x, k);
+          };
+          visit(value);
+        }
+      }
+      return found;
+    }, [internalPattern().source, internalPattern().flags]);
+  }
+
   let total = 0;
+  let internalLeaks = [];
   const missingCounts = {};
   for (const { m, steps } of work) {
     let cardItems = 0;
@@ -224,6 +271,18 @@ try {
       const res = await render(node);
       check(prefix + ": render torby", Boolean(res));
       if (!res) continue;
+      internalLeaks.push(...await findInternal());
+      for (const rec of res.items) {
+        const visit = (v, key = "") => {
+          if (typeof v === "string") {
+            if (key === "dataDose" || key === "dataRoute") { try { visit(JSON.parse(v)); } catch {} return; }
+            if (key !== "id" && key !== "testid" && internalPattern().test(v)) internalLeaks.push(rec.id + ": " + key + "=" + v);
+          } else if (v && typeof v === "object") {
+            for (const [k, x] of Object.entries(v)) visit(x, k);
+          }
+        };
+        visit(rec);
+      }
       check(prefix + ": brak pozycji spoza karty", res.extra.length === 0, res.extra.join(","));
       for (const n of res.neutral || []) {
         const it = node.items.find((x) => x.id === n.id);
@@ -244,7 +303,7 @@ try {
         if (r.tag && !norm(it.form).includes(norm(r.tag))) problems.push("postać spoza karty: " + r.tag);
         if (r.tag === "" && amp.get(it.id)?.rozroznienie_formy && norm(amp.get(it.id).nazwa) === norm(it.name)) problems.push("brak rozróżnienia postaci");
         eq("szczegóły: nazwa", r.initial["Nazwa"], name);
-        eq("szczegóły: stężenie", r.initial["Stężenie"], it.concentration ? (it.concentrationConfirmed === true ? it.concentration : "do potwierdzenia") : "brak danych w karcie");
+        eq("szczegóły: stężenie", r.initial["Stężenie"] ?? "", expectedConcentration(it));
         if ("Ampułka" in r.initial) problems.push("szczegóły zawierają ampułkę z ampularium");
         const options = it.doseStep?.options || [];
         if (options.length) {
@@ -274,6 +333,8 @@ try {
       }
     }
     const failed = fail;
+    check(m.file + ": widok ucznia bez tekstów wewnętrznych", internalLeaks.length === 0, internalLeaks.slice(0, 10).join(" | "));
+    internalLeaks = [];
     console.log("KARTA " + m.file + ": sprawdzono " + cardItems + " pozycji w " + steps.length + " krokach; łącznie FAIL: " + failed);
   }
 
@@ -292,6 +353,47 @@ try {
     check("dozwolona etykieta Glukoza 20%", glu.svg === "Glukoza 20%", glu.svg);
     check("dozwolona etykieta Magnezu siarczan", mag.svg === "Magnezu siarczan 20%, 2 g/10 ml", mag.svg);
   } else check("test brakujących pól", false, "brak widoku");
+
+  // Pola wewnętrzne w nazwie, dawce i drodze; niejednoznaczne pola są ukrywane.
+  const internalSynthetic = { id: "test-wewnetrzne", type: "drugSelection", items: [
+    { id: "a", name: "Atropina [TODO Paweł]", label: "Atropina [TODO Paweł]", concentration: "decyzja recenzenta: 1 mg/ml", concentrationConfirmed: true, dose: "0,5 mg – uwaga: do weryfikacji", route: "House: sprawdzić" },
+    { id: "b", name: "Adrenalina", label: "Adrenalina, roztwór do wstrzykiwań 1 mg/ml", concentration: "TODO", concentrationConfirmed: true,
+      doseStep: { question: "Wybierz dawkę [recenzja]", options: [
+        { id: "1", label: "1 mg i.v. [do weryfikacji]" },
+        { id: "2", label: "TODO: dawkę ustali Paweł" },
+      ] } },
+  ] };
+  const original = JSON.stringify(internalSynthetic);
+  const hiddenRes = await render(internalSynthetic);
+  if (hiddenRes) {
+    const [a, b] = hiddenRes.items;
+    check("notatki usunięte z nazwy i dawki", a.aria === "Atropina" && a.initial["Dawka"] === "0,5 mg", JSON.stringify(a));
+    check("niejednoznaczne pola ukryte przed uczniem", !("Stężenie" in a.initial) && !("Droga podania" in a.initial) && b.shownOptions.length === 1, JSON.stringify([a.initial, b.shownOptions]));
+    check("czyste stężenie z label tej samej pozycji", b.initial["Stężenie"] === "1 mg/ml", JSON.stringify(b.initial));
+    const leaks = await findInternal();
+    check("test pól syntetycznych bez tekstów wewnętrznych", leaks.length === 0, leaks.join(" | "));
+  } else check("test pól wewnętrznych", false, "brak widoku");
+
+  await page.evaluate(() => localStorage.setItem("zrm-trener-recenzja", "1"));
+  try {
+    let reviewProblems = [];
+    let reviewCount = 0;
+    for (const { m, steps } of work) {
+      for (const node of steps) {
+        const res = await render(node);
+        for (const it of node.items.filter(x => !x.neutral)) {
+          if (!it.concentration) continue;
+          reviewCount++;
+          const actual = res?.items.find(x => x.id === it.id)?.initial["Stężenie"];
+          if (norm(actual) !== norm(it.concentration)) reviewProblems.push(m.file + "/" + it.id + ": " + show(actual));
+        }
+      }
+    }
+    check("tryb recenzji pokazuje pełne stężenia (" + reviewCount + ")", reviewCount > 0 && reviewProblems.length === 0, reviewProblems.slice(0, 10).join(" | "));
+  } finally {
+    await page.evaluate(() => localStorage.removeItem("zrm-trener-recenzja"));
+  }
+  check("renderowanie nie zmienia danych karty", JSON.stringify(internalSynthetic) === original);
 
   console.log("INFO braki danych w kartach: " + JSON.stringify(missingCounts));
   check("brak błędów JS", errors.length === 0, errors.join(" | "));

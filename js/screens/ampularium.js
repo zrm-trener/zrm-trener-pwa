@@ -12,6 +12,7 @@
  */
 import { h, icon } from "../ui.js";
 import { needsDose } from "../interactive.js";
+import { reviewModeOn } from "../core.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const mk = (tag, attrs = {}) => { const e = document.createElementNS(SVG_NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
@@ -114,8 +115,102 @@ function legacyCardName(label) {
   return txt(label).split(/\s*\(|,(?!\d)|\s+[–—]\s+|\s+\d+(?:,\d+)?\s*(?:mg|µg|mcg|g|ml|j\.)(?![\p{L}])/iu)[0].trim();
 }
 
+const DRUG_INTERNAL = /recenz|do\s+(?:weryfikacji|potwierdzenia|uzupełnienia|ustalenia)|niepotwierdz|\bTODO\b|\bFIXME\b|\bpawe[łl]|\bpaw[łl]|\bhouse\b|\bchpl\b|\buwag[ai]\s*:|\[|\]|\bPROPOZYCJA\b|\bP\d{2}-\d+\b|\breview(?:er|Note|Status)?\b|\bsourceFormula\b|\bwg\s+zaopatrzenia\b|rejestr\s+produktów\s+leczniczych|\bDz\.\s*U\./iu;
+export const hasInternalDrugText = (v) => DRUG_INTERNAL.test(String(v ?? ""));
+
+/** Usuwa tylko wyraźnie wydzielone notatki; null oznacza, że pola nie da się bezpiecznie pokazać uczniowi. */
+export function studentDrugText(value) {
+  let v = txt(value);
+  if (!v || !hasInternalDrugText(v)) return v;
+  v = v.replace(/\s*\[[^\[\]]*\]/gu, "");
+  for (let i = 0; i < 5; i++) {
+    const next = v.replace(/\s*\([^()]*\)/gu, (m) => hasInternalDrugText(m) ? "" : m);
+    if (next === v) break;
+    v = next;
+  }
+  // Końcowa notatka po pauzie lub średniku, poza nawiasami.
+  if (hasInternalDrugText(v)) {
+    let depth = 0;
+    for (let i = 0; i < v.length; i++) {
+      if (v[i] === "(") depth++;
+      else if (v[i] === ")") depth--;
+      if (depth !== 0) continue;
+      const m = v.slice(i).match(/^(?:\s+[–—]\s+|\s*;\s*)/u);
+      if (m) {
+        const prefix = v.slice(0, i).trim();
+        const suffix = v.slice(i + m[0].length).trim();
+        if (prefix && suffix && hasInternalDrugText(suffix)) { v = prefix; break; }
+      }
+    }
+  }
+  v = v.trim();
+  if (!v || hasInternalDrugText(v)) return null;
+  let depth = 0;
+  for (const ch of v) { if (ch === "(") depth++; if (ch === ")") depth--; if (depth < 0) return null; }
+  return depth === 0 ? v : null;
+}
+
+function concentrationFromSameItem(it) {
+  for (const source of [txt(it?.name), txt(it?.label)]) {
+    if (!source || hasInternalDrugText(source)) continue;
+    const head = legacyCardName(source);
+    const named = head.match(/\s(\d+(?:[.,]\d+)?\s*%)$/u);
+    if (named) return named[1];
+    const conc = source.match(/(?<![\p{L}\d,.])(\d+(?:[.,]\d+)?\s*(?:mg|g|µg|mcg)\s*\/\s*(?:\d+(?:[.,]\d+)?\s*)?ml)(?![\p{L}\d])/iu);
+    if (conc) return conc[1];
+  }
+  return "";
+}
+
+/** Kopia do wyświetlania uczniowi; dane karty i identyfikatory oceny pozostają bez zmian. */
+function studentDrugItem(it) {
+  const out = { ...it };
+  const hidden = new Set();
+  for (const k of ["name", "label", "form", "dose", "dawka", "route", "droga"]) {
+    if (!txt(it?.[k]) || !hasInternalDrugText(it[k])) continue;
+    const cleaned = studentDrugText(it[k]);
+    out[k] = cleaned ?? "";
+    if (cleaned == null) hidden.add(k);
+  }
+  if (txt(it?.concentration)) {
+    if (it.concentrationConfirmed === true) {
+      if (hasInternalDrugText(it.concentration)) {
+        out.concentration = studentDrugText(it.concentration) || concentrationFromSameItem(out);
+        if (!out.concentration) hidden.add("concentration");
+      }
+    } else {
+      out.concentration = "do potwierdzenia";
+    }
+  }
+  if (it?.doseStep) {
+    out.doseStep = { ...it.doseStep };
+    if (txt(it.doseStep.question) && hasInternalDrugText(it.doseStep.question)) {
+      out.doseStep.question = studentDrugText(it.doseStep.question) || "Dawka i droga podania";
+    }
+    out.doseStep.options = (it.doseStep.options || []).map((o) => {
+      const c = { ...o };
+      for (const k of ["label", "dose", "dawka", "route", "droga"]) {
+        if (txt(o[k]) && hasInternalDrugText(o[k])) c[k] = studentDrugText(o[k]) || "";
+      }
+      return c;
+    });
+  }
+  return { item: out, hidden };
+}
+
 /** Dane leku w torbie pochodzą wyłącznie z pozycji karty. */
-export function cardDrugData(it) {
+export function cardDrugData(it, { review = false } = {}) {
+  if (review) {
+    const d = buildCardDrugData(it);
+    if (txt(it?.concentration)) d.concentration = txt(it.concentration);
+    return d;
+  }
+  const { item, hidden } = studentDrugItem(it);
+  const d = buildCardDrugData(item);
+  d.hidden = hidden;
+  return d;
+}
+function buildCardDrugData(it) {
   const label = txt(it?.label);
   let fullName = txt(it?.name);
   // Uszkodzona nazwa w karcie, ucięta w środku ułamka (np. „Sodu chlorek 0”): użyj label tej samej pozycji karty.
@@ -382,7 +477,8 @@ export function renderBag(node, snap, api, helpers) {
   if (!ampulariumReady()) return null;
   const { questionBlock, stickyFoot, finishBtn } = helpers;
   const nodeItems = new Map((node.items || []).map((i) => [i.id, i]));
-  const cardData = new Map([...nodeItems].map(([id, it]) => [id, cardDrugData(it)]));
+  const review = reviewModeOn();
+  const cardData = new Map([...nodeItems].map(([id, it]) => [id, cardDrugData(it, { review })]));
   const subst = new Map(); // ampularium daje torbie tylko grafikę i kategorię
   for (const [id, it] of nodeItems) {
     const visual = visualForCard(it, cardData.get(id), G.subst);
@@ -477,17 +573,23 @@ export function renderBag(node, snap, api, helpers) {
   selectTab("torba");
 
   let sig = "", prev = [];
+  const shownItem = (id) => {
+    const it = nodeItems.get(id);
+    return review ? it : studentDrugItem(it).item;
+  };
+  const studentDoseLabel = (id, doseId) => shownItem(id).doseStep?.options?.find((o) => o.id === doseId)?.label ?? "";
   const detailsOf = (id, chosen = null) => {
     const d = cardData.get(id);
-    const rows = [
-      ["Nazwa", d.name, "name"],
-      ["Stężenie", d.concentration || MISSING, "concentration"],
-    ];
+    const hidden = d.hidden || new Set();
+    const rows = [["Nazwa", d.name, "name"]];
+    if (!hidden.has("concentration")) rows.push(["Stężenie", d.concentration || MISSING, "concentration"]);
     if (d.options.length) {
-      // Karta zapisuje dawkę i drogę razem w etykiecie opcji — pokazujemy ją bez zmian.
-      rows.push(["Dawka i droga podania", chosen ? (chosen.label || MISSING) : "do wyboru poniżej", "dose-route"]);
+      // Karta zapisuje dawkę i drogę razem w etykiecie opcji.
+      const doseLabel = chosen ? studentDoseLabel(id, chosen.id) : "do wyboru poniżej";
+      if (doseLabel) rows.push(["Dawka i droga podania", doseLabel, "dose-route"]);
     } else {
-      rows.push(["Dawka", d.dose || MISSING, "dose"], ["Droga podania", d.route || MISSING, "route"]);
+      if (!hidden.has("dose") && !hidden.has("dawka")) rows.push(["Dawka", d.dose || MISSING, "dose"]);
+      if (!hidden.has("route") && !hidden.has("droga")) rows.push(["Droga podania", d.route || MISSING, "route"]);
     }
     if (d.description) rows.push(["Opis z karty", d.description, "description"]);
     const clean = (v) => helpers.studentText ? helpers.studentText(v) : v;
@@ -517,10 +619,10 @@ export function renderBag(node, snap, api, helpers) {
         const chosen = it.doseStep.options.find((o) => o.id === d.doseId);
         return h("div", { class: "ix-dose", "data-testid": `dose-${it.id}` },
           h("p", { class: "small" }, h("b", {}, name)), det,
-          chosen ? h("p", { class: "small" }, icon("check"), ` ${chosen.label}`)
-            : [h("p", { class: "small", id: `dq-${it.id}` }, it.doseStep.question || "Dawka i droga podania"),
+          chosen ? (studentDoseLabel(it.id, chosen.id) ? h("p", { class: "small" }, icon("check"), ` ${studentDoseLabel(it.id, chosen.id)}`) : null)
+            : [h("p", { class: "small", id: `dq-${it.id}` }, shownItem(it.id).doseStep.question || "Dawka i droga podania"),
               h("div", { class: "ix-list", role: "group", "aria-labelledby": `dq-${it.id}` },
-                (helpers.order ? helpers.order(`dose:${it.id}`, it.doseStep.options, it.doseStep) : helpers.seeded(it.doseStep.options, `${it.id}:${s.startedAt ?? ""}`)).map((o) => h("button", { class: "ix-btn", type: "button", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, o.label)))]);
+                (helpers.order ? helpers.order(`dose:${it.id}`, it.doseStep.options, it.doseStep) : helpers.seeded(it.doseStep.options, `${it.id}:${s.startedAt ?? ""}`)).filter((o) => studentDoseLabel(it.id, o.id) || !o.label).map((o) => h("button", { class: "ix-btn", type: "button", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, studentDoseLabel(it.id, o.id))))]);
       }) : [h("p", { class: "xs muted" }, "Nie wybrano jeszcze żadnego leku.")]));
     }
     pendingNote.hidden = !drugs.some((d) => needsDose(nodeItems.get(d.itemId)) && !d.doseId);
