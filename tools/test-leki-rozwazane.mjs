@@ -215,7 +215,7 @@ try {
      }
    }
  }
- check('liczba złych leków',counts.wrong===201&&counts.timeout+counts.immediate===201&&counts.withdrawn===counts.timeout,JSON.stringify(counts));
+ check('liczba złych leków',counts.wrong===199&&counts.timeout+counts.immediate===199&&counts.withdrawn===counts.timeout,JSON.stringify(counts));
 
  // Brak wyjaśnienia: tylko kopia karty w pamięci testu.
  {

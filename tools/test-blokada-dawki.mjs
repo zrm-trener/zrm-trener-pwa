@@ -50,7 +50,7 @@ function initial(sc,nid){
  return {saved,clock};
 }
 const good=o=>o&&(o.correct===true||o.grade==='poprawna');
-const exceptions=new Set(['02/krok-3/lp-30','09/krok-3/lp-06','09/krok-3/lp-24','10/krok-2/lp-24','10/krok-2/lp-30']);
+const exceptions=new Set(['09/krok-3/lp-06','09/krok-3/lp-24','10/krok-2/lp-24','10/krok-2/lp-30']);
 let browser;
 let total=0, incorrect=0;
 try{
@@ -171,7 +171,7 @@ try{
      }
      if(c==='02'&&nid==='krok-3'){
        for(const k of ['box','attrs','message']){
-         check('K02 krok 3: jednakowa struktura podkroków '+k,results.k02.length===7&&new Set(results.k02.map(x=>JSON.stringify(x[k]))).size===1,JSON.stringify(results.k02));
+         check('K02 krok 3: jednakowa struktura podkroków '+k,results.k02.length===6&&new Set(results.k02.map(x=>JSON.stringify(x[k]))).size===1,JSON.stringify(results.k02));
        }
      }
      const two=n.items.filter(it=>needsDose(it)&&!it.neutral).slice(0,2);
@@ -194,7 +194,7 @@ try{
      }
    }
  }
- check('liczba podkroków: 204 pozycje nieoznaczone jako poprawne i 47 poprawnych',total===251&&incorrect===204,total+' / '+incorrect);
+ check('liczba podkroków: 203 pozycje nieoznaczone jako poprawne i 47 poprawnych',total===250&&incorrect===203,total+' / '+incorrect);
  check('brak błędów JS',errors.length===0,errors.join(' | '));
 }catch(e){fail++;console.error('FAIL: wyjątek',e);}
 finally{await browser?.close();server.close();}

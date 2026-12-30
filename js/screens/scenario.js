@@ -23,7 +23,7 @@ const PHASE_LABEL = { spokojnie: "Spokojnie", uwaga: "Uwaga", krytycznie: "Kryty
 const PHASE_ICON = { spokojnie: "clock", uwaga: "warn", krytycznie: "octagon" };
 
 const newRunId = () => (crypto.randomUUID ? crypto.randomUUID() : `run-${Date.now()}-${Math.random().toString(36).slice(2)}`);
-const NO_LIMIT = "bez limitu czasu (limit ustali recenzent)";
+const noLimit = () => reviewModeOn() ? "bez limitu czasu (limit ustali recenzent)" : "bez limitu czasu";
 /** Nazwa kroku dla ucznia: z „Krok 3a · Ponowna ocena…” zostaje „Ponowna ocena…” (numery i wariant to oznaczenia karty). */
 const stepName = (node) => (node?.stepTitle || "").replace(/^Krok\s+\w+(?:\s*\([^)]*\))?\s*·\s*/i, "").trim() || "Krok";
 /**
@@ -52,13 +52,13 @@ export function devBanner(sc, snap = null) {
 /** Opis limitów w briefingu. Tryb dzienny to jedna decyzja (pierwszy krok), nie cały scenariusz. */
 export function limitText(sc, daily = false) {
   const first = sc.nodes[sc.startNodeId];
-  if (daily) return `1 decyzja · ${first.timeLimitSec != null ? `limit ${first.timeLimitSec} s` : NO_LIMIT}`;
+  if (daily) return `1 decyzja · ${first.timeLimitSec != null ? `limit ${first.timeLimitSec} s` : noLimit()}`;
   const nodes = decisionNodes(sc);
   const lim = nodes.map((n) => n.timeLimitSec).filter((x) => x != null);
   const unl = nodes.length - lim.length;
   let t = isExtended(sc) ? `${nDecyzji(countDecisionSteps(sc))} (najdłuższa ścieżka)` : nDecyzji(nodes.length);
   if (lim.length) { const a = Math.min(...lim), b = Math.max(...lim); t += ` · limit ${a === b ? a : `${a}–${b}`} s na krok`; }
-  if (unl) t += ` · ${unl === nodes.length ? "wszystkie kroki" : `${unl} z ${nodes.length} kroków`} ${NO_LIMIT}`;
+  if (unl) t += ` · ${unl === nodes.length ? "wszystkie kroki" : `${unl} z ${nodes.length} kroków`} ${noLimit()}`;
   return t;
 }
 
@@ -297,7 +297,7 @@ export async function playScreen(id, query) {
       previousStepBanner(snap),
       h("p", { class: "question", id: "q" }, node.description),
       hintToggle(splitQuestion(node.description).hint || "Podpowiedź: przeczytaj uważnie pytanie i sprawdź parametry na monitorze."),
-      snap.unlimited ? h("p", { class: "small no-limit-note", "data-testid": "no-limit-note" }, icon("clock"), `Krok ${NO_LIMIT}.`) : null,
+      snap.unlimited ? h("p", { class: "small no-limit-note", "data-testid": "no-limit-note" }, icon("clock"), `Krok ${noLimit()}.`) : null,
       nodeMarks.length ? h("div", { class: "rvrow", "data-testid": "node-marks" }, nodeMarks) : null,
       h("div", { class: "options", role: "group", "aria-labelledby": "q" }, opts));
     revealStepBanner();
