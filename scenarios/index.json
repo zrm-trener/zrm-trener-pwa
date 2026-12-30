@@ -21,7 +21,7 @@
       "estimatedMinutes": 14,
       "free": true,
       "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
-      "file": "02-anafilaksja-v2.5.json"
+      "file": "02-anafilaksja-v2.6.json"
     },
     {
       "id": "hipoglikemia-01",
@@ -65,7 +65,7 @@
       "estimatedMinutes": 14,
       "free": true,
       "playerRole": "Ratownik medyczny – kierownik ZRM typu P",
-      "file": "06-pediatria-nzk-vf-v2.5.json"
+      "file": "06-pediatria-nzk-vf-v2.6.json"
     },
     {
       "id": "wstrzas-krwotoczny-01",
@@ -100,7 +100,7 @@
       "testAccess": true,
       "noDaily": true,
       "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
-      "file": "09-zaostrzenie-pochp-v5.13.json"
+      "file": "09-zaostrzenie-pochp-v5.14.json"
     },
     {
       "id": "kolka-01",
@@ -113,7 +113,7 @@
       "testAccess": true,
       "noDaily": true,
       "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
-      "file": "10-kolka-nerkowa-v2.8.json"
+      "file": "10-kolka-nerkowa-v2.9.json"
     },
     {
       "id": "psychiatria-przymus-01",
