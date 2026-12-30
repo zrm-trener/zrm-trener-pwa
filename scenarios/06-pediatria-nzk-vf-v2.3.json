@@ -1,0 +1,5055 @@
+{
+  "id": "pediatria-nzk-vf-01",
+  "version": "2.3",
+  "title": "Pediatria – NZK u dziecka, dawki na kg",
+  "status": "Treść do weryfikacji",
+  "banner": "Materiał edukacyjny, nie do użytku przy pacjencie",
+  "category": "als",
+  "playerRole": "Ratownik medyczny – kierownik ZRM typu P",
+  "team": "Zespół podstawowy P (2 ratowników medycznych)",
+  "area": "Pediatria / PLS",
+  "level": "Zaawansowany",
+  "estimatedMinutes": 14,
+  "free": true,
+  "contentUpdated": "2026-12-30",
+  "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie. Nie jest wyrobem medycznym ani protokołem klinicznym. Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+  "startNodeId": "krok-w",
+  "scene": "Boisko szkolne podczas zajęć wychowania fizycznego. 6-letni chłopiec nagle osunął się na murawę w obecności ojca, który przyjechał po niego po treningu. Ojciec klęczy przy dziecku. Nauczyciel wychowania fizycznego rozpoczął uciskanie klatki piersiowej. ZRM typu P dotarł na miejsce po ok. 6 minutach. Do szpitala z oddziałem dziecięcym i oddziałem intensywnej terapii dziecięcej jest ok. 15 minut.",
+  "dispatch": {
+    "title": "Wezwanie",
+    "text": "Chłopiec, 6 lat, nagle osunął się na boisku podczas zajęć. Ojciec mówi, że dziecko nie oddycha. Nauczyciel uciska klatkę piersiową. Masę ciała ojciec podaje jako 20 kg."
+  },
+  "reviewStatus": "Treść do weryfikacji",
+  "cardFile": "06-pediatria-nzk-vf-v2.3.md",
+  "cardVersion": "2.3",
+  "guidelinesBasis": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału. Wykaz leków ratownika medycznego: Dz.U. 2025 poz. 576.",
+  "sourceFormula": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+  "legalOpinionRef": "Materiał edukacyjny, nie wyrób medyczny; wyłącznie nazwy międzynarodowe INN w interfejsie użytkownika; próg zaliczenia jest progiem dydaktycznym.",
+  "paramSchema": [
+    {
+      "id": "spo2",
+      "label": "Saturacja (SpO₂)",
+      "unit": "%",
+      "primary": true,
+      "favorable": {
+        "toward": [
+          94,
+          98
+        ],
+        "note": "Cel SpO₂ 94–98% w opiece poresuscytacyjnej u dziecka po uzyskaniu wiarygodnego pomiaru; unikanie zarówno hipoksemii, jak i hiperoksji."
+      }
+    },
+    {
+      "id": "oddech",
+      "label": "Częstość oddechów",
+      "unit": "/min",
+      "primary": true,
+      "favorable": {
+        "toward": [
+          18,
+          25
+        ],
+        "proposal": true,
+        "note": "Propozycja zakresu dla 6-latka po powrocie krążenia; do potwierdzenia przez recenzenta."
+      }
+    },
+    {
+      "id": "tetno",
+      "label": "Tętno",
+      "unit": "/min",
+      "primary": true,
+      "favorable": {
+        "toward": [
+          75,
+          120
+        ],
+        "proposal": true,
+        "note": "Propozycja zakresu dla 6-latka po powrocie krążenia; do potwierdzenia przez recenzenta."
+      }
+    },
+    {
+      "id": "rr",
+      "label": "Ciśnienie tętnicze",
+      "unit": "mmHg",
+      "favorable": {
+        "toward": [
+          90,
+          115
+        ],
+        "component": "systolic",
+        "parse": "pierwsza liczba przed znakiem / (ciśnienie skurczowe)",
+        "proposal": true,
+        "note": "Propozycja zakresu ciśnienia skurczowego dla 6-latka; do potwierdzenia przez recenzenta."
+      }
+    },
+    {
+      "id": "etco2",
+      "label": "EtCO₂ (kapnometria)",
+      "unit": "mmHg",
+      "favorable": {
+        "toward": [
+          35,
+          45
+        ],
+        "note": "Podczas RKO wartość EtCO₂ odzwierciedla jakość perfuzji; po powrocie krążenia cel normokapnii 35–45 mmHg."
+      }
+    }
+  ],
+  "assessmentSchema": [
+    {
+      "id": "avpu",
+      "label": "Przytomność (AVPU)",
+      "unit": "",
+      "note": "Wynik oceny stanu świadomości spoza monitora."
+    }
+  ],
+  "deteriorationLadder": {
+    "stages": [
+      {
+        "id": 0,
+        "label": "Skuteczna resuscytacja dziecka – jakość perfuzji podczas RKO utrzymana",
+        "params": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "16",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      {
+        "id": 1,
+        "label": "Spadek jakości perfuzji podczas RKO – EtCO₂ 11–12 mmHg",
+        "params": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "12",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      {
+        "id": 2,
+        "label": "Bardzo niska jakość perfuzji podczas RKO – EtCO₂ 9–10 mmHg",
+        "params": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "9",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      {
+        "id": 3,
+        "label": "Przedłużająca się nieskuteczna resuscytacja – ścieżka ratunkowa",
+        "params": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "8",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        },
+        "node": "nzk-1"
+      }
+    ],
+    "transitions": {
+      "bladKrytyczny": -2,
+      "bladNiekrytyczny": -1,
+      "timeout": -1,
+      "bezczynnoscCoEverySec": -1
+    },
+    "rule": "Każdy błąd przesuwa dziecko w dół drabiny pogorszenia (błąd krytyczny o 2 etapy, błąd niekrytyczny lub brak decyzji w czasie o 1 etap), co widać jako spadek EtCO₂ podczas RKO. Osiągnięcie etapu 3 uruchamia ścieżkę ratunkową przedłużającej się nieskutecznej resuscytacji i skutkuje niezaliczeniem scenariusza.",
+    "afterArrest": "Po przejściu do ścieżki ratunkowej scenariusz toczy się do końca, ścieżka jest oceniana osobno, a wynik całego scenariusza pozostaje niezaliczony.",
+    "engineRule": {
+      "oneShiftPerStep": true,
+      "shiftBy": "najgorszy błąd w danym kroku (krytyczny −2, niekrytyczny lub timeout −1)",
+      "delayCountedAt": "zamknięcie kroku",
+      "nzkMidStepInEveryStep": true
+    }
+  },
+  "engineRules": {
+    "ekgDurationSec": 10,
+    "deteriorationLadder": {
+      "oneShiftPerStep": true,
+      "shiftByWorstErrorInStep": true,
+      "delayCountedAtStepClose": true,
+      "nzkMidStepOnlyOnCritical": true,
+      "nzkMidStepInEveryStep": true,
+      "weightsUnchanged": {
+        "bladKrytyczny": -2,
+        "bladNiekrytyczny": -1,
+        "timeout": -1
+      }
+    },
+    "stepOmission": {
+      "oneErrorPerOmittedStep": true,
+      "severity": "najsurowszy brak w tym kroku",
+      "appliesTo": "pominięcie całego kroku oraz ponowna ocena po powrocie krążenia",
+      "partialMissingInKrok1And1b": true,
+      "partialMissingInKrok1And1bRule": "jeden błąd na każdą brakującą grupę wymaganą"
+    },
+    "paramsAfterMerge": {
+      "mode": "closestToFavorable",
+      "tieBreak": "laterDrug"
+    },
+    "monitorDelayAfterOxygenSec": {
+      "value": 20,
+      "spillToNextStepIfClosedEarly": true
+    },
+    "paramsAfterCombos": {
+      "node": "krok-6",
+      "requiresEngineRule": true
+    }
+  },
+  "interactiveNodeTypes": {
+    "checklist": [
+      "krok-w (subtype: history)"
+    ],
+    "assessment": [
+      "krok-1",
+      "krok-10 (subtype: reassessment)"
+    ],
+    "drugSelection": "krok-6",
+    "oxygenTherapy": "krok-11",
+    "handover": "krok-13"
+  },
+  "passRule": {
+    "noCritical": true,
+    "maxNonCriticalErrors": 1,
+    "timeoutFails": true,
+    "note": "Próg dydaktyczny, nie wymóg żadnego towarzystwa naukowego.",
+    "afterCriticalContinues": true,
+    "afterArrestFails": true
+  },
+  "nodes": {
+    "krok-w": {
+      "id": "krok-w",
+      "type": "checklist",
+      "subtype": "history",
+      "stepTitle": "Krok 0 · Wywiad SAMPLE od ojca (równolegle z przejęciem resuscytacji)",
+      "description": "Na boisku leży 6-letni chłopiec, nieprzytomny, blady. Nauczyciel uciska jego klatkę piersiową, ojciec klęczy obok. Partner przejmuje uciśnięcia i przygotowuje worek samorozprężalny oraz defibrylator. Ty w tym czasie zbierasz od ojca krótki, ukierunkowany wywiad – wiek i masa ciała dziecka będą potrzebne do obliczenia energii i dawek na kilogram.",
+      "situation": "Dziecko nieprzytomne na murawie, nauczyciel prowadził uciśnięcia. Partner przejmuje resuscytację, ojciec jest przy dziecku i może odpowiedzieć na pytania.",
+      "question": "Które pytania zadajesz ojcu? Wywiad prowadzisz równolegle, bez opóźniania resuscytacji. (Można zaznaczyć wiele.)",
+      "timeLimitSec": 60,
+      "timeoutNext": "krok-1",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak wywiadu w wyznaczonym czasie oznacza brak informacji o znanej masie ciała, okolicznościach zdarzenia i czasie zatrzymania krążenia. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Przechodzisz do oceny dziecka bez kluczowych danych z wywiadu.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "items": [
+        {
+          "id": "w-wiek-masa",
+          "label": "Ile lat ma syn i ile waży? Czy masa jest znana, czy tylko szacowana?",
+          "required": true,
+          "distractor": false,
+          "group": "kliniczne",
+          "answer": "Ma 6 lat. Tydzień temu był na bilansie i ważył 20 kg – masa jest znana, nie trzeba jej szacować.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-okolicznosci",
+          "label": "Co dokładnie się stało i kiedy dziecko straciło przytomność?",
+          "required": true,
+          "distractor": false,
+          "group": "kliniczne",
+          "answer": "Biegał z kolegami, nagle stanął, złapał się za klatkę piersiową i osunął się na murawę. Było to ok. 6 minut temu, na moich oczach.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-zadlawienie",
+          "label": "Czy przed upadkiem dziecko jadło, kaszlało albo mogło się zadławić?",
+          "required": true,
+          "distractor": false,
+          "group": "kliniczne",
+          "answer": "Nie, nic nie jadł, nie kaszlał, nie było zadławienia.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-uraz",
+          "label": "Czy dziecko upadło z wysokości, uderzyło się w głowę lub klatkę piersiową?",
+          "required": true,
+          "distractor": false,
+          "group": "kliniczne",
+          "answer": "Nie, osunął się powoli na trawę, nie było urazu.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-toniecie",
+          "label": "Czy zdarzenie miało związek z wodą lub tonięciem?",
+          "required": true,
+          "distractor": false,
+          "group": "kliniczne",
+          "answer": "Nie, to było na suchym boisku.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-serce",
+          "label": "Czy syn ma rozpoznaną wadę serca, zaburzenia rytmu albo omdlenia w przeszłości?",
+          "required": true,
+          "distractor": false,
+          "group": "kliniczne",
+          "answer": "Nie ma rozpoznanej wady serca. Raz, rok temu, powiedział, że serce mu szybko bije, ale lekarz nic nie stwierdził.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-rodzina",
+          "label": "Czy w rodzinie były nagłe zgony lub choroby serca u młodych osób?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Brat ojca zmarł nagle w wieku 32 lat podczas biegania, przyczyna nie została wyjaśniona.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-goraczka",
+          "label": "Czy ostatnio gorączkował, chorował albo miał infekcję?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Nie, był zdrowy, bez gorączki.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-choroby",
+          "label": "Czy syn choruje przewlekle?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Ma łagodną astmę, ale od roku bez napadów.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-leki",
+          "label": "Jakie leki przyjmuje na stałe lub doraźnie?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Tylko salbutamol w inhalatorze doraźnie, ostatnio kilka miesięcy temu.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-alergie",
+          "label": "Czy syn ma jakieś uczulenia, zwłaszcza na leki?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Nie ma znanych alergii.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-posilek",
+          "label": "Kiedy jadł i pił ostatni posiłek?",
+          "required": true,
+          "distractor": false,
+          "group": "tlo",
+          "answer": "Drugie śniadanie ok. 2 godziny temu, potem pił wodę.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-czas-rko",
+          "label": "Jak długo dziecko nie oddycha i czy ktoś rozpoczął resuscytację przed naszym przyjazdem?",
+          "required": true,
+          "distractor": false,
+          "group": "kliniczne",
+          "answer": "Przestał oddychać zaraz po upadku. Nauczyciel od ok. 4 minut uciska klatkę piersiową, ale nie robił oddechów.",
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "w-dystr-1",
+          "label": "Czy syn dobrze znosił dotychczasowe treningi i czy szybko się męczył?",
+          "required": false,
+          "distractor": true,
+          "group": "dystraktor",
+          "answer": "Trenował bez problemów, nie skarżył się na zmęczenie. Przy trwającej resuscytacji nie zmienia to postępowania; istotne są pytania o choroby serca i omdlenia. Pytanie, które ratownik może zadać z przyzwyczajenia, ale podczas resuscytacji dziecka nie zmienia postępowania i zabiera czas; wywiad od ojca prowadzi się równolegle, zaczynając od pytań o okoliczności, zadławienie, uraz, choroby serca i czas zatrzymania. Źródło: ERC 2025 Paediatric Life Support; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "w-dystr-2",
+          "label": "Czy syn ma przy sobie książeczkę zdrowia albo dokumentację medyczną?",
+          "required": false,
+          "distractor": true,
+          "group": "dystraktor",
+          "answer": "Ojciec mówi, że książeczka jest w domu. Szukanie dokumentacji nie może opóźniać resuscytacji; kluczowe informacje podaje ojciec. Pytanie, które ratownik może zadać z przyzwyczajenia, ale podczas resuscytacji dziecka nie zmienia postępowania i zabiera czas; wywiad od ojca prowadzi się równolegle, zaczynając od pytań o okoliczności, zadławienie, uraz, choroby serca i czas zatrzymania. Źródło: ERC 2025 Paediatric Life Support; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+        },
+        {
+          "id": "w-dystr-3",
+          "label": "Czy syn przyjmuje witaminy albo suplementy diety?",
+          "required": false,
+          "distractor": true,
+          "group": "dystraktor",
+          "answer": "Czasami witaminę D zimą. Nie zmienia to postępowania w trakcie resuscytacji. Pytanie, które ratownik może zadać z przyzwyczajenia, ale podczas resuscytacji dziecka nie zmienia postępowania i zabiera czas; wywiad od ojca prowadzi się równolegle, zaczynając od pytań o okoliczności, zadławienie, uraz, choroby serca i czas zatrzymania. Źródło: ERC 2025 Paediatric Life Support; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+        }
+      ],
+      "requiredItemIds": [
+        "w-wiek-masa",
+        "w-okolicznosci",
+        "w-zadlawienie",
+        "w-uraz",
+        "w-toniecie",
+        "w-serce",
+        "w-rodzina",
+        "w-goraczka",
+        "w-choroby",
+        "w-leki",
+        "w-alergie",
+        "w-posilek",
+        "w-czas-rko"
+      ],
+      "finish": {
+        "label": "Przejdź do oceny dziecka i podłączenia monitora",
+        "next": "krok-1"
+      },
+      "next": "krok-1",
+      "scoring": {
+        "rule": "Pominięcie pytań wymaganych w wywiadzie stanowi błąd niekrytyczny. Pytania nieistotne nie dają kary, lecz zabierają czas.",
+        "missingRequired": "błąd niekrytyczny",
+        "missingRequiredOneError": true,
+        "distractorPenalty": 0,
+        "stepOmission": {
+          "oneError": true,
+          "severity": "błąd niekrytyczny",
+          "appliesTo": "pominięcie całego kroku"
+        },
+        "partialMissing": {
+          "oneErrorPerMissingRequiredGroup": false,
+          "missingRequiredOneError": true
+        }
+      },
+      "explanation": "U dziecka w zatrzymaniu krążenia wywiad od rodzica zbiera się równolegle z resuscytacją. Znana masa ciała pozwala dokładnie obliczyć energię defibrylacji (4 J/kg) i dawki leków na kilogram. Okoliczności (zadławienie, uraz, tonięcie, wada serca, gorączka), choroby, leki, alergie, ostatni posiłek, czas bez oddechu i resuscytacja świadków pomagają szukać odwracalnych przyczyn i przekazać dziecko w szpitalu.",
+      "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+    },
+    "krok-1": {
+      "id": "krok-1",
+      "type": "assessment",
+      "stepTitle": "Krok 1 · Ocena dziecka i podłączenie monitora",
+      "description": "Partner przejął uciśnięcia od nauczyciela. Dziecko nie reaguje na głos ani na bodziec bólowy. Monitor-defibrylator nie jest jeszcze podłączony – zapis rytmu będzie widoczny dopiero po naklejeniu elektrod. Oceń dziecko i podłącz monitorowanie.",
+      "situation": "Chłopiec, 6 lat, leży na plecach na murawie, nie reaguje. Monitor nie jest podłączony.",
+      "question": "Co oceniasz i jakie czujniki podłączasz? (Wybierz czynności, a następnie zakończ krok.)",
+      "timeLimitSec": 60,
+      "timeoutNext": "krok-2",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Zwłoka w ocenie oddechu i podłączeniu defibrylatora opóźnia rozpoznanie rytmu i pierwsze wyładowanie. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Czas bez skutecznej wentylacji i bez oceny rytmu się wydłuża.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        },
+        "criticalOutcome": "nzk"
+      },
+      "monitorHidden": true,
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "groups": [
+        {
+          "id": "przytomnosc",
+          "label": "Przytomność i reakcja",
+          "required": true,
+          "missingCritical": false
+        },
+        {
+          "id": "oddech",
+          "label": "Drożność dróg oddechowych i oddech",
+          "required": true,
+          "missingCritical": true,
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "tetno",
+          "label": "Oznaki krążenia i tętno",
+          "required": true,
+          "missingCritical": false
+        },
+        {
+          "id": "monitor",
+          "label": "Elektrody defibrylatora i monitorowanie",
+          "required": true,
+          "missingCritical": true,
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "dodatkowe",
+          "label": "Badania dodatkowe (glikemia, temperatura)",
+          "required": false,
+          "missingCritical": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "a-przytomnosc",
+          "label": "Ocena reakcji (głos i bodziec bólowy)",
+          "group": "przytomnosc",
+          "delaySec": 3,
+          "reveals": [
+            "avpu"
+          ],
+          "result": "AVPU: U – dziecko nie reaguje na głos ani na bodziec bólowy."
+        },
+        {
+          "id": "a-droznosc",
+          "label": "Udrożnienie dróg oddechowych i ocena oddechu (do 10 s)",
+          "group": "oddech",
+          "delaySec": 10,
+          "reveals": [
+            "oddech"
+          ],
+          "result": "Drogi oddechowe drożne po odchyleniu głowy i uniesieniu żuchwy, w jamie ustnej brak ciała obcego. Brak prawidłowego oddechu – tylko pojedyncze, rzadkie westchnięcia."
+        },
+        {
+          "id": "a-tetno",
+          "label": "Ocena oznak krążenia i tętna na tętnicy szyjnej (do 10 s)",
+          "group": "tetno",
+          "delaySec": 10,
+          "reveals": [
+            "tetno"
+          ],
+          "result": "Brak oznak życia, tętno na tętnicy szyjnej niewyczuwalne."
+        },
+        {
+          "id": "a-elektrody",
+          "label": "Naklejenie elektrod samoprzylepnych defibrylatora (przednio-tylne u dziecka poniżej 25 kg)",
+          "group": "monitor",
+          "delaySec": 10,
+          "reveals": [],
+          "result": "Elektrody naklejone: jedna na środku klatki piersiowej, druga na plecach między łopatkami. Na ekranie pojawił się szybki, chaotyczny, nieregularny zapis falisty o zmiennej amplitudzie, bez rozpoznawalnych załamków P i bez zespołów QRS."
+        },
+        {
+          "id": "a-pulsoksymetr",
+          "label": "Pulsoksymetr (SpO₂)",
+          "group": "monitor",
+          "delaySec": 5,
+          "reveals": [
+            "spo2"
+          ],
+          "result": "Pulsoksymetr nie pokazuje wiarygodnego odczytu – brak perfuzji obwodowej."
+        },
+        {
+          "id": "a-etco2",
+          "label": "Kapnografia podłączona do worka samorozprężalnego z maską",
+          "group": "monitor",
+          "delaySec": 5,
+          "reveals": [
+            "etco2"
+          ],
+          "result": "EtCO₂ nieoznaczalne przed rozpoczęciem wentylacji i uciśnięć."
+        },
+        {
+          "id": "a-glikemia",
+          "label": "Glukometr (glikemia włośniczkowa)",
+          "group": "dodatkowe",
+          "delaySec": 15,
+          "reveals": [],
+          "result": "Glikemia 104 mg/dl – bez hipoglikemii. Pomiar nie może opóźniać resuscytacji."
+        },
+        {
+          "id": "a-termometr",
+          "label": "Termometr (temperatura ciała)",
+          "group": "dodatkowe",
+          "delaySec": 15,
+          "reveals": [],
+          "result": "Temperatura 36,7°C."
+        }
+      ],
+      "finish": {
+        "label": "Zakończ ocenę",
+        "next": "krok-2"
+      },
+      "next": "krok-2",
+      "scoring": {
+        "rule": "Pominięcie całego kroku oznacza jeden błąd o wadze najsurowszego braku (krytyczny przy braku oceny oddechu lub elektrod defibrylatora). Częściowy brak wymaganych grup skutkuje błędem za każdą brakującą grupę wymaganą.",
+        "missingRequiredOneError": true,
+        "stepOmission": {
+          "oneError": true,
+          "severity": "najsurowszy brak w kroku",
+          "appliesTo": "pominięcie całego kroku"
+        },
+        "partialMissing": {
+          "oneErrorPerMissingRequiredGroup": true
+        }
+      },
+      "paramsAfter": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "paramsAfterIfMissingRequired": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "explanation": "Zatrzymanie krążenia u dziecka rozpoznaje się po braku reakcji i braku prawidłowego oddechu. Elektrody samoprzylepne defibrylatora nakłada się jak najszybciej, bo skracają czas do oceny rytmu i ewentualnego wyładowania. U dzieci poniżej 25 kg preferowane jest ułożenie przednio-tylne.",
+      "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+    },
+    "krok-2": {
+      "id": "krok-2",
+      "type": "decision",
+      "stepTitle": "Krok 2 · Rozpoczęcie resuscytacji dziecka",
+      "description": "Dziecko nie reaguje i nie oddycha prawidłowo, tętno niewyczuwalne. Nauczyciel prowadził same uciśnięcia, bez oddechów. Partner ma przygotowany worek samorozprężalny z maską dziecięcą i tlenem.",
+      "situation": "Chłopiec, 6 lat, bez reakcji i bez prawidłowego oddechu. Elektrody defibrylatora są naklejane.",
+      "question": "Jak rozpoczynasz resuscytację dziecka?",
+      "timeLimitSec": 15,
+      "timeoutNext": "krok-3",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Brak rozpoczęcia wentylacji i RKO w wyznaczonym czasie pogłębia niedotlenienie dziecka. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Dziecko pozostaje bez wentylacji i skutecznej perfuzji.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "8",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        },
+        "criticalOutcome": "nzk"
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-5-oddechow-15-2",
+          "label": "Udrożnić drogi oddechowe, wykonać 5 oddechów ratowniczych workiem z maską i tlenem, a następnie prowadzić RKO 15:2 (uciśnięcia na ok. 1/3 wymiaru przednio-tylnego klatki piersiowej, 100–120/min)",
+          "next": "krok-3",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "17",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "U dziecka zatrzymanie krążenia ma najczęściej przyczynę oddechową, dlatego resuscytację rozpoczyna się od 5 oddechów ratowniczych. Ratownicy przeszkoleni w resuscytacji dzieci prowadzą potem RKO w stosunku 15 uciśnięć do 2 oddechów, z głębokością ok. 1/3 wymiaru przednio-tylnego klatki piersiowej i częstością 100–120/min.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "poprawna",
+          "timeBonusMax": 10
+        },
+        {
+          "id": "opt-30-2-bez-oddechow",
+          "label": "Od razu prowadzić RKO 30:2 jak u dorosłego, bez początkowych oddechów ratowniczych",
+          "next": "krok-3",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Pominięcie 5 początkowych oddechów ratowniczych i zastosowanie schematu 30:2 przez zespół przeszkolony w resuscytacji dzieci oznacza mniej wentylacji u dziecka, u którego przyczyną zatrzymania krążenia jest najczęściej niedotlenienie.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        },
+        {
+          "id": "opt-same-ucisniecia",
+          "label": "Kontynuować same uciśnięcia klatki piersiowej bez wentylacji, tak jak robił to nauczyciel",
+          "next": "krok-3",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Resuscytacja bez wentylacji u dziecka pogłębia niedotlenienie, które jest najczęstszą przyczyną zatrzymania krążenia u dzieci. Zespół ZRM musi zapewnić oddechy ratownicze.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "opt-dostep-najpierw",
+          "label": "Najpierw założyć dostęp naczyniowy i podać leki, a wentylację rozpocząć później",
+          "next": "krok-3",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "8",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Dostęp naczyniowy i leki nie zastępują wentylacji i uciśnięć. Opóźnienie oddechów ratowniczych i RKO jest błędem krytycznym.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        }
+      ]
+    },
+    "krok-3": {
+      "id": "krok-3",
+      "type": "decision",
+      "stepTitle": "Krok 3 · Ocena zapisu po podłączeniu elektrod i pierwsze wyładowanie",
+      "description": "Po 5 oddechach ratowniczych i pierwszym cyklu RKO 15:2 partner nakleił elektrody. Na krótkiej przerwie w uciśnięciach (poniżej 5 sekund) ekran pokazuje szybki, chaotyczny, nieregularny zapis falisty o zmiennej amplitudzie, bez rozpoznawalnych załamków P i bez zespołów QRS. Defibrylator dwufazowy jest gotowy. Ojciec potwierdził, że syn waży 20 kg.",
+      "situation": "Elektrody naklejone. Na ekranie szybki, chaotyczny, nieregularny zapis falisty bez zespołów QRS. Masa dziecka 20 kg.",
+      "question": "Jak postępujesz po ocenie zapisu na monitorze?",
+      "timeLimitSec": 15,
+      "timeoutNext": "krok-4",
+      "timeout": {
+        "critical": true,
+        "points": 0,
+        "explanation": "Opóźnienie pierwszego wyładowania przy takim zapisie zmniejsza szansę powrotu krążenia. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Dziecko pozostaje bez wyładowania mimo zapisu wymagającego defibrylacji.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "9",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        },
+        "criticalOutcome": "nzk"
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "16",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-80j",
+          "label": "Naładować defibrylator do 80 J (4 J/kg dla 20 kg), ładować podczas uciśnięć, upewnić się, że nikt nie dotyka dziecka, wykonać jedno wyładowanie i natychmiast wznowić RKO 15:2 na 2 minuty",
+          "next": "krok-4",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "17",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Taki zapis u dziecka bez oznak krążenia wymaga niezwłocznego wyładowania. Standardowa energia u dziecka to 4 J/kg: 4 J/kg × 20 kg = 80 J. Po wyładowaniu natychmiast wraca się do RKO na 2 minuty, bez sprawdzania rytmu zaraz po wyładowaniu.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "poprawna",
+          "timeBonusMax": 10
+        },
+        {
+          "id": "opt-200j",
+          "label": "Wykonać wyładowanie energią 200 J – tak jak u dorosłego",
+          "next": "krok-4",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "200 J to energia dla dorosłego. U dziecka 20 kg odpowiada to 10 J/kg, czyli 2,5 raza więcej niż zalecane 4 J/kg (80 J). Dawkę energii u dziecka zawsze liczy się na kilogram masy ciała.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "opt-40j",
+          "label": "Wykonać wyładowanie energią 40 J",
+          "next": "krok-4",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "40 J u dziecka 20 kg to 2 J/kg, czyli połowa zalecanej energii 4 J/kg (80 J). Zbyt niska energia zmniejsza szansę skutecznej defibrylacji.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        },
+        {
+          "id": "opt-bez-wyladowania",
+          "label": "Nie wykonywać wyładowania, bo zapis jest chaotyczny i nie widać zespołów QRS, i kontynuować samą RKO",
+          "next": "krok-4",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Szybki, chaotyczny, nieregularny zapis bez zespołów QRS u dziecka bez oznak krążenia wymaga wyładowania. Odstąpienie od defibrylacji opóźnia jedyną interwencję, która może przywrócić krążenie.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        }
+      ]
+    },
+    "krok-4": {
+      "id": "krok-4",
+      "type": "decision",
+      "stepTitle": "Krok 4 · Drugie wyładowanie i dostęp naczyniowy",
+      "description": "Po pierwszym wyładowaniu natychmiast wznowiono RKO 15:2. Minęły 2 minuty. EtCO₂ podczas uciśnięć wynosi ok. 16 mmHg. Na krótkiej przerwie zapis nadal jest szybki, chaotyczny i nieregularny, bez zespołów QRS. Partner dwukrotnie bezskutecznie próbował założyć dostęp dożylny na grzbiecie dłoni.",
+      "situation": "Po 2 minutach RKO zapis nadal chaotyczny i nieregularny, bez zespołów QRS. Dwie nieudane próby dostępu dożylnego.",
+      "question": "Jakie jest prawidłowe działanie zespołu w tym cyklu?",
+      "timeLimitSec": 20,
+      "timeoutNext": "krok-5",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Opóźnienie kolejnego wyładowania i dostępu naczyniowego wydłuża czas nieskutecznej perfuzji. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Jakość perfuzji podczas RKO spada, co widać po obniżeniu EtCO₂.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "11",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "16",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-2-wyladowanie-io",
+          "label": "Wykonać 2. wyładowanie 80 J (4 J/kg), natychmiast wznowić RKO 15:2 i w trakcie uciśnięć założyć dostęp doszpikowy (i.o.), skoro dwie próby dożylne się nie powiodły",
+          "next": "krok-5",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "17",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Po 2 minutach RKO wykonuje się kolejne wyładowanie tą samą energią 4 J/kg i natychmiast wraca do uciśnięć. Jeśli dostęp dożylny jest trudny lub nie udaje się po 1–2 minutach albo 2 próbach, u dziecka w zatrzymaniu krążenia zakłada się dostęp doszpikowy.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "poprawna",
+          "timeBonusMax": 10
+        },
+        {
+          "id": "opt-kolejne-iv",
+          "label": "Wykonać 2. wyładowanie 80 J, ale przerwać uciśnięcia na minutę, aby partner po raz trzeci i czwarty próbował założyć dostęp dożylny",
+          "next": "krok-5",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Kolejne próby dożylne po dwóch niepowodzeniach i przerwy w uciśnięciach pogarszają perfuzję. Po 2 nieudanych próbach lub 1–2 minutach należy przejść na dostęp doszpikowy, zakładany bez przerywania RKO.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        },
+        {
+          "id": "opt-150j",
+          "label": "Wykonać 2. wyładowanie energią 150 J, bo pierwsze 80 J nie zadziałało",
+          "next": "krok-5",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Drugie wyładowanie wykonuje się tą samą energią 4 J/kg, czyli 80 J. 150 J to energia z zakresu dorosłych; zwiększanie energii rozważa się dopiero przy opornym zapisie wymagającym więcej niż pięciu wyładowań.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "opt-adrenalina-po-2",
+          "label": "Wykonać 2. wyładowanie i od razu podać adrenalinę 0,2 mg i.o., przed trzecim wyładowaniem",
+          "next": "krok-5",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Przy zapisie wymagającym wyładowań adrenalinę podaje się dopiero po 3. nieskutecznym wyładowaniu. Wcześniejsze podanie leku nie zastępuje defibrylacji i zaburza kolejność algorytmu.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        }
+      ]
+    },
+    "krok-5": {
+      "id": "krok-5",
+      "type": "decision",
+      "stepTitle": "Krok 5 · Trzecie wyładowanie i przygotowanie do farmakoterapii",
+      "description": "Dostęp doszpikowy w bliższej części kości piszczelowej jest założony i drożny. Minęły kolejne 2 minuty RKO 15:2. Na krótkiej przerwie zapis nadal jest szybki, chaotyczny i nieregularny, bez zespołów QRS. EtCO₂ podczas uciśnięć ok. 16 mmHg.",
+      "situation": "Dostęp i.o. drożny. Zapis nadal chaotyczny i nieregularny, bez zespołów QRS.",
+      "question": "Co robisz w tym cyklu?",
+      "timeLimitSec": 20,
+      "timeoutNext": "krok-6",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Opóźnienie 3. wyładowania i przygotowania leków osłabia dalszą resuscytację. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Jakość perfuzji podczas RKO spada.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "11",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "16",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-3-wyladowanie",
+          "label": "Wykonać 3. wyładowanie 80 J (4 J/kg), natychmiast wznowić RKO 15:2, przygotować adrenalinę i amiodaron w dawkach na kilogram oraz przeanalizować odwracalne przyczyny (4H i 4T)",
+          "next": "krok-6",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "16",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Po 3. nieskutecznym wyładowaniu, w trakcie 2 minut RKO, podaje się adrenalinę 10 µg/kg i amiodaron 5 mg/kg i.v./i.o. Równolegle szuka się odwracalnych przyczyn zatrzymania krążenia: hipoksji, hipowolemii, hipo- lub hiperkaliemii i innych zaburzeń metabolicznych, hipotermii oraz odmy prężnej, tamponady, toksyn i zakrzepicy.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "poprawna",
+          "timeBonusMax": 10
+        },
+        {
+          "id": "opt-dorosle-dawki-przygotuj",
+          "label": "Wykonać 3. wyładowanie 80 J i przygotować adrenalinę 1 mg oraz amiodaron 300 mg – dawki z algorytmu dla dorosłych",
+          "next": "krok-6",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Dawki dla dorosłych nie są punktem wyjścia u dziecka. U dziecka 20 kg adrenalina 1 mg to ok. 5 razy za dużo, a amiodaron 300 mg 3 razy za dużo. Dawki liczy się na kilogram: 10 µg/kg i 5 mg/kg.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        },
+        {
+          "id": "opt-przerwa-intubacja",
+          "label": "Przerwać uciśnięcia na 40 sekund, aby spokojnie zaintubować dziecko przed 3. wyładowaniem",
+          "next": "krok-6",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Długa przerwa w uciśnięciach dla intubacji obniża perfuzję wieńcową i mózgową. Drogi oddechowe zabezpiecza się bez przerywania uciśnięć, a wentylację workiem z maską można prowadzić w schemacie 15:2.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "opt-wodoroweglan",
+          "label": "Wykonać 3. wyładowanie i podać rutynowo wodorowęglan sodu 8,4% i.o. przeciw kwasicy",
+          "next": "krok-6",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Wodorowęglanu sodu nie podaje się rutynowo w zatrzymaniu krążenia. Jest rozważany w szczególnych sytuacjach, np. w hiperkaliemii lub zatruciu niektórymi lekami.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        }
+      ]
+    },
+    "krok-6": {
+      "id": "krok-6",
+      "type": "drugSelection",
+      "stepTitle": "Krok 6 · Farmakoterapia po 3. wyładowaniu – dawki na kilogram",
+      "description": "Trwa 2-minutowy cykl RKO 15:2 po 3. wyładowaniu. Dostęp doszpikowy jest drożny. Dziecko waży 20 kg (masa znana od ojca). Wybierz właściwe leki z ampularium ratownika medycznego, a dla wybranych leków wskaż dawkę i drogę podania.",
+      "situation": "Cykl RKO bezpośrednio po 3. nieskutecznym wyładowaniu. Dostęp i.o. drożny, EtCO₂ 16 mmHg. Masa dziecka 20 kg.",
+      "question": "Które leki, w jakiej dawce i jaką drogą podajesz po 3. wyładowaniu dziecku o masie 20 kg?",
+      "timeLimitSec": 90,
+      "timeoutNext": "krok-6b",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak podania leków po 3. wyładowaniu zmniejsza szanse na skuteczną kolejną defibrylację.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Brak wsparcia farmakologicznego podczas kolejnego cyklu RKO.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "12",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "16",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "groups": [
+        {
+          "id": "resuscytacyjne",
+          "label": "Leki resuscytacyjne",
+          "required": true
+        },
+        {
+          "id": "antyarytmiczne",
+          "label": "Leki antyarytmiczne",
+          "required": true
+        },
+        {
+          "id": "inne",
+          "label": "Pozostałe leki z ampularium ZRM",
+          "required": false
+        }
+      ],
+      "items": [
+        {
+          "id": "lp-adrenalina",
+          "label": "Adrenalina (Epinephrinum), roztwór do wstrzykiwań 1 mg/ml",
+          "group": "resuscytacyjne",
+          "correct": true,
+          "grade": "poprawna",
+          "explanation": "Po 3. nieskutecznym wyładowaniu u dziecka podaje się adrenalinę 10 µg/kg (0,01 mg/kg) i.v./i.o., maksymalnie 1 mg, a następnie przepłukuje dostęp.",
+          "source": "ERC 2025 Paediatric Life Support (adrenalina 10 µg/kg, maks. 1 mg, i.v./i.o., z przepłukaniem); ChPL adrenalina, roztwór do wstrzykiwań 1 mg/ml, Rejestr Produktów Leczniczych, pkt 4.2; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "doseStep": {
+            "question": "Adrenalina (Epinephrinum): jaką dawkę i drogę podania wybierasz dla dziecka 20 kg?",
+            "options": [
+              {
+                "id": "adr-02-io",
+                "label": "0,2 mg (200 µg = 10 µg/kg) i.o., a następnie przepłukanie dostępu 0,9% NaCl",
+                "next": "krok-6b",
+                "correct": true,
+                "critical": false,
+                "grade": "poprawna",
+                "stageDelta": 0,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "17",
+                    "trend": "up"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "Dawka adrenaliny u dziecka w zatrzymaniu krążenia to 10 µg/kg: 10 µg/kg × 20 kg = 200 µg = 0,2 mg, podane doszpikowo lub dożylnie i przepłukane.",
+                "source": "ERC 2025 Paediatric Life Support (adrenalina 10 µg/kg, maks. 1 mg, i.v./i.o., z przepłukaniem); ChPL adrenalina, roztwór do wstrzykiwań 1 mg/ml, Rejestr Produktów Leczniczych, pkt 4.2; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+              },
+              {
+                "id": "adr-1mg-io",
+                "label": "1 mg i.o. – dawka z algorytmu dla dorosłych",
+                "next": "krok-6b",
+                "correct": false,
+                "critical": true,
+                "grade": "błąd krytyczny",
+                "stageDelta": -2,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "9",
+                    "trend": "down"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "1 mg to dawka dla dorosłego. U dziecka 20 kg odpowiada to 50 µg/kg, czyli ok. 5 razy więcej niż zalecane 10 µg/kg (0,2 mg).",
+                "source": "ERC 2025 Paediatric Life Support (adrenalina 10 µg/kg, maks. 1 mg, i.v./i.o., z przepłukaniem); ChPL adrenalina, roztwór do wstrzykiwań 1 mg/ml, Rejestr Produktów Leczniczych, pkt 4.2; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+                "criticalOutcome": "nzk"
+              },
+              {
+                "id": "adr-002-io",
+                "label": "0,02 mg (20 µg) i.o.",
+                "next": "krok-6b",
+                "correct": false,
+                "critical": true,
+                "grade": "błąd krytyczny",
+                "stageDelta": -2,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "9",
+                    "trend": "down"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "0,02 mg u dziecka 20 kg to 1 µg/kg, czyli 10 razy mniej niż zalecane 10 µg/kg (0,2 mg). Takie niedodawkowanie jest błędem krytycznym.",
+                "source": "ERC 2025 Paediatric Life Support (adrenalina 10 µg/kg, maks. 1 mg, i.v./i.o., z przepłukaniem); ChPL adrenalina, roztwór do wstrzykiwań 1 mg/ml, Rejestr Produktów Leczniczych, pkt 4.2; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+                "criticalOutcome": "nzk"
+              },
+              {
+                "id": "adr-02-im",
+                "label": "0,2 mg domięśniowo (i.m.) w przednio-boczną część uda",
+                "next": "krok-6b",
+                "correct": false,
+                "critical": true,
+                "grade": "błąd krytyczny",
+                "stageDelta": -2,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "9",
+                    "trend": "down"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "Droga domięśniowa jest stosowana w anafilaksji. W zatrzymaniu krążenia lek musi trafić do krążenia centralnego, dlatego podaje się go dożylnie lub doszpikowo.",
+                "source": "ERC 2025 Paediatric Life Support (adrenalina 10 µg/kg, maks. 1 mg, i.v./i.o., z przepłukaniem); ChPL adrenalina, roztwór do wstrzykiwań 1 mg/ml, Rejestr Produktów Leczniczych, pkt 4.2; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+                "criticalOutcome": "nzk"
+              }
+            ]
+          }
+        },
+        {
+          "id": "lp-amiodaron",
+          "label": "Amiodaron (Amiodaroni hydrochloridum), roztwór do wstrzykiwań 150 mg/3 ml",
+          "group": "antyarytmiczne",
+          "correct": true,
+          "grade": "poprawna",
+          "explanation": "Po 3. nieskutecznym wyładowaniu u dziecka podaje się amiodaron 5 mg/kg i.v./i.o., maksymalnie 300 mg, a następnie przepłukuje dostęp.",
+          "source": "ERC 2025 Paediatric Life Support (amiodaron 5 mg/kg, maks. 300 mg, i.v./i.o. po 3. wyładowaniu); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "doseStep": {
+            "question": "Amiodaron (Amiodaroni hydrochloridum): jaką dawkę i drogę podania wybierasz dla dziecka 20 kg po 3. wyładowaniu?",
+            "options": [
+              {
+                "id": "amio-100-io",
+                "label": "100 mg (5 mg/kg) i.o., a następnie przepłukanie dostępu",
+                "next": "krok-6b",
+                "correct": true,
+                "critical": false,
+                "grade": "poprawna",
+                "stageDelta": 0,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "17",
+                    "trend": "up"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "Pierwsza dawka amiodaronu u dziecka to 5 mg/kg: 5 mg/kg × 20 kg = 100 mg, dożylnie lub doszpikowo, z przepłukaniem dostępu.",
+                "source": "ERC 2025 Paediatric Life Support (amiodaron 5 mg/kg, maks. 300 mg, i.v./i.o. po 3. wyładowaniu); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+              },
+              {
+                "id": "amio-300-io",
+                "label": "300 mg i.o. – dawka z algorytmu dla dorosłych",
+                "next": "krok-6b",
+                "correct": false,
+                "critical": true,
+                "grade": "błąd krytyczny",
+                "stageDelta": -2,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "9",
+                    "trend": "down"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "300 mg to pierwsza dawka dla dorosłego i jednocześnie maksymalna dawka u dziecka. U dziecka 20 kg odpowiada to 15 mg/kg, czyli 3 razy więcej niż zalecane 5 mg/kg (100 mg).",
+                "source": "ERC 2025 Paediatric Life Support (amiodaron 5 mg/kg, maks. 300 mg, i.v./i.o. po 3. wyładowaniu); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+                "criticalOutcome": "nzk"
+              },
+              {
+                "id": "amio-20-io",
+                "label": "20 mg (1 mg/kg) i.o.",
+                "next": "krok-6b",
+                "correct": false,
+                "critical": true,
+                "grade": "błąd krytyczny",
+                "stageDelta": -2,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "9",
+                    "trend": "down"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "20 mg u dziecka 20 kg to 1 mg/kg, czyli 5 razy mniej niż zalecane 5 mg/kg (100 mg). Niedodawkowanie leku antyarytmicznego jest błędem krytycznym.",
+                "source": "ERC 2025 Paediatric Life Support (amiodaron 5 mg/kg, maks. 300 mg, i.v./i.o. po 3. wyładowaniu); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+                "criticalOutcome": "nzk"
+              },
+              {
+                "id": "amio-100-im",
+                "label": "100 mg (5 mg/kg) i.o., rozcieńczone w 0,9% NaCl",
+                "next": "krok-6b",
+                "correct": false,
+                "critical": false,
+                "grade": "błąd niekrytyczny",
+                "stageDelta": -1,
+                "paramsAfter": {
+                  "spo2": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "oddech": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "tetno": {
+                    "value": "0",
+                    "trend": "none"
+                  },
+                  "rr": {
+                    "value": "—",
+                    "trend": "none"
+                  },
+                  "etco2": {
+                    "value": "11",
+                    "trend": "down"
+                  },
+                  "avpu": {
+                    "value": "U",
+                    "trend": "none"
+                  }
+                },
+                "explanation": "Typowy błąd: użycie do rozcieńczenia chlorku sodu, który najczęściej jest pod ręką. Amiodaron wykazuje niezgodność z 0,9% NaCl; w resuscytacji rozcieńcza się go w 5% roztworze glukozy. Źródło: ChPL amiodaron, RPL, pkt 4.2; ERC 2025 Paediatric Life Support, leki w zatrzymaniu krążenia u dziecka.",
+                "source": "ChPL amiodaron, RPL, pkt 4.2; ERC 2025 Paediatric Life Support, leki w zatrzymaniu krążenia u dziecka; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+              }
+            ]
+          }
+        },
+        {
+          "id": "lp-lidokaina",
+          "label": "Lidokaina (Lidocaini hydrochloridum), roztwór do wstrzykiwań 20 mg/ml",
+          "group": "antyarytmiczne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Lidokaina 1 mg/kg i.v. może być alternatywą tylko wtedy, gdy amiodaron jest niedostępny albo lokalnie zdecydowano o jej stosowaniu. Tutaj amiodaron jest dostępny.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+        },
+        {
+          "id": "lp-atropina",
+          "label": "Atropina (Atropini sulfas), roztwór do wstrzykiwań 0,5 mg/ml",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Atropiny nie stosuje się rutynowo w zatrzymaniu krążenia. Nie zastępuje adrenaliny ani amiodaronu po 3. wyładowaniu.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+        },
+        {
+          "id": "lp-wodoroweglan",
+          "label": "Sodu wodorowęglan 8,4% (Natrii hydrogenocarbonas), roztwór do wstrzykiwań",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Wodorowęglanu sodu nie podaje się rutynowo w zatrzymaniu krążenia; rozważa się go w szczególnych sytuacjach, np. w hiperkaliemii lub niektórych zatruciach.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+        },
+        {
+          "id": "lp-nacl",
+          "label": "Sodu chlorek 0,9% (Natrii chloridum 0,9 %), roztwór do wlewu dożylnego",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "0,9% NaCl służy do przepłukania dostępu po leku, ale sam nie jest lekiem resuscytacyjnym po 3. wyładowaniu. Bolus płynów podaje się przy podejrzeniu hipowolemii.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+        },
+        {
+          "id": "lp-glukoza20",
+          "label": "Glukoza 20% (Glucosum 20 %), roztwór do wstrzykiwań",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Glikemia dziecka wynosi 104 mg/dl, więc nie ma hipoglikemii. Glukozy nie podaje się rutynowo w zatrzymaniu krążenia.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+        },
+        {
+          "id": "lp-metoprolol",
+          "label": "Amiodaron (Amiodaroni hydrochloridum) – 5 mg i.o., bez przeliczenia dawki 5 mg/kg na masę dziecka 20 kg",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "krytyczny",
+          "grade": "błąd krytyczny",
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Typowy błąd: pomylenie dawki na kilogram masy ciała z dawką całkowitą. Dziecko o masie 20 kg powinno otrzymać 5 mg/kg, czyli 100 mg amiodaronu; 5 mg to dawka 20-krotnie za mała i nieskuteczna w opornym migotaniu komór. Źródło: ERC 2025 Paediatric Life Support, leki w zatrzymaniu krążenia u dziecka.",
+          "source": "ERC 2025 Paediatric Life Support, leki w zatrzymaniu krążenia u dziecka; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "lp-magnez",
+          "label": "Magnezu siarczan (Magnesii sulfas), roztwór do wstrzykiwań 200 mg/ml",
+          "group": "inne",
+          "correct": false,
+          "errorSeverity": "niekrytyczny",
+          "grade": "błąd niekrytyczny",
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Siarczan magnezu rozważa się w szczególnych sytuacjach, np. w szczególnych zaburzeniach rytmu typu torsade de pointes lub przy hipomagnezemii, a nie rutynowo po 3. wyładowaniu.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+        }
+      ],
+      "paramsAfterCombos": [
+        {
+          "id": "adr-plus-amio",
+          "allOf": [
+            [
+              "lp-adrenalina"
+            ],
+            [
+              "lp-amiodaron"
+            ]
+          ],
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "18",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "message": "Podano adrenalinę 0,2 mg i.o. i amiodaron 100 mg i.o., każdy lek z przepłukaniem dostępu. EtCO₂ podczas uciśnięć wzrosło do 18 mmHg."
+        }
+      ],
+      "noSelection": {
+        "grade": "błąd niekrytyczny",
+        "stageDelta": -1,
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "12",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        },
+        "explanation": "Pominięcie farmakoterapii po 3. wyładowaniu obniża skuteczność dalszej resuscytacji."
+      },
+      "finish": {
+        "label": "Zakończ podawanie leków i przejdź do przeliczenia objętości",
+        "next": "krok-6b"
+      },
+      "next": "krok-6b",
+      "scoring": {
+        "rule": "Wymagane jest podanie adrenaliny 0,2 mg (10 µg/kg) i.o. oraz amiodaronu 100 mg (5 mg/kg) i.o. Błędny lek lub błędna dawka obniża wynik i wpływa na jakość perfuzji podczas RKO.",
+        "missingRequiredOneError": true,
+        "stepOmission": {
+          "oneError": true,
+          "severity": "błąd niekrytyczny",
+          "appliesTo": "pominięcie całego kroku"
+        }
+      },
+      "explanation": "Po 3. nieskutecznym wyładowaniu u dziecka podaje się adrenalinę 10 µg/kg (maks. 1 mg) i amiodaron 5 mg/kg (maks. 300 mg) i.v./i.o., z przepłukaniem po każdym leku. Dla 20 kg to 0,2 mg adrenaliny i 100 mg amiodaronu.",
+      "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+    },
+    "krok-6b": {
+      "id": "krok-6b",
+      "type": "decision",
+      "stepTitle": "Krok 6b · Przeliczenie objętości adrenaliny",
+      "description": "Partner przygotowuje adrenalinę. W ampularium jest adrenalina 1 mg/ml (1 mg w 1 ml). Po 10-krotnym rozcieńczeniu powstaje roztwór 0,1 mg/ml (1:10 000). Dawka dla dziecka 20 kg to 0,2 mg (10 µg/kg).",
+      "situation": "Adrenalina 1 mg/ml rozcieńczona 10-krotnie do 0,1 mg/ml. Dawka 0,2 mg dla dziecka 20 kg.",
+      "question": "Jaką objętość roztworu adrenaliny 0,1 mg/ml (1:10 000) nabierasz, aby podać 0,2 mg?",
+      "timeLimitSec": 25,
+      "timeoutNext": "krok-7",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak przeliczenia objętości w wyznaczonym czasie zwiększa ryzyko błędu dawki. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Podanie leku się opóźnia.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "11",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "18",
+          "trend": "up"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": "2 ml roztworu 0,1 mg/ml",
+          "next": "krok-7",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "18",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "0,2 mg ÷ 0,1 mg/ml = 2 ml. Rozcieńczenie 1:10 000 ułatwia dokładne odmierzenie małej dawki u dziecka.",
+          "source": "ERC 2025 Paediatric Life Support (adrenalina 10 µg/kg, maks. 1 mg, i.v./i.o., z przepłukaniem); ChPL adrenalina, roztwór do wstrzykiwań 1 mg/ml, Rejestr Produktów Leczniczych, pkt 4.2; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "poprawna",
+          "timeBonusMax": 10
+        },
+        {
+          "id": "b",
+          "label": "0,2 ml roztworu 0,1 mg/ml",
+          "next": "krok-7",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "0,2 ml roztworu 0,1 mg/ml zawiera tylko 0,02 mg adrenaliny, czyli 10 razy mniej niż 0,2 mg. To typowa pomyłka o rząd wielkości.",
+          "source": "ERC 2025 Paediatric Life Support (adrenalina 10 µg/kg, maks. 1 mg, i.v./i.o., z przepłukaniem); ChPL adrenalina, roztwór do wstrzykiwań 1 mg/ml, Rejestr Produktów Leczniczych, pkt 4.2; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "c",
+          "label": "10 ml roztworu 0,1 mg/ml",
+          "next": "krok-7",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "10 ml roztworu 0,1 mg/ml zawiera 1 mg adrenaliny, czyli dawkę dla dorosłego – u dziecka 20 kg ok. 5 razy za dużo.",
+          "source": "ERC 2025 Paediatric Life Support (adrenalina 10 µg/kg, maks. 1 mg, i.v./i.o., z przepłukaniem); ChPL adrenalina, roztwór do wstrzykiwań 1 mg/ml, Rejestr Produktów Leczniczych, pkt 4.2; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "d",
+          "label": "2 ml roztworu 1 mg/ml bez rozcieńczenia",
+          "next": "krok-7",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "2 ml roztworu 1 mg/ml zawiera 2 mg adrenaliny, czyli 10 razy więcej niż 0,2 mg. Objętość oblicza się dla stężenia roztworu, który rzeczywiście podajemy.",
+          "source": "ERC 2025 Paediatric Life Support (adrenalina 10 µg/kg, maks. 1 mg, i.v./i.o., z przepłukaniem); ChPL adrenalina, roztwór do wstrzykiwań 1 mg/ml, Rejestr Produktów Leczniczych, pkt 4.2; Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        }
+      ]
+    },
+    "krok-7": {
+      "id": "krok-7",
+      "type": "decision",
+      "stepTitle": "Krok 7 · Czwarte wyładowanie i kontynuacja RKO",
+      "description": "Minęły 2 minuty RKO 15:2 od podania leków. Na krótkiej przerwie zapis nadal jest szybki, chaotyczny i nieregularny, bez zespołów QRS. EtCO₂ podczas uciśnięć ok. 18 mmHg. Dziecko nadal nie ma oznak życia.",
+      "situation": "Zapis nadal chaotyczny i nieregularny, bez zespołów QRS. EtCO₂ 18 mmHg.",
+      "question": "Jak postępujesz w tym cyklu?",
+      "timeLimitSec": 20,
+      "timeoutNext": "krok-8",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Opóźnienie kolejnego wyładowania wydłuża czas nieskutecznej perfuzji. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Jakość perfuzji podczas RKO spada.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "11",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "18",
+          "trend": "up"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-4-wyladowanie",
+          "label": "Wykonać 4. wyładowanie 80 J (4 J/kg), natychmiast wznowić RKO 15:2 na 2 minuty i zmieniać osobę uciskającą, aby utrzymać jakość uciśnięć",
+          "next": "krok-8",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "18",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Przy utrzymującym się zapisie wymagającym wyładowań co 2 minuty wykonuje się kolejne pojedyncze wyładowanie 4 J/kg i natychmiast wraca do RKO. Zmiana osoby uciskającej co 2 minuty zapobiega zmęczeniu i spadkowi jakości uciśnięć.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "poprawna",
+          "timeBonusMax": 10
+        },
+        {
+          "id": "opt-4-sprawdz-tetno",
+          "label": "Po 4. wyładowaniu od razu sprawdzić tętno i rytm, a uciśnięcia wznowić dopiero po ocenie",
+          "next": "krok-8",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Zaraz po wyładowaniu nie ocenia się rytmu ani tętna – natychmiast wraca się do uciśnięć na 2 minuty, chyba że pojawią się wyraźne oznaki życia.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        },
+        {
+          "id": "opt-4-druga-adr",
+          "label": "Wykonać 4. wyładowanie i podać drugą dawkę adrenaliny 0,2 mg i.o., 2 minuty po pierwszej",
+          "next": "krok-8",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Adrenalinę powtarza się co 4 minuty, czyli co drugi cykl 2-minutowy. Druga dawka przypada po 5. wyładowaniu.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        },
+        {
+          "id": "opt-4-dorosla",
+          "label": "Wykonać 4. wyładowanie energią 200 J, bo poprzednie wyładowania 80 J były nieskuteczne",
+          "next": "krok-8",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Kolejne wyładowania wykonuje się energią 4 J/kg, czyli 80 J. Stopniowe zwiększanie energii do 8 J/kg rozważa się dopiero wtedy, gdy potrzeba więcej niż pięciu wyładowań.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        }
+      ]
+    },
+    "krok-8": {
+      "id": "krok-8",
+      "type": "decision",
+      "stepTitle": "Krok 8 · Piąte wyładowanie i druga dawka leków",
+      "description": "Wykonano 4. wyładowanie i 2 minuty RKO 15:2. Zapis nadal jest szybki, chaotyczny i nieregularny, bez zespołów QRS. Od pierwszej dawki adrenaliny minęły ok. 4 minuty.",
+      "situation": "Po 4. wyładowaniu zapis nadal chaotyczny i nieregularny, bez zespołów QRS. Dostęp i.o. drożny.",
+      "question": "Co robisz po 5. wyładowaniu?",
+      "timeLimitSec": 20,
+      "timeoutNext": "krok-9",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Opóźnienie 5. wyładowania i drugiej dawki leków osłabia dalszą resuscytację. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Jakość perfuzji podczas RKO spada.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "11",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "18",
+          "trend": "up"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-5-drugie-dawki",
+          "label": "Wykonać 5. wyładowanie 80 J, natychmiast wznowić RKO 15:2 i podać drugą dawkę adrenaliny 0,2 mg (10 µg/kg) i.o. oraz drugą dawkę amiodaronu 100 mg (5 mg/kg) i.o., z przepłukaniem po każdym leku",
+          "next": "krok-9",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "18",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Po 5. nieskutecznym wyładowaniu podaje się drugą dawkę adrenaliny 10 µg/kg (maks. 1 mg) i drugą dawkę amiodaronu 5 mg/kg (maks. 150 mg). Dla 20 kg to ponownie 0,2 mg i 100 mg.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "poprawna",
+          "timeBonusMax": 10
+        },
+        {
+          "id": "opt-5-amio-300",
+          "label": "Wykonać 5. wyładowanie i podać drugą dawkę amiodaronu 300 mg i.o.",
+          "next": "krok-9",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Druga dawka amiodaronu u dziecka to 5 mg/kg, maksymalnie 150 mg. 300 mg u dziecka 20 kg to 15 mg/kg, czyli 3 razy więcej niż zalecane 100 mg.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "opt-5-atropina",
+          "label": "Wykonać 5. wyładowanie i podać atropinę zamiast drugiej dawki adrenaliny",
+          "next": "krok-9",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Atropiny nie stosuje się rutynowo w zatrzymaniu krążenia. Po 5. wyładowaniu wskazana jest druga dawka adrenaliny i amiodaronu.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        },
+        {
+          "id": "opt-5-koniec",
+          "label": "Po 5. wyładowaniu zakończyć resuscytację, bo pięć wyładowań bez efektu oznacza brak szans",
+          "next": "krok-9",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "8",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Sama liczba wyładowań nie jest wskazaniem do zakończenia resuscytacji dziecka. Decyzję o zakończeniu podejmuje się według odrębnych kryteriów, a przy opornym zapisie rozważa się m.in. transport do ośrodka z możliwością leczenia pozaustrojowego.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        }
+      ]
+    },
+    "krok-9": {
+      "id": "krok-9",
+      "type": "decision",
+      "stepTitle": "Krok 9 · Nagły wzrost EtCO₂ podczas RKO",
+      "description": "Po 5. wyładowaniu i drugiej dawce leków trwa RKO 15:2. Po niespełna minucie EtCO₂ gwałtownie wzrosło z 18 do 40 mmHg. Na krótkiej ocenie ekranu pojawił się regularny, zorganizowany zapis z zespołami QRS o częstości ok. 110/min.",
+      "situation": "EtCO₂ wzrosło nagle do 40 mmHg. Na monitorze regularny, zorganizowany zapis z zespołami QRS ok. 110/min.",
+      "question": "Jakie jest Twoje natychmiastowe działanie?",
+      "timeLimitSec": 15,
+      "timeoutNext": "krok-10",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak rozpoznania powrotu krążenia w wyznaczonym czasie opóźnia opiekę poresuscytacyjną. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Opóźnia się ocena dziecka po powrocie krążenia.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "40",
+            "trend": "up"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "40",
+          "trend": "up"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-ocena-rosc",
+          "label": "Dokończyć cykl, a przy ocenie rytmu sprawdzić oznaki życia i tętno centralne (do 10 s); po potwierdzeniu tętna przerwać uciśnięcia i rozpocząć ocenę ABCDE po powrocie krążenia",
+          "next": "krok-10",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "99",
+              "trend": "up"
+            },
+            "oddech": {
+              "value": "16",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "112",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "98/60",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "40",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Nagły wzrost EtCO₂ i pojawienie się zorganizowanego zapisu to sygnały powrotu spontanicznego krążenia. Należy potwierdzić oznaki życia i tętno centralne, a następnie przejść do opieki poresuscytacyjnej.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "poprawna",
+          "timeBonusMax": 10
+        },
+        {
+          "id": "opt-6-wyladowanie",
+          "label": "Wykonać zapobiegawczo 6. wyładowanie 80 J, aby utrwalić rytm",
+          "next": "nzk-1",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Wyładowanie przy zorganizowanym rytmie z powracającym krążeniem może wywołać ponowne zatrzymanie krążenia. Najpierw ocenia się oznaki życia i tętno.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "opt-kolejna-adr",
+          "label": "Podać kolejną dawkę adrenaliny 0,2 mg i.o. w szybkim bolusie, aby wzmocnić krążenie",
+          "next": "krok-10",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "94",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "20",
+              "trend": "up"
+            },
+            "tetno": {
+              "value": "160",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "128/80",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "40",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Bolus adrenaliny w dawce resuscytacyjnej u dziecka z powracającym krążeniem grozi gwałtowną tachykardią, wzrostem ciśnienia i nawrotem groźnej arytmii.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "continue"
+        },
+        {
+          "id": "opt-odlacz",
+          "label": "Odłączyć elektrody i natychmiast przenieść dziecko do ambulansu bez dalszej oceny",
+          "next": "krok-10",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "90",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "10",
+              "trend": "up"
+            },
+            "tetno": {
+              "value": "128",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "86/52",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "48",
+              "trend": "up"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Dziecko po powrocie krążenia jest niestabilne. Wymaga ciągłego monitorowania z gotowością do ponownej defibrylacji, utrzymania wentylacji i pełnej oceny ABCDE.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "continue"
+        }
+      ]
+    },
+    "krok-10": {
+      "id": "krok-10",
+      "type": "assessment",
+      "subtype": "reassessment",
+      "stepTitle": "Krok 10 · Ponowna ocena po powrocie krążenia (ABCDE)",
+      "description": "Tętno na tętnicy szyjnej jest wyczuwalne – dziecko uzyskało powrót spontanicznego krążenia. Nadal nie reaguje, jest wentylowane workiem z maską z tlenem 100% z okresu resuscytacji, SpO₂ 99%. Przeprowadź pełną ponowną ocenę ABCDE, w tym glikemię i temperaturę.",
+      "situation": "Dziecko po powrocie krążenia, nieprzytomne, wentylowane workiem z maską. Ojciec stoi obok.",
+      "question": "Co oceniasz i mierzysz ponownie po powrocie krążenia?",
+      "timeLimitSec": 90,
+      "timeoutNext": "krok-11",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak ponownej oceny po powrocie krążenia grozi przeoczeniem hipoksemii, hipotensji, hipoglikemii lub nawrotu zatrzymania krążenia.",
+        "source": "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Stan dziecka po powrocie krążenia pozostaje nieoceniony.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "100",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "16",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "110",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "98/60",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "40",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "monitorHidden": false,
+      "params": {
+        "spo2": {
+          "value": "99",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "16",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "110",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "98/60",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "40",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "groups": [
+        {
+          "id": "spo2",
+          "label": "Saturacja i tętno (pulsoksymetr)",
+          "required": true,
+          "missingCritical": true,
+          "criticalOutcome": "continue"
+        },
+        {
+          "id": "oddech",
+          "label": "Drogi oddechowe, wentylacja i kapnografia",
+          "required": true,
+          "missingCritical": false
+        },
+        {
+          "id": "cisnienie",
+          "label": "Ciśnienie tętnicze i perfuzja",
+          "required": true,
+          "missingCritical": false
+        },
+        {
+          "id": "ekg12",
+          "label": "EKG 12-odprowadzeniowe po powrocie krążenia",
+          "required": true,
+          "missingCritical": false
+        },
+        {
+          "id": "metaboliczne",
+          "label": "Glikemia i temperatura",
+          "required": true,
+          "missingCritical": false
+        },
+        {
+          "id": "przytomnosc",
+          "label": "Przytomność (AVPU) i źrenice",
+          "required": false,
+          "missingCritical": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "r-pulsoksymetr",
+          "label": "Pulsoksymetr (SpO₂ i tętno)",
+          "group": "spo2",
+          "delaySec": 5,
+          "reveals": [
+            "spo2",
+            "tetno"
+          ],
+          "result": "SpO₂ 99% przy wentylacji tlenem 100%, tętno 110/min."
+        },
+        {
+          "id": "r-oddech",
+          "label": "Ocena dróg oddechowych i wentylacji",
+          "group": "oddech",
+          "delaySec": 10,
+          "reveals": [
+            "oddech"
+          ],
+          "result": "Drogi oddechowe drożne, klatka piersiowa unosi się symetrycznie przy wentylacji workiem z maską ok. 16/min."
+        },
+        {
+          "id": "r-etco2",
+          "label": "Kapnografia (EtCO₂)",
+          "group": "oddech",
+          "delaySec": 5,
+          "reveals": [
+            "etco2"
+          ],
+          "result": "EtCO₂ 40 mmHg, prawidłowy kształt fali kapnograficznej."
+        },
+        {
+          "id": "r-nibp",
+          "label": "Ciśnieniomierz z mankietem dziecięcym (NIBP) i nawrót kapilarny",
+          "group": "cisnienie",
+          "delaySec": 25,
+          "reveals": [
+            "rr"
+          ],
+          "result": "Ciśnienie tętnicze 98/60 mmHg, nawrót kapilarny ok. 3 s."
+        },
+        {
+          "id": "r-ekg",
+          "label": "EKG 12-odprowadzeniowe",
+          "group": "ekg12",
+          "delaySec": 10,
+          "reveals": [],
+          "result": "Rytm miarowy ok. 110/min, bez cech niedokrwienia. Zapis do przekazania i oceny w szpitalu."
+        },
+        {
+          "id": "r-glikemia",
+          "label": "Glukometr (glikemia po powrocie krążenia)",
+          "group": "metaboliczne",
+          "delaySec": 15,
+          "reveals": [],
+          "required": true,
+          "result": "Glikemia 118 mg/dl – bez hipoglikemii."
+        },
+        {
+          "id": "r-temperatura",
+          "label": "Termometr (temperatura ciała)",
+          "group": "metaboliczne",
+          "delaySec": 15,
+          "reveals": [],
+          "result": "Temperatura 36,6°C – bez gorączki."
+        },
+        {
+          "id": "r-avpu",
+          "label": "Ocena przytomności (AVPU) i źrenic",
+          "group": "przytomnosc",
+          "delaySec": 5,
+          "reveals": [
+            "avpu"
+          ],
+          "result": "AVPU: U – dziecko nieprzytomne, źrenice równe, reagują na światło."
+        }
+      ],
+      "finish": {
+        "label": "Zakończ ponowną ocenę",
+        "next": "krok-11"
+      },
+      "next": "krok-11",
+      "scoring": {
+        "rule": "Po powrocie krążenia obowiązkowe jest sprawdzenie SpO₂ i tętna, wentylacji i EtCO₂, ciśnienia tętniczego, wykonanie 12-odprowadzeniowego EKG oraz kontrola glikemii i temperatury.",
+        "missingRequiredOneError": true,
+        "stepOmission": {
+          "oneError": true,
+          "severity": "najsurowszy brak w kroku",
+          "appliesTo": "pominięcie całego kroku oraz ponowna ocena po powrocie krążenia"
+        },
+        "partialMissing": {
+          "oneErrorPerMissingRequiredGroup": true
+        }
+      },
+      "paramsAfter": {
+        "spo2": {
+          "value": "99",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "16",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "110",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "98/60",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "40",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "paramsAfterIfMissingRequired": {
+        "spo2": {
+          "value": "93",
+          "trend": "down"
+        },
+        "oddech": {
+          "value": "16",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "120",
+          "trend": "up"
+        },
+        "rr": {
+          "value": "94/58",
+          "trend": "down"
+        },
+        "etco2": {
+          "value": "43",
+          "trend": "up"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "explanation": "Po powrocie krążenia dziecko ocenia się według ABCDE. Po uzyskaniu wiarygodnego pomiaru tlen miareczkuje się do SpO₂ 94–98%, utrzymuje normokapnię, kontroluje glikemię i leczy hipoglikemię, aktywnie zapobiega gorączce oraz ponownie analizuje odwracalne przyczyny 4H i 4T.",
+      "source": "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+    },
+    "krok-11": {
+      "id": "krok-11",
+      "type": "oxygenTherapy",
+      "stepTitle": "Krok 11 · Tlenoterapia celowana po powrocie krążenia",
+      "description": "Dziecko po powrocie krążenia jest nieprzytomne i wentylowane workiem z maską. Podczas resuscytacji podawano tlen 100%, a SpO₂ wynosi obecnie 99%. Dobierz sposób wentylacji i ustaw przepływ na reduktorze tak, aby osiągnąć SpO₂ 94–98% i uniknąć zarówno hipoksemii, jak i hiperoksji.",
+      "situation": "Dziecko nieprzytomne po powrocie krążenia, wentylowane workiem z maską. SpO₂ 99%, EtCO₂ 40 mmHg.",
+      "question": "Jak wentylujesz dziecko i jaki przepływ tlenu ustawiasz na reduktorze?",
+      "timeLimitSec": 45,
+      "timeoutNext": "krok-12",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak dostosowania tlenoterapii po powrocie krążenia utrzymuje hiperoksję (SpO₂ 99–100%).",
+        "source": "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Utrzymuje się hiperoksja.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "100",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "16",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "110",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "98/60",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "40",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "99",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "16",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "110",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "98/60",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "40",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "flowRange": {
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          12,
+          15,
+          25
+        ],
+        "unit": "l/min",
+        "valueType": "discrete",
+        "source": "Skala pokrętła reduktora tlenowego w ambulansie: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min."
+      },
+      "devices": [
+        {
+          "id": "bvm-maska",
+          "label": "Kontynuować wentylację workiem samorozprężalnym z maską i miareczkować tlen do SpO₂ 94–98%",
+          "interface": "worek samorozprężalny z maską",
+          "flowRange": {
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              12,
+              15,
+              25
+            ],
+            "unit": "l/min",
+            "valueType": "discrete",
+            "source": "Skala pokrętła reduktora tlenowego w ambulansie: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min."
+          },
+          "deviceGrade": "poprawna",
+          "deviceExplanation": "Nieprzytomne dziecko po powrocie krążenia wymaga dalszej wentylacji i miareczkowania tlenu do SpO₂ 94–98%, gdy tylko pomiar jest wiarygodny, z utrzymaniem normokapnii.",
+          "deviceSource": "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "flowBands": [
+            {
+              "min": 0,
+              "max": 0,
+              "values": [
+                0
+              ],
+              "severity": "krytyczny",
+              "critical": true,
+              "correct": false,
+              "stageDelta": -2,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "85",
+                  "trend": "down"
+                },
+                "oddech": {
+                  "value": "14",
+                  "trend": "none"
+                },
+                "tetno": {
+                  "value": "128",
+                  "trend": "up"
+                },
+                "rr": {
+                  "value": "88/54",
+                  "trend": "none"
+                },
+                "etco2": {
+                  "value": "44",
+                  "trend": "none"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Wentylacja bez tlenu (0 l/min) u dziecka po zatrzymaniu krążenia grozi hipoksemią i ponownym zatrzymaniem krążenia.",
+              "criticalOutcome": "continue"
+            },
+            {
+              "min": 1,
+              "max": 3,
+              "values": [
+                1,
+                2,
+                3
+              ],
+              "severity": "niekrytyczny",
+              "critical": false,
+              "correct": false,
+              "stageDelta": -1,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "91",
+                  "trend": "down"
+                },
+                "oddech": {
+                  "value": "16",
+                  "trend": "none"
+                },
+                "tetno": {
+                  "value": "118",
+                  "trend": "none"
+                },
+                "rr": {
+                  "value": "94/58",
+                  "trend": "none"
+                },
+                "etco2": {
+                  "value": "41",
+                  "trend": "none"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Zbyt mały przepływ tlenu do worka nie pozwala utrzymać SpO₂ w zakresie 94–98%."
+            },
+            {
+              "min": 4,
+              "max": 9,
+              "values": [
+                4,
+                5,
+                6,
+                7,
+                9
+              ],
+              "severity": "poprawna",
+              "critical": false,
+              "correct": true,
+              "stageDelta": 0,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "96",
+                  "trend": "down"
+                },
+                "oddech": {
+                  "value": "18",
+                  "trend": "none"
+                },
+                "tetno": {
+                  "value": "106",
+                  "trend": "down"
+                },
+                "rr": {
+                  "value": "100/62",
+                  "trend": "none"
+                },
+                "etco2": {
+                  "value": "39",
+                  "trend": "none"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Przepływ miareczkowany pozwala uzyskać SpO₂ w zakresie docelowym 94–98%."
+            },
+            {
+              "min": 12,
+              "max": 25,
+              "values": [
+                12,
+                15,
+                25
+              ],
+              "severity": "niekrytyczny",
+              "critical": false,
+              "correct": false,
+              "stageDelta": -1,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "100",
+                  "trend": "none"
+                },
+                "oddech": {
+                  "value": "16",
+                  "trend": "none"
+                },
+                "tetno": {
+                  "value": "110",
+                  "trend": "none"
+                },
+                "rr": {
+                  "value": "98/60",
+                  "trend": "none"
+                },
+                "etco2": {
+                  "value": "40",
+                  "trend": "none"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Utrzymywanie maksymalnego przepływu przy SpO₂ 99–100% oznacza hiperoksję, której po powrocie krążenia należy unikać."
+            }
+          ]
+        },
+        {
+          "id": "maska-biernie",
+          "label": "Przerwać wentylację i założyć dziecku maskę z rezerwuarem",
+          "interface": "maska z rezerwuarem",
+          "flowRange": {
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              12,
+              15,
+              25
+            ],
+            "unit": "l/min",
+            "valueType": "discrete",
+            "source": "Skala pokrętła reduktora tlenowego w ambulansie: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min."
+          },
+          "deviceGrade": "błąd krytyczny",
+          "deviceExplanation": "Nieprzytomne dziecko bez skutecznego własnego oddechu wymaga wentylacji, a nie samej biernej tlenoterapii.",
+          "deviceSource": "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "flowBands": [
+            {
+              "min": 0,
+              "max": 9,
+              "values": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                9
+              ],
+              "severity": "krytyczny",
+              "critical": true,
+              "correct": false,
+              "stageDelta": -2,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "85",
+                  "trend": "down"
+                },
+                "oddech": {
+                  "value": "14",
+                  "trend": "none"
+                },
+                "tetno": {
+                  "value": "128",
+                  "trend": "up"
+                },
+                "rr": {
+                  "value": "88/54",
+                  "trend": "none"
+                },
+                "etco2": {
+                  "value": "44",
+                  "trend": "none"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Przerwanie wentylacji u nieprzytomnego dziecka prowadzi do hipowentylacji i hipoksemii.",
+              "criticalOutcome": "nzk"
+            },
+            {
+              "min": 12,
+              "max": 25,
+              "values": [
+                12,
+                15,
+                25
+              ],
+              "severity": "krytyczny",
+              "critical": true,
+              "correct": false,
+              "stageDelta": -2,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "91",
+                  "trend": "down"
+                },
+                "oddech": {
+                  "value": "16",
+                  "trend": "none"
+                },
+                "tetno": {
+                  "value": "118",
+                  "trend": "none"
+                },
+                "rr": {
+                  "value": "94/58",
+                  "trend": "none"
+                },
+                "etco2": {
+                  "value": "41",
+                  "trend": "none"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Maska z rezerwuarem nie zastąpi wentylacji u nieprzytomnego dziecka bez skutecznego oddechu.",
+              "criticalOutcome": "nzk"
+            }
+          ],
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "wasy",
+          "label": "Przerwać wentylację i założyć wąsy tlenowe",
+          "interface": "wąsy tlenowe",
+          "flowRange": {
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              12,
+              15,
+              25
+            ],
+            "unit": "l/min",
+            "valueType": "discrete",
+            "source": "Skala pokrętła reduktora tlenowego w ambulansie: 0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15, 25 l/min."
+          },
+          "deviceGrade": "błąd krytyczny",
+          "deviceExplanation": "Wąsy tlenowe nie zapewniają wentylacji nieprzytomnemu dziecku po zatrzymaniu krążenia.",
+          "deviceSource": "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "flowBands": [
+            {
+              "min": 0,
+              "max": 25,
+              "values": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                9,
+                12,
+                15,
+                25
+              ],
+              "severity": "krytyczny",
+              "critical": true,
+              "correct": false,
+              "stageDelta": -2,
+              "paramsAfter": {
+                "spo2": {
+                  "value": "85",
+                  "trend": "down"
+                },
+                "oddech": {
+                  "value": "14",
+                  "trend": "none"
+                },
+                "tetno": {
+                  "value": "128",
+                  "trend": "up"
+                },
+                "rr": {
+                  "value": "88/54",
+                  "trend": "none"
+                },
+                "etco2": {
+                  "value": "44",
+                  "trend": "none"
+                },
+                "avpu": {
+                  "value": "U",
+                  "trend": "none"
+                }
+              },
+              "explanation": "Przerwanie wentylacji i bierne podawanie tlenu przez wąsy grozi hiperkapnią, hipoksemią i ponownym zatrzymaniem krążenia.",
+              "criticalOutcome": "nzk"
+            }
+          ],
+          "criticalOutcome": "nzk"
+        }
+      ],
+      "confirm": {
+        "label": "Zatwierdź ustawienia tlenoterapii",
+        "next": "krok-12"
+      },
+      "next": "krok-12",
+      "scoring": {
+        "rule": "Wymagana jest dalsza wentylacja workiem z maską z miareczkowaniem tlenu do SpO₂ 94–98%. Przerwanie wentylacji lub 0 l/min = błąd krytyczny; maksymalny przepływ przy SpO₂ 99–100% = błąd niekrytyczny (hiperoksja).",
+        "missingRequiredOneError": true
+      },
+      "explanation": "Po powrocie krążenia i uzyskaniu wiarygodnego pomiaru SpO₂ tlen miareczkuje się do 94–98%. Hipoksemia i hiperoksja pogarszają rokowanie.",
+      "source": "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału"
+    },
+    "krok-12": {
+      "id": "krok-12",
+      "type": "decision",
+      "stepTitle": "Krok 12 · Dalsza opieka po powrocie krążenia i miejsce docelowe",
+      "description": "Po miareczkowaniu tlenu: SpO₂ 96%, wentylacja 18/min, EtCO₂ 39 mmHg, tętno 106/min, RR 100/62 mmHg, AVPU: U, glikemia 118 mg/dl, temperatura 36,6°C. Do najbliższego szpitala bez oddziału dziecięcego jest 7 minut, do szpitala z oddziałem dziecięcym i oddziałem intensywnej terapii dziecięcej ok. 15 minut.",
+      "situation": "Dziecko po powrocie krążenia stabilne, nieprzytomne, wentylowane. Dwa szpitale w zasięgu.",
+      "question": "Jak prowadzisz dalszą opiekę i dokąd transportujesz dziecko?",
+      "timeLimitSec": 25,
+      "timeoutNext": "krok-13",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji o dalszej opiece i miejscu docelowym opóźnia przekazanie dziecka do ośrodka specjalistycznego. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Transport dziecka się opóźnia.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "96",
+            "trend": "down"
+          },
+          "oddech": {
+            "value": "18",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "106",
+            "trend": "down"
+          },
+          "rr": {
+            "value": "100/62",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "39",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "96",
+          "trend": "down"
+        },
+        "oddech": {
+          "value": "18",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "106",
+          "trend": "down"
+        },
+        "rr": {
+          "value": "100/62",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "39",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "opt-oitd",
+          "label": "Utrzymać wentylację i SpO₂ 94–98%, kontrolować glikemię i temperaturę (unikać gorączki), ponownie przeanalizować 4H i 4T, zapowiedzieć przyjazd i transportować bezpośrednio do szpitala z oddziałem dziecięcym i oddziałem intensywnej terapii dziecięcej, z ojcem przy dziecku",
+          "next": "krok-13",
+          "correct": true,
+          "critical": false,
+          "points": 20,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "96",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "18",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "104",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "100/62",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "39",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Opieka po powrocie krążenia obejmuje natlenowanie do SpO₂ 94–98%, normokapnię, kontrolę glikemii, zapobieganie gorączce i leczenie przyczyn. Dziecko po zatrzymaniu krążenia powinno trafić do ośrodka z możliwością intensywnej terapii dziecięcej, a obecność rodzica wspiera dziecko i rodzinę.",
+          "source": "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "poprawna",
+          "timeBonusMax": 10
+        },
+        {
+          "id": "opt-najblizszy",
+          "label": "Transportować do najbliższego szpitala bez oddziału dziecięcego, bo jest o 8 minut bliżej",
+          "next": "krok-13",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "96",
+              "trend": "down"
+            },
+            "oddech": {
+              "value": "18",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "106",
+              "trend": "down"
+            },
+            "rr": {
+              "value": "100/62",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "39",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Dziecko po zatrzymaniu krążenia wymaga opieki w ośrodku z oddziałem dziecięcym i intensywną terapią dziecięcą. Krótszy dojazd nie rekompensuje braku zaplecza pediatrycznego.",
+          "source": "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        },
+        {
+          "id": "opt-glukoza-rutyna",
+          "label": "Podać rutynowo glukozę 20% i.o., mimo glikemii 118 mg/dl, i jechać do ośrodka dziecięcego",
+          "next": "krok-13",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "96",
+              "trend": "down"
+            },
+            "oddech": {
+              "value": "18",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "106",
+              "trend": "down"
+            },
+            "rr": {
+              "value": "100/62",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "39",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Glikemię kontroluje się po zatrzymaniu krążenia, ale glukozę podaje się przy hipoglikemii. Przy 118 mg/dl rutynowe podanie glukozy jest nieuzasadnione.",
+          "source": "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        },
+        {
+          "id": "opt-ogrzewanie",
+          "label": "Ogrzać dziecko kocami i termoforem do temperatury powyżej 38°C, aby poprawić krążenie",
+          "next": "krok-13",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "96",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "18",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "124",
+              "trend": "up"
+            },
+            "rr": {
+              "value": "96/58",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "41",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Po zatrzymaniu krążenia gorączka pogarsza rokowanie neurologiczne i należy jej aktywnie zapobiegać. Celowe przegrzewanie dziecka jest błędem krytycznym.",
+          "source": "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "continue"
+        }
+      ]
+    },
+    "krok-13": {
+      "id": "krok-13",
+      "type": "handover",
+      "stepTitle": "Krok 13 · Przekazanie dziecka w szpitalu",
+      "description": "Zespół dotarł z dzieckiem do szpitala z oddziałem dziecięcym i oddziałem intensywnej terapii dziecięcej. Dziecko jest nieprzytomne, wentylowane, SpO₂ 96%, EtCO₂ 39 mmHg, tętno 104/min, RR 100/62 mmHg. Przekaż dziecko zespołowi szpitalnemu w ustrukturyzowany sposób.",
+      "situation": "Dziecko po powrocie krążenia na oddziale przyjęć, zespół szpitalny czeka na przekazanie. Ojciec jest obecny.",
+      "question": "Jakim schematem i jakie informacje przekazujesz zespołowi szpitalnemu?",
+      "timeLimitSec": 90,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak ustrukturyzowanego przekazania w wyznaczonym czasie grozi pominięciem kluczowych informacji o przebiegu resuscytacji i dawkach.",
+        "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (RCEM/AACE 2025, format ATMIST); WHO Patient Safety (format SBAR)",
+        "consequence": "Przekazanie jest niepełne.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "96",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "18",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "104",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "100/62",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "39",
+            "trend": "none"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "96",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "18",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "104",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "100/62",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "39",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "schemaOptions": [
+        {
+          "id": "atmist",
+          "label": "ATMIST (Age, Time, Mechanism/przebieg, Issues/rozpoznanie, Signs, Treatment)",
+          "correct": true,
+          "explanation": "Schemat ATMIST porządkuje wiek i masę dziecka, czas zdarzenia, przebieg resuscytacji, parametry i podane leki z dawkami na kilogram.",
+          "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (RCEM/AACE 2025, format ATMIST); WHO Patient Safety (format SBAR)"
+        },
+        {
+          "id": "sbar",
+          "label": "SBAR (Situation, Background, Assessment, Recommendation)",
+          "correct": true,
+          "explanation": "Schemat SBAR zapewnia przejrzyste przekazanie dziecka między ZRM a zespołem szpitalnym.",
+          "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (RCEM/AACE 2025, format ATMIST); WHO Patient Safety (format SBAR)"
+        },
+        {
+          "id": "luzny",
+          "label": "Swobodna relacja bez żadnego schematu",
+          "correct": false,
+          "grade": "błąd niekrytyczny",
+          "explanation": "Brak schematu sprzyja pominięciu masy ciała, liczby wyładowań, energii i dawek leków.",
+          "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (RCEM/AACE 2025, format ATMIST); WHO Patient Safety (format SBAR)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "h-dane",
+          "label": "Wiek i masa ciała (chłopiec, 6 lat, 20 kg – masa znana od ojca)",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-czas",
+          "label": "Czas i okoliczności: nagłe osunięcie na boisku ok. 6 minut przed przyjazdem, bez urazu, zadławienia i tonięcia; uciśnięcia prowadzone przez nauczyciela",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-przebieg",
+          "label": "Przebieg resuscytacji: 5 oddechów ratowniczych, RKO 15:2, liczba i energia wyładowań (80 J, 4 J/kg), dostęp doszpikowy, moment powrotu krążenia",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-leki",
+          "label": "Podane leki z dawkami na kilogram i drogą: adrenalina 0,2 mg i.o. dwukrotnie, amiodaron 100 mg i.o. dwukrotnie, z przepłukaniem",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-parametry",
+          "label": "Aktualne parametry: SpO₂ 96%, EtCO₂ 39 mmHg, tętno 104/min, RR 100/62 mmHg, AVPU: U, glikemia 118 mg/dl, temperatura 36,6°C",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-oddech",
+          "label": "Sposób wentylacji (worek z maską) i tlenoterapia celowana (cel SpO₂ 94–98%)",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-ekg",
+          "label": "Wynik 12-odprowadzeniowego EKG po powrocie krążenia",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-wywiad",
+          "label": "Wywiad: łagodna astma, salbutamol doraźnie, brak znanych alergii, brak rozpoznanej wady serca, nagły zgon wuja w wieku 32 lat",
+          "required": true,
+          "distractor": false,
+          "missingGrade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-dystr-1",
+          "label": "Informacja, że podano dawkę adrenaliny dla dorosłych 1 mg",
+          "required": false,
+          "distractor": true,
+          "wrongContent": true,
+          "grade": "błąd niekrytyczny"
+        },
+        {
+          "id": "h-dystr-2",
+          "label": "Informacja, że syn ma łagodną astmę i doraźnie przyjmuje salbutamol, a w rodzinie był nagły zgon wuja w wieku 32 lat",
+          "required": false,
+          "distractor": true
+        }
+      ],
+      "sampleReport": "ATMIST: Chłopiec, 6 lat, 20 kg (masa znana od ojca). Nagle osunął się na boisku ok. 6 minut przed przyjazdem ZRM, bez urazu, zadławienia i tonięcia; nauczyciel uciskał klatkę piersiową. Wykonano 5 oddechów ratowniczych i RKO 15:2, łącznie 5 wyładowań po 80 J (4 J/kg), dostęp doszpikowy po dwóch nieudanych próbach dożylnych; po 3. i po 5. wyładowaniu adrenalina 0,2 mg i.o. i amiodaron 100 mg i.o. Powrót krążenia podczas RKO po 5. wyładowaniu. Obecnie nieprzytomny (AVPU: U), wentylowany workiem z maską, SpO₂ 96% przy miareczkowanym tlenie, EtCO₂ 39 mmHg, tętno 104/min, RR 100/62 mmHg, glikemia 118 mg/dl, temperatura 36,6°C. Łagodna astma, salbutamol doraźnie, bez znanych alergii; w rodzinie nagły zgon wuja w wieku 32 lat.",
+      "finish": {
+        "label": "Zakończ przekazanie i zobacz podsumowanie",
+        "next": "koniec"
+      },
+      "next": "koniec",
+      "scoring": {
+        "rule": "Wymagany jest wybór schematu ATMIST lub SBAR oraz przekazanie wszystkich wymaganych elementów klinicznych.",
+        "missingRequired": "błąd niekrytyczny",
+        "missingRequiredOneError": true,
+        "stepOmission": {
+          "oneError": true,
+          "severity": "błąd niekrytyczny",
+          "appliesTo": "pominięcie całego kroku"
+        }
+      },
+      "explanation": "Ustrukturyzowane przekazanie dziecka po zatrzymaniu krążenia, z masą ciała, energią wyładowań i dawkami na kilogram, zapewnia ciągłość opieki na oddziale intensywnej terapii dziecięcej.",
+      "source": "UK NHS Ambulance Services and Emergency Department Pre-alert guideline (RCEM/AACE 2025, format ATMIST); WHO Patient Safety (format SBAR)"
+    },
+    "nzk-1": {
+      "id": "nzk-1",
+      "type": "decision",
+      "stepTitle": "Ścieżka ratunkowa · Przedłużająca się nieskuteczna resuscytacja",
+      "description": "W wyniku kumulacji błędów lub opóźnień jakość perfuzji podczas RKO spadła, a EtCO₂ obniżyło się do ok. 8 mmHg. Dziecko nadal nie ma oznak życia. Na krótkiej ocenie ekranu zapis jest teraz wolny, o niskiej amplitudzie, z rzadkimi, szerokimi, zniekształconymi zespołami, bez wyczuwalnego tętna.",
+      "situation": "Przedłużająca się resuscytacja. EtCO₂ ok. 8 mmHg. Zapis wolny, niskonapięciowy, bez tętna.",
+      "question": "Jak postępujesz w tej sytuacji?",
+      "timeLimitSec": 20,
+      "timeoutNext": "nzk-2",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w wyznaczonym czasie wydłuża okres nieskutecznej perfuzji. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Jakość perfuzji pozostaje bardzo niska.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "8",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "8",
+          "trend": "down"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "nzk1-jakosc",
+          "label": "Sprawdzić jakość RKO: 5 oddechów i wentylacja 15:2 z unoszeniem klatki piersiowej, uciśnięcia na ok. 1/3 głębokości z pełną relaksacją, 100–120/min, minimalne przerwy, zmiana osoby uciskającej; upewnić się, że elektrody są dobrze przyklejone, i kontynuować algorytm zgodnie z ocenianym zapisem",
+          "next": "nzk-2",
+          "correct": true,
+          "critical": false,
+          "points": 10,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Przy przedłużającej się resuscytacji najpierw poprawia się jakość wentylacji i uciśnięć, sprawdza przyleganie elektrod i prowadzi algorytm według aktualnie ocenianego zapisu, szukając odwracalnych przyczyn 4H i 4T.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "poprawna",
+          "timeBonusMax": 10
+        },
+        {
+          "id": "nzk1-dorosla-adr",
+          "label": "Podać adrenalinę 1 mg i.o. jak u dorosłego, aby szybko podnieść ciśnienie perfuzji",
+          "next": "nzk-2",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "8",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "1 mg to dawka dla dorosłego. U dziecka 20 kg adrenalina wynosi 10 µg/kg, czyli 0,2 mg; 1 mg to ok. 5 razy za dużo.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "nzk1-przerwy",
+          "label": "Robić dłuższe przerwy w uciśnięciach, aby dokładnie oceniać zapis co 30 sekund",
+          "next": "nzk-2",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "8",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Częste i długie przerwy w uciśnięciach obniżają perfuzję wieńcową i mózgową. Ocenę zapisu ogranicza się do krótkiej przerwy co 2 minuty.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "nzk1-hiperwent",
+          "label": "Wentylować dziecko bardzo szybko, ok. 30 oddechów na minutę, aby poprawić utlenowanie",
+          "next": "nzk-2",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "9",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Hiperwentylacja zwiększa ciśnienie w klatce piersiowej i zmniejsza powrót żylny oraz perfuzję. U dziecka utrzymuje się wentylację odpowiednią do wieku, bez nadmiernej częstości.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        }
+      ],
+      "branch": "nzk",
+      "alsPart": true
+    },
+    "nzk-2": {
+      "id": "nzk-2",
+      "type": "decision",
+      "stepTitle": "Ścieżka ratunkowa · Kontynuacja resuscytacji i dalsze decyzje",
+      "description": "Jakość RKO została poprawiona. Resuscytacja trwa. Zespół musi zdecydować o dalszym prowadzeniu resuscytacji, wsparciu i transporcie dziecka.",
+      "situation": "Dziecko w trakcie przedłużającej się resuscytacji. Ojciec jest obecny pod opieką nauczyciela.",
+      "question": "Jak prowadzisz dalej resuscytację?",
+      "timeLimitSec": 25,
+      "timeoutNext": "koniec",
+      "timeout": {
+        "critical": false,
+        "points": 0,
+        "explanation": "Brak decyzji w wyznaczonym czasie. Próg czasowy jest progiem dydaktycznym.",
+        "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+        "consequence": "Zakończenie symulacji po ścieżce ratunkowej.",
+        "paramsAfter": {
+          "spo2": {
+            "value": "—",
+            "trend": "none"
+          },
+          "oddech": {
+            "value": "0",
+            "trend": "none"
+          },
+          "tetno": {
+            "value": "0",
+            "trend": "none"
+          },
+          "rr": {
+            "value": "—",
+            "trend": "none"
+          },
+          "etco2": {
+            "value": "11",
+            "trend": "down"
+          },
+          "avpu": {
+            "value": "U",
+            "trend": "none"
+          }
+        }
+      },
+      "params": {
+        "spo2": {
+          "value": "—",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "0",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "0",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "—",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "11",
+          "trend": "down"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      },
+      "options": [
+        {
+          "id": "nzk2-kontynuuj",
+          "label": "Kontynuować wysokiej jakości RKO 15:2 ze zmianą osoby uciskającej co 2 minuty, kontrolować EtCO₂, powtarzać adrenalinę 0,2 mg i.o. co 4 minuty, szukać przyczyn 4H i 4T, wezwać wsparcie i zaplanować transport do ośrodka dziecięcego",
+          "next": "koniec",
+          "correct": true,
+          "critical": false,
+          "points": 10,
+          "stageDelta": 0,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "16",
+              "trend": "none"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Kontynuacja resuscytacji dziecka obejmuje wysoką jakość uciśnięć i wentylacji, adrenalinę 10 µg/kg co 4 minuty, poszukiwanie odwracalnych przyczyn oraz wezwanie wsparcia i transport do ośrodka z zapleczem pediatrycznym.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "poprawna",
+          "timeBonusMax": 10
+        },
+        {
+          "id": "nzk2-koniec",
+          "label": "Zakończyć resuscytację na miejscu, bo trwa już długo i nie ma powrotu krążenia",
+          "next": "koniec",
+          "correct": false,
+          "critical": true,
+          "points": 0,
+          "stageDelta": -2,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "8",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Sam czas trwania resuscytacji nie jest samodzielnym wskazaniem do jej zakończenia u dziecka. Decyzję podejmuje się według odrębnych kryteriów, z uwzględnieniem przyczyn odwracalnych i możliwości ośrodka.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd krytyczny",
+          "criticalOutcome": "nzk"
+        },
+        {
+          "id": "nzk2-bez-zmiany",
+          "label": "Nie zmieniać osoby uciskającej, aby nie tracić czasu na zamianę",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Zmęczenie obniża głębokość i częstość uciśnięć. Osobę uciskającą zmienia się co ok. 2 minuty.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        },
+        {
+          "id": "nzk2-dorosle-30-2",
+          "label": "Przejść na schemat 30:2 jak u dorosłego i zrezygnować z oddechów między cyklami",
+          "next": "koniec",
+          "correct": false,
+          "critical": false,
+          "points": 0,
+          "stageDelta": -1,
+          "paramsAfter": {
+            "spo2": {
+              "value": "—",
+              "trend": "none"
+            },
+            "oddech": {
+              "value": "0",
+              "trend": "none"
+            },
+            "tetno": {
+              "value": "0",
+              "trend": "none"
+            },
+            "rr": {
+              "value": "—",
+              "trend": "none"
+            },
+            "etco2": {
+              "value": "11",
+              "trend": "down"
+            },
+            "avpu": {
+              "value": "U",
+              "trend": "none"
+            }
+          },
+          "explanation": "Zespół przeszkolony w resuscytacji dzieci prowadzi RKO 15:2. Ograniczenie wentylacji pogłębia niedotlenienie, które jest najczęstszą przyczyną zatrzymania krążenia u dzieci.",
+          "source": "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+          "grade": "błąd niekrytyczny"
+        }
+      ],
+      "branch": "nzk",
+      "alsPart": true
+    },
+    "koniec": {
+      "id": "koniec",
+      "type": "end",
+      "stepTitle": "Podsumowanie scenariusza",
+      "description": "Scenariusz dobiegł końca. Zapoznaj się ze szczegółowym omówieniem klinicznym i oceną podjętych decyzji.",
+      "params": {
+        "spo2": {
+          "value": "96",
+          "trend": "none"
+        },
+        "oddech": {
+          "value": "18",
+          "trend": "none"
+        },
+        "tetno": {
+          "value": "104",
+          "trend": "none"
+        },
+        "rr": {
+          "value": "100/62",
+          "trend": "none"
+        },
+        "etco2": {
+          "value": "39",
+          "trend": "none"
+        },
+        "avpu": {
+          "value": "U",
+          "trend": "none"
+        }
+      }
+    }
+  },
+  "debrief": {
+    "summary": "Przypadek dotyczył 6-letniego chłopca o znanej masie 20 kg, który nagle stracił przytomność na boisku w obecności ojca. Zatrzymanie krążenia było świadkowane, a nauczyciel prowadził same uciśnięcia. Po 5 oddechach ratowniczych i RKO 15:2 na monitorze po naklejeniu elektrod widoczny był zapis wymagający defibrylacji – migotanie komór (VF). Wykonano wyładowania energią 4 J/kg (80 J), założono dostęp doszpikowy po dwóch nieudanych próbach dożylnych, a po 3. i 5. wyładowaniu podano adrenalinę 10 µg/kg (0,2 mg) i amiodaron 5 mg/kg (100 mg) i.o. Powrót krążenia nastąpił podczas RKO po 5. wyładowaniu. W opiece poresuscytacyjnej miareczkowano tlen do SpO₂ 94–98%, kontrolowano glikemię i temperaturę, a dziecko przekazano do ośrodka z oddziałem intensywnej terapii dziecięcej.",
+    "keyTakeaways": [
+      "U dziecka resuscytację rozpoczyna się od 5 oddechów ratowniczych, a ratownicy przeszkoleni w resuscytacji dzieci prowadzą RKO 15:2 z głębokością ok. 1/3 wymiaru przednio-tylnego klatki piersiowej i częstością 100–120/min.",
+      "Rytm ocenia się samodzielnie na surowym zapisie po naklejeniu elektrod. Migotanie komór i częstoskurcz komorowy bez tętna wymagają defibrylacji.",
+      "Energia defibrylacji u dziecka to 4 J/kg: dla 20 kg = 80 J. Energia dla dorosłych, np. 200 J, to u tego dziecka 10 J/kg, czyli 2,5 raza za dużo.",
+      "Po 3. nieskutecznym wyładowaniu: adrenalina 10 µg/kg (0,2 mg dla 20 kg) i amiodaron 5 mg/kg (100 mg dla 20 kg) i.v./i.o., z przepłukaniem. Po 5. wyładowaniu drugie dawki: adrenalina 10 µg/kg i amiodaron 5 mg/kg (maks. 150 mg).",
+      "Dawka dla dorosłych 1 mg adrenaliny to u dziecka 20 kg ok. 5 razy za dużo, a 300 mg amiodaronu 3 razy za dużo. Dawki 0,02 mg adrenaliny i 20 mg amiodaronu to odpowiednio 10 i 5 razy za mało.",
+      "Adrenalina 0,2 mg w roztworze 0,1 mg/ml (1:10 000) to 2 ml. Objętość zawsze liczy się dla stężenia roztworu, który się podaje.",
+      "Jeśli dostęp dożylny nie udaje się w ciągu 1–2 minut lub po 2 próbach, u dziecka w zatrzymaniu krążenia zakłada się dostęp doszpikowy.",
+      "Lidokaina 1 mg/kg i.v. jest alternatywą tylko wtedy, gdy amiodaron jest niedostępny albo lokalnie zdecydowano o jej stosowaniu. Atropiny i wodorowęglanu sodu nie podaje się rutynowo.",
+      "Nagły wzrost EtCO₂ podczas RKO sugeruje powrót krążenia. Po powrocie krążenia: ABCDE, tlen do SpO₂ 94–98%, normokapnia, kontrola glikemii, unikanie gorączki, 4H i 4T, transport do ośrodka z intensywną terapią dziecięcą i przekazanie ATMIST lub SBAR.",
+      "Brak pełnego obrazu typowych objawów nie wyklucza stanu zagrożenia życia – decyzje podejmuje się na podstawie całego obrazu klinicznego."
+    ],
+    "sources": [
+      "ERC 2025 Paediatric Life Support (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+      "ERC 2025 Paediatric Life Support, opieka poresuscytacyjna (Resuscitation 2025); Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+      "Dz.U. 2025 poz. 576, zał. 1 pkt 31 (wykaz produktów leczniczych dla ratownika medycznego): Lp. 14 adrenalina (epinefryna), Lp. 3 amiodaron, Lp. 27 lidokaina, Lp. 4 atropina, Lp. 37 sodu wodorowęglan, Lp. 36 sodu chlorek 0,9%, Lp. 21 glukoza 20%, Lp. 46 tlen medyczny.",
+      "ChPL adrenalina, roztwór do wstrzykiwań 1 mg/ml, Rejestr Produktów Leczniczych, pkt 4.2."
+    ],
+    "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie. Nie jest wyrobem medycznym. Próg zaliczenia jest progiem dydaktycznym, nie wymogiem żadnego towarzystwa naukowego. Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału."
+  },
+  "credibility": {
+    "cardVersion": "v2.0",
+    "date": "2026-12-27",
+    "status": "Treść do weryfikacji",
+    "guidelines": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału; ERC 2025 Paediatric Life Support (resuscytacja dziecka, defibrylacja, leki, opieka poresuscytacyjna).",
+    "drugListRef": "Dz.U. 2025 poz. 576, zał. 1 pkt 31 (wykaz produktów leczniczych dla ratownika medycznego) (m.in. Lp. 3 amiodaron, Lp. 4 atropina, Lp. 14 adrenalina, Lp. 21 glukoza 20%, Lp. 27 lidokaina, Lp. 36 sodu chlorek 0,9%, Lp. 37 sodu wodorowęglan, Lp. 46 tlen medyczny)",
+    "reviewers": [
+      "Recenzent 1: Paweł Janowicz (ratownik medyczny)",
+      "Recenzent 2: lekarz (do wskazania)",
+      "Konsultant pediatryczny: do wskazania"
+    ],
+    "disclaimer": "Materiał edukacyjny, nie wyrób medyczny; nie do użytku przy pacjencie.",
+    "brandNaming": "Wyłącznie nazwy międzynarodowe (INN) w treściach dla użytkownika, bez nazw handlowych i znaków towarowych."
+  }
+}
