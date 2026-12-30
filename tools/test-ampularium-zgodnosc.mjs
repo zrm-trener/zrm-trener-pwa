@@ -131,8 +131,15 @@ try {
   }, BASE);
   check("wczytanie ampularium", loaded);
 
+  // Tak jak w aplikacji: przekaż identyfikator scenariusza.
+  const scenarioIds = new Map();
+  for (const m of cards) {
+    const sc = json("scenarios/" + m.file);
+    for (const n of Object.values(sc.nodes || {})) scenarioIds.set(JSON.stringify(n), sc.id);
+  }
   async function render(node) {
-    return page.evaluate(async (node) => {
+    const scenarioId = scenarioIds.get(JSON.stringify(node)) ?? null;
+    return page.evaluate(async ({node, scenarioId}) => {
       const mod = window.ampTest;
       const state = { startedAt: 1, interactive: { work: { drugs: [] } } };
       const picked = { drugs: [], doses: [] };
@@ -150,6 +157,7 @@ try {
         finishBtn: (label) => { const e = document.createElement("button"); e.textContent = label; return e; },
         seeded: (list) => [...list],
         order: (_k, list) => [...list],
+        scenarioId,
       };
       const out = { items: [], picked };
       view = mod.renderBag(node, state, api, helpers);
@@ -211,7 +219,7 @@ try {
         id: c.dataset.id, svg: [...c.querySelectorAll("svg text.op-nazwa")].map((t) => t.textContent).join(" "), name: details(c.dataset.id)["Nazwa"],
       }));
       return out;
-    }, node);
+    }, {node, scenarioId});
   }
 
   // Niezależne oczekiwania: część kliniczna stężenia widoczna dla ucznia.

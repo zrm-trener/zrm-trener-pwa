@@ -86,8 +86,15 @@ try {
   }, BASE);
   check("wczytanie ampularium", loaded);
 
+  // Tak jak w aplikacji: przekaż identyfikator scenariusza.
+  const scenarioIds = new Map();
+  for (const m of cards) {
+    const sc = json("scenarios/" + m.file);
+    for (const n of Object.values(sc.nodes || {})) scenarioIds.set(JSON.stringify(n), sc.id);
+  }
   async function render(node) {
-    return page.evaluate(async (node) => {
+    const scenarioId = scenarioIds.get(JSON.stringify(node)) ?? null;
+    return page.evaluate(async ({node, scenarioId}) => {
       const mod = window.ampTest;
       const state = { startedAt: 1, interactive: { work: { drugs: [] } } };
       const picked = { drugs: [], doses: [] };
@@ -105,6 +112,7 @@ try {
         finishBtn: (label) => { const e = document.createElement("button"); e.textContent = label; return e; },
         seeded: (list) => [...list],
         order: (_k, list) => [...list],
+        scenarioId,
       };
       const out = { items: [], picked };
       view = mod.renderBag(node, state, api, helpers);
@@ -166,7 +174,7 @@ try {
         id: c.dataset.id, svg: [...c.querySelectorAll("svg text.op-nazwa")].map((t) => t.textContent).join(" "), name: details(c.dataset.id)["Nazwa"],
       }));
       return out;
-    }, node);
+    }, {node, scenarioId});
   }
 
 
@@ -193,6 +201,22 @@ try {
         const it = node?.items.find(x => x.id === e.id);
         const r = res?.items.find(x => x.id === e.id);
         const problems = [];
+        // K02 v2.6 połączyła dawne osobne adrenaliny w opcje lp-14.
+        const merged = {"K02/krok-3/lp-01": "d5", "K02/krok-3/lp-30": "d6"};
+        const m02 = cards.find(m => m.file.startsWith("02-"));
+        if (merged[key] && m02.file === "02-anafilaksja-v2.6.json") {
+          const parent = node?.items.find(x => x.id === "lp-14");
+          const option = parent?.doseStep?.options.find(o => o.id === merged[key]);
+          const rendered = res?.items.find(x => x.id === "lp-14");
+          const ok = Boolean(node && !it && !r && option && rendered &&
+            (key.endsWith("lp-30") ? option.label === "Inhalacja z nebulizatora" : option.label === "0,5 mg domięśniowo (i.m.) w mięsień naramienny ramienia") &&
+            rendered.chosen?.some(c => c.id === option.id));
+          if (!ok) problems.push("dawna pozycja nie została prawidłowo połączona z lp-14");
+          check("93: " + key + " połączono z lp-14/" + merged[key], ok, problems.join("; "));
+          results.push({key, ok, missing: [], pending: false, problems, mergedInto: "lp-14/" + merged[key]});
+          console.log((ok ? "PASS" : "FAIL") + " POZYCJA " + key + " (połączono z lp-14/" + merged[key] + ")");
+          continue;
+        }
         const eq = (label, actual, expected) => {
           if (norm(actual) !== norm(expected)) problems.push(label + ": jest «" + show(actual) + "», oczekiwano «" + show(expected) + "»");
         };

@@ -133,7 +133,16 @@ try{
            ok(e.serialize().history.length===0,'silnik pozwolił zakończyć krok bez dawki');
            const box=find('dose-'+it.id);
            if(file.startsWith('02-')&&nid==='krok-3'){
-             const shape=x=>x.tagName.toLowerCase()+'['+x.className+']('+[...x.children].map(y=>y.classList.contains('ix-btn')?'option':shape(y)).join(',')+')';
+             const shape=x=>{
+               const children=[];
+               for(const y of x.children){
+                 const option=y.classList.contains('ix-btn');
+                 if(!option)children.push(shape(y));
+                 else if(children.at(-1)!=='option')children.push('option');
+               }
+               return x.tagName.toLowerCase()+'['+x.className+']('+children.join(',')+')';
+             };
+             ok(box?.querySelectorAll('.ix-btn').length===it.doseStep.options.length,'liczba wyświetlonych opcji różni się od karty');
              k02.push({id:it.id,box:box?shape(box):null,attrs:[...(box?.attributes||[])].map(a=>a.name).sort().join(','),message:nt?[...nt.children].map(x=>x.tagName).join(','):null});
            }
            click('drug-undo-'+it.id);
