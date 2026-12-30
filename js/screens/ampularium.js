@@ -5,7 +5,7 @@
  *  - każdy SVG wstawiany inline dostaje unikalny prefiks id (gradienty, maski, klipy kolidują w jednym dokumencie);
  *  - motyw (jasny/ciemny) ustala przodek `[data-mode]` z themes.css (arkusz rysunków obsługuje oba), nie atrybut na <svg>;
  *  - pozycje z karty bez rysunku w zestawie dostają neutralny rysunek zastępczy (manifest.neutralny), nigdy nie są pomijane.
- *  - na opakowaniu tylko nazwa substancji (pole `nazwa` z JSON-a) i postać, jeśli JSON podaje `rozroznienie_formy`; bez nazw handlowych, logo i ®; warunek z karty (np. „po teletransmisji EKG i konsultacji”) zostaje w karcie i w debriefie (`items[].label`), nie na opakowaniu;
+ *  - na opakowaniu tylko nazwa substancji z karty i postać, jeśli JSON podaje `rozroznienie_formy`; bez nazw handlowych, logo i ®; warunek z karty (np. „po teletransmisji EKG i konsultacji”) zostaje w karcie i w debriefie (`items[].label`), nie na opakowaniu;
  *  - procent (stężenie w rozumieniu concentrationRule) na etykiecie tylko przy `concentrationConfirmed` z karty (flaga w pliku ampularium tylko dla pozycji bez wpisu w karcie) albo przy nazwie standardowej „Sodu chlorek 0,9%” / „NaCl 0,9%”;
  *  - kolejność losowana raz na podejście (ziarno), osobno kieszeń z tabletkami; salbutamole (`blok`) zawsze obok siebie w jednym rzędzie;
  *  - brak wyszukiwarki, licznika i limitu na ekranie (limit tylko w ocenie).
@@ -100,8 +100,104 @@ export function etykietaOpakowania(s, cardItem = null) {
   let n = String(s?.nazwa ?? "").trim();
   // źródłem potwierdzenia jest karta (items[].concentrationConfirmed); flaga w pliku ampularium liczy się tylko dla pozycji bez wpisu w karcie
   const confirmed = cardItem ? cardItem.concentrationConfirmed === true : Boolean(s?.concentrationConfirmed);
+  if (s?.fromCard) return n; // nazwa została już przygotowana wyłącznie z karty
   if (!confirmed && !isStandardNacl(n)) n = n.replace(STRIP_PCT, "").trim() || n;
   return n;
+}
+
+const MISSING = "brak danych w karcie";
+const txt = (v) => (typeof v === "string" || typeof v === "number" ? String(v).trim() : "");
+const MAGNESIUM_20 = "Magnezu siarczan 20%, 2 g/10 ml";
+const APPROVED_LABELS = new Set(["Glukoza 20%", MAGNESIUM_20, "Glukoza 5%", "Sodu wodorowęglan 8,4%"]);
+
+function legacyCardName(label) {
+  return txt(label).split(/\s*\(|,(?!\d)|\s+[–—]\s+|\s+\d+(?:,\d+)?\s*(?:mg|µg|mcg|g|ml|j\.)(?![\p{L}])/iu)[0].trim();
+}
+
+/** Dane leku w torbie pochodzą wyłącznie z pozycji karty. */
+export function cardDrugData(it) {
+  const label = txt(it?.label);
+  let fullName = txt(it?.name);
+  // Uszkodzona nazwa w karcie, ucięta w środku ułamka (np. „Sodu chlorek 0”): użyj label tej samej pozycji karty.
+  const truncated = Boolean(fullName && /\d$/.test(fullName) && label.startsWith(fullName) && /^,\d/.test(label.slice(fullName.length)));
+  const issues = [];
+  if (truncated) { fullName = legacyCardName(label); issues.push("ucięta nazwa w polu name"); }
+  if (!fullName) fullName = legacyCardName(label);
+  fullName = fullName.replace(/\s*\(po teletransmisji EKG i konsultacji\)/giu, "").trim();
+  let name = fullName;
+  if (name && it.concentrationConfirmed !== true && !APPROVED_LABELS.has(name) && !isStandardNacl(name) && !/^chlorek sodu 0,9%$/i.test(name)) {
+    name = name.replace(STRIP_PCT, "").trim() || name;
+  }
+  const concentration = txt(it?.concentration);
+  const options = (it?.doseStep?.options || []).map((o) => ({
+    id: o.id, label: txt(o.label),
+    dose: txt(o.dose) || txt(o.dawka),
+    route: txt(o.route) || txt(o.droga),
+  }));
+  const form = txt(it?.form);
+  const dose = txt(it?.dose) || txt(it?.dawka);
+  const route = txt(it?.route) || txt(it?.droga);
+  // Oryginalny opis z karty zachowuje rozróżnienie dystraktorów zapisanych pod tą samą nazwą.
+  const baseLabel = txt(it?.name);
+  const onlyBasicLabel = !label || label === baseLabel || label === fullName || label === baseLabel + ", " + form;
+  return {
+    name: name || "Brak nazwy w karcie",
+    label,
+    form,
+    concentration: concentration ? (it.concentrationConfirmed === true ? concentration : "do potwierdzenia") : "",
+    dose, route, options,
+    description: onlyBasicLabel ? "" : label,
+    missing: [
+      ...(!name ? ["nazwa"] : []),
+      ...(!concentration ? ["stężenie"] : []),
+      ...(!dose && !options.length ? ["dawka"] : []),
+      ...(!route && !options.length ? ["droga podania"] : []),
+    ],
+    issues,
+  };
+}
+
+const GENERIC_WORDS = new Set(["kwas", "sodu", "sodowa", "sodowy", "sodowe", "siarczan", "siarczanu", "fosforan", "winian", "roztwor", "plyn", "plyny"]);
+function nameTokens(v) {
+  return String(v ?? "").toLowerCase().replace(/\s*\(po teletransmisji[^)]*\)/giu, "")
+    .normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l")
+    .split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !/^\d/.test(w) && !GENERIC_WORDS.has(w));
+}
+function tokenMatch(a, b) {
+  if (a === b) return true;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  return i >= 5 && i >= Math.min(a.length, b.length) - 2;
+}
+/** Dopasowanie dotyczy tylko grafiki i kategorii, nigdy tekstu wyświetlanego uczniowi. */
+function sameSubstance(cardName, s) {
+  if (!cardName || !s) return false;
+  const pct = (v) => (String(v ?? "").match(/\d+(?:,\d+)?\s*%/) || [""])[0].replace(/\s/g, "");
+  const cp = pct(cardName), sp = pct(s.nazwa);
+  if (cp && sp && cp !== sp) return false;
+  const card = nameTokens(cardName);
+  // Pierwszy składnik wpisu ampularium to substancja; dalsza część może opisywać postać.
+  const catalog = [...nameTokens(s.nazwa), ...nameTokens(String(s.nazwa_karta ?? "").split(",")[0])];
+  return card.some((a) => catalog.some((b) => tokenMatch(a, b)));
+}
+function visualForCard(it, data, catalog) {
+  const byId = catalog.get(it.id);
+  // Zachowaj dotychczasowe „Pozostałe pozycje” dla identyfikatorów spoza ampularium.
+  if (!byId) return null;
+  const name = data.name === "Brak nazwy w karcie" ? "" : data.name;
+  let src = sameSubstance(name, byId) ? byId : null;
+  if (!src && name) {
+    const candidates = [...catalog.values()].filter((s) => sameSubstance(name, s));
+    const exact = candidates.find((s) => [s.nazwa, s.nazwa_karta].some((n) => txt(n).toLowerCase() === name.toLowerCase()));
+    const tablets = /^tabletki$/iu.test(data.form);
+    src = exact || candidates.find((s) => (s.kieszen === "tabletki") === tablets) || candidates[0] || null;
+  }
+  if (!src) return null;
+  const out = { id: it.id, nazwa: data.name, concentrationConfirmed: it.concentrationConfirmed === true, fromCard: true };
+  for (const k of ["opakowanie", "zawartosc", "szklo", "kieszen", "grupa", "blok"]) if (src[k] !== undefined) out[k] = src[k];
+  const formTag = data.form.match(/(?:do|dla)\s+[\p{L}]+/u)?.[0] || data.form;
+  out.rozroznienie_formy = src.rozroznienie_formy ? (formTag || "Brak postaci w karcie") : null;
+  return out;
 }
 
 /**
@@ -134,7 +230,23 @@ function textLen(s, size) {
 function splitLines(it, cardItem = null) {
   const nazwa = etykietaOpakowania(it, cardItem);
   if (it.etykieta?.length) return [...it.etykieta];
-  if (nazwa.length > 13 && nazwa.includes(" ")) { const i = nazwa.indexOf(" "); return [nazwa.slice(0, i), nazwa.slice(i + 1)]; }
+  if (it.fromCard && nazwa === MAGNESIUM_20) return ["Magnezu", "siarczan", "20%, 2 g/10 ml"];
+  if (nazwa.length > 13 && nazwa.includes(" ")) {
+    const i = nazwa.indexOf(" ");
+    const rest = nazwa.slice(i + 1);
+    if (it.fromCard && rest.length > 22 && rest.includes(" ")) {
+      const words = nazwa.split(" ");
+      const count = nazwa.length > 36 ? 3 : 2;
+      const lines = Array(count).fill("");
+      let li = 0;
+      for (const w of words) {
+        if (lines[li] && li < count - 1 && (lines[li] + " " + w).length > Math.ceil(nazwa.length / count) + 2) li++;
+        lines[li] = lines[li] ? lines[li] + " " + w : w;
+      }
+      return lines.filter(Boolean);
+    }
+    return [nazwa.slice(0, i), rest];
+  }
   return [nazwa];
 }
 function fit(lines, d) {
@@ -270,8 +382,12 @@ export function renderBag(node, snap, api, helpers) {
   if (!ampulariumReady()) return null;
   const { questionBlock, stickyFoot, finishBtn } = helpers;
   const nodeItems = new Map((node.items || []).map((i) => [i.id, i]));
-  const subst = new Map(G.subst); // kopia: dopisujemy pozycje z karty bez rysunku w zestawie (nie zmieniamy danych wczytanych z pliku)
-  for (const [id, s] of subst) { const o = packagingOverrides(s, nodeItems.get(id)); if (Object.keys(o).length) subst.set(id, { ...s, ...o }); } // opakowanie z karty ma pierwszeństwo
+  const cardData = new Map([...nodeItems].map(([id, it]) => [id, cardDrugData(it)]));
+  const subst = new Map(); // ampularium daje torbie tylko grafikę i kategorię
+  for (const [id, it] of nodeItems) {
+    const visual = visualForCard(it, cardData.get(id), G.subst);
+    if (visual) subst.set(id, { ...visual, ...packagingOverrides(visual, it) });
+  }
   const visible = (kieszen) => [...subst.values()].filter((s) => s.kieszen === kieszen && nodeItems.has(s.id) && G.tpl.has(s.opakowanie)).map((s) => s.id);
   const seed = `bag:${snap.startedAt ?? ""}:${Math.random().toString(36).slice(2)}`; // układ torby: nowy przy każdym wyświetleniu kroku (zasady blokowe z kolejnosc() bez zmian)
   const bagIds = kolejnosc(visible("torba"), subst, seed, 3);
@@ -281,14 +397,12 @@ export function renderBag(node, snap, api, helpers) {
   const drawn = new Set([...bagIds, ...pocketIds]);
   const restItems = (node.items || []).filter((it) => !it.neutral && !drawn.has(it.id));
   for (const it of restItems) {
-    const j = G.subst.get(it.id);
-    subst.set(it.id, { id: it.id, nazwa: j?.nazwa || helpers.studentText?.(it.name || it.label) || it.label, grupa: null, szklo: null, opakowanie: "neutralny", rozroznienie_formy: j?.rozroznienie_formy || null, szczegoly: j?.szczegoly || null, blok: null, zastepczy: true, concentrationConfirmed: j?.concentrationConfirmed });
+    subst.set(it.id, { id: it.id, nazwa: cardData.get(it.id).name, fromCard: true, grupa: null, szklo: null, opakowanie: "neutralny", rozroznienie_formy: null, blok: null, zastepczy: true });
+  }
+  for (const [id, d] of cardData) {
+    if (d.issues.length) console.warn("Ampularium:", node.id, id, d.issues.join(", "));
   }
   const restIds = kolejnosc(restItems.map((it) => it.id), subst, `${seed}+2`, 3);
-  for (const [id, s] of subst) {
-    const it = nodeItems.get(id);
-    subst.set(id, { ...s, nazwa: etykietaOpakowania(s, it), concentrationConfirmed: it ? it.concentrationConfirmed === true : Boolean(s.concentrationConfirmed) });
-  }
   const nameOf = (id) => { const s = subst.get(id); return s.rozroznienie_formy ? `${s.nazwa}, ${s.rozroznienie_formy}` : s.nazwa; };
 
   const live = h("div", { class: "sr-only", role: "status", "aria-live": "polite", "data-testid": "drug-live" });
@@ -297,6 +411,9 @@ export function renderBag(node, snap, api, helpers) {
     const s = subst.get(id);
     const svg = substanceSvg(s);
     const b = h("button", { class: `ap-cell${pocket ? " ap-pocket" : ""}${s.zastepczy ? " ap-rest-cell" : ""}`, type: "button", "aria-pressed": "false", "aria-label": nameOf(id), "data-testid": `drug-${id}`, "data-id": id,
+      "data-dose": JSON.stringify(cardData.get(id).options.length ? cardData.get(id).options.map((o) => ({ id: o.id, label: o.label })) : (cardData.get(id).dose || null)),
+      "data-route": JSON.stringify(cardData.get(id).options.length ? cardData.get(id).options.map((o) => ({ id: o.id, label: o.label })) : (cardData.get(id).route || null)),
+      "data-missing": cardData.get(id).missing.join(","),
       onclick: () => api.act((e) => { if (!(e.getSnapshot().interactive?.work?.drugs || []).some((d) => d.itemId === id)) e.pickDrug(id); }) },
       pocket ? null : h("span", { class: "ap-loop", "aria-hidden": "true" }), svg || h("span", { class: "ap-fallback", "aria-hidden": "true" }, s.nazwa),
       s.rozroznienie_formy ? h("span", { class: "ap-tag", "aria-hidden": "true" }, s.rozroznienie_formy) : null,
@@ -360,11 +477,22 @@ export function renderBag(node, snap, api, helpers) {
   selectTab("torba");
 
   let sig = "", prev = [];
-  const detailsOf = (id) => {
-    const d = subst.get(id)?.szczegoly;
-    if (!d) return null;
-    const rows = [["Nazwa", d.nazwa_pelna], ["Stężenie", d.stezenie], ["Ampułka", d.ampulka]].filter(([, v]) => v);
-    return rows.length ? h("details", { class: "ap-details", "data-testid": `details-${id}` }, h("summary", {}, "Szczegóły"), h("dl", { class: "small" }, rows.map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]))) : null;
+  const detailsOf = (id, chosen = null) => {
+    const d = cardData.get(id);
+    const rows = [
+      ["Nazwa", d.name, "name"],
+      ["Stężenie", d.concentration || MISSING, "concentration"],
+    ];
+    if (d.options.length) {
+      // Karta zapisuje dawkę i drogę razem w etykiecie opcji — pokazujemy ją bez zmian.
+      rows.push(["Dawka i droga podania", chosen ? (chosen.label || MISSING) : "do wyboru poniżej", "dose-route"]);
+    } else {
+      rows.push(["Dawka", d.dose || MISSING, "dose"], ["Droga podania", d.route || MISSING, "route"]);
+    }
+    if (d.description) rows.push(["Opis z karty", d.description, "description"]);
+    const clean = (v) => helpers.studentText ? helpers.studentText(v) : v;
+    return h("details", { class: "ap-details", "data-testid": "details-" + id }, h("summary", {}, "Szczegóły"),
+      h("dl", { class: "small" }, rows.map(([k, v, f]) => [h("dt", {}, k), h("dd", { "data-field": f }, clean(v))])));
   };
   function refresh(s) {
     const drugs = s.interactive?.work?.drugs || [];
@@ -382,8 +510,8 @@ export function renderBag(node, snap, api, helpers) {
       chips.replaceChildren(...(shown.length ? shown.map((d) => h("li", { class: "ap-chip", "data-testid": `chip-${d.itemId}` }, nameOf(d.itemId))) : []));
       doseBox.replaceChildren(...(drugs.length ? drugs.map((d) => {
         const it = nodeItems.get(d.itemId);
-        const name = subst.has(d.itemId) ? nameOf(d.itemId) : it.label;
-        const det = detailsOf(d.itemId);
+        const name = subst.has(d.itemId) ? nameOf(d.itemId) : cardData.get(d.itemId).name;
+        const det = detailsOf(d.itemId, it.doseStep?.options?.find((o) => o.id === d.doseId) || null);
         if (!needsDose(it)) return h("div", { class: "ix-dose", "data-testid": `given-${it.id}` }, h("p", { class: "small" }, icon("check"), ` ${name}`), det,
           it.doseStepPending ? h("p", { class: "xs muted", "data-testid": `dose-pending-${it.id}` }, "Dawka i schemat tego leku nie są jeszcze ustalone — bez podkroku dawki.") : null);
         const chosen = it.doseStep.options.find((o) => o.id === d.doseId);
