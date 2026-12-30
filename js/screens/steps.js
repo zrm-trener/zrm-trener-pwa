@@ -676,9 +676,11 @@ function renderDrugs(node, snap, api) {
       sig = nsig;
       given.replaceChildren(...(drugs.length ? drugs.map((d) => {
         const it = node.items.find((i) => i.id === d.itemId);
-        if (!needsDose(it)) return h("div", { class: "ix-dose", "data-testid": `given-${it.id}` }, h("p", { class: "small" }, icon("check"), ` ${drugLabel(it.label)}`));
+        const reviewNote = reviewModeOn() && typeof it.reviewNote === "string" && it.reviewNote
+          ? h("p", { class: "xs", "data-testid": "review-note-" + it.id, style: { overflowWrap: "anywhere", whiteSpace: "pre-wrap" } }, h("b", {}, "Notatka recenzenta: "), it.reviewNote) : null;
+        if (!needsDose(it)) return h("div", { class: "ix-dose", "data-testid": `given-${it.id}` }, h("p", { class: "small" }, icon("check"), ` ${drugLabel(it.label)}`), reviewNote);
         const chosen = it.doseStep.options.find((o) => o.id === d.doseId);
-        return h("div", { class: "ix-dose", "data-testid": `dose-${it.id}` }, h("p", { class: "small" }, h("b", {}, drugLabel(it.label))),
+        return h("div", { class: "ix-dose", "data-testid": `dose-${it.id}` }, h("p", { class: "small" }, h("b", {}, drugLabel(it.label))), reviewNote,
           chosen ? h("p", { class: "small" }, icon("check"), ` ${drugLabel(chosen.label)}`)
             : [h("p", { class: "small", id: `dq-${it.id}` }, drugLabel(it.doseStep.question) || "Dawka i droga podania"),
               h("div", { class: "ix-list", role: "group", "aria-labelledby": `dq-${it.id}` },

@@ -165,6 +165,7 @@ function concentrationFromSameItem(it) {
 /** Kopia do wyświetlania uczniowi; dane karty i identyfikatory oceny pozostają bez zmian. */
 function studentDrugItem(it) {
   const out = { ...it };
+  delete out.reviewNote;
   const hidden = new Set();
   for (const k of ["name", "label", "form", "dose", "dawka", "route", "droga"]) {
     if (!txt(it?.[k]) || !hasInternalDrugText(it[k])) continue;
@@ -594,7 +595,9 @@ export function renderBag(node, snap, api, helpers) {
     if (d.description) rows.push(["Opis z karty", d.description, "description"]);
     const clean = (v) => helpers.studentText ? helpers.studentText(v) : v;
     return h("details", { class: "ap-details", "data-testid": "details-" + id }, h("summary", {}, "Szczegóły"),
-      h("dl", { class: "small" }, rows.map(([k, v, f]) => [h("dt", {}, k), h("dd", { "data-field": f }, clean(v))])));
+      h("dl", { class: "small" }, rows.map(([k, v, f]) => [h("dt", {}, k), h("dd", { "data-field": f }, clean(v))]),
+        review && reviewModeOn() && typeof nodeItems.get(id)?.reviewNote === "string" && nodeItems.get(id).reviewNote
+          ? [h("dt", {}, "Notatka recenzenta"), h("dd", { "data-field": "reviewNote", "data-testid": "review-note-" + id, style: { overflowWrap: "anywhere", whiteSpace: "pre-wrap" } }, nodeItems.get(id).reviewNote)] : null));
   };
   function refresh(s) {
     const drugs = s.interactive?.work?.drugs || [];

@@ -1,0 +1,471 @@
+{
+  "source": "ampularium-rozbieznosci-dla-defibrylatora-2026-12-30.md",
+  "md5": "e86da8aaa6a81c38c08dec5ab3a29165",
+  "items": [
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-adrenalina"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-amiodaron"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-lidokaina"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-atropina"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-wodoroweglan"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-magnez"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-metoprolol"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-noradrenalina"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-asa"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-furosemid"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-morfina"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-fentanyl"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-midazolam"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-diazepam"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-glukoza20"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-nalokson"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-hydrokortyzon"
+    },
+    {
+      "card": "K01",
+      "node": "krok-6",
+      "id": "lp-urapidyl"
+    },
+    {
+      "card": "K02",
+      "node": "krok-5",
+      "id": "lp-14-2"
+    },
+    {
+      "card": "K02",
+      "node": "krok-5",
+      "id": "lp-42n-2"
+    },
+    {
+      "card": "K02",
+      "node": "krok-5",
+      "id": "lp-17-2"
+    },
+    {
+      "card": "K03",
+      "node": "krok-3v",
+      "id": "lp-19v"
+    },
+    {
+      "card": "K03",
+      "node": "krok-3v",
+      "id": "lp-21v"
+    },
+    {
+      "card": "K03",
+      "node": "krok-3v",
+      "id": "lp-20v"
+    },
+    {
+      "card": "K03",
+      "node": "krok-3v",
+      "id": "lp-35v"
+    },
+    {
+      "card": "K03",
+      "node": "krok-3v",
+      "id": "lp-12v"
+    },
+    {
+      "card": "K03",
+      "node": "krok-3v",
+      "id": "lp-36v"
+    },
+    {
+      "card": "K03",
+      "node": "krok-3v",
+      "id": "lp-17v"
+    },
+    {
+      "card": "K03",
+      "node": "krok-3v",
+      "id": "lp-16v"
+    },
+    {
+      "card": "K03",
+      "node": "krok-5",
+      "id": "weglowodany-po"
+    },
+    {
+      "card": "K03",
+      "node": "krok-5",
+      "id": "lp-19-2"
+    },
+    {
+      "card": "K03",
+      "node": "krok-5",
+      "id": "lp-20-2"
+    },
+    {
+      "card": "K03",
+      "node": "krok-5",
+      "id": "lp-35-2"
+    },
+    {
+      "card": "K03",
+      "node": "krok-5",
+      "id": "lp-12-2"
+    },
+    {
+      "card": "K03",
+      "node": "krok-5v",
+      "id": "lp-21-2"
+    },
+    {
+      "card": "K03",
+      "node": "krok-5v",
+      "id": "lp-19-2"
+    },
+    {
+      "card": "K03",
+      "node": "krok-5v",
+      "id": "lp-20-2"
+    },
+    {
+      "card": "K03",
+      "node": "krok-5v",
+      "id": "lp-35-2"
+    },
+    {
+      "card": "K03",
+      "node": "krok-5v",
+      "id": "lp-12-2"
+    },
+    {
+      "card": "K03",
+      "node": "krok-5v",
+      "id": "weglowodany-bv"
+    },
+    {
+      "card": "K04",
+      "node": "krok-7",
+      "id": "lp-18-2"
+    },
+    {
+      "card": "K04",
+      "node": "krok-7",
+      "id": "lp-26-2"
+    },
+    {
+      "card": "K04",
+      "node": "krok-7",
+      "id": "lp-17-2"
+    },
+    {
+      "card": "K05",
+      "node": "krok-3v",
+      "id": "lp-33v"
+    },
+    {
+      "card": "K05",
+      "node": "krok-3v",
+      "id": "lp-33n"
+    },
+    {
+      "card": "K05",
+      "node": "krok-3v",
+      "id": "lp-12v"
+    },
+    {
+      "card": "K05",
+      "node": "krok-3v",
+      "id": "lp-12r"
+    },
+    {
+      "card": "K05",
+      "node": "krok-3v",
+      "id": "lp-16v"
+    },
+    {
+      "card": "K05",
+      "node": "krok-3v",
+      "id": "lp-24v"
+    },
+    {
+      "card": "K05",
+      "node": "krok-3v",
+      "id": "lp-21v"
+    },
+    {
+      "card": "K05",
+      "node": "krok-3v",
+      "id": "lp-35v"
+    },
+    {
+      "card": "K05",
+      "node": "krok-5v",
+      "id": "lp-33v2"
+    },
+    {
+      "card": "K05",
+      "node": "krok-5v",
+      "id": "lp-33n2"
+    },
+    {
+      "card": "K05",
+      "node": "krok-5v",
+      "id": "lp-12r2"
+    },
+    {
+      "card": "K05",
+      "node": "krok-5v",
+      "id": "lp-16v2"
+    },
+    {
+      "card": "K05",
+      "node": "krok-5v",
+      "id": "lp-24v2"
+    },
+    {
+      "card": "K05",
+      "node": "krok-5v",
+      "id": "lp-21v2"
+    },
+    {
+      "card": "K06",
+      "node": "krok-6",
+      "id": "lp-adrenalina"
+    },
+    {
+      "card": "K06",
+      "node": "krok-6",
+      "id": "lp-amiodaron"
+    },
+    {
+      "card": "K06",
+      "node": "krok-6",
+      "id": "lp-lidokaina"
+    },
+    {
+      "card": "K06",
+      "node": "krok-6",
+      "id": "lp-atropina"
+    },
+    {
+      "card": "K06",
+      "node": "krok-6",
+      "id": "lp-wodoroweglan"
+    },
+    {
+      "card": "K06",
+      "node": "krok-6",
+      "id": "lp-nacl"
+    },
+    {
+      "card": "K06",
+      "node": "krok-6",
+      "id": "lp-glukoza20"
+    },
+    {
+      "card": "K06",
+      "node": "krok-6",
+      "id": "lp-metoprolol"
+    },
+    {
+      "card": "K06",
+      "node": "krok-6",
+      "id": "lp-magnez"
+    },
+    {
+      "card": "K08",
+      "node": "krok-5v",
+      "id": "lp-35v"
+    },
+    {
+      "card": "K08",
+      "node": "krok-5v",
+      "id": "lp-35n"
+    },
+    {
+      "card": "K08",
+      "node": "krok-5v",
+      "id": "lp-16v"
+    },
+    {
+      "card": "K08",
+      "node": "krok-5v",
+      "id": "lp-21v"
+    },
+    {
+      "card": "K08",
+      "node": "krok-5v",
+      "id": "lp-33v"
+    },
+    {
+      "card": "K08",
+      "node": "krok-5bv",
+      "id": "lp-35v"
+    },
+    {
+      "card": "K08",
+      "node": "krok-5bv",
+      "id": "lp-35n"
+    },
+    {
+      "card": "K08",
+      "node": "krok-5bv",
+      "id": "lp-16v"
+    },
+    {
+      "card": "K08",
+      "node": "krok-5bv",
+      "id": "lp-21v"
+    },
+    {
+      "card": "K08",
+      "node": "krok-5bv",
+      "id": "lp-33v"
+    },
+    {
+      "card": "K12",
+      "node": "krok-3",
+      "id": "lp-42"
+    },
+    {
+      "card": "K02",
+      "node": "krok-3",
+      "id": "lp-01"
+    },
+    {
+      "card": "K02",
+      "node": "krok-3",
+      "id": "lp-17"
+    },
+    {
+      "card": "K02",
+      "node": "krok-3",
+      "id": "lp-30"
+    },
+    {
+      "card": "K03",
+      "node": "krok-3",
+      "id": "lp-12"
+    },
+    {
+      "card": "K03",
+      "node": "krok-3",
+      "id": "lp-17"
+    },
+    {
+      "card": "K05",
+      "node": "krok-3",
+      "id": "lp-24"
+    },
+    {
+      "card": "K07",
+      "node": "krok-3",
+      "id": "lp-22"
+    },
+    {
+      "card": "K07",
+      "node": "krok-5",
+      "id": "lp-21"
+    },
+    {
+      "card": "K07",
+      "node": "krok-7",
+      "id": "lp-35"
+    },
+    {
+      "card": "K12",
+      "node": "krok-3",
+      "id": "lp-47"
+    },
+    {
+      "card": "K12",
+      "node": "krok-3",
+      "id": "lp-33"
+    },
+    {
+      "card": "K12",
+      "node": "krok-3",
+      "id": "lp-01"
+    },
+    {
+      "card": "K12",
+      "node": "krok-3",
+      "id": "lp-22"
+    },
+    {
+      "card": "K12",
+      "node": "krok-3",
+      "id": "lp-17"
+    },
+    {
+      "card": "K12",
+      "node": "krok-3",
+      "id": "lp-04"
+    },
+    {
+      "card": "K12",
+      "node": "krok-3",
+      "id": "lp-31"
+    }
+  ]
+}
