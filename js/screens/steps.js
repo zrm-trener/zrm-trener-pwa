@@ -653,9 +653,9 @@ function seededOrder(list, seed) {
   let x = 0; for (const ch of seed) x = (x * 31 + ch.charCodeAt(0)) >>> 0;
   return list.map((o, i) => ({ o, k: ((x ^ (i + 1) * 2654435761) >>> 0) % 1000003 })).sort((a, b) => a.k - b.k).map((z) => z.o);
 }
-function renderDrugs(node, snap, api) {
+function renderDrugs(node, snap, api, sc) {
   const memo = orderMemo(); // kolejność opcji dawki: losowana przy każdym wyświetleniu kroku, stała do jego zamknięcia (odświeżenie nie tasuje przycisków)
-  const bag = renderBag(node, snap, api, { questionBlock, stickyFoot, finishBtn, seeded: seededOrder, order: memo, studentText });
+  const bag = renderBag(node, snap, api, { questionBlock, stickyFoot, finishBtn, seeded: seededOrder, order: memo, studentText, scenarioId: sc?.id ?? null });
   if (bag) return bag;
   const drugLabel = (v) => reviewModeOn() ? v : (studentDrugText(v) || "");
   // Zapas, gdy plików rysunków nie ma (np. brak sieci przy pierwszym uruchomieniu): zwykła lista, bez wyszukiwarki i bez licznika limitu.

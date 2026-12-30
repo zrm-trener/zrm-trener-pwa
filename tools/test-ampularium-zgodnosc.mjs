@@ -234,6 +234,12 @@ try {
     }
     return it.concentration;
   }
+  const cleanDrugText = new Map([
+    ["hipoglikemia u dzieci: 0,5 g/kg mc. wg ChPL (ERC 2025 PLS: bolus 0,2 g/kg mc.)", "hipoglikemia u dzieci: 0,5 g/kg mc. (ERC 2025 PLS: bolus 0,2 g/kg mc.)"],
+    ["tabletki: lęk – 50 mg na dobę w 2–3 dawkach; dla roztworu do wstrzykiwań brak ważnej ChPL w RPL", "tabletki: lęk – 50 mg na dobę w 2–3 dawkach"],
+    ["zwykle 50 mg raz na dobę (postać o przedłużonym uwalnianiu); ChPL nie podaje dawkowania w stanach nagłych", "zwykle 50 mg raz na dobę (postać o przedłużonym uwalnianiu)"],
+    ["nadciśnienie: początkowo 25–50 mg 2 razy na dobę; ChPL nie podaje dawkowania w stanach nagłych", "nadciśnienie: początkowo 25–50 mg 2 razy na dobę"],
+  ]);
   const internalPattern = () => /recenz|do\s+(?:weryfikacji|uzupełnienia)|stężenie niepotwierdzone|niepotwierdz|TODO|FIXME|pawe[łl]|paw[łl]|house|chpl|uwaga\s*:|uwagi\s*:|\[|\]|PROPOZYCJA|\bP\d{2}-\d+\b|wg zaopatrzenia|rejestr produktów|Dz\.\s*U\.|\b\d{4}-\d{2}-\d{2}\b/iu;
   async function findInternal() {
     return page.evaluate((source) => {
@@ -296,38 +302,54 @@ try {
         const name = expectedName(it);
         const problems = [];
         const eq = (label, actual, expected) => { if (norm(actual) !== norm(expected)) problems.push(label + ": jest «" + show(actual) + "», oczekiwano «" + show(expected) + "»"); };
+        const uniform = prefix === "K02/krok-3";
         if (!r) { check(where, false, "brak pozycji"); continue; }
         if (r.count !== 1) problems.push("liczba pozycji w torbie: " + r.count);
         eq("nazwa na opakowaniu", r.svg || r.fallback, name);
         eq("aria-label", r.aria, name + (r.tag ? ", " + r.tag : ""));
         if (r.tag && !norm(it.form).includes(norm(r.tag))) problems.push("postać spoza karty: " + r.tag);
-        if (r.tag === "" && amp.get(it.id)?.rozroznienie_formy && norm(amp.get(it.id).nazwa) === norm(it.name)) problems.push("brak rozróżnienia postaci");
+        if (!uniform && r.tag === "" && amp.get(it.id)?.rozroznienie_formy && norm(amp.get(it.id).nazwa) === norm(it.name)) problems.push("brak rozróżnienia postaci");
         eq("szczegóły: nazwa", r.initial["Nazwa"], name);
-        eq("szczegóły: stężenie", r.initial["Stężenie"] ?? "", expectedConcentration(it));
+        const ec = expectedConcentration(it);
+        if (!it.concentration || ec === "") {
+          if ("Stężenie" in r.initial) problems.push("uczeń widzi puste stężenie");
+        } else eq("szczegóły: stężenie", r.initial["Stężenie"] ?? "", ec);
+        if (r.dataMissing != null) problems.push("uczeń ma atrybut data-missing");
+        if (uniform) eq("K02 krok 3: jednakowe pola", Object.keys(r.initial).join("|"), ["Nazwa", ...(ec ? ["Stężenie"] : []), ...(it.label ? ["Opis z karty"] : [])].join("|"));
         if ("Ampułka" in r.initial) problems.push("szczegóły zawierają ampułkę z ampularium");
         const options = it.doseStep?.options || [];
         if (options.length) {
-          const expected = JSON.stringify(options.map((o) => ({ id: o.id, label: norm(o.label) })));
+          const expected = uniform ? "" : JSON.stringify(options.map((o) => ({ id: o.id, label: norm(o.label) })));
           eq("torba: dawka", r.dataDose, expected);
           eq("torba: droga", r.dataRoute, expected);
           if (!it.doseStepPending) {
             eq("opcje dawki i drogi", r.shownOptions.map((o) => o.testid + "=" + o.label).sort().join(" | "), options.map((o) => "dose-" + it.id + "-" + o.id + "=" + o.label).sort().join(" | "));
             for (const o of options) {
               const ch = r.chosen.find((x) => x.id === o.id);
-              eq("wybrana dawka i droga " + o.id, ch?.fields["Dawka i droga podania"], o.label);
+              if (!uniform) eq("wybrana dawka i droga " + o.id, ch?.fields["Dawka i droga podania"], o.label);
               if (!ch?.text.some((t) => norm(t) === norm(o.label))) problems.push("nie wyświetlono wybranej opcji " + o.id);
               if (!res.picked.doses.some(([id, dose]) => id === it.id && dose === o.id)) problems.push("wybór dawki nie przekazał id " + o.id);
             }
           }
         } else {
-          eq("szczegóły: dawka", r.initial["Dawka"], it.dose || it.dawka || "brak danych w karcie");
-          eq("szczegóły: droga", r.initial["Droga podania"], it.route || it.droga || "brak danych w karcie");
-          eq("torba: dawka", r.dataDose, JSON.stringify(it.dose || it.dawka || null));
-          eq("torba: droga", r.dataRoute, JSON.stringify(it.route || it.droga || null));
+          for (const [label, raw, attr, missingName] of [
+            ["Dawka", it.dose || it.dawka || "", r.dataDose, "dawka"],
+            ["Droga podania", it.route || it.droga || "", r.dataRoute, "droga podania"],
+          ]) {
+            const expected = cleanDrugText.has(raw) ? cleanDrugText.get(raw) : raw;
+            if (uniform || !expected) {
+              if (label in r.initial) problems.push("uczeń widzi ukryte pole " + label);
+            } else eq("szczegóły: " + label.toLowerCase(), r.initial[label], expected);
+            eq("torba: " + missingName, attr, uniform ? "" : JSON.stringify(expected || null));
+          }
         }
         if (r.initial["Opis z karty"]) eq("opis z karty", r.initial["Opis z karty"], it.label);
         if (!res.picked.drugs.includes(it.id)) problems.push("wybór leku nie przekazał id");
-        for (const f of (r.dataMissing || "").split(",").filter(Boolean)) missingCounts[f] = (missingCounts[f] || 0) + 1;
+        for (const [f, missing] of [
+          ["stężenie", !it.concentration],
+          ["dawka", !options.length && !it.dose && !it.dawka],
+          ["droga podania", !options.length && !it.route && !it.droga],
+        ]) if (missing) missingCounts[f] = (missingCounts[f] || 0) + 1;
         check(where, problems.length === 0, problems.join("; "));
         if (process.env.GRAPHICS) console.log("GRAFIKA " + where + " " + name + " | " + (r.rest ? "pozostałe" : r.pocket ? "tabletki" : "torba") + " | " + r.group);
       }
@@ -349,7 +371,13 @@ try {
   if (syn) {
     const [none, txa, glu, mag] = syn.items;
     check("brak nazwy jest jawny", none.aria === "Brak nazwy w karcie", none.aria);
-    check("braki nie są uzupełniane z ampularium", ["Stężenie", "Dawka", "Droga podania"].every((k) => none.initial[k] === "brak danych w karcie" && txa.initial[k] === "brak danych w karcie"), JSON.stringify([none.initial, txa.initial]));
+    await page.evaluate(() => localStorage.setItem("zrm-trener-recenzja", "1"));
+    const synReview = await render(synthetic);
+    await page.evaluate(() => localStorage.removeItem("zrm-trener-recenzja"));
+    check("braki nie są uzupełniane z ampularium", ["Stężenie", "Dawka", "Droga podania"].every((k) =>
+      !(k in none.initial) && !(k in txa.initial) &&
+      synReview?.items[0].initial[k] === "brak danych w karcie" && synReview?.items[1].initial[k] === "brak danych w karcie"),
+      JSON.stringify([none.initial, txa.initial, synReview?.items.map(x => x.initial)]));
     check("dozwolona etykieta Glukoza 20%", glu.svg === "Glukoza 20%", glu.svg);
     check("dozwolona etykieta Magnezu siarczan", mag.svg === "Magnezu siarczan 20%, 2 g/10 ml", mag.svg);
   } else check("test brakujących pól", false, "brak widoku");

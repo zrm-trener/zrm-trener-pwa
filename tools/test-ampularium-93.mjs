@@ -22,6 +22,7 @@ function check(name, ok, detail = "") {
   if (!ok || process.env.VERBOSE) console.log((ok ? "PASS: " : "FAIL: ") + name + (ok ? "" : " -> " + detail));
 }
 const show = (v) => v == null || v === "" ? "(brak)" : Array.isArray(v) ? v.join(" / ") : String(v);
+const txtReview = (v) => v == null ? "" : String(v).trim();
 const norm = (v) => String(v ?? "").replace(/\s+/g, " ").trim();
 
 // Oczekiwana nazwa wyprowadzona niezależnie z danych karty.
@@ -184,6 +185,9 @@ try {
       const node = allNodes.find(x => x.card === card && x.nid === nid)?.node;
       const entries = fixture.items.filter(x => x.card === card && x.node === nid);
       const res = node ? await render(node) : null;
+      await page.evaluate(() => localStorage.setItem("zrm-trener-recenzja", "1"));
+      const reviewRes = node ? await render(node) : null;
+      await page.evaluate(() => localStorage.removeItem("zrm-trener-recenzja"));
       for (const e of entries) {
         const key = [card,nid,e.id].join("/");
         const it = node?.items.find(x => x.id === e.id);
@@ -199,28 +203,64 @@ try {
           const name = expectedName(it);
           eq("nazwa", r.initial["Nazwa"], name);
           eq("nazwa na opakowaniu", r.svg || r.fallback, name);
-          const concentration = !it.concentration ? "brak danych w karcie" : it.concentrationConfirmed === true ? it.concentration : "do potwierdzenia";
-          eq("stężenie", r.initial["Stężenie"], concentration);
+          const rr = reviewRes?.items.find(x => x.id === e.id);
+          if (!rr) problems.push("brak pozycji w trybie recenzji");
+          const MISSING = "brak danych w karcie";
+          const cleaned = {
+            "hipoglikemia u dzieci: 0,5 g/kg mc. wg ChPL (ERC 2025 PLS: bolus 0,2 g/kg mc.)": "hipoglikemia u dzieci: 0,5 g/kg mc. (ERC 2025 PLS: bolus 0,2 g/kg mc.)",
+            "tabletki: lęk – 50 mg na dobę w 2–3 dawkach; dla roztworu do wstrzykiwań brak ważnej ChPL w RPL": "tabletki: lęk – 50 mg na dobę w 2–3 dawkach",
+            "zwykle 50 mg raz na dobę (postać o przedłużonym uwalnianiu); ChPL nie podaje dawkowania w stanach nagłych": "zwykle 50 mg raz na dobę (postać o przedłużonym uwalnianiu)",
+            "nadciśnienie: początkowo 25–50 mg 2 razy na dobę; ChPL nie podaje dawkowania w stanach nagłych": "nadciśnienie: początkowo 25–50 mg 2 razy na dobę",
+          };
+          const uniform = card === "K02" && nid === "krok-3";
+          const concentration = !it.concentration ? MISSING : it.concentrationConfirmed === true ? it.concentration : "do potwierdzenia";
+          if (it.concentration) eq("stężenie", r.initial["Stężenie"], concentration);
+          else if ("Stężenie" in r.initial) problems.push("uczeń widzi puste stężenie");
+          eq("recenzja: nazwa", rr?.initial["Nazwa"], name);
+          eq("recenzja: stężenie", rr?.initial["Stężenie"], txtReview(it.concentration) || MISSING);
           const options = it.doseStep?.options || [];
+          const dose = it.dose || it.dawka || "";
+          const route = it.route || it.droga || "";
+          const expectedDoseAttr = JSON.stringify(options.length ? options.map(o => ({id:o.id,label:norm(o.label)})) : (cleaned[dose] || dose || null));
+          const expectedRouteAttr = JSON.stringify(options.length ? options.map(o => ({id:o.id,label:norm(o.label)})) : (route || null));
+          if (uniform) {
+            eq("K02 krok 3: jednakowe pola", Object.keys(r.initial).join("|"), ["Nazwa", ...(it.concentration ? ["Stężenie"] : []), ...(it.label ? ["Opis z karty"] : [])].join("|"));
+            eq("K02 krok 3: opis", r.initial["Opis z karty"], it.label);
+          }
+          eq("torba dawka", r.dataDose, uniform ? "" : expectedDoseAttr);
+          eq("torba droga", r.dataRoute, uniform ? "" : expectedRouteAttr);
           if (options.length) {
-            const expected = JSON.stringify(options.map(o => ({id:o.id,label:norm(o.label)})));
-            eq("dawka", r.dataDose, expected);
-            eq("droga", r.dataRoute, expected);
             if (it.doseStepPending) {
-              eq("odroczona dawka", r.initial["Dawka i droga podania"], "do wyboru poniżej");
+              eq("odroczona dawka", r.initial["Dawka"], dose);
+              eq("odroczona droga", r.initial["Droga podania"], route);
+              eq("recenzja: odroczona dawka", rr?.initial["Dawka"], dose || MISSING);
+              eq("recenzja: odroczona droga", rr?.initial["Droga podania"], route || MISSING);
             } else {
+              if (!uniform) {
+                if (!dose && !route) eq("dawka i droga do wyboru", r.initial["Dawka i droga podania"], "do wyboru poniżej");
+                else {
+                  eq("dawka do wyboru", r.initial["Dawka"], dose || "do wyboru poniżej");
+                  eq("droga do wyboru", r.initial["Droga podania"], route || "do wyboru poniżej");
+                }
+              }
+              eq("recenzja: wybór", rr?.initial["Dawka i droga podania"], "do wyboru poniżej");
               eq("liczba opcji", r.chosen.length, options.length);
               for (const o of options) {
                 const chosen = r.chosen.find(c => c.id === o.id);
-                eq("wybrana dawka i droga " + o.id, chosen?.fields["Dawka i droga podania"], o.label);
+                if (!uniform) eq("wybrana dawka i droga " + o.id, chosen?.fields["Dawka i droga podania"], o.label);
+                else if (!chosen?.text.some(t => norm(t).includes(norm(o.label)))) problems.push("nie wyświetlono wybranej opcji " + o.id);
+                eq("recenzja: wybrana opcja " + o.id, rr?.chosen.find(c => c.id === o.id)?.fields["Dawka i droga podania"], o.label);
               }
             }
           } else {
-            eq("dawka", r.initial["Dawka"], it.dose || it.dawka || "brak danych w karcie");
-            eq("droga", r.initial["Droga podania"], it.route || it.droga || "brak danych w karcie");
-            eq("torba dawka", r.dataDose, JSON.stringify(it.dose || it.dawka || null));
-            eq("torba droga", r.dataRoute, JSON.stringify(it.route || it.droga || null));
+            for (const [label, raw] of [["Dawka", dose], ["Droga podania", route]]) {
+              eq("recenzja: " + label, rr?.initial[label], raw || MISSING);
+              if (uniform || !raw) {
+                if (label in r.initial) problems.push("uczeń widzi pole " + label);
+              } else eq(label, r.initial[label], cleaned[raw] || raw);
+            }
           }
+          if (Object.values(r.initial).some(v => v.includes(MISSING) || v === "")) problems.push("uczeń widzi komunikat o braku lub puste pole");
         }
         check("93: " + key, problems.length === 0, problems.join("; "));
         const missing = it ? [
@@ -279,7 +319,7 @@ try {
       check(mode + " reviewNote " + card + "/" + nid, problems.length === 0, problems.join("; "));
     }
   }
-  check("105 notatek reviewNote w kartach", notes === 105, String(notes));
+  check("217 notatek reviewNote w kartach", notes === 217, String(notes));
 
 
   // Znacznik bez charakterystycznych słów oraz treść podobna do HTML.
