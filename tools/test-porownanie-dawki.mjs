@@ -1,0 +1,166 @@
+/**
+ * Porównanie kar za złe leki: stary silnik -81 ze starymi kartami i nowy silnik z nowymi kartami.
+ * OLD_ROOT=/workspace/zrm-trener/pwa-build-testowy-81 node tools/test-porownanie-dawki.mjs [katalog-aplikacji]
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const root=path.resolve(process.argv[2]||repo);
+const oldRoot=path.resolve(process.env.OLD_ROOT||path.join(root,"..","pwa-build-testowy-81"));
+async function engine(r) {
+ return {
+  root:r,
+  ...(await import(pathToFileURL(path.join(r,"js/engine.js")))),
+  ix:await import(pathToFileURL(path.join(r,"js/interactive.js"))),
+ };
+}
+const OLD=await engine(oldRoot), NEW=await engine(root);
+const read=(r,f)=>JSON.parse(fs.readFileSync(path.join(r,f),"utf8"));
+let pass=0,fail=0;
+function check(name,ok,detail="") {
+ if(ok)pass++;else fail++;
+ if(!ok||process.env.VERBOSE)console.log((ok?"PASS: ":"FAIL: ")+name+(ok?"":" -> "+JSON.stringify(detail)));
+}
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const good=o=>o&&(o.correct===true||o.grade==="poprawna");
+const oldIndex=read(oldRoot,"scenarios/index.json").scenarios;
+const newIndex=read(root,"scenarios/index.json").scenarios;
+
+function prepare(E,file,nid,variant) {
+ const sc=E.cards[file];
+ const n=sc.nodes[nid];
+ const clock={t:100000};
+ const cacheKey=file+"/"+nid+"/"+variant;
+ E.cache[cacheKey]??=(()=>{
+   const e=E.createEngine(sc,{now:()=>clock.t,variant});e.start();
+   const s=e.serialize();s.nodeId=nid;
+   if(s.ext){
+    s.ext.stage=0;
+    s.ext.patient=Object.fromEntries((sc.paramSchema||[]).map(p=>[p.id,(n.paramsByVariant?.[variant]?.[p.id]||n.params?.[p.id])]).filter(([,v])=>v).map(([k,v])=>[k,typeof v==="object"?{...v}:{value:String(v),trend:"none"}]));
+   }
+   return s;
+ })();
+ const e=E.createEngine(sc,{now:()=>clock.t,variant,restore:structuredClone(E.cache[cacheKey])});
+ e.resume();
+ return {e,clock,n,sc,E};
+}
+function doseOf(E,it) {
+ if(!E.ix.needsDose(it))return null;
+ return (it.doseStep.options.find(good)||it.doseStep.options[0]).id;
+}
+function give(P,it,doseId=undefined) {
+ P.e.pickDrug(it.id);
+ const d=doseId===undefined?doseOf(P.E,it):doseId;
+ if(d!=null)P.e.pickDose(it.id,d);
+}
+function result(P) {
+ const s=P.e.serialize(),v=P.e.getSnapshot();
+ const h=s.history.at(-1)||{};
+ const debrief={explanation:h.explanation,errors:h.errors,criticalExplain:h.criticalExplain,groups:h.groups};
+ if(!["debrief"].includes(v.phase))P.e.abort();
+ const d=P.e.getSnapshot();
+ return {
+  stageDelta:h.stageDelta??null,
+  params:v.params,
+  criticalOutcome:h.criticalOutcome??null,
+  end:{phase:v.phase,nodeId:v.nodeId,arrested:v.arrested,criticalEnded:v.criticalEnded,stage:v.stage},
+  points:{points:h.points,timeBonus:h.timeBonus,score:v.score,maxScore:v.maxScore},
+  debrief:{...debrief,critical:h.critical,correct:h.correct,passed:d.passed,score:d.score}
+ };
+}
+const full=new Map();
+function details(P){const h=P.e.serialize().history.at(-1)||{};return {optionLabel:h.optionLabel,source:h.source,details:h.details,sourceNode:h.nodeId};}
+
+for(const [E,idx] of [[OLD,oldIndex],[NEW,newIndex]]){
+ E.cards={};E.cache={};
+ for(const m of idx){
+  const sc=read(E.root,"scenarios/"+m.file);
+  for(const n of Object.values(sc.nodes))if(n.timeLimitSec==null&&typeof n.timeLimitProposalSec==="number"){n.timeLimitSec=n.timeLimitProposalSec;n.timeLimitMissing=false;}
+  E.cards[m.file]=sc;
+ }
+}
+
+const rows=[],timeouts=[];
+const oldFile=f=>oldIndex.find(x=>x.file.slice(0,2)===f.slice(0,2)).file;
+for(const m of newIndex){
+ const f=m.file,of=oldFile(f),c=f.slice(0,2);
+ for(const [nid,n] of Object.entries(NEW.cards[f].nodes)){
+  if(n.type!=="drugSelection")continue;
+  const on=OLD.cards[of].nodes[nid];
+  const variants=nid.endsWith("v")?["B"]:["A"];
+  for(const variant of variants){
+   for(const it of n.items||[]){
+    const oi=on.items.find(i=>i.id===it.id);
+    const name=c+"/"+nid+"/"+variant+"/"+it.id;
+    if(!oi){check(name+": pozycja istnieje w -81",false);continue;}
+    if(!it.correct&&!it.neutral){
+      const doses=NEW.ix.needsDose(it)?it.doseStep.options.map(o=>o.id):[null];
+      const A=prepare(OLD,of,nid,variant);give(A,oi);A.e.finishStep();
+      const ad=details(A),ar=result(A);
+      for(const [di,dose] of doses.entries()){
+       const B=prepare(NEW,f,nid,variant);
+       B.e.pickDrug(it.id);
+       let blocked=null;
+       if(dose!=null){
+        const before=B.e.serialize().history.length;
+        B.e.finishStep();
+        const s=B.e.serialize();
+        blocked=s.history.length===before&&s.phase==="decision"&&s.nodeId===nid;
+        if(di===0)check(name+": bez dawki nie można zakończyć",blocked);
+        B.e.pickDose(it.id,dose);
+       }
+       B.e.finishStep();
+       const bd=details(B),br=result(B);
+       const diff=Object.keys(ar).filter(k=>!eq(ar[k],br[k]));
+       const textDiff=Object.keys(ad).filter(k=>!eq(ad[k],bd[k]));
+       check(name+"/"+(dose||"bez podkroku")+": skutki jak w -81 z dawką",diff.length===0,
+         Object.fromEntries(diff.map(k=>[k,{old:ar[k],new:br[k]}])));
+       rows.push({card:c,node:nid,variant,id:it.id,name:it.name||it.label,dose,oldDose:doseOf(OLD,oi),blocked,diff,textDiff,
+         old:ar,new:br,oldText:ad,newText:bd});
+      }
+    }
+
+    // Timeout z wybranym lekiem bez dawki: bez zmian względem dotychczasowego zachowania.
+    if(NEW.ix.needsDose(it)){
+      const T=prepare(NEW,f,nid,variant);
+      T.e.pickDrug(it.id);
+      if(Number(n.timeLimitSec)>0){
+       T.clock.t=100000+Number(n.timeLimitSec)*1000;
+       T.e.tick(); // po upływie czasu blokada nie może zatrzymać timeoutu
+      }
+      const ts=T.e.serialize(),th=ts.history.at(-1)||{};
+      check(name+": timeout kończy krok mimo braku dawki",th.timedOut===true&&th.nodeId===nid,{phase:ts.phase,nodeId:ts.nodeId,h:th.optionLabel});
+
+      const N=prepare(NEW,f,nid,variant);N.clock.t=100000+Number(n.timeLimitSec)*1000;N.e.expireTimer();
+      const O=prepare(OLD,of,nid,variant);
+      if(OLD.ix.needsDose(oi))O.e.pickDrug(oi.id);
+      O.clock.t=100000+Number(n.timeLimitSec)*1000;O.e.expireTimer();
+      const F=prepare(NEW,f,nid,variant);give(F,it);F.clock.t=100000+Number(n.timeLimitSec)*1000;F.e.expireTimer();
+      const tr=result(T),nr=result(N),or=result(O),fr=result(F);
+      check(name+": timeout przy braku dawki jak w -81",eq(tr,or),Object.keys(tr).filter(k=>!eq(tr[k],or[k])).map(k=>({k,old:or[k],new:tr[k]})));
+      timeouts.push({card:c,node:nid,variant,id:it.id,correct:Boolean(it.correct),neutral:Boolean(it.neutral),
+       ended:th.timedOut===true,given:(th.details?.given||[]).map(g=>g.itemId||g.id),
+       delta:tr.stageDelta,criticalOutcome:tr.criticalOutcome,next:tr.end.nodeId,points:tr.points.points,
+       sameAsNoDrug:eq(tr,nr),sameAsOld:eq(tr,or),withDoseDelta:fr.stageDelta,withDoseCritical:fr.criticalOutcome,
+       withDoseNext:fr.end.nodeId,sameAsWithDose:eq(tr,fr),errors:(th.errors||[]).map(e=>e.kind)});
+    }
+   }
+  }
+ }
+}
+const cards=[...new Set(rows.map(r=>r.card))];
+console.log("Karta | złe leki | porównania dawek | zablokowane przed dawką | bez podkroku | różne skutki | inny opis/źródło");
+for(const c of cards){
+ const r=rows.filter(x=>x.card===c);
+ const unique=new Map(r.map(x=>[x.node+"/"+x.id,x]));
+ console.log([c,unique.size,r.length,[...unique.values()].filter(x=>x.blocked).length,[...unique.values()].filter(x=>!x.dose).length,r.filter(x=>x.diff.length).length,r.filter(x=>x.textDiff.length).length].join(" | "));
+}
+const grouped={};
+for(const r of rows)for(const k of r.textDiff)grouped[k]=(grouped[k]||0)+1;
+console.log("Różnice opisu:",JSON.stringify(grouped));
+console.log("Timeout:",timeouts.length,"zakończone:",timeouts.filter(t=>t.ended).length,"zgodne z -81:",timeouts.filter(t=>t.sameAsOld).length,"jak brak leku:",timeouts.filter(t=>t.sameAsNoDrug).length,"różne od tego samego leku z dawką:",timeouts.filter(t=>!t.sameAsWithDose).length);
+if(process.env.OUT)fs.writeFileSync(process.env.OUT,JSON.stringify({rows,timeouts},null,2));
+console.log("WYNIK: "+pass+" PASS, "+fail+" FAIL");
+process.exitCode=fail?1:0;
