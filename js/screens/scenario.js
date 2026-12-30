@@ -80,6 +80,14 @@ export function reviewBannerParts(sc) {
   const status = sc?.reviewStatus || "";
   return [status && !bannerRepeatsStatus(status, body) ? status : null, body];
 }
+/** Status powtórzony przez baner „Treść do weryfikacji” pokazujemy na ekranie tylko w banerze. */
+function duplicateReviewStatus(sc, value) {
+  if (!sc || typeof sc.disclaimer !== "string" || !sc.disclaimer.trim().toLocaleLowerCase("pl").startsWith("treść do weryfikacji.")) return false;
+  const clean = (t) => String(t || "").replace(/[.\s]+$/u, "").trim().toLocaleLowerCase("pl");
+  if (clean(value) !== "treść do weryfikacji") return false;
+  const [status, body] = reviewBannerParts(sc);
+  return clean(status || "") === clean(value) || bannerRepeatsStatus(value, body);
+}
 /** Baner „treść w recenzji” — na briefingu, w omówieniu i na karcie wiarygodności (tekst z pliku scenariusza). */
 export function reviewBanner(sc) {
   if (!sc || (sc.status !== "testowy" && !sc.reviewStatus)) return null;
@@ -771,7 +779,7 @@ export async function debriefScreen(resultId) {
     stepCards[0],
     restWrap,
     cardDebrief(sc),
-    h("a", { class: "list-item card", href: `#/karta/${r.scenarioId}`, "data-testid": "to-card" }, h("span", { class: "lead" }, icon("doc")), h("span", { class: "grow" }, h("b", { style: { display: "block" } }, "Karta wiarygodności"), h("span", { class: "s" }, sc ? (() => { const cv = sc.credibility?.cardVersion || sc.cardVersion || sc.version; const cs = sc.credibility?.cardStatus || sc.credibility?.status || sc.reviewStatus || "w recenzji"; return `${cv ? (String(cv).startsWith("v") ? cv : `v${cv}`) : "—"} · ${cs} · ${sc.credibility?.reviewers?.length || 0} recenzentów`; })() : "")), icon("chev")),
+    h("a", { class: "list-item card", href: `#/karta/${r.scenarioId}`, "data-testid": "to-card" }, h("span", { class: "lead" }, icon("doc")), h("span", { class: "grow" }, h("b", { style: { display: "block" } }, "Karta wiarygodności"), h("span", { class: "s" }, sc ? (() => { const cv = sc.credibility?.cardVersion || sc.cardVersion || sc.version; const cs = sc.credibility?.cardStatus || sc.credibility?.status || sc.reviewStatus || "w recenzji"; const statusPart = duplicateReviewStatus(sc, cs) ? "" : " · " + cs; return `${cv ? (String(cv).startsWith("v") ? cv : `v${cv}`) : "—"}${statusPart} · ${sc.credibility?.reviewers?.length || 0} recenzentów`; })() : "")), icon("chev")),
     h("div", { class: "grid2 no-print" },
       h("button", { class: "btn btn-tonal", onclick: () => window.print(), "data-testid": "print" }, icon("print"), "Karta do druku"),
       h("button", { class: "btn btn-outline", "data-testid": "export", onclick: async () => {
@@ -862,7 +870,7 @@ export async function credibilityScreen(id) {
     simplifiedBlock(sc),
     h("div", { class: "row" }, catChip(sc.category), h("b", { class: "grow" }, sc.title)),
     h("dl", { class: "card" },
-      kv("Wersja karty / status", h("span", {}, `${txt(c.cardVersion, sc.cardVersion) || "—"} · `, h("span", { class: "tag", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } }, txt(c.cardStatus, c.status, sc.reviewStatus) || "szkic")), "cred-status"),
+      duplicateReviewStatus(sc, txt(c.cardStatus, c.status, sc.reviewStatus)) ? kv("Wersja karty", txt(c.cardVersion, sc.cardVersion) || "—", "cred-status") : kv("Wersja karty / status", h("span", {}, `${txt(c.cardVersion, sc.cardVersion) || "—"} · `, h("span", { class: "tag", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } }, txt(c.cardStatus, c.status, sc.reviewStatus) || "szkic")), "cred-status"),
       kv("Wytyczne", `${txt(c.guidelines, sc.guidelinesBasis, c.ercFormula, T.ERC_LABEL)}${guidelineChapter ? ` · ${guidelineChapter}` : ""}`),
       kv("Wykaz leków", `${txt(c.drugList, c.drugListRef, "Dz.U. 2025 poz. 576")}${drugListLp.length ? ` · ${drugListLp.join(", ")}` : ""}`),
       kv("Zespół", `${txt(c.team, sc.team) || "—"} · rola: ${txt(c.teamRole, sc.playerRole) || "—"}`),
