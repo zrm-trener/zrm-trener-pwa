@@ -11,7 +11,7 @@
  *  - brak wyszukiwarki, licznika i limitu na ekranie (limit tylko w ocenie).
  */
 import { h, icon } from "../ui.js";
-import { needsDose } from "../interactive.js";
+import { needsDose, pendingDrugItems } from "../interactive.js";
 import { reviewModeOn } from "../core.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -499,6 +499,70 @@ export function uniformDrugStep(node, scenarioId = null) {
   return items.some((it) => needsDose(it)) && items.some((it) => !it.doseStep && !txt(it.dose || it.dawka) && !txt(it.route || it.droga));
 }
 
+/** Wspólna blokada zakończenia podawania leków — torba i widok zapasowy. */
+export function drugFinishLock(node, finish, api, id) {
+  const note = h("div", {
+    class: "warn-box small drug-lock-note", id,
+    "data-testid": "dose-pending", hidden: true,
+    style: { display: "none", maxHeight: "25vh", overflowY: "auto", margin: "0 0 8px", padding: "8px 12px", overflowWrap: "anywhere" }
+  });
+  // Obszar statusu pozostaje w drzewie dostępności, aby zmiany były odczytywane.
+  const box = h("div", { class: "drug-lock", role: "status", "aria-live": "polite", "aria-atomic": "true", id: id + "-live" }, note);
+  let current = [];
+  let last = null;
+  const clean = (v) => reviewModeOn() ? txt(v) : (studentDrugText(v) || "");
+  const name = (it) => clean(it?.name) || clean(it?.label) || "Lek";
+  const fullName = (it) => {
+    const n = name(it), label = clean(it?.label);
+    const duplicate = (node.items || []).filter((x) => name(x) === n).length > 1;
+    return duplicate && label && label !== n ? label : n;
+  };
+  finish.setAttribute("aria-describedby", id + "-live");
+  finish.addEventListener("click", (ev) => {
+    if (current.length) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+    }
+  }, true);
+  function update(drugs) {
+    current = pendingDrugItems(node, drugs);
+    const blocked = current.length > 0;
+    finish.setAttribute("aria-disabled", blocked ? "true" : "false");
+    finish.classList.toggle("drug-finish-blocked", blocked);
+    finish.style.opacity = blocked ? "0.55" : "";
+    finish.style.cursor = blocked ? "not-allowed" : "";
+    const key = JSON.stringify(current.map((it) => it.id));
+    if (key === last) return;
+    last = key;
+    note.hidden = !blocked;
+    note.style.display = blocked ? "block" : "none";
+    note.replaceChildren();
+    if (blocked) {
+      note.append(
+        h("p", { style: { margin: "0 0 4px", fontWeight: "700" } }, current.length === 1
+          ? "Brakuje dawki lub drogi podania dla leku:"
+          : "Brakuje dawki lub drogi podania dla leków:"),
+        h("ul", { style: { margin: "0 0 4px", paddingLeft: "20px" } }, current.map((it) => h("li", {}, fullName(it)))),
+        h("p", { style: { margin: "0" } }, "Wybierz dawkę i drogę podania albo cofnij wybór leku.")
+      );
+    }
+  }
+  function undo(it, onDone) {
+    if (!it || !needsDose(it)) return null;
+    return h("button", {
+      class: "btn btn-outline btn-block drug-undo", type: "button",
+      "data-testid": "drug-undo-" + it.id,
+      "aria-label": "Cofnij wybór leku: " + fullName(it),
+      style: { marginTop: "8px" },
+      onclick: () => {
+        api.act((e) => e.removeDrug(it.id));
+        if (onDone) onDone(fullName(it));
+      }
+    }, "Cofnij wybór: " + name(it));
+  }
+  return { box, update, undo, blocked: () => current.length > 0 };
+}
+
 function routeChoices(it) {
   const r = it?.routeStep;
   return Array.isArray(r?.options) ? r.options : Array.isArray(it?.routeOptions) ? it.routeOptions : [];
@@ -595,11 +659,11 @@ export function renderBag(node, snap, api, helpers) {
   /* faza dawki i drogi podania */
   const doseBox = h("div", { class: "stack ap-dose", "data-testid": "drug-given" });
   const backBtn = h("button", { class: "btn btn-outline btn-block", type: "button", "data-testid": "drugs-back", onclick: () => setPhase("pick") }, "Wróć do wyboru ampułek");
-  const pendingNote = h("p", { class: "xs muted", hidden: true, "data-testid": "dose-pending" }, "Wybierz dawkę dla każdego wybranego leku albo zakończ — lek bez wybranej dawki nie zostanie podany.");
   const finish = finishBtn(node.finish?.label || "Zakończ podawanie leków", () => api.finish());
   const pickView = h("div", { class: "ap-pick", "data-testid": "bag-view" }, tabBar, ...tabs.map((t) => t.panel));
-  const doseView = h("div", { class: "ap-doseview", hidden: true }, h("p", { class: "overline", id: "dose-h", tabindex: "-1" }, "Dawka i droga podania"), doseBox, pendingNote);
-  const footPick = stickyFoot(shelf, next), footDose = stickyFoot(backBtn, finish);
+  const doseView = h("div", { class: "ap-doseview", hidden: true }, h("p", { class: "overline", id: "dose-h", tabindex: "-1" }, "Dawka i droga podania"), doseBox);
+  const lock = drugFinishLock(node, finish, api, "dose-lock-note");
+  const footPick = stickyFoot(shelf, next), footDose = stickyFoot(lock.box, backBtn, finish);
   footDose.hidden = true;
   const el = h("div", { class: "ix", "data-ix": "drugSelection" }, questionBlock(node), pickView, doseView, footPick, footDose);
   let phase = "pick";
@@ -749,7 +813,18 @@ export function renderBag(node, snap, api, helpers) {
                 (helpers.order ? helpers.order(`dose:${it.id}`, it.doseStep.options, it.doseStep) : helpers.seeded(it.doseStep.options, `${it.id}:${s.startedAt ?? ""}`)).filter((o) => studentDoseLabel(it.id, o.id) || !o.label).map((o) => h("button", { class: "ix-btn", type: "button", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, studentDoseLabel(it.id, o.id))))]);
       }) : [h("p", { class: "xs muted" }, "Nie wybrano jeszcze żadnego leku.")]));
     }
-    pendingNote.hidden = !drugs.some((d) => needsDose(nodeItems.get(d.itemId)) && !d.doseId);
+    for (const d of drugs) {
+      const it = nodeItems.get(d.itemId);
+      if (!it || !needsDose(it) || d.doseId) continue;
+      const box = [...doseBox.children].find((x) => x.dataset.testid === "dose-" + d.itemId);
+      if (box && !box.querySelector(".drug-undo")) {
+        box.append(lock.undo(it, (n) => {
+          live.textContent = "Cofnięto wybór leku: " + n + ".";
+          doseView.querySelector("#dose-h")?.focus({ preventScroll: true });
+        }));
+      }
+    }
+    lock.update(drugs);
   }
   el.append(live);
   refresh(snap);

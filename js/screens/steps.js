@@ -11,7 +11,7 @@ import { drawingBox, zoneOf } from "../anatomy.js";
 import { FIELDS, FIELD_LABEL, SIDE_LABEL, lungSideLabels, REVIEW_CONFLICT_MARK, isLungAuscultation, pointsOfField, fieldRequired, fieldResult, heardFields, fieldClipLabels, fieldGroupLabel, lungDisplayText, fieldOfPoint } from "../osluchiwanie-4-pola.js";
 import { reviewModeOn } from "../core.js";
 import { flowValues, findingOf, needsDose, resultOf } from "../interactive.js";
-import { renderBag, deviceSvg, butlaSvg, studentDrugText } from "./ampularium.js";
+import { renderBag, deviceSvg, butlaSvg, studentDrugText, drugFinishLock } from "./ampularium.js";
 import { openLayer, closeLayer } from "../backlayers.js";
 import { audioFileFor, audioPlayer, stopAudio, NO_RECORDING } from "../audio.js";
 import { displayOrder, orderMemo } from "../shuffle.js";
@@ -661,12 +661,13 @@ function renderDrugs(node, snap, api, sc) {
   // Zapas, gdy plików rysunków nie ma (np. brak sieci przy pierwszym uruchomieniu): zwykła lista, bez wyszukiwarki i bez licznika limitu.
   const btns = (node.items || []).filter((it) => !it.neutral).map((it) => ({ it, b: h("button", { class: "ix-btn", "data-testid": `drug-${it.id}`, "aria-pressed": "false", onclick: () => api.act((e) => e.pickDrug(it.id)) }, h("span", {}, drugLabel(it.label))) }));
   const given = h("div", { class: "stack", "data-testid": "drug-given" });
-  const pendingNote = h("p", { class: "xs muted", hidden: true, "data-testid": "dose-pending" }, "Wybierz dawkę dla każdego wybranego leku albo zakończ — lek bez wybranej dawki nie zostanie podany.");
+  const finish = finishBtn(node.finish?.label || "Zakończ podawanie leków", () => api.finish());
+  const lock = drugFinishLock(node, finish, api, "dose-lock-note");
   const el = h("div", { class: "ix", "data-ix": "drugSelection" },
     questionBlock(node),
-    h("section", { class: "card ix-given" }, h("p", { class: "overline" }, "Wybrane"), given, pendingNote),
+    h("section", { class: "card ix-given" }, h("p", { class: "overline" }, "Wybrane"), given),
     h("div", { class: "ix-list", role: "group", "aria-label": "Torba z lekami" }, btns.map((x) => x.b)),
-    stickyFoot(finishBtn(node.finish?.label || "Zakończ podawanie leków", () => api.finish())));
+    stickyFoot(lock.box, finish));
   let sig = "";
   function refresh(s) {
     const drugs = s.interactive?.work?.drugs || [];
@@ -687,7 +688,15 @@ function renderDrugs(node, snap, api, sc) {
                 memo(`dose:${it.id}`, it.doseStep.options, it.doseStep).map((o) => h("button", { class: "ix-btn", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, drugLabel(o.label))))]);
       }) : [h("p", { class: "xs muted" }, "Nie wybrano jeszcze żadnego leku.")]));
     }
-    pendingNote.hidden = !drugs.some((d) => needsDose(node.items.find((i) => i.id === d.itemId)) && !d.doseId);
+    for (const d of drugs) {
+      const it = node.items.find((i) => i.id === d.itemId);
+      if (!it || !needsDose(it) || d.doseId) continue;
+      const box = [...given.children].find((x) => x.dataset.testid === "dose-" + d.itemId);
+      if (box && !box.querySelector(".drug-undo")) {
+        box.append(lock.undo(it, () => btns.find((x) => x.it.id === d.itemId)?.b.focus()));
+      }
+    }
+    lock.update(drugs);
   }
   refresh(snap);
   return { el, refresh };

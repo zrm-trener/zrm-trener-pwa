@@ -9,7 +9,7 @@ import { hitPoint } from "./anatomy.js";
 import { verdict, countDecisionSteps } from "./scoring.js";
 import {
   PLAYABLE_TYPES, isPlayable, isInteractive, isExtended, hasHiddenMonitor, transitionsOf, deltaFor, sev, nextOf,
-  longestPath, overlay, applyDrift, assessmentState, evaluateInteractive, validateInteractive, validateAfterMaps, flowValues, bandFor, needsDose,
+  longestPath, overlay, applyDrift, assessmentState, evaluateInteractive, validateInteractive, validateAfterMaps, flowValues, bandFor, needsDose, pendingDrugItems,
   DRIFT_TICKS_PER_STAGE, stateSchema, afterFor, hasVariantAfter,
 } from "./interactive.js";
 
@@ -1158,11 +1158,21 @@ export function createEngine(scenario, options = {}) {
         d.doseId = doseId;
       });
     },
+    /** Cofnięcie wyboru ampułki przed wybraniem dawki. */
+    removeDrug(itemId) {
+      return act("drugSelection", (node) => {
+        const d = work.drugs.find((x) => x.itemId === itemId);
+        const it = (node.items || []).find((x) => x.id === itemId);
+        if (!d || !it || !needsDose(it) || d.doseId) return;
+        work.drugs = work.drugs.filter((x) => x.itemId !== itemId);
+      });
+    },
     /** Zakończenie kroku interaktywnego (finish / confirm). */
     finishStep() {
       maybeTimeout();
       const node = currentNode();
       if (phase !== "decision" || pausedAt != null || !isInteractive(node)) return snapshot();
+      if (node.type === "drugSelection" && pendingDrugItems(node, work.drugs).length) return snapshot();
       if (node.type === "oxygenTherapy" && (!work.device || work.flow == null)) throw new ScenarioError("Wybierz sposób podania i przepływ przed zatwierdzeniem.");
       const at = nowFn();
       finishInteractive(at, false);

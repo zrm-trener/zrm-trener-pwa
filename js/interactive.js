@@ -415,6 +415,14 @@ export function painRuleAfter(rule, okItems, fallback) {
 }
 /** Podkrok dawki jest wymagany, gdy ampułka ma `doseStep` z opcjami. `doseStepPending` (np. budezonid, P09-10) = brak podkroku. */
 export const needsDose = (item) => !item?.doseStepPending && Boolean(item?.doseStep?.options?.length);
+
+/** Wybrane leki, dla których uczeń nie wybrał jeszcze dawki lub drogi. */
+export function pendingDrugItems(node, drugs) {
+  return (drugs || []).map((d) => {
+    const it = (node?.items || []).find((x) => x.id === d.itemId);
+    return it && needsDose(it) && !it.doseStep.options.some((o) => o.id === d.doseId) ? it : null;
+  }).filter(Boolean);
+}
 /** Pierwsza pasująca kombinacja paramsAfterCombos (kolejność w tablicy = priorytet) albo null; wspólne dopasowanie dla parametrów i komunikatu (message). */
 export function matchParamsCombo(node, okItems) {
   const combos = node?.paramsAfterCombos;
