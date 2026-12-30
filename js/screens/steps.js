@@ -836,6 +836,17 @@ export function interactiveDebrief(s, node, sc) {
     errs.length ? h("div", { class: "bad-box", "data-testid": "errors-list" },
       h("p", { class: "small box-title" }, `Błędy w kroku (${errs.length})`),
       h("ul", { class: "small" }, errs.map((e) => h("li", {}, h("b", {}, e.severity === "krytyczny" ? "Błąd krytyczny: " : "Błąd niekrytyczny: "), debriefErrorLabel(e, node), (isLungAuscultation(node) ? lungDisplayText(e.explanation) : e.explanation) ? ` — ${(isLungAuscultation(node) ? lungDisplayText(e.explanation) : e.explanation)}` : "")))) : null,
+    s.consideredDrugs?.length ? h("section", { class: "info-box small considered-drugs", "data-testid": "considered-drugs", style: { display: "block", overflowWrap: "anywhere" } },
+      h("p", { class: "small box-title", style: { marginTop: "0" } }, h("b", {}, "Leki rozważane, niepodane")),
+      h("p", { class: "xs", style: { margin: "0 0 8px" } }, "Informacja bez kary."),
+      h("ul", { class: "small", style: { margin: "0", paddingLeft: "20px" } }, s.consideredDrugs.map((g) => {
+        const label = typeof g.label === "string" ? g.label : "";
+        const explanation = studentText(typeof g.explanation === "string" ? g.explanation : "");
+        return h("li", { "data-testid": "considered-" + g.kind + "-" + g.id, style: { marginBottom: "8px" } },
+          label ? [h("b", {}, label), ": "] : null,
+          g.status,
+          explanation ? h("p", { class: "small", style: { margin: "2px 0 0" } }, explanation) : null);
+      }))) : null,
     d.given?.length ? h("p", { class: "small", "data-testid": "given-report" }, h("b", {}, "Podane leki: "), d.given.map((g) => `${g.label}${g.dose ? ` — ${g.dose}` : ""}${g.doseNote ? ` (${g.doseNote})` : ""}`).join("; ")) : null,
     d.lost?.length ? h("p", { class: "small", "data-testid": "lost-measurements" }, h("b", {}, "Pomiary przerwane (bez wyniku): "), d.lost.join("; ")) : null,
     d.results?.length ? h("ul", { class: "small" }, d.results.map((r) => h("li", {}, h("b", {}, `${r.label}: `), studentText(r.result)))) : null,

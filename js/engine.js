@@ -744,6 +744,43 @@ export function createEngine(scenario, options = {}) {
     return out.join(" · ");
   }
 
+  /** Wpisy informacyjne do omówienia, oddzielone od błędów i punktacji. */
+  function consideredDrugs(node, current, timedOut) {
+    const out = [];
+    const items = node.items || [];
+    const selected = current.drugs || [];
+    const add = (it, kind) => {
+      if (!it || it.correct || it.neutral) return;
+      const entry = {
+        id: it.id,
+        label: it.label || it.name || "",
+        kind,
+        status: kind === "timeout" ? "wybrany, nie podany przed upływem czasu" : "rozważany, wycofany",
+      };
+      const explanation = [it.explanation, it.feedback, it.debrief].find((v) => typeof v === "string" && v.trim());
+      if (explanation) entry.explanation = explanation;
+      out.push(entry);
+    };
+    const seen = new Set();
+    if (timedOut) {
+      for (const d of selected) {
+        const it = items.find((x) => x.id === d.itemId);
+        if (it && needsDose(it) && !d.doseId && !seen.has(it.id)) {
+          add(it, "timeout");
+          seen.add(it.id);
+        }
+      }
+    }
+    for (const id of current.withdrawnDrugs || []) {
+      if (seen.has(id)) continue;
+      const it = items.find((x) => x.id === id);
+      if (selected.some((d) => d.itemId === id && it && (!needsDose(it) || d.doseId))) continue;
+      add(it, "withdrawn");
+      seen.add(id);
+    }
+    return out;
+  }
+
   /** Zakończenie kroku interaktywnego (przycisk „Zakończ …” albo koniec czasu). */
   function finishInteractive(at, timedOut, flags = {}) {
     const node = currentNode();
@@ -792,6 +829,10 @@ export function createEngine(scenario, options = {}) {
       stageDelta = Math.min(actionDelta, Number(timeoutDelta) || 0);
       const omittedCritical = (res.errors || []).some((e) => e.severity === "krytyczny" && ["skip", "group", "missing"].includes(e.kind));
       if (omittedCritical && stageDelta < -2) stageDelta = -2;
+    }
+    if (node.type === "drugSelection") {
+      const considered = consideredDrugs(node, work, timedOut);
+      if (considered.length) step.consideredDrugs = considered;
     }
     step.__causes = interactiveCriticalCauses(node, step, timedOut);
     completeExtended(step, { next: nextOf(node, variant, timedOut), stageDelta, paramsAfter, paramsLater: res.paramsLater || null, variantSpecific: true, incomplete: res.incomplete, carryForward: timedOut || res.incomplete ? null : res.carryForward || null }, at, flags);
@@ -1165,6 +1206,10 @@ export function createEngine(scenario, options = {}) {
         const it = (node.items || []).find((x) => x.id === itemId);
         if (!d || !it || !needsDose(it) || d.doseId) return;
         work.drugs = work.drugs.filter((x) => x.itemId !== itemId);
+        if (!it.correct && !it.neutral) {
+          const withdrawn = work.withdrawnDrugs || [];
+          if (!withdrawn.includes(itemId)) work.withdrawnDrugs = [...withdrawn, itemId];
+        }
       });
     },
     /** Zakończenie kroku interaktywnego (finish / confirm). */
