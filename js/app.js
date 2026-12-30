@@ -90,6 +90,22 @@ function loadErrorText(e) {
 let poppedFrom = null; // ekran, z którego przyszło Wstecz/Dalej przeglądarki (popstate)
 window.addEventListener("popstate", () => { poppedFrom = runtime.currentScreen === "omowienie" ? "/omowienie/" + (runtime.lastResult?.daily ? "?dzienna=1" : "") : null; });
 
+function updateRequiredScreen() {
+  return h("div", { class: "screen", "data-screen": "aktualizacja" },
+    h("main", { class: "content", id: "main" },
+      h("h1", { class: "h1", style: { marginTop: "48px" }, "data-testid": "update-required" }, "Zaktualizuj aplikację"),
+      h("p", {}, "Ta karta wymaga zgodnej wersji aplikacji."),
+      h("button", { class: "btn btn-filled", onclick: async () => {
+        try {
+          const reg = await navigator.serviceWorker?.getRegistration();
+          if (reg?.waiting) { reg.waiting.postMessage({ type: "SKIP_WAITING" }); return; }
+          await reg?.update();
+          if (reg?.waiting) { reg.waiting.postMessage({ type: "SKIP_WAITING" }); return; }
+        } catch { /* przeładuj dostępną wersję */ }
+        freshReload();
+      } }, "Zaktualizuj aplikację")));
+}
+
 async function render() {
   const token = ++renderToken;
   let raw = location.hash.replace(/^#/, "") || "/start";
@@ -123,7 +139,7 @@ async function render() {
     el = await fn(path.match(re), query);
   } catch (e) {
     console.warn(e);
-    el = h("div", { class: "screen", "data-screen": "blad" }, h("main", { class: "content", id: "main" },
+    el = e?.code === "UPDATE_REQUIRED" ? updateRequiredScreen() : h("div", { class: "screen", "data-screen": "blad" }, h("main", { class: "content", id: "main" },
       h("h1", { class: "h1", style: { marginTop: "48px" } }, "Coś poszło nie tak"),
       h("p", { "data-testid": "blad-opis" }, loadErrorText(e)),
       h("button", { class: "btn btn-filled", onclick: () => go("#/start") }, "Wróć na Start")));

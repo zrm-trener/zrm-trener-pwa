@@ -3,7 +3,7 @@
  * Bez DOM, bez sieci. Schemat: ../scenarios/SCHEMA.md
  */
 
-import { PASS_RULE } from "./config.js";
+import { PASS_RULE, assertScenarioCompatibility } from "./config.js";
 import { criticalOutcomeFor, timeoutIsCritical, isCriticalGrade } from "./critical-outcomes.js";
 import { hitPoint } from "./anatomy.js";
 import { verdict, countDecisionSteps } from "./scoring.js";
@@ -291,6 +291,7 @@ function arrestStage(scenario) {
  *   variant — wariant przebiegu (karta 09: courseVariants A/B); deterministyczny, podawany z zewnątrz.
  */
 export function createEngine(scenario, options = {}) {
+  assertScenarioCompatibility(scenario);
   validateScenario(scenario);
   const nowFn = options.now || (() => Date.now());
   const EXT = isExtended(scenario); // format rozszerzony (karta 09+); karty 01–08 idą starą ścieżką bez zmian

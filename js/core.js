@@ -2,7 +2,7 @@
 import { h, icon, openModal } from "./ui.js";
 import { getState, updateState } from "./storage.js";
 import { HUMOR } from "./humor.js";
-import { APP_NAME, CONTENT_LABEL, DEV_SCENARIOS, REVIEW_NOTES_DEFAULT, REVIEW_NOTES_KEY } from "./config.js";
+import { APP_NAME, APP_VERSION, APP_BUILD, UPDATE_REQUIRED, assertEngineCompatibility, setScenarioRequirement, CONTENT_LABEL, DEV_SCENARIOS, REVIEW_NOTES_DEFAULT, REVIEW_NOTES_KEY } from "./config.js";
 import { LOGO_SVG } from "./logo.js";
 import { T } from "./legal.js";
 import { SOUND_SHORT, soundAttribution } from "./audio.js";
@@ -120,7 +120,13 @@ export function logo() {
 const cache = new Map();
 export async function loadJSON(path) {
   if (cache.has(path)) return cache.get(path);
-  const p = fetch(path, { cache: "no-cache" }).then((r) => {
+  const url = path + (path.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(APP_VERSION + "-" + APP_BUILD);
+  const p = fetch(url, { cache: "no-cache" }).then((r) => {
+    if (r.status === 409) {
+      const error = new Error(UPDATE_REQUIRED);
+      error.code = "UPDATE_REQUIRED";
+      throw error;
+    }
     if (!r.ok) throw new Error(`Nie udało się wczytać ${path}`);
     return r.json();
   });
@@ -128,7 +134,11 @@ export async function loadJSON(path) {
   p.catch(() => cache.delete(path));
   return p;
 }
-export const loadIndex = () => loadJSON("./scenarios/index.json");
+export const loadIndex = async () => {
+  const idx = await loadJSON("./scenarios/index.json");
+  assertEngineCompatibility(idx?.minEngineBuild);
+  return idx;
+};
 export const loadScenario = async (id) => {
   if (isDevScenario(id)) return loadDevScenario(); // ?dev=09: ta sama karta z index.json, ale z trybem deweloperskim (limity z propozycji)
   const idx = await loadIndex();
@@ -136,8 +146,9 @@ export const loadScenario = async (id) => {
   if (!meta) throw new Error("Nie ma takiego scenariusza.");
   // withheld: scenariusz w repo, ale niewydany w tej wersji (np. czeka na poprawioną kartę) — nie otwiera się nawet z bezpośredniego adresu
   if (meta.withheld) throw new Error("Ten scenariusz nie jest jeszcze dostępny w tej wersji aplikacji.");
+  assertEngineCompatibility(meta.minEngineBuild ?? idx.minEngineBuild);
   const sc = await loadJSON(`./scenarios/${meta.file}`);
-  return withIndexId(sc, meta.id, meta.category);
+  return setScenarioRequirement(withIndexId(sc, meta.id, meta.category), Math.max(idx.minEngineBuild, meta.minEngineBuild ?? idx.minEngineBuild));
 };
 /**
  * Identyfikator scenariusza w aplikacji = id wpisu w scenarios/index.json (adresy #/scenariusz/<id>, #/gra/<id>, zapis sesji i wyników).

@@ -194,8 +194,46 @@ const ASSETS = [
   "./icons/monochrome-512.png",
 ];
 
+const APP_RELEASE = CACHE_VERSION.replace("zrm-trener-", "");
+const SCOPE = new URL("./", self.location.href);
+const PRECACHE = new Set(ASSETS.map((u) => new URL(u, SCOPE).pathname));
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_VERSION);
+    try {
+      await cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })));
+      // Wdróż tylko komplet: ten sam build HTML, konfiguracji i kart wskazanych przez indeks.
+      const text = async (u) => {
+        const r = await cache.match(new URL(u, SCOPE).href);
+        if (!r) throw new Error("Brak pliku w precache: " + u);
+        return r.text();
+      };
+      const [html, config, indexText] = await Promise.all([
+        text("./index.html"), text("./js/config.js"), text("./scenarios/index.json"),
+      ]);
+      const version = config.match(/export const APP_VERSION = "([^"]+)"/)?.[1];
+      const build = config.match(/export const APP_BUILD = "([^"]+)"/)?.[1];
+      const urls = [...html.matchAll(/(?:href|src)="\.\/(?:js|css)\/[^"]*"/g)].map((m) => m[0]);
+      const mapped = [...html.matchAll(/"\.\/js\/[^"]+\.js\?v=([^"]+)"/g)].map((m) => m[1]);
+      if (version + "-" + build !== APP_RELEASE || !mapped.length || mapped.some((v) => v !== APP_RELEASE) ||
+          urls.some((u) => !u.endsWith('?v=' + APP_RELEASE + '"'))) {
+        throw new Error("Niespójna wersja plików aplikacji: " + APP_RELEASE);
+      }
+      const index = JSON.parse(indexText);
+      if (!Number.isInteger(index.minEngineBuild) || Number(build) < index.minEngineBuild) {
+        throw new Error("Indeks kart wymaga innej wersji silnika.");
+      }
+      for (const m of index.scenarios) {
+        if (m.withheld) continue;
+        const u = new URL("./scenarios/" + m.file, SCOPE);
+        if (!PRECACHE.has(u.pathname) || !(await cache.match(u.href))) throw new Error("Brak karty w precache: " + m.file);
+      }
+    } catch (e) {
+      await caches.delete(CACHE_VERSION);
+      throw e;
+    }
+  })());
   // brak skipWaiting(): czekamy na zgodę aplikacji
 });
 
@@ -231,22 +269,77 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function updatePage() {
+  const html = '<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zaktualizuj aplikację — ZRM Trener</title><style>body{font-family:system-ui,sans-serif;margin:0;padding:48px 24px;background:#fff;color:#1b1b1f;line-height:1.5}main{max-width:480px;margin:auto}a{display:inline-block;background:#1d4ed8;color:#fff;padding:12px 20px;border-radius:24px;text-decoration:none}@media(prefers-color-scheme:dark){body{background:#121316;color:#eee}}</style></head><body><main data-screen="aktualizacja"><h1 data-testid="update-required">Zaktualizuj aplikację</h1><p>Ta karta wymaga zgodnej wersji aplikacji.</p><a data-testid="update-open" href="./?r=UPDATE_TIME#/start">Zaktualizuj aplikację</a></main></body></html>';
+  return new Response(html.replace("UPDATE_TIME", String(Date.now())), {
+    status: 200,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+const redirecting = new Set();
+function requireUpdate(event) {
+  const id = event.clientId;
+  if (id && !redirecting.has(id)) {
+    redirecting.add(id);
+    const job = (async () => {
+      try {
+        const client = await self.clients.get(id);
+        if (client && client.type === "window") {
+          const target = new URL("./", SCOPE);
+          target.searchParams.set("aktualizuj", "1");
+          // Zachowaj językowe ustawienie recenzji podczas przejścia do ekranu aktualizacji.
+          const old = new URL(client.url);
+          const review = old.searchParams.get("recenzja");
+          if (review === "1" || review === "0") target.searchParams.set("recenzja", review);
+          await client.navigate(target.href);
+        }
+      } catch (e) {
+        console.warn("SW: nie udało się otworzyć ekranu aktualizacji", e);
+      } finally {
+        redirecting.delete(id);
+      }
+    })();
+    event.waitUntil(job);
+  }
+  return new Response("Zaktualizuj aplikację", { status: 409, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // np. Supabase — zawsze sieć
   if (req.mode === "navigate") {
-    event.respondWith(fromOwnCache("./index.html").then((c) => c || fetch(req)).catch(() => fromOwnCache("./index.html")));
+    if (url.searchParams.get("aktualizuj") === "1") {
+      event.respondWith(updatePage());
+      return;
+    }
+    event.respondWith(fromOwnCache("./index.html").then((c) => c || updatePage()));
     return;
   }
+
+  const relative = url.pathname.startsWith(SCOPE.pathname) ? url.pathname.slice(SCOPE.pathname.length) : "";
+  const isCardData = relative === "scenarios/index.json" || /^scenarios\/[^/]+\.json$/.test(relative);
+  const requested = url.searchParams.get("v");
+  // Stare silniki pobierają indeks i karty bez ?v=. Nie dostają nowych kart.
+  if ((isCardData && requested !== APP_RELEASE) || (requested !== null && requested !== APP_RELEASE && PRECACHE.has(url.pathname))) {
+    event.respondWith(Promise.resolve(requireUpdate(event)));
+    return;
+  }
+
   event.respondWith(
-    fromOwnCache(req, { ignoreSearch: true }).then((cached) => cached || fetch(req).then((res) => {
-      if (res && res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
-      }
-      return res;
-    }))
+    fromOwnCache(req, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      // Brak pliku z kompletu nie może zostać uzupełniony plikiem z innego wdrożenia.
+      if (PRECACHE.has(url.pathname) || isCardData) return requireUpdate(event);
+      return fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
+        }
+        return res;
+      });
+    })
   );
 });

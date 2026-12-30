@@ -11,6 +11,24 @@ export const APP_SLOGAN = "Trening decyzji w karetce";
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
 export const APP_VERSION = "0.8.5";
 export const APP_BUILD = "80";
+export const UPDATE_REQUIRED = "Zaktualizuj aplikację";
+const scenarioRequirements = new WeakMap();
+
+/** Wymagania pochodzą z indeksu; nie dopisujemy ich do danych karty. */
+export function setScenarioRequirement(scenario, minimum) {
+  if (scenario && typeof scenario === "object") scenarioRequirements.set(scenario, minimum);
+  return scenario;
+}
+export function assertEngineCompatibility(minimum) {
+  if (!Number.isInteger(minimum) || minimum < 80 || Number(APP_BUILD) < minimum) {
+    const error = new Error(UPDATE_REQUIRED);
+    error.code = "UPDATE_REQUIRED";
+    throw error;
+  }
+}
+export function assertScenarioCompatibility(scenario) {
+  if (scenario && scenarioRequirements.has(scenario)) assertEngineCompatibility(scenarioRequirements.get(scenario));
+}
 
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
