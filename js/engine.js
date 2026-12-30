@@ -583,6 +583,13 @@ export function createEngine(scenario, options = {}) {
       const clamped = Math.max(stageBefore, arrC.id - 1);
       if (clamped < stage) { step.stageClampedFrom = stage; stage = clamped; }
     }
+    // K12 nie ma węzła NZK, ale jej etap 3 także oznacza zatrzymanie krążenia.
+    // Suma błędów DALEJ zatrzymuje się na etapie 2 również w tej karcie.
+    if (ladder && !arrC && ladder.stages.some((x) => Number(x.id) >= 3) &&
+        !arrested && !isAlsNode(node) && stage > 2) {
+      step.stageClampedFrom = stage;
+      stage = Math.max(stageBefore, 2);
+    }
     Object.assign(step, { als: isAlsNode(node), stageBefore, stageAfter: stage, stageDelta: delta, driftTicks: ticks, variant, ...(flags.arrestMidStep ? { arrestMidStep: true } : {}) });
     history = [...history, step];
     if (step.critical) hadCritical = true;
