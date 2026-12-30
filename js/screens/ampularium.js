@@ -512,11 +512,7 @@ export function drugFinishLock(node, finish, api, id) {
   let last = null;
   const clean = (v) => reviewModeOn() ? txt(v) : (studentDrugText(v) || "");
   const name = (it) => clean(it?.name) || clean(it?.label) || "Lek";
-  const fullName = (it) => {
-    const n = name(it), label = clean(it?.label);
-    const duplicate = (node.items || []).filter((x) => name(x) === n).length > 1;
-    return duplicate && label && label !== n ? label : n;
-  };
+  const fullName = name;
   finish.setAttribute("aria-describedby", id + "-live");
   finish.addEventListener("click", (ev) => {
     if (current.length) {
