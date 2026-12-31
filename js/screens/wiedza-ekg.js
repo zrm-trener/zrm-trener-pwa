@@ -11,6 +11,7 @@ import { subScreen, loadJSON, loadIndex, go } from "../core.js";
 import { loadAlgorytmy } from "./algorytmy.js";
 import { loadObjawy, norm } from "./objawy.js";
 import { ekgStrip, fitLabels } from "../ekg-strips.js";
+import { mountEkgMotion, arrangeEkgHeader, ekgMotionLeaveModule } from "../ekg-motion.js";
 
 export const EKG_URL = "./content/ekg-wiedza-v1.1.json";
 
@@ -163,6 +164,9 @@ export async function ekgDetailScreen(id) {
   const parts = [banner(raw)];
 
   const fig = stripFigure(s);
+  // EKG statyczne i ruchome (spec. Projektanta v1.1): przełącznik pod banerem, tylko dla pasków rytmu.
+  const motion = fig ? mountEkgMotion(s, fig) : null;
+  if (motion) parts.push(motion.controls, ...motion.notes);
   if (fig) parts.push(fig);
 
   parts.push(sec("def", "Definicja", "ekg-definicja", h("p", {}, s.definition)));
@@ -215,5 +219,11 @@ export async function ekgDetailScreen(id) {
   const badge = h("span", { class: "obj-cat-badge", "data-testid": "ekg-cat-badge", style: catVars(c) }, c?.name || "");
   const el = subScreen("wiedza-ekg", s.name, parts, { backTo: "#/wiedza/ekg", actions: [badge], onBack: () => { sessionStorage.setItem("zrm-wiedza-seg", "ekg"); go("#/wiedza/ekg"); } });
   el.classList.add("obj-detail", "ekg-detail");
+  arrangeEkgHeader(el);
+  el._onLeave = () => {
+    if (motion) motion.cleanup();
+    else if (!/^#\/wiedza\/ekg(\/|$|\?)/.test(location.hash)) ekgMotionLeaveModule();
+  };
+  if (motion) el._ekgLoopRunning = motion.loopRunning;
   return el;
 }

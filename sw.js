@@ -285,6 +285,7 @@ const ASSETS = [
   "./content/badania-wiedza-v1.1.json",
   "./js/screens/wiedza-ekg.js",
   "./js/ekg-strips.js",
+  "./js/ekg-motion.js",
   "./css/wiedza-ekg.css",
   "./content/ekg-wiedza-v1.json",
   "./content/ekg-wiedza-v1.1.json",

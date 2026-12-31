@@ -73,3 +73,37 @@
 /* Kontrast WCAG AA chipa „Częstoskurcze” w jasnym motywie: kolor z JSON (#b76900) daje 3,97:1 na tle powierzchni.
    Plik danych zostaje 1:1 — przyciemnienie tylko tekstu i obramowania nieaktywnego chipa w UI. */
 :root[data-mode="light"] .ekg-chips .obj-chip[data-cat="czestoskurcze"] { --oc: #8f5200; }
+
+/* ---------- EKG statyczne i ruchome (specyfikacja Projektanta v1.1) ---------- */
+.ekg-detail.ekg-header-v11 .topbar.back { align-items: flex-start; min-height: 56px; }
+.ekg-detail .ekg-title-group { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 0; }
+.ekg-detail.ekg-header-v11 .topbar h1 { flex: none; width: 100%; font-size: 21px; line-height: 1.2; font-weight: 800; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; word-break: normal; hyphens: manual; }
+.ekg-detail .ekg-title-group .obj-cat-badge { max-width: 100%; }
+.ekg-detail .topbar.back > .icon-btn { margin-top: 0; }
+
+.ekg-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ekg-mode-seg { display: flex; flex: 1 1 180px; min-width: 0; border: 1px solid var(--outline); border-radius: 24px; overflow: hidden; min-height: 48px; }
+.ekg-mode-seg button { flex: 1; min-height: 48px; border: 0; background: transparent; color: var(--on-surface); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 8px; }
+.ekg-mode-seg button + button { border-left: 1px solid var(--outline); }
+.ekg-mode-seg button[aria-checked="true"] { background: var(--secondary-container); color: var(--on-secondary-container); }
+.ekg-mode-seg button[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+.ekg-mode-seg .chk { width: 18px; height: 18px; display: none; flex: none; }
+.ekg-mode-seg button[aria-checked="true"] .chk { display: inline-block; }
+.ekg-mode-seg button:focus-visible, .ekg-pause:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.ekg-pause { flex: none; min-height: 48px; min-width: 112px; padding: 0 16px 0 12px; border-radius: 24px; border: 1px solid var(--outline); background: transparent; color: var(--on-surface); font: inherit; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.ekg-pause[hidden] { display: none; }
+.ekg-pause-ico { display: inline-flex; }
+.ekg-pause-ico svg { width: 20px; height: 20px; }
+.ekg-rm-note { margin: -4px 2px 0; font-size: 12.5px; color: var(--on-surface-variant); }
+.ekg-rm-note[hidden] { display: none; }
+
+.ekg-moving[hidden] { display: none; }
+.ekg-svg[hidden] { display: none; }
+.mon-svg { overflow: hidden; }
+.mon-trace { stroke: var(--ekg-trace); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.mon-svg { --ekg-cursor: #1b1b1f; --ekg-cursor-ring: #fff7f6; }
+:root[data-mode="dark"] .mon-svg { --ekg-cursor: #ffffff; --ekg-cursor-ring: #1a1416; }
+.mon-cursor { fill: var(--ekg-cursor); stroke: var(--ekg-cursor-ring); stroke-width: 1.2; }
+.mon-state { fill: var(--ekg-lead); font-size: 11px; font-weight: 700; font-family: inherit; }
+.ekg-insets:empty { display: none; }
+.ekg-insets .inset-svg { display: block; width: 100%; height: auto; margin-top: 8px; overflow: hidden; }
