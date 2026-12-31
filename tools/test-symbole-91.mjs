@@ -590,7 +590,7 @@ const probes=[
  ['dzieci → Centrum Urazowe',{card:'K12',field:'nodes.krok-m3.options.0.label',sourceMatches:true},'k12_krok_m3_transport'],
  ['dzieci → Centrum Urazowe',{card:'K12',field:'nodes.krok-m2.options.0.label',sourceMatches:true},''],
  ['dzieci → Centrum Urazowe',{diagram:true},'schemat_algorytmu_wiedza'],
- ['dzieci = Centrum Urazowe',{diagram:true},'']
+ ['dzieci = Centrum Urazowe',{diagram:true},''],
  ['16 / 0,2 = 80 ml',{},'działania_matematyczne'],
  ['X% = X × 10 mg/ml',{},'działania_matematyczne'],
  ['Zawartość opakowania = stężenie × objętość opakowania.',{},'działania_matematyczne'],

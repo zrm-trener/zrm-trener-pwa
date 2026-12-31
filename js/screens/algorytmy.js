@@ -309,7 +309,7 @@ function renderSummaryBlock(alg, raw, drugByNorm) {
       )
     ) : null,
     drugs.length ? h("div", { class: "alg-cta-card", "data-testid": "alg-summary-drugs" },
-      h("p", { class: "alg-cta-kicker" }, "Powiązane leki (Wiedza → Leki · bez dawek)"),
+      h("p", { class: "alg-cta-kicker" }, "Powiązane leki (dział Leki w Wiedzy · bez dawek)"),
       h("div", { class: "alg-drug-chips" },
         drugs.map((d) => {
           const matched = drugByNorm.get(normDrug(d.inn));
@@ -657,7 +657,7 @@ export async function algorytmDetailScreen(id) {
         `Przebyta droga: ${totalVisited} ${stepWord(totalVisited)} · ${state.cycleCount} ${cycleWord(state.cycleCount)}`
       ),
       drugs.length ? h("div", { class: "alg-cta-card" },
-        h("p", { class: "alg-cta-kicker" }, "Powiązane leki (Wiedza → Leki · bez dawek)"),
+        h("p", { class: "alg-cta-kicker" }, "Powiązane leki (dział Leki w Wiedzy · bez dawek)"),
         h("div", { class: "alg-drug-chips" },
           drugs.map((d) => {
             const matched = drugByNorm.get(normDrug(d.inn));

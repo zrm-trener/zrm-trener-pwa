@@ -204,7 +204,7 @@ try {
         // K02 v2.6 połączyła dawne osobne adrenaliny w opcje lp-14.
         const merged = {"K02/krok-3/lp-01": "d5", "K02/krok-3/lp-30": "d6"};
         const m02 = cards.find(m => m.file.startsWith("02-"));
-        if (merged[key] && ["02-anafilaksja-v2.7.json", "02-anafilaksja-v2.8.json", "02-anafilaksja-v2.9.json", "02-anafilaksja-v2.10.json", "02-anafilaksja-v2.11.json"].includes(m02.file)) {
+        if (merged[key] && ["02-anafilaksja-v2.7.json", "02-anafilaksja-v2.8.json", "02-anafilaksja-v2.9.json", "02-anafilaksja-v2.10.json", "02-anafilaksja-v2.11.json", "02-anafilaksja-v2.12.json"].includes(m02.file)) {
           const parent = node?.items.find(x => x.id === "lp-14");
           const option = parent?.doseStep?.options.find(o => o.id === merged[key]);
           const rendered = res?.items.find(x => x.id === "lp-14");
