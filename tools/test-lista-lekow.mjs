@@ -262,7 +262,10 @@ try {
        check(name+': inna dawka lub droga '+o.id+' nie daje ✓',bad.state.history[0]?.groups?.[gi]?.done===false,JSON.stringify(bad.state.history[0]?.groups));
       }
       const none=run(newEngine,sc,nid,[['pick',item]],'finish');
-      check(name+': bez wybranej dawki nie daje ✓',none.state.history[0]?.groups?.[gi]?.done===false);
+      const nh=none.state.history[0];
+    check(name+': bez wybranej dawki nie daje ✓',nh?nh.groups?.[gi]?.done===false:none.state.phase==='decision'&&none.state.nodeId===nid,JSON.stringify({phase:none.state.phase,history:none.state.history}));
+    const nt=run(newEngine,sc,nid,[['pick',item]],'timeout');
+    check(name+': timeout bez dawki nie daje ✓',nt.state.history[0]?.groups?.[gi]?.done===false,JSON.stringify(nt.state.history[0]?.groups));
      }
     }
     const other=n.items.find(x=>x.group!==g.id&&!spec.some(([i])=>i===x.id)&&(!needsDose(x)||x.doseStep.options.length));

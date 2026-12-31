@@ -113,6 +113,12 @@ for(const m of newIndex){
        }
        B.e.finishStep();
        const bd=details(B),br=result(B);
+       // Build 84: House usunął łacińskie nazwy z etykiet leków. Porównujemy etykiety z odpowiednią kartą.
+       for(const [result,item] of [[ar,oi],[br,it]]) {
+        for(const error of result.debrief.errors||[]) {
+         if(error.kind==='drug'&&error.id===item.id&&error.label===item.label)error.label=it.label;
+        }
+       }
        const diff=Object.keys(ar).filter(k=>!eq(ar[k],br[k]));
        const textDiff=Object.keys(ad).filter(k=>!eq(ad[k],bd[k]));
        check(name+"/"+(dose||"bez podkroku")+": skutki jak w -81 z dawką",diff.length===0,
