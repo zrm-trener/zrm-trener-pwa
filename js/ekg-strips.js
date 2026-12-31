@@ -197,6 +197,225 @@ function buildRhythm(card, hgt, draw, lead) {
   return f.svg;
 }
 
+/* ---------- krzywe głównego paska jako funkcje czasu ----------
+ * EKG statyczne i ruchome: każda funkcja poniżej jest przeniesiona 1:1 z buildera paska statycznego
+ * (te same wzory, parametry i kolejność dodawania). Builder statyczny i widok ruchomy korzystają z tej samej funkcji,
+ * więc kształt krzywej jest identyczny. Czas t w sekundach od początku zapisu, wynik w mV. */
+
+/** AF: lista pobudzeń z stripAF. Odstępy są skończone (pasek statyczny ~3,6 s); widok ruchomy przedłuża je cyklicznie (afSignalLoop). */
+const AF_GAPS = [0.46, 0.62, 0.38, 0.55, 0.42, 0.68, 0.5, 0.36, 0.6];
+function afBeats(until = 0) {
+  const beats = [0.25];
+  for (let i = 0; i < AF_GAPS.length || beats[beats.length - 1] < until; i++) beats.push(beats[beats.length - 1] + AF_GAPS[i % AF_GAPS.length]);
+  return beats;
+}
+function afFromBeats(beats) {
+  return (t) => {
+    let v = afBaseline(t);
+    for (const tq of beats) { v += narrowQRS(t - tq, { r: 1.05 }); v += tWave(t - (tq + 0.14), { amp: 0.18 }); }
+    return v;
+  };
+}
+function afSignal() {
+  const beats = [0.25];
+  for (const gp of AF_GAPS) beats.push(beats[beats.length - 1] + gp);
+  return { fn: afFromBeats(beats), beats };
+}
+/** AF dla animacji: te same odstępy, powtarzane cyklicznie poza zakresem listy statycznej (jak w prototypie v1.1). */
+function afSignalLoop() {
+  return afFromBeats(afBeats(3600));
+}
+
+function svtSignal() {
+  const rr = 60 / 180;
+  const beats = [];
+  for (let tq = 0.2; tq < 10; tq += rr) beats.push(tq);
+  const fn = (t) => {
+    let v = 0;
+    for (const tq of beats) {
+      v += narrowQRS(t - tq, { r: 1.05 });
+      v -= g(t, tq + 0.1, 0.014, 0.09); // wsteczne P tuż za QRS (ujemne w II)
+      v += tWave(t - (tq + 0.15), { amp: 0.12 });
+    }
+    return v;
+  };
+  return { fn, beats };
+}
+
+function vtSignal({ pvt = false } = {}) {
+  const rr = 60 / (pvt ? 180 : 170);
+  const beats = [];
+  for (let tq = 0.15; tq < 10; tq += rr) beats.push(tq);
+  const captureIdx = pvt ? -1 : 4;
+  const pPeriod = 60 / 80;
+  const pTimes = [];
+  for (let tp = 0.05; tp < 10; tp += pPeriod) pTimes.push(tp);
+  const fn = (t) => {
+    let v = 0;
+    beats.forEach((tq, i) => {
+      if (i === captureIdx) {
+        v += narrowQRS(t - tq, { r: 0.9 });
+        v += tWave(t - (tq + 0.15), { amp: 0.2 });
+      } else {
+        v += wideQRS(t - tq, { dur: 0.16, amp: 1.15, dir: 1 });
+        v += tWave(t - (tq + 0.17), { amp: -0.3, inv: false });
+      }
+    });
+    if (!pvt) for (const tp of pTimes) {
+      // niezależne P — pomijamy te ukryte w QRS
+      const hidden = beats.some((tq, i) => tq - 0.03 < tp + 0.05 && tp < tq + (i === captureIdx ? 0.09 : 0.17));
+      if (!hidden) v += pWave(t - tp, { amp: 0.14 });
+    }
+    return v;
+  };
+  return { fn, beats, captureIdx, pTimes };
+}
+
+/** TdP: fragment „przed napadem” (ramka porównawcza nad paskiem napadu). */
+function tdpPreSignal() {
+  const S = sinusSignal({ bpm: 60, pr: 0.16, start: 0.1 });
+  const pre = (t) => {
+    let v = 0;
+    for (const tq of S.beats) {
+      v += pWave(t - (tq - S.pr));
+      v += narrowQRS(t - tq);
+      v += tWave(t - (tq + 0.36), { amp: 0.26, w: 1.5 });
+    }
+    return v;
+  };
+  return { S, pre };
+}
+
+/** TdP: napad. */
+function tdpSignal() {
+  const rr = 0.27;
+  const beats = [];
+  for (let tq = 0.08; tq < 10; tq += rr) beats.push(tq);
+  const envPeriod = 2.4;
+  const fn = (t) => {
+    let v = 0;
+    for (const tq of beats) {
+      const e = Math.sin((2 * Math.PI * (tq + 0.07)) / envPeriod);
+      const a = 1.25 * e;
+      if (t >= tq && t <= tq + 0.19) {
+        const x = (t - tq) / 0.19;
+        v += a * Math.sin(Math.PI * x) ** 1.1;
+      }
+    }
+    return v;
+  };
+  return { fn, beats, envPeriod };
+}
+
+function aflSignal() {
+  const rr = 0.4;
+  const beats = [];
+  for (let tq = 0.3; tq < 10; tq += rr) beats.push(tq);
+  const fn = (t) => {
+    let v = flutterWave(t);
+    for (const tq of beats) v += narrowQRS(t - tq, { r: 1.0 });
+    return v;
+  };
+  return fn;
+}
+
+function mobitz1Signal() {
+  const pp = 0.8;
+  const pTimes = [];
+  for (let tp = 0.1; tp < 10; tp += pp) pTimes.push(tp);
+  const prs = [0.16, 0.26, 0.34, null];
+  const cond = pTimes.map((tp, i) => ({ tp, pr: prs[i % 4] }));
+  const fn = (t) => {
+    let v = 0;
+    for (const { tp, pr } of cond) {
+      v += pWave(t - tp);
+      if (pr != null) { v += narrowQRS(t - (tp + pr)); v += tWave(t - (tp + pr + 0.14), { amp: 0.25 }); }
+    }
+    return v;
+  };
+  return { fn, cond, pp };
+}
+
+function mobitz2Signal() {
+  const pp = 0.75;
+  const pTimes = [];
+  for (let tp = 0.1; tp < 10; tp += pp) pTimes.push(tp);
+  const pr = 0.18;
+  const droppedIdx = new Set([2, 5]);
+  const fn = (t) => {
+    let v = 0;
+    pTimes.forEach((tp, i) => {
+      v += pWave(t - tp);
+      if (!droppedIdx.has(i)) { v += wideQRS(t - (tp + pr), { dur: 0.14, amp: 1.0, notch: true }); v += tWave(t - (tp + pr + 0.16), { amp: -0.22 }); }
+    });
+    return v;
+  };
+  return { fn, pTimes, pr, droppedIdx };
+}
+
+function av3Signal() {
+  const pp = 60 / 90, rr = 60 / 35;
+  const pTimes = [], qTimes = [];
+  for (let tp = 0.08; tp < 10; tp += pp) pTimes.push(tp);
+  for (let tq = 0.45; tq < 10; tq += rr) qTimes.push(tq);
+  const fn = (t) => {
+    let v = 0;
+    for (const tp of pTimes) {
+      const hidden = qTimes.some((tq) => tq - 0.02 < tp + 0.05 && tp < tq + 0.16);
+      if (!hidden) v += pWave(t - tp, { amp: 0.17 });
+    }
+    for (const tq of qTimes) { v += wideQRS(t - tq, { dur: 0.16, amp: 1.0, dir: 1 }); v += tWave(t - (tq + 0.18), { amp: -0.25 }); }
+    return v;
+  };
+  return { fn, pTimes, qTimes };
+}
+
+const vfMainSignal = (t) => vfSignal(t);
+
+function pvtSignal() {
+  const rr = 60 / 180;
+  const beats = [];
+  for (let tq = 0.15; tq < 10; tq += rr) beats.push(tq);
+  const fn = (t) => { let v = 0; for (const tq of beats) { v += wideQRS(t - tq, { dur: 0.16, amp: 1.15 }); v += tWave(t - (tq + 0.17), { amp: -0.3 }); } return v; };
+  return fn;
+}
+
+function asystoleSignal() {
+  const pTimes = [1.3, 3.1];
+  const fn = (t) => { let v = 0.01 * Math.sin(2 * Math.PI * 2.2 * t); for (const tp of pTimes) v += pWave(t - tp, { amp: 0.12 }); return v; };
+  return { fn, pTimes };
+}
+
+/**
+ * Opis krzywej głównego paska dla widoku ruchomego (sweep). Wymiary w mm papieru, jak w builderze statycznym:
+ * mainH — wysokość górnej części zapisu statycznego (bez ramek porównawczych), baseY — izolinia od góry tej części.
+ * inset — ramki porównawcze: "below" (pod paskiem) albo "above" (TdP: fragment „przed napadem” nad paskiem napadu).
+ * Zapisy 12-odprowadzeniowe (STEMI) nie mają wpisu — pozostają wyłącznie statyczne.
+ */
+export const EKG_MOTION = {
+  "ekg-rytm-zatokowy": { fn: () => sinusSignal({ bpm: 75, pr: 0.16 }).fn, mainH: 52, baseY: 30 },
+  "ekg-bradykardia-zatokowa": { fn: () => sinusSignal({ bpm: 45, pr: 0.16, start: 0.2 }).fn, mainH: 44, baseY: 27, inset: "below" },
+  "ekg-tachykardia-zatokowa": { fn: () => sinusSignal({ bpm: 125, pr: 0.14, start: 0.1 }).fn, mainH: 40, baseY: 27, inset: "below" },
+  "ekg-svt": { fn: () => svtSignal().fn, mainH: 44, baseY: 29 },
+  "ekg-vt": { fn: () => vtSignal().fn, mainH: 50, baseY: 30 },
+  "ekg-tdp": { fn: () => tdpSignal().fn, mainH: 46, baseY: 24, inset: "above", mainTop: 46 },
+  "ekg-af": { fn: () => afSignalLoop(), mainH: 46, baseY: 28, inset: "below" },
+  "ekg-afl": { fn: () => aflSignal(), mainH: 46, baseY: 29 },
+  "ekg-blok-av-1": { fn: () => sinusSignal({ bpm: 70, pr: 0.3, start: 0.1 }).fn, mainH: 44, baseY: 29 },
+  "ekg-blok-av-2-mobitz1": { fn: () => mobitz1Signal().fn, mainH: 48, baseY: 30 },
+  "ekg-blok-av-2-mobitz2": { fn: () => mobitz2Signal().fn, mainH: 48, baseY: 30 },
+  "ekg-blok-av-3": { fn: () => av3Signal().fn, mainH: 48, baseY: 30 },
+  "ekg-vf": { fn: () => vfMainSignal, mainH: 38, baseY: 27, inset: "below" },
+  "ekg-pvt": { fn: () => pvtSignal(), mainH: 40, baseY: 26, inset: "below" },
+  "ekg-pea": { fn: () => sinusSignal({ bpm: 48, pr: 0.16, start: 0.2, qrsOpt: { r: 1.0 } }).fn, mainH: 46, baseY: 28 },
+  "ekg-asystolia": { fn: () => asystoleSignal().fn, mainH: 40, baseY: 26, inset: "below" },
+};
+
+/** true, gdy karta ma pasek rytmu, który można pokazać w ruchu. */
+export function ekgCanMove(id) {
+  return Object.prototype.hasOwnProperty.call(EKG_MOTION, id);
+}
+
 /* ==================== 20 pasków ==================== */
 
 function stripSinus(card) {
@@ -296,18 +515,7 @@ function stripSVT(card) {
   const baseY = mm(29);
   return buildRhythm(card, mm(44), ({ svg, grid }) => {
     calibration(svg, mm(1.5), baseY);
-    const rr = 60 / 180;
-    const beats = [];
-    for (let tq = 0.2; tq < 10; tq += rr) beats.push(tq);
-    const fn = (t) => {
-      let v = 0;
-      for (const tq of beats) {
-        v += narrowQRS(t - tq, { r: 1.05 });
-        v -= g(t, tq + 0.1, 0.014, 0.09); // wsteczne P tuż za QRS (ujemne w II)
-        v += tWave(t - (tq + 0.15), { amp: 0.12 });
-      }
-      return v;
-    };
+    const { fn, beats } = svtSignal();
     tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
     const q = beats[3];
     // wsteczne P — strzałka z dołu
@@ -326,31 +534,7 @@ function stripVT(card, { pvt = false } = {}) {
   const hgt = pvt ? mm(40) : mm(50);
   return buildRhythm(card, hgt, ({ svg, grid }) => {
     calibration(svg, mm(1.5), baseY);
-    const rr = 60 / (pvt ? 180 : 170);
-    const beats = [];
-    for (let tq = 0.15; tq < 10; tq += rr) beats.push(tq);
-    const captureIdx = pvt ? -1 : 4;
-    const pPeriod = 60 / 80;
-    const pTimes = [];
-    for (let tp = 0.05; tp < 10; tp += pPeriod) pTimes.push(tp);
-    const fn = (t) => {
-      let v = 0;
-      beats.forEach((tq, i) => {
-        if (i === captureIdx) {
-          v += narrowQRS(t - tq, { r: 0.9 });
-          v += tWave(t - (tq + 0.15), { amp: 0.2 });
-        } else {
-          v += wideQRS(t - tq, { dur: 0.16, amp: 1.15, dir: 1 });
-          v += tWave(t - (tq + 0.17), { amp: -0.3, inv: false });
-        }
-      });
-      if (!pvt) for (const tp of pTimes) {
-        // niezależne P — pomijamy te ukryte w QRS
-        const hidden = beats.some((tq, i) => tq - 0.03 < tp + 0.05 && tp < tq + (i === captureIdx ? 0.09 : 0.17));
-        if (!hidden) v += pWave(t - tp, { amp: 0.14 });
-      }
-      return v;
-    };
+    const { fn, beats, captureIdx, pTimes } = vtSignal({ pvt });
     tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
     if (pvt) return;
     // szerokość QRS
@@ -383,16 +567,7 @@ function stripTdP(card) {
   // fragment przed napadem: rytm zatokowy z wydłużonym QT
   s("rect", { x: mm(2), y: top1, width: W - mm(4), height: mm(36), class: "ekg-inset", rx: 4 }, svg);
   leadLabel(svg, "EKG · odprowadzenie II — przed napadem", mm(4), top1 + 15);
-  const S = sinusSignal({ bpm: 60, pr: 0.16, start: 0.1 });
-  const pre = (t) => {
-    let v = 0;
-    for (const tq of S.beats) {
-      v += pWave(t - (tq - S.pr));
-      v += narrowQRS(t - tq);
-      v += tWave(t - (tq + 0.36), { amp: 0.26, w: 1.5 });
-    }
-    return v;
-  };
+  const { S, pre } = tdpPreSignal();
   const px0 = mm(4);
   tracePath(svg, pre, { t1: (W - mm(5) - px0) / (25 * U), x0: px0, baseY: preBase, cls: "ekg-trace ekg-trace-inset" });
   const q = S.beats[1];
@@ -407,22 +582,7 @@ function stripTdP(card) {
   leadLabel(svg, "EKG · odprowadzenie II — napad", 8, mainTop + 18);
   calibNote(svg, W - 8, mainTop + 18);
   calibration(svg, mm(1.5), baseY);
-  const rr = 0.27;
-  const beats = [];
-  for (let tq = 0.08; tq < 10; tq += rr) beats.push(tq);
-  const envPeriod = 2.4;
-  const fn = (t) => {
-    let v = 0;
-    for (const tq of beats) {
-      const e = Math.sin((2 * Math.PI * (tq + 0.07)) / envPeriod);
-      const a = 1.25 * e;
-      if (t >= tq && t <= tq + 0.19) {
-        const x = (t - tq) / 0.19;
-        v += a * Math.sin(Math.PI * x) ** 1.1;
-      }
-    }
-    return v;
-  };
+  const { fn, beats, envPeriod } = tdpSignal();
   // linia izoelektryczna
   s("line", { x1: X0, y1: baseY, x2: W - mm(2), y2: baseY, class: "ekg-iso" }, svg);
   tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
@@ -446,14 +606,7 @@ function stripAF(card) {
   const insetTop = mm(46);
   return buildRhythm(card, insetTop + mm(30), ({ svg, grid }) => {
     calibration(svg, mm(1.5), baseY);
-    const gaps = [0.46, 0.62, 0.38, 0.55, 0.42, 0.68, 0.5, 0.36, 0.6];
-    const beats = [0.25];
-    for (const gp of gaps) beats.push(beats[beats.length - 1] + gp);
-    const fn = (t) => {
-      let v = afBaseline(t);
-      for (const tq of beats) { v += narrowQRS(t - tq, { r: 1.05 }); v += tWave(t - (tq + 0.14), { amp: 0.18 }); }
-      return v;
-    };
+    const { fn, beats } = afSignal();
     tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
     label(svg, W / 2 + mm(4), mm(15), "brak załamków P");
     const yB = baseY + mm(7);
@@ -480,14 +633,7 @@ function stripAFl(card) {
   const baseY = mm(29);
   return buildRhythm(card, mm(46), ({ svg, grid }) => {
     calibration(svg, mm(1.5), baseY);
-    const rr = 0.4;
-    const beats = [];
-    for (let tq = 0.3; tq < 10; tq += rr) beats.push(tq);
-    const fn = (t) => {
-      let v = flutterWave(t);
-      for (const tq of beats) v += narrowQRS(t - tq, { r: 1.0 });
-      return v;
-    };
+    const fn = aflSignal();
     tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
     // fale F — strzałki z dołu do dna zębów piły
     const fTimes = [0.15, 0.35, 0.55].map((x) => x + 0.0);
@@ -516,19 +662,7 @@ function stripMobitz1(card) {
   const baseY = mm(30);
   return buildRhythm(card, mm(48), ({ svg, grid }) => {
     calibration(svg, mm(1.5), baseY);
-    const pp = 0.8;
-    const pTimes = [];
-    for (let tp = 0.1; tp < 10; tp += pp) pTimes.push(tp);
-    const prs = [0.16, 0.26, 0.34, null];
-    const cond = pTimes.map((tp, i) => ({ tp, pr: prs[i % 4] }));
-    const fn = (t) => {
-      let v = 0;
-      for (const { tp, pr } of cond) {
-        v += pWave(t - tp);
-        if (pr != null) { v += narrowQRS(t - (tp + pr)); v += tWave(t - (tp + pr + 0.14), { amp: 0.25 }); }
-      }
-      return v;
-    };
+    const { fn, cond, pp } = mobitz1Signal();
     tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
     const yTop = mm(16.5);
     const labs = ["PR 0,16 s", "PR 0,26 s", "PR 0,34 s"];
@@ -556,19 +690,7 @@ function stripMobitz2(card) {
   const baseY = mm(30);
   return buildRhythm(card, mm(48), ({ svg, grid }) => {
     calibration(svg, mm(1.5), baseY);
-    const pp = 0.75;
-    const pTimes = [];
-    for (let tp = 0.1; tp < 10; tp += pp) pTimes.push(tp);
-    const pr = 0.18;
-    const droppedIdx = new Set([2, 5]);
-    const fn = (t) => {
-      let v = 0;
-      pTimes.forEach((tp, i) => {
-        v += pWave(t - tp);
-        if (!droppedIdx.has(i)) { v += wideQRS(t - (tp + pr), { dur: 0.14, amp: 1.0, notch: true }); v += tWave(t - (tp + pr + 0.16), { amp: -0.22 }); }
-      });
-      return v;
-    };
+    const { fn, pTimes, pr, droppedIdx } = mobitz2Signal();
     tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
     const yTop = mm(16.5);
     [0, 1, 3].forEach((i) => {
@@ -595,19 +717,7 @@ function stripAV3(card) {
   const baseY = mm(30);
   return buildRhythm(card, mm(48), ({ svg, grid }) => {
     calibration(svg, mm(1.5), baseY);
-    const pp = 60 / 90, rr = 60 / 35;
-    const pTimes = [], qTimes = [];
-    for (let tp = 0.08; tp < 10; tp += pp) pTimes.push(tp);
-    for (let tq = 0.45; tq < 10; tq += rr) qTimes.push(tq);
-    const fn = (t) => {
-      let v = 0;
-      for (const tp of pTimes) {
-        const hidden = qTimes.some((tq) => tq - 0.02 < tp + 0.05 && tp < tq + 0.16);
-        if (!hidden) v += pWave(t - tp, { amp: 0.17 });
-      }
-      for (const tq of qTimes) { v += wideQRS(t - tq, { dur: 0.16, amp: 1.0, dir: 1 }); v += tWave(t - (tq + 0.18), { amp: -0.25 }); }
-      return v;
-    };
+    const { fn, pTimes, qTimes } = av3Signal();
     tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
     let n = 0;
     for (const tp of pTimes) {
@@ -628,7 +738,7 @@ function stripVF(card) {
   const insetTop = mm(38);
   return buildRhythm(card, insetTop + mm(32), ({ svg, grid }) => {
     calibration(svg, mm(1.5), baseY);
-    tracePath(svg, (t) => vfSignal(t), { t1: T_END, x0: X0, baseY });
+    tracePath(svg, vfMainSignal, { t1: T_END, x0: X0, baseY });
     label(svg, W / 2, baseY + mm(9.5), "rytm do defibrylacji");
     const iy = insetTop;
     const half = (W - mm(6)) / 2;
@@ -648,10 +758,7 @@ function stripPVT(card) {
   const insetTop = mm(40);
   return buildRhythm(card, insetTop + mm(30), ({ svg, grid }) => {
     calibration(svg, mm(1.5), baseY);
-    const rr = 60 / 180;
-    const beats = [];
-    for (let tq = 0.15; tq < 10; tq += rr) beats.push(tq);
-    const fn = (t) => { let v = 0; for (const tq of beats) { v += wideQRS(t - tq, { dur: 0.16, amp: 1.15 }); v += tWave(t - (tq + 0.17), { amp: -0.3 }); } return v; };
+    const fn = pvtSignal();
     tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
     label(svg, mm(3), baseY + mm(10.5), "rytm do defibrylacji", { anchor: "start" });
     label(svg, W - mm(3), baseY + mm(10.5), "oceniaj pacjenta, nie sam monitor", { anchor: "end" });
@@ -684,8 +791,7 @@ function stripAsystole(card) {
   const insetTop = mm(40);
   return buildRhythm(card, insetTop + mm(30), ({ svg, grid }) => {
     calibration(svg, mm(1.5), baseY);
-    const pTimes = [1.3, 3.1];
-    const fn = (t) => { let v = 0.01 * Math.sin(2 * Math.PI * 2.2 * t); for (const tp of pTimes) v += pWave(t - tp, { amp: 0.12 }); return v; };
+    const { fn, pTimes } = asystoleSignal();
     tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
     arrow(svg, tx(X0, pTimes[0] + 0.05), baseY - mm(9), tx(X0, pTimes[0] + 0.05), baseY - mm(2.4), grid.marker);
     label(svg, tx(X0, pTimes[0] + 0.05), baseY - mm(9.5), "P bez QRS");
