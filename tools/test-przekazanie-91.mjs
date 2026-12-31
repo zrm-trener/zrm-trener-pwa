@@ -135,6 +135,25 @@ try {
   check('K12 B: '+name+' — bez pól wewnętrznych',!out.all.includes(secret)&&!out.sections.some(x=>x.html.includes('<img')),JSON.stringify(out.sections));
  }
  override=null;
+ {
+  for(const [prefix,errorText] of [['10-','Mimo uczulenia na metamizol podano metamizol (błąd krytyczny:'],['12-','(niezgodnie z zasadą hipotensji permisywnej; błąd krytyczny)']]) {
+   const card=cards.find(x=>x.file.startsWith(prefix));
+   const data=json('scenarios/'+card.file);
+   const reports=data.nodes['krok-6'].sampleReportByVariant;
+   for(const variant of ['A','B']) {
+    const out=await render(makeResult(card,data,'krok-6',variant));
+    const sec=out.sections[0];
+    const text=sec?.text||'';
+    if(variant==='B') {
+     const tail=reports.B.slice(reports.B.indexOf('Prawidłowo:'));
+     check(card.file+': B — dopisek o błędzie i zdanie Prawidłowo w Wzorcowym przekazaniu',
+       !!sec&&sec.visible&&text.includes('Wzorcowe przekazanie')&&text.includes(errorText)&&reports.B.includes('Prawidłowo:')&&text.includes(tail),text);
+    } else {
+     check(card.file+': A — bez dopisków z wariantu B',!!sec&&!text.includes(errorText)&&text.includes(reports.A),text);
+    }
+   }
+  }
+ }
  // Wariant całego wyniku nie może nadpisać wariantu zapisanego przy kroku.
  {
   const result=makeResult(m,original,'krok-6','B');result.variant='A';
