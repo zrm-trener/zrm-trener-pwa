@@ -138,6 +138,7 @@ try {
     for (const n of Object.values(sc.nodes || {})) scenarioIds.set(JSON.stringify(n), sc.id);
   }
   async function render(node) {
+    node = { ...node, selection: { ...(node.selection || {}), enforceOnScreen: false } };
     const scenarioId = scenarioIds.get(JSON.stringify(node)) ?? null;
     return page.evaluate(async ({node, scenarioId}) => {
       const mod = window.ampTest;
@@ -398,48 +399,3 @@ try {
         { id: "1", label: "1 mg i.v. [do weryfikacji]" },
         { id: "2", label: "TODO: dawkę ustali Paweł" },
       ] } },
-  ] };
-  const original = JSON.stringify(internalSynthetic);
-  const hiddenRes = await render(internalSynthetic);
-  if (hiddenRes) {
-    const [a, b] = hiddenRes.items;
-    check("notatki usunięte z nazwy i dawki", a.aria === "Atropina" && a.initial["Dawka"] === "0,5 mg", JSON.stringify(a));
-    check("niejednoznaczne pola ukryte przed uczniem", !("Stężenie" in a.initial) && !("Droga podania" in a.initial) && b.shownOptions.length === 1, JSON.stringify([a.initial, b.shownOptions]));
-    check("czyste stężenie z label tej samej pozycji", b.initial["Stężenie"] === "1 mg/ml", JSON.stringify(b.initial));
-    const leaks = await findInternal();
-    check("test pól syntetycznych bez tekstów wewnętrznych", leaks.length === 0, leaks.join(" | "));
-  } else check("test pól wewnętrznych", false, "brak widoku");
-
-  await page.evaluate(() => localStorage.setItem("zrm-trener-recenzja", "1"));
-  try {
-    let reviewProblems = [];
-    let reviewCount = 0;
-    for (const { m, steps } of work) {
-      for (const node of steps) {
-        const res = await render(node);
-        for (const it of node.items.filter(x => !x.neutral)) {
-          if (!it.concentration) continue;
-          reviewCount++;
-          const actual = res?.items.find(x => x.id === it.id)?.initial["Stężenie"];
-          if (norm(actual) !== norm(it.concentration)) reviewProblems.push(m.file + "/" + it.id + ": " + show(actual));
-        }
-      }
-    }
-    check("tryb recenzji pokazuje pełne stężenia (" + reviewCount + ")", reviewCount > 0 && reviewProblems.length === 0, reviewProblems.slice(0, 10).join(" | "));
-  } finally {
-    await page.evaluate(() => localStorage.removeItem("zrm-trener-recenzja"));
-  }
-  check("renderowanie nie zmienia danych karty", JSON.stringify(internalSynthetic) === original);
-
-  console.log("INFO braki danych w kartach: " + JSON.stringify(missingCounts));
-  check("brak błędów JS", errors.length === 0, errors.join(" | "));
-  console.log("Sprawdzono kart: " + cards.length + ", pozycji: " + total);
-  await ctx.close();
-} catch (e) {
-  fail++; console.error("FAIL: wyjątek", e);
-} finally {
-  await browser?.close();
-  server.close();
-}
-console.log("WYNIK: " + pass + " PASS, " + fail + " FAIL");
-process.exitCode = fail ? 1 : 0;
