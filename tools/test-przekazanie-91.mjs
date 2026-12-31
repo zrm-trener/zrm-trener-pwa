@@ -144,7 +144,12 @@ try {
     const out=await render(makeResult(card,data,'krok-6',variant));
     const sec=out.sections[0];
     const text=sec?.text||'';
-    if(variant==='B') {
+    if(variant==='B' && prefix==='12-') {
+     // Build 94: K12 v1.16 przeniosła „błąd krytyczny” i zdanie „Prawidłowo…” z raportu B do sampleReportNote (niewidocznego dla ucznia).
+     const note=data.nodes['krok-6'].sampleReportNote||'';
+     check(card.file+': B — Wzorcowe przekazanie bez dopisku „błąd krytyczny”, zdanie Prawidłowo w sampleReportNote',
+       !!sec&&sec.visible&&text.includes('Wzorcowe przekazanie')&&text.includes('(niezgodnie z zasadą hipotensji permisywnej)')&&!text.includes('błąd krytyczny')&&!text.includes('Prawidłowo:')&&note.includes('Prawidłowo:'),text);
+    } else if(variant==='B') {
      const tail=reports.B.slice(reports.B.indexOf('Prawidłowo:'));
      check(card.file+': B — dopisek o błędzie i zdanie Prawidłowo w Wzorcowym przekazaniu',
        !!sec&&sec.visible&&text.includes('Wzorcowe przekazanie')&&text.includes(errorText)&&reports.B.includes('Prawidłowo:')&&text.includes(tail),text);

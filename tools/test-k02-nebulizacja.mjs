@@ -247,7 +247,17 @@ try {
    const N=run(newEngine,sc,'krok-3',actions,ending),O=run(oldEngine,sc,'krok-3',actions,ending);
    const hh=N.state.history[0];
    check(name+': podanie zgodne z oczekiwaniem',Boolean(hh?.details?.given?.some(g=>g.id==='lp-14'&&g.dose===neb.label))===given,JSON.stringify(hh));
-   check(name+': wynik jak w silniku -82',eq(strip(N.state),O.state)&&eq(N.summary,O.summary),JSON.stringify({N:N.summary,O:O.summary}));
+   // Build 94, reguła (a): d6 (nebulizacja) to dawka krytyczna, więc grupa pierwszy-rzut nie jest zaliczona
+   // i dochodzi krytyczny „Brak leku z grupy”. Silnik -82 zaliczał grupę po samym podaniu leku.
+   const Nh=N.state.history[0], Oh=O.state.history[0];
+   const grp=(Nh?.errors||[]).filter(e=>e.kind==='group'&&e.id==='pierwszy-rzut');
+   const gN=(Nh?.groups||[]).find(g=>g.id==='pierwszy-rzut');
+   const ruleA=given
+     ? grp.length===1&&grp[0].severity==='krytyczny'&&gN?.done===false&&!(Oh?.errors||[]).some(e=>e.kind==='group')
+     : grp.length===0;
+   const stripA=x=>{const c=strip(x);for(const h of c.history||[]){if(h.errors)h.errors=h.errors.filter(e=>!(e.kind==='group'&&e.id==='pierwszy-rzut'));for(const g of h.groups||[])if(g.id==='pierwszy-rzut'){delete g.done;delete g.wrongDose;}if(h.criticalExplain)h.criticalExplain=h.criticalExplain.filter(t=>!String(t).startsWith('Brak leku z grupy: Lek pierwszego rzutu'));}return c;};
+   check(name+': reguła (a) — krytyczna nebulizacja nie zalicza grupy pierwszy-rzut',ruleA,JSON.stringify({errors:Nh?.errors,groups:Nh?.groups}));
+   check(name+': wynik jak w silniku -82 poza regułą (a)',eq(stripA(N.state),stripA(O.state))&&eq(N.summary,O.summary),JSON.stringify({N:N.summary,O:O.summary}));
    check(name+': brak dodatkowego wpisu dla adrenaliny',!(hh?.consideredDrugs||[]).length,JSON.stringify(hh?.consideredDrugs));
  }
  check('brak błędów JS',errors.length===0,errors.join(' | '));

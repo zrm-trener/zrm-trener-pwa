@@ -42,7 +42,7 @@ const loadOld=f=>import(pathToFileURL(path.join(oldRoot,f)));
 const loadNew=f=>import(pathToFileURL(path.join(root,f)));
 const {createEngine:oldEngine}=await loadOld('js/engine.js');
 const {createEngine:newEngine}=await loadNew('js/engine.js');
-const {needsDose,evaluateInteractive,transitionsOf}=await loadNew('js/interactive.js');
+const {needsDose,evaluateInteractive,transitionsOf,drugCreditsGroup}=await loadNew('js/interactive.js');
 const {studentText}=await loadNew('js/screens/steps.js');
 
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -114,7 +114,7 @@ for(const m of json('scenarios/index.json').scenarios) {
    if(part.endsWith(' (bez podkroku dawki)')){const id=part.split(' ')[0];pairs.push([id,id==='lp-06'&&sc.id==='pochp-01'?'b1':null]);continue;}
    const colon=part.indexOf(': ');
    if(colon<0)continue;
-   for(const opt of part.slice(colon+2).split(' albo '))pairs.push([part.slice(0,colon),opt]);
+   for(const opt of part.slice(colon+2).split(' albo '))pairs.push([part.slice(0,colon),opt.trim().split(/\s/)[0]]);
   }
   sourceMap.set([sc.id,nid,label].join('|'),pairs);
  }
@@ -171,32 +171,37 @@ try {
   }
   return c;
  }
+
+// Build 94, reguła (a): dopuszczalna różnica względem -83 to wyłącznie błędy „Brak leku z grupy”,
+// które znikają (dawka niekrytyczna zalicza grupę) albo dochodzą (dawka krytyczna grupy nie zalicza).
+function cleanA(x){const c=clean(x);for(const h of c.history||[]){if(h.errors)h.errors=h.errors.filter(e=>e.kind!=='group');if(h.criticalExplain)h.criticalExplain=h.criticalExplain.filter(t=>!String(t).startsWith('Brak leku z grupy'));delete h.nonCriticalErrors;delete h.criticalErrors;}return c;}
+function ruleADiff(o,nw,n){
+ if(o.score!==nw.score||o.maxScore!==nw.maxScore||o.passed!==nw.passed||o.hadCritical!==nw.hadCritical||o.stage!==nw.stage||o.points!==nw.points||o.stageDelta!==nw.stageDelta)return false;
+ const key=e=>JSON.stringify([e.kind,e.id,e.severity,e.label]);
+ const rest=es=>es.filter(e=>e.kind!=='group').map(key).sort();
+ if(!eq(rest(o.errors),rest(nw.errors)))return false;
+ const og=o.errors.filter(e=>e.kind==='group').map(key), ng=nw.errors.filter(e=>e.kind==='group').map(key);
+ if(eq(og,ng))return false;
+ const groups=n.groups||[];
+ const okErr=e=>{const g=groups.find(x=>x.id===e.id);return g&&e.severity===(g.missingCritical===true?'krytyczny':'niekrytyczny');};
+ return o.errors.filter(e=>e.kind==='group').every(okErr)&&nw.errors.filter(e=>e.kind==='group').every(okErr);
+}
  async function scenario(name,sc,nid,actions,ending) {
   const N=run(newEngine,sc,nid,actions,ending),O=run(oldEngine,sc,nid,actions,ending);
   const h=N.state.history[0],oh=O.state.history[0];
   check(name+': zapis kroku',Boolean(h),JSON.stringify(N.summary));
   if(!h||!oh)return;
   const n=sc.nodes[nid];
-  const expected=(n.groups||[]).map(g=>{
-   const spec=sourceMap.get([sc.id,nid,g.label].join('|'));
-   return actions.some(([a,id])=>{
-    if(a!=='pick')return false;
-    const it=n.items.find(i=>i.id===id);
-    const picked=actions.find(([a2,id2])=>a2==='dose'&&id2===id);
-    if(spec)return spec.some(([item,opt])=>item===id&&(opt===null?!needsDose(it):picked?.[2]===opt));
-    if(!it?.correct||it.group!==g.id)return false;
-    if(!needsDose(it))return true;
-    if(!picked)return false;
-    const good=it.doseStep.options.filter(o=>o.correct===true);
-    return good.length===1&&good[0].id===picked[2];
-   });
-  });
+  // Build 94, reguła (a): grupa zaliczona, gdy podano lek z grupy z dawką i drogą ocenioną jako poprawna albo niekrytyczna.
+  const given94=(h.details?.given||[]).map(g=>{const it=n.items.find(i=>i.id===g.id);const d=g.dose?it?.doseStep?.options?.find(o=>o.label===g.dose):null;return {item:it,doseId:d?.id??null};});
+  const expected=(n.groups||[]).map(g=>given94.some(d=>drugCreditsGroup(n,g,d,{nodeId:nid,scenarioId:sc.id})));
   check(name+': lista kontrolna',eq((h.groups||[]).map(g=>g.done),expected),JSON.stringify({actual:h.groups,expected}));
   const score=r=>({...r.summary,points:r.state.history[0]?.points,stageDelta:r.state.history[0]?.stageDelta,errors:r.state.history[0]?.errors});
   const sameScore=eq(score(N),score(O));
   if(!sameScore)differences.push({name,old:score(O),new:score(N)});
-  check(name+': wynik, punkty, błędy i stageDelta jak w -83',sameScore,JSON.stringify({old:score(O),new:score(N)}));
-  check(name+': pozostały stan jak w -83',eq(clean(N.state),clean(O.state))&&eq(N.summary,O.summary));
+  const ruleAOnly=ruleADiff(score(O),score(N),n);
+  check(name+': wynik, punkty, błędy i stageDelta jak w -83 albo różnica wyłącznie z reguły (a)',sameScore||ruleAOnly,JSON.stringify({old:score(O),new:score(N)}));
+  check(name+': pozostały stan jak w -83 albo różnica wyłącznie z reguły (a)',(eq(clean(N.state),clean(O.state))&&eq(N.summary,O.summary))||(ruleAOnly&&eq(cleanA(N.state),cleanA(O.state))&&eq(N.summary,O.summary)));
   if(n.groups?.length) {
    pending.push({name,result:N.result,expected});
    if(pending.length>=80)await flush();
@@ -260,7 +265,10 @@ try {
      if(opt!==null) {
       for(const o of it.doseStep.options.filter(o=>!spec.some(([i,v])=>i===item&&v===o.id))) {
        const bad=run(newEngine,sc,nid,[['pick',item],['dose',item,o.id]],'finish');
-       check(name+': inna dawka lub droga '+o.id+' nie daje ✓',bad.state.history[0]?.groups?.[gi]?.done===false,JSON.stringify(bad.state.history[0]?.groups));
+       // Build 94, reguła (a): inna dawka lub droga zalicza grupę, jeśli jej ocena to „błąd niekrytyczny”; krytyczna nie zalicza.
+   const sevO=String(o.grade||'');
+   const noncrit=sevO.includes('niekrytyczny')||(!sevO&&!o.critical&&!o.correct);
+   check(name+': inna dawka lub droga '+o.id+(noncrit?' (niekrytyczna) zalicza grupę wg reguły (a)':' (krytyczna) nie daje ✓'),bad.state.history[0]?.groups?.[gi]?.done===noncrit,JSON.stringify(bad.state.history[0]?.groups));
       }
       const none=run(newEngine,sc,nid,[['pick',item]],'finish');
       const nh=none.state.history[0];
@@ -285,7 +293,9 @@ try {
      const before=JSON.stringify(copy);
      const old=run(newEngine,copy,nid,[['pick',item],['dose',item,opt]],'finish');
      const changed=run(newEngine,copy,nid,[['pick',item],['dose',item,alternative.id]],'finish');
-     check('pierwszeństwo JSON '+c+'/'+nid+'/'+g.id,old.state.history[0]?.groups?.[gi]?.done===false&&changed.state.history[0]?.groups?.[gi]?.done===true);
+     // Build 94, reguła (a): mapowanie wskazuje lek grupy, a o zaliczeniu decyduje ocena dawki (poprawna lub niekrytyczna), nie dokładna opcja.
+     const altNoncrit=String(alternative.grade||'').includes('niekrytyczny')||(!alternative.grade&&!alternative.critical);
+     check('pierwszeństwo JSON '+c+'/'+nid+'/'+g.id+' (reguła (a): liczy się lek z grupy i ocena dawki)',old.state.history[0]?.groups?.[gi]?.done===true&&changed.state.history[0]?.groups?.[gi]?.done===altNoncrit,JSON.stringify({old:old.state.history[0]?.groups,changed:changed.state.history[0]?.groups,alt:alternative.grade}));
      check('pierwszeństwo JSON bez zmiany karty '+c+'/'+nid+'/'+g.id,JSON.stringify(copy)===before);
     }
     cg.doseOptions=[];
@@ -306,7 +316,9 @@ try {
   check('reguła zastępcza: test dwóch poprawnych opcji',good.length===2);
   for(const o of it.doseStep.options) {
    const x=run(newEngine,sc,nid,[['pick',it.id],['dose',it.id,o.id]],'finish');
-   check('reguła zastępcza: dwie poprawne opcje '+o.id,x.state.history[0]?.groups?.[gi]?.done===false);
+   // Build 94, reguła (a): bez mapowania grupę zalicza lek z grupy z dawką poprawną albo niekrytyczną.
+   const okA=String(o.grade||'').includes('niekrytyczny')||String(o.grade||'')==='poprawna'||o.correct===true;
+   check('reguła zastępcza: dwie poprawne opcje '+o.id+' (reguła (a): poprawna lub niekrytyczna zalicza)',x.state.history[0]?.groups?.[gi]?.done===okA,JSON.stringify(x.state.history[0]?.groups));
   }
   good[1].correct=false;
   const single=run(newEngine,sc,nid,[['pick',it.id],['dose',it.id,good[0].id]],'finish');
@@ -323,7 +335,8 @@ try {
   }
  }
  check('12 kart',counts.cards===12,JSON.stringify(counts));
- check('4 istniejące pozycje bez podkroku dawki',counts.immediate===4,JSON.stringify(counts));
+ // Build 94: K09 lp-06 ma podkrok dawki od v5.22, więc pozycji bez podkroku są 3 (K09 lp-24, K10 lp-24, K10 lp-30).
+ check('3 istniejące pozycje bez podkroku dawki',counts.immediate===3,JSON.stringify(counts));
  check('brak błędów JS',errors.length===0,errors.join(' | '));
 }catch(e){fail++;console.error('FAIL: wyjątek',e);}
 finally{await browser?.close();server.close();}

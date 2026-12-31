@@ -311,7 +311,8 @@ try {
         const name = expectedName(it);
         const problems = [];
         const eq = (label, actual, expected) => { if (norm(actual) !== norm(expected)) problems.push(label + ": jest «" + show(actual) + "», oczekiwano «" + show(expected) + "»"); };
-        const uniform = prefix === "K02/krok-3";
+        // Build 94: K02 krok-3 ma podkrok dawki (od v2.13), więc torba pokazuje dawkę i drogę jak w innych krokach.
+        const uniform = prefix === "K02/krok-3" && !it.doseStep?.options?.length;
         if (!r) { check(where, false, "brak pozycji"); continue; }
         if (r.count !== 1) problems.push("liczba pozycji w torbie: " + r.count);
         eq("nazwa na opakowaniu", r.svg || r.fallback, name);

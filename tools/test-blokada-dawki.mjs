@@ -184,7 +184,8 @@ try{
        }
      }
      const two=n.items.filter(it=>needsDose(it)&&!it.neutral).slice(0,2);
-     if(two.length===2){
+     // Build 94: K07 krok-7 ma selection.maxItems 1, więc dwóch leków nie da się wybrać naraz.
+     if(two.length===2 && n.selection?.maxItems !== 1){
        const multi=await page.evaluate(async({file,nid,saved,ids})=>{
          await window.mountDrug({file,nid,saved});
          const {e,view,find,node}=window.currentDrug;
@@ -203,7 +204,8 @@ try{
      }
    }
  }
- check('liczba podkroków: 203 pozycje nieoznaczone jako poprawne i 47 poprawnych',total===250&&incorrect===203,total+' / '+incorrect);
+ // Build 94: K09 lp-06 ma podkrok dawki od v5.22 (pozycja poprawna), więc podkroków jest 251.
+ check('liczba podkroków: 203 pozycje nieoznaczone jako poprawne i 48 poprawnych',total===251&&incorrect===203,total+' / '+incorrect);
  check('brak błędów JS',errors.length===0,errors.join(' | '));
 }catch(e){fail++;console.error('FAIL: wyjątek',e);}
 finally{await browser?.close();server.close();}
