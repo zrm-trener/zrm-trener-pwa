@@ -2,7 +2,7 @@
  * CACHE_VERSION podbija tools/bump-version.sh przy każdym wdrożeniu.
  * Nowy SW instaluje się w tle i CZEKA; aplikacja sama decyduje, kiedy go włączyć
  * (nigdy w trakcie scenariusza ani quizu) — wiadomość SKIP_WAITING. */
-const CACHE_VERSION = "zrm-trener-0.8.5-94";
+const CACHE_VERSION = "zrm-trener-0.8.5-95";
 const ASSETS = [
   "./",
   "./index.html",
@@ -245,6 +245,12 @@ const ASSETS = [
   "./scenarios/08-przedawkowanie-opioidow-v2.13.json",
   "./scenarios/09-zaostrzenie-pochp-v5.23.json",
   "./scenarios/10-kolka-nerkowa-v2.19.json",
+  "./scenarios/03-hipoglikemia-v2.14.json",
+  "./scenarios/05-stan-padaczkowy-v2.15.json",
+  "./scenarios/07-wstrzas-krwotoczny-v2.15.json",
+  "./scenarios/08-przedawkowanie-opioidow-v2.14.json",
+  "./scenarios/09-zaostrzenie-pochp-v5.24.json",
+  "./scenarios/10-kolka-nerkowa-v2.20.json",
   "./scenarios/11-pacjent-psychiatryczny-przymus-v1.11.json",
   "./scenarios/12-triage-zdarzenie-masowe-v1.17.json",
   "./content/quiz.json",

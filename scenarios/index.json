@@ -1,5 +1,5 @@
 {
-  "minEngineBuild": 94,
+  "minEngineBuild": 95,
   "scenarios": [
     {
       "id": "nzk-vf-01",
@@ -32,7 +32,7 @@
       "estimatedMinutes": 14,
       "free": true,
       "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
-      "file": "03-hipoglikemia-v2.13.json"
+      "file": "03-hipoglikemia-v2.14.json"
     },
     {
       "id": "stemi-dolny-01",
@@ -54,7 +54,7 @@
       "estimatedMinutes": 15,
       "free": true,
       "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
-      "file": "05-stan-padaczkowy-v2.14.json"
+      "file": "05-stan-padaczkowy-v2.15.json"
     },
     {
       "id": "pediatria-nzk-vf-01",
@@ -76,7 +76,7 @@
       "estimatedMinutes": 15,
       "free": true,
       "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
-      "file": "07-wstrzas-krwotoczny-v2.14.json"
+      "file": "07-wstrzas-krwotoczny-v2.15.json"
     },
     {
       "id": "opioidy-01",
@@ -87,7 +87,7 @@
       "estimatedMinutes": 15,
       "free": true,
       "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
-      "file": "08-przedawkowanie-opioidow-v2.13.json"
+      "file": "08-przedawkowanie-opioidow-v2.14.json"
     },
     {
       "id": "pochp-01",
@@ -100,7 +100,7 @@
       "testAccess": true,
       "noDaily": true,
       "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
-      "file": "09-zaostrzenie-pochp-v5.23.json"
+      "file": "09-zaostrzenie-pochp-v5.24.json"
     },
     {
       "id": "kolka-01",
@@ -113,7 +113,7 @@
       "testAccess": true,
       "noDaily": true,
       "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
-      "file": "10-kolka-nerkowa-v2.19.json"
+      "file": "10-kolka-nerkowa-v2.20.json"
     },
     {
       "id": "psychiatria-przymus-01",
