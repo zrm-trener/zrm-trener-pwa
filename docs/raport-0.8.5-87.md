@@ -1,6 +1,6 @@
 # Build testowy 0.8.5-87 — stan końcowy, 31.12.2026 (czas polski)
 
-Praca zatrzymana na polecenie po ok. 44 minutach. Raport opisuje stan w chwili zatrzymania.
+Praca została wcześniej zatrzymana po ok. 44 minutach, a następnie wznowiona i zakończona.
 
 - Gałąź: feature/build-testowy-87, wycięta z feature/build-testowy-86 (33d35f9).
 - Worktree: /workspace/zrm-trener/pwa-build-testowy-87.
