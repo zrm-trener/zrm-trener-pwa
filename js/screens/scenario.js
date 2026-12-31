@@ -151,7 +151,7 @@ export async function briefingScreen(id, query) {
     h("div", { class: "row" }, catChip(sc.category), sc.simplified ? h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-simplified" }, "wersja uproszczona") : null, roleOk(sc) ? h("span", { class: "chip", style: { cursor: "default" }, "data-testid": "chip-role" }, `Rola: ${sc.playerRole}`) : null),
     devBanner(sc),
     h("h1", { class: "h1" }, sc.title),
-    roleOk(sc) ? h("p", { class: "small", "data-testid": "brief-role" }, h("b", {}, "Twoja rola: "), sc.playerRole, sc.team ? ` · ${sc.team}` : "", sc.playerRoleProposal && reviewModeOn() ? " (propozycja roli, do zatwierdzenia)" : "") : null,
+    roleOk(sc) ? h("p", { class: "small", "data-testid": "brief-role" }, h("b", {}, "Twoja rola: "), sc.playerRole, sc.team ? ` · ${sc.team}` : "", "") : null,
     h("p", { class: "small muted", "data-testid": "brief-limits" }, `${sc.level} · ok. ${sc.estimatedMinutes} min · ${limitText(sc, daily)}${daily ? " · tryb: jedna decyzja dziennie" : ""}`),
     reviewBanner(sc) || (sc.status === "testowy" ? h("div", { class: "warn-box" }, icon("warn"), h("span", {}, sc.banner || "Scenariusz-makieta")) : null),
     simplifiedBlock(sc),

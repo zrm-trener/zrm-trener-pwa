@@ -214,7 +214,7 @@ function renderLungFields(node, snap, api, sc) {
     h("p", { class: "small" }, "Dotknij pola klatki piersiowej, które osłuchujesz."),
     sides,
     stage,
-    h("p", { class: "xs muted", "data-testid": "ausk-placeholder" }, "Rysunek poglądowy · wersja robocza"),
+    h("p", { class: "xs muted", "data-testid": "ausk-placeholder" }, "Rysunek poglądowy"),
     log, heard,
     stickyFoot(finishBtn(node.finish?.label || "Zakończ osłuchiwanie", () => { stopAudio(); api.finish(); })));
   let lastTaps = -1;
@@ -386,7 +386,7 @@ function renderAuscultation(node, snap, api, sc) {
     h("p", { class: "small" }, PALP ? "Dotknij okolicy, którą badasz. Z tyłu: okolice lędźwiowe." : "Dotknij rysunku w miejscu, w którym przykładasz stetoskop."),
     tabBar,
     h("div", { class: "ausk-figs" }, [...figs.values()].map((f) => f.fig)),
-    h("p", { class: "xs muted", "data-testid": "ausk-placeholder" }, "Rysunek poglądowy · wersja robocza"),
+    h("p", { class: "xs muted", "data-testid": "ausk-placeholder" }, "Rysunek poglądowy"),
     menu, reaction, log, audioSlot, heard,
     stickyFoot(finishBtn(node.finish?.label || "Zakończ osłuchiwanie", () => { stopAudio(); api.finish(); })));
   select(current);
@@ -848,7 +848,7 @@ export function interactiveDebrief(s, node, sc) {
           g.status,
           explanation ? h("p", { class: "small", style: { margin: "2px 0 0" } }, explanation) : null);
       }))) : null,
-    d.given?.length ? h("p", { class: "small", "data-testid": "given-report" }, h("b", {}, "Podane leki: "), d.given.map((g) => `${g.label}${g.dose ? ` — ${g.dose}` : ""}${g.doseNote ? ` (${g.doseNote})` : ""}`).join("; ")) : null,
+    d.given?.length ? h("p", { class: "small", "data-testid": "given-report" }, h("b", {}, "Podane leki: "), d.given.map((g) => `${g.label}${g.dose ? ` — ${g.dose}` : ""}${g.doseNote && g.doseNote !== "dawka do ustalenia — bez podkroku" ? ` (${g.doseNote})` : ""}`).join("; ")) : null,
     d.lost?.length ? h("p", { class: "small", "data-testid": "lost-measurements" }, h("b", {}, "Pomiary przerwane (bez wyniku): "), d.lost.join("; ")) : null,
     d.results?.length ? h("ul", { class: "small" }, d.results.map((r) => h("li", {}, h("b", {}, `${r.label}: `), studentText(r.result)))) : null,
     assessResults(s, node, sc).length ? h("ul", { class: "small", "data-testid": "assess-results" }, assessResults(s, node, sc).map((r) => h("li", {}, h("b", {}, `${r.label}: `), r.text))) : null,

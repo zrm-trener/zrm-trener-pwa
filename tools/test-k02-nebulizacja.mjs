@@ -91,6 +91,7 @@ function strip(x) {
  // Od -84 omówienie nie odhacza leku podanego w złej dawce lub niewłaściwą drogą.
  // Przy porównaniu ze starszym silnikiem odtwarzamy wyłącznie tę zmianę widoku.
  for(const h of c.history||[])for(const g of h.groups||[])if(g.wrongDose){g.done=true;delete g.wrongDose;}
+ for(const h of c.history||[])for(const g of h.details?.given||[])if(g.doseNote==='dawka do ustalenia — bez podkroku')g.doseNote=null;
  return c;
 }
 

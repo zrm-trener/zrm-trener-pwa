@@ -1,6 +1,6 @@
 /**
  * Wiedza → EKG v1 (build 0.8.5-68, gałąź testowa feature/wiedza-ekg-v1).
- * Dane: content/ekg-wiedza-v1.json (kopia 1:1 od Doktora House, md5 a9aa82bb3306ded1715f995e5b8db35a).
+ * Dane: content/ekg-wiedza-v1.1.json (kopia 1:1 od Doktora House, md5 9fabc837c5acf9bb26a403cfcf6e4807).
  * 20 kart w 6 działach. Paski SVG: js/ekg-strips.js (według stripSpec każdej karty).
  * Układ jak Wiedza → Objawy (wspólne klasy obj-*): stały baner z JSON, wyszukiwarka, chipy działów zawijane w wiersze (układ D).
  * Bez kalkulatorów, bez pól na dane pacjenta, bez dawek leków i bez energii defibrylacji — UI pokazuje wyłącznie treści z JSON.
@@ -12,7 +12,7 @@ import { loadAlgorytmy } from "./algorytmy.js";
 import { loadObjawy, norm } from "./objawy.js";
 import { ekgStrip, fitLabels } from "../ekg-strips.js";
 
-export const EKG_URL = "./content/ekg-wiedza-v1.json";
+export const EKG_URL = "./content/ekg-wiedza-v1.1.json";
 
 const SCENARIO_MAP = {
   "01-nzk-vf": "nzk-vf-01",

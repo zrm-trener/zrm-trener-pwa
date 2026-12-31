@@ -1,4 +1,5 @@
 import { isLungAuscultation, heardFields } from "./osluchiwanie-4-pola.js";
+import { DOSE_OPTIONS } from "./dose-options.js";
 /**
  * Kroki interaktywne silnika ZRM Trener (od karty 09): assessment, auscultation,
  * oxygenTherapy, drugSelection, checklist, handover. Czyste funkcje: bez DOM, bez sieci, bez zegara.
@@ -442,15 +443,18 @@ export function carryFieldsFor(combo, variant) {
   if (byV && typeof byV === "object" && !Array.isArray(byV) && Array.isArray(byV[variant])) return byV[variant];
   return combo?.carryForward;
 }
-/** Czy wybrana opcja podkroku zalicza punkt listy kontrolnej dla leku. */
+/** Mapowanie punktu listy: pole doseOptions z JSON-a karty ma pierwszeństwo przed tabelą silnika. */
+export function drugGroupMapping(node, group, scenarioId = null) {
+  if (group.doseOptions !== undefined) return group.doseOptions;
+  const key = [scenarioId ?? "", node.id, group.id].join("|");
+  return Object.prototype.hasOwnProperty.call(DOSE_OPTIONS, key) ? DOSE_OPTIONS[key] : null;
+}
+/** Punkt bez mapowania: wyłącznie jedyna poprawna opcja podkroku; lek bez podkroku zalicza sam wybór. */
 export function drugDoseCompletesGroup(item, doseId) {
   if (!needsDose(item)) return true;
   const options = item.doseStep.options;
-  const dose = options.find((o) => o.id === doseId);
-  if (!dose) return false;
-  if (options.some((o) => typeof o.correct === "boolean")) return dose.correct === true;
-  const marked = options.filter((o) => sev(o.grade) === "poprawna");
-  return marked.length === 1 && marked[0].id === dose.id;
+  const good = options.filter((o) => typeof o.correct === "boolean" ? o.correct === true : sev(o.grade) === "poprawna");
+  return good.length === 1 && good[0].id === doseId;
 }
 
 function evalDrugs(node, work, ctx) {
@@ -491,7 +495,12 @@ function evalDrugs(node, work, ctx) {
   const groups = groupReport(node.groups, (g) => given.some((d) => d.item.correct && d.item.group === g.id));
   // Lista w omówieniu: poprawny lek z tej grupy oraz poprawna droga i dawka.
   // Ocena pozostaje oparta na dotychczasowych błędach; błędna dawka ma już własny błąd.
-  const debriefGroups = groupReport(node.groups, (g) => given.some((d) => d.item.correct && d.item.group === g.id && drugDoseCompletesGroup(d.item, d.doseId)));
+  const debriefGroups = groupReport(node.groups, (g) => {
+    const mapping = drugGroupMapping(ctx.nodeId ? { ...node, id: ctx.nodeId } : node, g, ctx.scenarioId ?? null);
+    if (mapping !== null) return Array.isArray(mapping) && given.some((d) => mapping.some((pair) =>
+      pair && pair.item === d.item.id && (needsDose(d.item) ? pair.option === d.doseId : pair.option == null)));
+    return given.some((d) => d.item.correct && d.item.group === g.id && drugDoseCompletesGroup(d.item, d.doseId));
+  });
   debriefGroups.forEach((g, i) => {
     if (!g.done && groups[i].done) g.wrongDose = true;
   });
@@ -537,7 +546,7 @@ function evalDrugs(node, work, ctx) {
     carryForward,
     paramsLater: later,
     summary: given.length ? `Podane: ${given.map((d) => d.item.label + (d.doseId ? ` (${d.item.doseStep.options.find((o) => o.id === d.doseId)?.label})` : "")).join("; ")}` : "Nie podano żadnego leku",
-    details: { given: given.map((d) => ({ id: d.item.id, label: d.item.label, dose: d.doseId ? d.item.doseStep.options.find((o) => o.id === d.doseId)?.label : null, doseNote: d.item.doseStepPending ? "dawka do ustalenia — bez podkroku" : null, neutral: Boolean(d.item.neutral) })) },
+    details: { given: given.map((d) => ({ id: d.item.id, label: d.item.label, dose: d.doseId ? d.item.doseStep.options.find((o) => o.id === d.doseId)?.label : null, doseNote: null, neutral: Boolean(d.item.neutral) })) },
   };
 }
 
@@ -577,6 +586,20 @@ function evalChecklist(node, work, ctx) {
       if (critical || (o.correct === false && g !== "poprawna" && g !== "bez oceny")) {
         errors.push({ kind: "choice", id: `${it.id}/${o.id}`, severity: critical ? "krytyczny" : "niekrytyczny", label: `Podkrok „${it.label}”: ${o.label}`, explanation: o.explanation, source: o.source, stageDelta: Number.isFinite(o.stageDelta) ? o.stageDelta : 0 });
       }
+    }
+  }
+  if ((node.groups || []).some((g) => g.doseOptions !== undefined)) {
+    for (const g of node.groups.filter((x) => x.doseOptions !== undefined)) {
+      const done = Array.isArray(g.doseOptions) && g.doseOptions.some((pair) => {
+        if (!pair || !chosen.has(pair.item)) return false;
+        const it = (node.items || []).find((x) => x.id === pair.item);
+        if (!it) return false;
+        if (!it.choiceStep?.options?.length) return pair.option == null;
+        return ((work.choices && work.choices[it.id]) || []).includes(pair.option);
+      });
+      const entry = { id: g.id, label: g.label, required: Boolean(g.required), missingCritical: false, done };
+      const at = groups.findIndex((x) => x.id === g.id);
+      if (at >= 0) groups[at] = { ...groups[at], done }; else groups.push(entry);
     }
   }
   return {

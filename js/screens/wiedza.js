@@ -1,6 +1,6 @@
 /**
  * Wiedza → Leki (0.8.5-wiedza): lista i karta leku wg makiety Projektanta v2 (makieta-wiedza-leki-spec-v2.md) ze zmianami z 15.12.
- * Dane: content/leki-wiedza.json = kopia 1:1 leki-wiedza-v4.1.json od Doktora House (md5 a47b5b043f05ee2c5c914d5639bff3bb), z dawkowaniem.
+ * Dane: content/leki-wiedza-v4.2.json = kopia 1:1 leki-wiedza-v4.1.json od Doktora House (md5 a47b5b043f05ee2c5c914d5639bff3bb), z dawkowaniem.
  *  - v4.1: na karcie „Przygotowanie i rozcieńczenie” (przygotowanie_i_rozcienczenie) zaraz po „Sposób podania”; erc_formula widoczne na liście i karcie;
  *  - na karcie: „Wskazania” i „Przeciwwskazania” (pole `opis` nie trafia do UI);
  *  - v4.0.0: na karcie „Dawkowanie” (dawkowanie) i „Sposób podania” (sposob_podania), w źródle zrodlo_dawkowania obok source_public;
@@ -16,7 +16,7 @@ import { loadResults } from "../storage.js";
 import { loadGrafika, grafikaReady, substanceSvg } from "./ampularium.js";
 import { jednostkiEntryCard, loadJednostki } from "./jednostki.js";
 
-export const LEKI_URL = "./content/leki-wiedza.json";
+export const LEKI_URL = "./content/leki-wiedza-v4.2.json";
 export const VERIFY_STATUS = "do-weryfikacji-pawel";
 export const VERIFY_LABEL = "Treść do weryfikacji";
 export const KONS_LABEL = "Po konsultacji lub teletransmisji EKG";

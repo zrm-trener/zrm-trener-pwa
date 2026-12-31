@@ -9,7 +9,7 @@ import { loadJSON, subScreen, go } from "../core.js";
 import { loadLeki } from "./wiedza.js";
 import { buildFlowchartSvg } from "./algorytmy-svg.js";
 
-export const ALGORYTMY_URL = "./content/algorytmy-wiedza-v2.json";
+export const ALGORYTMY_URL = "./content/algorytmy-wiedza-v3.json";
 
 const BANNER_TEXT = "Treść do weryfikacji · Materiał edukacyjny, nie do użytku przy pacjencie";
 const ERC_FALLBACK = "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.";

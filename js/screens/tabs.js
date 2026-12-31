@@ -104,7 +104,7 @@ export function lessonStates(p, s = getState()) {
 }
 
 export async function naukaScreen() {
-  const n = await loadJSON("./content/nauka.json");
+  const n = await loadJSON("./content/nauka-urazy-v2.json");
   const s = getState();
   const prog = (p) => lessonStates(p, s).filter((x) => x === "done").length;
   return tabScreen("nauka", "Nauka", [
@@ -142,7 +142,7 @@ export async function naukaScreen() {
 }
 
 export async function pathScreen(pathId) {
-  const n = await loadJSON("./content/nauka.json");
+  const n = await loadJSON("./content/nauka-urazy-v2.json");
   const p = n.highlight.id === pathId ? { ...n.highlight, category: "torba" } : n.paths.find((x) => x.id === pathId);
   if (!p) return go("#/nauka");
   const s = getState();
@@ -319,7 +319,7 @@ function richLessonScreen(n, p, l) {
 }
 
 export async function lessonScreen(pathId, lessonId) {
-  const n = await loadJSON("./content/nauka.json");
+  const n = await loadJSON("./content/nauka-urazy-v2.json");
   const p = n.highlight.id === pathId ? { ...n.highlight, category: "torba" } : n.paths.find((x) => x.id === pathId);
   const l = p?.lessons.find((x) => x.id === lessonId);
   if (!l) return go("#/nauka");
@@ -449,7 +449,7 @@ export async function wiedzaItemScreen(id) {
   const printBtn = h("button", { class: "icon-btn", "aria-label": "Drukuj", onclick: () => window.print() }, icon("print"));
   return subScreen("wiedza-pozycja", i.title, [
     h("p", { class: "small muted" }, i.subtitle),
-    h("div", { class: "card" }, h("p", { class: "overline" }, "Opracowanie własne"), h("p", {}, "[Treść opracowania — po recenzji klinicznej]"), h("p", { class: "small muted", style: { marginTop: "8px" } }, "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.")),
+    h("div", { class: "card" }, h("p", { class: "overline" }, "Opracowanie własne"), h("p", { class: "small muted", style: { marginTop: "8px" } }, "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.")),
     h("div", { class: "row" }, h("button", { class: "btn btn-outline grow", onclick: () => window.print() }, icon("print"), "Drukuj"), h("button", { class: "btn btn-text", onclick: () => openFeedback({ type: "watpliwosc", screen: "wiedza/" + id }) }, icon("flag"), "Zgłoś wątpliwość")),
     mockFooter(),
   ], { backTo: "#/wiedza", actions: [printBtn] });

@@ -1,6 +1,6 @@
 /**
  * Wiedza → Badania v1 (build 0.8.5-67, gałąź testowa feature/wiedza-objawy-v1-2-badania-v1).
- * Dane: content/badania-wiedza-v1.json (kopia 1:1 od Doktora House, md5 5cab7a7d99e2d48406f41b449fd54cd7).
+ * Dane: content/badania-wiedza-v1.1.json (kopia 1:1 od Doktora House, md5 8b28ba158c004f34e40c644f56bb8248).
  * 10 kart w 2 działach: badanie-neurologiczne (6) + badanie-brzucha (4). Karty tekstowe (hasAnimation: false).
  * Układ jak Wiedza → Objawy (wspólne klasy obj-*): stały baner z JSON, wyszukiwarka, chipy działów zawijane w wiersze (układ D).
  * Bez kalkulatorów, bez pól na dane pacjenta, bez dawek leków — UI pokazuje wyłącznie treści z JSON.
@@ -11,7 +11,7 @@ import { subScreen, loadJSON, loadIndex, go } from "../core.js";
 import { loadAlgorytmy } from "./algorytmy.js";
 import { loadObjawy, norm } from "./objawy.js";
 
-export const BADANIA_URL = "./content/badania-wiedza-v1.json";
+export const BADANIA_URL = "./content/badania-wiedza-v1.1.json";
 
 // Identyfikatory scenariuszy w danych badań ("12-triage-zdarzenie-masowe") → id scenariuszy w aplikacji.
 const SCENARIO_MAP = {

@@ -1,7 +1,7 @@
 /**
  * Paski EKG (SVG) dla Wiedza → EKG v1, build 0.8.5-68.
  * Rysunki schematyczne, dydaktyczne, generowane w aplikacji według pola stripSpec każdej karty
- * z content/ekg-wiedza-v1.json (recordingType, lead, rateBpm, keyVisualFeatures, highlightsToAnnotate).
+ * z content/ekg-wiedza-v1.1.json (recordingType, lead, rateBpm, keyVisualFeatures, highlightsToAnnotate).
  * Skala papieru EKG: przesuw 25 mm/s (1 mm = 0,04 s), cecha 10 mm/mV, siatka 1 mm + 5 mm,
  * znacznik cechy 1 mV (10 mm) na początku zapisu. Bez danych pacjenta, bez energii defibrylacji.
  * Podpisy adnotacji pochodzą z highlightsToAnnotate (teksty w „cudzysłowach”).

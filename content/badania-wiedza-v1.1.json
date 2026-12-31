@@ -1,0 +1,1601 @@
+{
+  "version": "1.1.0",
+  "date": "2026-12-27",
+  "module": "Wiedza → Badania",
+  "status": "Treść do weryfikacji",
+  "reviewStatus": "Treść do weryfikacji",
+  "banner": "Treść do weryfikacji · Materiał edukacyjny, nie do użytku przy pacjencie",
+  "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie.",
+  "ercFormula": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+  "p13Notice": "Karty leków (wskazania i przeciwwskazania) znajdziesz w dziale Leki, a dawkowanie ćwiczymy wyłącznie w podsumowaniach scenariuszy.",
+  "meta": {
+    "cardCount": 10,
+    "categoryCount": 2,
+    "categoryCounts": {
+      "badanie-neurologiczne": 6,
+      "badanie-brzucha": 4
+    },
+    "static": true,
+    "calculator": false,
+    "reviewer": "Paweł Janowicz (Recenzent 1)"
+  },
+  "schemaNotes": {
+    "examinations": "Lista kart badań krok po kroku. Każda karta ma te same pola; kolejność w obrębie kategorii wyznacza pole order.",
+    "assessmentBlocks": "Bloki opisowe karty (np. składowe skali, dermatomy, wzorce kliniczne) jako tablica obiektów { title, items, gdzie każdy element ma pola label i detail }.",
+    "redFlags": "Czerwone flagi w ZRM jako osobna lista, wyświetlana wyróżniona.",
+    "relatedExaminations": "Powiązane karty tego samego modułu: { examinationId, name }; w UI pokazywana jest tylko nazwa.",
+    "similarSymptoms": "Powiązane karty z działu Wiedza → Objawy: { symptomId, name } — ta sama konwencja co w objawy-wiedza-v1.",
+    "svgAnimation": "W v1 wszystkie karty są tekstowe: hasAnimation false, svgSteps pusta tablica; ilustracje można dodać później bez zmiany schematu.",
+    "categories": "Architektura pozwala dopisywać kolejne działy badań jako nowe elementy categories bez zmiany pól kart."
+  },
+  "categories": [
+    {
+      "id": "badanie-neurologiczne",
+      "name": "Badanie neurologiczne w ZRM",
+      "chipLabel": "Neurologiczne",
+      "cardCount": 6,
+      "accentLight": "#86419e",
+      "bgLight": "#fad7ff",
+      "accentDark": "#d489ec",
+      "bgDark": "#593c61"
+    },
+    {
+      "id": "badanie-brzucha",
+      "name": "Badanie brzucha w ZRM",
+      "chipLabel": "Brzuch",
+      "cardCount": 4,
+      "accentLight": "#006973",
+      "bgLight": "#b3ecf5",
+      "accentDark": "#4aebfe",
+      "bgDark": "#0c4e56"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-gcs-site",
+      "citation": "Glasgow Coma Scale — oficjalna strona University of Glasgow (glasgowcomascale.org): ustrukturyzowane badanie Sprawdź / Obserwuj / Pobudź / Oceń, składowe E, V, M, zasady bodźca uciskowego.",
+      "usedFor": [
+        "bad-swiadomosc"
+      ]
+    },
+    {
+      "id": "src-teasdale-2014",
+      "citation": "Teasdale G. i wsp., Forty years on: updating the Glasgow Coma Scale, Nursing Times 2014; 110(42): 12–16, oraz materiały Glasgow Structured Approach do oceny GCS.",
+      "usedFor": [
+        "bad-swiadomosc"
+      ]
+    },
+    {
+      "id": "src-erc-2025",
+      "citation": "Wytyczne Europejskiej Rady Resuscytacji (ERC) 2025 — ocena pacjenta, w tym ocena świadomości i badanie neurologiczne. Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "usedFor": [
+        "bad-swiadomosc",
+        "bad-zrenice",
+        "bad-nerwy-czaszkowe"
+      ]
+    },
+    {
+      "id": "src-mrc",
+      "citation": "Medical Research Council (Wielka Brytania), skala siły mięśniowej 0–5 — opis stopni w standardowych podręcznikach badania neurologicznego.",
+      "usedFor": [
+        "bad-sila"
+      ]
+    },
+    {
+      "id": "src-befast",
+      "citation": "Aroor S. i wsp., BE-FAST (Balance, Eyes, Face, Arm, Speech, Time): Reducing the Proportion of Strokes Missed Using the FAST Mnemonic, Stroke 2017.",
+      "usedFor": [
+        "bad-nerwy-czaszkowe"
+      ]
+    },
+    {
+      "id": "src-stroke",
+      "citation": "Wytyczne postępowania w udarze mózgu (AHA/ASA, ESO) oraz zalecenia Polskiego Towarzystwa Neurologicznego — rozpoznawanie objawów udaru, przesiew FAST, godzina ostatniego dobrego stanu.",
+      "usedFor": [
+        "bad-nerwy-czaszkowe",
+        "bad-sila",
+        "bad-zbornosc"
+      ]
+    },
+    {
+      "id": "src-neuro-books",
+      "citation": "Standardowe podręczniki badania neurologicznego i neurologii klinicznej — źrenice, czucie i dermatomy, siła mięśniowa, nerwy czaszkowe, próby zborności, próba Romberga, odruch Babińskiego.",
+      "usedFor": [
+        "bad-zrenice",
+        "bad-czucie",
+        "bad-sila",
+        "bad-nerwy-czaszkowe",
+        "bad-zbornosc"
+      ]
+    },
+    {
+      "id": "src-abd-books",
+      "citation": "Standardowe podręczniki badania przedmiotowego i ratownictwa medycznego — kolejność badania brzucha, podział topograficzny, palpacja, obrona mięśniowa, objawy otrzewnowe, tętniak aorty brzusznej.",
+      "usedFor": [
+        "bad-brzuch-kolejnosc",
+        "bad-brzuch-topografia",
+        "bad-brzuch-palpacja",
+        "bad-brzuch-aaa"
+      ]
+    },
+    {
+      "id": "src-objawy-v1",
+      "citation": "ZRM Trener — Wiedza → Objawy kliniczne: karty anizokorii, objawu Babińskiego, próby Romberga, asymetrii twarzy, triady Cushinga, triady opioidowej, karty Badanie skali GCS, objawów Goldflama, Blumberga, Murphy’ego, Rovsinga, Chełmońskiego, punktu McBurneya i obrony mięśniowej — zachowanie spójności merytorycznej.",
+      "usedFor": [
+        "bad-zrenice",
+        "bad-czucie",
+        "bad-sila",
+        "bad-nerwy-czaszkowe",
+        "bad-swiadomosc",
+        "bad-zbornosc",
+        "bad-brzuch-kolejnosc",
+        "bad-brzuch-topografia",
+        "bad-brzuch-palpacja",
+        "bad-brzuch-aaa"
+      ]
+    }
+  ],
+  "examinations": [
+    {
+      "id": "bad-zrenice",
+      "order": 1,
+      "cardType": "examination",
+      "name": "Badanie źrenic",
+      "shortHint": "Szerokość, symetria i reakcja źrenic na światło — technika i wzorce w ZRM.",
+      "aliases": [
+        "źrenice",
+        "pupile",
+        "anizokoria",
+        "mioza",
+        "midriaza",
+        "reakcja na światło",
+        "PEARL"
+      ],
+      "category": "badanie-neurologiczne",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Ocena szerokości, kształtu i symetrii obu źrenic oraz ich reakcji bezpośredniej i konsensualnej na światło. W ZRM to szybki element oceny neurologicznej w punkcie D schematu ABCDE, który pomaga wychwycić wgłobienie, zatrucie lub ciężką hipoksję.",
+      "techniqueSteps": [
+        "Zanim zaświecisz, obejrzyj obie źrenice w możliwie równym, przytłumionym świetle: oceń ich szerokość (w milimetrach), kształt (okrągły czy zniekształcony) i symetrię. Jeśli możesz, osłoń oczy pacjenta przed słońcem lub lampą karetki.",
+        "Poproś przytomnego pacjenta, aby patrzył w dal, na odległy punkt. Unieś delikatnie powiekę pacjenta nieprzytomnego, o ile nie ma podejrzenia urazu gałki ocznej.",
+        "Skieruj światło latarki diagnostycznej z boku na jedno oko i obserwuj reakcję bezpośrednią, czyli zwężenie oświetlanej źrenicy.",
+        "Nie zmieniając oświetlenia, sprawdź reakcję konsensualną, czyli zwężenie źrenicy drugiego oka.",
+        "Powtórz badanie dla drugiego oka i porównaj szybkość oraz zakres zwężenia po obu stronach.",
+        "Zapisz wynik dla każdego oka osobno: szerokość w milimetrach, kształt, reakcję na światło i godzinę badania, aby kolejne oceny można było porównać."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Szerokość źrenic",
+          "items": [
+            {
+              "label": "Prawidłowa",
+              "detail": "Zwykle około 2–4 mm w jasnym świetle; w ciemności źrenice fizjologicznie się rozszerzają, dlatego zawsze oceniaj je w podobnych warunkach oświetlenia."
+            },
+            {
+              "label": "Zwężenie (mioza)",
+              "detail": "Źrenice wyraźnie węższe niż oczekiwane, w skrajnej postaci szpilkowate."
+            },
+            {
+              "label": "Rozszerzenie (midriaza)",
+              "detail": "Źrenice wyraźnie szersze niż oczekiwane, w skrajnej postaci szerokie i nieruchome."
+            }
+          ]
+        },
+        {
+          "title": "Najważniejsze wzorce kliniczne w ZRM",
+          "items": [
+            {
+              "label": "Jednostronnie szeroka źrenica bez reakcji na światło",
+              "detail": "U pacjenta z zaburzeniami świadomości lub po urazie głowy sugeruje ucisk nerwu okoruchowego (III) w przebiegu wgłobienia — stan bezpośredniego zagrożenia życia."
+            },
+            {
+              "label": "Obustronnie szpilkowate źrenice",
+              "detail": "Typowe dla działania opioidów (razem z depresją oddechową i zaburzeniami świadomości) oraz dla uszkodzenia mostu; zawsze oceń oddech."
+            },
+            {
+              "label": "Obustronnie szerokie źrenice bez reakcji",
+              "detail": "Mogą wystąpić w ciężkiej hipoksji, po zatrzymaniu krążenia, w hipotermii oraz w zatruciach o działaniu antycholinergicznym lub sympatykomimetycznym; same w sobie nie przesądzają o rokowaniu."
+            },
+            {
+              "label": "Wąska źrenica z opadaniem powieki po tej samej stronie",
+              "detail": "Obraz zespołu Hornera; przy nagłym bólu szyi lub głowy każe myśleć o rozwarstwieniu tętnicy szyjnej."
+            }
+          ]
+        }
+      ],
+      "doNotExamine": [
+        "Nie otwieraj na siłę powiek przy podejrzeniu pęknięcia gałki ocznej lub ciała obcego w oku.",
+        "Nie świeć długo mocnym światłem prosto w oko — używaj latarki diagnostycznej i krótkich błysków.",
+        "Badanie źrenic nie może opóźniać udrożnienia dróg oddechowych, wentylacji ani resuscytacji."
+      ],
+      "positiveMeaning": "Najważniejsza jest zmiana w czasie i związek ze stanem świadomości. Nowo powstała, jednostronnie szeroka i niereaktywna źrenica u pacjenta z pogarszającą się świadomością lub po urazie głowy wskazuje na zagrożenie wgłobieniem i wymaga pilnego transportu do ośrodka z neurochirurgią lub Centrum Urazowego. Obustronnie szpilkowate źrenice z wolnym oddechem kierują uwagę na opioidy — priorytetem jest drożność dróg oddechowych i wentylacja.",
+      "redFlags": [
+        "Jednostronnie szeroka źrenica bez reakcji na światło razem ze spadkiem oceny w skali GCS, niedowładem lub objawami triady Cushinga.",
+        "Obustronnie szpilkowate źrenice z rzadkim, płytkim oddechem lub bezdechem.",
+        "Obustronnie szerokie, niereaktywne źrenice u pacjenta po zatrzymaniu krążenia lub z ciężką hipoksją — zawsze w kontekście całego obrazu klinicznego.",
+        "Nagle powstała nierówność źrenic z bólem głowy, szyi lub zaburzeniami widzenia."
+      ],
+      "zrmPitfalls": [
+        "Część zdrowych osób ma fizjologiczną anizokorię, zwykle do około 1 mm, z prawidłową reakcją obu źrenic na światło — liczy się reakcja na światło i stan świadomości.",
+        "Krople do oczu, proteza oka, stan po operacji zaćmy lub urazie oka oraz kontakt oka z lekiem o działaniu antycholinergicznym mogą zmienić wygląd źrenicy i dać fałszywy alarm.",
+        "Ostre światło słoneczne lub lampa karetki zwężają źrenice i utrudniają ocenę — w miarę możliwości badaj w cieniu lub przytłumionym świetle.",
+        "U osób starszych źrenice bywają fizjologicznie węższe i słabiej reagują na światło.",
+        "W ciężkiej hipoksji, zatruciach mieszanych lub po niektórych opioidach źrenice mogą być prawidłowe, a nawet rozszerzone — brak szpilkowatych źrenic nie wyklucza zatrucia opioidami."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "08-przedawkowanie-opioidow",
+          "title": "Ćwicz w scenariuszu: Przedawkowanie opioidów"
+        },
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-anizokoria",
+          "name": "Anizokoria (nierówność źrenic)"
+        },
+        {
+          "symptomId": "sym-triada-cushinga",
+          "name": "Triada Cushinga"
+        },
+        {
+          "symptomId": "sym-triada-opioidowa",
+          "name": "Triada zatrucia opioidami"
+        }
+      ],
+      "relatedExaminations": [
+        {
+          "examinationId": "bad-swiadomosc",
+          "name": "Ocena stanu świadomości (AVPU i GCS)"
+        },
+        {
+          "examinationId": "bad-nerwy-czaszkowe",
+          "name": "Szybkie badanie nerwów czaszkowych, twarzy i mowy"
+        }
+      ]
+    },
+    {
+      "id": "bad-czucie",
+      "order": 2,
+      "cardType": "examination",
+      "name": "Czucie powierzchniowe i głębokie",
+      "shortHint": "Dotyk, ból, porównanie stron i dermatomy — poziom czucia w urazie rdzenia.",
+      "aliases": [
+        "czucie",
+        "dermatomy",
+        "niedoczulica",
+        "poziom czucia",
+        "znieczulenie spodenkowe",
+        "czucie głębokie",
+        "rdzeń kręgowy"
+      ],
+      "category": "badanie-neurologiczne",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Badanie czucia dotyku, bólu i temperatury (czucie powierzchniowe) oraz czucia ułożenia (czucie głębokie), zawsze z porównaniem prawej i lewej strony ciała. W ZRM służy głównie do wykrycia poziomu uszkodzenia rdzenia kręgowego, zespołu ogona końskiego i nagłej połowiczej niedoczulicy.",
+      "techniqueSteps": [
+        "Wyjaśnij pacjentowi, co będziesz robić, i poproś, aby zamknął oczy albo odwrócił wzrok, żeby nie podpowiadał sobie wzrokiem.",
+        "Najpierw dotknij miejsca, w którym czucie jest prawdopodobnie prawidłowe (np. twarzy lub górnej części klatki piersiowej), aby pacjent wiedział, jakiego bodźca się spodziewać.",
+        "Badaj dotyk lekki wacikiem lub opuszkiem palca, a czucie bólu tępym i ostrym końcem bezpiecznego narzędzia (np. wykałaczki lub końca patyczka), pytając, czy czuje dotyk i czy jest on taki sam po obu stronach.",
+        "Porównuj prawą i lewą stronę na tym samym poziomie oraz badaj od góry ku dołowi i od części bliższych ku dalszym, aby uchwycić granicę zaburzeń czucia.",
+        "Przy podejrzeniu uszkodzenia rdzenia ustal poziom czucia: przesuwaj bodziec od okolicy z zaburzonym czuciem ku górze, aż pacjent zgłosi prawidłowe odczuwanie, i zapisz dermatom oraz stronę.",
+        "Czucie głębokie oceń, poruszając biernie palcem ręki lub paluchem pacjenta w górę i w dół; trzymaj palec za boki, a nie za powierzchnię grzbietową i dłoniową, i zapytaj przy zamkniętych oczach, w którą stronę został przesunięty.",
+        "Zapisz rodzaj badanego czucia, stronę, poziom i godzinę badania, aby wychwycić narastanie objawów."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Orientacyjne punkty dermatomów przydatne w ZRM",
+          "items": [
+            {
+              "label": "C5",
+              "detail": "Boczna część barku i ramienia."
+            },
+            {
+              "label": "C6",
+              "detail": "Kciuk i boczna część przedramienia."
+            },
+            {
+              "label": "C7",
+              "detail": "Palec środkowy."
+            },
+            {
+              "label": "C8",
+              "detail": "Palec mały i przyśrodkowa część dłoni."
+            },
+            {
+              "label": "Th4",
+              "detail": "Linia brodawek sutkowych."
+            },
+            {
+              "label": "Th10",
+              "detail": "Okolica pępka."
+            },
+            {
+              "label": "L4",
+              "detail": "Kostka przyśrodkowa."
+            },
+            {
+              "label": "L5",
+              "detail": "Grzbiet stopy i paluch."
+            },
+            {
+              "label": "S1",
+              "detail": "Boczny brzeg stopy."
+            },
+            {
+              "label": "S2–S5",
+              "detail": "Okolica krocza i odbytu (czucie w okolicy odbytu ocenia się tylko wtedy, gdy jest to konieczne i możliwe z zachowaniem intymności)."
+            }
+          ]
+        },
+        {
+          "title": "Rodzaje czucia",
+          "items": [
+            {
+              "label": "Dotyk lekki",
+              "detail": "Szybki przesiew czucia powierzchniowego."
+            },
+            {
+              "label": "Ból i temperatura",
+              "detail": "Czucie przewodzone innymi drogami rdzenia; w urazie rdzenia może być zaburzone inaczej niż dotyk."
+            },
+            {
+              "label": "Czucie głębokie (ułożenia)",
+              "detail": "Informacja o położeniu palca lub stopy; jego uszkodzenie daje niezborność nasilającą się po zamknięciu oczu."
+            }
+          ]
+        }
+      ],
+      "doNotExamine": [
+        "Nie badaj czucia ostrym przedmiotem, który może skaleczyć skórę (np. igłą) — szczególnie u osób z cukrzycą i zaburzeniami krzepnięcia.",
+        "Nie poruszaj pacjentem z podejrzeniem urazu kręgosłupa tylko po to, aby zbadać plecy — badaj to, co jest dostępne przy zachowanej stabilizacji.",
+        "Badanie czucia nie może opóźniać oceny ABCDE ani transportu pacjenta niestabilnego."
+      ],
+      "positiveMeaning": "Wyraźna granica, poniżej której czucie jest osłabione lub zniesione, sugeruje uszkodzenie rdzenia kręgowego na tym poziomie. Utrata czucia w okolicy krocza i wewnętrznej powierzchni ud razem z zaburzeniami oddawania moczu lub stolca sugeruje zespół ogona końskiego. Nagła niedoczulica połowy ciała, zwłaszcza z niedowładem lub zaburzeniami mowy, jest objawem ogniskowym typowym dla udaru.",
+      "redFlags": [
+        "Wyraźny poziom czucia po urazie kręgosłupa lub z towarzyszącym niedowładem kończyn.",
+        "Znieczulenie spodenkowe (okolica krocza, pośladków i wewnętrznej powierzchni ud), zatrzymanie lub nietrzymanie moczu albo stolca — podejrzenie zespołu ogona końskiego.",
+        "Nagła niedoczulica jednej połowy ciała, zwłaszcza z niedowładem, asymetrią twarzy lub zaburzeniami mowy.",
+        "Narastające zaburzenia czucia w kolejnych badaniach."
+      ],
+      "zrmPitfalls": [
+        "Neuropatia cukrzycowa daje symetryczne osłabienie czucia w stopach i dłoniach (rozkład skarpetek i rękawiczek), które nie wynika z ostrego uszkodzenia rdzenia.",
+        "Zimne kończyny słabiej odczuwają bodźce — ogrzej pacjenta i porównuj strony, a nie bezwzględną siłę odczucia.",
+        "Silny ból odwraca uwagę pacjenta i może zaburzać odpowiedzi.",
+        "Brak współpracy, zaburzenia świadomości, bariera językowa lub afazja uniemożliwiają wiarygodną ocenę czucia — zapisz to zamiast wyniku.",
+        "Granice dermatomów są orientacyjne i różnią się między osobami; liczy się wyraźna zmiana i porównanie stron."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        },
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        },
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-romberg",
+          "name": "Próba Romberga"
+        },
+        {
+          "symptomId": "sym-babinski",
+          "name": "Objaw Babińskiego"
+        }
+      ],
+      "relatedExaminations": [
+        {
+          "examinationId": "bad-sila",
+          "name": "Siła mięśniowa i ocena niedowładów"
+        },
+        {
+          "examinationId": "bad-zbornosc",
+          "name": "Zborność, równowaga i podstawowe odruchy"
+        }
+      ]
+    },
+    {
+      "id": "bad-sila",
+      "order": 3,
+      "cardType": "examination",
+      "name": "Siła mięśniowa i ocena niedowładów",
+      "shortHint": "Próba Barrego, uścisk dłoni, ruchy stóp i praktyczna skala siły 0–5.",
+      "aliases": [
+        "niedowład",
+        "porażenie",
+        "próba Barrego",
+        "pronator drift",
+        "siła mięśniowa",
+        "MRC",
+        "udar",
+        "uścisk dłoni"
+      ],
+      "category": "badanie-neurologiczne",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Ocena siły kończyn i porównanie obu stron ciała w poszukiwaniu niedowładu. W ZRM najważniejsze są proste próby przesiewowe: próba Barrego kończyn górnych i dolnych, jednoczesny uścisk obu dłoni oraz ruchy stóp.",
+      "techniqueSteps": [
+        "Obejrzyj kończyny: ułożenie, zaniki mięśni, drżenia, urazy i ból. Zapytaj, czy pacjent miał wcześniej niedowład, np. po dawnym udarze.",
+        "Próba Barrego kończyn górnych: poproś pacjenta o wyciągnięcie obu rąk przed siebie dłońmi do góry i zamknięcie oczu na około 10 sekund. Obserwuj, czy jedna kończyna opada i czy dłoń nawraca się do wewnątrz (pronacja).",
+        "Uścisk dłoni: podaj pacjentowi jednocześnie oba swoje palce wskazujące i środkowe i poproś, aby ścisnął je najmocniej, jak potrafi; porównaj siłę prawej i lewej ręki.",
+        "Zginanie i prostowanie przedramion w stawach łokciowych przeciw Twojemu oporowi — porównaj strony.",
+        "Ruchy stóp: poproś o zgięcie grzbietowe (przyciągnięcie palców do siebie) i podeszwowe (odepchnięcie) przeciw oporowi; porównaj strony.",
+        "Próba Barrego kończyn dolnych: u pacjenta leżącego na brzuchu zegnij kolana do około 90° albo u pacjenta leżącego na plecach unieś kończyny zgięte w biodrach i kolanach; obserwuj, czy jedna kończyna opada.",
+        "Oceń siłę w praktycznej skali 0–5 dla każdej kończyny i zapisz stronę oraz godzinę badania."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Praktyczna skala siły mięśniowej (MRC 0–5)",
+          "items": [
+            {
+              "label": "0",
+              "detail": "Brak jakiegokolwiek skurczu mięśnia."
+            },
+            {
+              "label": "1",
+              "detail": "Widoczny lub wyczuwalny ślad skurczu, bez ruchu kończyny."
+            },
+            {
+              "label": "2",
+              "detail": "Ruch możliwy, ale tylko po wyeliminowaniu siły ciężkości (np. po podłożu)."
+            },
+            {
+              "label": "3",
+              "detail": "Ruch przeciw sile ciężkości, ale bez dodatkowego oporu."
+            },
+            {
+              "label": "4",
+              "detail": "Ruch przeciw oporowi badającego, ale słabszy niż prawidłowy."
+            },
+            {
+              "label": "5",
+              "detail": "Prawidłowa siła."
+            }
+          ]
+        },
+        {
+          "title": "Co obserwować w próbie Barrego",
+          "items": [
+            {
+              "label": "Opadanie kończyny",
+              "detail": "Jedna ręka powoli obniża się względem drugiej."
+            },
+            {
+              "label": "Nawracanie dłoni",
+              "detail": "Dłoń obraca się do wewnątrz (pronacja) — wczesny objaw niedowładu ośrodkowego."
+            },
+            {
+              "label": "Opadanie kończyny dolnej",
+              "detail": "Jedno podudzie lub udo opada szybciej niż drugie."
+            }
+          ]
+        }
+      ],
+      "doNotExamine": [
+        "Nie wymuszaj ruchu w kończynie z podejrzeniem złamania, zwichnięcia lub świeżego urazu.",
+        "Nie proś o wstawanie pacjenta z niedowładem, zawrotami głowy lub podejrzeniem udaru.",
+        "Badanie siły nie może opóźniać pomiaru glikemii i transportu pacjenta z podejrzeniem udaru."
+      ],
+      "positiveMeaning": "Nagły niedowład jednej połowy ciała, opadanie i nawracanie jednej ręki w próbie Barrego lub osłabienie uścisku po jednej stronie to objawy ogniskowe, które każą podejrzewać udar mózgu lub inny ostry proces wewnątrzczaszkowy. Zawsze zmierz glikemię, bo hipoglikemia może dawać taki sam obraz. Narastający niedowład kończyn dolnych po urazie kręgosłupa sugeruje ucisk rdzenia.",
+      "redFlags": [
+        "Nagły niedowład połowiczy, zwłaszcza z asymetrią twarzy lub zaburzeniami mowy.",
+        "Postępujący niedowład kończyn dolnych po urazie kręgosłupa lub z zaburzeniami czucia i oddawania moczu.",
+        "Niedowład z zaburzeniami świadomości, bólem głowy lub wymiotami.",
+        "Szybko narastający niedowład wstępujący od kończyn dolnych z dusznością."
+      ],
+      "zrmPitfalls": [
+        "Ból po urazie ogranicza ruch i może imitować niedowład — oceń, czy pacjent nie porusza kończyną z powodu bólu.",
+        "Uogólnione osłabienie w sepsie, hipoglikemii lub ciężkiej chorobie ogólnej nie jest niedowładem ogniskowym, ale też wymaga pilnej oceny.",
+        "Utrwalony, stary niedowład po dawnym udarze może wyglądać jak nowy objaw — zapytaj rodzinę o stan wyjściowy.",
+        "Dominacja jednej ręki sprawia, że uścisk ręki dominującej bywa nieco silniejszy; wyraźna różnica wymaga jednak wyjaśnienia.",
+        "Pacjent pobudzony, splątany lub z afazją może nie wykonać polecenia — oceń wtedy spontaniczne ruchy kończyn i reakcję na bodziec."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "03-hipoglikemia",
+          "title": "Ćwicz w scenariuszu: Hipoglikemia"
+        },
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-niedowlad-twarzowy",
+          "name": "Asymetria twarzy i opadanie kącika ust (ocena w kierunku udaru)"
+        },
+        {
+          "symptomId": "sym-babinski",
+          "name": "Objaw Babińskiego"
+        }
+      ],
+      "relatedExaminations": [
+        {
+          "examinationId": "bad-nerwy-czaszkowe",
+          "name": "Szybkie badanie nerwów czaszkowych, twarzy i mowy"
+        },
+        {
+          "examinationId": "bad-czucie",
+          "name": "Czucie powierzchniowe i głębokie"
+        }
+      ]
+    },
+    {
+      "id": "bad-nerwy-czaszkowe",
+      "order": 4,
+      "cardType": "examination",
+      "name": "Szybkie badanie nerwów czaszkowych, twarzy i mowy",
+      "shortHint": "Twarz, gałki oczne, oczopląs, mowa, połykanie oraz FAST i BE-FAST.",
+      "aliases": [
+        "nerw twarzowy",
+        "nerw VII",
+        "oczopląs",
+        "afazja",
+        "dyzartria",
+        "dysfagia",
+        "FAST",
+        "BE-FAST",
+        "udar",
+        "połykanie"
+      ],
+      "category": "badanie-neurologiczne",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Krótki przesiew w ZRM obejmujący symetrię twarzy, ruchy gałek ocznych, mowę i połykanie. Pozwala szybko wychwycić objawy udaru, w tym udaru tylnego krążenia, i odróżnić wybrane przyczyny obwodowe od ośrodkowych.",
+      "techniqueSteps": [
+        "Twarz: obejrzyj twarz w spoczynku (fałdy nosowo-wargowe, kąciki ust, szpary powiekowe), potem poproś o uśmiech lub pokazanie zębów, zmarszczenie czoła i mocne zamknięcie oczu.",
+        "Porównaj górną i dolną część twarzy: w niedowładzie ośrodkowym czoło zwykle marszczy się prawidłowo, a słabsza jest dolna część twarzy; w obwodowym uszkodzeniu nerwu twarzowego zajęta jest także górna część twarzy i oko nie domyka się po tej stronie.",
+        "Gałki oczne: poproś pacjenta, aby wodził wzrokiem za Twoim palcem przesuwanym w kształcie litery H, nie poruszając głową. Oceń zakres ruchów, podwójne widzenie, oczopląs i to, czy oczy nie są przymusowo zwrócone w jedną stronę.",
+        "Mowa: posłuchaj swobodnej wypowiedzi, poproś o nazwanie prostych przedmiotów, powtórzenie krótkiego zdania i wykonanie prostego polecenia (np. pokazanie języka). Oceń, czy problem dotyczy rozumienia i doboru słów (afazja), czy samej artykulacji (dyzartria — mowa zamazana, bełkotliwa).",
+        "Połykanie: zapytaj o krztuszenie się, obserwuj ślinienie i głos po przełknięciu śliny. Jeśli podejrzewasz zaburzenia połykania, nie podawaj niczego doustnie, także płynów i leków.",
+        "Wykonaj przesiew FAST lub BE-FAST, zmierz glikemię i ustal dokładną godzinę, kiedy pacjent był ostatnio widziany w swoim zwykłym stanie."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "FAST",
+          "items": [
+            {
+              "label": "F — Face (twarz)",
+              "detail": "Poproś o uśmiech: czy jedna strona twarzy opada?"
+            },
+            {
+              "label": "A — Arms (ramiona)",
+              "detail": "Poproś o uniesienie obu rąk: czy jedna opada?"
+            },
+            {
+              "label": "S — Speech (mowa)",
+              "detail": "Poproś o powtórzenie prostego zdania: czy mowa jest niewyraźna lub zaburzona?"
+            },
+            {
+              "label": "T — Time (czas)",
+              "detail": "Jeśli którykolwiek objaw jest obecny, liczy się czas — wezwij pomoc lub transportuj pilnie i przekaż godzinę początku objawów."
+            }
+          ]
+        },
+        {
+          "title": "BE-FAST — rozszerzenie o równowagę i wzrok",
+          "items": [
+            {
+              "label": "B — Balance (równowaga)",
+              "detail": "Nagła utrata równowagi, niezborność lub zawroty głowy."
+            },
+            {
+              "label": "E — Eyes (wzrok)",
+              "detail": "Nagła utrata widzenia, podwójne widzenie lub inne nagłe zaburzenia widzenia."
+            },
+            {
+              "label": "F, A, S, T",
+              "detail": "Jak w FAST: twarz, ramiona, mowa i czas. Dodatkowe elementy pomagają wychwycić udar tylnego krążenia, który FAST może przeoczyć."
+            }
+          ]
+        },
+        {
+          "title": "Afazja a dyzartria",
+          "items": [
+            {
+              "label": "Afazja",
+              "detail": "Zaburzenie językowe: pacjent nie rozumie poleceń, nie znajduje słów, mówi zniekształconymi lub niewłaściwymi słowami albo nie potrafi powtórzyć zdania."
+            },
+            {
+              "label": "Dyzartria",
+              "detail": "Zaburzenie artykulacji: pacjent rozumie i dobiera słowa prawidłowo, ale mówi niewyraźnie, jakby miał przeszkodę w ustach."
+            }
+          ]
+        }
+      ],
+      "doNotExamine": [
+        "Nie podawaj płynów, pokarmów ani leków doustnie przy podejrzeniu zaburzeń połykania.",
+        "Nie proś o forsowne ruchy twarzy pacjenta z podejrzeniem urazu twarzoczaszki lub złamania żuchwy.",
+        "Badanie nie może opóźniać zabezpieczenia dróg oddechowych u pacjenta z zaburzeniami świadomości lub wymiotami."
+      ],
+      "positiveMeaning": "Nowo powstała asymetria twarzy, niedowład kończyny lub zaburzenia mowy to objawy alarmowe udaru mózgu lub przemijającego napadu niedokrwiennego. Nagłe zaburzenia równowagi, widzenia, podwójne widzenie, oczopląs lub zaburzenia połykania mogą wskazywać na udar tylnego krążenia. Każdy taki obraz wymaga pomiaru glikemii, ustalenia godziny ostatniego dobrego stanu i pilnego transportu na oddział udarowy z wcześniejszym powiadomieniem.",
+      "redFlags": [
+        "Nagła asymetria twarzy, niedowład lub zaburzenia mowy — podejrzenie udaru.",
+        "Nagła niezborność, zawroty głowy z wymiotami, podwójne widzenie, oczopląs lub zaburzenia połykania — podejrzenie udaru tylnego krążenia.",
+        "Zaburzenia połykania z krztuszeniem się lub osłabionym kaszlem — ryzyko zachłyśnięcia.",
+        "Objawy udaru z narastającymi zaburzeniami świadomości."
+      ],
+      "zrmPitfalls": [
+        "Hipoglikemia może dokładnie naśladować udar — pomiar glikemii jest obowiązkowy.",
+        "Brak zajęcia czoła nie wyklucza udaru, a zajęcie czoła nie pozwala w ZRM pewnie wykluczyć udaru pnia mózgu, jeśli są inne objawy ogniskowe.",
+        "Ujemny FAST nie wyklucza udaru, zwłaszcza tylnego krążenia — dlatego przydatne jest rozszerzenie BE-FAST.",
+        "Afazję łatwo pomylić ze splątaniem, a dyzartrię z upojeniem alkoholowym.",
+        "Godzina znalezienia pacjenta to nie to samo co godzina ostatniego dobrego stanu — dopytaj świadków i rodzinę."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "03-hipoglikemia",
+          "title": "Ćwicz w scenariuszu: Hipoglikemia"
+        },
+        {
+          "scenarioId": "05-stan-padaczkowy",
+          "title": "Ćwicz w scenariuszu: Stan padaczkowy"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-niedowlad-twarzowy",
+          "name": "Asymetria twarzy i opadanie kącika ust (ocena w kierunku udaru)"
+        },
+        {
+          "symptomId": "sym-romberg",
+          "name": "Próba Romberga"
+        },
+        {
+          "symptomId": "sym-anizokoria",
+          "name": "Anizokoria (nierówność źrenic)"
+        }
+      ],
+      "relatedExaminations": [
+        {
+          "examinationId": "bad-sila",
+          "name": "Siła mięśniowa i ocena niedowładów"
+        },
+        {
+          "examinationId": "bad-zbornosc",
+          "name": "Zborność, równowaga i podstawowe odruchy"
+        }
+      ]
+    },
+    {
+      "id": "bad-swiadomosc",
+      "order": 5,
+      "cardType": "examination",
+      "name": "Ocena stanu świadomości (AVPU i GCS)",
+      "shortHint": "Szybka ocena AVPU i ustrukturyzowana skala GCS krok po kroku.",
+      "aliases": [
+        "AVPU",
+        "GCS",
+        "Glasgow",
+        "przytomność",
+        "świadomość",
+        "śpiączka",
+        "nieprzytomny"
+      ],
+      "category": "badanie-neurologiczne",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Ocena, jak pacjent reaguje na otoczenie i bodźce. W ocenie wstępnej ABCDE stosuje się szybką skalę AVPU, a do dokładniejszej i powtarzalnej oceny — skalę śpiączki Glasgow (GCS), zapisywaną z rozbiciem na trzy składowe.",
+      "techniqueSteps": [
+        "AVPU w ocenie wstępnej: A — pacjent przytomny (czuwający), V — reaguje na głos, P — reaguje na ból, U — nieprzytomny, bez reakcji. Wynik uzyskasz w kilka sekund, obserwując pacjenta i zwracając się do niego.",
+        "GCS, krok 1 — Sprawdź: ustal czynniki, które mogą zakłócić ocenę — uraz twarzy i obrzęk powiek, rurkę intubacyjną lub tracheostomię, afazję, głuchotę lub barierę językową, sedację albo zwiotczenie mięśni, unieruchomienie lub uraz kończyn. Na początku oznacz też glikemię, bo hipoglikemia może być przyczyną zaburzeń przytomności.",
+        "GCS, krok 2 — Obserwuj: zobacz, co pacjent robi sam, bez pobudzania — czy ma otwarte oczy, czy mówi i jak się porusza; porównaj ruchy prawej i lewej strony ciała.",
+        "GCS, krok 3 — Pobudź: jeśli nie ma reakcji spontanicznej, najpierw zwróć się do pacjenta głosem, a w razie potrzeby głośniej. Gdy to nie wystarcza, zastosuj bodziec uciskowy.",
+        "GCS, krok 4 — Oceń: przypisz punkty otwieraniu oczu, odpowiedzi słownej i odpowiedzi ruchowej według najlepszej zaobserwowanej reakcji.",
+        "Bodziec uciskowy stosuj w jednym z zalecanych miejsc: ucisk opuszki palca (łożyska paznokcia), uszczypnięcie mięśnia czworobocznego na barku albo ucisk wcięcia nadoczodołowego. Nie stosuj tarcia mostka kostkami — może powodować siniaki, a wywołaną reakcję trudno jednoznacznie ocenić i powtórzyć w ten sam sposób.",
+        "Zapisz trzy składowe obok sumy, np. GCS 11: E3 V3 M5, a gdy mowa jest nie do oceny — np. E4 V NT M6, oraz godzinę oceny. Odpowiedź ruchową oceniaj według najlepszej reakcji; jeśli strony ciała reagują inaczej (podejrzenie udaru lub urazu), odnotuj najlepszą odpowiedź i zaznacz asymetrię.",
+        "Powtarzaj ocenę regularnie i porównuj z poprzednim wynikiem."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Otwieranie oczu (E 1–4)",
+          "items": [
+            {
+              "label": "E4",
+              "detail": "Otwiera oczy samoistnie."
+            },
+            {
+              "label": "E3",
+              "detail": "Otwiera oczy na dźwięk (głos)."
+            },
+            {
+              "label": "E2",
+              "detail": "Otwiera oczy na ucisk."
+            },
+            {
+              "label": "E1",
+              "detail": "Nie otwiera oczu, gdy nic nie przeszkadza w badaniu."
+            },
+            {
+              "label": "NT",
+              "detail": "Nie do oceny, np. z powodu obrzęku lub zamknięcia powiek."
+            }
+          ]
+        },
+        {
+          "title": "Odpowiedź słowna (V 1–5)",
+          "items": [
+            {
+              "label": "V5",
+              "detail": "Zorientowany co do miejsca, czasu i własnej osoby."
+            },
+            {
+              "label": "V4",
+              "detail": "Splątany, ale wypowiada się spójnie."
+            },
+            {
+              "label": "V3",
+              "detail": "Pojedyncze zrozumiałe słowa."
+            },
+            {
+              "label": "V2",
+              "detail": "Tylko niezrozumiałe dźwięki lub jęki."
+            },
+            {
+              "label": "V1",
+              "detail": "Brak odpowiedzi głosowej bez czynnika zakłócającego."
+            },
+            {
+              "label": "NT",
+              "detail": "Nie do oceny, np. z powodu rurki intubacyjnej, tracheostomii lub ciężkiej afazji — zapisz NT zamiast 1."
+            }
+          ]
+        },
+        {
+          "title": "Odpowiedź ruchowa (M 1–6)",
+          "items": [
+            {
+              "label": "M6",
+              "detail": "Wykonuje polecenia."
+            },
+            {
+              "label": "M5",
+              "detail": "Lokalizuje bodziec, czyli kieruje rękę ku miejscu ucisku na głowie lub szyi."
+            },
+            {
+              "label": "M4",
+              "detail": "Prawidłowe, szybkie zgięcie z cofnięciem kończyny."
+            },
+            {
+              "label": "M3",
+              "detail": "Nieprawidłowe zgięcie (ułożenie odkorowaniowe)."
+            },
+            {
+              "label": "M2",
+              "detail": "Wyprost (ułożenie odmóżdżeniowe)."
+            },
+            {
+              "label": "M1",
+              "detail": "Brak ruchu bez czynnika ograniczającego."
+            },
+            {
+              "label": "NT",
+              "detail": "Nie do oceny, np. z powodu porażenia, zwiotczenia lub unieruchomienia kończyny."
+            }
+          ]
+        },
+        {
+          "title": "AVPU",
+          "items": [
+            {
+              "label": "A — Alert",
+              "detail": "Przytomny, czuwający."
+            },
+            {
+              "label": "V — Voice",
+              "detail": "Reaguje na głos."
+            },
+            {
+              "label": "P — Pain",
+              "detail": "Reaguje na ból (bodziec uciskowy)."
+            },
+            {
+              "label": "U — Unresponsive",
+              "detail": "Nieprzytomny, bez reakcji."
+            }
+          ]
+        }
+      ],
+      "doNotExamine": [
+        "Nie stosuj tarcia mostka ani bodźców uszkadzających skórę; nie uciskaj wcięcia nadoczodołowego przy podejrzeniu złamania oczodołu lub kości twarzy.",
+        "Nie wpisuj 1 za składową, której nie da się ocenić — zapisz NT i opisz przyczynę. Nie otwieraj na siłę powiek przy podejrzeniu urazu gałki ocznej.",
+        "Ocena świadomości nie może opóźniać zabezpieczenia drożności dróg oddechowych, oddychania i krążenia ani pomiaru glikemii."
+      ],
+      "positiveMeaning": "Wynik GCS opisuje aktualny stopień zaburzeń przytomności i służy przede wszystkim do śledzenia zmian w czasie. Ta sama suma może oznaczać różny stan, dlatego zawsze przekazuj trzy składowe. GCS 8 lub mniej to sygnał wysokiego ryzyka utraty drożności dróg oddechowych i wskazanie do przygotowania ich zabezpieczenia. Spadek o 2 punkty lub więcej w ocenie powtarzanej oznacza pogorszenie, które może wynikać z narastającego krwiaka lub wzrostu ciśnienia wewnątrzczaszkowego; niepokojąca jest też asymetria odpowiedzi ruchowej albo źrenic. Zawsze szukaj odwracalnej przyczyny, przede wszystkim hipoglikemii.",
+      "redFlags": [
+        "GCS 8 lub mniej — zagrożenie drożności dróg oddechowych.",
+        "Spadek GCS o 2 lub więcej punkty w ocenie powtarzanej.",
+        "Zaburzenia świadomości z nieprawidłowymi źrenicami, niedowładem lub drgawkami.",
+        "Każde zaburzenie świadomości — zmierz glikemię."
+      ],
+      "zrmPitfalls": [
+        "Hipoglikemia jest częstą i odwracalną przyczyną zaburzeń świadomości — glikemię mierz zawsze.",
+        "Alkohol, leki, sedacja i inne substancje psychoaktywne również obniżają GCS, więc niski wynik sam w sobie nie dowodzi uszkodzenia mózgu.",
+        "Głuchota, bariera językowa, afazja, sedacja lub zwiotczenie mięśni oraz rurka w drogach oddechowych mogą uniemożliwić ocenę danej składowej — wtedy nie wpisuj 1, tylko NT, i opisz przyczynę.",
+        "W stanie ponapadowym GCS bywa przejściowo obniżony i stopniowo się poprawia, a ocena w trakcie drgawek nie jest miarodajna — powtarzaj badanie i zapisuj godzinę każdej oceny.",
+        "U niemowląt i małych dzieci, które jeszcze nie mówią, stosuje się zmodyfikowaną pediatryczną skalę GCS: odpowiedź słowną ocenia się na podstawie płaczu, gaworzenia i zachowania, a ruchową z uwzględnieniem reakcji właściwych dla wieku.",
+        "Sama suma punktów ukrywa, która składowa jest zaburzona — zawsze zapisuj E, V i M osobno."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "03-hipoglikemia",
+          "title": "Ćwicz w scenariuszu: Hipoglikemia"
+        },
+        {
+          "scenarioId": "05-stan-padaczkowy",
+          "title": "Ćwicz w scenariuszu: Stan padaczkowy"
+        },
+        {
+          "scenarioId": "08-przedawkowanie-opioidow",
+          "title": "Ćwicz w scenariuszu: Przedawkowanie opioidów"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-gcs",
+          "name": "Badanie skali GCS (Glasgow Coma Scale)"
+        },
+        {
+          "symptomId": "sym-anizokoria",
+          "name": "Anizokoria (nierówność źrenic)"
+        },
+        {
+          "symptomId": "sym-triada-cushinga",
+          "name": "Triada Cushinga"
+        }
+      ],
+      "relatedExaminations": [
+        {
+          "examinationId": "bad-zrenice",
+          "name": "Badanie źrenic"
+        },
+        {
+          "examinationId": "bad-sila",
+          "name": "Siła mięśniowa i ocena niedowładów"
+        }
+      ]
+    },
+    {
+      "id": "bad-zbornosc",
+      "order": 6,
+      "cardType": "examination",
+      "name": "Zborność, równowaga i podstawowe odruchy",
+      "shortHint": "Próby palec–nos, pięta–kolano, Romberg z asekuracją i objaw Babińskiego.",
+      "aliases": [
+        "ataksja",
+        "niezborność",
+        "palec-nos",
+        "pięta-kolano",
+        "Romberg",
+        "Babiński",
+        "móżdżek",
+        "równowaga"
+      ],
+      "category": "badanie-neurologiczne",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Ocena koordynacji ruchów, równowagi i odruchu podeszwowego. W ZRM pomaga rozpoznać uszkodzenie móżdżku lub dróg czucia głębokiego oraz uszkodzenie drogi piramidowej, a nagła ataksja może być objawem udaru tylnego krążenia.",
+      "techniqueSteps": [
+        "Próba palec–nos: poproś pacjenta, aby dotknął palcem wskazującym Twojego palca, a potem czubka własnego nosa, kilka razy, na zmianę z każdą ręką. Obserwuj, czy ruch jest płynny i trafny, czy pacjent mija cel (dysmetria) i czy drżenie nasila się przy zbliżaniu do celu (drżenie zamiarowe).",
+        "Próba pięta–kolano: u pacjenta leżącego poproś, aby położył piętę jednej nogi na kolanie drugiej i przesunął ją wzdłuż piszczeli do stopy; powtórz drugą nogą. Obserwuj zbaczanie pięty z piszczeli.",
+        "Próba Romberga — tylko z asekuracją: stań przy pacjencie gotowy do podtrzymania. Pacjent stoi ze złączonymi stopami, najpierw z otwartymi oczami, potem z zamkniętymi. Utrata równowagi dopiero po zamknięciu oczu to dodatnia próba Romberga, wskazująca na zaburzenia czucia głębokiego lub układu przedsionkowego; chwianie już przy otwartych oczach kieruje uwagę na móżdżek.",
+        "Odruch Babińskiego: ustabilizuj stopę i przesuń tępym przedmiotem wzdłuż bocznego brzegu podeszwy od pięty ku palcom, a następnie łukiem w stronę palucha. Obserwuj pierwszy ruch palucha.",
+        "Interpretacja odruchu podeszwowego: prawidłowo paluch zgina się podeszwowo; powolne grzbietowe zgięcie palucha z wachlarzowatym odwiedzeniem pozostałych palców to objaw uszkodzenia drogi piramidowej. Porównaj obie stopy.",
+        "Zapisz wynik każdej próby, stronę i godzinę badania."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Ataksja czuciowa a móżdżkowa",
+          "items": [
+            {
+              "label": "Ataksja czuciowa",
+              "detail": "Wynika z zaburzeń czucia głębokiego; pacjent kompensuje ją wzrokiem, dlatego wyraźnie pogarsza się po zamknięciu oczu (dodatnia próba Romberga)."
+            },
+            {
+              "label": "Ataksja móżdżkowa",
+              "detail": "Chwianie i niezborność są obecne także przy otwartych oczach; często towarzyszą jej dysmetria, drżenie zamiarowe, oczopląs i mowa skandowana."
+            }
+          ]
+        }
+      ],
+      "doNotExamine": [
+        "Nie stawiaj na nogi pacjenta z podejrzeniem udaru, niedowładem, ciężkimi zawrotami głowy lub wysokim ryzykiem upadku — próby koordynacji wykonaj w pozycji leżącej lub siedzącej.",
+        "Nie wykonuj próby Romberga bez asekuracji ani w jadącym ambulansie.",
+        "Nie badaj odruchu podeszwowego ostrym przedmiotem ani na stopie z raną, oparzeniem lub owrzodzeniem."
+      ],
+      "positiveMeaning": "Dysmetria, drżenie zamiarowe i niezborność wskazują na zaburzenie koordynacji, najczęściej móżdżkowe. Dodatnia próba Romberga wskazuje na zaburzenia czucia głębokiego lub układu przedsionkowego. Jednostronnie dodatni objaw Babińskiego u dorosłego świadczy o uszkodzeniu drogi piramidowej po stronie przeciwnej.",
+      "redFlags": [
+        "Nagła ataksja z zawrotami głowy i oczopląsem — podejrzenie udaru móżdżku lub pnia mózgu.",
+        "Niezborność z bólem głowy, wymiotami, podwójnym widzeniem lub zaburzeniami mowy.",
+        "Nowo dodatni objaw Babińskiego z niedowładem lub zaburzeniami świadomości.",
+        "Niemożność ustania lub chodzenia, która pojawiła się nagle."
+      ],
+      "zrmPitfalls": [
+        "Udar móżdżku może początkowo przypominać zwykłe zawroty głowy lub zatrucie — sprawdź koordynację, mowę i widzenie.",
+        "Niedowład, ból lub uraz kończyny zaburzają próby koordynacji i mogą dać fałszywy obraz niezborności.",
+        "Lekkie kołysanie ciała bez utraty równowagi nie oznacza dodatniej próby Romberga.",
+        "U niemowląt wyprost palucha może być fizjologiczny i nie świadczy o uszkodzeniu drogi piramidowej.",
+        "Zbyt mocne drażnienie podeszwy wywołuje cofnięcie całej stopy, które można pomylić z objawem Babińskiego.",
+        "Alkohol i niektóre leki zaburzają koordynację i równowagę."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "03-hipoglikemia",
+          "title": "Ćwicz w scenariuszu: Hipoglikemia"
+        },
+        {
+          "scenarioId": "12-triage-zdarzenie-masowe",
+          "title": "Ćwicz w scenariuszu: Zdarzenie masowe"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-romberg",
+          "name": "Próba Romberga"
+        },
+        {
+          "symptomId": "sym-babinski",
+          "name": "Objaw Babińskiego"
+        },
+        {
+          "symptomId": "sym-niedowlad-twarzowy",
+          "name": "Asymetria twarzy i opadanie kącika ust (ocena w kierunku udaru)"
+        }
+      ],
+      "relatedExaminations": [
+        {
+          "examinationId": "bad-czucie",
+          "name": "Czucie powierzchniowe i głębokie"
+        },
+        {
+          "examinationId": "bad-nerwy-czaszkowe",
+          "name": "Szybkie badanie nerwów czaszkowych, twarzy i mowy"
+        }
+      ]
+    },
+    {
+      "id": "bad-brzuch-kolejnosc",
+      "order": 1,
+      "cardType": "examination",
+      "name": "Kolejność i zasady badania brzucha",
+      "shortHint": "Oglądanie, osłuchiwanie, opukiwanie i palpacja — zasady w ZRM.",
+      "aliases": [
+        "badanie brzucha",
+        "ból brzucha",
+        "osłuchiwanie brzucha",
+        "perystaltyka",
+        "palpacja",
+        "ostry brzuch"
+      ],
+      "category": "badanie-brzucha",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Badanie brzucha w ZRM prowadzi się w stałej kolejności: oglądanie, osłuchiwanie, opukiwanie i palpacja. Osłuchiwanie wykonuje się przed opukiwaniem i palpacją, ponieważ dotykanie brzucha może zmienić perystaltykę i wywołać ból, który utrudni dalszą ocenę.",
+      "techniqueSteps": [
+        "Zadbaj o intymność i ciepło, wyjaśnij pacjentowi, co będziesz robić, i rozgrzej dłonie oraz głowicę stetoskopu. Zapytaj, gdzie boli najbardziej.",
+        "Ułóż pacjenta na wznak z lekko ugiętymi kolanami (można podłożyć wałek lub koc pod kolana), z rękami wzdłuż tułowia, aby rozluźnić powłoki brzuszne. Odsłoń brzuch od dolnej części klatki piersiowej do spojenia łonowego.",
+        "Oglądanie: oceń kształt i symetrię brzucha, wzdęcia, blizny po operacjach, zasinienia i otarcia (np. ślad pasa bezpieczeństwa), widoczne tętnienie, przepukliny i ruchy oddechowe powłok.",
+        "Osłuchiwanie: przyłóż stetoskop i przez kilkadziesiąt sekund oceń, czy słychać perystaltykę, czy jest ona wzmożona, czy panuje cisza. W razie potrzeby osłuchuj dłużej, zanim uznasz, że perystaltyki brak.",
+        "Opukiwanie: delikatnie opukuj brzuch, oceniając bębenkowy odgłos nad gazem w jelitach, stłumienie nad płynem lub masą oraz ból wywołany samym opukiwaniem.",
+        "Palpacja: zacznij od miejsca najbardziej oddalonego od zgłaszanego bólu, najpierw powierzchownie, potem głębiej, obserwując twarz pacjenta.",
+        "Na koniec oceń okolice lędźwiowe i, jeśli to wskazane, wykonaj objawy narządowe opisane w dziale Objawy. Zapisz wynik i godzinę badania."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Kolejność badania",
+          "items": [
+            {
+              "label": "1. Oglądanie",
+              "detail": "Kształt, symetria, blizny, zasinienia, wzdęcie, widoczne tętnienie."
+            },
+            {
+              "label": "2. Osłuchiwanie",
+              "detail": "Perystaltyka: obecna, wzmożona, osłabiona lub brak."
+            },
+            {
+              "label": "3. Opukiwanie",
+              "detail": "Odgłos bębenkowy lub stłumiony, ból przy opukiwaniu."
+            },
+            {
+              "label": "4. Palpacja",
+              "detail": "Od miejsca najmniej bolesnego, najpierw powierzchowna, potem głęboka."
+            }
+          ]
+        },
+        {
+          "title": "Co może oznaczać wynik osłuchiwania",
+          "items": [
+            {
+              "label": "Wzmożona, metaliczna perystaltyka",
+              "detail": "Może towarzyszyć niedrożności mechanicznej jelit, zwłaszcza z falowym bólem i wzdęciem."
+            },
+            {
+              "label": "Cisza nad brzuchem",
+              "detail": "Może wskazywać na niedrożność porażenną lub zapalenie otrzewnej; wymaga oceny razem z pozostałymi objawami."
+            }
+          ]
+        }
+      ],
+      "doNotExamine": [
+        "Nie zaczynaj od głębokiej palpacji ani od miejsca największego bólu.",
+        "Nie badaj wielokrotnie tego samego bolesnego miejsca przez kolejnych członków zespołu.",
+        "U pacjenta niestabilnego ogranicz badanie brzucha do szybkiej oceny i nie opóźniaj transportu.",
+        "Nie uciskaj silnie linii pośrodkowej przy podejrzeniu tętniaka aorty brzusznej."
+      ],
+      "positiveMeaning": "Prawidłowo przeprowadzone badanie pozwala ocenić, czy brzuch jest miękki, czy występują objawy otrzewnowe, wzdęcie, brak perystaltyki lub tkliwość w określonej okolicy. Wynik zawsze łącz z wywiadem (początek, charakter i promieniowanie bólu, wymioty, stolec, ostatnia miesiączka) i parametrami życiowymi.",
+      "redFlags": [
+        "Brzuch twardy, deskowaty lub z objawami otrzewnowymi.",
+        "Ból brzucha z hipotonią, omdleniem, bladością lub tachykardią.",
+        "Widoczne tętnienie w śródbrzuszu z bólem brzucha lub pleców.",
+        "Zasinienia lub ślady urazu na powłokach brzusznych po wypadku."
+      ],
+      "zrmPitfalls": [
+        "Zimne dłonie lub zimny stetoskop wywołują odruchowe napięcie powłok.",
+        "Pacjent, który boi się badania, świadomie napina brzuch — poproś o spokojny oddech przez usta i odwróć jego uwagę rozmową.",
+        "W jadącym ambulansie osłuchiwanie brzucha jest utrudnione przez hałas i drgania.",
+        "Prawidłowa perystaltyka nie wyklucza poważnej choroby brzucha.",
+        "Badanie brzucha nie zastępuje oceny ABCDE i pomiaru parametrów życiowych."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "10-kolka-nerkowa",
+          "title": "Ćwicz w scenariuszu: Kolka nerkowa"
+        },
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-blumberg",
+          "name": "Objaw Blumberga"
+        },
+        {
+          "symptomId": "sym-obrona-miesniowa",
+          "name": "Obrona mięśniowa (deskowaty brzuch)"
+        }
+      ],
+      "relatedExaminations": [
+        {
+          "examinationId": "bad-brzuch-topografia",
+          "name": "Podział topograficzny brzucha"
+        },
+        {
+          "examinationId": "bad-brzuch-palpacja",
+          "name": "Palpacja, obrona mięśniowa i objawy otrzewnowe"
+        }
+      ]
+    },
+    {
+      "id": "bad-brzuch-topografia",
+      "order": 2,
+      "cardType": "examination",
+      "name": "Podział topograficzny brzucha",
+      "shortHint": "4 kwadranty i 9 okolic — narządy, częste przyczyny bólu i promieniowanie.",
+      "aliases": [
+        "kwadranty",
+        "okolice brzucha",
+        "topografia",
+        "ból brzucha",
+        "promieniowanie bólu",
+        "nadbrzusze",
+        "podbrzusze"
+      ],
+      "category": "badanie-brzucha",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Brzuch dzieli się orientacyjnie na 4 kwadranty (dwiema liniami przechodzącymi przez pępek) albo na 9 okolic (dwiema liniami pionowymi i dwiema poziomymi). Znajomość tego podziału pomaga powiązać miejsce bólu z narządami i najczęstszymi przyczynami w ZRM.",
+      "techniqueSteps": [
+        "Poproś pacjenta, aby jednym palcem wskazał miejsce, w którym ból zaczął się, i miejsce, w którym boli teraz.",
+        "Ustal kwadrant lub okolicę bólu i zapytaj, czy ból się przemieścił, np. z okolicy pępka do prawego dołu biodrowego.",
+        "Zapytaj o promieniowanie bólu: do pleców, łopatki, barku, pachwiny, krocza lub klatki piersiowej.",
+        "Pamiętaj, że ból w nadbrzuszu lub prawym podżebrzu może pochodzić z serca — u pacjenta z czynnikami ryzyka wykonaj 12-odprowadzeniowe EKG.",
+        "U kobiet w wieku rozrodczym zawsze zapytaj o ostatnią miesiączkę i możliwość ciąży.",
+        "Zapisz lokalizację, przemieszczanie i promieniowanie bólu."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cztery kwadranty — narządy i częste przyczyny bólu w ZRM",
+          "items": [
+            {
+              "label": "Prawy górny kwadrant",
+              "detail": "Wątroba, pęcherzyk i drogi żółciowe, część dwunastnicy i głowa trzustki, górny biegun prawej nerki; kolka żółciowa, zapalenie pęcherzyka, zapalenie wątroby, a także zapalenie dolnego płata prawego płuca."
+            },
+            {
+              "label": "Lewy górny kwadrant",
+              "detail": "Śledziona, żołądek, trzon i ogon trzustki, górny biegun lewej nerki; zapalenie trzustki, choroba wrzodowa, uraz lub pęknięcie śledziony (ból może promieniować do lewego barku)."
+            },
+            {
+              "label": "Prawy dolny kwadrant",
+              "detail": "Wyrostek robaczkowy, jelito ślepe, prawy moczowód, prawe przydatki; zapalenie wyrostka, kamica moczowodowa, ciąża pozamaciczna, skręt lub pęknięcie torbieli jajnika."
+            },
+            {
+              "label": "Lewy dolny kwadrant",
+              "detail": "Esica, lewy moczowód, lewe przydatki; zapalenie uchyłków, kamica moczowodowa, choroby przydatków, ciąża pozamaciczna."
+            },
+            {
+              "label": "Okolica środkowa (około pępka)",
+              "detail": "Aorta brzuszna, jelito cienkie; wczesna faza zapalenia wyrostka, niedrożność jelit, tętniak aorty brzusznej, niedokrwienie krezki."
+            }
+          ]
+        },
+        {
+          "title": "Dziewięć okolic",
+          "items": [
+            {
+              "label": "Prawe podżebrze",
+              "detail": "Wątroba i pęcherzyk żółciowy."
+            },
+            {
+              "label": "Nadbrzusze",
+              "detail": "Żołądek, dwunastnica, trzustka; także ból z serca w zawale ściany dolnej."
+            },
+            {
+              "label": "Lewe podżebrze",
+              "detail": "Śledziona, żołądek, ogon trzustki."
+            },
+            {
+              "label": "Prawy bok (okolica lędźwiowa prawa)",
+              "detail": "Prawa nerka i wstępnica."
+            },
+            {
+              "label": "Okolica pępkowa (śródbrzusze)",
+              "detail": "Jelito cienkie, aorta brzuszna."
+            },
+            {
+              "label": "Lewy bok (okolica lędźwiowa lewa)",
+              "detail": "Lewa nerka i zstępnica."
+            },
+            {
+              "label": "Prawy dół biodrowy",
+              "detail": "Wyrostek robaczkowy, kątnica, prawe przydatki."
+            },
+            {
+              "label": "Podbrzusze",
+              "detail": "Pęcherz moczowy, macica; zatrzymanie moczu, ciąża pozamaciczna."
+            },
+            {
+              "label": "Lewy dół biodrowy",
+              "detail": "Esica, lewe przydatki."
+            }
+          ]
+        },
+        {
+          "title": "Typowe promieniowanie bólu",
+          "items": [
+            {
+              "label": "Kolka żółciowa",
+              "detail": "Z prawego podżebrza do prawej łopatki lub prawego barku."
+            },
+            {
+              "label": "Zapalenie trzustki",
+              "detail": "Z nadbrzusza opasująco do pleców."
+            },
+            {
+              "label": "Kolka nerkowa",
+              "detail": "Z okolicy lędźwiowej do pachwiny, krocza lub narządów płciowych."
+            },
+            {
+              "label": "Pęknięcie śledziony",
+              "detail": "Ból w lewym podżebrzu, czasem promieniujący do lewego barku."
+            },
+            {
+              "label": "Ciąża pozamaciczna",
+              "detail": "Ból w podbrzuszu, czasem promieniujący do barku przy krwawieniu do jamy brzusznej."
+            },
+            {
+              "label": "Zawał ściany dolnej serca",
+              "detail": "Może objawiać się bólem w nadbrzuszu, nudnościami i wymiotami — maska brzuszna."
+            }
+          ]
+        }
+      ],
+      "doNotExamine": [
+        "Nie ograniczaj oceny do miejsca bólu — ból może być rzutowany lub promieniować.",
+        "Nie pomijaj EKG przy bólu w nadbrzuszu u pacjenta z czynnikami ryzyka sercowego.",
+        "Nie opóźniaj transportu pacjenta niestabilnego dla dokładnego ustalenia okolicy bólu."
+      ],
+      "positiveMeaning": "Lokalizacja bólu zawęża listę możliwych przyczyn, ale jej nie przesądza. Przemieszczanie się bólu, jego promieniowanie i objawy towarzyszące są równie ważne jak samo miejsce. Ból brzucha z objawami wstrząsu, omdleniem lub obroną mięśniową wymaga pilnego transportu niezależnie od lokalizacji.",
+      "redFlags": [
+        "Ból w nadbrzuszu z nudnościami, dusznością lub potami — rozważ zawał serca i wykonaj EKG.",
+        "Ból podbrzusza lub jednego z dolnych kwadrantów u kobiety w wieku rozrodczym z omdleniem lub krwawieniem — podejrzenie ciąży pozamacicznej.",
+        "Ból w lewym podżebrzu po urazie, także niewielkim, zwłaszcza z objawami wstrząsu.",
+        "Nagły ból brzucha lub pleców u osoby starszej z hipotonią — podejrzenie tętniaka aorty brzusznej."
+      ],
+      "zrmPitfalls": [
+        "Narządy mogą być położone nietypowo, np. wyrostek w ciąży przesuwa się ku górze.",
+        "Ból trzewny jest rozlany i trudny do zlokalizowania, a ból otrzewnowy staje się miejscowy.",
+        "Choroby spoza jamy brzusznej (zawał, zapalenie płuc, kwasica ketonowa) mogą dawać ból brzucha.",
+        "U osób starszych lokalizacja bólu bywa nietypowa, a objawy słabiej wyrażone."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "10-kolka-nerkowa",
+          "title": "Ćwicz w scenariuszu: Kolka nerkowa"
+        },
+        {
+          "scenarioId": "04-stemi-dolny",
+          "title": "Ćwicz w scenariuszu: STEMI ściany dolnej"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-mcburney",
+          "name": "Punkt McBurneya (tkliwość w prawym dole biodrowym)"
+        },
+        {
+          "symptomId": "sym-chelmonski",
+          "name": "Objaw Chełmońskiego"
+        },
+        {
+          "symptomId": "sym-goldflam",
+          "name": "Objaw Goldflama"
+        }
+      ],
+      "relatedExaminations": [
+        {
+          "examinationId": "bad-brzuch-kolejnosc",
+          "name": "Kolejność i zasady badania brzucha"
+        },
+        {
+          "examinationId": "bad-brzuch-aaa",
+          "name": "Tętniący opór, podejrzenie AAA i czerwone flagi brzuszne"
+        }
+      ]
+    },
+    {
+      "id": "bad-brzuch-palpacja",
+      "order": 3,
+      "cardType": "examination",
+      "name": "Palpacja, obrona mięśniowa i objawy otrzewnowe",
+      "shortHint": "Palpacja, obrona czynna i bierna oraz objawy otrzewnowe i narządowe.",
+      "aliases": [
+        "palpacja",
+        "obrona mięśniowa",
+        "deskowaty brzuch",
+        "Blumberg",
+        "Murphy",
+        "Rovsing",
+        "Goldflam",
+        "otrzewna"
+      ],
+      "category": "badanie-brzucha",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Palpacja ocenia napięcie powłok, tkliwość, przeczulicę i obecność oporów w jamie brzusznej. Najważniejsze jest odróżnienie świadomego napinania brzucha od mimowolnej obrony mięśniowej, która świadczy o podrażnieniu otrzewnej.",
+      "techniqueSteps": [
+        "Ułóż pacjenta na wznak z lekko ugiętymi kolanami, rozgrzej dłonie i uklęknij lub stań tak, aby przedramię było mniej więcej równolegle do brzucha.",
+        "Palpacja powierzchowna: płasko ułożoną dłonią, delikatnie, zbadaj wszystkie okolice, zaczynając od miejsca najmniej bolesnego. Oceń napięcie powłok, tkliwość, przeczulicę skóry i wyczuwalne opory.",
+        "Obserwuj twarz pacjenta zamiast patrzeć na swoje ręce i pytaj, gdzie boli.",
+        "Oceń, czy napięcie ustępuje przy spokojnym wydechu i odwróceniu uwagi (obrona czynna, świadoma), czy utrzymuje się niezależnie od woli pacjenta (obrona bierna, mimowolna — w skrajnej postaci deskowaty brzuch).",
+        "Palpacja głęboka: tylko przy miękkim brzuchu, stopniowo głębiej, jedną lub dwiema dłońmi, w poszukiwaniu oporów i narządów. Nie wykonuj jej przy deskowatym brzuchu ani przy podejrzeniu tętniaka aorty brzusznej.",
+        "Objawy otrzewnowe: jeśli brzuch nie jest deskowaty, możesz ocenić ból przy kaszlu lub delikatnym opukiwaniu, a w razie potrzeby objaw Blumberga — zgodnie z kartą w dziale Objawy.",
+        "Objawy narządowe, jeśli są wskazane: objaw Murphy’ego w prawym podżebrzu, objaw Rovsinga przy bólu w prawym dole biodrowym, objaw Goldflama (wstrząsanie okolicy lędźwiowej) przy bólu w okolicy nerki — techniki opisują karty w dziale Objawy.",
+        "Zapisz, które okolice są tkliwe, czy występuje obrona i jakie objawy były dodatnie."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Obrona czynna a bierna",
+          "items": [
+            {
+              "label": "Obrona czynna (świadoma)",
+              "detail": "Świadome lub odruchowe napinanie brzucha ze strachu, zimna lub bólu; zwykle ustępuje przy spokojnym wydechu, rozmowie i ciepłych dłoniach."
+            },
+            {
+              "label": "Obrona bierna (mimowolna)",
+              "detail": "Odruchowy skurcz mięśni niezależny od woli pacjenta, utrzymujący się przez cały cykl oddechowy; świadczy o podrażnieniu otrzewnej."
+            }
+          ]
+        },
+        {
+          "title": "Objawy z działu Objawy — znaczenie w skrócie",
+          "items": [
+            {
+              "label": "Objaw Blumberga",
+              "detail": "Ból silniejszy przy nagłym oderwaniu dłoni niż przy ucisku — podrażnienie otrzewnej ściennej."
+            },
+            {
+              "label": "Objaw Murphy’ego",
+              "detail": "Nagłe zatrzymanie wdechu z bólu przy ucisku pod prawym łukiem żebrowym — podejrzenie zapalenia pęcherzyka żółciowego."
+            },
+            {
+              "label": "Objaw Rovsinga",
+              "detail": "Ból w prawym dole biodrowym przy ucisku lewego dołu biodrowego — wspiera podejrzenie zapalenia wyrostka."
+            },
+            {
+              "label": "Objaw Goldflama",
+              "detail": "Ból przy delikatnym wstrząsaniu kąta żebrowo-kręgowego — podrażnienie lub rozciągnięcie torebki nerki."
+            }
+          ]
+        }
+      ],
+      "doNotExamine": [
+        "Po stwierdzeniu deskowatego brzucha nie wykonuj głębokiej palpacji ani bolesnych prób otrzewnowych.",
+        "Nie uciskaj silnie śródbrzusza przy podejrzeniu tętniaka aorty brzusznej.",
+        "Nie wykonuj objawu Goldflama przy podejrzeniu urazu nerki lub kręgosłupa lędźwiowego.",
+        "U pacjenta we wstrząsie ogranicz się do szybkiej palpacji powierzchownej."
+      ],
+      "positiveMeaning": "Mimowolna obrona mięśniowa i dodatnie objawy otrzewnowe wskazują na ostry brzuch, np. perforację, zapalenie otrzewnej, krwawienie do jamy brzusznej lub pękniętą ciążę pozamaciczną, i wymagają pilnego transportu na SOR chirurgiczny. Dodatnie objawy narządowe pomagają wskazać prawdopodobne źródło bólu, ale nie zastępują diagnostyki szpitalnej.",
+      "redFlags": [
+        "Deskowaty brzuch lub mimowolna obrona mięśniowa.",
+        "Objawy otrzewnowe z gorączką, tachykardią lub hipotonią.",
+        "Ból brzucha nieproporcjonalnie silny do wyniku badania — podejrzenie niedokrwienia krezki.",
+        "Tętniący opór w śródbrzuszu."
+      ],
+      "zrmPitfalls": [
+        "U osób starszych, wyniszczonych, z osłabionymi mięśniami brzucha obrona może być słaba mimo perforacji.",
+        "Immunosupresja, cukrzyca i leki przeciwbólowe mogą osłabiać objawy otrzewnowe.",
+        "Otyłość utrudnia palpację i ocenę oporów.",
+        "W ciąży powłoki i położenie narządów się zmieniają, a objawy mogą być nietypowe.",
+        "Ujemne objawy otrzewnowe nie wykluczają ostrego brzucha, np. przy zakątniczym położeniu wyrostka."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "10-kolka-nerkowa",
+          "title": "Ćwicz w scenariuszu: Kolka nerkowa"
+        },
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-obrona-miesniowa",
+          "name": "Obrona mięśniowa (deskowaty brzuch)"
+        },
+        {
+          "symptomId": "sym-blumberg",
+          "name": "Objaw Blumberga"
+        },
+        {
+          "symptomId": "sym-murphy",
+          "name": "Objaw Murphy’ego"
+        },
+        {
+          "symptomId": "sym-rovsing",
+          "name": "Objaw Rovsinga"
+        },
+        {
+          "symptomId": "sym-goldflam",
+          "name": "Objaw Goldflama"
+        }
+      ],
+      "relatedExaminations": [
+        {
+          "examinationId": "bad-brzuch-kolejnosc",
+          "name": "Kolejność i zasady badania brzucha"
+        },
+        {
+          "examinationId": "bad-brzuch-aaa",
+          "name": "Tętniący opór, podejrzenie AAA i czerwone flagi brzuszne"
+        }
+      ]
+    },
+    {
+      "id": "bad-brzuch-aaa",
+      "order": 4,
+      "cardType": "examination",
+      "name": "Tętniący opór, podejrzenie AAA i czerwone flagi brzuszne",
+      "shortHint": "Podejrzenie tętniaka aorty brzusznej i czerwone flagi bólu brzucha.",
+      "aliases": [
+        "AAA",
+        "tętniak aorty brzusznej",
+        "tętniący opór",
+        "czerwone flagi",
+        "krwawienie z przewodu pokarmowego",
+        "ciąża pozamaciczna",
+        "niedokrwienie krezki"
+      ],
+      "category": "badanie-brzucha",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Ocena ukierunkowana na stany bezpośrednio zagrażające życiu przy bólu brzucha, przede wszystkim pęknięty lub objawowy tętniak aorty brzusznej (AAA), oraz rozpoznanie pozostałych czerwonych flag brzusznych w ZRM.",
+      "techniqueSteps": [
+        "Oceń pacjenta według ABCDE i zmierz parametry życiowe; zwróć uwagę na hipotonię, tachykardię, bladość i omdlenie w wywiadzie.",
+        "Zbierz wywiad: wiek, nagły silny ból brzucha, pleców lub okolicy lędźwiowej, rozpoznany wcześniej tętniak, czynniki ryzyka sercowo-naczyniowego.",
+        "Obejrzyj brzuch: u szczupłych osób można czasem zobaczyć tętnienie w śródbrzuszu.",
+        "Jeśli badasz śródbrzusze, rób to bardzo delikatnie, opuszkami palców po obu stronach linii pośrodkowej powyżej pępka. Nie uciskaj mocno i nie powtarzaj badania bez potrzeby.",
+        "Zbadaj i porównaj tętno na obu tętnicach udowych oraz oceń ucieplenie i kolor kończyn dolnych.",
+        "Oceń pozostałe czerwone flagi: objawy otrzewnowe, krwawienie z przewodu pokarmowego (wymioty krwawe lub treścią przypominającą fusy od kawy, smoliste stolce), możliwość ciąży pozamacicznej, ból nieproporcjonalny do badania.",
+        "Przy podejrzeniu AAA lub innej czerwonej flagi ogranicz badanie do minimum, zaplanuj pilny transport i powiadom szpital."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy sugerujące pęknięty lub objawowy tętniak aorty brzusznej",
+          "items": [
+            {
+              "label": "Wiek",
+              "detail": "Najczęściej osoby po 60. roku życia, częściej mężczyźni."
+            },
+            {
+              "label": "Ból",
+              "detail": "Nagły, silny ból brzucha, pleców lub okolicy lędźwiowej, czasem promieniujący do pachwiny."
+            },
+            {
+              "label": "Krążenie",
+              "detail": "Hipotonia, omdlenie, bladość, tachykardia lub wstrząs."
+            },
+            {
+              "label": "Badanie",
+              "detail": "Tętniący opór w śródbrzuszu; nie zawsze jest wyczuwalny, zwłaszcza u osób otyłych."
+            }
+          ]
+        },
+        {
+          "title": "Pozostałe czerwone flagi brzuszne w ZRM",
+          "items": [
+            {
+              "label": "Ostry brzuch",
+              "detail": "Deskowatość, mimowolna obrona mięśniowa, objawy otrzewnowe."
+            },
+            {
+              "label": "Wstrząs lub hipotonia",
+              "detail": "Ból brzucha z objawami wstrząsu — podejrzenie krwawienia wewnętrznego lub sepsy."
+            },
+            {
+              "label": "Krwawienie z przewodu pokarmowego",
+              "detail": "Krwiste wymioty lub wymioty treścią jak fusy od kawy, smoliste stolce, krew w stolcu."
+            },
+            {
+              "label": "Ciąża pozamaciczna",
+              "detail": "Ból podbrzusza, omdlenie lub krwawienie u kobiety w wieku rozrodczym."
+            },
+            {
+              "label": "Niedokrwienie krezki",
+              "detail": "Ból nieproporcjonalnie silny w stosunku do skąpego wyniku badania przedmiotowego, często u osób starszych z migotaniem przedsionków."
+            }
+          ]
+        }
+      ],
+      "doNotExamine": [
+        "Nie uciskaj mocno ani głęboko śródbrzusza przy podejrzeniu tętniaka aorty brzusznej.",
+        "Nie wykonuj objawów wstrząsowych ani bolesnych prób otrzewnowych przy podejrzeniu AAA.",
+        "Nie opóźniaj transportu pacjenta z podejrzeniem pękniętego tętniaka dla pełnego badania brzucha."
+      ],
+      "positiveMeaning": "Podejrzenie pękniętego lub objawowego tętniaka aorty brzusznej to stan bezpośredniego zagrożenia życia wymagający pilnego transportu do ośrodka z chirurgią naczyniową i wcześniejszego powiadomienia szpitala. Brak wyczuwalnego tętniącego oporu nie wyklucza tętniaka. Każda czerwona flaga brzuszna oznacza konieczność pilnej oceny szpitalnej.",
+      "redFlags": [
+        "Nagły ból brzucha, pleców lub lędźwi u osoby starszej z hipotonią lub omdleniem.",
+        "Tętniący opór w śródbrzuszu.",
+        "Deskowaty brzuch, wstrząs, krwawienie z przewodu pokarmowego.",
+        "Podejrzenie ciąży pozamacicznej lub niedokrwienia krezki."
+      ],
+      "zrmPitfalls": [
+        "Pęknięty tętniak bywa mylony z kolką nerkową, bólem kręgosłupa lub zawałem — u osób starszych z takim bólem zawsze bierz go pod uwagę.",
+        "Przejściowa poprawa ciśnienia po omdleniu nie wyklucza pęknięcia tętniaka.",
+        "Tętno na tętnicach udowych może być zachowane mimo tętniaka — jego obecność nie wyklucza AAA.",
+        "U osób otyłych tętniący opór może być niewyczuwalny.",
+        "Prawidłowe ciśnienie tętnicze nie wyklucza krwawienia z przewodu pokarmowego, zwłaszcza u osób młodych."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-uraz-cabcde",
+          "title": "Uraz wielonarządowy — algorytm <C>ABCDE w ZRM"
+        }
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "10-kolka-nerkowa",
+          "title": "Ćwicz w scenariuszu: Kolka nerkowa"
+        },
+        {
+          "scenarioId": "07-wstrzas-krwotoczny",
+          "title": "Ćwicz w scenariuszu: Wstrząs krwotoczny"
+        }
+      ],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-goldflam",
+          "name": "Objaw Goldflama"
+        },
+        {
+          "symptomId": "sym-obrona-miesniowa",
+          "name": "Obrona mięśniowa (deskowaty brzuch)"
+        },
+        {
+          "symptomId": "sym-blumberg",
+          "name": "Objaw Blumberga"
+        }
+      ],
+      "relatedExaminations": [
+        {
+          "examinationId": "bad-brzuch-palpacja",
+          "name": "Palpacja, obrona mięśniowa i objawy otrzewnowe"
+        },
+        {
+          "examinationId": "bad-brzuch-topografia",
+          "name": "Podział topograficzny brzucha"
+        }
+      ]
+    }
+  ]
+}

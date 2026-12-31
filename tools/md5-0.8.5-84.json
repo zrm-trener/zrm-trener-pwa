@@ -1,0 +1,112 @@
+{
+  "files": [
+    {
+      "source": "karty/01-nzk-vf-v2.6.json",
+      "old": "scenarios/01-nzk-vf-v2.5.json",
+      "new": "scenarios/01-nzk-vf-v2.6.json",
+      "md5": "c15d4c8b578cc9b00d0d5a7de26c973a"
+    },
+    {
+      "source": "karty/02-anafilaksja-v2.7.json",
+      "old": "scenarios/02-anafilaksja-v2.6.json",
+      "new": "scenarios/02-anafilaksja-v2.7.json",
+      "md5": "f594af7a62b0cc05f022bc88dbeb2f1d"
+    },
+    {
+      "source": "karty/03-hipoglikemia-v2.6.json",
+      "old": "scenarios/03-hipoglikemia-v2.5.json",
+      "new": "scenarios/03-hipoglikemia-v2.6.json",
+      "md5": "b138051437d2f701358beff8dcc06fcf"
+    },
+    {
+      "source": "karty/04-stemi-dolny-v2.6.json",
+      "old": "scenarios/04-stemi-dolny-v2.5.json",
+      "new": "scenarios/04-stemi-dolny-v2.6.json",
+      "md5": "402615626d516be74dc37cc7df498734"
+    },
+    {
+      "source": "karty/05-stan-padaczkowy-v2.6.json",
+      "old": "scenarios/05-stan-padaczkowy-v2.5.json",
+      "new": "scenarios/05-stan-padaczkowy-v2.6.json",
+      "md5": "e7082fce097ecd1c66719f53a157919a"
+    },
+    {
+      "source": "karty/06-pediatria-nzk-vf-v2.7.json",
+      "old": "scenarios/06-pediatria-nzk-vf-v2.6.json",
+      "new": "scenarios/06-pediatria-nzk-vf-v2.7.json",
+      "md5": "e8dd159b3d5fe197e8a2251f2306d451"
+    },
+    {
+      "source": "karty/07-wstrzas-krwotoczny-v2.6.json",
+      "old": "scenarios/07-wstrzas-krwotoczny-v2.5.json",
+      "new": "scenarios/07-wstrzas-krwotoczny-v2.6.json",
+      "md5": "51a9611ade262179446210651939a5f2"
+    },
+    {
+      "source": "karty/08-przedawkowanie-opioidow-v2.6.json",
+      "old": "scenarios/08-przedawkowanie-opioidow-v2.5.json",
+      "new": "scenarios/08-przedawkowanie-opioidow-v2.6.json",
+      "md5": "f6707a20e6a1e581c1570ea184e46024"
+    },
+    {
+      "source": "karty/09-zaostrzenie-pochp-v5.15.json",
+      "old": "scenarios/09-zaostrzenie-pochp-v5.14.json",
+      "new": "scenarios/09-zaostrzenie-pochp-v5.15.json",
+      "md5": "0a6d3829de79efb18dae4dce8a102dd0"
+    },
+    {
+      "source": "karty/10-kolka-nerkowa-v2.10.json",
+      "old": "scenarios/10-kolka-nerkowa-v2.9.json",
+      "new": "scenarios/10-kolka-nerkowa-v2.10.json",
+      "md5": "0ec70d2b98c0bef5c1ae2ac75f7266eb"
+    },
+    {
+      "source": "karty/11-pacjent-psychiatryczny-przymus-v1.4.json",
+      "old": "scenarios/11-pacjent-psychiatryczny-przymus-v1.3.json",
+      "new": "scenarios/11-pacjent-psychiatryczny-przymus-v1.4.json",
+      "md5": "4cba38adfe78e70a6e9e24ad53b29ea7"
+    },
+    {
+      "source": "karty/12-triage-zdarzenie-masowe-v1.6.json",
+      "old": "scenarios/12-triage-zdarzenie-masowe-v1.5.json",
+      "new": "scenarios/12-triage-zdarzenie-masowe-v1.6.json",
+      "md5": "c520600ea7bdb120d80c680831b8755f"
+    },
+    {
+      "source": "nauka/nauka-urazy-v2.json",
+      "old": "content/nauka.json",
+      "new": "content/nauka-urazy-v2.json",
+      "md5": "f5395c1afa5a5908563b634ee42a2691"
+    },
+    {
+      "source": "leki-wiedza-v4.2.json",
+      "old": "content/leki-wiedza.json",
+      "new": "content/leki-wiedza-v4.2.json",
+      "md5": "da96de54fba44a05518aee69b5f87959"
+    },
+    {
+      "source": "algorytmy/algorytmy-wiedza-v3.json",
+      "old": "content/algorytmy-wiedza-v2.json",
+      "new": "content/algorytmy-wiedza-v3.json",
+      "md5": "28387f4b9fb50cf007781b285d22e7fd"
+    },
+    {
+      "source": "badania/badania-wiedza-v1.1.json",
+      "old": "content/badania-wiedza-v1.json",
+      "new": "content/badania-wiedza-v1.1.json",
+      "md5": "8b28ba158c004f34e40c644f56bb8248"
+    },
+    {
+      "source": "ekg/ekg-wiedza-v1.1.json",
+      "old": "content/ekg-wiedza-v1.json",
+      "new": "content/ekg-wiedza-v1.1.json",
+      "md5": "9fabc837c5acf9bb26a403cfcf6e4807"
+    },
+    {
+      "source": "jednostki-i-stezenia-v1.1.json",
+      "old": "content/jednostki-i-stezenia-v1.json",
+      "new": "content/jednostki-i-stezenia-v1.1.json",
+      "md5": "7cfcd1dab48dac84d39b144e59f0d930"
+    }
+  ]
+}

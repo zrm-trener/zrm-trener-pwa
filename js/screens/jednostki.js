@@ -1,12 +1,12 @@
 /**
  * Wiedza → Leki → „Jednostki i stężenia” v1 — statyczna karta edukacyjna, build 0.8.5-55.
- * Dane: content/jednostki-i-stezenia-v1.json (kopia 1:1, md5 ac61ed9c04d3e6f4cfcd75c876196691).
+ * Dane: content/jednostki-i-stezenia-v1.1.json (kopia 1:1, md5 7cfcd1dab48dac84d39b144e59f0d930).
  * Zero pól wprowadzania, zero kalkulatora. Pola wewnętrzne (status, id bloków) nie trafiają do UI.
  */
 import { h, icon } from "../ui.js";
 import { subScreen, loadJSON, go } from "../core.js";
 
-export const JEDNOSTKI_URL = "./content/jednostki-i-stezenia-v1.json";
+export const JEDNOSTKI_URL = "./content/jednostki-i-stezenia-v1.1.json";
 let cache = null;
 export async function loadJednostki() {
   if (!cache) cache = await loadJSON(JEDNOSTKI_URL);

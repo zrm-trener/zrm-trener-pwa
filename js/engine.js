@@ -786,7 +786,7 @@ export function createEngine(scenario, options = {}) {
     const node = currentNode();
     const chosen = applyVariantChoice(node);
     const el = timedOut ? (Number(node.timeLimitSec) || 0) * 1000 : elapsed(at);
-    const res = evaluateInteractive(node, work, { variant, el, transitions, timedOut, schema, engineRules: scenario.engineRules });
+    const res = evaluateInteractive(node, work, { variant, el, transitions, timedOut, schema, engineRules: scenario.engineRules, scenarioId: scenario.id, nodeId });
     const t = node.timeout || {};
     const step = {
       nodeId: node.id,
@@ -849,7 +849,7 @@ export function createEngine(scenario, options = {}) {
     const lad = scenario.engineRules?.deteriorationLadder || {};
     if (!ladder || !arr || arrested || !node || isAlsNode(node) || node.type === "oxygenTherapy") return;
     if (lad.nzkMidStepInEveryStep === false && node.type !== "drugSelection") return;
-    const res = evaluateInteractive(node, work, { variant, el: elapsed(nowFn()), transitions, timedOut: false, schema, engineRules: scenario.engineRules });
+    const res = evaluateInteractive(node, work, { variant, el: elapsed(nowFn()), transitions, timedOut: false, schema, engineRules: scenario.engineRules, scenarioId: scenario.id, nodeId });
     const onlyCrit = lad.nzkMidStepOnlyOnCritical !== false;
     const committed = res.errors.filter((e) => !["skip", "group", "missing", "overLimit"].includes(e.kind) && (onlyCrit ? e.severity === "krytyczny" : (e.severity === "krytyczny" || e.severity === "niekrytyczny")));
     const worstCritical = Math.min(0, ...committed.map((e) => Number(e.stageDelta) || 0));

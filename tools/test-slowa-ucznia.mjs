@@ -269,7 +269,7 @@ try {
     }
    };
    follow('#/nauka');
-   const n=await core.loadJSON('./content/nauka.json');
+   const n=await core.loadJSON('./content/nauka-urazy-v2.json');
    for(const p of [n.highlight,...n.paths]) {
      follow('#/nauka/'+p.id);
      for(const l of p.lessons||[])follow('#/lekcja/'+p.id+'/'+l.id);
@@ -299,7 +299,8 @@ try {
  },BASE);
 
  const content=[];
- for(const f of fs.readdirSync(path.join(root,'content')).filter(f=>f.endsWith('.json'))) {
+ const superseded=new Set(["nauka.json", "leki-wiedza.json", "algorytmy-wiedza-v2.json", "badania-wiedza-v1.json", "ekg-wiedza-v1.json", "jednostki-i-stezenia-v1.json"]);
+ for(const f of fs.readdirSync(path.join(root,'content')).filter(f=>f.endsWith('.json')&&!superseded.has(f))) {
    try {for(const x of flatten(json('content/'+f)))content.push({...x,path:'content/'+f+':'+x.path});}catch{}
  }
  const normalizedCache=new WeakMap();
