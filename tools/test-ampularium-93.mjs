@@ -399,3 +399,10 @@ try {
   check("brak błędów JS",errors.length===0,errors.join(" | "));
   console.log("Sprawdzono notatek reviewNote: "+notes);
 } catch(e) {
+ fail++; console.error("FAIL: wyjątek",e);
+} finally {
+ await browser?.close();
+ server.close();
+}
+console.log("WYNIK: "+pass+" PASS, "+fail+" FAIL");
+process.exitCode=fail?1:0;
