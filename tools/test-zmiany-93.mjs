@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { sev, evaluateInteractive, transitionsOf, edgesOf } from "../js/interactive.js";
+import { sev, evaluateInteractive, transitionsOf, edgesOf, flowValues } from "../js/interactive.js";
 import { createEngine, validateScenario } from "../js/engine.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -108,7 +108,7 @@ check("K07: a-neuro i a-uraz wymagane w krok-1; krok-7.selection.maxItems=1; lp-
   const eng = createEngine(dCopy, { variant: "A" });
   eng.pickDrug("lp-28");
   eng.pickDrug("lp-16");
-  assert.equal(eng.getState().work.drugs.length, 1, "maxItems=1 powinno zablokować drugi lek");
+  assert.equal(eng.snapshot().work.drugs.length, 1, "maxItems=1 powinno zablokować drugi lek");
 });
 
 check("K08: glikemia missingCritical:false w krok-1; paramsAfter w krok-3/3v opcja a; rezerwuar 1-7 niekrytyczny, 9-15 poprawny, wartość 8 poza skalą", () => {
@@ -128,7 +128,7 @@ check("K08: glikemia missingCritical:false w krok-1; paramsAfter w krok-3/3v opc
     const r = evaluateInteractive(k7, { device: "rezerwuar", flow: f }, { scenarioId: d.id, nodeId: "krok-7", variant: "A", transitions: tr });
     assert.equal(r.errors.length, 0, "przepływ " + f + " powinien być poprawny");
   }
-  assert.equal(k7.flowRange.values.includes(8), false);
+  assert.equal(flowValues(k7, rez).includes(8), false);
   assert.equal(rez.flowBands.find((b) => 8 >= b.min && 8 <= b.max), undefined);
   const dCopy = structuredClone(d);
   dCopy.startNodeId = "krok-7";
