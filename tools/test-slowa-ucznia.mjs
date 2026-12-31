@@ -271,7 +271,7 @@ try {
     }
    };
    follow('#/nauka');
-   const n=await core.loadJSON('./content/nauka-urazy-v2.json');
+   const n=await core.loadJSON('./content/nauka-urazy-v3.json');
    for(const p of [n.highlight,...n.paths]) {
      follow('#/nauka/'+p.id);
      for(const l of p.lessons||[])follow('#/lekcja/'+p.id+'/'+l.id);

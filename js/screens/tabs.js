@@ -104,7 +104,7 @@ export function lessonStates(p, s = getState()) {
 }
 
 export async function naukaScreen() {
-  const n = await loadJSON("./content/nauka-urazy-v2.json");
+  const n = await loadJSON("./content/nauka-urazy-v3.json");
   const s = getState();
   const prog = (p) => lessonStates(p, s).filter((x) => x === "done").length;
   return tabScreen("nauka", "Nauka", [
@@ -142,7 +142,7 @@ export async function naukaScreen() {
 }
 
 export async function pathScreen(pathId) {
-  const n = await loadJSON("./content/nauka-urazy-v2.json");
+  const n = await loadJSON("./content/nauka-urazy-v3.json");
   const p = n.highlight.id === pathId ? { ...n.highlight, category: "torba" } : n.paths.find((x) => x.id === pathId);
   if (!p) return go("#/nauka");
   const s = getState();
@@ -319,7 +319,7 @@ function richLessonScreen(n, p, l) {
 }
 
 export async function lessonScreen(pathId, lessonId) {
-  const n = await loadJSON("./content/nauka-urazy-v2.json");
+  const n = await loadJSON("./content/nauka-urazy-v3.json");
   const p = n.highlight.id === pathId ? { ...n.highlight, category: "torba" } : n.paths.find((x) => x.id === pathId);
   const l = p?.lessons.find((x) => x.id === lessonId);
   if (!l) return go("#/nauka");

@@ -64,18 +64,18 @@
       "md5md": "145c73b2d9777e2a5f654420a8a1db1a"
     },
     {
-      "old": "scenarios/10-kolka-nerkowa-v2.15.json",
-      "new": "scenarios/10-kolka-nerkowa-v2.16.json",
-      "md5": "ca4e81f1e300e1a75f607b5cfc74a0f3",
-      "md": "10-kolka-nerkowa-v2.16.md",
-      "md5md": "b5bf1e4cb8aa7caa57d66020b81f66e8"
+      "old": "scenarios/10-kolka-nerkowa-v2.16.json",
+      "new": "scenarios/10-kolka-nerkowa-v2.17.json",
+      "md5": "0de782b2734163eed92b948a9d73e8d5",
+      "md": "10-kolka-nerkowa-v2.17.md",
+      "md5md": "40f7b67b7d2990a81f5a0b082a2020d2"
     },
     {
-      "old": "scenarios/12-triage-zdarzenie-masowe-v1.13.json",
-      "new": "scenarios/12-triage-zdarzenie-masowe-v1.14.json",
-      "md5": "62f96e51bff7c8d06eb74ea93fdb36c2",
-      "md": "12-triage-zdarzenie-masowe-v1.14.md",
-      "md5md": "9ab1f554ef228d00c265b740f0c5e992"
+      "old": "scenarios/12-triage-zdarzenie-masowe-v1.14.json",
+      "new": "scenarios/12-triage-zdarzenie-masowe-v1.15.json",
+      "md5": "94998cdf8f82ea8f17e1c7219a72de4b",
+      "md": "12-triage-zdarzenie-masowe-v1.15.md",
+      "md5md": "253511435d51fed8a10c56a4b8d3ce8b"
     },
     {
       "old": "scenarios/11-pacjent-psychiatryczny-przymus-v1.8.json",
@@ -83,6 +83,12 @@
       "md5": "6b87b6aa352648cfae7d814c0bfd8ce2",
       "md": "11-pacjent-psychiatryczny-przymus-v1.9.md",
       "md5md": "a6888f4de5b0bdaadaca4ef8e40d9a85"
+    },
+    {
+      "source": "nauka/nauka-urazy-v3.json",
+      "old": "content/nauka-urazy-v2.json",
+      "new": "content/nauka-urazy-v3.json",
+      "md5": "757fbaa26474d727edf675f7868b6efc"
     }
   ]
 }

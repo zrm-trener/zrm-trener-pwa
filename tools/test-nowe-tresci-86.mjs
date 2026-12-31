@@ -87,7 +87,7 @@ try {
     out.push({name,ok:!missing.length&&!removed.length&&!text.includes('Nie udało się wczytać treści'),detail:{missing,removed,text:missing.length?text.slice(0,300):''}});
    }catch(e){out.push({name,ok:false,detail:String(e?.stack||e)});}
   }
-  const n=await get('content/nauka-urazy-v2.json');
+  const n=await get('content/nauka-urazy-v3.json');
   await render('Nauka',()=>tabs.naukaScreen());
   for(const p of [n.highlight,...n.paths]) {
    await render('Nauka/'+p.id,()=>tabs.pathScreen(p.id),p.title);

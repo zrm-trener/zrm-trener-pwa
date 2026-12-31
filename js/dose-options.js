@@ -82,25 +82,25 @@ export const DOSE_OPTIONS = Object.freeze({
   // K09 (09-zaostrzenie-pochp-v5.18.json), krok-3, scenarios/09-zaostrzenie-pochp-v5.18.json → reviewNote; tresci-medyczne/karty/09-zaostrzenie-pochp-v5.21.md:1565
   // krok krok-3, punkt „Siarczan magnezu (opcjonalny)” → lp-28: m1
   "pochp-01|krok-3|magnez": Object.freeze([{ item: "lp-28", option: "m1" }]),
-  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.16.md:1587
+  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.17.md:1587
   // krok krok-2, punkt „NLPZ (ketoprofen) – leczenie pierwszego wyboru bólu” → lp-26: d1 albo d2
   "kolka-01|krok-2|nlpz": Object.freeze([{ item: "lp-26", option: "d1" }, { item: "lp-26", option: "d2" }]),
-  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.16.md:1588
+  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.17.md:1588
   // krok krok-2, punkt „Lek rozkurczowy (drotaweryna) – praktyka zespołu” → lp-13: d1 albo d2
   "kolka-01|krok-2|spazmolityk": Object.freeze([{ item: "lp-13", option: "d1" }, { item: "lp-13", option: "d2" }]),
-  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.16.md:1589
+  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.17.md:1589
   // krok krok-2, punkt „Lidokaina do worka – praktyka zespołu (nieobowiązkowa)” → lp-27: d1
   "kolka-01|krok-2|dodatek": Object.freeze([{ item: "lp-27", option: "d1" }]),
-  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.16.md:1590
+  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.17.md:1590
   // krok krok-2, punkt „Paracetamol – osobna butelka (nieobowiązkowy)” → lp-39: d1
   "kolka-01|krok-2|dodatkowy": Object.freeze([{ item: "lp-39", option: "d1" }]),
-  // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.14.md:262
+  // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.15.md:262
   // krok krok-3, punkt „Lek przeciwfibrynolityczny (kwas traneksamowy)” → lp-47: txa1
   "triage-masowe-01|krok-3|przeciwkrwotoczne": Object.freeze([{ item: "lp-47", option: "txa1" }]),
-  // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.14.md:263
+  // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.15.md:263
   // krok krok-3, punkt „Ogrzany krystaloid zbilansowany (hipotensja permisywna)” → lp-43: plyn1; lp-40: pwe1
   "triage-masowe-01|krok-3|plynoterapia": Object.freeze([{ item: "lp-43", option: "plyn1" }, { item: "lp-40", option: "pwe1" }]),
-  // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.14.md:264
+  // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.15.md:264
   // krok krok-3, punkt „Analgezja opioidowa w ciężkim bólu urazowym (fentanyl lub siarczan morfiny)” → lp-15: fen1; lp-33: mor1
   "triage-masowe-01|krok-3|analgezja": Object.freeze([{ item: "lp-15", option: "fen1" }, { item: "lp-33", option: "mor1" }]),
 });
