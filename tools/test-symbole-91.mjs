@@ -348,7 +348,9 @@ try {
   schemat_algorytmu_wiedza:'wyjątek: strzałka w schemacie algorytmu w Wiedzy',
   k12_krok_m3_transport:'wyjątek: kierunki transportu w K12 krok-m3',
   działania_matematyczne:'wyjątek: działania matematyczne i wzory',
-  zapis_skal:'wyjątek: zapis skal'
+  zapis_skal:'wyjątek: zapis skal',
+  wzajemna_komunikacja_tytuł_kroku:'wyjątek: ↔ w tytule kroku',
+  wzajemna_komunikacja_źródło:'wyjątek: ↔ w nazwie źródła'
  };
  const mathOperator=/(?:[×÷+*−–]|\s[-x]\s|\s*\/\s*)/u;
  // Odcinek po jednej stronie danego znaku równości: do innego „=”, końca zdania lub ;.
@@ -439,6 +441,13 @@ try {
    const next=new RegExp('^\\s*'+val.replace('[0-9]','[0-9]'),'u');
    if(next.test(right)&&!/^\s*[0-9]+(?:[.,][0-9]+)?\s*(?:mg|µg|mcg|g|ml)(?=$|[^\p{L}])/u.test(right)&&paramChain.test(left)&&!/(?:mg|µg|mcg|\bg|\bml)\s*$/u.test(left))return 'trend_parametrów';
    if(/AVPU[\s:]*(?:[AVPU]\s*→\s*)*[AVPU]?\s*$/u.test(left)&&/^\s*[AVPU]\b/u.test(right))return 'trend_parametrów';
+  }
+  if(h.symbol==='↔'&&h.sourceMatches) {
+   const field=(h.sourceField||h.field||'');
+   const parts=field.split('.');
+   const last=parts.filter(x=>!/^[0-9]+$/.test(x)).pop()||'';
+   if(/^nodes\.[^.]+\.stepTitle$/.test(field))return 'wzajemna_komunikacja_tytuł_kroku';
+   if(/^(?:source|sources|sourceName|sourceTitle|citation)$/.test(last)||(parts.length>=3&&parts.includes('sources')&&parts[-3]==='sources'&&['title','name','label'].includes(last)))return 'wzajemna_komunikacja_źródło';
   }
   if((h.symbol==='↑'||h.symbol==='↓')&&h.monitor)return 'trend_parametrów';
   return '';
@@ -593,6 +602,17 @@ const probes=[
  ['Pominięcie dawki 1 mg = błąd krytyczny',{},''],
  ['Czerwony = natychmiastowy transport',{},''],
 ];
+for(const [field,want] of [
+ ['nodes.krok-m2.stepTitle','wzajemna_komunikacja_tytuł_kroku'],
+ ['nodes.krok-m2.options.3.source','wzajemna_komunikacja_źródło'],
+ ['sources.8.citation','wzajemna_komunikacja_źródło'],
+ ['nodes.krok-m2.explanation',''],
+ ['nodes.krok-m2.options.0.label','']
+]) {
+ const text='KAM ↔ Dyspozytor Medyczny';
+ const got=exceptionFor({text,index:text.indexOf('↔'),symbol:'↔',field,sourceMatches:true});
+ check('reguła wyjątku ↔: '+field,got===want,JSON.stringify({got,want}));
+}
 for(const [text,extra,want] of probes){const got=probe(text,extra);check('reguła wyjątku: '+text,got===want,JSON.stringify({got,want}));}
 
  check('brak błędów JS',errors.length===0,errors.join(' | '));
@@ -606,7 +626,7 @@ const allowed=all.filter(h=>h.category==='wyjątek');
 const navigation=all.filter(h=>h.category==='nawigacja');
 const other=all.filter(h=>h.category==='inne strzałki');
 for(const h of house)console.log('DLA HOUSE’A: '+JSON.stringify({card:h.card,file:h.file,step:h.step,field:h.field,symbol:h.symbol,fragment:h.fragment}));
-const exceptionCounts=Object.fromEntries(['przeliczenie_dawek_i_stężeń','trend_parametrów','schemat_algorytmu_wiedza','k12_krok_m3_transport','działania_matematyczne','zapis_skal'].map(k=>[k,allowed.filter(h=>h.exception===k).length]));
+const exceptionCounts=Object.fromEntries(['przeliczenie_dawek_i_stężeń','trend_parametrów','schemat_algorytmu_wiedza','k12_krok_m3_transport','działania_matematyczne','zapis_skal','wzajemna_komunikacja_tytuł_kroku','wzajemna_komunikacja_źródło'].map(k=>[k,allowed.filter(h=>h.exception===k).length]));
 console.log('WYJĄTKI: '+JSON.stringify(exceptionCounts));
 console.log('NAWIGACJA: '+navigation.length+'; INNE STRZAŁKI: '+other.length);
 for(const m of cards) {
