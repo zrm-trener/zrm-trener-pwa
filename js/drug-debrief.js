@@ -81,7 +81,7 @@ export function drugDebrief(s, node) {
   const seenSentences = new Set();
   const shownClauses = new Set();
 
-  const take = (value) => {
+  const take = (value, isStep = false) => {
     const split = splitExplanationSource(value);
     sources.push(...split.sources);
     const body = split.body;
@@ -165,4 +165,118 @@ export function drugDebrief(s, node) {
   ].filter(Boolean).join(" ");
 
   return { groups: segments, step, text, sources: combined.text ? [...combined.sources, ...combined.formulas] : existing };
+}
+
+const MULTI_TYPES = ["checklist", "handover", "assessment"];
+
+/** Pozycje kroku wielokrotnego wyboru, niezależnie od nazwy listy w karcie. */
+function multiItems(node) {
+  if (node?.type === "assessment") return node.actions || [];
+  if (node?.type === "handover") return node.elements || [];
+  return node?.items || [];
+}
+
+/**
+ * Build 87: wyjaśnienia pozycji wybranych błędnie i pominiętych w krokach wielokrotnego wyboru.
+ * Zwraca null, gdy krok nie jest taki albo żadna pozycja nie ma wyjaśnienia (wtedy zostaje dotychczasowy widok).
+ */
+export function multiDebrief(s, node) {
+  if (!s || !MULTI_TYPES.includes(s.nodeType) || !MULTI_TYPES.includes(node?.type)) return null;
+  const items = multiItems(node);
+  if (!items.some((it) => first(it.explanation, it.feedback, it.debrief))) return null;
+
+  const selected = new Set(Array.isArray(s.selectedIds) ? s.selectedIds : []);
+  if (!Array.isArray(s.selectedIds)) {
+    // Starszy zapis wyniku: odtworzenie wyboru z danych omówienia.
+    if (node.type === "checklist") {
+      for (const a of s.details?.answers || []) {
+        const it = items.find((x) => x.label === a.label);
+        if (it) selected.add(it.id);
+      }
+    } else if (node.type === "assessment") {
+      const labels = new Set([...(s.details?.results || []).map((x) => x.label), ...(s.details?.lost || [])]);
+      for (const it of items) if (labels.has(it.label)) selected.add(it.id);
+    }
+  }
+  const required = new Set(node.requiredItemIds || items.filter((it) => it.required).map((it) => it.id));
+  const missingIds = new Set((s.errors || []).filter((e) => ["missing", "group"].includes(e.kind) && e.id).map((e) => e.id));
+  const wrongIds = new Set((s.errors || []).filter((e) => ["distractor", "wrong"].includes(e.kind) && e.id).map((e) => e.id));
+
+  const picked = [];
+  for (const it of items) {
+    const isWrong = wrongIds.has(it.id) || (selected.has(it.id) && (it.distractor === true || it.correct === false) && !required.has(it.id));
+    const groupDone = (s.groups || []).some((g) => g.done && (g.id === it.id || (node.type === "assessment" && g.id === (it.group || it.id))));
+    const isMissing = !isWrong && (missingIds.has(it.id) || (required.has(it.id) && !selected.has(it.id) && !groupDone));
+    if (!isWrong && !isMissing) continue;
+    picked.push({ it, kind: isWrong ? "wrong" : "missing" });
+  }
+
+  const sources = [];
+  const shown = [];
+  const seenSentences = new Set();
+  const shownClauses = new Set();
+  const stepText = first(s.explanation);
+  const stepBody = splitExplanationSource(stepText).body;
+
+  const take = (value, isStep = false) => {
+    const split = splitExplanationSource(value);
+    sources.push(...split.sources);
+    const body = split.body;
+    if (!explanationKey(body)) return "";
+    if (!isStep && contains(stepBody, body)) return "";
+    if (shown.some((x) => contains(x, body)) || contains(shown.join(" "), body)) return "";
+    let out = body;
+    for (const previous of [...shown]) {
+      if (tokens(previous).length >= 2 && contains(out, previous)) out = removeContained(out, previous);
+    }
+    const parts = splitSourceSentences(out);
+    const kept = [];
+    for (const p of parts) {
+      const k = explanationKey(p);
+      if (!k) continue;
+      if (seenSentences.has(k)) continue;
+      if (tokens(p).length >= 3 && (contains(stepBody, p) || shown.some((x) => contains(x, p)))) continue;
+      let part = p;
+      for (const clause of splitClauses(part)) {
+        if (tokens(clause).length < 3) continue;
+        const previous = contains(stepBody, clause)
+          || shown.some((x) => splitClauses(x).some((y) => explanationKey(y) === explanationKey(clause)))
+          || [...shownClauses].includes(explanationKey(clause));
+        if (previous && explanationKey(part) !== explanationKey(clause)) {
+          const remaining = removeContained(part, clause);
+          if (explanationKey(remaining)) part = endSentence(remaining);
+        }
+      }
+      seenSentences.add(k);
+      for (const clause of splitClauses(part)) shownClauses.add(explanationKey(clause));
+      kept.push(part);
+    }
+    out = kept.length === parts.length && kept.every((p, i) => p === parts[i]) ? out : join(kept);
+    if (explanationKey(out)) shown.push(out);
+    return out;
+  };
+
+  const groups = [];
+  for (const { it, kind } of picked) {
+    const text = first(it.explanation, it.feedback, it.debrief);
+    if (typeof it.source === "string" && it.source.trim()) sources.push(it.source);
+    const general = take(text);
+    if (general) groups.push({ id: it.id, doseId: null, label: it.label || it.name || "", dose: "", general, kind });
+  }
+  const step = take(stepText, true) || (groups.length ? "" : stepBody);
+  // take pomija tekst kroku, jeśli jest zawarty w sobie; stepBody zostaje, gdy nic nie pokazano wcześniej.
+  const stepOut = step || (contains(shown.join(" "), stepBody) ? "" : stepBody);
+
+  const existing = typeof s.source === "string" && s.source.trim() ? [s.source] : [];
+  const combined = dedupeSourceList([...existing, ...sources]);
+  const text = [
+    ...groups.map((g) => (g.label ? g.label + ": " : "") + endSentence(g.general)),
+    stepOut,
+  ].filter(Boolean).join(" ");
+  return { groups, step: stepOut, text, sources: combined.text ? [...combined.sources, ...combined.formulas] : existing, multi: true };
+}
+
+/** Wspólne wejście omówienia: leki albo kroki wielokrotnego wyboru. */
+export function stepDebrief(s, node) {
+  return drugDebrief(s, node) || multiDebrief(s, node);
 }

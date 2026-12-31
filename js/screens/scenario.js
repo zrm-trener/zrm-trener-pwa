@@ -13,7 +13,7 @@ const roleOk = (sc) => typeof sc.playerRole === "string" && sc.playerRole.trim()
 import { loadGrafika } from "./ampularium.js";
 import { loadDesigner, setChestKey, selectDrawing } from "./anatomy-svg.js";
 import { verdict, ruleText } from "../scoring.js";
-import { drugDebrief } from "../drug-debrief.js";
+import { stepDebrief } from "../drug-debrief.js";
 import { dedupeExplanation, dedupeSourceList, sourceInfo, withDot, createSourceDeduplicator, normalizeReviewers, credibilityText, credibilityList } from "../sources.js";
 import { dispatchOf, createEngine } from "../engine.js";
 import { getState, updateState, saveResult, resultFromSnapshot, saveSession, loadSession, clearSession, loadResults, addReview, markActiveToday, todayKey } from "../storage.js";
@@ -717,7 +717,7 @@ function critMessage(r, sc, idx) {
 }
 
 function drugWhyContent(d) {
-  const multi = d.groups.length > 1;
+  const multi = d.groups.length > 1 || Boolean(d.multi);
   return [
     ...d.groups.map((g, j) => h("span", { class: "drug-why", "data-testid": "drug-why-" + g.id, style: { display: multi || d.step ? "block" : "inline" } },
       multi ? h("b", {}, g.label + ": ") : null,
@@ -747,7 +747,7 @@ export async function debriefScreen(resultId) {
     const chosen = node?.options?.find((o) => o.id === s.optionId) || null;
     const title = node?.stepTitle ? stepName(node) : "";
     const wrong = !s.correct;
-    const drugWhy = drugDebrief(s, node);
+    const drugWhy = stepDebrief(s, node);
     const srcs = [...new Set([...(drugWhy && (drugWhy.text || drugWhy.sources.length) ? drugWhy.sources : [s.source]), wrong ? co?.source : null].filter(Boolean))];
     // tryb testowy: znaczniki recenzji przy kroku i przy opcjach
     const optNote = (o, who) => o ? h("div", { class: "rv-opt", "data-testid": `rv-opt-${o.id}` },
@@ -869,7 +869,7 @@ function debriefText(r, sc, sum) {
       const co = sc ? correctOption(sc, s.nodeId) : null;
       const lung = isLungAuscultation(sc?.nodes[s.nodeId]);
       const shown = (v) => lung ? lungDisplayText(v) : v;
-      const drugWhy = drugDebrief(s, sc?.nodes[s.nodeId]);
+      const drugWhy = stepDebrief(s, sc?.nodes[s.nodeId]);
       return [
         `Krok ${i + 1}: ${shown(s.nodeDescription)}`,
         `  Twoja decyzja: ${s.optionLabel}${s.correct ? " (poprawna)" : s.critical ? " (błąd krytyczny)" : " (błędna)"} · ${(s.decisionMs / 1000).toFixed(1)} s`,

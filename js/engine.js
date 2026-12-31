@@ -830,6 +830,9 @@ export function createEngine(scenario, options = {}) {
       const omittedCritical = (res.errors || []).some((e) => e.severity === "krytyczny" && ["skip", "group", "missing"].includes(e.kind));
       if (omittedCritical && stageDelta < -2) stageDelta = -2;
     }
+    // Build 87: zapis wybranych pozycji kroków wielokrotnego wyboru, tylko do omówienia (bez wpływu na ocenę).
+    if (["checklist", "handover"].includes(node.type)) step.selectedIds = [...(work.checked || [])];
+    else if (node.type === "assessment") step.selectedIds = assessmentState(node, work, el).actions.filter((x) => x.done).map((x) => x.id);
     if (node.type === "drugSelection") {
       const considered = consideredDrugs(node, work, timedOut);
       if (considered.length) step.consideredDrugs = considered;
