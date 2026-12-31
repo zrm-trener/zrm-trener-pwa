@@ -10,7 +10,7 @@ export const APP_SLOGAN = "Trening decyzji w karetce";
 
 // Podbijane przez tools/bump-version.sh razem z CACHE_VERSION w sw.js.
 export const APP_VERSION = "0.8.5";
-export const APP_BUILD = "87";
+export const APP_BUILD = "88";
 export const UPDATE_REQUIRED = "Zaktualizuj aplikację";
 const scenarioRequirements = new WeakMap();
 

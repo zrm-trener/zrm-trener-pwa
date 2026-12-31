@@ -1,0 +1,53 @@
+{
+  "files": [
+    {
+      "old": "scenarios/05-stan-padaczkowy-v2.9.json",
+      "new": "scenarios/05-stan-padaczkowy-v2.10.json",
+      "md5": "53829151b716b505aa9f6fbe92cb31aa",
+      "md": "05-stan-padaczkowy-v2.10.md",
+      "md5md": "592ca0c846258098f37fd2fdaf377fd5"
+    },
+    {
+      "old": "scenarios/07-wstrzas-krwotoczny-v2.9.json",
+      "new": "scenarios/07-wstrzas-krwotoczny-v2.10.json",
+      "md5": "acc0392edbe154faeaefa4e9381b2ef1",
+      "md": "07-wstrzas-krwotoczny-v2.10.md",
+      "md5md": "833827384b1b237993c1b34bca77d1ed"
+    },
+    {
+      "old": "scenarios/08-przedawkowanie-opioidow-v2.9.json",
+      "new": "scenarios/08-przedawkowanie-opioidow-v2.10.json",
+      "md5": "6425c8ea88346a17b9e2105cdf70457a",
+      "md": "08-przedawkowanie-opioidow-v2.10.md",
+      "md5md": "f7fc63061132350b39811d5236ff21f9"
+    },
+    {
+      "old": "scenarios/09-zaostrzenie-pochp-v5.18.json",
+      "new": "scenarios/09-zaostrzenie-pochp-v5.19.json",
+      "md5": "f31cb58d8c8f926d432c2333d548ecdf",
+      "md": "09-zaostrzenie-pochp-v5.19.md",
+      "md5md": "4c8d1fd1da3580b582034445fea66311"
+    },
+    {
+      "old": "scenarios/10-kolka-nerkowa-v2.13.json",
+      "new": "scenarios/10-kolka-nerkowa-v2.14.json",
+      "md5": "d6559ae8e72f5d6a592ef54d2714d1fd",
+      "md": "10-kolka-nerkowa-v2.14.md",
+      "md5md": "512eac46920c4daf2583f4ae49346025"
+    },
+    {
+      "old": "scenarios/11-pacjent-psychiatryczny-przymus-v1.7.json",
+      "new": "scenarios/11-pacjent-psychiatryczny-przymus-v1.8.json",
+      "md5": "372890afdb8ea156423d928accbb5b4e",
+      "md": "11-pacjent-psychiatryczny-przymus-v1.8.md",
+      "md5md": "741bbced38c0b2e80d885fb4bf2636f0"
+    },
+    {
+      "old": "scenarios/12-triage-zdarzenie-masowe-v1.9.json",
+      "new": "scenarios/12-triage-zdarzenie-masowe-v1.10.json",
+      "md5": "2d55cc795176222f0e8417444e9ab1b3",
+      "md": "12-triage-zdarzenie-masowe-v1.10.md",
+      "md5md": "29a57563a6f5785fc5ed0083ee850ee1"
+    }
+  ]
+}

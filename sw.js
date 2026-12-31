@@ -2,7 +2,7 @@
  * CACHE_VERSION podbija tools/bump-version.sh przy każdym wdrożeniu.
  * Nowy SW instaluje się w tle i CZEKA; aplikacja sama decyduje, kiedy go włączyć
  * (nigdy w trakcie scenariusza ani quizu) — wiadomość SKIP_WAITING. */
-const CACHE_VERSION = "zrm-trener-0.8.5-87";
+const CACHE_VERSION = "zrm-trener-0.8.5-88";
 const ASSETS = [
   "./",
   "./index.html",
@@ -113,6 +113,7 @@ const ASSETS = [
   "./scenarios/05-stan-padaczkowy-v2.7.json",
   "./scenarios/05-stan-padaczkowy-v2.8.json",
   "./scenarios/05-stan-padaczkowy-v2.9.json",
+  "./scenarios/05-stan-padaczkowy-v2.10.json",
   "./scenarios/06-pediatria-nzk-vf-v2.0.json",
   "./scenarios/06-pediatria-nzk-vf-v2.3.json",
   "./scenarios/06-pediatria-nzk-vf-v2.4.json",
@@ -129,6 +130,7 @@ const ASSETS = [
   "./scenarios/07-wstrzas-krwotoczny-v2.7.json",
   "./scenarios/07-wstrzas-krwotoczny-v2.8.json",
   "./scenarios/07-wstrzas-krwotoczny-v2.9.json",
+  "./scenarios/07-wstrzas-krwotoczny-v2.10.json",
   "./scenarios/08-przedawkowanie-opioidow-v2.0.json",
   "./scenarios/08-przedawkowanie-opioidow-v2.3.json",
   "./scenarios/08-przedawkowanie-opioidow-v2.4.json",
@@ -137,6 +139,7 @@ const ASSETS = [
   "./scenarios/08-przedawkowanie-opioidow-v2.7.json",
   "./scenarios/08-przedawkowanie-opioidow-v2.8.json",
   "./scenarios/08-przedawkowanie-opioidow-v2.9.json",
+  "./scenarios/08-przedawkowanie-opioidow-v2.10.json",
   // karta 09 (wersja testowa z banerem recenzji): karta, rysunki ampularium/tlenu, klatka v4 — offline
   "./scenarios/09-zaostrzenie-pochp-v5.8.json",
   "./scenarios/09-zaostrzenie-pochp-v5.11.json",
@@ -147,6 +150,7 @@ const ASSETS = [
   "./scenarios/09-zaostrzenie-pochp-v5.16.json",
   "./scenarios/09-zaostrzenie-pochp-v5.17.json",
   "./scenarios/09-zaostrzenie-pochp-v5.18.json",
+  "./scenarios/09-zaostrzenie-pochp-v5.19.json",
   "./scenarios/10-kolka-nerkowa.json",
   "./scenarios/10-kolka-nerkowa-v2.6.json",
   "./scenarios/10-kolka-nerkowa-v2.7.json",
@@ -156,12 +160,14 @@ const ASSETS = [
   "./scenarios/10-kolka-nerkowa-v2.11.json",
   "./scenarios/10-kolka-nerkowa-v2.12.json",
   "./scenarios/10-kolka-nerkowa-v2.13.json",
+  "./scenarios/10-kolka-nerkowa-v2.14.json",
   "./scenarios/11-pacjent-psychiatryczny-przymus-v1.0.json",
   "./scenarios/11-pacjent-psychiatryczny-przymus-v1.3.json",
   "./scenarios/11-pacjent-psychiatryczny-przymus-v1.4.json",
   "./scenarios/11-pacjent-psychiatryczny-przymus-v1.5.json",
   "./scenarios/11-pacjent-psychiatryczny-przymus-v1.6.json",
   "./scenarios/11-pacjent-psychiatryczny-przymus-v1.7.json",
+  "./scenarios/11-pacjent-psychiatryczny-przymus-v1.8.json",
   "./scenarios/12-triage-zdarzenie-masowe-v1.0.json",
   "./scenarios/12-triage-zdarzenie-masowe-v1.3.json",
   "./scenarios/12-triage-zdarzenie-masowe-v1.4.json",
@@ -170,6 +176,7 @@ const ASSETS = [
   "./scenarios/12-triage-zdarzenie-masowe-v1.7.json",
   "./scenarios/12-triage-zdarzenie-masowe-v1.8.json",
   "./scenarios/12-triage-zdarzenie-masowe-v1.9.json",
+  "./scenarios/12-triage-zdarzenie-masowe-v1.10.json",
   "./scenarios/grafika/ampularium/manifest.json",
   "./scenarios/grafika/ampularium/ampularium-substancje-v4.json",
   "./scenarios/grafika/ampularium/ampularium-styl-v3.css",
