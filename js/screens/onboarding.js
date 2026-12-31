@@ -8,8 +8,7 @@ import { onStatsConsentGranted } from "../backend.js";
 
 export function splash() {
   return h("div", { class: "splash", "data-screen": "splash", role: "status" },
-    logo(),
-    h("h1", { class: "display" }, APP_NAME),
+    h("h1", { class: "display splash-brand" }, logo({ horizontal: true })),
     h("p", { style: { fontWeight: 700 } }, APP_SLOGAN),
     h("div", { class: "sbar", "aria-hidden": "true" }, h("i")),
     h("p", { class: "small" }, humor("splash")),

@@ -33,8 +33,8 @@
   --safe-t: env(safe-area-inset-top, 0px);
   color-scheme: light dark;
 }
-:root[data-mode="light"] { --logo-dot: #005ac1; color-scheme: light; }
-:root[data-mode="dark"] { --logo-dot: #f6e600; color-scheme: dark; }
+:root[data-mode="light"] { color-scheme: light; }
+:root[data-mode="dark"] { color-scheme: dark; }
 :root[data-text="large"] { font-size: 112.5%; }
 :root[data-contrast="high"] { --outline-variant: var(--outline); }
 :root[data-contrast="high"][data-mode="light"] { --on-surface-variant: #1a1c1e; --outline: #41474f; }
@@ -72,7 +72,16 @@ h1, h2, h3, p { margin: 0; }
 .topbar.back { padding-left: 4px; }
 .topbar h1 { font-size: var(--fs-h2); font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .brand { display: flex; align-items: center; gap: 8px; flex: 1; font-weight: 800; font-size: 1.25rem; }
-.brand .logo { width: 26px; height: 26px; color: var(--on-surface); }
+.logo-horizontal { --logo-width: 168px; --logo-height: calc(var(--logo-width) * 160 / 538); display: inline-block; flex: none; width: var(--logo-width); margin: calc(var(--logo-height) / 4); }
+.logo-horizontal img { display: block; width: 100%; height: auto; aspect-ratio: 538 / 160; object-fit: contain; }
+:root[data-mode="light"] .logo-horizontal .logo-dark { display: none; }
+:root[data-mode="dark"] .logo-horizontal .logo-light { display: none; }
+.logo-sign { display: inline-flex; flex: none; padding: 6px; }
+.logo-sign img { display: block; width: 24px; height: 24px; aspect-ratio: 1; object-fit: contain; }
+.logo-sign-about { padding: 12px; }
+.logo-sign-about img { width: 48px; height: 48px; }
+.splash .splash-brand { display: flex; justify-content: center; line-height: 0; }
+.splash .logo-horizontal { --logo-width: 240px; }
 .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--secondary-container); color: var(--on-secondary-container); border: 0; font-weight: 700; display: grid; place-items: center; cursor: pointer; margin: 4px; }
 .avatar-wrap { width: var(--tap); height: var(--tap); display: grid; place-items: center; border: 0; background: none; padding: 0; cursor: pointer; border-radius: 50%; }
 .icon-btn { width: var(--tap); height: var(--tap); border: 0; border-radius: 50%; background: transparent; display: inline-grid; place-items: center; cursor: pointer; color: var(--on-surface); flex: none; }
@@ -196,7 +205,6 @@ dl { margin: 0; }
 /* ---------- onboarding / splash ---------- */
 .splash { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #f6e600; color: #1f1c00; text-align: center; padding: 24px; }
 :root[data-mode="dark"] .splash { background: #121316; color: #fff; }
-.splash .logo { width: 96px; height: 96px; }
 .splash .sbar { width: 160px; height: 6px; border-radius: 3px; background: rgba(0,0,0,.15); overflow: hidden; margin-top: 40px; }
 .splash .sbar i { display: block; height: 100%; width: 40%; background: currentColor; animation: load 1.2s var(--ease) infinite; }
 @keyframes load { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
@@ -377,7 +385,6 @@ body.is-offline:has([data-screen="decyzja"]) .screen { min-height: 100dvh; }
 .big-circle .mark, .state-icon .mark { width: 64px; height: 64px; }
 .big-circle svg, .state-icon svg { width: 64px; height: 64px; }
 .state-icon { justify-self: start; }
-.hero .logo { width: 24px; height: 24px; flex: none; }
 /* W2/W3/W8: pasek akcji przyklejony do dołu */
 .actionbar { position: sticky; bottom: 0; z-index: 4; display: flex; flex-direction: column; gap: 8px; margin: 8px -16px calc(-1 * var(--actionbar-h, 8rem)); padding: 12px 16px calc(12px + var(--safe-b)); background: var(--surface); box-shadow: 0 -1px 0 var(--outline-variant); }
 /* N1: rezerwa pod przyklejonym paskiem, żeby treść (Powtórz, nota, parametry) dawała się przewinąć w całości nad nim */
