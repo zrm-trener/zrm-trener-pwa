@@ -2,7 +2,7 @@
  * CACHE_VERSION podbija tools/bump-version.sh przy każdym wdrożeniu.
  * Nowy SW instaluje się w tle i CZEKA; aplikacja sama decyduje, kiedy go włączyć
  * (nigdy w trakcie scenariusza ani quizu) — wiadomość SKIP_WAITING. */
-const CACHE_VERSION = "zrm-trener-0.8.5-88";
+const CACHE_VERSION = "zrm-trener-0.8.5-89";
 const ASSETS = [
   "./",
   "./index.html",
@@ -73,6 +73,7 @@ const ASSETS = [
   "./scenarios/01-nzk-vf-v2.7.json",
   "./scenarios/01-nzk-vf-v2.8.json",
   "./scenarios/01-nzk-vf-v2.9.json",
+  "./scenarios/01-nzk-vf-v2.10.json",
   "./scenarios/02-anafilaksja.json",
   "./scenarios/02-anafilaksja-v2.0.json",
   "./scenarios/02-anafilaksja-v2.3.json",
@@ -83,6 +84,7 @@ const ASSETS = [
   "./scenarios/02-anafilaksja-v2.8.json",
   "./scenarios/02-anafilaksja-v2.9.json",
   "./scenarios/02-anafilaksja-v2.10.json",
+  "./scenarios/02-anafilaksja-v2.11.json",
   "./scenarios/03-hipoglikemia.json",
   "./scenarios/03-hipoglikemia-v2.0.json",
   "./scenarios/03-hipoglikemia-v2.3.json",
@@ -92,6 +94,7 @@ const ASSETS = [
   "./scenarios/03-hipoglikemia-v2.7.json",
   "./scenarios/03-hipoglikemia-v2.8.json",
   "./scenarios/03-hipoglikemia-v2.9.json",
+  "./scenarios/03-hipoglikemia-v2.10.json",
   "./scenarios/04-stemi-dolny.json",
   "./scenarios/04-stemi-dolny-v2.0.json",
   "./scenarios/04-stemi-dolny-v2.3.json",
@@ -101,6 +104,7 @@ const ASSETS = [
   "./scenarios/04-stemi-dolny-v2.7.json",
   "./scenarios/04-stemi-dolny-v2.8.json",
   "./scenarios/04-stemi-dolny-v2.9.json",
+  "./scenarios/04-stemi-dolny-v2.10.json",
   "./scenarios/05-stan-padaczkowy.json",
   "./scenarios/06-pediatria-nzk-vf.json",
   "./scenarios/07-wstrzas-krwotoczny.json",
@@ -114,6 +118,7 @@ const ASSETS = [
   "./scenarios/05-stan-padaczkowy-v2.8.json",
   "./scenarios/05-stan-padaczkowy-v2.9.json",
   "./scenarios/05-stan-padaczkowy-v2.10.json",
+  "./scenarios/05-stan-padaczkowy-v2.11.json",
   "./scenarios/06-pediatria-nzk-vf-v2.0.json",
   "./scenarios/06-pediatria-nzk-vf-v2.3.json",
   "./scenarios/06-pediatria-nzk-vf-v2.4.json",
@@ -122,6 +127,7 @@ const ASSETS = [
   "./scenarios/06-pediatria-nzk-vf-v2.7.json",
   "./scenarios/06-pediatria-nzk-vf-v2.8.json",
   "./scenarios/06-pediatria-nzk-vf-v2.9.json",
+  "./scenarios/06-pediatria-nzk-vf-v2.10.json",
   "./scenarios/07-wstrzas-krwotoczny-v2.0.json",
   "./scenarios/07-wstrzas-krwotoczny-v2.3.json",
   "./scenarios/07-wstrzas-krwotoczny-v2.4.json",
@@ -131,6 +137,7 @@ const ASSETS = [
   "./scenarios/07-wstrzas-krwotoczny-v2.8.json",
   "./scenarios/07-wstrzas-krwotoczny-v2.9.json",
   "./scenarios/07-wstrzas-krwotoczny-v2.10.json",
+  "./scenarios/07-wstrzas-krwotoczny-v2.11.json",
   "./scenarios/08-przedawkowanie-opioidow-v2.0.json",
   "./scenarios/08-przedawkowanie-opioidow-v2.3.json",
   "./scenarios/08-przedawkowanie-opioidow-v2.4.json",
@@ -140,6 +147,7 @@ const ASSETS = [
   "./scenarios/08-przedawkowanie-opioidow-v2.8.json",
   "./scenarios/08-przedawkowanie-opioidow-v2.9.json",
   "./scenarios/08-przedawkowanie-opioidow-v2.10.json",
+  "./scenarios/08-przedawkowanie-opioidow-v2.11.json",
   // karta 09 (wersja testowa z banerem recenzji): karta, rysunki ampularium/tlenu, klatka v4 — offline
   "./scenarios/09-zaostrzenie-pochp-v5.8.json",
   "./scenarios/09-zaostrzenie-pochp-v5.11.json",
@@ -151,6 +159,7 @@ const ASSETS = [
   "./scenarios/09-zaostrzenie-pochp-v5.17.json",
   "./scenarios/09-zaostrzenie-pochp-v5.18.json",
   "./scenarios/09-zaostrzenie-pochp-v5.19.json",
+  "./scenarios/09-zaostrzenie-pochp-v5.20.json",
   "./scenarios/10-kolka-nerkowa.json",
   "./scenarios/10-kolka-nerkowa-v2.6.json",
   "./scenarios/10-kolka-nerkowa-v2.7.json",
@@ -161,6 +170,7 @@ const ASSETS = [
   "./scenarios/10-kolka-nerkowa-v2.12.json",
   "./scenarios/10-kolka-nerkowa-v2.13.json",
   "./scenarios/10-kolka-nerkowa-v2.14.json",
+  "./scenarios/10-kolka-nerkowa-v2.15.json",
   "./scenarios/11-pacjent-psychiatryczny-przymus-v1.0.json",
   "./scenarios/11-pacjent-psychiatryczny-przymus-v1.3.json",
   "./scenarios/11-pacjent-psychiatryczny-przymus-v1.4.json",
@@ -177,6 +187,7 @@ const ASSETS = [
   "./scenarios/12-triage-zdarzenie-masowe-v1.8.json",
   "./scenarios/12-triage-zdarzenie-masowe-v1.9.json",
   "./scenarios/12-triage-zdarzenie-masowe-v1.10.json",
+  "./scenarios/12-triage-zdarzenie-masowe-v1.11.json",
   "./scenarios/grafika/ampularium/manifest.json",
   "./scenarios/grafika/ampularium/ampularium-substancje-v4.json",
   "./scenarios/grafika/ampularium/ampularium-styl-v3.css",
