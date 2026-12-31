@@ -37,7 +37,7 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const BASE = "http://127.0.0.1:" + server.address().port + "/";
 const crypto=await import('node:crypto');
-const manifest=json('tools/md5-0.8.5-93.json');
+const manifest=json('tools/md5-0.8.5-94.json');
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const md5=b=>crypto.createHash('md5').update(b).digest('hex');
 const idx=json('scenarios/index.json');
