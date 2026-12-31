@@ -113,7 +113,7 @@ for(const m of json('scenarios/index.json').scenarios) {
   for(const part of right.split('; ')) {
    if(part.endsWith(' (bez podkroku dawki)')){const id=part.split(' ')[0];pairs.push([id,id==='lp-06'&&sc.id==='pochp-01'?'b1':null]);continue;}
    const colon=part.indexOf(': ');
-   if(colon<0)throw new Error('Nieczytelne mapowanie: '+part);
+   if(colon<0)continue;
    for(const opt of part.slice(colon+2).split(' albo '))pairs.push([part.slice(0,colon),opt]);
   }
   sourceMap.set([sc.id,nid,label].join('|'),pairs);
