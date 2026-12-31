@@ -108,7 +108,7 @@ check("K07: a-neuro i a-uraz wymagane w krok-1; krok-7.selection.maxItems=1; lp-
   const eng = createEngine(dCopy, { variant: "A" });
   eng.pickDrug("lp-28");
   eng.pickDrug("lp-16");
-  assert.equal(eng.snapshot().work.drugs.length, 1, "maxItems=1 powinno zablokować drugi lek");
+  assert.equal(eng.getSnapshot().work.drugs.length, 1, "maxItems=1 powinno zablokować drugi lek");
 });
 
 check("K08: glikemia missingCritical:false w krok-1; paramsAfter w krok-3/3v opcja a; rezerwuar 1-7 niekrytyczny, 9-15 poprawny, wartość 8 poza skalą", () => {
@@ -133,7 +133,7 @@ check("K08: glikemia missingCritical:false w krok-1; paramsAfter w krok-3/3v opc
   const dCopy = structuredClone(d);
   dCopy.startNodeId = "krok-7";
   const eng = createEngine(dCopy, { variant: "A" });
-  eng.pickDevice("rezerwuar");
+  eng.setDevice("rezerwuar");
   assert.throws(() => eng.setFlow(8), /nie jest dostępny/);
 });
 
