@@ -119,6 +119,14 @@ for(const m of newIndex){
          if(error.kind==='drug'&&error.id===item.id&&error.label===item.label)error.label=it.label;
         }
        }
+       // Build 85: House rozwinął nazwę PRC w źródłach. Pozostałe skutki muszą być identyczne.
+       const oldErrors=ar.debrief.errors||[], newErrors=br.debrief.errors||[];
+       if(oldErrors.length===newErrors.length)oldErrors.forEach((error,i)=>{
+        const next=newErrors[i];
+        if(typeof error.source==='string'&&typeof next.source==='string'&&
+           error.source.replaceAll('ERC i PRC nie zatwierdziły tego materiału','ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału')===next.source)
+          error.source=next.source;
+       });
        const diff=Object.keys(ar).filter(k=>!eq(ar[k],br[k]));
        const textDiff=Object.keys(ad).filter(k=>!eq(ad[k],bd[k]));
        check(name+"/"+(dose||"bez podkroku")+": skutki jak w -81 z dawką",diff.length===0,
@@ -145,6 +153,19 @@ for(const m of newIndex){
       O.clock.t=100000+Number(n.timeLimitSec)*1000;O.e.expireTimer();
       const F=prepare(NEW,f,nid,variant);give(F,it);F.clock.t=100000+Number(n.timeLimitSec)*1000;F.e.expireTimer();
       const tr=result(T),nr=result(N),or=result(O),fr=result(F);
+      // Build 85: w limicie czasu część źródeł również rozwija nazwę PRC.
+      const oldTimeout=or.debrief.errors||[],newTimeout=tr.debrief.errors||[];
+      const short='ERC i PRC nie zatwierdziły tego materiału';
+      const long='ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału';
+      if(oldTimeout.length===newTimeout.length)oldTimeout.forEach((error,i)=>{
+       const next=newTimeout[i];
+       if(typeof error.source!=='string'||typeof next.source!=='string'||error.source===next.source)return;
+       let variants=[''];
+       const parts=error.source.split(short);
+       variants=[parts[0]];
+       for(let j=1;j<parts.length;j++)variants=variants.flatMap(v=>[v+short+parts[j],v+long+parts[j]]);
+       if(variants.includes(next.source))error.source=next.source;
+      });
       check(name+": timeout przy braku dawki jak w -81",eq(tr,or),Object.keys(tr).filter(k=>!eq(tr[k],or[k])).map(k=>({k,old:or[k],new:tr[k]})));
       timeouts.push({card:c,node:nid,variant,id:it.id,correct:Boolean(it.correct),neutral:Boolean(it.neutral),
        ended:th.timedOut===true,given:(th.details?.given||[]).map(g=>g.itemId||g.id),

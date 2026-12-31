@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "source": "karty/01-nzk-vf-v2.7.json",
+      "old": "scenarios/01-nzk-vf-v2.6.json",
+      "new": "scenarios/01-nzk-vf-v2.7.json",
+      "md5": "1448ad09f4a6f76faa55d23041594d38"
+    },
+    {
+      "source": "karty/02-anafilaksja-v2.8.json",
+      "old": "scenarios/02-anafilaksja-v2.7.json",
+      "new": "scenarios/02-anafilaksja-v2.8.json",
+      "md5": "ae5981f34941dbc0388b2b40d4ef7d35"
+    },
+    {
+      "source": "karty/03-hipoglikemia-v2.7.json",
+      "old": "scenarios/03-hipoglikemia-v2.6.json",
+      "new": "scenarios/03-hipoglikemia-v2.7.json",
+      "md5": "28a592506846950a8754b5d4f514a137"
+    },
+    {
+      "source": "karty/04-stemi-dolny-v2.7.json",
+      "old": "scenarios/04-stemi-dolny-v2.6.json",
+      "new": "scenarios/04-stemi-dolny-v2.7.json",
+      "md5": "84d56d7848ecee92ef42db13c225a858"
+    },
+    {
+      "source": "karty/05-stan-padaczkowy-v2.7.json",
+      "old": "scenarios/05-stan-padaczkowy-v2.6.json",
+      "new": "scenarios/05-stan-padaczkowy-v2.7.json",
+      "md5": "1bb68eb15f9a692573559f4e7cd43280"
+    },
+    {
+      "source": "karty/06-pediatria-nzk-vf-v2.8.json",
+      "old": "scenarios/06-pediatria-nzk-vf-v2.7.json",
+      "new": "scenarios/06-pediatria-nzk-vf-v2.8.json",
+      "md5": "1336aee84ce7abfa45e9f47c2159b603"
+    },
+    {
+      "source": "karty/07-wstrzas-krwotoczny-v2.7.json",
+      "old": "scenarios/07-wstrzas-krwotoczny-v2.6.json",
+      "new": "scenarios/07-wstrzas-krwotoczny-v2.7.json",
+      "md5": "acd599c4e2cb1b4c447807061b3a3a81"
+    },
+    {
+      "source": "karty/08-przedawkowanie-opioidow-v2.7.json",
+      "old": "scenarios/08-przedawkowanie-opioidow-v2.6.json",
+      "new": "scenarios/08-przedawkowanie-opioidow-v2.7.json",
+      "md5": "f7e2286ed6e404499f54a119ec739a6b"
+    },
+    {
+      "source": "karty/09-zaostrzenie-pochp-v5.16.json",
+      "old": "scenarios/09-zaostrzenie-pochp-v5.15.json",
+      "new": "scenarios/09-zaostrzenie-pochp-v5.16.json",
+      "md5": "e4882bb4edd29c84d62b2404148d0e2e"
+    },
+    {
+      "source": "karty/10-kolka-nerkowa-v2.11.json",
+      "old": "scenarios/10-kolka-nerkowa-v2.10.json",
+      "new": "scenarios/10-kolka-nerkowa-v2.11.json",
+      "md5": "e23cb5cc692971cfd150dcaf48839b0e"
+    },
+    {
+      "source": "karty/11-pacjent-psychiatryczny-przymus-v1.5.json",
+      "old": "scenarios/11-pacjent-psychiatryczny-przymus-v1.4.json",
+      "new": "scenarios/11-pacjent-psychiatryczny-przymus-v1.5.json",
+      "md5": "6ae63a01e3218cd49608869b8d39bd5d"
+    },
+    {
+      "source": "karty/12-triage-zdarzenie-masowe-v1.7.json",
+      "old": "scenarios/12-triage-zdarzenie-masowe-v1.6.json",
+      "new": "scenarios/12-triage-zdarzenie-masowe-v1.7.json",
+      "md5": "881b7948fec7a5a18e858c4bc556d030"
+    }
+  ]
+}

@@ -257,3 +257,158 @@ export function createSourceDeduplicator() {
     return removed ? result.trim() : original;
   };
 }
+
+/** Build 85: całe zdania i formuły; ignorujemy tylko różnice w spacjach i końcowej interpunkcji. */
+export const exactSourceKey = (value) => String(value ?? "")
+  .replace(/\s+/gu, " ")
+  .trim()
+  .replace(/[\s.;,:!?·]+$/u, "")
+  .trim();
+
+const FORMULA_BEGIN = /(?:Opracowanie własne|opracowanie własne|Oparte na|Ścieżka po nagłym zatrzymaniu krążenia jest oparta|Ścieżki dotyczące anafilaksji i zatrzymania krążenia są oparte)/gu;
+const FORMULA_END = /nie zatwierdzi(?:ł|ła|ły|li|ło) tego materiału/gu;
+
+/** Wyodrębnia całe formuły, również te złożone z kilku zdań (K09, K10). */
+export function extractSourceFormulas(value) {
+  const text = String(value ?? "");
+  const out = [];
+  let cursor = 0;
+  const endRe = new RegExp(FORMULA_END.source, "gu");
+  let end;
+  while ((end = endRe.exec(text))) {
+    const before = text.slice(cursor, end.index);
+    const starts = [...before.matchAll(new RegExp(FORMULA_BEGIN.source, "gu"))].map((m) => cursor + m.index);
+    let start = -1;
+    for (const s of starts) {
+      if (s < cursor) continue;
+      const prefix = text.slice(cursor, s);
+      if (prefix.trim() === "" || /(?:[.;!?·:]|\n)\s*$/u.test(prefix)) {
+        // Pierwszy początek po granicy; kolejny wewnątrz formuły byłby nietypowy.
+        if (start < 0) start = s;
+        else {
+          // Nowy początek po zakończonym innym zdaniu: wybierz późniejszy, jeśli wcześniejszy nie jest formułą.
+          const between = text.slice(start, s);
+          if (!/to adaptacja dydaktyczna z uproszczeniami[.] \s*$/u.test(between) && /[.]\s+$/u.test(between)) {
+            // formuły K09 i K10 kończą pierwszą część przed zdaniem o autorach
+            start = s;
+          }
+        }
+      }
+    }
+    const finish = end.index + end[0].length;
+    if (start >= 0) {
+      out.push({ start, end: finish, text: text.slice(start, finish) });
+      cursor = finish;
+    }
+  }
+  return out;
+}
+
+function sourceListParts(value) {
+  const text = String(value ?? "");
+  const out = [];
+  let depth = 0, start = 0;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === "(") depth++;
+    else if (ch === ")") depth = Math.max(0, depth - 1);
+    else if ((ch === ";" || ch === "·") && depth === 0 && /\s/u.test(text[i + 1] || "")) {
+      const part = text.slice(start, i);
+      for (const s of splitSourceSentences(part)) out.push(s);
+      start = i + 1;
+    }
+  }
+  for (const s of splitSourceSentences(text.slice(start))) out.push(s);
+  return out.filter(Boolean);
+}
+
+/**
+ * Jedna lista tekstów -> pozostała treść oraz unikalne formuły do umieszczenia na końcu.
+ * Różne formuły pozostają osobne i całe.
+ */
+export function collectSourceTexts(values) {
+  const seen = new Set();
+  const formulas = new Map();
+  const parts = [];
+  for (const value of values) {
+    const text = String(value ?? "");
+    const body = [];
+    const addBody = (raw) => {
+      const cleaned = raw.trim().replace(/^[;·]+\s*/u, "").replace(/[\s;·]+$/u, "").trim();
+      if (!cleaned) return;
+      for (const s of sourceListParts(cleaned)) {
+        const key = exactSourceKey(s);
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        body.push(s.trim());
+      }
+    };
+    let cursor = 0;
+    for (const f of extractSourceFormulas(text)) {
+      let before = text.slice(cursor, f.start);
+      let formula = f.text;
+      // Etykieta wprowadzająca, np. K11 „Elementy resuscytacji:”.
+      const label = before.match(/(?:^|[.;!?]\s*)([^.;!?]+?:)\s*$/u);
+      let intro = "";
+      if (label && /^(?:Elementy resuscytacji:|Źródło:|Źródła:)$/u.test(label[1].trim())) {
+        if (label[1].trim() === "Elementy resuscytacji:") {
+          intro = label[1].trim() + " ";
+          before = before.slice(0, before.lastIndexOf(label[1]));
+        }
+      }
+      addBody(before);
+      cursor = f.end;
+      const punct = text.slice(cursor).match(/^[.!?]+/u);
+      if (punct) {
+        formula += punct[0];
+        cursor += punct[0].length;
+      }
+      const key = exactSourceKey(intro + formula);
+      if (!formulas.has(key)) formulas.set(key, intro + formula);
+    }
+    addBody(text.slice(cursor));
+    parts.push(body);
+  }
+  return { parts, formulas: [...formulas.values()] };
+}
+
+function joinSourceParts(parts) {
+  let out = "";
+  for (const p of parts) {
+    if (!p) continue;
+    if (!out) { out = p; continue; }
+    if (/[.!?][”"»’)]*$/u.test(out)) out += " " + p;
+    else out += "; " + p;
+  }
+  return out;
+}
+
+export function joinWithFormulas(body, formulas) {
+  const first = String(body || "").trim();
+  const fs = formulas.map((f) => /[.!?]$/u.test(f) ? f : f + ".");
+  if (!fs.length) return first;
+  if (!first) return fs.join(" ");
+  const lead = /[.!?…:]$/u.test(first) ? first : first + ".";
+  return lead + " " + fs.join(" ");
+}
+
+/** Tekst do wyświetlenia: unikalna treść, a formuły raz na końcu. Zapis kroku pozostaje bez zmian. */
+export function dedupeExplanation(value) {
+  if (typeof value !== "string" || !value.trim()) return value;
+  const { parts, formulas } = collectSourceTexts([value]);
+  const body = joinSourceParts(parts[0]);
+  if (!formulas.length) {
+    const count = sourceListParts(value).length;
+    return parts[0].length === count ? value : body;
+  }
+  return joinWithFormulas(body, formulas);
+}
+
+/** Lista źródeł; formuły zostają wyodrębnione do wspólnego końca listy. */
+export function dedupeSourceList(values) {
+  const list = (values || []).filter((v) => typeof v === "string" && v.trim());
+  if (!list.length) return { sources: [], formulas: [], text: "" };
+  const { parts, formulas } = collectSourceTexts(list);
+  const sources = parts.map((p) => joinSourceParts(p)).filter(Boolean);
+  return { sources, formulas, text: joinWithFormulas(joinSourceParts(sources), formulas) };
+}

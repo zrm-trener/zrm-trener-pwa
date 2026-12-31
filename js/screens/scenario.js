@@ -13,7 +13,7 @@ const roleOk = (sc) => typeof sc.playerRole === "string" && sc.playerRole.trim()
 import { loadGrafika } from "./ampularium.js";
 import { loadDesigner, setChestKey, selectDrawing } from "./anatomy-svg.js";
 import { verdict, ruleText } from "../scoring.js";
-import { sourceInfo, withDot, createSourceDeduplicator, normalizeReviewers, credibilityText, credibilityList } from "../sources.js";
+import { dedupeExplanation, dedupeSourceList, sourceInfo, withDot, createSourceDeduplicator, normalizeReviewers, credibilityText, credibilityList } from "../sources.js";
 import { dispatchOf, createEngine } from "../engine.js";
 import { getState, updateState, saveResult, resultFromSnapshot, saveSession, loadSession, clearSession, loadResults, addReview, markActiveToday, todayKey } from "../storage.js";
 import { T } from "../legal.js";
@@ -170,7 +170,7 @@ export async function briefingScreen(id, query) {
         runtime.play = null;
         go(`#/gra/${sc.id}${daily ? "?dzienna=1" : ""}`);
       } }, icon("play"), "Start"),
-      h("p", { class: "xs muted", style: { textAlign: "center" }, "data-testid": "t17" }, `${withDot(src.short || T.ERC_LABEL)} ${src.t17(sc.contentUpdated, sc.version)}`)),
+      h("p", { class: "xs muted", style: { textAlign: "center" }, "data-testid": "t17" }, `${dedupeBriefingSources(src, sc)}`)),
   ], { backTo: "#/testy", closeIcon: true, actions: [h("button", { class: "icon-btn", "aria-label": "ⓘ Źródło dźwięku", onclick: soundSourceSheet }, icon("volume"))] });
   // hash jest już nowy, gdy router woła _onLeave: przy Starcie (#/gra/...) zostawiamy inSession
   el._onLeave = () => { if (!/^#\/gra\//.test(location.hash)) runtime.inSession = false; };
@@ -456,7 +456,7 @@ export async function playScreen(id, query) {
           chosen ? h("p", { class: "small", "data-testid": "critical-end-choice" }, chosen) : null,
         ], { variant: "card", role: "alert", testid: "wenfl-critical-end", className: "wenfl--critical-end" }),
         expl.length ? h("div", { class: "crit-box", "data-testid": "critical-end-explain" }, expl.map((t) => h("p", { class: "small" }, t))) : null,
-        srcs.length ? h("div", { class: "row", style: { flexWrap: "wrap", gap: "6px" }, "data-testid": "critical-end-source" }, srcs.map((t) => h("span", { class: "src-chip" }, icon("doc"), t))) : null,
+        srcs.length ? h("div", { class: "row", style: { flexWrap: "wrap", gap: "6px" }, "data-testid": "critical-end-source" }, sourceChips(srcs)) : null,
         h("p", { class: "xs", "data-testid": "critical-end-note" }, PASS_RULE.note),
         h("div", { class: "spacer" }),
         h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": "critical-end-debrief", onclick: () => { ov.remove(); overlayOpen = false; pendingCritical = null; finish(engine.getSnapshot()); } }, "Zobacz omówienie"),
@@ -617,6 +617,23 @@ export async function playScreen(id, query) {
   return root;
 }
 
+/** Lista źródeł: unikalne cytowania, a pełne formuły raz na końcu. */
+function sourceChips(values, testid = null) {
+  const list = (values || []).filter((v) => typeof v === "string" && v.trim());
+  if (!list.length) return [];
+  const d = dedupeSourceList(list);
+  const attrs = () => ({ class: "src-chip", ...(testid ? { "data-testid": testid } : {}) });
+  return [
+    ...d.sources.map((s) => h("span", attrs(), icon("doc"), s)),
+    ...d.formulas.map((f) => h("span", { class: "src-chip src-formula-chip", "data-testid": "source-formula-end" }, icon("doc"), withDot(f))),
+  ];
+}
+
+/** Briefing: formuły źródeł trafiają na koniec informacji o źródłach. */
+function dedupeBriefingSources(src, sc) {
+  return dedupeSourceList([withDot(src.short || T.ERC_LABEL), src.t17(sc.contentUpdated, sc.version)]).text;
+}
+
 /** Formuła źródeł scenariusza (pole sourceFormula): krótka, pełna i aktywne linki, jeśli licencja ich wymaga. DOI zostaje tekstem. */
 export function sourceBlock(sc, { full = true } = {}) {
   const src = sourceInfo(sc);
@@ -639,13 +656,19 @@ function sourceSection(sc) {
   const doi = block.querySelector('[data-testid="src-doi"]');
   const ids = sourceInfo(sc).doi;
   if (doi && Array.isArray(ids)) doi.textContent = "DOI: " + ids.join(", ");
-  // Krótka i pełna formuła często zawierają te same zdania. Zachowaj pierwsze wystąpienie,
-  // a unikalne zdania (w tym notę prawną) pozostaw widoczne. Linki i inne ekrany bez zmian.
-  const dedupe = createSourceDeduplicator();
-  for (const el of block.querySelectorAll('[data-testid="src-short"], [data-testid="src-full"]')) {
-    const unique = dedupe(el.textContent);
-    if (!unique.trim()) el.remove();
-    else if (unique !== el.textContent) el.textContent = unique;
+  // Krótka i pełna formuła stanowią jedną listę: unikalne zdania, pełne formuły na końcu.
+  const els = [...block.querySelectorAll('[data-testid="src-short"], [data-testid="src-full"]')];
+  const values = els.map((el) => el.textContent);
+  const result = dedupeSourceList(values).text;
+  els.forEach((el, i) => {
+    if (i === 0) el.textContent = result;
+    else el.remove();
+  });
+  // DOI i odnośniki są częścią listy źródeł; formuły pozostają na samym końcu.
+  if (els.length && dedupeSourceList(values).formulas.length) {
+    for (const extra of block.querySelectorAll('[data-testid="src-doi"], [data-testid="src-links"]')) {
+      block.insertBefore(extra, els[0]);
+    }
   }
   return h("section", { class: "card", "data-testid": "cred-sources" }, h("b", {}, "Źródła tego scenariusza"), block);
 }
@@ -688,8 +711,8 @@ function critMessage(r, sc, idx) {
   const what = st.timedOut && !critErrs.length ? (sc?.nodes[st.nodeId]?.timeout?.criticalLabel || "brak decyzji w limicie czasu") : critErrs.length ? critErrs.map((e) => e.label).join("; ") : st.optionLabel;
   return h("div", { class: "crit-box", role: "alert", "data-testid": "crit-msg" },
     h("div", { class: "row" }, h("span", { style: { color: "var(--krytycznie-main)", "--ico-on": "var(--krytycznie-on)" } }, icon("octagon")), h("b", {}, `Błąd krytyczny w kroku ${idx + 1}`)),
-    h("p", { class: "small" }, `${what}. `, h("b", {}, "Dlaczego: "), (st.criticalExplain || []).find((t) => typeof t === "string" && t.trim()) || critErrs.find((e) => e.explanation)?.explanation || co?.explanation || st.explanation || "[wyjaśnienie — po recenzji klinicznej]"),
-    (() => { const srcs = [...new Set([...(st.criticalSources || []), st.source, ...critErrs.map((e) => e.source)].filter((t) => typeof t === "string" && t.trim()))]; return srcs.length ? h("div", { class: "row", style: { flexWrap: "wrap", gap: "6px" } }, srcs.map((t) => h("span", { class: "src-chip", "data-testid": "crit-source" }, icon("doc"), t))) : null; })());
+    h("p", { class: "small" }, `${what}. `, h("b", {}, "Dlaczego: "), dedupeExplanation((st.criticalExplain || []).find((t) => typeof t === "string" && t.trim()) || critErrs.find((e) => e.explanation)?.explanation || co?.explanation || st.explanation || "[wyjaśnienie — po recenzji klinicznej]")),
+    (() => { const srcs = [...new Set([...(st.criticalSources || []), st.source, ...critErrs.map((e) => e.source)].filter((t) => typeof t === "string" && t.trim()))]; return srcs.length ? h("div", { class: "row", style: { flexWrap: "wrap", gap: "6px" } }, sourceChips(srcs, "crit-source")) : null; })());
 }
 
 export async function debriefScreen(resultId) {
@@ -735,14 +758,14 @@ export async function debriefScreen(resultId) {
       s.als ? h("p", { class: "xs muted" }, "Krok ścieżki ALS (po NZK).") : null,
       s.arrestMidStep ? h("p", { class: "info-box small", "data-testid": `arrest-midstep-${i + 1}` }, icon("warn"), h("span", {}, "Nagłe zatrzymanie krążenia nastąpiło w trakcie tego kroku — po błędzie krytycznym krok został przerwany.")) : null,
       // uzasadnienia dosłownie z pliku (także „[BRAK UZASADNIENIA W KARCIE…]” i „[Wyprowadzone…]”)
-      s.correct ? h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, "Dlaczego: "), (isLungAuscultation(node) ? lungDisplayText(s.explanation) : s.explanation))
-        : [h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, s.timedOut ? "Brak decyzji: " : "Dlaczego Twoja decyzja jest błędna: "), (isLungAuscultation(node) ? lungDisplayText(s.explanation) : s.explanation)),
-          co ? h("p", { class: "small", "data-testid": `why-ok-${i + 1}` }, h("b", {}, "Dlaczego poprawne: "), co.explanation) : null],
+      s.correct ? h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, "Dlaczego: "), dedupeExplanation(isLungAuscultation(node) ? lungDisplayText(s.explanation) : s.explanation))
+        : [h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, s.timedOut ? "Brak decyzji: " : "Dlaczego Twoja decyzja jest błędna: "), dedupeExplanation(isLungAuscultation(node) ? lungDisplayText(s.explanation) : s.explanation)),
+          co ? h("p", { class: "small", "data-testid": `why-ok-${i + 1}` }, h("b", {}, "Dlaczego poprawne: "), dedupeExplanation(co.explanation)) : null],
       // karta 04: wybór dydaktyczny scenariusza; karta 05: pochodzenie dawki (pola didacticChoice / doseOrigin z eksportu)
       [chosen, wrong && co !== chosen ? co : null].filter(Boolean).flatMap((o) => [
         o.didacticChoice ? h("p", { class: "info-box small", "data-testid": `didactic-${i + 1}-${o.id}` }, icon("info"), h("span", {}, h("b", {}, `Wybór dydaktyczny scenariusza (opcja ${o.id.toUpperCase()}): `), "ocena tej opcji jest założeniem scenariusza, a nie zapisem wytycznych.")) : null,
         o.doseOrigin ? h("p", { class: "info-box small", "data-testid": `dose-${i + 1}-${o.id}` }, icon("info"), h("span", {}, h("b", {}, `Pochodzenie dawki (opcja ${o.id.toUpperCase()}): `), o.doseOrigin)) : null]),
-      srcs.map((x) => h("span", { class: "src-chip" }, icon("doc"), x)),
+      sourceChips(srcs),
       !srcs.length ? h("span", { class: "src-chip" }, icon("doc"), "[źródło]") : null,
       notes);
   });
@@ -814,7 +837,7 @@ function cardDebrief(sc) {
     d.doseNote ? h("p", { class: "info-box small", "data-testid": "dose-note" }, icon("info"), h("span", {}, h("b", {}, "Dawki: "), d.doseNote)) : null,
     d.simplified ? h("p", { class: "small", "data-testid": "debrief-simplified" }, h("b", {}, "Uproszczenie: "), d.simplified) : null,
     d.legalDisclaimer ? h("p", { class: "xs muted", "data-testid": "debrief-legal" }, d.legalDisclaimer) : null,
-    src ? h("span", { class: "src-chip" }, icon("doc"), src) : null);
+    src ? sourceChips([src]) : null);
 }
 
 function debriefText(r, sc, sum) {
@@ -834,13 +857,13 @@ function debriefText(r, sc, sum) {
         `Krok ${i + 1}: ${shown(s.nodeDescription)}`,
         `  Twoja decyzja: ${s.optionLabel}${s.correct ? " (poprawna)" : s.critical ? " (błąd krytyczny)" : " (błędna)"} · ${(s.decisionMs / 1000).toFixed(1)} s`,
         !s.correct && co ? `  Poprawne postępowanie: ${co.label}` : null,
-        s.correct ? `  Dlaczego: ${shown(s.explanation)}` : `  Dlaczego Twoja decyzja jest błędna: ${shown(s.explanation)}`,
-        !s.correct && co ? `  Dlaczego poprawne: ${co.explanation}` : null,
-        `  Źródło: ${s.source}`,
+        s.correct ? `  Dlaczego: ${shown(dedupeExplanation(s.explanation))}` : `  Dlaczego Twoja decyzja jest błędna: ${shown(dedupeExplanation(s.explanation))}`,
+        !s.correct && co ? `  Dlaczego poprawne: ${dedupeExplanation(co.explanation)}` : null,
+        `  Źródło: ${dedupeExplanation(s.source)}`,
         "",
       ].filter(Boolean);
     }),
-    withDot(sourceInfo(sc).short || T.ERC_LABEL),
+    dedupeExplanation(withDot(sourceInfo(sc).short || T.ERC_LABEL)),
     reviewBannerLine(sc),
     `Treść: ${contentLabel(sc)}. ${T.T9short}`,
     T.T15,
@@ -871,7 +894,7 @@ export async function credibilityScreen(id) {
     h("div", { class: "row" }, catChip(sc.category), h("b", { class: "grow" }, sc.title)),
     h("dl", { class: "card" },
       duplicateReviewStatus(sc, txt(c.cardStatus, c.status, sc.reviewStatus)) ? kv("Wersja karty", txt(c.cardVersion, sc.cardVersion) || "—", "cred-status") : kv("Wersja karty / status", h("span", {}, `${txt(c.cardVersion, sc.cardVersion) || "—"} · `, h("span", { class: "tag", style: { background: "var(--uwaga-container)", color: "var(--uwaga-on-container)" } }, txt(c.cardStatus, c.status, sc.reviewStatus) || "szkic")), "cred-status"),
-      kv("Wytyczne", `${txt(c.guidelines, sc.guidelinesBasis, c.ercFormula, T.ERC_LABEL)}${guidelineChapter ? ` · ${guidelineChapter}` : ""}`),
+      kv("Wytyczne", dedupeSourceList([txt(c.guidelines, sc.guidelinesBasis, c.ercFormula, T.ERC_LABEL), guidelineChapter]).text, "cred-guidelines"),
       kv("Wykaz leków", `${txt(c.drugList, c.drugListRef, "Dz.U. 2025 poz. 576")}${drugListLp.length ? ` · ${drugListLp.join(", ")}` : ""}`),
       kv("Zespół", `${txt(c.team, sc.team) || "—"} · rola: ${txt(c.teamRole, sc.playerRole) || "—"}`),
       h("div", { class: "kv" },
@@ -891,7 +914,7 @@ export async function credibilityScreen(id) {
       h("ul", { style: { margin: "8px 0 0", paddingLeft: "20px" } }, unverified.map((u) => h("li", { class: "small" }, u)))),
     divergences.length ? h("section", { class: "card", "data-testid": "cred-divergences" }, h("b", {}, `Rozbieżności źródeł (${divergences.length})`), h("ul", { style: { margin: "8px 0 0", paddingLeft: "20px" } }, divergences.map((u) => h("li", { class: "small" }, u)))) : null,
     sourceSection(sc),
-    guidelinesNote || guidelinesFormulaNote ? h("p", { class: "small", "data-testid": "cred-guidelines-note" }, guidelinesNote, guidelinesNote && guidelinesFormulaNote ? " " : "", guidelinesFormulaNote) : null,
+    guidelinesNote || guidelinesFormulaNote ? h("p", { class: "small", "data-testid": "cred-guidelines-note" }, dedupeSourceList([guidelinesNote, guidelinesFormulaNote]).text) : null,
     reviewNotes(sc),
     h("p", { class: "xs muted" }, `Możliwe statusy karty: ${STATUSES.join(" / ")}.`),
     h("div", { class: "row" },

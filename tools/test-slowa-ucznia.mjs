@@ -69,7 +69,7 @@ try {
    'screens/algorytmy.js','screens/objawy.js','screens/badania.js','screens/jednostki.js','screens/wiedza-ekg.js','screens/osluchiwanie.js'
   ].map(load));
   await amp.loadGrafika(base+'scenarios/grafika/');
-  const pattern=()=>/(?<![\p{L}])(?:recenzent[\p{L}]*|ordynator[\p{L}]*|paw(?:eł|el|ł[\p{L}]*|le|l(?:a|u|em|owi))[\p{L}]*|micha(?:ł[\p{L}]*|l(?:a|u|em|owi)?|le)(?![\p{L}])|propozycj[\p{L}]*|do\s+potwierdzenia(?![\p{L}])|od\s+v\d+(?:\.\d+)+(?![\p{L}\d]))|[0-2]?\d:[0-5]\d\s*[-–—]\s*[0-2]?\d:[0-5]\d/giu;
+  const pattern=()=>/(?<![\p{L}])(?:recenzent[\p{L}]*|ordynator[\p{L}]*|paw(?:eł|el|ł[\p{L}]*|le|l(?:a|u|em|owi))[\p{L}]*|micha(?:ł[\p{L}]*|l(?:a|u|em|owi)?|le)(?![\p{L}])|od\s+v\d+(?:\.\d+)+(?![\p{L}\d]))|[0-2]?\d:[0-5]\d\s*[-–—]\s*[0-2]?\d:[0-5]\d/giu;
 
   function scan(el,screen,step='') {
    const res={screen,step,hits:[]};
@@ -77,7 +77,9 @@ try {
    const add=(text,node,attr)=>{
     const t=String(text||'').replace(/\s+/g,' ').trim();
     if(!t)return;
-    const words=[...t.matchAll(pattern())].map(m=>m[0]);
+     // PROPOZYCJA i DO POTWIERDZENIA są znacznikami wewnętrznymi tylko zapisane wielkimi literami.
+     const upperPattern=/(?<![\p{L}])(?:PROPOZYCJ[\p{Lu}]*|DO\s+POTWIERDZENIA(?![\p{L}]))/gu;
+     const words=[...t.matchAll(pattern()),...t.matchAll(upperPattern)].sort((a,b)=>a.index-b.index).map(m=>m[0]);
     if(!words.length)return;
     const host=node?.nodeType===1?node:node?.parentElement;
     const bannerEl=host?.closest('[data-testid*="banner"],[data-testid*="baner"],.review-banner,.banner');
