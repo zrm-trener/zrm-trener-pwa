@@ -359,14 +359,24 @@ function evalAuscultation(node, work, ctx) {
 /** Dozwolone wartości przepływu: lista dyskretna (`values`) albo zakres min–max co `step` (zgodność wstecz). */
 export function flowValues(node, device = null) {
   const r = device?.flowRange || node.flowSelection || {};
-  if (Array.isArray(r.values) && r.values.length) return r.values.map(Number);
+  if (Array.isArray(r.values) && r.values.length) {
+    const vals = r.values.map(Number);
+    // Build 94: skala pokrętła reduktora zawiera 8 l/min (między 7 a 9), także gdy lista w karcie go pomija.
+    if (vals.includes(7) && vals.includes(9) && !vals.includes(8)) vals.splice(vals.indexOf(7) + 1, 0, 8);
+    return vals;
+  }
   const min = Number(r.min ?? 0), max = Number(r.max ?? 0), step = Number(r.step || 1);
   const out = [];
   for (let v = min; v <= max + 1e-9; v += step) out.push(Math.round(v * 1000) / 1000);
   return out;
 }
 export function bandFor(device, flow) {
-  return (device?.flowBands || []).find((b) => (Array.isArray(b.values) ? b.values.map(Number).includes(Number(flow)) : flow >= b.min && flow <= b.max)) || null;
+  const bands = device?.flowBands || [];
+  const hit = bands.find((b) => (Array.isArray(b.values) ? b.values.map(Number).includes(Number(flow)) : flow >= b.min && flow <= b.max));
+  if (hit) return hit;
+  // Build 94: 8 l/min dopisane do skali pokrętła — gdy lista values pasma go nie wymienia, pasmo wyznacza zakres min–max z karty.
+  if (Number(flow) === 8) return bands.find((b) => Array.isArray(b.values) && 8 >= b.min && 8 <= b.max) || null;
+  return null;
 }
 function evalOxygen(node, work, ctx) {
   const device = (node.devices || []).find((d) => d.id === work.device) || null;
@@ -457,7 +467,36 @@ export function drugDoseCompletesGroup(item, doseId) {
   return good.length === 1 && good[0].id === doseId;
 }
 
-/** Czy podany lek (z wybraną dawką i drogą) spełnia wymóg danej grupy. */
+/** Ocena dawki i drogi podanego leku: „poprawna”, „niekrytyczny”, „krytyczny”… Lek bez podkroku dawki jest poprawny. */
+export function drugDoseSeverity(d) {
+  const it = d?.item;
+  if (!it) return null;
+  if (!needsDose(it)) return "poprawna";
+  const dose = it.doseStep.options.find((o) => o.id === d.doseId);
+  if (!dose) return null;
+  return sev(dose.grade) || (dose.correct ? "poprawna" : dose.critical ? "krytyczny" : "niekrytyczny");
+}
+
+/** Czy podany lek należy do grupy (niezależnie od oceny dawki). */
+function drugInGroup(node, group, d, ctx = {}) {
+  const it = d?.item;
+  if (!group || !it || !it.correct) return false;
+  const mapping = drugGroupMapping(ctx.nodeId ? { ...node, id: ctx.nodeId } : node, group, ctx.scenarioId ?? null);
+  if (mapping !== null) return Array.isArray(mapping) && mapping.some((pair) => pair && pair.item === it.id);
+  return it.group === group.id;
+}
+
+/**
+ * Build 94, reguła (a) wg decyzji House’a: grupa wymagana jest zaliczona, gdy podano lek z tej grupy,
+ * a ocena dawki i drogi jest „poprawna” albo „niekrytyczna”. Krytyczna dawka/droga grupy nie zalicza.
+ */
+export function drugCreditsGroup(node, group, d, ctx = {}) {
+  if (!drugInGroup(node, group, d, ctx)) return false;
+  const g = drugDoseSeverity(d);
+  return g === "poprawna" || g === "niekrytyczny";
+}
+
+/** Czy podany lek (z wybraną dawką i drogą) spełnia wymóg danej grupy — wyłącznie poprawna dawka i droga (lista kontrolna omówienia). */
 export function drugCoversGroup(node, group, d, ctx = {}) {
   if (!group || !d?.item) return false;
   const mapping = drugGroupMapping(ctx.nodeId ? { ...node, id: ctx.nodeId } : node, group, ctx.scenarioId ?? null);
@@ -531,14 +570,14 @@ function evalDrugs(node, work, ctx) {
           explanation: duplicateGroupExplanation(node, grp, it, dose),
           stageDelta: deltaFor("niekrytyczny", ctx.transitions),
         });
-      } else if (grp && drugCoversGroup(node, grp, d, ctx)) {
+      } else if (grp && drugCreditsGroup(node, grp, d, ctx)) {
         coveredGroups.add(grp.id);
       }
     }
   }
   const rawGroups = groupReport(node.groups, (g) => given.some((d) => d.item.correct && d.item.group === g.id));
-  // Build 93 (3a): punkt za grupę wymaga poprawnej dawki i drogi podania (przez doseOptions i pola karty).
-  const groups = groupReport(node.groups, (g) => given.some((d) => drugCoversGroup(node, g, d, ctx)));
+  // Build 94, reguła (a): grupa zaliczona, gdy lek z grupy podano z dawką i drogą ocenioną jako poprawna albo niekrytyczna.
+  const groups = groupReport(node.groups, (g) => given.some((d) => drugCreditsGroup(node, g, d, ctx)));
   groups.forEach((g, i) => {
     if (!g.done && rawGroups[i].done) g.wrongDose = true;
   });
@@ -788,7 +827,9 @@ export function validateInteractive(node, scenario) {
         if (!vals.length || vals.some((v) => !Number.isFinite(v))) { errs.push(`Węzeł „${k}”, „${d.id}”: brak poprawnej listy przepływów (flowRange.values albo min/max).`); continue; }
         if (!Array.isArray(d.flowBands) || !d.flowBands.length) { errs.push(`Węzeł „${k}”, „${d.id}”: brak flowBands.`); continue; }
         for (const v of vals) {
-          const hits = d.flowBands.filter((b) => (Array.isArray(b.values) ? b.values.map(Number).includes(v) : v >= b.min && v <= b.max));
+          let hits = d.flowBands.filter((b) => (Array.isArray(b.values) ? b.values.map(Number).includes(v) : v >= b.min && v <= b.max));
+          // Build 94: 8 l/min dopisane do skali — pasmo wg zakresu min–max, gdy listy values go nie wymieniają.
+          if (!hits.length && Number(v) === 8) hits = d.flowBands.filter((b) => Array.isArray(b.values) && 8 >= b.min && 8 <= b.max);
           if (hits.length === 0) errs.push(`Węzeł „${k}”, „${d.id}”: przepływ ${v} nie należy do żadnego pasma flowBands.`);
           if (hits.length > 1) errs.push(`Węzeł „${k}”, „${d.id}”: przepływ ${v} należy do kilku pasm flowBands.`);
         }
