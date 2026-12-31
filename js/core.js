@@ -3,7 +3,7 @@ import { h, icon, openModal } from "./ui.js";
 import { getState, updateState } from "./storage.js";
 import { HUMOR } from "./humor.js";
 import { APP_NAME, APP_VERSION, APP_BUILD, UPDATE_REQUIRED, assertEngineCompatibility, setScenarioRequirement, CONTENT_LABEL, DEV_SCENARIOS, REVIEW_NOTES_DEFAULT, REVIEW_NOTES_KEY } from "./config.js";
-import { LOGO_SVG } from "./logo.js";
+import { createLogo } from "./logo.js";
 import { T } from "./legal.js";
 import { SOUND_SHORT, soundAttribution } from "./audio.js";
 
@@ -110,10 +110,8 @@ export function initials() {
   return n.split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
 }
 
-export function logo() {
-  const s = document.createElement("span");
-  s.innerHTML = LOGO_SVG;
-  return s.firstChild;
+export function logo(options) {
+  return createLogo(options);
 }
 
 /* ---------- treści (JSON, precache w SW) ---------- */
@@ -212,7 +210,7 @@ export function avatarButton() {
 export function tabScreen(id, title, children, { brand = false } = {}) {
   return h("div", { class: "screen has-nav", "data-screen": id },
     h("header", { class: "topbar" },
-      brand ? h("div", { class: "brand" }, logo(), h("span", {}, APP_NAME)) : h("h1", {}, title),
+      brand ? h("div", { class: "brand" }, logo({ horizontal: true })) : h("h1", {}, title),
       avatarButton()),
     h("main", { id: "main", class: "content", tabindex: "-1" }, children),
     navbar(id)

@@ -210,7 +210,7 @@ export function zakupScreen() {
       h("button", { class: "btn btn-text btn-block", onclick: () => m.close() }, "Zamknij")), { label: "Atrapa zakupu" });
   } }, icon("cart"), T.T8a);
   return subScreen("zakup", "Pełna wersja", [
-    h("section", { class: "card hero" }, h("div", { class: "row" }, h("span", { style: { color: "var(--on-hero)", "--logo-dot": "var(--hero-accent)" } }, logo()), h("b", {}, `${APP_NAME} · pełna wersja`)),
+    h("section", { class: "card hero" }, h("div", { class: "row" }, h("span", { class: "logo-sign" }, logo()), h("b", {}, `${APP_NAME} · pełna wersja`)),
       h("p", { class: "display tnum", style: { marginTop: "12px" } }, PRICE_PLACEHOLDER), h("p", { class: "small" }, "z VAT · jednorazowo · bez subskrypcji")),
     h("ul", { class: "stack", style: { listStyle: "none", padding: 0, margin: 0 } }, ["Wszystkie scenariusze ALS, BLS i urazy", "Egzamin próbny i pełne statystyki", "Torba ZRM i Pułapki kompetencji", "Aktualizacje treści w tej wersji"].map((t) => h("li", { class: "row" }, h("span", { style: { color: "var(--poprawna-main)" } }, icon("checkCircle")), t))),
     h("p", { class: "xs muted", "data-testid": "buy-seller" }, `Sprzedawca: ${P.sprzedawca}. ${paymentChannel()} Dostęp od razu po zakupie.`),
@@ -250,7 +250,7 @@ export async function zrodlaScreen() {
     h("div", { class: "list" },
       lic("Atkinson Hyperlegible Next", "AtkinsonHyperlegibleNext-OFL-1.1.txt", "Braille Institute · SIL Open Font License 1.1"),
       lic("Inter (znaki ₂, µ, →, ✓)", "Inter-OFL-1.1.txt", "The Inter Project Authors · SIL Open Font License 1.1 · podzbiór glifów")),
-    h("p", { class: "small muted" }, "Ikony interfejsu i znak k1 „Sekunda”: opracowanie własne ZRM Trener. Bez zewnętrznych bibliotek JavaScript."),
+    h("p", { class: "small muted" }, "Ikony interfejsu i logo ZRM Trener: opracowanie własne ZRM Trener. Napis w logo wykonano krojem Rubik (Copyright 2015 The Rubik Project Authors), licencja SIL Open Font License 1.1 (https://openfontlicense.org). Bez zewnętrznych bibliotek JavaScript."),
     h("p", { class: "small muted", "data-testid": "src-material-symbols" }, "Ikony „air” i „medication” (rysunki zastępcze tlenu i aerozolu w zakładce Wiedza → Leki): Material Symbols, Google, licencja Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)."),
   ], { backTo: "#/profil" });
 }
@@ -258,7 +258,7 @@ export async function zrodlaScreen() {
 /* ---------------- 34 o aplikacji ---------------- */
 export function oAplikacjiScreen() {
   return subScreen("o-aplikacji", "O aplikacji", [
-    h("div", { class: "row" }, h("span", { style: { width: "48px", height: "48px", display: "grid" } }, logo()), h("div", {}, h("b", { class: "h2" }, APP_NAME), h("p", { class: "small muted" }, APP_SLOGAN))),
+    h("div", { class: "row" }, h("span", { class: "logo-sign logo-sign-about" }, logo()), h("div", {}, h("b", { class: "h2" }, APP_NAME), h("p", { class: "small muted" }, APP_SLOGAN))),
     h("section", { class: "legal" }, h("b", {}, "Zastrzeżenie"), h("p", { class: "small", style: { marginTop: "6px" }, "data-testid": "t1" }, T.T1)),
     h("section", { class: "card" }, h("p", { class: "overline" }, "Wersja"), h("b", {}, `Aplikacja ${APP_VERSION} (build ${APP_BUILD})`),
       h("p", { class: "small muted", style: { marginTop: "6px" } }, `Wykaz leków: Dz.U. 2025 poz. 576 · Aktualizacja treści: ${CONTENT_UPDATED} · Źródła każdego scenariusza: patrz „Źródła i licencje” i karta wiarygodności.`),
