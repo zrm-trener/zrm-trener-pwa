@@ -210,8 +210,10 @@ try {
         const w=why('why-'+(i+1));
         check(label+': pole Dlaczego istnieje',w!==null);
         const drugStep=s.nodeType==='drugSelection'&&node?.type==='drugSelection';
+        const multiItems87=['checklist','handover','assessment'].includes(s.nodeType)&&s.nodeType===node?.type?(node.actions||node.elements||node.items||[]):[];
+        const multiStep=multiItems87.some(it=>typeof it.explanation==='string'&&it.explanation.trim());
         let drugSources=[];
-        if(drugStep) {
+        if(drugStep||multiStep) {
           // Build 86: niezależne oczekiwania z publicznych pól dawki, pozycji i kroku.
           const nonempty=xs=>xs.find(x=>typeof x==='string'&&x.trim())||'';
           const explanations=[];
@@ -223,6 +225,7 @@ try {
             explanations.push(nonempty([dose?.explanation]),nonempty([it.explanation,it.feedback,it.debrief]));
             drugSources.push(...[dose?.source,it.source].filter(x=>typeof x==='string'&&x.trim()));
           }
+          if(multiStep)for(const it of multiItems87){explanations.push(nonempty([it.explanation,it.feedback,it.debrief]));if(typeof it.source==='string'&&it.source.trim())drugSources.push(it.source);}
           explanations.push(nonempty([s.explanation]));
           if(!explanations.some(Boolean)) {
             for(const e of s.errors||[]) {
@@ -241,6 +244,7 @@ try {
             bodies.push(f.rest);
           }
           const allowed=new Set(bodies.flatMap(words));
+          if(multiStep)for(const it of multiItems87)words(it.label||it.name||'').forEach(x=>allowed.add(x));
           for(const g of s.details?.given||[]) {
             const it=(node.items||[]).find(x=>x.id===g.id);
             if((s.details?.given||[]).length>1&&it)words(it.label||it.name||'').forEach(x=>allowed.add(x));
@@ -248,7 +252,10 @@ try {
           const actualWords=new Set(words(w));
           const k=x=>words(x).join(' ');
           const all=' '+k(w)+' ';
-          const lost=bodies.filter(x=>k(x)&&!all.includes(' '+k(x)+' ')&&words(x).some(y=>!actualWords.has(y)));
+          // Build 87: w krokach wielokrotnego wyboru pokazujemy tylko wyjaśnienia pozycji błędnych i pominiętych,
+          // więc wymagamy obecności ogólnego wyjaśnienia kroku, a teksty pozycji są dozwolone.
+          const stepKey87=k(nonempty([s.explanation]));
+          const lost=bodies.filter(x=>k(x)&&!all.includes(' '+k(x)+' ')&&words(x).some(y=>!actualWords.has(y))&&(!multiStep||k(x)===stepKey87));
           const added=words(w).filter(x=>!allowed.has(x));
           const problems=[];
           if(added.length)problems.push('dodane słowa: '+added.join(', '));
@@ -265,7 +272,7 @@ try {
           tally.why++;
         }
         const chips=[...article.children].filter(x=>x.classList.contains('src-chip'));
-        const originals=[...new Set([...(drugStep?drugSources:[s.source]),!s.correct?co?.source:null].filter(Boolean))];
+        const originals=[...new Set([...(drugStep||multiStep?drugSources:[s.source]),!s.correct?co?.source:null].filter(Boolean))];
         const chipText=chips.map(content).join(' ');
         if(originals.some(x=>typeof x==='string'&&x.trim()))verify(label+': źródła',originals,chipText);
         tally.sources++;

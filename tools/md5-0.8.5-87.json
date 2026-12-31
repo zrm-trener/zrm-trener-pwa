@@ -1,0 +1,88 @@
+{
+  "files": [
+    {
+      "old": "scenarios/01-nzk-vf-v2.8.json",
+      "new": "scenarios/01-nzk-vf-v2.9.json",
+      "md5": "9069f118d86e46ad78f8337ff5fe8e24",
+      "md": "01-nzk-vf-v2.9.md",
+      "md5md": "e148a1519393cb4096bcf07c58231849"
+    },
+    {
+      "old": "scenarios/02-anafilaksja-v2.9.json",
+      "new": "scenarios/02-anafilaksja-v2.10.json",
+      "md5": "4baf17adac3008c49cf850bdfa514fab",
+      "md": "02-anafilaksja-v2.10.md",
+      "md5md": "59404a5ccef9fcdc850b829ac85b0f2a"
+    },
+    {
+      "old": "scenarios/03-hipoglikemia-v2.8.json",
+      "new": "scenarios/03-hipoglikemia-v2.9.json",
+      "md5": "e706d2817dd348c1be0f619d25d077cb",
+      "md": "03-hipoglikemia-v2.9.md",
+      "md5md": "170f44e17d907e749860beb92a53997f"
+    },
+    {
+      "old": "scenarios/04-stemi-dolny-v2.8.json",
+      "new": "scenarios/04-stemi-dolny-v2.9.json",
+      "md5": "c1ed88f150dfb94852b1eefd16175856",
+      "md": "04-stemi-dolny-v2.9.md",
+      "md5md": "7c3182a56157c713be69dd98534f4a53"
+    },
+    {
+      "old": "scenarios/05-stan-padaczkowy-v2.8.json",
+      "new": "scenarios/05-stan-padaczkowy-v2.9.json",
+      "md5": "21cda6a4f7172880fc3460638d5e3083",
+      "md": "05-stan-padaczkowy-v2.9.md",
+      "md5md": "106713fd7db4675fcd2b9eabf51d4fba"
+    },
+    {
+      "old": "scenarios/06-pediatria-nzk-vf-v2.8.json",
+      "new": "scenarios/06-pediatria-nzk-vf-v2.9.json",
+      "md5": "6017153cf863418a3a51444f0159ee3f",
+      "md": "06-pediatria-nzk-vf-v2.9.md",
+      "md5md": "31d6ce54666b1983e417e0494a6dd4a3"
+    },
+    {
+      "old": "scenarios/07-wstrzas-krwotoczny-v2.8.json",
+      "new": "scenarios/07-wstrzas-krwotoczny-v2.9.json",
+      "md5": "ee9f4543bb15966495ce4ff6c5fe25f6",
+      "md": "07-wstrzas-krwotoczny-v2.9.md",
+      "md5md": "7f635da54d25890f7eaf677b40849a98"
+    },
+    {
+      "old": "scenarios/08-przedawkowanie-opioidow-v2.8.json",
+      "new": "scenarios/08-przedawkowanie-opioidow-v2.9.json",
+      "md5": "f8dc510901f39131c4c07159e1cd6039",
+      "md": "08-przedawkowanie-opioidow-v2.9.md",
+      "md5md": "28b43f97c98a87643e039374330addd0"
+    },
+    {
+      "old": "scenarios/09-zaostrzenie-pochp-v5.17.json",
+      "new": "scenarios/09-zaostrzenie-pochp-v5.18.json",
+      "md5": "ef4b63b73d6eea6b593ce21d1141a3a1",
+      "md": "09-zaostrzenie-pochp-v5.18.md",
+      "md5md": "f93606dc4e767565d9dbbbb4c741a74b"
+    },
+    {
+      "old": "scenarios/10-kolka-nerkowa-v2.12.json",
+      "new": "scenarios/10-kolka-nerkowa-v2.13.json",
+      "md5": "c7f0f5951c2cded7a490d95eafdd23d9",
+      "md": "10-kolka-nerkowa-v2.13.md",
+      "md5md": "2e8aba43e8b02c80128e34a0adb441ff"
+    },
+    {
+      "old": "scenarios/11-pacjent-psychiatryczny-przymus-v1.6.json",
+      "new": "scenarios/11-pacjent-psychiatryczny-przymus-v1.7.json",
+      "md5": "a6a31791582fcc7dcb1933514175c195",
+      "md": "11-pacjent-psychiatryczny-przymus-v1.7.md",
+      "md5md": "99e395217a82b3cc9c2633597b9e4fec"
+    },
+    {
+      "old": "scenarios/12-triage-zdarzenie-masowe-v1.8.json",
+      "new": "scenarios/12-triage-zdarzenie-masowe-v1.9.json",
+      "md5": "43241926e82806ae77114a2b618b1009",
+      "md": "12-triage-zdarzenie-masowe-v1.9.md",
+      "md5md": "bb53ea22400b5cc57be6971d59e55674"
+    }
+  ]
+}

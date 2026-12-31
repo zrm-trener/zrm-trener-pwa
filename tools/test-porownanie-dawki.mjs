@@ -74,7 +74,7 @@ function result(P) {
 // Build 86: dopuszczamy wyłącznie zmienione teksty wyjaśnień i źródeł z zatwierdzonych kart.
 const approved86=new Map();
 {
- const manifest=read(root,'tools/md5-0.8.5-86.json');
+ const manifest=read(root,'tools/md5-0.8.5-87.json');
  for(const m of manifest.files) {
   const buf=fs.readFileSync(path.join(root,m.new));
   const md5=crypto.createHash('md5').update(buf).digest('hex');
@@ -108,6 +108,8 @@ function allowApproved86(oldResult,newResult,file) {
  const map=approved86.get(file);
  if(!map)return;
   const allowed=(a,b)=>{
+   // Build 87: House dopisał wyjaśnienie braku leku; brak wcześniejszego tekstu traktujemy jak pusty.
+   if(a===undefined&&typeof b==='string'&&map.get('')?.has(b))return true;
    if(typeof a!=='string'||typeof b!=='string'||a===b)return false;
    if(map.get(a)?.has(b)||map.get(a.replaceAll(short86,long86))?.has(b))return true;
    const an=a.replaceAll(short86,long86);
