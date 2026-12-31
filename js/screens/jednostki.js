@@ -74,7 +74,7 @@ export async function jednostkiScreen() {
       h("p", {}, iu.tresc),
       (iu.przyklady || []).length ? h("ul", { class: "jed-ul" }, iu.przyklady.map((p) => h("li", {}, p))) : null));
   }
-  parts.push(h("section", { class: "jed-sources", "data-testid": "jed-zrodla" },
+  if (d.zrodlo_etykieta || (d.zrodla || []).length) parts.push(h("section", { class: "jed-sources", "data-testid": "jed-zrodla" },
     h("h2", { class: "jed-block-t" }, "Źródła"),
     h("p", {}, d.zrodlo_etykieta),
     h("ul", { class: "jed-ul" }, (d.zrodla || []).map((z) => h("li", {}, z)))));

@@ -748,7 +748,7 @@ export async function debriefScreen(resultId) {
     const title = node?.stepTitle ? stepName(node) : "";
     const wrong = !s.correct;
     const drugWhy = stepDebrief(s, node);
-    const srcs = [...new Set([...(drugWhy && (drugWhy.text || drugWhy.sources.length) ? drugWhy.sources : [s.source]), wrong ? co?.source : null].filter(Boolean))];
+    const srcs = [...new Set([...(drugWhy && (drugWhy.text || drugWhy.sources.length) ? drugWhy.sources : [s.source]), wrong ? co?.source : null].filter((v) => typeof v === "string" && v.trim()))];
     // tryb testowy: znaczniki recenzji przy kroku i przy opcjach
     const optNote = (o, who) => o ? h("div", { class: "rv-opt", "data-testid": `rv-opt-${o.id}` },
       h("p", { class: "xs" }, h("b", {}, `${who} (opcja ${o.id.toUpperCase()}): `), [o.grade, ORIGIN[o.explanationOrigin]].filter(Boolean).join(" · ")),
@@ -782,7 +782,6 @@ export async function debriefScreen(resultId) {
         o.didacticChoice ? h("p", { class: "info-box small", "data-testid": `didactic-${i + 1}-${o.id}` }, icon("info"), h("span", {}, h("b", {}, `Wybór dydaktyczny scenariusza (opcja ${o.id.toUpperCase()}): `), "ocena tej opcji jest założeniem scenariusza, a nie zapisem wytycznych.")) : null,
         o.doseOrigin ? h("p", { class: "info-box small", "data-testid": `dose-${i + 1}-${o.id}` }, icon("info"), h("span", {}, h("b", {}, `Pochodzenie dawki (opcja ${o.id.toUpperCase()}): `), o.doseOrigin)) : null]),
       sourceChips(srcs),
-      !srcs.length ? h("span", { class: "src-chip" }, icon("doc"), "[źródło]") : null,
       notes);
   });
   const exportText = () => debriefText(r, sc, sum);
@@ -876,7 +875,7 @@ function debriefText(r, sc, sum) {
         !s.correct && co ? `  Poprawne postępowanie: ${co.label}` : null,
         s.correct ? `  Dlaczego: ${shown(drugWhy ? drugWhy.text : dedupeExplanation(s.explanation))}` : `  Dlaczego Twoja decyzja jest błędna: ${shown(drugWhy ? drugWhy.text : dedupeExplanation(s.explanation))}`,
         !s.correct && co ? `  Dlaczego poprawne: ${dedupeExplanation(co.explanation)}` : null,
-        `  Źródło: ${dedupeExplanation(drugWhy?.sources.length ? drugWhy.sources.join(" · ") : s.source)}`,
+        String(dedupeExplanation(drugWhy?.sources.length ? drugWhy.sources.join(" · ") : s.source) ?? "").trim() ? `  Źródło: ${dedupeExplanation(drugWhy?.sources.length ? drugWhy.sources.join(" · ") : s.source)}` : null,
         "",
       ].filter(Boolean);
     }),

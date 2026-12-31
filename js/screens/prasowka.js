@@ -86,11 +86,11 @@ function renderLawOrGuideline(b) {
       Array.isArray(b.practicalTakeaways) && b.practicalTakeaways.length
         ? h("ul", { class: "lesson-list small" }, ...b.practicalTakeaways.map((t) => h("li", {}, t)))
         : null,
-      h("p", { class: "xs muted pras-src-line" },
+      (b.sourceUrl || b.sourceName) ? h("p", { class: "xs muted pras-src-line" },
         h("b", {}, "Źródło: "),
         b.sourceUrl
           ? h("a", { href: b.sourceUrl, target: "_blank", rel: "noopener noreferrer", class: "pras-ext-link" }, b.sourceName || b.sourceUrl)
-          : (b.sourceName || ""))));
+          : (b.sourceName || "")) : null));
 }
 
 function renderClinicalCase(b) {

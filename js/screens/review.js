@@ -41,7 +41,7 @@ export async function quizScreen() {
           h("div", { class: "row" }, h("span", { style: { color: ok ? "var(--poprawna-main)" : "var(--krytycznie-main)" } }, icon(ok ? "checkCircle" : "xSquare")), h("b", {}, ok ? "Poprawna odpowiedź" : "Niepoprawna odpowiedź")),
           h("p", { class: "small" }, ok ? humor("quizCorrect") : humor("quizWrong")),
           h("p", { class: "small" }, h("b", {}, "Dlaczego: "), q.explanation),
-          h("div", { class: "row" }, h("span", { class: "src-chip" }, icon("doc"), `ⓘ Źródło: ${q.source}`)),
+          (q.source && !(typeof q.source === "string" && !q.source.trim()) ? h("div", { class: "row" }, h("span", { class: "src-chip" }, icon("doc"), `ⓘ Źródło: ${q.source}`)) : null),
           h("button", { class: "btn btn-text", style: { alignSelf: "flex-start" }, onclick: () => openFeedback({ type: "watpliwosc", screen: "quiz" }) }, icon("flag"), "Zgłoś wątpliwość")));
         next.style.display = "";
       } }, h("span", { class: "key", style: { width: "32px", height: "32px", borderRadius: "8px", display: "grid", placeItems: "center", background: "var(--surface-container-highest)" } }, q.kind === "tf" ? "PF"[k] : "ABCD"[pos]), h("span", {}, q.options[k])));
@@ -124,7 +124,7 @@ export function reviewSessionScreen() {
       h("hr", { style: { border: 0, borderTop: "1px solid var(--outline-variant)", width: "100%" } }),
       h("p", { class: "overline" }, "Odpowiedź"),
       h("p", { style: { fontWeight: 800 } }, it.answer),
-      h("span", { class: "src-chip" }, icon("doc"), it.source || "[źródło]"));
+      (it.source && !(typeof it.source === "string" && ["", "[źródło]"].includes(it.source.trim())) ? h("span", { class: "src-chip" }, icon("doc"), it.source) : null));
     const rate = h("div", { style: { display: "none" }, class: "stack" },
       h("p", { class: "small muted", style: { textAlign: "center" } }, "Jak poszło?"),
       h("div", { class: "grid2" },

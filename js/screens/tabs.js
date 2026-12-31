@@ -280,7 +280,7 @@ function richLessonScreen(n, p, l) {
       opts.forEach((b) => { b.disabled = true; if (b.dataset.optId === q.correctId) b.classList.add("correct"); });
       if (!ok) {
         btn.classList.add("wrong");
-        addReview({ id: multi ? `lekcja-${p.id}-${l.id}-p${qi + 1}` : `lekcja-${p.id}-${l.id}`, kind: "fiszka", category: p.category, title: l.title, question: q.text, answer: q.options.find((x) => x.id === q.correctId)?.text || "", source: q.source || "[źródło]", reason: "Błąd w lekcji" });
+        addReview({ id: multi ? `lekcja-${p.id}-${l.id}-p${qi + 1}` : `lekcja-${p.id}-${l.id}`, kind: "fiszka", category: p.category, title: l.title, question: q.text, answer: q.options.find((x) => x.id === q.correctId)?.text || "", source: q.source || "", reason: "Błąd w lekcji" });
       }
       const last = qi === qs.length - 1;
       if (last) finish();
@@ -337,7 +337,7 @@ export async function lessonScreen(pathId, lessonId) {
           const ok = i === 0;
           body.querySelectorAll(".qopt").forEach((b) => (b.disabled = true));
           e.currentTarget.classList.add(ok ? "correct" : "wrong");
-          if (!ok) addReview({ id: `lekcja-${p.id}-${l.id}`, kind: "fiszka", category: p.category, title: l.title, question: "[Pytanie kontrolne lekcji — makieta]", answer: "[Odpowiedź — po recenzji]", source: "[źródło]", reason: "Błąd w lekcji" });
+          if (!ok) addReview({ id: `lekcja-${p.id}-${l.id}`, kind: "fiszka", category: p.category, title: l.title, question: "[Pytanie kontrolne lekcji — makieta]", answer: "[Odpowiedź — po recenzji]", source: "", reason: "Błąd w lekcji" });
           updateState((s) => { s.lessons[`${p.id}/${l.id}`] = "done"; });
           markActiveToday();
           body.append(
