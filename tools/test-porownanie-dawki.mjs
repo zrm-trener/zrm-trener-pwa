@@ -3,6 +3,7 @@
  * OLD_ROOT=/workspace/zrm-trener/pwa-build-testowy-81 node tools/test-porownanie-dawki.mjs [katalog-aplikacji]
  */
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -70,6 +71,77 @@ function result(P) {
   debrief:{...debrief,critical:h.critical,correct:h.correct,passed:d.passed,score:d.score}
  };
 }
+// Build 86: dopuszczamy wyłącznie zmienione teksty wyjaśnień i źródeł z zatwierdzonych kart.
+const approved86=new Map();
+{
+ const manifest=read(root,'tools/md5-0.8.5-86.json');
+ for(const m of manifest.files) {
+  const buf=fs.readFileSync(path.join(root,m.new));
+  const md5=crypto.createHash('md5').update(buf).digest('hex');
+  check('MD5 zatwierdzonej karty '+m.new,md5===m.md5,md5);
+  const before=read(root,m.old),after=JSON.parse(buf);
+  const map=new Map();
+  const walk=(a,b,k='')=>{
+   if(typeof a==='string'&&typeof b==='string') {
+    if(a!==b&&['source','explanation'].includes(k)){if(!map.has(a))map.set(a,new Set());map.get(a).add(b);}
+   } else if(a&&b&&typeof a==='object'&&typeof b==='object') {
+    for(const key of new Set([...Object.keys(a),...Object.keys(b)])) {
+      if(a[key]===undefined&&k!==''&&key==='explanation'&&typeof b[key]==='string') {
+        if(!map.has(''))map.set('',new Set());map.get('').add(b[key]);
+      } else walk(a[key],b[key],key);
+    }
+   }
+  };
+  walk(before,after);
+  for(const [nid,n] of Object.entries(after.nodes)) {
+   const old=before.nodes[nid];
+   if(old&&typeof old.explanation!=='string'&&typeof n.explanation==='string') {
+    if(!map.has(''))map.set('',new Set());map.get('').add(n.explanation);
+   }
+  }
+  approved86.set(m.new.slice('scenarios/'.length),map);
+ }
+}
+const short86='ERC i PRC nie zatwierdziły tego materiału';
+const long86='ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału';
+function allowApproved86(oldResult,newResult,file) {
+ const map=approved86.get(file);
+ if(!map)return;
+  const allowed=(a,b)=>{
+   if(typeof a!=='string'||typeof b!=='string'||a===b)return false;
+   if(map.get(a)?.has(b)||map.get(a.replaceAll(short86,long86))?.has(b))return true;
+   const an=a.replaceAll(short86,long86);
+   for(const [before,nexts] of map) {
+    if(before&&before.replaceAll(short86,long86)===an&&nexts.has(b))return true;
+   }
+   // Silnik łączy kilka źródeł w jeden tekst. Każda zastąpiona część musi pochodzić z zatwierdzonej zmiany.
+   let combined=a.replaceAll(short86,long86);
+   for(const [before,nexts] of [...map].sort((x,y)=>y[0].length-x[0].length)) {
+    if(!before||nexts.size!==1)continue;
+    const after=[...nexts][0];
+    const normalizedBefore=before.replaceAll(short86,long86); const candidates=[normalizedBefore];
+    // Dwa cytaty połączone przez silnik mogą różnić się końcową kropką.
+    if(before.endsWith('.')&&after.endsWith('.'))candidates.push(normalizedBefore.slice(0,-1));
+    for(const candidate of candidates) {
+     if(combined.includes(candidate)) {
+       const replacement=candidate===normalizedBefore?after:after.slice(0,-1);
+       const attempt=combined.replaceAll(candidate,replacement);
+       if(attempt===b)return true;
+       combined=attempt;
+     }
+    }
+    if(combined===b)return true;
+   }
+   return combined===b;
+  };
+ const a=oldResult.debrief,b=newResult.debrief;
+ if(allowed(a.explanation,b.explanation))a.explanation=b.explanation;
+ if(Array.isArray(a.errors)&&Array.isArray(b.errors)&&a.errors.length===b.errors.length)
+  a.errors.forEach((e,i)=>{
+   for(const k of ['source','explanation'])if(allowed(e[k],b.errors[i][k]))e[k]=b.errors[i][k];
+  });
+}
+
 const full=new Map();
 function details(P){const h=P.e.serialize().history.at(-1)||{};return {optionLabel:h.optionLabel,source:h.source,details:h.details,sourceNode:h.nodeId};}
 
@@ -127,6 +199,7 @@ for(const m of newIndex){
            error.source.replaceAll('ERC i PRC nie zatwierdziły tego materiału','ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału')===next.source)
           error.source=next.source;
        });
+       allowApproved86(ar,br,f);
        const diff=Object.keys(ar).filter(k=>!eq(ar[k],br[k]));
        const textDiff=Object.keys(ad).filter(k=>!eq(ad[k],bd[k]));
        check(name+"/"+(dose||"bez podkroku")+": skutki jak w -81 z dawką",diff.length===0,
@@ -166,6 +239,7 @@ for(const m of newIndex){
        for(let j=1;j<parts.length;j++)variants=variants.flatMap(v=>[v+short+parts[j],v+long+parts[j]]);
        if(variants.includes(next.source))error.source=next.source;
       });
+      allowApproved86(or,tr,f);
       check(name+": timeout przy braku dawki jak w -81",eq(tr,or),Object.keys(tr).filter(k=>!eq(tr[k],or[k])).map(k=>({k,old:or[k],new:tr[k]})));
       timeouts.push({card:c,node:nid,variant,id:it.id,correct:Boolean(it.correct),neutral:Boolean(it.neutral),
        ended:th.timedOut===true,given:(th.details?.given||[]).map(g=>g.itemId||g.id),

@@ -1,3 +1,5 @@
+import { consideredExplanation } from "../drug-debrief.js";
+import { dedupeExplanation } from "../sources.js";
 /**
  * Widoki kroków interaktywnych (karta 09+): assessment, auscultation, oxygenTherapy, drugSelection, checklist, handover.
  * Każdy renderer zwraca { el, refresh(snap) }; stan i ocena są w silniku (js/engine.js, js/interactive.js).
@@ -842,11 +844,11 @@ export function interactiveDebrief(s, node, sc) {
       h("p", { class: "xs", style: { margin: "0 0 8px" } }, "Informacja bez kary."),
       h("ul", { class: "small", style: { margin: "0", paddingLeft: "20px" } }, s.consideredDrugs.map((g) => {
         const label = typeof g.label === "string" ? g.label : "";
-        const explanation = studentText(typeof g.explanation === "string" ? g.explanation : "");
+        const explanation = studentText(consideredExplanation(g, node));
         return h("li", { "data-testid": "considered-" + g.kind + "-" + g.id, style: { marginBottom: "8px" } },
           label ? [h("b", {}, label), ": "] : null,
           g.status,
-          explanation ? h("p", { class: "small", style: { margin: "2px 0 0" } }, explanation) : null);
+          h("p", { class: "small", style: { margin: "2px 0 0" }, "data-testid": "considered-why-" + g.id }, h("b", {}, "Dlaczego: "), dedupeExplanation(explanation)));
       }))) : null,
     d.given?.length ? h("p", { class: "small", "data-testid": "given-report" }, h("b", {}, "Podane leki: "), d.given.map((g) => `${g.label}${g.dose ? ` — ${g.dose}` : ""}${g.doseNote && g.doseNote !== "dawka do ustalenia — bez podkroku" ? ` (${g.doseNote})` : ""}`).join("; ")) : null,
     d.lost?.length ? h("p", { class: "small", "data-testid": "lost-measurements" }, h("b", {}, "Pomiary przerwane (bez wyniku): "), d.lost.join("; ")) : null,

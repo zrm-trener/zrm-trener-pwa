@@ -13,6 +13,7 @@ const roleOk = (sc) => typeof sc.playerRole === "string" && sc.playerRole.trim()
 import { loadGrafika } from "./ampularium.js";
 import { loadDesigner, setChestKey, selectDrawing } from "./anatomy-svg.js";
 import { verdict, ruleText } from "../scoring.js";
+import { drugDebrief } from "../drug-debrief.js";
 import { dedupeExplanation, dedupeSourceList, sourceInfo, withDot, createSourceDeduplicator, normalizeReviewers, credibilityText, credibilityList } from "../sources.js";
 import { dispatchOf, createEngine } from "../engine.js";
 import { getState, updateState, saveResult, resultFromSnapshot, saveSession, loadSession, clearSession, loadResults, addReview, markActiveToday, todayKey } from "../storage.js";
@@ -715,6 +716,20 @@ function critMessage(r, sc, idx) {
     (() => { const srcs = [...new Set([...(st.criticalSources || []), st.source, ...critErrs.map((e) => e.source)].filter((t) => typeof t === "string" && t.trim()))]; return srcs.length ? h("div", { class: "row", style: { flexWrap: "wrap", gap: "6px" } }, sourceChips(srcs, "crit-source")) : null; })());
 }
 
+function drugWhyContent(d) {
+  const multi = d.groups.length > 1;
+  return [
+    ...d.groups.map((g, j) => h("span", { class: "drug-why", "data-testid": "drug-why-" + g.id, style: { display: multi || d.step ? "block" : "inline" } },
+      multi ? h("b", {}, g.label + ": ") : null,
+      g.dose ? h("span", { class: "dose-why", "data-testid": "dose-why-" + g.id }, endWhy(g.dose)) : null,
+      g.dose && g.general ? " " : null,
+      g.general ? h("span", { class: "general-why", "data-testid": "general-why-" + g.id }, endWhy(g.general)) : null,
+      !multi && j === 0 ? " " : null)),
+    d.step ? h("span", { class: "step-why" }, d.step) : null,
+  ];
+}
+const endWhy = (s) => /[.!?…][”"»’)]*$/u.test(s) ? s : s + ".";
+
 export async function debriefScreen(resultId) {
   const r = loadResults().find((x) => x.id === resultId) || runtime.lastResult;
   if (!r) return go("#/postepy");
@@ -732,7 +747,8 @@ export async function debriefScreen(resultId) {
     const chosen = node?.options?.find((o) => o.id === s.optionId) || null;
     const title = node?.stepTitle ? stepName(node) : "";
     const wrong = !s.correct;
-    const srcs = [...new Set([s.source, wrong ? co?.source : null].filter(Boolean))];
+    const drugWhy = drugDebrief(s, node);
+    const srcs = [...new Set([...(drugWhy && (drugWhy.text || drugWhy.sources.length) ? drugWhy.sources : [s.source]), wrong ? co?.source : null].filter(Boolean))];
     // tryb testowy: znaczniki recenzji przy kroku i przy opcjach
     const optNote = (o, who) => o ? h("div", { class: "rv-opt", "data-testid": `rv-opt-${o.id}` },
       h("p", { class: "xs" }, h("b", {}, `${who} (opcja ${o.id.toUpperCase()}): `), [o.grade, ORIGIN[o.explanationOrigin]].filter(Boolean).join(" · ")),
@@ -758,8 +774,8 @@ export async function debriefScreen(resultId) {
       s.als ? h("p", { class: "xs muted" }, "Krok ścieżki ALS (po NZK).") : null,
       s.arrestMidStep ? h("p", { class: "info-box small", "data-testid": `arrest-midstep-${i + 1}` }, icon("warn"), h("span", {}, "Nagłe zatrzymanie krążenia nastąpiło w trakcie tego kroku — po błędzie krytycznym krok został przerwany.")) : null,
       // uzasadnienia dosłownie z pliku (także „[BRAK UZASADNIENIA W KARCIE…]” i „[Wyprowadzone…]”)
-      s.correct ? h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, "Dlaczego: "), dedupeExplanation(isLungAuscultation(node) ? lungDisplayText(s.explanation) : s.explanation))
-        : [h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, s.timedOut ? "Brak decyzji: " : "Dlaczego Twoja decyzja jest błędna: "), dedupeExplanation(isLungAuscultation(node) ? lungDisplayText(s.explanation) : s.explanation)),
+      s.correct ? h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, "Dlaczego: "), drugWhy ? drugWhyContent(drugWhy) : dedupeExplanation(isLungAuscultation(node) ? lungDisplayText(s.explanation) : s.explanation))
+        : [h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, s.timedOut ? "Brak decyzji: " : "Dlaczego Twoja decyzja jest błędna: "), drugWhy ? drugWhyContent(drugWhy) : dedupeExplanation(isLungAuscultation(node) ? lungDisplayText(s.explanation) : s.explanation)),
           co ? h("p", { class: "small", "data-testid": `why-ok-${i + 1}` }, h("b", {}, "Dlaczego poprawne: "), dedupeExplanation(co.explanation)) : null],
       // karta 04: wybór dydaktyczny scenariusza; karta 05: pochodzenie dawki (pola didacticChoice / doseOrigin z eksportu)
       [chosen, wrong && co !== chosen ? co : null].filter(Boolean).flatMap((o) => [
@@ -853,13 +869,14 @@ function debriefText(r, sc, sum) {
       const co = sc ? correctOption(sc, s.nodeId) : null;
       const lung = isLungAuscultation(sc?.nodes[s.nodeId]);
       const shown = (v) => lung ? lungDisplayText(v) : v;
+      const drugWhy = drugDebrief(s, sc?.nodes[s.nodeId]);
       return [
         `Krok ${i + 1}: ${shown(s.nodeDescription)}`,
         `  Twoja decyzja: ${s.optionLabel}${s.correct ? " (poprawna)" : s.critical ? " (błąd krytyczny)" : " (błędna)"} · ${(s.decisionMs / 1000).toFixed(1)} s`,
         !s.correct && co ? `  Poprawne postępowanie: ${co.label}` : null,
-        s.correct ? `  Dlaczego: ${shown(dedupeExplanation(s.explanation))}` : `  Dlaczego Twoja decyzja jest błędna: ${shown(dedupeExplanation(s.explanation))}`,
+        s.correct ? `  Dlaczego: ${shown(drugWhy ? drugWhy.text : dedupeExplanation(s.explanation))}` : `  Dlaczego Twoja decyzja jest błędna: ${shown(drugWhy ? drugWhy.text : dedupeExplanation(s.explanation))}`,
         !s.correct && co ? `  Dlaczego poprawne: ${dedupeExplanation(co.explanation)}` : null,
-        `  Źródło: ${dedupeExplanation(s.source)}`,
+        `  Źródło: ${dedupeExplanation(drugWhy?.sources.length ? drugWhy.sources.join(" · ") : s.source)}`,
         "",
       ].filter(Boolean);
     }),

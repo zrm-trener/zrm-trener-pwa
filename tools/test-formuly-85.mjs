@@ -48,7 +48,7 @@ function flatten(x,p=[],out=[]) {
  else if(x&&typeof x==='object')for(const [k,v] of Object.entries(x))flatten(v,[...p,k],out);
  return out;
 }
-const manifest=json('tools/md5-0.8.5-85.json');
+const manifest=json('tools/md5-0.8.5-86.json');
 const counts={debriefs:0,why:0,sources:0,fields:0,briefings:0,credibility:0};
 
 let browser;
@@ -209,14 +209,63 @@ try {
         };
         const w=why('why-'+(i+1));
         check(label+': pole Dlaczego istnieje',w!==null);
-        verify(label+': Dlaczego',[display(s.explanation)],w);
+        const drugStep=s.nodeType==='drugSelection'&&node?.type==='drugSelection';
+        let drugSources=[];
+        if(drugStep) {
+          // Build 86: niezależne oczekiwania z publicznych pól dawki, pozycji i kroku.
+          const nonempty=xs=>xs.find(x=>typeof x==='string'&&x.trim())||'';
+          const explanations=[];
+          drugSources=[s.source].filter(x=>typeof x==='string'&&x.trim());
+          for(const g of s.details?.given||[]) {
+            const it=(node.items||[]).find(x=>x.id===g.id);
+            if(!it)continue;
+            const dose=g.dose?(it.doseStep?.options||[]).find(o=>o.label===g.dose):null;
+            explanations.push(nonempty([dose?.explanation]),nonempty([it.explanation,it.feedback,it.debrief]));
+            drugSources.push(...[dose?.source,it.source].filter(x=>typeof x==='string'&&x.trim()));
+          }
+          explanations.push(nonempty([s.explanation]));
+          if(!explanations.some(Boolean)) {
+            for(const e of s.errors||[]) {
+              if(nonempty([e.explanation]))explanations.push(e.explanation);
+              if(typeof e.source==='string'&&e.source.trim())drugSources.push(e.source);
+            }
+            if(!explanations.some(Boolean))for(const g of s.consideredDrugs||[])explanations.push(nonempty([g.explanation]));
+          }
+          const bodies=[];
+          for(const e of explanations.filter(Boolean)) {
+            const m=e.match(/(?:^|[\s])(?:Źródło|Źródła):\s*/u);
+            let body=e;
+            if(m){body=e.slice(0,m.index).trim();drugSources.push(e.slice(m.index+m[0].length).trim());}
+            const f=findFormulas(body);
+            drugSources.push(...f.found.map(x=>x.f));
+            bodies.push(f.rest);
+          }
+          const allowed=new Set(bodies.flatMap(words));
+          for(const g of s.details?.given||[]) {
+            const it=(node.items||[]).find(x=>x.id===g.id);
+            if((s.details?.given||[]).length>1&&it)words(it.label||it.name||'').forEach(x=>allowed.add(x));
+          }
+          const actualWords=new Set(words(w));
+          const k=x=>words(x).join(' ');
+          const all=' '+k(w)+' ';
+          const lost=bodies.filter(x=>k(x)&&!all.includes(' '+k(x)+' ')&&words(x).some(y=>!actualWords.has(y)));
+          const added=words(w).filter(x=>!allowed.has(x));
+          const problems=[];
+          if(added.length)problems.push('dodane słowa: '+added.join(', '));
+          if(lost.length)problems.push('utracone wyjaśnienia: '+lost.join(' | '));
+          if(w&&findFormulas(w).found.length)problems.push('formuła przed końcową listą źródeł');
+          const parts=split(w||'');
+          const doubled=parts.filter((x,j)=>parts.indexOf(x)!==j);
+          if(doubled.length)problems.push('powtórzone zdania: '+JSON.stringify(doubled));
+          check(label+': Dlaczego — lek i dawka',problems.length===0,{problems,explanations,actual:w});
+        } else verify(label+': Dlaczego',[display(s.explanation)],w);
         tally.why++;
         if(!s.correct&&co) {
           verify(label+': Dlaczego poprawne',[co.explanation],why('why-ok-'+(i+1)));
           tally.why++;
         }
         const chips=[...article.children].filter(x=>x.classList.contains('src-chip'));
-        const originals=[...new Set([s.source,!s.correct?co?.source:null].filter(Boolean))];
+        const originals=[...new Set([...(drugStep?drugSources:[s.source]),!s.correct?co?.source:null].filter(Boolean))];
         const chipText=chips.map(content).join(' ');
         if(originals.some(x=>typeof x==='string'&&x.trim()))verify(label+': źródła',originals,chipText);
         tally.sources++;
@@ -253,8 +302,8 @@ try {
  },BASE);
 
  const cards=json('scenarios/index.json').scenarios;
- const selected=cards.filter(m=>manifest.files.some(f=>f.new==='scenarios/'+m.file));
- check('12 nowych kart',selected.length===12,selected.length);
+ const selected=cards.filter(m=>/^(0[1-9]|1[0-2])-/.test(m.file));
+ check('12 aktualnych kart',selected.length===12,selected.length);
  const sources=await import(pathToFileURL(path.join(root,'js/sources.js')));
  const registry=new Set();
  for(const m of selected) {

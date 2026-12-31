@@ -101,7 +101,8 @@ for(const m of json('scenarios/index.json').scenarios) {
  const note=sc.reviewNote||'';
  if(!(note.includes('Mapowanie listy kontrolnej omówienia')))continue;
  const tail=note.slice(note.indexOf('Mapowanie listy kontrolnej omówienia'));
- const body=tail.slice(tail.indexOf('): ')+3);
+ // Późniejsze wersje dopisują kolejne uwagi po tym samym mapowaniu.
+ const body=tail.slice(tail.indexOf('): ')+3).split(/[.][ ]+Wersja [0-9]+(?:[.][0-9]+)* [(]/u)[0];
  for(const fragment of body.split(' || ')) {
   const split=fragment.indexOf(' → ');
   const left=fragment.slice(0,split),right=fragment.slice(split+3);
