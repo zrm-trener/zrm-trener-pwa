@@ -1,5 +1,5 @@
 {
-  "minEngineBuild": 89,
+  "minEngineBuild": 90,
   "scenarios": [
     {
       "id": "nzk-vf-01",
@@ -130,7 +130,7 @@
     },
     {
       "id": "triage-masowe-01",
-      "title": "Zdarzenie masowe – segregacja medyczna (START/JumpSTART), bezpieczeństwo i koordynacja KAR/KAM",
+      "title": "Zdarzenie masowe – segregacja medyczna (START/JumpSTART), bezpieczeństwo i koordynacja KAM/KDR",
       "status": "testowy",
       "category": "triage-zdarzenie-masowe",
       "level": "Zaawansowany",
@@ -139,7 +139,7 @@
       "testAccess": true,
       "noDaily": true,
       "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik pierwszego ZRM na miejscu zdarzenia (pełniący funkcję KAM do czasu przyjazdu wyznaczonego KAM)",
-      "file": "12-triage-zdarzenie-masowe-v1.11.json"
+      "file": "12-triage-zdarzenie-masowe-v1.13.json"
     },
     {
       "id": "als-makieta-01",

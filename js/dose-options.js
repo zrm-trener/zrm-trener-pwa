@@ -94,13 +94,13 @@ export const DOSE_OPTIONS = Object.freeze({
   // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.15.md:1590
   // krok krok-2, punkt „Paracetamol – osobna butelka (nieobowiązkowy)” → lp-39: d1
   "kolka-01|krok-2|dodatkowy": Object.freeze([{ item: "lp-39", option: "d1" }]),
-  // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.11.md:262
+  // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.13.md:262
   // krok krok-3, punkt „Lek przeciwfibrynolityczny (kwas traneksamowy)” → lp-47: txa1
   "triage-masowe-01|krok-3|przeciwkrwotoczne": Object.freeze([{ item: "lp-47", option: "txa1" }]),
-  // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.11.md:263
+  // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.13.md:263
   // krok krok-3, punkt „Ogrzany krystaloid zbilansowany (hipotensja permisywna)” → lp-43: plyn1; lp-40: pwe1
   "triage-masowe-01|krok-3|plynoterapia": Object.freeze([{ item: "lp-43", option: "plyn1" }, { item: "lp-40", option: "pwe1" }]),
-  // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.11.md:264
+  // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.13.md:264
   // krok krok-3, punkt „Analgezja opioidowa w ciężkim bólu urazowym (fentanyl lub siarczan morfiny)” → lp-15: fen1; lp-33: mor1
   "triage-masowe-01|krok-3|analgezja": Object.freeze([{ item: "lp-15", option: "fen1" }, { item: "lp-33", option: "mor1" }]),
 });

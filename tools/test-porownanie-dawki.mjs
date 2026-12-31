@@ -74,7 +74,7 @@ function result(P) {
 // Build 86: dopuszczamy wyłącznie zmienione teksty wyjaśnień i źródeł z zatwierdzonych kart.
 const approved86=new Map();
 {
- const manifest=read(root,'tools/md5-0.8.5-89.json');
+ const manifest=read(root,'tools/md5-0.8.5-90.json');
  for(const m of manifest.files) {
   const buf=fs.readFileSync(path.join(root,m.new));
   const md5=crypto.createHash('md5').update(buf).digest('hex');
