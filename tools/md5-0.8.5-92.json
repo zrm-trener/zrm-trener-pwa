@@ -83,7 +83,9 @@
       "md5": "6b87b6aa352648cfae7d814c0bfd8ce2",
       "md": "11-pacjent-psychiatryczny-przymus-v1.9.md",
       "md5md": "a6888f4de5b0bdaadaca4ef8e40d9a85"
-    },
+    }
+  ],
+  "content": [
     {
       "source": "nauka/nauka-urazy-v3.json",
       "old": "content/nauka-urazy-v2.json",

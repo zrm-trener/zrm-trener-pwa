@@ -350,7 +350,7 @@ try {
   działania_matematyczne:'wyjątek: działania matematyczne i wzory',
   zapis_skal:'wyjątek: zapis skal',
   wzajemna_komunikacja_tytuł_kroku:'wyjątek: ↔ w tytule kroku',
-  wzajemna_komunikacja_źródło:'wyjątek: ↔ w nazwie źródła'
+  wzajemna_komunikacja_źródło:'wyjątek: ↔ w nazwie źródła',ścieżka_nawigacji_wiedza:'wyjątek: ścieżka nawigacji w Wiedzy'
  };
  const mathOperator=/(?:[×÷+*−–]|\s[-x]\s|\s*\/\s*)/u;
  // Odcinek po jednej stronie danego znaku równości: do innego „=”, końca zdania lub ;.
@@ -448,6 +448,16 @@ try {
    const last=parts.filter(x=>!/^[0-9]+$/.test(x)).pop()||'';
    if(/^nodes\.[^.]+\.stepTitle$/.test(field))return 'wzajemna_komunikacja_tytuł_kroku';
    if(/^(?:source|sources|sourceName|sourceTitle|citation)$/.test(last)||(parts.length>=3&&parts.includes('sources')&&parts[-3]==='sources'&&['title','name','label'].includes(last)))return 'wzajemna_komunikacja_źródło';
+  }
+  if(h.symbol==='→'&&h.sourceMatches) {
+   const parts=(h.sourceField||h.field||'').split('.');
+   const n=parts.length;
+   const citation=n>=3&&parts[n-3]==='sources'&&/^[0-9]+$/.test(parts[n-2])&&parts[n-1]==='citation';
+   const module=parts[n-1]==='module';
+   const similar=(n>=2&&parts[n-2]==='schemaNotes'&&parts[n-1]==='similarSymptoms')||(n>=3&&/^[0-9]+$/.test(parts[n-1])&&parts[n-3]==='schemaNotes'&&parts[n-2]==='similarSymptoms');
+   const allowedFile=/^content[/](badania-wiedza|ekg-wiedza)(-v[0-9]+([.][0-9]+)*)?[.]json$/.test(h.file||'');
+   const navigationPath=/(?:^|[^\p{L}\p{N}])Wiedza\s*$/u.test(h.text.slice(0,h.index))&&/^\s+\p{Lu}/u.test(h.text.slice(h.index+1));
+   if(allowedFile&&(citation||module||similar)&&navigationPath)return 'ścieżka_nawigacji_wiedza';
   }
   if((h.symbol==='↑'||h.symbol==='↓')&&h.monitor)return 'trend_parametrów';
   return '';
@@ -613,6 +623,32 @@ for(const [field,want] of [
  const got=exceptionFor({text,index:text.indexOf('↔'),symbol:'↔',field,sourceMatches:true});
  check('reguła wyjątku ↔: '+field,got===want,JSON.stringify({got,want}));
 }
+{
+ const B='content/badania-wiedza-v1.1.json',E='content/ekg-wiedza-v1.1.json',Y='ścieżka_nawigacji_wiedza';
+ for(const [file,field,text,want] of [
+ [B,'sources.8.citation','ZRM Trener — Wiedza → Objawy kliniczne',Y],
+ [E,'sources.6.citation','ZRM Trener — Wiedza → Objawy kliniczne',Y],
+ [B,'module','Wiedza → Badania',Y],
+ [E,'module','Wiedza → EKG',Y],
+ [B,'schemaNotes.similarSymptoms','Wiedza → Objawy',Y],
+ [E,'schemaNotes.similarSymptoms','Wiedza → Objawy',Y],
+ [B,'description','Wiedza → Objawy',''],
+ [E,'sources.6.citationNote','Wiedza → Objawy',''],
+ [B,'sources.8.title','Wiedza → Objawy',''],
+ ['content/nauka-urazy-v3.json','sources.8.citation','Wiedza → Objawy',''],
+ ['content/jednostki-i-stezenia-v1.1.json','module','Wiedza → Leki',''],
+ [B,'module','brak oddechu → Czarny',''],
+ [B,'module','Wiedza -> Badania',''],
+ [B,'module','Wiedza → 6 mg',''],
+ [B,'module','Wiedza = Badania','']
+ ]) {
+  const m=[...text.matchAll(/→|->|=/gu)][0];
+  const got=exceptionFor({text,index:m.index,symbol:m[0],file,field,sourceMatches:true});
+  check('reguła ścieżki nawigacji: '+file+' '+field+' '+text,got===want,JSON.stringify({got,want}));
+ }
+ const text='Wiedza → Badania';
+ check('reguła ścieżki nawigacji: wymagane dopasowanie do źródła',exceptionFor({text,index:text.indexOf('→'),symbol:'→',file:B,field:'module',sourceMatches:false})==='');
+}
 for(const [text,extra,want] of probes){const got=probe(text,extra);check('reguła wyjątku: '+text,got===want,JSON.stringify({got,want}));}
 
  check('brak błędów JS',errors.length===0,errors.join(' | '));
@@ -626,7 +662,7 @@ const allowed=all.filter(h=>h.category==='wyjątek');
 const navigation=all.filter(h=>h.category==='nawigacja');
 const other=all.filter(h=>h.category==='inne strzałki');
 for(const h of house)console.log('DLA HOUSE’A: '+JSON.stringify({card:h.card,file:h.file,step:h.step,field:h.field,symbol:h.symbol,fragment:h.fragment}));
-const exceptionCounts=Object.fromEntries(['przeliczenie_dawek_i_stężeń','trend_parametrów','schemat_algorytmu_wiedza','k12_krok_m3_transport','działania_matematyczne','zapis_skal','wzajemna_komunikacja_tytuł_kroku','wzajemna_komunikacja_źródło'].map(k=>[k,allowed.filter(h=>h.exception===k).length]));
+const exceptionCounts=Object.fromEntries(['przeliczenie_dawek_i_stężeń','trend_parametrów','schemat_algorytmu_wiedza','k12_krok_m3_transport','działania_matematyczne','zapis_skal','wzajemna_komunikacja_tytuł_kroku','wzajemna_komunikacja_źródło','ścieżka_nawigacji_wiedza'].map(k=>[k,allowed.filter(h=>h.exception===k).length]));
 console.log('WYJĄTKI: '+JSON.stringify(exceptionCounts));
 console.log('NAWIGACJA: '+navigation.length+'; INNE STRZAŁKI: '+other.length);
 for(const m of cards) {
@@ -645,7 +681,7 @@ if(process.env.OUT)fs.writeFileSync(process.env.OUT,JSON.stringify({counts,excep
 if(process.env.HOUSE_OUT) {
  const cell=v=>String(v??'').split('|').join('/').split('\n').join(' ')||'—';
  fs.writeFileSync(process.env.HOUSE_OUT,[
- '# Lista dla House’a — pozostałe „=” i „→” (0.8.5-91)','',
+ '# Lista dla House’a — pozostałe „=” i „→” (0.8.5-92)','',
  'Liczba pozycji: '+house.length+'. Każdy wiersz to jedno wystąpienie znaku.','',
  '| Nr | Karta albo plik | Krok | Pole | Fragment tekstu |',
  '|---:|---|---|---|---|',
