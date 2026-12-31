@@ -129,7 +129,10 @@ try {
       const {found,rest}=findFormulas(input);
       for(const {f} of found)if(!expected.includes(f))expected.push(f);
       for(const s of split(rest)) {
-        const cleaned=s.replace(/(?:^|[.])\s*Elementy resuscytacji:$/u,'').trim();
+        let cleaned=s.replace(/(?:^|[.])\s*Elementy resuscytacji:$/u,'').trim();
+        // Build 94: po wycięciu formuły może zostać przed następnym zdaniem sama kropka,
+        // np. „. (Uwaga źródłowa: …)”. Sprawdzamy całe zdanie bez tego separatora.
+        if(found.length)cleaned=cleaned.replace(/^[.;,:]+\s+/u,'').trim();
         if(cleaned&&!cleaned.endsWith('Elementy resuscytacji:')&&!sentences.includes(cleaned))sentences.push(cleaned);
       }
     }
