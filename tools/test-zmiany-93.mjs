@@ -50,7 +50,10 @@ check("K02: adrenalina 0,5 mg do m. naramiennego = błąd niekrytyczny + critica
   assert.ok(!listOf(kw).find((x) => x.id === "w-wiek").required);
   const r = evaluateInteractive(k3, { drugs: [{ itemId: "lp-14", doseId: "d5" }] }, { scenarioId: d.id, nodeId: "krok-3", variant: "A", transitions: transitionsOf(d) });
   assert.ok(r.errors.some((e) => e.kind === "dose" && e.severity === "niekrytyczny"));
-  assert.equal(r.groups.find((g) => g.id === "pierwszy-rzut").done, false);
+  // Build 94, reguła (a): dawka niekrytyczna zalicza grupę; tylko jeden błąd niekrytyczny, bez „Brak leku z grupy”.
+  assert.equal(r.groups.find((g) => g.id === "pierwszy-rzut").done, true);
+  assert.equal(r.errors.length, 1);
+  assert.ok(!r.errors.some((e) => e.kind === "group"));
 });
 
 check("K03: grupa weglowodany ma required: true", () => {
@@ -99,11 +102,8 @@ check("K07: a-neuro i a-uraz wymagane w krok-1; krok-7.selection.maxItems=1; lp-
   const k3 = Object.values(d.nodes).find((n) => listOf(n).some((x) => x.id === "lp-30"));
   assert.ok(listOf(k3).find((x) => x.id === "lp-30").paramsAfter);
   // Test maxItems=1 w silniku (z tymczasowo uzupełnionymi brakującymi grupami krok-1 w pamięci + startNodeId=krok-7)
+  // Build 94: usunięte obejście doklejające grupy neurologia i badanie-urazowe — K07 v2.14 ma je w karcie.
   const dCopy = structuredClone(d);
-  dCopy.nodes["krok-1"].groups.push(
-    { id: "neurologia", label: "Neurologia", required: true, missingCritical: false },
-    { id: "badanie-urazowe", label: "Badanie urazowe", required: true, missingCritical: false }
-  );
   dCopy.startNodeId = "krok-7";
   const eng = createEngine(dCopy, { variant: "A" });
   eng.start();
@@ -129,14 +129,19 @@ check("K08: glikemia missingCritical:false w krok-1; paramsAfter w krok-3/3v opc
     const r = evaluateInteractive(k7, { device: "rezerwuar", flow: f }, { scenarioId: d.id, nodeId: "krok-7", variant: "A", transitions: tr });
     assert.equal(r.errors.length, 0, "przepływ " + f + " powinien być poprawny");
   }
-  assert.equal(flowValues(k7, rez).includes(8), false);
-  assert.equal(rez.flowBands.find((b) => 8 >= b.min && 8 <= b.max), undefined);
+  // Build 94: 8 l/min jest na pokrętle i w paśmie niekrytycznym 1–8 (K08 v2.13).
+  assert.equal(flowValues(k7, rez).includes(8), true);
+  assert.deepEqual(flowValues(k7, rez), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 15, 25]);
+  const r8 = evaluateInteractive(k7, { device: "rezerwuar", flow: 8 }, { scenarioId: d.id, nodeId: "krok-7", variant: "A", transitions: tr });
+  assert.ok(r8.errors.some((e) => e.severity === "niekrytyczny"), "przepływ 8 powinien dać błąd niekrytyczny");
+  assert.ok(!r8.errors.some((e) => e.severity === "krytyczny"));
   const dCopy = structuredClone(d);
   dCopy.startNodeId = "krok-7";
   const eng = createEngine(dCopy, { variant: "A" });
   eng.start();
   eng.setDevice("rezerwuar");
-  assert.throws(() => eng.setFlow(8), /nie jest dostępny/);
+  eng.setFlow(8);
+  assert.equal(eng.getSnapshot().interactive.work.flow, 8);
 });
 
 check("K09: AVPU wymagane w krok-1; doseStep w lp-06; z-ryzyko wymagane w krok-z", () => {
@@ -286,9 +291,16 @@ check("evalDrugs 3(a): błędna dawka w wymaganej grupie NIE daje punktu za grup
     drugs: [{ itemId: "lp-06", doseId: "b2" }],
   }, { scenarioId: d09.id, nodeId: "krok-3", variant: "A", transitions: tr });
   const g09 = r09.groups.find((g) => g.id === "przeciwzapalne");
-  assert.equal(g09.done, false);
-  assert.equal(g09.wrongDose, true);
-  assert.ok(r09.errors.some((e) => e.kind === "group" && e.id === "przeciwzapalne"));
+  // Build 94, reguła (a): b2 to błąd niekrytyczny dawki, więc grupa jest zaliczona i nie ma „Brak leku z grupy”.
+  assert.equal(sev(d09.nodes["krok-3"].items.find((x) => x.id === "lp-06").doseStep.options.find((o) => o.id === "b2").grade), "niekrytyczny");
+  assert.equal(g09.done, true);
+  assert.ok(!r09.errors.some((e) => e.kind === "group" && e.id === "przeciwzapalne"));
+  const r09crit = evaluateInteractive(d09.nodes["krok-3"], {
+    drugs: [{ itemId: "lp-06", doseId: "b3" }],
+  }, { scenarioId: d09.id, nodeId: "krok-3", variant: "A", transitions: tr });
+  if (sev(d09.nodes["krok-3"].items.find((x) => x.id === "lp-06").doseStep.options.find((o) => o.id === "b3").grade) === "krytyczny") {
+    assert.equal(r09crit.groups.find((g) => g.id === "przeciwzapalne").done, false);
+  }
 
   const r09ok = evaluateInteractive(d09.nodes["krok-3"], {
     drugs: [{ itemId: "lp-06", doseId: "b1" }],
@@ -332,7 +344,9 @@ check("evalDrugs 3(b): drugi lek z tej samej grupy = błąd niekrytyczny, opis w
   const dup04 = r04.errors.find((e) => e.kind === "duplicateGroup");
   assert.ok(dup04);
   assert.equal(dup04.severity, "niekrytyczny");
-  assert.equal(dup04.explanation, "");
+  // Build 94: K04 v2.13 krok-7 analgezja ma groups[].duplicateExplanation.
+  assert.equal(dup04.explanation, k7.groups.find((g) => g.id === "analgezja").duplicateExplanation);
+  assert.ok(dup04.explanation.length > 0);
 });
 
 console.log("=== test-zmiany-93 ===");
