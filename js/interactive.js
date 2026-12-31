@@ -457,6 +457,32 @@ export function drugDoseCompletesGroup(item, doseId) {
   return good.length === 1 && good[0].id === doseId;
 }
 
+/** Czy podany lek (z wybraną dawką i drogą) spełnia wymóg danej grupy. */
+export function drugCoversGroup(node, group, d, ctx = {}) {
+  if (!group || !d?.item) return false;
+  const mapping = drugGroupMapping(ctx.nodeId ? { ...node, id: ctx.nodeId } : node, group, ctx.scenarioId ?? null);
+  if (mapping !== null) {
+    return Array.isArray(mapping) && mapping.some((pair) =>
+      pair && pair.item === d.item.id && (needsDose(d.item) ? pair.option === d.doseId : pair.option == null));
+  }
+  return Boolean(d.item.correct && d.item.group === group.id && drugDoseCompletesGroup(d.item, d.doseId));
+}
+
+/** Wyjaśnienie dla drugiego leku z tej samej grupy — wyłącznie dosłowne zdanie z tekstów karty; brak = pusty napis. */
+export function duplicateGroupExplanation(node, group, item, dose) {
+  for (const direct of [group?.duplicateExplanation, node?.duplicateGroupExplanation]) {
+    if (typeof direct === "string" && direct.trim()) return direct.trim();
+  }
+  const pat = /(?:wybierz\s+jeden|wystarczy\s+jeden|nie\s+sumuje\s+efektu|drugi\s+lek\s+z\s+tej\s+samej\s+grupy)/iu;
+  for (const src of [node?.description, group?.note, item?.explanation, dose?.explanation]) {
+    if (typeof src !== "string" || !src.trim()) continue;
+    const sentences = src.split(/(?<=[.!?])\s+/u).map((x) => x.trim()).filter(Boolean);
+    const hit = sentences.find((x) => pat.test(x));
+    if (hit) return hit;
+  }
+  return "";
+}
+
 function evalDrugs(node, work, ctx) {
   const items = node.items || [];
   const given = (work.drugs || []).map((d) => ({ ...d, item: items.find((i) => i.id === d.itemId) }))
@@ -468,6 +494,7 @@ function evalDrugs(node, work, ctx) {
   let later = null;
   let comboMessage = null; // paramsAfterCombos[].message (v5.1) → statusText zapisu kroku
   let carryForward = null; // paramsAfterCombos[].carryForward (v5.2) → wartości z końcowego paramsAfter utrzymywane w kolejnych węzłach
+  const coveredGroups = new Set();
   for (const d of given) {
     const it = d.item;
     const dose = needsDose(it) ? it.doseStep.options.find((o) => o.id === d.doseId) : null;
@@ -491,19 +518,31 @@ function evalDrugs(node, work, ctx) {
       okAfter.push(afterFor(dose, ctx.variant) || afterFor(it, ctx.variant));
       okItems.push({ id: it.id, after: okAfter[okAfter.length - 1] });
     } else { okAfter.push(afterFor(it, ctx.variant)); okItems.push({ id: it.id, after: okAfter[okAfter.length - 1] }); }
+    // Build 93 (3b): drugi lek z tej samej grupy (gdy grupa już jest pokryta) = błąd niekrytyczny.
+    if (it.group) {
+      const grp = (node.groups || []).find((x) => x.id === it.group);
+      if (grp && coveredGroups.has(grp.id)) {
+        errors.push({
+          kind: "duplicateGroup",
+          id: it.id,
+          group: grp.id,
+          severity: "niekrytyczny",
+          label: it.label,
+          explanation: duplicateGroupExplanation(node, grp, it, dose),
+          stageDelta: deltaFor("niekrytyczny", ctx.transitions),
+        });
+      } else if (grp && drugCoversGroup(node, grp, d, ctx)) {
+        coveredGroups.add(grp.id);
+      }
+    }
   }
-  const groups = groupReport(node.groups, (g) => given.some((d) => d.item.correct && d.item.group === g.id));
-  // Lista w omówieniu: poprawny lek z tej grupy oraz poprawna droga i dawka.
-  // Ocena pozostaje oparta na dotychczasowych błędach; błędna dawka ma już własny błąd.
-  const debriefGroups = groupReport(node.groups, (g) => {
-    const mapping = drugGroupMapping(ctx.nodeId ? { ...node, id: ctx.nodeId } : node, g, ctx.scenarioId ?? null);
-    if (mapping !== null) return Array.isArray(mapping) && given.some((d) => mapping.some((pair) =>
-      pair && pair.item === d.item.id && (needsDose(d.item) ? pair.option === d.doseId : pair.option == null)));
-    return given.some((d) => d.item.correct && d.item.group === g.id && drugDoseCompletesGroup(d.item, d.doseId));
+  const rawGroups = groupReport(node.groups, (g) => given.some((d) => d.item.correct && d.item.group === g.id));
+  // Build 93 (3a): punkt za grupę wymaga poprawnej dawki i drogi podania (przez doseOptions i pola karty).
+  const groups = groupReport(node.groups, (g) => given.some((d) => drugCoversGroup(node, g, d, ctx)));
+  groups.forEach((g, i) => {
+    if (!g.done && rawGroups[i].done) g.wrongDose = true;
   });
-  debriefGroups.forEach((g, i) => {
-    if (!g.done && groups[i].done) g.wrongDose = true;
-  });
+  const debriefGroups = groups;
   const noneGiven = !given.some((d) => !d.item.neutral);
   let paramsAfter;
   if (noneGiven) {

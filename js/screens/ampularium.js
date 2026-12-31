@@ -782,10 +782,19 @@ export function renderBag(node, snap, api, helpers) {
   function refresh(s) {
     const drugs = s.interactive?.work?.drugs || [];
     const sel = new Set(drugs.map((d) => d.itemId));
-    for (const [id, b] of cells) b.setAttribute("aria-pressed", sel.has(id) ? "true" : "false");
+    const max = node.selection?.enforceOnScreen === false ? null : node.selection?.maxItems;
+    const counted = drugs.filter((d) => !(nodeItems.get(d.itemId)?.neutral)).length;
+    const limitReached = Boolean(max && counted >= max);
+    for (const [id, b] of cells) {
+      const isSel = sel.has(id);
+      b.setAttribute("aria-pressed", isSel ? "true" : "false");
+      const dis = !isSel && limitReached && !(nodeItems.get(id)?.neutral);
+      b.disabled = dis;
+      b.setAttribute("aria-disabled", dis ? "true" : "false");
+    }
     const shown = drugs.filter((d) => cells.has(d.itemId));
     const total = drugs.length;
-    count.textContent = `Wybrane: ${total}`;
+    count.textContent = max ? `Wybrane: ${counted} / ${max}` : `Wybrane: ${total}`;
     const nsig = JSON.stringify(drugs);
     if (nsig !== sig) {
       const added = drugs.filter((d) => !prev.includes(d.itemId)).map((d) => d.itemId).filter((id) => subst.has(id));

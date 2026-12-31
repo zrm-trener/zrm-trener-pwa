@@ -687,6 +687,7 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .ap-cell[aria-pressed="true"]:not(.ap-pocket) svg { transform: translateY(-10px); transition: transform 160ms var(--ease); }
 :root[data-motion="reduce"] .ap-cell svg { transition: none !important; transform: none !important; }
 .ap-cell:focus-visible { outline: 3px solid var(--on-surface); outline-offset: -3px; }
+.ap-cell:disabled { opacity: 0.42; cursor: not-allowed; }
 .ap-cell, .ap-tab { scroll-margin-top: calc(var(--sticky-total, 150px) + 8px); scroll-margin-bottom: calc(var(--foot-h, 120px) + 8px); }
 .ap-shelf { display: flex; flex-direction: column; gap: 6px; }
 .ap-shelf-head { font-weight: 800; }

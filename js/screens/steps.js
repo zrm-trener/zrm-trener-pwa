@@ -673,7 +673,10 @@ function renderDrugs(node, snap, api, sc) {
   let sig = "";
   function refresh(s) {
     const drugs = s.interactive?.work?.drugs || [];
-    for (const { it, b } of btns) { const on = drugs.some((d) => d.itemId === it.id); b.setAttribute("aria-pressed", on ? "true" : "false"); b.disabled = on; }
+    const max = node.selection?.enforceOnScreen === false ? null : node.selection?.maxItems;
+    const counted = drugs.filter((d) => !(node.items.find((x) => x.id === d.itemId)?.neutral)).length;
+    const limitReached = Boolean(max && counted >= max);
+    for (const { it, b } of btns) { const on = drugs.some((d) => d.itemId === it.id); b.setAttribute("aria-pressed", on ? "true" : "false"); b.disabled = on || (!it.neutral && limitReached); }
     const nsig = JSON.stringify(drugs);
     if (nsig !== sig) {
       sig = nsig;
