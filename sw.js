@@ -251,6 +251,8 @@ const ASSETS = [
   "./scenarios/08-przedawkowanie-opioidow-v2.14.json",
   "./scenarios/09-zaostrzenie-pochp-v5.24.json",
   "./scenarios/10-kolka-nerkowa-v2.20.json",
+  "./scenarios/09-zaostrzenie-pochp-v5.25.json",
+  "./scenarios/10-kolka-nerkowa-v2.21.json",
   "./scenarios/11-pacjent-psychiatryczny-przymus-v1.11.json",
   "./scenarios/12-triage-zdarzenie-masowe-v1.17.json",
   "./content/quiz.json",

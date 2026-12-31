@@ -100,7 +100,7 @@
       "testAccess": true,
       "noDaily": true,
       "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
-      "file": "09-zaostrzenie-pochp-v5.24.json"
+      "file": "09-zaostrzenie-pochp-v5.25.json"
     },
     {
       "id": "kolka-01",
@@ -113,7 +113,7 @@
       "testAccess": true,
       "noDaily": true,
       "playerRole": "ratownik medyczny w zespole podstawowym (P), kierownik zespołu",
-      "file": "10-kolka-nerkowa-v2.20.json"
+      "file": "10-kolka-nerkowa-v2.21.json"
     },
     {
       "id": "psychiatria-przymus-01",

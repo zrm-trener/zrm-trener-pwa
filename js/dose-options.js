@@ -73,25 +73,25 @@ export const DOSE_OPTIONS = Object.freeze({
   // K08 (08-przedawkowanie-opioidow-v2.9.json), krok-5bv, scenarios/08-przedawkowanie-opioidow-v2.9.json → reviewNote; tresci-medyczne/karty/08-przedawkowanie-opioidow-v2.14.md:305
   // krok krok-5bv, punkt „Antidotum drogą alternatywną (nalokson domięśniowo albo donosowo przez atomizer MAD)” → lp-35v: m1; lp-35n: n1
   "opioidy-01|krok-5bv|antidotum-alt": Object.freeze([{ item: "lp-35v", option: "m1" }, { item: "lp-35n", option: "n1" }]),
-  // K09 (09-zaostrzenie-pochp-v5.18.json), krok-3, scenarios/09-zaostrzenie-pochp-v5.18.json → reviewNote; tresci-medyczne/karty/09-zaostrzenie-pochp-v5.24.md:1574
+  // K09 (09-zaostrzenie-pochp-v5.18.json), krok-3, scenarios/09-zaostrzenie-pochp-v5.18.json → reviewNote; tresci-medyczne/karty/09-zaostrzenie-pochp-v5.25.md:1578
   // krok krok-3, punkt „Lek rozszerzający oskrzela (salbutamol w nebulizacji)” → lp-42n: d1 albo d2
   "pochp-01|krok-3|rozszerzajace": Object.freeze([{ item: "lp-42n", option: "d1" }, { item: "lp-42n", option: "d2" }]),
-  // K09 (09-zaostrzenie-pochp-v5.22.json), krok-3, tresci-medyczne/karty/09-zaostrzenie-pochp-v5.24.md:8 oraz :1575
+  // K09 (09-zaostrzenie-pochp-v5.22.json), krok-3, tresci-medyczne/karty/09-zaostrzenie-pochp-v5.25.md:8 oraz :1577
   // krok krok-3, punkt „Glikokortykosteroid (hydrokortyzon, deksametazon; budezonid w nebulizacji – alternatywa wg GOLD)” → lp-06: b1; lp-11: e1; lp-23: h1
   "pochp-01|krok-3|przeciwzapalne": Object.freeze([{ item: "lp-06", option: "b1" }, { item: "lp-11", option: "e1" }, { item: "lp-23", option: "h1" }]),
-  // K09 (09-zaostrzenie-pochp-v5.18.json), krok-3, scenarios/09-zaostrzenie-pochp-v5.18.json → reviewNote; tresci-medyczne/karty/09-zaostrzenie-pochp-v5.24.md:1576
+  // K09 (09-zaostrzenie-pochp-v5.18.json), krok-3, scenarios/09-zaostrzenie-pochp-v5.18.json → reviewNote; tresci-medyczne/karty/09-zaostrzenie-pochp-v5.25.md:1578
   // krok krok-3, punkt „Siarczan magnezu (opcjonalny)” → lp-28: m1
   "pochp-01|krok-3|magnez": Object.freeze([{ item: "lp-28", option: "m1" }]),
-  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.20.md:1595
+  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.21.md:1601
   // krok krok-2, punkt „NLPZ (ketoprofen) – leczenie pierwszego wyboru bólu” → lp-26: d1 albo d2
   "kolka-01|krok-2|nlpz": Object.freeze([{ item: "lp-26", option: "d1" }, { item: "lp-26", option: "d2" }]),
-  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.20.md:1596
+  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.21.md:1599
   // krok krok-2, punkt „Lek rozkurczowy (drotaweryna) – praktyka zespołu” → lp-13: d1 albo d2
   "kolka-01|krok-2|spazmolityk": Object.freeze([{ item: "lp-13", option: "d1" }, { item: "lp-13", option: "d2" }]),
-  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.20.md:1597
+  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.21.md:1600
   // krok krok-2, punkt „Lidokaina do worka – praktyka zespołu (nieobowiązkowa)” → lp-27: d1
   "kolka-01|krok-2|dodatek": Object.freeze([{ item: "lp-27", option: "d1" }]),
-  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.20.md:1598
+  // K10 (10-kolka-nerkowa-v2.13.json), krok-2, scenarios/10-kolka-nerkowa-v2.13.json → reviewNote; tresci-medyczne/karty/10-kolka-nerkowa-v2.21.md:1601
   // krok krok-2, punkt „Paracetamol – osobna butelka (nieobowiązkowy)” → lp-39: d1
   "kolka-01|krok-2|dodatkowy": Object.freeze([{ item: "lp-39", option: "d1" }]),
   // K12 (12-triage-zdarzenie-masowe-v1.9.json), krok-3, scenarios/12-triage-zdarzenie-masowe-v1.9.json → reviewNote; tresci-medyczne/karty/12-triage-zdarzenie-masowe-v1.17.md:270
