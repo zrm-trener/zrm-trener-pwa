@@ -243,7 +243,7 @@ function renderSubstancesBlock(substances, raw) {
         class: "alg-p13-link",
         href: "#/wiedza",
         onclick: () => { sessionStorage.setItem("zrm-wiedza-seg", "leki"); },
-      }, "Otwórz Wiedza → Leki ›")
+      }, "Otwórz dział Leki w Wiedzy")
     )
   );
 }
