@@ -129,7 +129,7 @@ try {
         for (const dt of el.querySelectorAll("dt")) fields[dt.textContent] = dt.nextElementSibling?.textContent || "";
         return fields;
       };
-      for (const it of node.items || []) {
+      for (const it of node.items || []) { state.interactive.work.drugs.length = 0; view.refresh(state);
         if (it.neutral) continue;
         const c = cells.filter((e) => e.dataset.id === it.id);
         const cell = c[0];

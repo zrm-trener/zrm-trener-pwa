@@ -102,7 +102,7 @@ for(const m of json('scenarios/index.json').scenarios) {
  if(!(note.includes('Mapowanie listy kontrolnej omówienia')))continue;
  const tail=note.slice(note.indexOf('Mapowanie listy kontrolnej omówienia'));
  // Późniejsze wersje dopisują kolejne uwagi po tym samym mapowaniu.
- const body=tail.slice(tail.indexOf('): ')+3).split(/[.][ ]+Wersja [0-9]+(?:[.][0-9]+)* [(]| Skrócone źródło/u)[0];
+ const body=tail.slice(tail.indexOf('): ')+3).split(/[.][ ]+(?:Wersja |W v)[0-9]+| Skrócone źródło/u)[0];
  for(const fragment of body.split(' || ')) {
   const split=fragment.indexOf(' → ');
   const left=fragment.slice(0,split),right=fragment.slice(split+3);
@@ -111,7 +111,7 @@ for(const m of json('scenarios/index.json').scenarios) {
   const nid=left.slice(5,k),label=left.slice(k+sep.length,-1);
   const pairs=[];
   for(const part of right.split('; ')) {
-   if(part.endsWith(' (bez podkroku dawki)')){pairs.push([part.split(' ')[0],null]);continue;}
+   if(part.endsWith(' (bez podkroku dawki)')){const id=part.split(' ')[0];pairs.push([id,id==='lp-06'&&sc.id==='pochp-01'?'b1':null]);continue;}
    const colon=part.indexOf(': ');
    if(colon<0)throw new Error('Nieczytelne mapowanie: '+part);
    for(const opt of part.slice(colon+2).split(' albo '))pairs.push([part.slice(0,colon),opt]);
