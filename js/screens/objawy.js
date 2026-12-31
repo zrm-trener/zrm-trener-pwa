@@ -182,6 +182,25 @@ async function svgFigure(s, item) {
   svg.removeAttribute("width"); svg.removeAttribute("height");
   svg.setAttribute("focusable", "false");
   const node = document.importNode(svg, true);
+  // Napisy interfejsu bez strzałek; pliki SVG od Projektanta pozostają bez zmian.
+  for (const el of node.querySelectorAll("text")) {
+    if (el.children.length) continue;
+    const original = el.textContent;
+    if (original.startsWith("KROK 1 → 2 · ")) {
+      el.textContent = original.replace("KROK 1 → 2 · ", "KROK 1, POTEM 2 · ");
+      const badge = el.previousElementSibling;
+      if (badge && badge.localName === "rect") {
+        const width = Number(badge.getAttribute("width"));
+        if (Number.isFinite(width)) {
+          const extra = 30;
+          badge.setAttribute("width", String(width + extra));
+          el.setAttribute("x", String(Number(el.getAttribute("x")) + extra / 2));
+        }
+      }
+    } else if (original === "2. Głęboki wdech →") {
+      el.textContent = "2. Głęboki wdech, potem";
+    }
+  }
   const animated = item.cardType === "symptom" && Boolean(node.querySelector("[data-step]"));
   const fig = h("figure", { class: "obj-svg-fig", "data-testid": "obj-svg", "data-svg-file": item.file });
   const canvas = h("div", { class: "obj-svg" }, node);
