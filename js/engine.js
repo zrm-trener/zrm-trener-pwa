@@ -464,7 +464,10 @@ export function createEngine(scenario, options = {}) {
       if (pendingLater && history.length >= pendingLater.due) { patient = overlay(patient, pendingLater.params, schema); pendingLater = null; }
     }
     if (HIDDEN && node.monitorHidden && prevDisplay) {
-      for (const a of node.actions || []) for (const k of a.reveals || []) if (revealed.has(k) && prevDisplay[k]?.measured) frozen[k] = { value: prevDisplay[k].value, trend: "none" };
+      // Build 95: pole zmienione przez paramsAfter poprzedniego kroku nie zostaje jako poprzedni pomiar.
+      // Monitor pokazuje nowa wartosc od razu. Opoznienie monitorDelayAfterOxygenSec dotyczy tylko tlenu.
+      const changedByAfter = new Set(paramsAfter && typeof paramsAfter === "object" ? Object.keys(paramsAfter) : []);
+      for (const a of node.actions || []) for (const k of a.reveals || []) if (revealed.has(k) && prevDisplay[k]?.measured && !changedByAfter.has(k)) frozen[k] = { value: prevDisplay[k].value, trend: "none" };
     }
     phase = "decision";
     enteredAt = at;

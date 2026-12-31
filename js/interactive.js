@@ -253,7 +253,12 @@ export function assessmentState(node, work, el) {
   });
   // gdy dwie akcje odsłaniają ten sam parametr, wygrywa krótsze (wcześniejsze) zakończenie
   const revealAt = {};
-  for (const s of actions) if (s.started) for (const k of s.action.reveals || []) revealAt[k] = Math.min(revealAt[k] ?? Infinity, s.doneAt);
+  for (const s of actions) if (s.started) {
+    const keys = [...(s.action.reveals || [])];
+    // Build 95: glukometr w K03 ma puste reveals, a glikemia jest w paramSchema. Pomiar glukometrem odsłania kafelek glikemii.
+    if ((s.action.group === "glikemia" || /(^|-)glikemia(-|$)/.test(String(s.action.id || ""))) && !keys.includes("glikemia")) keys.push("glikemia");
+    for (const k of keys) revealAt[k] = Math.min(revealAt[k] ?? Infinity, s.doneAt);
+  }
   const revealedKeys = Object.keys(revealAt).filter((k) => el >= revealAt[k]);
   return { actions, revealAt, revealedKeys };
 }

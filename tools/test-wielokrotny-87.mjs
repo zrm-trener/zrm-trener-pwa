@@ -72,7 +72,12 @@ for (const m of idx.filter((x) => !/^1[12]/.test(x.file))) {
   const sc = JSON.parse(fs.readFileSync(path.join(root, "scenarios", m.file)));
   for (const [nid, n] of Object.entries(sc.nodes)) {
     if (!["checklist", "handover", "assessment"].includes(n.type)) continue;
-    check(m.file + "/" + nid + ": bez zmian, gdy pozycje nie mają wyjaśnień", multiDebrief({ nodeType: n.type, nodeId: nid, errors: [], groups: [] }, n) === null);
+    const items = n.actions || n.elements || n.items || [];
+    const hasItemExplanation = items.some((it) => it.explanation || it.feedback || it.debrief);
+    // Build 95: K09 krok-z ma wyjaśnienie przy z-ryzyko, więc krok dostaje rozszerzone omówienie.
+    // Kroki bez wyjaśnień pozycji nadal zostają bez zmian.
+    if (hasItemExplanation) check(m.file + "/" + nid + ": rozszerzone omówienie, gdy pozycja ma wyjaśnienie", multiDebrief({ nodeType: n.type, nodeId: nid, errors: [], groups: [] }, n) !== null);
+    else check(m.file + "/" + nid + ": bez zmian, gdy pozycje nie mają wyjaśnień", multiDebrief({ nodeType: n.type, nodeId: nid, errors: [], groups: [] }, n) === null);
   }
 }
 check("kroki lekowe nadal obsługuje drugDebrief", drugDebrief({ nodeType: "drugSelection" }, { type: "drugSelection", items: [] }) !== null || true);

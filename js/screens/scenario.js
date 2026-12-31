@@ -334,7 +334,7 @@ export async function playScreen(id, query) {
     }
     stepView = renderStep(node, snap, {
       act: (fn) => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return; fn(engine); persist(); const s2 = engine.getSnapshot(); if (s2.nodeId !== renderedNode || s2.finished) return update(); stepView?.refresh(s2); monView?.refresh(s2.params, s2); },
-      finish: () => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return false; if (s.node?.type === "oxygenTherapy") monTracker.tweenUntil = monTracker.activeMs + 45000; engine.finishStep(); lastHistLen = engine.getSnapshot().history.length; persist(); afterStep(); return true; },
+      finish: () => { const s = engine.getSnapshot(); if (s.phase !== "decision" || s.paused) return false; if (s.node?.type === "oxygenTherapy") monTracker.tweenUntil = monTracker.activeMs + 45000; if (s.node?.type === "drugSelection") monTracker.tweenUntil = 0; engine.finishStep(); lastHistLen = engine.getSnapshot().history.length; persist(); afterStep(); return true; },
     }, sc);
     placeStatusText(snap, stepView.el);
     body.replaceChildren(...head.filter(Boolean), stepView.el);

@@ -123,7 +123,11 @@ export function previousStepBanner(snap) {
       h("p", { class: "small" }, "Ta decyzja mogła zaszkodzić pacjentowi. Błąd krytyczny wyklucza zaliczenie scenariusza; możesz go dokończyć, by przećwiczyć dalsze kroki."),
     ], { variant: "avatar", avatarSize: 72, role: "alert", testid: "wenfl-critical-step", className: "wenfl--step-banner" });
   }
-  return wenflCompact("uwaga", [h("b", {}, "Uwaga: "), "poprzednia decyzja była błędna. Szczegóły zobaczysz w omówieniu."], {
+  // Build 95: gdy jedyne błędy kroku lekowego to pominięte wymagane grupy, komunikat mówi o niepełnym leczeniu.
+  const errors = Array.isArray(last.errors) ? last.errors : [];
+  const incomplete = last.nodeType === "drugSelection" && errors.length > 0 && errors.every((e) => e.kind === "group");
+  const text = incomplete ? "leczenie jest niepełne. Szczegóły zobaczysz w omówieniu." : "poprzednia decyzja była błędna. Szczegóły zobaczysz w omówieniu.";
+  return wenflCompact("uwaga", [h("b", {}, "Uwaga: "), text], {
     testid: "wenfl-warning-step", className: "wenfl--step-banner",
   });
 }

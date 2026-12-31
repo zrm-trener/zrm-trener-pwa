@@ -34,7 +34,11 @@ export function splitQuestion(raw) {
 const root$ = () => document.documentElement;
 function stickyFoot(...children) {
   const el = h("div", { class: "ix-foot", "data-testid": "ix-foot" }, children);
-  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => root$().style.setProperty("--foot-h", `${el.offsetHeight}px`)).observe(el);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => {
+    // Build 95: w torbie sa dwie stopki. Ukryta ma offsetHeight 0 i nie moze wyzerowac --foot-h.
+    if (el.hidden || el.offsetHeight === 0) return;
+    root$().style.setProperty("--foot-h", `${el.offsetHeight}px`);
+  }).observe(el);
   return el;
 }
 function finishBtn(label, onclick, testid = "finish-step") {

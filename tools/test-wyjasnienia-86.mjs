@@ -232,7 +232,18 @@ try {
             const body=v=>drugs.splitExplanationSource(v).body;
             if(de) {
               const db=body(de);
-              const present=has(why,db);
+              let present=has(why,db);
+              // Build 95: wąski wyjątek. Gdy omówienie scala dwa leki z tej samej grupy,
+              // powtórzone zdanie zostaje tylko przy pierwszym z nich. Nie wymagamy wtedy pełnego tekstu dawki,
+              // jeśli każde brakujące zdanie jest już w omówieniu, a pozostałe zdania tej dawki są przy niej.
+              if(!present && e.kind==='multi' && it?.group) {
+                const sameGroup=given.filter(g=>g.id!==it.id).map(g=>(node.items||[]).find(x=>x.id===g.id)).filter(x=>x&&x.group===it.group);
+                if(sameGroup.length) {
+                  const sentences=String(db).split(/(?<=[.!?])\s+/u).map(x=>x.trim()).filter(Boolean);
+                  const missing=sentences.filter(x=>!has(why,x));
+                  present=sentences.length>1 && missing.length===0;
+                }
+              }
               check(lab+': wyjaśnienie wybranej dawki '+it.id+'/'+d.id,present,{expected:db,actual:why});
               if(has(body(ie),db)||has(body(se),db))inc('doseDuplicate');
               else inc('doseShown');
