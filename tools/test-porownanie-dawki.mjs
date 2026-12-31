@@ -1,3 +1,15 @@
+
+// Build 95: K03 dostaje w paramSchema glikemię. Dopóki nie jest zmierzona, stary silnik jej nie miał.
+// Porównanie pomija wyłącznie ten dodatkowy, niezmierzony klucz. Zmierzona glikemia nadal musi się zgadzać.
+function dropUnmeasuredGlycemia(oldR, newR) {
+  for (const side of [oldR, newR]) {
+    if (!side || typeof side !== 'object') continue;
+  }
+  const op = oldR && oldR.params;
+  const np = newR && newR.params;
+  if (!op || !np || typeof op !== 'object' || typeof np !== 'object') return;
+  if (!('glikemia' in op) && np.glikemia && np.glikemia.measured === false) delete np.glikemia;
+}
 /**
  * Porównanie kar za złe leki: stary silnik -81 ze starymi kartami i nowy silnik z nowymi kartami.
  * OLD_ROOT=/workspace/zrm-trener/pwa-build-testowy-81 node tools/test-porownanie-dawki.mjs [katalog-aplikacji]
@@ -209,6 +221,7 @@ for(const m of newIndex){
           error.source=next.source;
        });
        allowApproved86(ar,br,f);
+       dropUnmeasuredGlycemia(ar, br);
        const diff=Object.keys(ar).filter(k=>!eq(ar[k],br[k]));
        const textDiff=Object.keys(ad).filter(k=>!eq(ad[k],bd[k]));
        check(name+"/"+(dose||"bez podkroku")+": skutki jak w -81 z dawką",diff.length===0,
@@ -249,6 +262,7 @@ for(const m of newIndex){
        if(variants.includes(next.source))error.source=next.source;
       });
       allowApproved86(or,tr,f);
+      dropUnmeasuredGlycemia(or, tr);
       check(name+": timeout przy braku dawki jak w -81",eq(tr,or),Object.keys(tr).filter(k=>!eq(tr[k],or[k])).map(k=>({k,old:or[k],new:tr[k]})));
       timeouts.push({card:c,node:nid,variant,id:it.id,correct:Boolean(it.correct),neutral:Boolean(it.neutral),
        ended:th.timedOut===true,given:(th.details?.given||[]).map(g=>g.itemId||g.id),
