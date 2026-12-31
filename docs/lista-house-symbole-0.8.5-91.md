@@ -1,0 +1,23 @@
+# Lista dla House’a — pozostałe „=” i „→” (0.8.5-91)
+
+Liczba pozycji: 17. Każdy wiersz to jedno wystąpienie znaku.
+
+| Nr | Karta albo plik | Krok | Pole | Fragment tekstu |
+|---:|---|---|---|---|
+| 1 | content/nauka-urazy-v2.json | /lekcja/als/l8 | paths.0.lessons.7.sections.1.paragraphs.1 | …chemat u dorosłych to 6 mg, następnie 12 mg, rozważyć 18 mg (ChPL dopuszcza start od 3 mg -> 6 mg -> 12 mg; pamiętaj o ostrzeżeniu pacjenta o kilkusekundowym uczuciu duszności/uderze… |
+| 2 | content/nauka-urazy-v2.json | /lekcja/als/l8 | paths.0.lessons.7.sections.1.paragraphs.1 | … dorosłych to 6 mg, następnie 12 mg, rozważyć 18 mg (ChPL dopuszcza start od 3 mg -> 6 mg -> 12 mg; pamiętaj o ostrzeżeniu pacjenta o kilkusekundowym uczuciu duszności/uderzenia gorą… |
+| 3 | content/nauka-urazy-v2.json | /lekcja/als/l10 | paths.0.lessons.9.sections.3.paragraphs.0 | …iężką kwasicą. Charakterystyczna progresja w EKG to: wysokie, wąskie, spiczaste załamki T -> spłaszczenie i zanik załamka P -> poszerzenie zespołów QRS -> fala sinusoidalna -> asysto… |
+| 4 | content/nauka-urazy-v2.json | /lekcja/als/l10 | paths.0.lessons.9.sections.3.paragraphs.0 | …rogresja w EKG to: wysokie, wąskie, spiczaste załamki T -> spłaszczenie i zanik załamka P -> poszerzenie zespołów QRS -> fala sinusoidalna -> asystolia/VF. |
+| 5 | content/nauka-urazy-v2.json | /lekcja/als/l10 | paths.0.lessons.9.sections.3.paragraphs.0 | …wąskie, spiczaste załamki T -> spłaszczenie i zanik załamka P -> poszerzenie zespołów QRS -> fala sinusoidalna -> asystolia/VF. |
+| 6 | content/nauka-urazy-v2.json | /lekcja/als/l10 | paths.0.lessons.9.sections.3.paragraphs.0 | …amki T -> spłaszczenie i zanik załamka P -> poszerzenie zespołów QRS -> fala sinusoidalna -> asystolia/VF. |
+| 7 | content/nauka-urazy-v2.json | /lekcja/urazy/l10 | paths.2.lessons.9.sections.1.paragraphs.1 | …ch sprawdź oddech. Jeśli brak oddechu — udrożnij drogi oddechowe. Jeśli nadal nie oddycha → kolor CZARNY (brak oddechu mimo udrożnienia, priorytet IV). Jeśli po udrożnieniu zaczął o… |
+| 8 | content/nauka-urazy-v2.json | /lekcja/urazy/l10 | paths.2.lessons.9.sections.1.paragraphs.1 | …iorytet IV). Jeśli po udrożnieniu zaczął oddychać LUB częstość oddechów przekracza 30/min → kolor CZERWONY (priorytet I, pomoc natychmiastowa). Krok 3 (Perfuzja): przy oddechu ≤30/m… |
+| 9 | content/nauka-urazy-v2.json | /lekcja/urazy/l10 | paths.2.lessons.9.sections.1.paragraphs.1 | …y (CRT) lub tętno na tętnicy promieniowej. Jeśli CRT > 2 s lub brak tętna na promieniowej → zatamuj masywny krwotok i oznacz kolorem CZERWONYM. Krok 4 (Świadomość): przy CRT ≤ 2 s s… |
+| 10 | content/nauka-urazy-v2.json | /lekcja/urazy/l10 | paths.2.lessons.9.sections.1.paragraphs.1 | …konywanie prostych poleceń (np. „ściśnij moją rękę”). Jeśli NIE wykonuje prostych poleceń → CZERWONY. Jeśli wykonuje proste polecenia → kolor ŻÓŁTY (priorytet II, pomoc pilna). Pami… |
+| 11 | content/nauka-urazy-v2.json | /lekcja/urazy/l10 | paths.2.lessons.9.sections.1.paragraphs.1 | …ą rękę”). Jeśli NIE wykonuje prostych poleceń → CZERWONY. Jeśli wykonuje proste polecenia → kolor ŻÓŁTY (priorytet II, pomoc pilna). Pamiętaj, że segregacja jest procesem dynamiczny… |
+| 12 | content/nauka-urazy-v2.json | /lekcja/torba/l2 | paths.3.lessons.1.sections.1.bullets.1 | Dawkowanie u dorosłych: opracowania oparte na ERC 2025 podają 6 mg → 12 mg → rozważyć 18 mg (gdy brak preekscytacji w spoczynkowym EKG); ChPL podaje schemat 3… |
+| 13 | content/nauka-urazy-v2.json | /lekcja/torba/l2 | paths.3.lessons.1.sections.1.bullets.1 | Dawkowanie u dorosłych: opracowania oparte na ERC 2025 podają 6 mg → 12 mg → rozważyć 18 mg (gdy brak preekscytacji w spoczynkowym EKG); ChPL podaje schemat 3 mg → po… |
+| 14 | content/nauka-urazy-v2.json | /lekcja/torba/l2 | paths.3.lessons.1.sections.1.bullets.1 | …mg → rozważyć 18 mg (gdy brak preekscytacji w spoczynkowym EKG); ChPL podaje schemat 3 mg → po 1–2 min 6 mg → po 1–2 min 12 mg. Dzieci (opracowania ERC 2025 PLS): 0,1–0,2 mg/kg mc. … |
+| 15 | content/nauka-urazy-v2.json | /lekcja/torba/l2 | paths.3.lessons.1.sections.1.bullets.1 | …g (gdy brak preekscytacji w spoczynkowym EKG); ChPL podaje schemat 3 mg → po 1–2 min 6 mg → po 1–2 min 12 mg. Dzieci (opracowania ERC 2025 PLS): 0,1–0,2 mg/kg mc. (maks. 6 mg), drug… |
+| 16 | content/badania-wiedza-v1.1.json | /wiedza?segment=badania | sources.8.citation | ZRM Trener — Wiedza → Objawy kliniczne: karty anizokorii, objawu Babińskiego, próby Romberga, asymetrii twarzy,… |
+| 17 | content/ekg-wiedza-v1.1.json | /wiedza/ekg/ekg-svt | sources.6.citation | ZRM Trener — Wiedza → Objawy kliniczne: karta „Zmodyfikowany rękoczyn Valsalvy” w kategorii Rękoczyny oraz kart… |
