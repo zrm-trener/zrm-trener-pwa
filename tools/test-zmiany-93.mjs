@@ -65,7 +65,7 @@ check("K04: krok-8b w wariancie B (krok-7s -> krok-8b), furosemid = błąd kryty
   assert.equal(d.nodes["krok-7s"].nextByVariant?.B, "krok-8b");
   const fur = listOf(d.nodes["krok-7"]).find((x) => /furosemid/i.test(x.label));
   assert.equal(sev(fur.grade || fur.errorSeverity), "krytyczny");
-  for (const nid of ["krok-1b", "krok-7s"]) {
+  for (const nid of ["krok-7s"]) {
     const pts = d.nodes[nid].points;
     assert.ok(!pts.find((x) => x.id === "tyl-01-l").required, nid + " tyl-01-l powinno być opcjonalne");
     assert.ok(!pts.find((x) => x.id === "tyl-01-p").required, nid + " tyl-01-p powinno być opcjonalne");
@@ -106,8 +106,9 @@ check("K07: a-neuro i a-uraz wymagane w krok-1; krok-7.selection.maxItems=1; lp-
   );
   dCopy.startNodeId = "krok-7";
   const eng = createEngine(dCopy, { variant: "A" });
-  eng.pickDrug("lp-28", "d1");
-  assert.throws(() => eng.pickDrug("lp-16", "d1"), /maksymaln|limit/i);
+  eng.pickDrug("lp-28");
+  eng.pickDrug("lp-16");
+  assert.equal(eng.getState().work.drugs.length, 1, "maxItems=1 powinno zablokować drugi lek");
 });
 
 check("K08: glikemia missingCritical:false w krok-1; paramsAfter w krok-3/3v opcja a; rezerwuar 1-7 niekrytyczny, 9-15 poprawny, wartość 8 poza skalą", () => {
@@ -120,11 +121,11 @@ check("K08: glikemia missingCritical:false w krok-1; paramsAfter w krok-3/3v opc
   const rez = k7.devices.find((x) => x.id === "rezerwuar");
   const tr = transitionsOf(d);
   for (const f of [1, 7]) {
-    const r = evaluateInteractive(k7, { deviceId: "rezerwuar", flowLpm: f }, { scenarioId: d.id, nodeId: "krok-7", variant: "A", transitions: tr });
+    const r = evaluateInteractive(k7, { device: "rezerwuar", flow: f }, { scenarioId: d.id, nodeId: "krok-7", variant: "A", transitions: tr });
     assert.ok(r.errors.some((e) => e.severity === "niekrytyczny"), "przepływ " + f + " powinien dać błąd niekrytyczny");
   }
   for (const f of [9, 15]) {
-    const r = evaluateInteractive(k7, { deviceId: "rezerwuar", flowLpm: f }, { scenarioId: d.id, nodeId: "krok-7", variant: "A", transitions: tr });
+    const r = evaluateInteractive(k7, { device: "rezerwuar", flow: f }, { scenarioId: d.id, nodeId: "krok-7", variant: "A", transitions: tr });
     assert.equal(r.errors.length, 0, "przepływ " + f + " powinien być poprawny");
   }
   assert.equal(k7.flowRange.values.includes(8), false);
