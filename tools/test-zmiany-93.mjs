@@ -107,8 +107,8 @@ check("K07: a-neuro i a-uraz wymagane w krok-1; krok-7.selection.maxItems=1; lp-
   dCopy.startNodeId = "krok-7";
   const eng = createEngine(dCopy, { variant: "A" });
   eng.start();
-  eng.pickDrug("lp-28");
-  eng.pickDrug("lp-16");
+  eng.pickDrug("lp-15");
+  eng.pickDrug("lp-34");
   assert.equal(eng.getSnapshot().work.drugs.length, 1, "maxItems=1 powinno zablokować drugi lek");
 });
 
