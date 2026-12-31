@@ -74,7 +74,7 @@ function result(P) {
 // Build 86: dopuszczamy wyłącznie zmienione teksty wyjaśnień i źródeł z zatwierdzonych kart.
 const approved86=new Map();
 {
- const manifest=read(root,'tools/md5-0.8.5-88.json');
+ const manifest=read(root,'tools/md5-0.8.5-89.json');
  for(const m of manifest.files) {
   const buf=fs.readFileSync(path.join(root,m.new));
   const md5=crypto.createHash('md5').update(buf).digest('hex');
@@ -138,6 +138,13 @@ function allowApproved86(oldResult,newResult,file) {
   };
  const a=oldResult.debrief,b=newResult.debrief;
  if(allowed(a.explanation,b.explanation))a.explanation=b.explanation;
+ // Build 89: krytyczne wyjaśnienie może zmienić się tylko na tekst z zatwierdzonej zmiany wyjaśnienia.
+ if(Array.isArray(a.criticalExplain)&&Array.isArray(b.criticalExplain)&&a.criticalExplain.length===b.criticalExplain.length)
+  a.criticalExplain=a.criticalExplain.map((e,i)=>{
+   const next=b.criticalExplain[i];
+   if(typeof e==='string'&&typeof next==='string'&&map.get(e)?.has(next))return next;
+   return e;
+  });
  if(Array.isArray(a.errors)&&Array.isArray(b.errors)&&a.errors.length===b.errors.length)
   a.errors.forEach((e,i)=>{
    for(const k of ['source','explanation'])if(allowed(e[k],b.errors[i][k]))e[k]=b.errors[i][k];
