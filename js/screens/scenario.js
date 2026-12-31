@@ -730,6 +730,49 @@ function drugWhyContent(d) {
 }
 const endWhy = (s) => /[.!?…][”"»’)]*$/u.test(s) ? s : s + ".";
 
+/* Wzorcowe przekazanie: wyłącznie jawnie dozwolone pola treści dla ucznia. */
+const own = (o, k) => o !== null && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, k);
+const HANDOVER_PARTS = {
+  A: "A", T: "T", M: "M", I: "I", S: "S", T1: "T", T2: "T", B: "B", R: "R",
+  age: "A", time: "T", mechanism: "M", injuries: "I", issues: "I", signs: "S", treatment: "T",
+  situation: "S", background: "B", assessment: "A", recommendation: "R",
+};
+function handoverLines(value) {
+  const clean = (v) => typeof v === "string" ? v.split(/\r?\n/).map((line) => studentText(line)).filter(Boolean) : [];
+  if (typeof value === "string") return clean(value).map((text) => ({ label: "", text }));
+  if (Array.isArray(value)) {
+    return value.flatMap((item) => {
+      if (typeof item === "string") return clean(item).map((text) => ({ label: "", text }));
+      if (!item || typeof item !== "object" || Array.isArray(item)) return [];
+      const text = own(item, "text") ? item.text : own(item, "value") ? item.value : null;
+      const raw = own(item, "key") ? item.key : own(item, "label") ? item.label : "";
+      const label = typeof raw === "string" && own(HANDOVER_PARTS, raw) ? HANDOVER_PARTS[raw] : "";
+      return clean(text).map((line, j) => ({ label: j === 0 ? label : "", text: line }));
+    });
+  }
+  if (!value || typeof value !== "object") return [];
+  if (own(value, "text") || own(value, "lines")) {
+    const out = [];
+    if (typeof value.text === "string") out.push(...clean(value.text).map((text) => ({ label: "", text })));
+    if (Array.isArray(value.lines)) out.push(...handoverLines(value.lines));
+    return out;
+  }
+  // Zachowaj kolejność zapisaną w karcie.
+  return Object.keys(value).flatMap((key) => {
+    if (!own(HANDOVER_PARTS, key)) return [];
+    return clean(value[key]).map((text, j) => ({ label: j === 0 ? HANDOVER_PARTS[key] : "", text }));
+  });
+}
+function sampleHandover(s, node, r) {
+  if (!node || node.type !== "handover") return [];
+  const variant = s.variant ?? r.variant ?? "A";
+  if (own(node, "sampleReportByVariant") && own(node.sampleReportByVariant, variant)) {
+    const lines = handoverLines(node.sampleReportByVariant[variant]);
+    if (lines.length) return lines;
+  }
+  return own(node, "sampleReport") ? handoverLines(node.sampleReport) : [];
+}
+
 export async function debriefScreen(resultId) {
   const r = loadResults().find((x) => x.id === resultId) || runtime.lastResult;
   if (!r) return go("#/postepy");
@@ -777,6 +820,13 @@ export async function debriefScreen(resultId) {
       s.correct ? h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, "Dlaczego: "), drugWhy ? drugWhyContent(drugWhy) : dedupeExplanation(isLungAuscultation(node) ? lungDisplayText(s.explanation) : s.explanation))
         : [h("p", { class: "small", "data-testid": `why-${i + 1}` }, h("b", {}, s.timedOut ? "Brak decyzji: " : "Dlaczego Twoja decyzja jest błędna: "), drugWhy ? drugWhyContent(drugWhy) : dedupeExplanation(isLungAuscultation(node) ? lungDisplayText(s.explanation) : s.explanation)),
           co ? h("p", { class: "small", "data-testid": `why-ok-${i + 1}` }, h("b", {}, "Dlaczego poprawne: "), dedupeExplanation(co.explanation)) : null],
+      (() => {
+        const lines = sampleHandover(s, node, r);
+        return lines.length ? h("section", { class: "info-box small", "data-testid": "sample-handover-" + (i + 1), style: { display: "block", overflowWrap: "anywhere" } },
+          h("h3", { class: "small box-title", style: { margin: "0 0 8px" } }, "Wzorcowe przekazanie"),
+          lines.map((line) => h("p", { class: "small", "data-testid": "sample-handover-line", style: { margin: "0 0 4px" } },
+            line.label ? h("b", {}, line.label + ": ") : null, deId(line.text)))) : null;
+      })(),
       // karta 04: wybór dydaktyczny scenariusza; karta 05: pochodzenie dawki (pola didacticChoice / doseOrigin z eksportu)
       [chosen, wrong && co !== chosen ? co : null].filter(Boolean).flatMap((o) => [
         o.didacticChoice ? h("p", { class: "info-box small", "data-testid": `didactic-${i + 1}-${o.id}` }, icon("info"), h("span", {}, h("b", {}, `Wybór dydaktyczny scenariusza (opcja ${o.id.toUpperCase()}): `), "ocena tej opcji jest założeniem scenariusza, a nie zapisem wytycznych.")) : null,
