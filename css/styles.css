@@ -1235,3 +1235,15 @@ form.lek-search { margin: 0; padding: 0 4px 0 6px; gap: 4px; }
   .lesson-illustration-layout { display: grid; grid-template-columns: minmax(320px, 480px) minmax(0, 1fr); align-items: start; gap: 16px; padding: 0 16px; }
   .lesson-illustration-figure figcaption, .lesson-illustration-details { padding-left: 0; padding-right: 0; }
 }
+
+/* Powiększony tekst: każdy wiersz tabeli jest ułożony pionowo, bez dzielenia słów. */
+@container lesson-illustration (max-width: 16em) {
+  .lesson-illustration-table, .lesson-illustration-table tbody { display: block; }
+  .lesson-illustration-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .lesson-illustration-table tbody tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--outline-variant); }
+  .lesson-illustration-table tbody th, .lesson-illustration-table tbody td { display: block; width: auto; padding: 4px 0; border-bottom: 0; }
+  .lesson-illustration-table tbody td::before { content: attr(data-label); content: attr(data-label) " "; display: block; font-size: .75em; color: var(--on-surface-variant); font-weight: 400; }
+}
+@container lesson-illustration (max-width: 16em) {
+  .lesson-illustration-table caption { display: block; width: 100%; overflow-wrap: normal; word-break: normal; }
+}

@@ -171,11 +171,11 @@ export function lessonIllustration(p, l, s) {
     }
   }
 
-  const table = h("table", { class: "lesson-illustration-table", "data-testid": "lesson-illustration-table" },
+  const table = h("table", { class: "lesson-illustration-table", role: "table", "data-testid": "lesson-illustration-table" },
     h("caption", {}, "Wartości i sumy"),
-    h("thead", {}, h("tr", {}, cfg.headers.map((v) => h("th", { scope: "col" }, v)))),
-    h("tbody", {}, cfg.rows.map((r, i) => h("tr", { class: i === cfg.rows.length - 1 ? "lesson-illustration-total" : null },
-      h("th", { scope: "row" }, r[0]), r.slice(1).map((v) => h("td", {}, v))))));
+    h("thead", { role: "rowgroup" }, h("tr", { role: "row" }, cfg.headers.map((v) => h("th", { scope: "col", role: "columnheader" }, v)))),
+    h("tbody", { role: "rowgroup" }, cfg.rows.map((r, i) => h("tr", { role: "row", class: i === cfg.rows.length - 1 ? "lesson-illustration-total" : null },
+      h("th", { scope: "row", role: "rowheader" }, r[0]), r.slice(1).map((v, j) => h("td", { "data-label": cfg.headers[j + 1], role: "cell" }, v))))));
 
   const details = h("div", { class: "lesson-illustration-details" }, table,
     h("p", { class: "small" }, cfg.intro),
