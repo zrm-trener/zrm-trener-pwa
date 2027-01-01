@@ -1,0 +1,1085 @@
+{
+  "version": "1.0.0",
+  "date": "2027-01-01",
+  "module": "Wiedza → EKG",
+  "status": "Treść do weryfikacji",
+  "reviewStatus": "Treść do weryfikacji",
+  "banner": "Treść do weryfikacji · Materiał edukacyjny, nie do użytku przy pacjencie",
+  "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie.",
+  "ercFormula": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału",
+  "p13Notice": "Karty leków (wskazania i przeciwwskazania) znajdziesz w dziale Leki, a dawkowanie ćwiczymy wyłącznie w podsumowaniach scenariuszy.",
+  "meta": {
+    "cardCount": 7,
+    "categoryCount": 1,
+    "categoryCounts": {
+      "zaburzenia-przewodzenia": 7
+    },
+    "static": true,
+    "calculator": false,
+    "stripStandard": "Zapisy 12-odprowadzeniowe dla zaburzeń przewodzenia śródkomorowego, z wyróżnieniem odprowadzeń kluczowych; przesuw 25 mm/s, cecha 10 mm/mV; rysunki powstaną według pola stripSpec.",
+    "mergeNote": "Plik zawiera wyłącznie nowe karty do dołączenia do ekg-wiedza-v1.1. Po dołączeniu: 27 kart, 7 działów; nowy dział wstawić po dziale „Bloki przedsionkowo-komorowe”. Pole source na karcie jest nowe względem v1.1."
+  },
+  "schemaNotes": {
+    "cards": "Lista kart EKG. Każda karta ma te same pola; kolejność w obrębie kategorii wyznacza pole order.",
+    "recognitionSteps": "Jak rozpoznać zapis krok po kroku, odpowiednik pola techniqueSteps w module Badania.",
+    "assessmentBlocks": "Bloki opisowe karty (cechy zapisu, różnicowanie, lokalizacja, przyczyny) jako tablica obiektów { title, items }, gdzie każdy element ma pola label i detail.",
+    "clinicalMeaning": "Znaczenie kliniczne i kierunek postępowania w ZRM, bez dawek leków i bez energii defibrylacji lub kardiowersji.",
+    "redFlags": "Czerwone flagi w ZRM jako osobna lista, wyświetlana wyróżniona.",
+    "zrmPitfalls": "Pułapki i ograniczenia interpretacji zapisu w ZRM.",
+    "relatedCards": "Powiązane karty tego samego modułu: { cardId, name }; w UI pokazywana jest tylko nazwa.",
+    "similarSymptoms": "Powiązane karty z działu Wiedza → Objawy: { symptomId, name } — ta sama konwencja co w objawy-wiedza-v1 i badania-wiedza-v1.",
+    "relatedScenarios": "Powiązane scenariusze: { scenarioId, title } — scenarioId to nazwa pliku scenariusza bez rozszerzenia i wersji, tak jak w modułach Objawy i Badania.",
+    "stripSpec": "Wytyczne dla Projektanta i Defibrylatora Kodu do docelowego rysunku paska EKG: recordingType, lead, paperSpeed, amplitude, grid, rateBpm, keyVisualFeatures, highlightsToAnnotate, styleNote. W v1 karty są tekstowe: hasAnimation false, svgSteps pusta tablica; rysunki można dodać później bez zmiany schematu.",
+    "categories": "Architektura pozwala dopisywać kolejne działy EKG jako nowe elementy categories bez zmiany pól kart.",
+    "source": "Źródło treści danej karty, do 300 znaków."
+  },
+  "categories": [
+    {
+      "id": "zaburzenia-przewodzenia",
+      "name": "Zaburzenia przewodzenia śródkomorowego",
+      "chipLabel": "Przewodzenie",
+      "cardCount": 7,
+      "accentLight": "#3f6212",
+      "bgLight": "#e3f2c8",
+      "accentDark": "#b8d98a",
+      "bgDark": "#2f4510"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-aha-ivcd-2009",
+      "citation": "Surawicz B. i wsp., AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram, Part III: Intraventricular Conduction Disturbances, Circulation 2009; 119(10): e235–e240 — kryteria LBBB, RBBB, bloków wiązek, niespecyficznego zaburzenia przewodzenia śródkomorowego; zalecenie opisywania każdego zaburzenia osobno zamiast określeń „blok dwuwiązkowy” i „blok trójwiązkowy”.",
+      "usedFor": [
+        "ekg-lbbb",
+        "ekg-rbbb",
+        "ekg-lafb",
+        "ekg-lpfb",
+        "ekg-blok-dwuwiazkowy",
+        "ekg-ivcd"
+      ]
+    },
+    {
+      "id": "src-esc-acs-2023",
+      "citation": "Byrne R.A. i wsp., 2023 ESC Guidelines for the management of acute coronary syndromes, European Heart Journal 2023; 44(38): 3720–3826 — LBBB, RBBB lub rytm ze stymulatora z objawami silnie wskazującymi na trwające niedokrwienie: postępowanie jak w STEMI, niezależnie od tego, czy blok był wcześniej znany.",
+      "usedFor": [
+        "ekg-lbbb",
+        "ekg-rbbb"
+      ]
+    },
+    {
+      "id": "src-sgarbossa",
+      "citation": "Sgarbossa E.B. i wsp., Electrocardiographic diagnosis of evolving acute myocardial infarction in the presence of left bundle-branch block, N Engl J Med 1996; 334(8): 481–487; Smith S.W. i wsp., Ann Emerg Med 2012; 60(6): 766–776 — kryteria zawału w LBBB i modyfikacja proporcjonalna (stosunek uniesienia ST do głębokości S co najmniej 25%).",
+      "usedFor": [
+        "ekg-lbbb"
+      ]
+    },
+    {
+      "id": "src-esc-pacing-2021",
+      "citation": "Glikson M. i wsp., 2021 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy, European Heart Journal 2021; 42(35): 3427–3520 — blok dwuwiązkowy i omdlenie.",
+      "usedFor": [
+        "ekg-blok-dwuwiazkowy"
+      ]
+    },
+    {
+      "id": "src-erc-2025",
+      "citation": "Wytyczne Europejskiej Rady Resuscytacji (ERC) 2025 — zaawansowane zabiegi resuscytacyjne u dorosłych, algorytm bradykardii i tachyarytmii okołozatrzymaniowych. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "usedFor": [
+        "ekg-blok-dwuwiazkowy",
+        "ekg-wpw"
+      ]
+    },
+    {
+      "id": "src-ecg-books",
+      "citation": "Standardowe podręczniki elektrokardiografii i ratownictwa medycznego — preekscytacja i zespół WPW, standardowy przesuw 25 mm/s i cecha 10 mm/mV.",
+      "usedFor": [
+        "ekg-wpw"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "ekg-lbbb",
+      "order": 1,
+      "cardType": "ecg",
+      "name": "Blok lewej odnogi pęczka Hisa (LBBB)",
+      "shortHint": "Szeroki QRS ≥0,12 s, szeroki zazębiony R w I i V6, głębokie S w V1.",
+      "aliases": [
+        "LBBB",
+        "blok lewej odnogi",
+        "lewa odnoga pęczka Hisa",
+        "szeroki QRS",
+        "Sgarbossa"
+      ],
+      "category": "zaburzenia-przewodzenia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Zaburzenie przewodzenia śródkomorowego, w którym pobudzenie nie przechodzi lewą odnogą pęczka Hisa. Lewa komora jest pobudzana okrężną drogą przez prawą odnogę i przegrodę, dlatego zespół QRS jest szeroki i ma charakterystyczny kształt.",
+      "recognitionSteps": [
+        "Zmierz szerokość QRS w odprowadzeniu, w którym jest najszerszy — w pełnym LBBB wynosi co najmniej 0,12 s (3 małe kratki).",
+        "Obejrzyj V1: dominuje głębokie, szerokie S (zespół rS lub QS).",
+        "Obejrzyj I, aVL, V5 i V6: szeroki, zazębiony lub jednofazowy załamek R, bez małego załamka q.",
+        "Sprawdź czas do szczytu załamka R w V5–V6 — w LBBB jest wydłużony powyżej 60 ms.",
+        "Oceń odcinek ST i załamek T: zwykle są skierowane przeciwnie do głównego wychylenia QRS (niezgodność właściwa).",
+        "U pacjenta z bólem w klatce piersiowej poszukaj cech zawału w LBBB i porównaj z wcześniejszym zapisem, jeśli jest dostępny.",
+        "Oceń stan pacjenta w schemacie ABCDE."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy zapisu",
+          "items": [
+            {
+              "label": "Szerokość QRS",
+              "detail": "Pełny LBBB: co najmniej 0,12 s. Przy 0,11–0,119 s i podobnym kształcie mówi się o niepełnym LBBB."
+            },
+            {
+              "label": "V1",
+              "detail": "Dominujące S: zespół rS z małym r albo QS."
+            },
+            {
+              "label": "I, aVL, V5–V6",
+              "detail": "Szeroki, zazębiony lub jednofazowy R; brak załamka q w I, V5 i V6 (w aVL wąski q może wystąpić)."
+            },
+            {
+              "label": "Czas do szczytu R",
+              "detail": "Powyżej 60 ms w V5–V6."
+            },
+            {
+              "label": "ST-T",
+              "detail": "Odcinek ST i załamek T zwykle przeciwstawne do głównego wychylenia QRS: uniesienie ST i dodatni T w V1–V3, obniżenie ST i ujemny T w odprowadzeniach bocznych."
+            }
+          ]
+        },
+        {
+          "title": "LBBB a zawał — kryteria Sgarbossy",
+          "items": [
+            {
+              "label": "Zgodne uniesienie ST",
+              "detail": "Uniesienie ST co najmniej 1 mm w odprowadzeniu, w którym QRS jest dodatni."
+            },
+            {
+              "label": "Zgodne obniżenie ST",
+              "detail": "Obniżenie ST co najmniej 1 mm w V1–V3."
+            },
+            {
+              "label": "Nadmierne niezgodne uniesienie ST",
+              "detail": "W pierwotnych kryteriach uniesienie ST powyżej 5 mm w odprowadzeniu z ujemnym QRS."
+            },
+            {
+              "label": "Modyfikacja Smitha",
+              "detail": "Zamiast stałego progu 5 mm ocenia się stosunek: niezgodne uniesienie ST wynoszące co najmniej 25% głębokości poprzedzającego załamka S, przy uniesieniu co najmniej 1 mm."
+            },
+            {
+              "label": "Znaczenie w ZRM",
+              "detail": "To wiedza ogólna pomocna w opisie zapisu. Decyzję o pilnej koronarografii podejmuje ośrodek, zwykle po teletransmisji zapisu i konsultacji."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "RBBB",
+              "detail": "W V1 zespół rsR′ z szerokim R′, a w I i V6 szerokie S."
+            },
+            {
+              "label": "Rytm ze stymulatora",
+              "detail": "Przed QRS widać iglicę stymulatora; kształt QRS często przypomina LBBB."
+            },
+            {
+              "label": "Częstoskurcz komorowy",
+              "detail": "Szerokie QRS o częstości zwykle powyżej 100/min; LBBB może go przypominać, decydują częstość, relacja P–QRS i stan pacjenta."
+            },
+            {
+              "label": "Niespecyficzne zaburzenie przewodzenia śródkomorowego",
+              "detail": "Szeroki QRS, który nie spełnia kryteriów LBBB ani RBBB."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "LBBB zwykle świadczy o chorobie serca. U pacjenta z objawami ostrego zespołu wieńcowego utrudnia ocenę odcinka ST. Według wytycznych ESC 2023 pacjenta z LBBB, RBBB lub rytmem ze stymulatora i objawami silnie wskazującymi na trwające niedokrwienie prowadzi się podobnie jak pacjenta ze STEMI, niezależnie od tego, czy blok był wcześniej znany. W ZRM wykonaj 12-odprowadzeniowe EKG, prześlij je drogą teletransmisji i zapowiedz pacjenta w ośrodku; o pilnej koronarografii decyduje ośrodek.",
+      "redFlags": [
+        "LBBB z bólem w klatce piersiowej lub objawem równoważnym — podejrzenie ostrego zespołu wieńcowego.",
+        "LBBB z cechami zawału według kryteriów Sgarbossy.",
+        "LBBB z omdleniem, bradykardią lub wypadaniem zespołów QRS — podejrzenie bloku wysokiego stopnia.",
+        "LBBB z cechami wstrząsu lub ostrej niewydolności serca."
+      ],
+      "zrmPitfalls": [
+        "Nowy LBBB nie jest sam w sobie równoważnikiem STEMI — liczy się obraz kliniczny i cechy zawału w zapisie.",
+        "Niezgodne uniesienie ST w V1–V3 jest w LBBB oczekiwane; niepokojące jest uniesienie zgodne albo nadmiernie duże w stosunku do załamka S.",
+        "Szeroki QRS nie oznacza od razu częstoskurczu komorowego — sprawdź częstość i załamki P.",
+        "Brak wcześniejszego zapisu nie wyklucza ostrego niedokrwienia — decyduje obraz kliniczny."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-rbbb",
+          "name": "Blok prawej odnogi pęczka Hisa (RBBB)"
+        },
+        {
+          "cardId": "ekg-stemi-kryteria",
+          "name": "Kryteria uniesienia odcinka ST i odprowadzenia lustrzane"
+        },
+        {
+          "cardId": "ekg-ivcd",
+          "name": "Niespecyficzne zaburzenie przewodzenia śródkomorowego (IVCD)"
+        },
+        {
+          "cardId": "ekg-vt",
+          "name": "Częstoskurcz komorowy (VT)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "zapis 12-odprowadzeniowy",
+        "lead": "12 odprowadzeń; kluczowe V1, V6, I i aVL.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Rytm zatokowy, np. około 75/min.",
+        "keyVisualFeatures": [
+          "QRS co najmniej 0,12 s (3 małe kratki).",
+          "V1: głębokie, szerokie S (rS lub QS).",
+          "I, aVL, V5–V6: szeroki, zazębiony R bez załamka q.",
+          "ST i T przeciwstawne do głównego wychylenia QRS."
+        ],
+        "highlightsToAnnotate": [
+          "Szerokość QRS zaznaczona klamrą z podpisem „QRS ≥ 0,12 s”.",
+          "V1 podpisane „dominujące S”.",
+          "V6 podpisane „szeroki, zazębiony R, brak q”.",
+          "Strzałki przy ST w V2 i V6 z podpisem „niezgodność właściwa”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      },
+      "source": "AHA/ACCF/HRS 2009, zalecenia standaryzacji i interpretacji EKG, cz. III (zaburzenia przewodzenia śródkomorowego); ESC 2023 ACS, blok odnogi a podejrzenie ostrego niedokrwienia; kryteria Sgarbossy (1996) i modyfikacja Smitha (2012)."
+    },
+    {
+      "id": "ekg-rbbb",
+      "order": 2,
+      "cardType": "ecg",
+      "name": "Blok prawej odnogi pęczka Hisa (RBBB)",
+      "shortHint": "Szeroki QRS ≥0,12 s, rsR′ w V1, szerokie S w I i V6.",
+      "aliases": [
+        "RBBB",
+        "blok prawej odnogi",
+        "prawa odnoga pęczka Hisa",
+        "rsR",
+        "zatorowość płucna"
+      ],
+      "category": "zaburzenia-przewodzenia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Zaburzenie przewodzenia śródkomorowego, w którym pobudzenie nie przechodzi prawą odnogą pęczka Hisa. Lewa komora pobudza się prawidłowo, a prawa z opóźnieniem, dlatego końcowa część zespołu QRS jest poszerzona.",
+      "recognitionSteps": [
+        "Zmierz szerokość QRS — w pełnym RBBB wynosi co najmniej 0,12 s (3 małe kratki).",
+        "Obejrzyj V1 i V2: zespół rsR′, rsR′ lub rSR′ („królicze uszy”), w którym drugie R jest zwykle szersze od pierwszego.",
+        "Obejrzyj I i V6: szerokie, zazębione S, dłuższe niż załamek R lub dłuższe niż 40 ms.",
+        "Sprawdź odcinek ST i załamek T w V1–V3: zwykle są skierowane przeciwnie do końcowego wychylenia QRS.",
+        "Oceń oś elektryczną w odprowadzeniach kończynowych — izolowany RBBB jej nie zmienia, a odchylenie osi sugeruje dodatkowo blok wiązki.",
+        "Oceń stan pacjenta i poszukaj przyczyny, np. cech zatorowości płucnej lub ostrego zespołu wieńcowego."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy zapisu",
+          "items": [
+            {
+              "label": "Szerokość QRS",
+              "detail": "Pełny RBBB: co najmniej 0,12 s. Przy 0,11–0,119 s i tym samym kształcie mówi się o niepełnym RBBB."
+            },
+            {
+              "label": "V1–V2",
+              "detail": "Zespół rsR′, rsR′ lub rSR′; czasem szeroki, zazębiony R."
+            },
+            {
+              "label": "I i V6",
+              "detail": "Szerokie S, dłuższe niż R lub dłuższe niż 40 ms."
+            },
+            {
+              "label": "Czas do szczytu R",
+              "detail": "Prawidłowy w V5–V6, powyżej 50 ms w V1."
+            },
+            {
+              "label": "ST-T",
+              "detail": "Obniżenie ST i ujemny T w V1–V3 (niezgodność właściwa)."
+            }
+          ]
+        },
+        {
+          "title": "RBBB w ZRM",
+          "items": [
+            {
+              "label": "Zatorowość płucna",
+              "detail": "Nowy RBBB, zwłaszcza z tachykardią zatokową, zespołem S1Q3T3 i ujemnymi T w V1–V4, może towarzyszyć ostremu przeciążeniu prawej komory. Sam zapis nie potwierdza ani nie wyklucza zatorowości."
+            },
+            {
+              "label": "Ostry zespół wieńcowy",
+              "detail": "Według ESC 2023 RBBB z objawami silnie wskazującymi na trwające niedokrwienie prowadzi się podobnie jak STEMI."
+            },
+            {
+              "label": "Inne przyczyny",
+              "detail": "Choroba niedokrwienna serca, nadciśnienie płucne i przewlekła choroba płuc, wady wrodzone, zmiany zwyrodnieniowe układu przewodzącego; RBBB może też występować u osób bez choroby serca."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "LBBB",
+              "detail": "W V1 dominujące S, w I i V6 szeroki, zazębiony R bez q."
+            },
+            {
+              "label": "Zespół Brugadów",
+              "detail": "Uniesienie ST typu 1 w V1–V2 z obrazem przypominającym RBBB — nie myl go ze zwykłym RBBB."
+            },
+            {
+              "label": "RBBB z blokiem wiązki",
+              "detail": "RBBB z odchyleniem osi w lewo lub w prawo — patrz karta bloku dwuwiązkowego."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Izolowany RBBB u pacjenta bez objawów zwykle nie wymaga leczenia doraźnego. W ZRM znaczenie zależy od kontekstu: przy duszności i bólu w klatce piersiowej nowy RBBB może wskazywać na zatorowość płucną lub ostry zespół wieńcowy. Wykonaj 12-odprowadzeniowe EKG, oceń pacjenta w schemacie ABCDE i przekaż zapis przy teletransmisji lub w szpitalu.",
+      "redFlags": [
+        "Nowy RBBB z nagłą dusznością, bólem w klatce piersiowej, hipoksemią lub omdleniem — podejrzenie zatorowości płucnej.",
+        "RBBB z objawami silnie wskazującymi na trwające niedokrwienie mięśnia sercowego.",
+        "RBBB z omdleniem lub wypadaniem zespołów QRS — podejrzenie bloku wysokiego stopnia.",
+        "RBBB z cechami wstrząsu."
+      ],
+      "zrmPitfalls": [
+        "RBBB nie wyklucza oceny odcinka ST tak bardzo jak LBBB, ale przy silnym podejrzeniu niedokrwienia nie zwlekaj z teletransmisją.",
+        "Ujemne T w V1–V3 są w RBBB oczekiwane; zgodne uniesienie ST w tych odprowadzeniach jest nieprawidłowe.",
+        "Obraz rsR′ w V1 może dawać także zespół Brugadów — oceń kształt uniesienia ST.",
+        "RBBB z odchyleniem osi to nie izolowany RBBB — sprawdź odprowadzenia kończynowe."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        },
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        }
+      ],
+      "relatedScenarios": [],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-sinica",
+          "name": "Sinica centralna i obwodowa"
+        }
+      ],
+      "relatedCards": [
+        {
+          "cardId": "ekg-lbbb",
+          "name": "Blok lewej odnogi pęczka Hisa (LBBB)"
+        },
+        {
+          "cardId": "ekg-blok-dwuwiazkowy",
+          "name": "Blok dwuwiązkowy (RBBB z blokiem wiązki lewej odnogi)"
+        },
+        {
+          "cardId": "ekg-tachykardia-zatokowa",
+          "name": "Tachykardia zatokowa"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "zapis 12-odprowadzeniowy",
+        "lead": "12 odprowadzeń; kluczowe V1, V2, I i V6.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Rytm zatokowy, np. około 80/min.",
+        "keyVisualFeatures": [
+          "QRS co najmniej 0,12 s (3 małe kratki).",
+          "V1–V2: zespół rsR′ („królicze uszy”).",
+          "I i V6: szerokie, zazębione S.",
+          "Ujemny T w V1–V2."
+        ],
+        "highlightsToAnnotate": [
+          "Szerokość QRS zaznaczona klamrą z podpisem „QRS ≥ 0,12 s”.",
+          "V1 podpisane „rsR′”, z oznaczeniem r, S i R′.",
+          "V6 podpisane „szerokie S”.",
+          "Podpis „oś prawidłowa w izolowanym RBBB”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      },
+      "source": "AHA/ACCF/HRS 2009, zalecenia standaryzacji i interpretacji EKG, cz. III (zaburzenia przewodzenia śródkomorowego); ESC 2023 ACS, blok odnogi a podejrzenie ostrego niedokrwienia; Standardowe podręczniki elektrokardiografii — RBBB i inne cechy przeciążenia prawej komory w zatorowości płucnej."
+    },
+    {
+      "id": "ekg-lafb",
+      "order": 3,
+      "cardType": "ecg",
+      "name": "Blok przedniej wiązki lewej odnogi (LAFB)",
+      "shortHint": "Oś odchylona w lewo od −45° do −90°, qR w aVL, rS w II, III i aVF.",
+      "aliases": [
+        "LAFB",
+        "blok przedniej wiązki",
+        "hemiblok przedni",
+        "odchylenie osi w lewo"
+      ],
+      "category": "zaburzenia-przewodzenia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Zaburzenie przewodzenia w przedniej wiązce lewej odnogi pęczka Hisa. Lewa komora jest pobudzana przez tylną wiązkę, dlatego oś elektryczna odchyla się w lewo, a zespół QRS pozostaje węższy niż 0,12 s.",
+      "recognitionSteps": [
+        "Oceń oś elektryczną w odprowadzeniach kończynowych: I dodatnie, II, III i aVF ujemne, a oś między −45° a −90°.",
+        "Obejrzyj aVL: zespół qR z małym q i wysokim R.",
+        "Obejrzyj II, III i aVF: zespoły rS z małym r i głębokim S.",
+        "Zmierz szerokość QRS — jest prawidłowa lub nieznacznie wydłużona, ale poniżej 0,12 s.",
+        "Sprawdź V1 — jeśli jest tam rsR′ i QRS ma co najmniej 0,12 s, myśl o bloku dwuwiązkowym.",
+        "Oceń stan pacjenta."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy zapisu",
+          "items": [
+            {
+              "label": "Oś",
+              "detail": "Od −45° do −90°. Oś od −30° do −45° to odchylenie w lewo, ale nie spełnia kryterium LAFB."
+            },
+            {
+              "label": "aVL",
+              "detail": "Zespół qR; czas do szczytu R co najmniej 45 ms."
+            },
+            {
+              "label": "II, III, aVF",
+              "detail": "Zespoły rS."
+            },
+            {
+              "label": "Szerokość QRS",
+              "detail": "Poniżej 0,12 s, zwykle około 0,08–0,11 s."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "Inne przyczyny odchylenia osi w lewo",
+              "detail": "Np. przebyty zawał ściany dolnej, przerost lewej komory."
+            },
+            {
+              "label": "Przebyty zawał przednio-przegrodowy",
+              "detail": "LAFB może go naśladować."
+            },
+            {
+              "label": "Blok dwuwiązkowy",
+              "detail": "LAFB razem z RBBB."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Izolowany LAFB jest zwykle łagodnym zaburzeniem przewodzenia i sam nie wymaga leczenia doraźnego. W ZRM ma znaczenie jako element oceny całego zapisu: razem z RBBB tworzy blok dwuwiązkowy, a u pacjenta z omdleniem lub bólem w klatce piersiowej wymaga oceny w kontekście klinicznym.",
+      "redFlags": [
+        "LAFB razem z RBBB i omdleniem.",
+        "LAFB z bólem w klatce piersiowej lub cechami ostrego zespołu wieńcowego.",
+        "LAFB z bradykardią lub wypadaniem zespołów QRS."
+      ],
+      "zrmPitfalls": [
+        "Nie każde odchylenie osi w lewo to LAFB — kryterium to oś od −45°.",
+        "LAFB może maskować cechy przebytego zawału ściany dolnej.",
+        "Wysoki R w aVL może spełniać kryteria napięciowe przerostu lewej komory."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-lpfb",
+          "name": "Blok tylnej wiązki lewej odnogi (LPFB)"
+        },
+        {
+          "cardId": "ekg-blok-dwuwiazkowy",
+          "name": "Blok dwuwiązkowy (RBBB z blokiem wiązki lewej odnogi)"
+        },
+        {
+          "cardId": "ekg-rbbb",
+          "name": "Blok prawej odnogi pęczka Hisa (RBBB)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "zapis 12-odprowadzeniowy",
+        "lead": "12 odprowadzeń; kluczowe odprowadzenia kończynowe I, II, III, aVL i aVF oraz V1.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Rytm zatokowy, np. około 70/min.",
+        "keyVisualFeatures": [
+          "I i aVL dodatnie, II, III i aVF ujemne — oś od −45° do −90°.",
+          "aVL: zespół qR.",
+          "II, III, aVF: zespoły rS.",
+          "QRS poniżej 0,12 s; V1 bez cech RBBB."
+        ],
+        "highlightsToAnnotate": [
+          "Podpis osi „oś około −60°”.",
+          "aVL podpisane „qR”.",
+          "III podpisane „rS”.",
+          "Szerokość QRS zaznaczona klamrą z podpisem „QRS < 0,12 s”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      },
+      "source": "AHA/ACCF/HRS 2009, zalecenia standaryzacji i interpretacji EKG, cz. III (zaburzenia przewodzenia śródkomorowego)."
+    },
+    {
+      "id": "ekg-lpfb",
+      "order": 4,
+      "cardType": "ecg",
+      "name": "Blok tylnej wiązki lewej odnogi (LPFB)",
+      "shortHint": "Oś odchylona w prawo od +90° do +180°, rS w I i aVL, qR w III i aVF.",
+      "aliases": [
+        "LPFB",
+        "blok tylnej wiązki",
+        "hemiblok tylny",
+        "odchylenie osi w prawo"
+      ],
+      "category": "zaburzenia-przewodzenia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Zaburzenie przewodzenia w tylnej wiązce lewej odnogi pęczka Hisa. Lewa komora jest pobudzana przez przednią wiązkę, dlatego oś elektryczna odchyla się w prawo, a zespół QRS pozostaje węższy niż 0,12 s. Występuje znacznie rzadziej niż LAFB.",
+      "recognitionSteps": [
+        "Oceń oś elektryczną: I i aVL ujemne, II, III i aVF dodatnie, a oś między +90° a +180°.",
+        "Obejrzyj I i aVL: zespoły rS z małym r i głębokim S.",
+        "Obejrzyj III i aVF: zespoły qR z małym q i wysokim R.",
+        "Zmierz szerokość QRS — jest prawidłowa lub nieznacznie wydłużona, ale poniżej 0,12 s.",
+        "Wyklucz inne przyczyny odchylenia osi w prawo: przerost prawej komory, zatorowość płucną, boczny zawał, pionowe serce u szczupłej osoby.",
+        "Sprawdź V1 — jeśli jest tam rsR′ i QRS ma co najmniej 0,12 s, myśl o bloku dwuwiązkowym."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy zapisu",
+          "items": [
+            {
+              "label": "Oś",
+              "detail": "Od +90° do +180° u dorosłych."
+            },
+            {
+              "label": "I i aVL",
+              "detail": "Zespoły rS."
+            },
+            {
+              "label": "III i aVF",
+              "detail": "Zespoły qR; załamek q w III i aVF jest wymagany."
+            },
+            {
+              "label": "Szerokość QRS",
+              "detail": "Poniżej 0,12 s."
+            },
+            {
+              "label": "Warunek",
+              "detail": "Rozpoznanie dopiero po wykluczeniu innych przyczyn odchylenia osi w prawo."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "Przerost prawej komory",
+              "detail": "Częstsza przyczyna odchylenia osi w prawo; daje podobny obraz w odprowadzeniach kończynowych."
+            },
+            {
+              "label": "Zatorowość płucna",
+              "detail": "Może powodować odchylenie osi w prawo."
+            },
+            {
+              "label": "Boczny zawał",
+              "detail": "Może dawać odchylenie osi w prawo."
+            },
+            {
+              "label": "Blok dwuwiązkowy",
+              "detail": "LPFB razem z RBBB."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Izolowany LPFB jest rzadki i zwykle występuje razem z RBBB. W ZRM nie rozpoznawaj go pochopnie: najpierw wyklucz częstsze przyczyny odchylenia osi w prawo, zwłaszcza przerost prawej komory i zatorowość płucną. Oceniaj zapis razem ze stanem pacjenta.",
+      "redFlags": [
+        "Odchylenie osi w prawo z nagłą dusznością lub omdleniem — podejrzenie zatorowości płucnej.",
+        "LPFB razem z RBBB i omdleniem.",
+        "LPFB z bólem w klatce piersiowej."
+      ],
+      "zrmPitfalls": [
+        "Odchylenie osi w prawo nie oznacza od razu LPFB — częściej odpowiada za nie przerost prawej komory.",
+        "LPFB może naśladować przebyty zawał ściany dolnej.",
+        "Izolowany LPFB jest bardzo rzadki — sprawdź, czy nie ma cech RBBB."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-dusznosc",
+          "title": "Ostra duszność w ZRM — różnicowanie i postępowanie"
+        }
+      ],
+      "relatedScenarios": [],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-lafb",
+          "name": "Blok przedniej wiązki lewej odnogi (LAFB)"
+        },
+        {
+          "cardId": "ekg-blok-dwuwiazkowy",
+          "name": "Blok dwuwiązkowy (RBBB z blokiem wiązki lewej odnogi)"
+        },
+        {
+          "cardId": "ekg-rbbb",
+          "name": "Blok prawej odnogi pęczka Hisa (RBBB)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "zapis 12-odprowadzeniowy",
+        "lead": "12 odprowadzeń; kluczowe odprowadzenia kończynowe I, II, III, aVL i aVF oraz V1.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Rytm zatokowy, np. około 75/min.",
+        "keyVisualFeatures": [
+          "I i aVL ujemne, II, III i aVF dodatnie — oś od +90° do +180°.",
+          "I i aVL: zespoły rS.",
+          "III i aVF: zespoły qR.",
+          "QRS poniżej 0,12 s; V1 bez cech RBBB."
+        ],
+        "highlightsToAnnotate": [
+          "Podpis osi „oś około +120°”.",
+          "I podpisane „rS”.",
+          "aVF podpisane „qR”.",
+          "Podpis „wyklucz inne przyczyny odchylenia osi w prawo”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      },
+      "source": "AHA/ACCF/HRS 2009, zalecenia standaryzacji i interpretacji EKG, cz. III (zaburzenia przewodzenia śródkomorowego)."
+    },
+    {
+      "id": "ekg-blok-dwuwiazkowy",
+      "order": 5,
+      "cardType": "ecg",
+      "name": "Blok dwuwiązkowy (RBBB z blokiem wiązki lewej odnogi)",
+      "shortHint": "RBBB z QRS ≥0,12 s i odchyleniem osi w lewo (LAFB) lub w prawo (LPFB).",
+      "aliases": [
+        "blok dwuwiązkowy",
+        "bifascicular",
+        "RBBB + LAFB",
+        "RBBB + LPFB",
+        "blok trójwiązkowy"
+      ],
+      "category": "zaburzenia-przewodzenia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Jednoczesne zaburzenie przewodzenia w prawej odnodze i w jednej z wiązek lewej odnogi pęczka Hisa: RBBB z LAFB albo RBBB z LPFB. Pobudzenie komór przechodzi wtedy głównie jedną pozostałą wiązką.",
+      "recognitionSteps": [
+        "Rozpoznaj RBBB: QRS co najmniej 0,12 s, rsR′ w V1, szerokie S w I i V6.",
+        "Oceń oś w odprowadzeniach kończynowych.",
+        "Odchylenie osi w lewo z qR w aVL i rS w II, III i aVF oznacza RBBB z LAFB — najczęstszy obraz.",
+        "Odchylenie osi w prawo z rS w I i aVL oraz qR w III i aVF, po wykluczeniu innych przyczyn, oznacza RBBB z LPFB.",
+        "Zmierz odstęp PR i poszukaj wypadających zespołów QRS — wydłużony PR lub blok AV zwiększa znaczenie zapisu.",
+        "Zapytaj o omdlenie i oceń stan pacjenta."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy zapisu",
+          "items": [
+            {
+              "label": "RBBB z LAFB",
+              "detail": "Cechy RBBB w V1, I i V6 oraz oś od −45° do −90° z qR w aVL i rS w odprowadzeniach dolnych."
+            },
+            {
+              "label": "RBBB z LPFB",
+              "detail": "Cechy RBBB oraz oś od +90° do +180° z rS w I i aVL oraz qR w III i aVF; rzadszy, ale częściej związany z chorobą układu przewodzącego."
+            },
+            {
+              "label": "Nazewnictwo",
+              "detail": "Zalecenia AHA/ACCF/HRS 2009 odradzają określenia „blok dwuwiązkowy” i „blok trójwiązkowy” i zalecają opisywanie każdego zaburzenia osobno, np. „RBBB, LAFB i blok AV I stopnia”."
+            }
+          ]
+        },
+        {
+          "title": "Pułapka: blok trójwiązkowy",
+          "items": [
+            {
+              "label": "Niejednoznaczne pojęcie",
+              "detail": "Określenie bywa używane dla różnych obrazów: bloku dwuwiązkowego z wydłużonym PR, naprzemiennego RBBB i LBBB albo bloku dwuwiązkowego z blokiem AV wysokiego stopnia."
+            },
+            {
+              "label": "Jak opisać",
+              "detail": "Lepiej opisać dokładnie, co widać, np. „RBBB z LAFB i PR 0,24 s”, niż używać samej nazwy."
+            }
+          ]
+        },
+        {
+          "title": "Znaczenie",
+          "items": [
+            {
+              "label": "Omdlenie",
+              "detail": "Blok dwuwiązkowy z omdleniem wymaga oceny w szpitalu pod kątem napadowego bloku AV wysokiego stopnia."
+            },
+            {
+              "label": "Ból w klatce piersiowej",
+              "detail": "Nowy blok dwuwiązkowy przy bólu w klatce piersiowej może towarzyszyć ostremu niedokrwieniu."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Blok dwuwiązkowy oznacza chorobę układu przewodzącego poniżej węzła AV. U pacjenta bez objawów ryzyko nagłego bloku całkowitego jest niewielkie, ale omdlenie, wydłużony PR lub wypadanie QRS zwiększają podejrzenie bloku wysokiego stopnia. W ZRM monitoruj rytm, wykonaj 12-odprowadzeniowe EKG, przy bradykardii z cechami niestabilności postępuj według algorytmu bradykardii i przygotuj elektrostymulację przezskórną.",
+      "redFlags": [
+        "Blok dwuwiązkowy z omdleniem.",
+        "Blok dwuwiązkowy z blokiem AV II lub III stopnia.",
+        "Naprzemiennie RBBB i LBBB w kolejnych zapisach.",
+        "Bradykardia z cechami niestabilności: wstrząsem, omdleniem, niedokrwieniem lub niewydolnością serca."
+      ],
+      "zrmPitfalls": [
+        "Wydłużony PR przy bloku dwuwiązkowym nie dowodzi, że opóźnienie jest w trzeciej wiązce — może być w węźle AV.",
+        "Odchylenie osi w prawo przy RBBB nie zawsze oznacza LPFB — wyklucz przerost prawej komory.",
+        "Omdlenie przy bloku dwuwiązkowym nie musi wynikać z bloku AV, ale wymaga oceny w szpitalu."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [],
+      "similarSymptoms": [
+        {
+          "symptomId": "sym-gcs",
+          "name": "Badanie skali GCS (Glasgow Coma Scale)"
+        }
+      ],
+      "relatedCards": [
+        {
+          "cardId": "ekg-rbbb",
+          "name": "Blok prawej odnogi pęczka Hisa (RBBB)"
+        },
+        {
+          "cardId": "ekg-lafb",
+          "name": "Blok przedniej wiązki lewej odnogi (LAFB)"
+        },
+        {
+          "cardId": "ekg-lpfb",
+          "name": "Blok tylnej wiązki lewej odnogi (LPFB)"
+        },
+        {
+          "cardId": "ekg-blok-av-3",
+          "name": "Blok AV III stopnia (całkowity)"
+        },
+        {
+          "cardId": "ekg-blok-av-1",
+          "name": "Blok AV I stopnia"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "zapis 12-odprowadzeniowy",
+        "lead": "12 odprowadzeń; kluczowe V1, V6, I oraz odprowadzenia kończynowe II, III, aVL i aVF; dodatkowo długi pasek II.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Rytm zatokowy, np. około 70/min.",
+        "keyVisualFeatures": [
+          "V1: rsR′, QRS co najmniej 0,12 s.",
+          "I i V6: szerokie S.",
+          "Wariant częstszy: I i aVL dodatnie, II, III i aVF ujemne (LAFB).",
+          "Wariant rzadszy: I i aVL ujemne, III i aVF dodatnie (LPFB)."
+        ],
+        "highlightsToAnnotate": [
+          "V1 podpisane „RBBB: rsR′”.",
+          "Podpis osi „oś około −60°: LAFB” w wariancie częstszym.",
+          "Odstęp PR zaznaczony klamrą.",
+          "Mała ramka z wariantem RBBB z LPFB."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      },
+      "source": "AHA/ACCF/HRS 2009, zalecenia standaryzacji i interpretacji EKG, cz. III (zaburzenia przewodzenia śródkomorowego); ESC 2021, wytyczne dotyczące stymulacji serca i terapii resynchronizującej (blok dwuwiązkowy i omdlenie)."
+    },
+    {
+      "id": "ekg-ivcd",
+      "order": 6,
+      "cardType": "ecg",
+      "name": "Niespecyficzne zaburzenie przewodzenia śródkomorowego (IVCD)",
+      "shortHint": "QRS szerszy niż 0,11 s, bez kryteriów LBBB ani RBBB.",
+      "aliases": [
+        "IVCD",
+        "NSIVCD",
+        "niespecyficzne zaburzenie przewodzenia",
+        "szeroki QRS"
+      ],
+      "category": "zaburzenia-przewodzenia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Poszerzenie zespołu QRS u dorosłych powyżej 0,11 s, które nie spełnia kryteriów bloku lewej ani prawej odnogi pęczka Hisa. Często wynika ze zwolnionego przewodzenia w zmienionym mięśniu komór.",
+      "recognitionSteps": [
+        "Zmierz szerokość QRS — u dorosłych jest większa niż 0,11 s.",
+        "Sprawdź kryteria LBBB: dominujące S w V1, szeroki zazębiony R w I i V6 bez q.",
+        "Sprawdź kryteria RBBB: rsR′ w V1, szerokie S w I i V6.",
+        "Jeśli żadne z nich nie są spełnione, opisuje się zapis jako niespecyficzne zaburzenie przewodzenia śródkomorowego.",
+        "Poszukaj cech hiperkaliemii, działania leków i cech niedokrwienia.",
+        "Oceń stan pacjenta."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy zapisu",
+          "items": [
+            {
+              "label": "Szerokość QRS",
+              "detail": "Powyżej 0,11 s u dorosłych."
+            },
+            {
+              "label": "Kształt",
+              "detail": "Nie spełnia kryteriów LBBB ani RBBB; kształt może być różny."
+            }
+          ]
+        },
+        {
+          "title": "Przyczyny, o których warto pamiętać w ZRM",
+          "items": [
+            {
+              "label": "Hiperkaliemia",
+              "detail": "Może znacznie poszerzyć QRS; towarzyszą jej zwykle wysokie, spiczaste załamki T i spłaszczone załamki P."
+            },
+            {
+              "label": "Leki",
+              "detail": "Leki blokujące kanały sodowe, np. niektóre leki przeciwarytmiczne i trójpierścieniowe leki przeciwdepresyjne."
+            },
+            {
+              "label": "Choroba serca",
+              "detail": "Przebyty zawał, kardiomiopatia, przerost mięśnia sercowego."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "LBBB i RBBB",
+              "detail": "Mają charakterystyczny kształt QRS."
+            },
+            {
+              "label": "Preekscytacja",
+              "detail": "Krótki PR i fala delta."
+            },
+            {
+              "label": "Rytm ze stymulatora",
+              "detail": "Iglica stymulatora przed QRS."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Samo niespecyficzne zaburzenie przewodzenia nie wymaga leczenia doraźnego, ale w ZRM jest sygnałem, żeby poszukać przyczyny, zwłaszcza hiperkaliemii i zatrucia lekami, oraz ocenić pacjenta pod kątem ostrego zespołu wieńcowego. Porównanie z wcześniejszym zapisem pomaga ocenić, czy zmiana jest nowa.",
+      "redFlags": [
+        "Szeroki QRS z wysokimi, spiczastymi T — podejrzenie hiperkaliemii.",
+        "Szeroki QRS po przedawkowaniu leków.",
+        "Szeroki QRS z bólem w klatce piersiowej lub cechami niestabilności."
+      ],
+      "zrmPitfalls": [
+        "Szeroki QRS to nie zawsze blok odnogi — sprawdź kształt w V1 i V6.",
+        "Poszerzający się QRS w zatruciu lub hiperkaliemii jest objawem zagrożenia.",
+        "Nie opisuj każdego szerokiego QRS jako LBBB."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        },
+        {
+          "algorithmId": "alg-ozw",
+          "title": "OZW — ból w klatce piersiowej i postępowanie ZRM"
+        }
+      ],
+      "relatedScenarios": [],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-lbbb",
+          "name": "Blok lewej odnogi pęczka Hisa (LBBB)"
+        },
+        {
+          "cardId": "ekg-rbbb",
+          "name": "Blok prawej odnogi pęczka Hisa (RBBB)"
+        },
+        {
+          "cardId": "ekg-wpw",
+          "name": "Preekscytacja i zespół WPW"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "zapis 12-odprowadzeniowy",
+        "lead": "12 odprowadzeń; kluczowe V1, V6 i I.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Rytm zatokowy, np. około 75/min.",
+        "keyVisualFeatures": [
+          "QRS szerszy niż 0,11 s.",
+          "V1 bez rsR′ i bez dominującego szerokiego S typowego dla LBBB.",
+          "V6 i I bez obrazu typowego dla LBBB ani RBBB."
+        ],
+        "highlightsToAnnotate": [
+          "Szerokość QRS zaznaczona klamrą z podpisem „QRS > 0,11 s”.",
+          "Podpis „bez kryteriów LBBB i RBBB”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      },
+      "source": "AHA/ACCF/HRS 2009, zalecenia standaryzacji i interpretacji EKG, cz. III (zaburzenia przewodzenia śródkomorowego)."
+    },
+    {
+      "id": "ekg-wpw",
+      "order": 7,
+      "cardType": "ecg",
+      "name": "Preekscytacja i zespół WPW",
+      "shortHint": "Krótki PR <0,12 s, fala delta i poszerzony QRS w rytmie zatokowym.",
+      "aliases": [
+        "WPW",
+        "Wolff-Parkinson-White",
+        "preekscytacja",
+        "fala delta",
+        "droga dodatkowa"
+      ],
+      "category": "zaburzenia-przewodzenia",
+      "hasAnimation": false,
+      "svgSteps": [],
+      "definition": "Preekscytacja to przedwczesne pobudzenie części komór przez dodatkową drogę przewodzenia omijającą węzeł przedsionkowo-komorowy. W rytmie zatokowym daje krótki odstęp PR, falę delta i poszerzony QRS. O zespole WPW mówi się, gdy preekscytacji towarzyszą napadowe tachyarytmie.",
+      "recognitionSteps": [
+        "Oceń rytm — cechy preekscytacji ocenia się w rytmie zatokowym.",
+        "Zmierz odstęp PR — jest krótszy niż 0,12 s.",
+        "Obejrzyj początek QRS — jest zamazany, skośny (fala delta).",
+        "Zmierz szerokość QRS — jest poszerzony, zwykle powyżej 0,10 s.",
+        "Oceń odcinek ST i załamek T — mogą być zmienione wtórnie.",
+        "Jeśli rytm jest szybki, oceń miarowość, szerokość i kształt QRS oraz stan pacjenta."
+      ],
+      "assessmentBlocks": [
+        {
+          "title": "Cechy zapisu w rytmie zatokowym",
+          "items": [
+            {
+              "label": "PR",
+              "detail": "Krótszy niż 0,12 s."
+            },
+            {
+              "label": "Fala delta",
+              "detail": "Zamazany, skośny początek zespołu QRS."
+            },
+            {
+              "label": "QRS",
+              "detail": "Poszerzony."
+            }
+          ]
+        },
+        {
+          "title": "Tachyarytmie w preekscytacji",
+          "items": [
+            {
+              "label": "AVRT",
+              "detail": "Częstoskurcz nawrotny z udziałem drogi dodatkowej, zwykle miarowy."
+            },
+            {
+              "label": "AF z preekscytacją",
+              "detail": "Szybki, niemiarowy rytm z szerokimi QRS o zmiennym kształcie; może przejść w migotanie komór."
+            }
+          ]
+        },
+        {
+          "title": "Z czym różnicować",
+          "items": [
+            {
+              "label": "Blok odnogi",
+              "detail": "PR prawidłowy lub wydłużony, brak fali delta."
+            },
+            {
+              "label": "Rytm węzłowy",
+              "detail": "Krótki PR, ale bez fali delta i z wąskim QRS."
+            },
+            {
+              "label": "Częstoskurcz komorowy",
+              "detail": "Szybki rytm z szerokimi QRS; różnicowanie bywa trudne."
+            }
+          ]
+        }
+      ],
+      "clinicalMeaning": "Sama preekscytacja w rytmie zatokowym u pacjenta bez objawów nie wymaga leczenia doraźnego, ale wymaga odnotowania. Najgroźniejsze jest migotanie przedsionków z preekscytacją: szybki, niemiarowy rytm z szerokimi QRS o zmiennym kształcie. Nie leczy się go jak zwykłego AF; przy cechach niestabilności postępuje się według algorytmu częstoskurczu. Karty leków znajdziesz w dziale Leki, a dawkowanie ćwiczymy wyłącznie w podsumowaniach scenariuszy.",
+      "redFlags": [
+        "Szybki, niemiarowy rytm z szerokimi QRS o zmiennym kształcie — podejrzenie AF z preekscytacją.",
+        "Tachyarytmia z cechami niestabilności: wstrząsem, omdleniem, niedokrwieniem lub niewydolnością serca.",
+        "Utrata przytomności lub zatrzymanie krążenia."
+      ],
+      "zrmPitfalls": [
+        "Fala delta może przypominać załamek q i naśladować przebyty zawał.",
+        "Preekscytacja może być okresowa i niewidoczna w każdym zapisie.",
+        "AF z preekscytacją łatwo pomylić z częstoskurczem komorowym — oceń niemiarowość i zmienny kształt QRS."
+      ],
+      "relatedAlgorithms": [
+        {
+          "algorithmId": "alg-abcde",
+          "title": "Schemat oceny pacjenta ABCDE"
+        }
+      ],
+      "relatedScenarios": [],
+      "similarSymptoms": [],
+      "relatedCards": [
+        {
+          "cardId": "ekg-af",
+          "name": "Migotanie przedsionków (AF)"
+        },
+        {
+          "cardId": "ekg-svt",
+          "name": "Częstoskurcz nadkomorowy (SVT)"
+        },
+        {
+          "cardId": "ekg-vt",
+          "name": "Częstoskurcz komorowy (VT)"
+        },
+        {
+          "cardId": "ekg-ivcd",
+          "name": "Niespecyficzne zaburzenie przewodzenia śródkomorowego (IVCD)"
+        }
+      ],
+      "stripSpec": {
+        "recordingType": "zapis 12-odprowadzeniowy",
+        "lead": "12 odprowadzeń w rytmie zatokowym; dodatkowo pasek II przy tachyarytmii.",
+        "paperSpeed": "25 mm/s (standardowy przesuw papieru)",
+        "amplitude": "10 mm/mV (standardowa cecha)",
+        "grid": "Tło z siatką milimetrową jak na papierze EKG: małe kratki 1 mm, duże kratki 5 mm; na początku zapisu znacznik cechy 1 mV (prostokąt o wysokości 10 mm).",
+        "rateBpm": "Rytm zatokowy, np. około 75/min.",
+        "keyVisualFeatures": [
+          "Odstęp PR krótszy niż 0,12 s.",
+          "Zamazany, skośny początek QRS — fala delta.",
+          "Poszerzony zespół QRS."
+        ],
+        "highlightsToAnnotate": [
+          "Odstęp PR zaznaczony klamrą z podpisem „PR < 0,12 s”.",
+          "Strzałka przy początku QRS z podpisem „fala delta”.",
+          "Mała ramka porównawcza: szybkie, niemiarowe, szerokie QRS z podpisem „AF z preekscytacją”."
+        ],
+        "styleNote": "Spójny z monitorem aplikacji: krzywa w kolorze akcentu na ciemnym lub jasnym tle motywu, podpis odprowadzenia w lewym górnym rogu (jak „EKG · odprowadzenie II” na monitorze). Rysunek schematyczny, dydaktyczny, bez danych pacjenta i bez nazw producentów."
+      },
+      "source": "Standardowe podręczniki elektrokardiografii — kryteria preekscytacji: PR < 120 ms, fala delta, poszerzony QRS; Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału."
+    }
+  ]
+}
