@@ -6,6 +6,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -19,6 +20,8 @@ try {
   pw = await import("/usr/local/lib/pnpm/5/.pnpm/playwright@1.63.0-alpha-2026-08-31/node_modules/playwright/index.mjs");
 }
 const quiz = JSON.parse(fs.readFileSync(path.join(root, "content/quiz-przypomnienia.json"), "utf8"));
+const excludedDaily = (await import(pathToFileURL(path.join(root, "js/quiz-config.js")).href)).QUIZ_ENGINE_CONFIG.excludeDailyIds;
+quiz.questions = quiz.questions.filter(q => q.active !== false && !excludedDaily.includes(q.id));
 
 {
  const r = root;

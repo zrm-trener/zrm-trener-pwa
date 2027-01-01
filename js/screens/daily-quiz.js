@@ -7,10 +7,12 @@ import { h, icon } from "../ui.js";
 import { subScreen, go, loadJSON, runtime, openFeedback, plural } from "../core.js";
 import { displayOrder } from "../shuffle.js";
 import { QUIZ_ENGINE_CONFIG } from "../quiz-config.js";
-import { dedupeQuestions, loadSupplementaryNauka, readQuizHistory, recordQuizShown, recordQuizWrong, selectDailyQuestions, tagOf } from "../quiz-selection.js";
+import { isActiveQuestion, inactiveDailyTexts, normalizeQuestionText, dedupeQuestions, loadSupplementaryNauka, readQuizHistory, recordQuizShown, recordQuizWrong, selectDailyQuestions, tagOf } from "../quiz-selection.js";
 import { wenflAvatar, wenflReaction } from "../wenfloniusz.js";
 import {
   getState,
+  visibleReviews,
+  isReviewVisible,
   updateState,
   addReview,
   warsawTodayKey,
@@ -42,7 +44,7 @@ export function normalizeQuizPool(data) {
   const labels = new Map(declared.filter((a) => a && a.id).map((a) => [String(a.id), str(a.label) || String(a.id)]));
   const pool = [];
   for (const raw of list) {
-    if (!raw || typeof raw !== "object") continue;
+    if (!raw || typeof raw !== "object" || raw.active === false) continue;
     const id = typeof raw.id === "number" ? String(raw.id) : str(raw.id);
     const question = str(raw.question);
     const opts = Array.isArray(raw.options)
@@ -54,13 +56,14 @@ export function normalizeQuizPool(data) {
     if (typeof raw.correct === "string") correct = opts.find((o) => o.key === raw.correct);
     else if (Number.isInteger(raw.correctIndex)) correct = opts.find((o) => o.idx === raw.correctIndex);
     if (!id || !question || opts.length < 2 || !correct) continue;
-    const area = tagOf(raw) || "bez-dzialu";
+    const area = str(raw.area) || tagOf(raw) || "bez-dzialu";
     pool.push({
       id,
       reviewId: "qp-" + id,
       area,
       tag: area,
-      areaLabel: str(raw.areaLabel ?? raw.tagLabel ?? raw.dzialLabel) || labels.get(area) || area,
+      areaLabel: labels.get(area) || str(raw.areaLabel ?? raw.tagLabel ?? raw.dzialLabel) || area,
+      needsVerification: /do weryfikacji|do-weryfikacji/i.test(str(raw.status) || str(data?.status) || REVIEW_LABEL) || str(data?.status) === REVIEW_LABEL,
       category: AREA_TO_CAT[area] || (["torba", "pulapki"].includes(area) ? area : "torba"),
       question,
       options: opts,
@@ -82,18 +85,29 @@ export function normalizeQuizPool(data) {
 
 function areasForPool(declared, pool) {
   const areas = [];
-  const known = new Set();
+  const known = new Map();
+  pool = pool.filter(isActiveQuestion);
   for (const a of declared || []) {
-    const n = pool.filter((q) => q.area === a.id).length;
-    if (n && !known.has(a.id)) {
-      areas.push({ ...a, count: n });
-      known.add(a.id);
+    if (!a || !a.id) continue;
+    const id = String(a.id);
+    const mine = pool.filter((q) => q.area === id);
+    const supplementary = mine.filter((q) => q.supplementary).length;
+    const declaredCount = Number.isInteger(a.count) && a.count >= 0;
+    if (known.has(id)) {
+      // Dodatkowy bank może rozszerzać ten sam dział.
+      if (declaredCount) known.get(id).count += a.count;
+      continue;
     }
+    const count = declaredCount ? a.count + supplementary : mine.length;
+    const area = { ...a, id, label: str(a.label) || id, count };
+    known.set(id, area);
+    if (count > 0) areas.push(area);
   }
   for (const q of pool) {
     if (known.has(q.area)) continue;
-    known.add(q.area);
-    areas.push({ id: q.area, label: q.areaLabel || q.area, count: pool.filter((x) => x.area === q.area).length });
+    const area = { id: q.area, label: q.areaLabel || q.area, count: pool.filter((x) => x.area === q.area).length };
+    known.set(q.area, area);
+    areas.push(area);
   }
   return areas;
 }
@@ -109,10 +123,10 @@ export function pickDailyQuestions(pool, reviews = [], answeredIds = [], count =
 }
 
 /** Zawsze widoczne etykiety bezpieczeństwa i ERC 2025 (nigdy za ?recenzja=1). */
-export function dailyQuizLabels(meta = {}) {
+export function dailyQuizLabels(meta = {}, question = null) {
   return h("div", { class: "lesson-labels", "data-testid": "dq-labels" },
     h("p", { class: "lesson-review", role: "note", "data-testid": "dq-review-label" },
-      icon("warn"), h("span", {}, h("b", {}, meta.reviewLabel || REVIEW_LABEL))),
+      icon("warn"), h("span", {}, h("b", {}, question?.needsVerification && !/do weryfikacji/i.test(meta.reviewLabel || "") ? REVIEW_LABEL : meta.reviewLabel || REVIEW_LABEL))),
     h("p", { class: "lesson-legal", role: "note", "data-testid": "dq-edu-label" },
       `${meta.disclaimer || EDU_NOTE}. ${meta.ercFormula || ERC_FORMULA}`));
 }
@@ -125,7 +139,7 @@ export function dailyQuizEntryCard(testid = "card-daily-quiz") {
   const s = getState();
   const streak = getDailyQuizStreak();
   const mute = getNightShiftMute();
-  const reviewsCount = (s.reviews || []).length;
+  const reviewsCount = visibleReviews().length;
   const morningTime = s.reminders?.times?.morning || "07:30";
 
   const muteNote = mute
@@ -189,9 +203,12 @@ export async function dailyQuizScreen(_, query) {
   const meta = { ...base.meta };
   const declared = [...meta.areas];
   const collected = [...base.pool];
+  const inactiveTexts = new Set(inactiveDailyTexts(data));
   for (const file of QUIZ_ENGINE_CONFIG.additionalBanks || []) {
     try {
-      const extra = normalizeQuizPool(await loadJSON(file));
+      const extraData = await loadJSON(file);
+      const extra = normalizeQuizPool(extraData);
+      for (const text of inactiveDailyTexts(extraData)) inactiveTexts.add(text);
       collected.push(...extra.pool);
       declared.push(...extra.meta.areas);
     } catch (error) {
@@ -199,9 +216,17 @@ export async function dailyQuizScreen(_, query) {
       console.warn("Nie udało się wczytać dodatkowego banku quizu.", file);
     }
   }
-  const labels = Object.fromEntries(declared.map((a) => [a.id, str(a.label)]));
+  const labels = {};
+  for (const a of declared) if (a && a.id && !labels[a.id] && str(a.label)) labels[a.id] = str(a.label);
   collected.push(...await loadSupplementaryNauka(loadJSON, QUIZ_ENGINE_CONFIG, labels));
-  const pool = dedupeQuestions(collected);
+  const excludedDaily = new Set((QUIZ_ENGINE_CONFIG.excludeDailyIds || []).map(String));
+  const excludedTexts = new Set(inactiveTexts);
+  for (const q of collected) {
+    if (excludedDaily.has(String(q.id))) excludedTexts.add(normalizeQuestionText(q.question));
+  }
+  const pool = dedupeQuestions(collected.filter((q) =>
+    isActiveQuestion(q) && !excludedDaily.has(String(q.id)) && !excludedTexts.has(normalizeQuestionText(q.question))
+  ));
   meta.areas = areasForPool(declared, pool);
   const body = h("div", { class: "stack lesson-rich", "data-testid": "dq-body" });
 
@@ -216,7 +241,9 @@ export async function dailyQuizScreen(_, query) {
   const drawReviewLast = () => {
     runtime.inSession = false;
     const streak = getDailyQuizStreak();
-    const items = streak.lastSession || [];
+    const items = (streak.lastSession || []).filter((it) => it && isActiveQuestion(it)
+      && !inactiveTexts.has(normalizeQuestionText(it.question))
+      && !(QUIZ_ENGINE_CONFIG.excludeDailyIds || []).map(String).includes(String(it.id)));
     body.replaceChildren(
       dailyQuizLabels(meta),
       h("section", { class: "card stack", "data-testid": "dq-review-last" },
@@ -244,7 +271,7 @@ export async function dailyQuizScreen(_, query) {
     runtime.inSession = false;
     const s = getState();
     const streak = getDailyQuizStreak();
-    const reviewIds = new Set((s.reviews || []).map((r) => r.id));
+    const reviewIds = new Set((s.reviews || []).filter(isReviewVisible).map((r) => r.id));
     const scopedPool = areaFilter === "all" ? pool : pool.filter((q) => q.area === areaFilter);
     const dueCount = scopedPool.filter((q) => reviewIds.has(q.reviewId) || reviewIds.has(q.id)).length;
 
@@ -266,7 +293,7 @@ export async function dailyQuizScreen(_, query) {
 
     const areaChips = [
       { id: "all", label: `Wszystkie (${pool.length})` },
-      ...meta.areas.map((a) => ({ id: a.id, label: `${a.label.split(":")[0]} (${a.count})` })),
+      ...meta.areas.map((a) => ({ id: a.id, label: `${a.label} (${a.count})` })),
     ];
 
     body.replaceChildren(
@@ -428,12 +455,12 @@ export async function dailyQuizScreen(_, query) {
     };
 
     body.replaceChildren(
-      dailyQuizLabels(meta),
-      h("div", { class: "row" },
-        h("b", { class: "grow tnum", "data-testid": "dq-counter" }, `Pytanie ${idx + 1} z ${qs.length}`),
+      dailyQuizLabels(meta, q),
+      h("div", { class: "row", style: { flexWrap: "wrap", gap: "6px" } },
+        h("b", { class: "grow tnum", style: { whiteSpace: "nowrap" }, "data-testid": "dq-counter" }, `Pytanie ${idx + 1} z ${qs.length}`),
         q.fromReview
-          ? h("span", { class: "tag tag-info", "data-testid": "dq-from-review" }, icon("refresh"), "Z powtórek")
-          : h("span", { class: "tag", style: { background: "var(--surface-container-highest)" } }, q.areaLabel)),
+          ? h("span", { class: "tag tag-info", style: { whiteSpace: "normal", maxWidth: "100%" }, "data-testid": "dq-from-review" }, icon("refresh"), q.areaLabel + " · z powtórek")
+          : h("span", { class: "tag", style: { background: "var(--surface-container-highest)", whiteSpace: "normal", maxWidth: "100%" }, "data-testid": "dq-area-label" }, q.areaLabel)),
       h("div", { class: "progress-line" }, h("i", { style: { width: `${(idx / qs.length) * 100}%` } })),
       h("p", { class: "question", "data-testid": "dq-question" }, q.question),
       ...opts,

@@ -1,10 +1,11 @@
 /** Szybki quiz (10) i powtórki (22–24): pytanie wraca, aż 2 poprawne odpowiedzi z rzędu. */
 import { h, icon, catChip, CAT_LABEL } from "../ui.js";
-import { subScreen, go, humor, loadJSON, runtime, mockFooter, openFeedback } from "../core.js";
+import { subScreen, go, humor, loadJSON, ensureQuizActivityLoaded, runtime, mockFooter, openFeedback } from "../core.js";
 import { dailyPick } from "./tabs.js";
 import { shuffle } from "../shuffle.js";
+const isExcludedDailyReview = (x) => !isReviewVisible(x);
 import { dedupeQuestions, drawQuestions, normalizeQuestionText, recordQuizWrong } from "../quiz-selection.js";
-import { getState, updateState, addReview, answerReview, REVIEW_TARGET, markActiveToday, todayKey } from "../storage.js";
+import { getState, visibleReviews, isReviewVisible, updateState, addReview, answerReview, REVIEW_TARGET, markActiveToday, todayKey } from "../storage.js";
 
 /* ---------------- quiz ---------------- */
 export async function quizScreen() {
@@ -77,7 +78,8 @@ export async function quizScreen() {
 
 /* ---------------- powtórki: lista ---------------- */
 export async function reviewsScreen() {
-  const r = getState().reviews;
+  await ensureQuizActivityLoaded();
+  const r = visibleReviews();
   if (!r.length) {
     const daily = await dailyPick();
     return subScreen("powtorki", "Powtórki", [
@@ -108,10 +110,11 @@ export async function reviewsScreen() {
 }
 
 /* ---------------- powtórka: fiszka ---------------- */
-export function reviewSessionScreen() {
+export async function reviewSessionScreen() {
+  await ensureQuizActivityLoaded();
   runtime.inSession = true;
   // Powtórki celowo przywracają fiszkę, aż użytkownik odpowie dobrze 2 razy z rzędu.
-  const reviews = getState().reviews;
+  const reviews = getState().reviews.filter((x) => !isExcludedDailyReview(x));
   const cardKey = (x) => {
     const question = normalizeQuestionText(x.question);
     return question ? question + " | " + normalizeQuestionText(x.answer) : "";
@@ -176,6 +179,10 @@ export function reviewSessionScreen() {
     const show = h("button", { class: "btn btn-tonal btn-big btn-block", "data-testid": "rev-show", onclick: () => { answer.style.display = ""; rate.style.display = ""; show.remove(); } }, "Pokaż odpowiedź");
     body.replaceChildren(
       h("div", { class: "progress-line" }, h("i", { style: { width: `${(pos / queue.length) * 100}%` } })),
+      /^(qp-|lekcja-|nauka-)/.test(String(it.id))
+        ? h("p", { class: "lesson-review", role: "note", "data-testid": "rev-review-label" },
+            icon("warn"), h("span", {}, h("b", {}, "Treść do weryfikacji")))
+        : null,
       h("section", { class: "flash" },
         h("div", { class: "row" }, ["als", "bls", "urazy"].includes(it.category) ? catChip(it.category) : h("span", { class: "chip" }, CAT_LABEL[it.category] || "Fiszka"), h("span", { class: "grow" }), h("span", { class: "xs muted tnum", "data-testid": "rev-streak" }, `Opanowanie: ${it.streak} z ${REVIEW_TARGET}`)),
         h("p", { class: "question", style: { fontSize: "1.375rem" } }, it.question),

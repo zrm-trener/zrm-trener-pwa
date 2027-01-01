@@ -1,9 +1,9 @@
 {
-  "version": "1.0.0",
-  "date": "2026-12-18",
+  "version": "1.2.0",
+  "date": "2027-01-01",
   "status": "Treść do weryfikacji",
   "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie",
-  "ercFormula": "Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+  "ercFormula": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału",
   "recommendedSessionSize": {
     "min": 3,
     "default": 5,
@@ -26,13 +26,13 @@
       "id": "leki",
       "label": "Torba ZRM: dawki, drogi i pułapki",
       "description": "Praktyczne dawkowanie, rozcieńczanie, tempo i drogi podania leków z wykazu ratownika medycznego.",
-      "count": 10
+      "count": 24
     },
     {
       "id": "kompetencje",
       "label": "Pułapki kompetencji i prawo ZRM",
       "description": "Granice samodzielności ratownika (Dz.U. 2025 poz. 576), małoletni, osoba zatrzymana, odmowa zgody, przymus bezpośredni i stwierdzanie zgonu.",
-      "count": 10
+      "count": 17
     },
     {
       "id": "ekg-stany",
@@ -45,6 +45,48 @@
       "label": "Urazy, krwotok, odma i wstrząs",
       "description": "Odma prężna, kwas traneksamowy, dostęp doszpikowy, uraz czaszkowo-mózgowy, hipotermia w NZK i urazowe NZK.",
       "count": 10
+    },
+    {
+      "id": "pediatria",
+      "label": "Pediatria i resuscytacja dzieci (PLS)",
+      "description": "Odmienności resuscytacji dzieci i niemowląt wg ERC 2025 PLS, wstrząs skompensowany, zadławienie, dostęp doszpikowy i stany nagłe u dzieci.",
+      "count": 15
+    },
+    {
+      "id": "ekg",
+      "label": "EKG: odczyt zapisu i decyzja ZRM",
+      "description": "Rozpoznawanie rytmów i bloków AV na podstawie opisu zapisu, lokalizacja STEMI (dolny, tylny, przedni) oraz pułapki rzekomej asystolii i PEA.",
+      "count": 15
+    },
+    {
+      "id": "toksykologia",
+      "label": "Toksykologia i zatrucia w ZRM",
+      "description": "Zatrucie tlenkiem węgla, opioidami, TCA, benzodiazepinami, substancjami żrącymi, stymulantami oraz gazami drażniącymi.",
+      "count": 10
+    },
+    {
+      "id": "oddech",
+      "label": "Układ oddechowy, tlenoterapia i odma",
+      "description": "Docelowe SpO2 (POChP 88–92% vs 94–98%), nebulizacje, ciężka astma i auto-PEEP, obrzęk płuc oraz odma prężna i otwarta.",
+      "count": 10
+    },
+    {
+      "id": "triage",
+      "label": "Triage, zdarzenie masowe i Centrum Urazowe",
+      "description": "Segregacja pierwotna START i JumpSTART, re-triage, rola KADM oraz ustawowe kryteria kwalifikacji do Centrum Urazowego.",
+      "count": 10
+    },
+    {
+      "id": "poloznictwo",
+      "label": "Położnictwo i resuscytacja noworodka",
+      "description": "NZK w ciąży (LUD, dostęp powyżej przepony, defibrylacja), zespół żyły głównej dolnej, rzucawka, wypadnięcie pępowiny oraz ERC 2025 NLS.",
+      "count": 10
+    },
+    {
+      "id": "neurologia",
+      "label": "Neurologia: udar, drgawki i śpiączka",
+      "description": "Ścieżka udarowa (czas, glikemia, RR, prenotyfikacja), stan padaczkowy i faza ponapadowa oraz ocena świadomości w skali GCS.",
+      "count": 8
     }
   ],
   "questions": [
@@ -133,10 +175,10 @@
       "commonErrorNote": "Częsta pułapka nowości: przyjmowanie podwójnej defibrylacji sekwencyjnej jako rutynowego standardu mimo ograniczeń w ERC 2025.",
       "question": "U dorosłego utrzymuje się oporne VF po 3 kolejnych wyładowaniach mimo prawidłowo przyklejonych elektrod. Co zalecają opracowania oparte na ERC 2025?",
       "options": [
-        "Rozważenie zmiany położenia elektrod, na przykład na przednio-tylne, bez rutynowego stosowania podwójnej defibrylacji poza badaniami",
-        "Rutynową podwójną defibrylację sekwencyjną dwoma defibrylatorami u każdego pacjenta",
-        "Przerwanie RKO po 3. wyładowaniu, bo szansa na ROSC jest zerowa",
-        "Zmniejszenie energii kolejnego wyładowania o połowę"
+        "Zmianę położenia elektrod na przednio-tylne, bez rutynowej podwójnej defibrylacji",
+        "Rutynową podwójną defibrylację sekwencyjną dwoma defibrylatorami przy 4. wyładowaniu",
+        "Odstąpienie od dalszej defibrylacji po 3. próbie i przejście wyłącznie na farmakoterapię",
+        "Zmniejszenie energii kolejnego wyładowania o połowę w celu ochrony mięśnia sercowego"
       ],
       "correctIndex": 0,
       "explanation": "W opornym VF po 3 kolejnych wyładowaniach należy rozważyć eskalację energii oraz zmianę położenia elektrod defibrylacyjnych na alternatywne, na przykład przednio-tylne. Podwójnej defibrylacji sekwencyjnej nie zaleca się rutynowo poza protokołami badań naukowych.",
@@ -152,10 +194,10 @@
       "commonErrorNote": "Błąd taktyczny to sięganie po dostęp doszpikowy jako pierwszy wybór w NZK dorosłego bez wcześniejszej próby wkłucia dożylnego.",
       "question": "Dorosły w NZK bez dostępu naczyniowego. Która kolejność uzyskiwania dostępu do podawania leków jest prawidłowa?",
       "options": [
-        "Najpierw dostęp doszpikowy, bo jest szybszy u każdego dorosłego",
-        "Najpierw próba dostępu dożylnego; dostęp doszpikowy dopiero gdy i.v. jest nieudany lub niewykonalny",
-        "Najpierw podanie adrenaliny dotchawiczo, a potem wkłucie żylne",
-        "Dostęp doszpikowy wyłącznie u dzieci, nigdy u dorosłych"
+        "Najpierw dostęp doszpikowy, ponieważ u dorosłego w NZK zapewnia szybszy przepływ leków",
+        "Najpierw próba dostępu i.v.; dostęp i.o. dopiero gdy i.v. jest nieudany lub niewykonalny",
+        "Najpierw podanie adrenaliny dotchawiczo w podwójnej dawce, a dopiero potem wkłucie żylne",
+        "Dostęp doszpikowy wyłącznie u dzieci poniżej 8. roku życia, nigdy u pacjentów dorosłych"
       ],
       "correctIndex": 1,
       "explanation": "U dorosłych w NZK w pierwszej kolejności należy podjąć próbę uzyskania dostępu dożylnego (i.v.). Dostęp doszpikowy (i.o.) rozważa się wtedy, gdy próby i.v. są nieudane albo dostęp żylny jest technicznie niewykonalny.",
@@ -209,10 +251,10 @@
       "commonErrorNote": "Podanie zbyt małej dawki (<0,5 mg grozi paradoksalną bradykardią) lub przekroczenie limitu 3 mg atropiny.",
       "question": "Dorosły z bradykardią 34/min i cechami wstrząsu. Jaka jest dawka początkowa i łączny limit atropiny i.v.?",
       "options": [
-        "0,5 mg (500 µg) co 3–5 min, łącznie maksymalnie 3 mg",
-        "0,25 mg co 2 min, łącznie maksymalnie 1 mg",
-        "1 mg jednorazowo, łącznie maksymalnie 5 mg",
-        "3 mg od razu w jednym szybkim bolusie"
+        "0,5 mg (500 µg) co 3–5 min, łącznie maks. 3 mg",
+        "0,25 mg (250 µg) co 2–3 min, łącznie maks. 1 mg",
+        "1 mg (1000 µg) jednorazowo, łącznie maks. 5 mg",
+        "3 mg jednorazowo w szybkim bolusie dożylnym"
       ],
       "correctIndex": 0,
       "explanation": "W bradykardii z objawami niepokojącymi u dorosłych podaje się 500 µg (0,5 mg) atropiny i.v./i.o., powtarzając w razie potrzeby co 3–5 minut do dawki łącznej 3 mg. Przy braku skuteczności należy rozważyć elektrostymulację przezskórną lub wlew leku drugiego rzutu (np. adrenaliny 2–10 µg/min).",
@@ -247,10 +289,10 @@
       "commonErrorNote": "Uznanie pojedynczych, głośnych westchnień agonalnych za zachowany oddech i ułożenie pacjenta w pozycji bezpiecznej zamiast RKO.",
       "question": "Pacjent nie reaguje na bodźce, a w ciągu 10 sekund wykonuje dwa powolne, głośne, wysiłkowe westchnienia. Jak postępujesz?",
       "options": [
-        "Układasz go w pozycji bezpiecznej i podajesz tlen przez maskę",
-        "Czekasz kolejną minutę, aby sprawdzić, czy oddech się ustabilizuje",
-        "Traktujesz to jako nieprawidłowy oddech (agonalny) i natychmiast rozpoczynasz RKO",
-        "Podajesz nalokson domięśniowo przed oceną rytmu"
+        "Układasz go w pozycji bezpiecznej, podajesz tlen przez maskę i monitorujesz SpO2",
+        "Czekasz kolejną minutę z oceną oddechu, sprawdzając, czy częstość się ustabilizuje",
+        "Rozpoznajesz oddech agonalny (nieprawidłowy) i natychmiast rozpoczynasz RKO",
+        "Podajesz nalokson 0,4 mg domięśniowo i dopiero po 2 minutach ponownie oceniasz oddech"
       ],
       "correctIndex": 2,
       "explanation": "Oddech agonalny występuje nawet w 30–60% przypadków NZK i stanowi najczęstszą przyczynę opóźnienia resuscytacji. Nieprzytomnego pacjenta z nieprawidłowym oddechem należy natychmiast uznać za osobę w NZK i rozpocząć RKO.",
@@ -266,9 +308,9 @@
       "commonErrorNote": "Zbyt szybkie uciskanie (>120/min) lub zbyt płytkie uciśnięcia (<5 cm) radykalnie obniżają perfuzję wieńcową.",
       "question": "Jakie są docelowe parametry uciśnięć klatki piersiowej u dorosłego w RKO?",
       "options": [
-        "Głębokość 4–5 cm, tempo 80–100/min",
-        "Głębokość 6–8 cm, tempo 120–140/min",
-        "Głębokość co najmniej 4 cm, tempo minimum 120/min",
+        "Głębokość 4–5 cm, tempo 80–100/min, z niewielkim uciskiem wstępnym",
+        "Głębokość 6–8 cm, tempo 120–140/min, bez przerw na pełną relaksację",
+        "Głębokość co najmniej 4 cm, tempo minimum 120/min, przerwy do 15 s",
         "Głębokość 5–6 cm, tempo 100–120/min, pełna relaksacja klatki"
       ],
       "correctIndex": 3,
@@ -285,10 +327,10 @@
       "commonErrorNote": "Stosowanie starej zasady z 2021 roku (technika dwóch palców u pojedynczego ratownika) zamiast dwóch kciuków z objęciem klatki.",
       "question": "Prowadzisz RKO u 6-miesięcznego niemowlęcia jako pojedynczy ratownik. Jaką technikę uciskania klatki piersiowej zalecają opracowania oparte na ERC 2025 PLS?",
       "options": [
-        "Dwoma kciukami z objęciem klatki piersiowej we wszystkich sytuacjach",
-        "Technikę dwóch palców jednej ręki, bo jesteś sam",
-        "Nasady obu dłoni jedna na drugiej jak u dorosłego",
-        "Wyłącznie uciśnięcia nadbrzusza"
+        "Dwoma kciukami z objęciem klatki piersiowej niezależnie od liczby ratowników",
+        "Dwoma palcami jednej ręki na dolnej połowie mostka, skoro działasz sam",
+        "Nasady obu dłoni jedna na drugiej na środku klatki jak u osoby dorosłej",
+        "Jedną dłonią na dolnej połowie mostka z jednoczesnym podparciem pleców"
       ],
       "correctIndex": 0,
       "explanation": "W wytycznych pediatrycznych 2025 ujednolicono zalecenie: klatkę piersiową niemowlęcia uciska się dwoma kciukami z objęciem klatki piersiowej we wszystkich sytuacjach, także przez pojedynczego ratownika. Technika dwóch kciuków zapewnia lepszą głębokość i perfuzję niż technika dwóch palców.",
@@ -304,10 +346,10 @@
       "commonErrorNote": "Przyklejanie elektrod u małego dziecka przednio-bocznie tak, że stykają się ze sobą na małej klatce piersiowej.",
       "question": "Dziecko o masie ok. 18 kg w NZK. Jakie ułożenie elektrod defibrylatora i tryb AED są zalecane w pierwszej kolejności?",
       "options": [
-        "Wyłącznie przednio-boczne z wyłączonym trybem pediatrycznym",
-        "Przednio-tylne (przód po lewej stronie mostka, tył między łopatkami) i tryb pediatryczny AED, jeśli dostępny",
-        "Obie elektrody na plecach po obu stronach kręgosłupa",
-        "U dzieci poniżej 25 kg nie wolno używać AED"
+        "Przednio-boczne jak u dorosłego z wyłączonym trybem pediatrycznym w AED",
+        "Przednio-tylne (mostek / między łopatkami) i tryb pediatryczny AED",
+        "Obie elektrody przyklejone na plecach po obu stronach kręgosłupa piersiowego",
+        "U dzieci poniżej 25 kg nie wolno używać AED, nawet z przystawką pediatryczną"
       ],
       "correctIndex": 1,
       "explanation": "U niemowląt i dzieci o masie poniżej 25 kg (ok. 8 lat) zalecane jest ułożenie elektrod przednio-tylne oraz włączenie trybu pediatrycznego AED, jeśli jest dostępny. Zapobiega to stykaniu się elektrod i kieruje prąd przez mięsień sercowy.",
@@ -323,10 +365,10 @@
       "commonErrorNote": "Zrywanie elektrod działającego AED świadków w trakcie analizy lub ładowania i tracenie cennych sekund bez uciśnięć.",
       "question": "ZRM przyjeżdża na miejsce, gdzie świadkowie podłączyli już AED i urządzenie właśnie nakazuje wyładowanie. Jak przejść na defibrylator manualny?",
       "options": [
-        "Natychmiast odkleić elektrody AED i przerwać wyładowanie, by przejść na manualny",
-        "Nie wolno przechodzić na defibrylator manualny aż do przyjazdu do SOR",
-        "Wykonać polecenie AED, a przejść na defibrylator manualny w trakcie kolejnego 2-minutowego cyklu RKO",
-        "Wyłączyć AED i przez 2 minuty prowadzić tylko wentylację"
+        "Natychmiast odkleić elektrody AED i przerwać wyładowanie, aby podłączyć manualny",
+        "Pozostać przy AED do przyjazdu do SOR i nie przechodzić na defibrylator manualny",
+        "Wykonać polecenie AED, a przejść na manualny w kolejnym 2-minutowym cyklu RKO",
+        "Wyłączyć AED przed wyładowaniem i przez 2 minuty prowadzić wyłącznie wentylację"
       ],
       "correctIndex": 2,
       "explanation": "Jeśli AED jest już używane przy przyjeździe zespołu ALS, należy postępować zgodnie z jego poleceniami dotyczącymi wyładowania, a przejście na defibrylator manualny zaplanować podczas 2-minutowego cyklu uciśnięć bez wydłużania przerw.",
@@ -362,9 +404,9 @@
       "question": "Nieprzytomne dziecko z ciężką hipoglikemią i dostępem i.v. Jaka jest dawka bolusa dożylnego glukozy według opracowań opartych na ERC 2025 PLS?",
       "options": [
         "0,2 g/kg mc. i.v. z kontrolą glikemii po 5–10 min",
-        "0,3 g/kg mc. i.v. bez kontroli glikemii",
-        "1,0 g/kg mc. w szybkim bolusie 40% glukozy",
-        "0,05 g/kg mc. domięśniowo"
+        "0,5 g/kg mc. i.v. powoli z kontrolą po 30 minutach",
+        "1,0 g/kg mc. w szybkim bolusie 40% roztworu glukozy",
+        "0,05 g/kg mc. domięśniowo z powtórzeniem po 10 min"
       ],
       "correctIndex": 0,
       "explanation": "W 2025 roku dawkę bolusa dożylnego glukozy w hipoglikemii u dzieci obniżono z 0,3 g/kg mc. do 0,2 g/kg mc. Po podaniu należy skontrolować glikemię po 5–10 minutach i w razie potrzeby powtórzyć dawkę.",
@@ -380,10 +422,10 @@
       "commonErrorNote": "Wykonywanie uciśnięć nadbrzusza u niemowlęcia poniżej 1. roku życia grozi uszkodzeniem narządów jamy brzusznej.",
       "question": "Przytomne 8-miesięczne niemowlę ma ciężkie zadławienie i nie kaszle efektywnie. Jakie rękoczyny wykonujesz naprzemiennie?",
       "options": [
-        "5 uderzeń w okolicę międzyłopatkową i 5 uciśnięć nadbrzusza",
-        "5 uderzeń w okolicę międzyłopatkową i 5 uciśnięć klatki piersiowej dwoma kciukami z objęciem klatki",
-        "Wyłącznie odsysanie jamy ustnej i podanie tlenu biernie",
-        "Natychmiastową konikopunkcję przed próbą uderzeń w plecy"
+        "5 uderzeń w okolicę międzyłopatkową i 5 uciśnięć nadbrzusza powyżej pępka",
+        "5 uderzeń międzyłopatkowych i 5 uciśnięć klatki dwoma kciukami z objęciem",
+        "Wyłącznie odsysanie jamy ustnej pod kontrolą wzroku i bierna tlenoterapia",
+        "Natychmiastowe założenie rurki ustno-gardłowej i 5 wdechów workiem"
       ],
       "correctIndex": 1,
       "explanation": "U przytomnego niemowlęcia z ciężkim zadławieniem wykonuje się naprzemiennie 5 uderzeń w okolicę międzyłopatkową i 5 uciśnięć klatki piersiowej — według wytycznych 2025 również techniką dwóch kciuków z objęciem klatki. Uciśnięć nadbrzusza u niemowląt nigdy się nie wykonuje.",
@@ -399,10 +441,10 @@
       "commonErrorNote": "Rozpoczynanie resuscytacji po utonięciu od samych uciśnięć bez 5 wstępnych oddechów ratowniczych albo tracenie czasu na wylewanie wody z płuc.",
       "question": "Wyciągnięto z wody nieprzytomnego, nieoddychającego poszkodowanego. Od czego rozpoczynasz RKO po zapewnieniu bezpieczeństwa?",
       "options": [
-        "Od 30 uciśnięć klatki piersiowej bez wentylacji",
-        "Od uciśnięć nadbrzusza w celu usunięcia wody z dróg oddechowych",
-        "Od 5 wstępnych oddechów ratowniczych (z tlenem, jeśli dostępny), a następnie RKO 30:2",
-        "Od natychmiastowej defibrylacji bez oceny rytmu"
+        "Od 30 uciśnięć klatki piersiowej bez wstępnych oddechów ratowniczych",
+        "Od uciśnięć nadbrzusza w celu usunięcia wody z dróg oddechowych i żołądka",
+        "Od 5 wstępnych oddechów ratowniczych (z tlenem), a następnie RKO 30:2",
+        "Od natychmiastowej analizy rytmu i defibrylacji bez osuszania klatki"
       ],
       "correctIndex": 2,
       "explanation": "W utonięciu przyczyną NZK jest ciężka hipoksja, dlatego resuscytację rozpoczyna się od 5 wstępnych oddechów ratowniczych (najlepiej z tlenem), a następnie przechodzi do standardowej RKO 30:2. Nie wolno tracić czasu na próby usuwania wody z płuc.",
@@ -418,10 +460,10 @@
       "commonErrorNote": "Podawanie rutynowo 20 ml/kg mc. bez oceny odpowiedzi zamiast ostrożnych bolusów 10 ml/kg mc.",
       "question": "Jaki jest zalecany pojedynczy bolus płynów we wstrząsie u dziecka według opracowań opartych na ERC 2025 PLS?",
       "options": [
-        "30 ml/kg mc. 5% glukozy w jednym szybkim wlewie",
-        "50 ml/kg mc. 0,9% chlorku sodu niezależnie od przyczyny wstrząsu",
-        "2 ml/kg mc. wyłącznie drogą podskórną",
-        "10 ml/kg mc. zbilansowanego krystaloidu z oceną odpowiedzi po każdym bolusie"
+        "30 ml/kg mc. 5% glukozy we wlewie szybkim niezależnie od glikemii",
+        "40 ml/kg mc. 0,9% chlorku sodu jednorazowo w pierwszej godzinie wstrząsu",
+        "20 ml/kg mc. płynu koloidowego przed pierwszym podaniem krystaloidów",
+        "10 ml/kg mc. zbilansowanego krystaloidu z oceną odpowiedzi po bolusie"
       ],
       "correctIndex": 3,
       "explanation": "We wstrząsie u dzieci podaje się bolus 10 ml/kg mc. zbilansowanego krystaloidu i każdorazowo ocenia odpowiedź kliniczną oraz ewentualne cechy przeciążenia płynami przed podaniem kolejnej porcji.",
@@ -456,10 +498,10 @@
       "commonErrorNote": "Podanie adenozyny powoli lub do drobnej żyły grzbietu dłoni bez natychmiastowego przepłukania 0,9% NaCl powoduje brak efektu.",
       "question": "Stabilny dorosły z miarowym częstoskurczem z wąskimi QRS po nieskutecznych manewrach wagalnych. Jak prawidłowo podasz adenozynę?",
       "options": [
-        "Powolny wlew dożylny przez 10 minut w 100 ml 5% glukozy",
-        "Bardzo szybki bolus i.v. (ok. 2 s) do dużej, proksymalnej żyły z natychmiastowym przepłukaniem 0,9% NaCl",
-        "Domięśniowo w mięsień naramienny w dawce 6 mg",
-        "Podskórnie 3 mg z powtórzeniem po 15 minutach"
+        "Powolny wlew dożylny przez 10 minut po rozcieńczeniu w 100 ml 5% glukozy",
+        "Bardzo szybki bolus i.v. (ok. 2 s) do dużej żyły z przepłukaniem 0,9% NaCl",
+        "Powolne wstrzyknięcie i.v. przez 2 minuty do drobnej żyły na grzbiecie dłoni",
+        "Wstrzyknięcie domięśniowe 6 mg w mięsień naramienny z oceną EKG po 5 min"
       ],
       "correctIndex": 1,
       "explanation": "Adenozyna ma bardzo krótki okres półtrwania, dlatego podaje się ją w bardzo szybkim bolusie dożylnym (ok. 2 s) do możliwie dużej, proksymalnej żyły z natychmiastowym przepłukaniem 0,9% roztworem NaCl przy ciągłym zapisie EKG. Schemat wg ERC 2025: 6 mg → 12 mg → rozważyć 18 mg (gdy brak preekscytacji w spoczynkowym EKG; ChPL: 3 → 6 → 12 mg).",
@@ -475,10 +517,10 @@
       "commonErrorNote": "Szybkie wstrzyknięcie metamizolu i.v. pacjentowi w pozycji siedzącej wywołuje gwałtowny spadek ciśnienia tętniczego.",
       "question": "Podajesz dorosłemu 1000 mg metamizolu sodowego dożylnie (roztwór 500 mg/ml). Jakie maksymalne tempo wstrzyknięcia i warunki wymaga ChPL?",
       "options": [
-        "Szybki bolus w 10 sekund u pacjenta w dowolnej pozycji",
-        "Zawsze w 60-minutowym wlewie, wyłącznie przez dostęp centralny",
-        "Nie szybciej niż 500 mg/min (1 ml/min), pacjent w pozycji leżącej, kontrola ciśnienia tętniczego",
-        "Nie szybciej niż 2500 mg/min po schłodzeniu ampułki"
+        "Szybki bolus dożylny w ciągu 15 sekund u pacjenta w dowolnej pozycji ciała",
+        "Wyłącznie w 60-minutowym wlewie kroplowym przez dostęp centralny lub i.o.",
+        "Nie szybciej niż 500 mg/min (1 ml/min), pacjent leżący, kontrola RR",
+        "Nie szybciej niż 2500 mg/min po uprzednim schłodzeniu ampułki w lodówce"
       ],
       "correctIndex": 2,
       "explanation": "Metamizol sodowy i.v. należy podawać bardzo powoli — nie szybciej niż 500 mg/min (1 ml/min dla roztworu 500 mg/ml), ogrzany do temperatury ciała, u pacjenta leżącego z kontrolą ciśnienia tętniczego. Zbyt szybkie podanie zwiększa ryzyko nagłej hipotonii i reakcji anafilaktycznej.",
@@ -494,10 +536,10 @@
       "commonErrorNote": "Podanie noradrenaliny w bolusie lub zbyt wysokim przepływie przez drobną żyłę obwodową grozi martwicą tkanek i ciężkimi arytmiami.",
       "question": "Jakie są zasady podawania noradrenaliny przez dużą żyłę obwodową u dorosłego z groźnym niedociśnieniem według ChPL?",
       "options": [
-        "Powtarzane bolusy 0,5 mg co 5 minut bez rozcieńczania",
-        "Wyłącznie wstrzyknięcia domięśniowe w udo co 15 minut",
-        "Ciągły wlew bez limitu dawki przez dowolną żyłę grzbietu stopy",
-        "Wyłącznie ciągły wlew po rozcieńczeniu pod kontrolą pompy, nie przekraczać 0,1 µg/kg mc./min, ściśle obserwować wkłucie"
+        "Powtarzane bolusy 0,5 mg i.v. co 5 minut bez rozcieńczania z oceną RR",
+        "Wstrzyknięcia domięśniowe 0,5 mg w przednio-boczną część uda co 15 min",
+        "Ciągły wlew bez górnego limitu dawki przez dowolną żyłę grzbietu stopy",
+        "Ciągły wlew z pompy po rozcieńczeniu, maks. 0,1 µg/kg/min, kontrola wkłucia"
       ],
       "correctIndex": 3,
       "explanation": "Noradrenalinę podaje się wyłącznie w ciągłym wlewie dożylnym po uprzednim rozcieńczeniu (w 5% glukozie, 0,9% NaCl lub mieszaninie 1:1), kontrolowanym pompą lub licznikiem kropli. Przez dużą żyłę obwodową nie należy przekraczać 0,1 µg/kg mc./min ze ścisłą obserwacją miejsca wkłucia z uwagi na ryzyko martwicy przy wynaczynieniu.",
@@ -513,10 +555,10 @@
       "commonErrorNote": "Pomylenie mg z ml przy paracetamolu i.v. (10 mg/ml) lub bezpośrednie podłączenie 100 ml fiolki dziecku ≤10 kg grozi 10-krotnym przedawkowaniem.",
       "question": "Dziecko o masie 8 kg (≤10 kg) wymaga paracetamolu i.v. (10 mg/ml). Jaka jest prawidłowa dawka jednorazowa i zasada bezpieczeństwa wg ChPL?",
       "options": [
-        "7,5 mg/kg mc. w 15-minutowym wlewie; odmierzyć strzykawką 5–10 ml i nie podłączać bezpośrednio fiolki/worka",
-        "15 mg/kg mc. przez bezpośrednie podłączenie fiolki 100 ml",
-        "30 mg/kg mc. w szybkim bolusie w ciągu 1 minuty",
-        "500 mg stałej dawki niezależnie od masy ciała"
+        "7,5 mg/kg w 15-min wlewie; odmierzyć strzykawką, nie podłączać worka",
+        "15 mg/kg w 15-min wlewie przez bezpośrednie podłączenie fiolki 100 ml",
+        "30 mg/kg w szybkim bolusie dożylnym podanym w ciągu 1–2 minut",
+        "10 mg/kg w powolnym wstrzyknięciu i.v. przez 2 minuty bez rozcieńczania"
       ],
       "correctIndex": 0,
       "explanation": "U dzieci o masie ≤10 kg dawka jednorazowa paracetamolu i.v. wynosi 7,5 mg/kg mc. (maks. 30 mg/kg/dobę) w 15-minutowym wlewie. Ze względu na ryzyko przypadkowego przedawkowania nie wolno podłączać bezpośrednio fiolki ani worka — wymaganą objętość należy odmierzyć strzykawką 5–10 ml i pilnować rozróżnienia mg od ml.",
@@ -532,10 +574,10 @@
       "commonErrorNote": "Zbyt szybkie podanie kwasu traneksamowego i.v. powoduje hipotonię, a pomyłkowe podanie inną drogą grozi śmiertelnymi powikłaniami.",
       "question": "Jak prawidłowo podać 1 g kwasu traneksamowego (roztwór 100 mg/ml) dorosłemu pacjentowi według ChPL?",
       "options": [
-        "Głęboko domięśniowo w pośladek",
-        "Wyłącznie dożylnie w powolnym wstrzyknięciu (ok. 1 ml/min = 100 mg/min) lub krótkim wlewie i.v.",
-        "W szybkim bolusie i.v. w ciągu 5 sekund",
-        "Doustnie po wylaniu zawartości ampułki na łyżkę"
+        "Głęboko domięśniowo w górny zewnętrzny kwadrant pośladka lub udo",
+        "Powoli i.v. (ok. 1 ml/min = 100 mg/min) lub w krótkim wlewie i.v.",
+        "W szybkim, nierozcieńczonym bolusie i.v. w ciągu 5–10 sekund",
+        "Doustnie po wylaniu zawartości ampułki do pół szklanki letniej wody"
       ],
       "correctIndex": 1,
       "explanation": "Kwas traneksamowy w roztworze do wstrzykiwań podaje się wyłącznie dożylnie: powoli z szybkością ok. 1 ml/min (100 mg/min dla 100 mg/ml) lub w krótkim wlewie i.v. Obowiązuje bezwzględny zakaz podania dokanałowego i zewnątrzoponowego.",
@@ -551,10 +593,10 @@
       "commonErrorNote": "Podawanie ketoprofenu z ampułki dożylnie w karetce, mimo że ChPL ogranicza infuzję i.v. do warunków szpitalnych.",
       "question": "Jaką drogę podania roztworu ketoprofenu (100 mg) przewiduje ChPL poza warunkami szpitalnymi?",
       "options": [
-        "Szybki nierozcieńczony bolus dożylny w 10 sekund",
-        "Podskórnie w tkankę brzucha",
-        "Głębokie wstrzyknięcie domięśniowe (infuzja i.v. wg ChPL wyłącznie w szpitalu)",
-        "Wziewnie w nebulizacji z 0,9% NaCl"
+        "Szybki nierozcieńczony bolus dożylny podany w ciągu 10–15 sekund",
+        "Powolna infuzja dożylna w 100 ml 0,9% NaCl bezpośrednio w karetce",
+        "Głębokie wstrzyknięcie i.m. (infuzja i.v. wg ChPL tylko w szpitalu)",
+        "Wstrzyknięcie podskórne w fałd skóry brzucha lub nebulizacja z NaCl"
       ],
       "correctIndex": 2,
       "explanation": "Według ChPL ketoprofen w roztworze do wstrzykiwań podaje się w głębokim wstrzyknięciu domięśniowym (100 mg 1–2 razy na dobę, maks. 200 mg/dobę), natomiast infuzja dożylna jest przewidziana wyłącznie w warunkach szpitalnych. Leku nie wolno mieszać w jednej butelce z tramadolem z powodu wytrącania osadu.",
@@ -570,10 +612,10 @@
       "commonErrorNote": "Podanie dużego bolusa fentanylu (>200 µg) u pacjenta bez wspomaganej wentylacji może wywołać bezdech i sztywność klatki piersiowej.",
       "question": "Dorosły z silnym bólem, oddychający samodzielnie. Jaką dawkę początkową fentanylu i.v. podaje ChPL przy oddechu własnym?",
       "options": [
-        "300–500 µg w szybkim bolusie i.v.",
-        "1–2 mg powoli i.v.",
-        "500 µg domięśniowo bez monitorowania",
-        "50–200 µg powoli i.v. z monitorowaniem (dawki >200 µg wyłącznie przy oddechu wspomaganym)"
+        "300–500 µg w szybkim bolusie i.v. z powtórzeniem co 2 minuty",
+        "1–2 mg powoli i.v. z jednoczesnym podaniem tlenu przez maskę",
+        "500 µg domięśniowo w udo bez konieczności monitorowania SpO2",
+        "50–200 µg powoli i.v. z monitorowaniem (>200 µg z wentylacją)"
       ],
       "correctIndex": 3,
       "explanation": "Według ChPL u dorosłego z zachowanym oddechem własnym dawka początkowa fentanylu wynosi 50–200 µg (dawki dodatkowe po 50 µg), podawana powoli i.v. z pełnym monitorowaniem i gotowością do wentylacji. Dawki powyżej 200 µg są zarezerwowane wyłącznie dla pacjentów z oddechem wspomaganym.",
@@ -589,10 +631,10 @@
       "commonErrorNote": "Podanie 78-letniemu pacjentowi standardowej dawki początkowej midazolamu jak dla 30-latka prowadzi do depresji oddechowej.",
       "question": "Pacjent 76-letni, osłabiony, wymaga płytkiej sedacji midazolamem i.v. Jaką dawkę początkową zaleca ChPL?",
       "options": [
-        "0,5–1 mg powoli przez 2–3 min, dawka łączna poniżej 3,5 mg",
-        "2–2,5 mg w szybkim bolusie",
-        "5 mg powoli w 30 sekund",
-        "10 mg domięśniowo jako dawka standardowa"
+        "0,5–1 mg powoli (2–3 min), dawka łączna <3,5 mg",
+        "2–2,5 mg w szybkim bolusie i.v., maks. 7,5 mg",
+        "5 mg powoli w ciągu 30 sekund, maks. 10 mg",
+        "10 mg domięśniowo jako standardowa dawka wstępna"
       ],
       "correctIndex": 0,
       "explanation": "U osób w wieku ≥60 lat lub osłabionych dawkę początkową midazolamu i.v. zmniejsza się do 0,5–1 mg, podając ją powoli przez 2–3 minuty i odczekując 2–5 minut przed ewentualną kolejną dawką (łącznie <3,5 mg). Wymagane jest ścisłe monitorowanie częstości oddechów i SpO2.",
@@ -608,10 +650,10 @@
       "commonErrorNote": "Rutynowe podanie flumazenilu w zatruciu mieszanym (np. benzodiazepiny + trójpierścieniowe leki przeciwdepresyjne) może wywołać trudne do opanowania drgawki.",
       "question": "Pacjent po przedawkowaniu nieznanej mieszanki leków, prawdopodobnie benzodiazepin i leków przeciwdepresyjnych. Na jakie kluczowe ryzyko flumazenilu zwraca uwagę ChPL?",
       "options": [
-        "Ryzyko trwałej hiperglikemii wymagającej insuliny",
-        "Ryzyko wyzwolenia drgawek oraz nawrotu sedacji po ustąpieniu działania flumazenilu",
-        "Ryzyko ciężkiej bradykardii wymagającej zawsze elektrostymulacji",
-        "Flumazenil nie ma istotnych działań niepożądanych w zatruciach mieszanych"
+        "Ryzyko ciężkiej, przedłużającej się hiperglikemii wymagającej insuliny",
+        "Ryzyko wyzwolenia drgawek oraz nawrotu sedacji po ustąpieniu leku",
+        "Ryzyko opornej bradykardii zatokowej wymagającej elektrostymulacji",
+        "Brak istotnych działań niepożądanych — flumazenil jest bezpieczny zawsze"
       ],
       "correctIndex": 1,
       "explanation": "Flumazenil (początkowo 0,2 mg i.v. w 15 s) wymaga szczególnej ostrożności w zatruciach mieszanych oraz u osób uzależnionych od benzodiazepin z powodu ryzyka wyzwolenia drgawek. Z uwagi na krótszy czas działania niż wielu benzodiazepin konieczne jest monitorowanie pod kątem nawrotu sedacji.",
@@ -647,9 +689,9 @@
       "question": "Kiedy ratownik medyczny w ZRM „P” może wykonać intubację dotchawiczą samodzielnie według Dz.U. 2025 poz. 576?",
       "options": [
         "U każdego nieprzytomnego pacjenta z GCS ≤8, także ze środkami zwiotczającymi",
-        "Nigdy — intubacja zawsze wymaga zlecenia lekarza",
-        "U dorosłych samodzielnie w każdym stanie, u dzieci tylko na zlecenie",
-        "Wyłącznie w nagłym zatrzymaniu krążenia (NZK); intubacja ze środkami zwiotczającymi wymaga zlecenia lekarza"
+        "Nigdy — każda intubacja dotchawicza w ZRM wymaga zlecenia lekarza systemu",
+        "U dorosłych samodzielnie w każdym stanie, a u dzieci wyłącznie na zlecenie",
+        "Wyłącznie w NZK; intubacja ze zwiotczeniem wymaga zlecenia lekarza"
       ],
       "correctIndex": 3,
       "explanation": "Zgodnie z Załącznikiem nr 1 pkt 8 ratownik medyczny wykonuje intubację dotchawiczą samodzielnie wyłącznie w nagłym zatrzymaniu krążenia. Intubacja z użyciem środków zwiotczających mieści się w Załączniku nr 2 pkt 2 i wymaga zlecenia lekarza.",
@@ -665,10 +707,10 @@
       "commonErrorNote": "Powszechny mit w zespołach ZRM, że konikopunkcja jest zabiegiem zastrzeżonym wyłącznie dla lekarza.",
       "question": "Czy ratownik medyczny w ZRM „P” ma uprawnienie do samodzielnego wykonania konikopunkcji w stanie zagrożenia życia?",
       "options": [
-        "Tak — wchodzi w zakres przyrządowego zabezpieczania dróg oddechowych w Załączniku nr 1",
-        "Nie — konikopunkcja zawsze wymaga obecności lekarza na miejscu",
-        "Tak, ale wyłącznie po pisemnej zgodzie dyspozytora medycznego",
-        "Nie — ratownik może wykonać wyłącznie intubację nosowo-tchawiczą"
+        "Tak — mieści się w przyrządowym zabezpieczaniu dróg oddechowych (Zał. nr 1)",
+        "Nie — konikopunkcja należy do Załącznika nr 2 i wymaga zlecenia lekarza",
+        "Tak — ale wyłącznie po uzyskaniu telefonicznej zgody dyspozytora medycznego",
+        "Nie — ratownik może samodzielnie stosować wyłącznie urządzenia nadgłośniowe"
       ],
       "correctIndex": 0,
       "explanation": "Konikopunkcja jest wprost wymieniona w Załączniku nr 1 pkt 5 ppkt 4 rozporządzenia ws. MCR jako samodzielna medyczna czynność ratunkowa ratownika medycznego. Nie wymaga zlecenia lekarza.",
@@ -684,10 +726,10 @@
       "commonErrorNote": "Wykonywanie badania USG w karetce na podstawie samego dyplomu studiów lub komercyjnego kursu bez certyfikacji CMKP.",
       "question": "Jaki warunek formalny musi spełnić ratownik medyczny, aby samodzielnie wykonywać badanie USG według protokołów ratunkowych (Zał. nr 1 pkt 30a)?",
       "options": [
-        "Wystarczy 3-letni staż pracy w ZRM",
-        "Ukończenie kursu z USG w ratownictwie medycznym certyfikowanego przez CMKP",
-        "Jednorazowa zgoda kierownika stacji pogotowia",
-        "Badanie USG w ZRM jest całkowicie zakazane dla ratowników"
+        "Co najmniej 3-letni staż pracy w ZRM i zgoda kierownika zespołu",
+        "Ukończenie kursu USG w ratownictwie certyfikowanego przez CMKP",
+        "Jednorazowe upoważnienie pisemne dyrektora stacji pogotowia",
+        "Ukończenie dowolnego kursu USG i obecność drugiego ratownika"
       ],
       "correctIndex": 1,
       "explanation": "Załącznik nr 1 pkt 30a rozporządzenia ws. MCR dopuszcza samodzielne wykonywanie badania USG według protokołów ratunkowych wyłącznie pod warunkiem ukończenia kursu z USG w ratownictwie medycznym certyfikowanego przez CMKP.",
@@ -703,10 +745,10 @@
       "commonErrorNote": "Stosowanie przymusu bezpośredniego bez dokumentowania kontroli stanu fizycznego co 15 minut lub mylenie dopuszczalnych form przymusu w ZRM.",
       "question": "W ZRM „P” bez lekarza zachodzi konieczność zastosowania przymusu bezpośredniego wobec pacjenta z zaburzeniami psychicznymi. Jakie zasady obowiązują kierującego akcją MCR?",
       "options": [
-        "Może zastosować izolację w przedziale medycznym i kontroluje pacjenta raz na godzinę",
-        "ZRM „P” nigdy nie może zastosować przymusu bez pisemnego postanowienia sądu",
-        "Decyduje i osobiście nadzoruje, niezwłocznie zawiadamia dyspozytora, kontroluje stan fizyczny co 15 min i stosuje przytrzymanie lub unieruchomienie (bez izolacji)",
-        "Przymus w ZRM trwa zawsze dokładnie 4 godziny bez względu na dojazd do szpitala"
+        "Stosuje izolację w karetce, zawiadamia Policję i ocenia pacjenta co 60 minut",
+        "Nie może zastosować przymusu w ZRM „P” bez pisemnego postanowienia sądu",
+        "Decyduje i nadzoruje, zgłasza dyspozytorowi, kontrola co 15 min (bez izolacji)",
+        "Stosuje unieruchomienie zawsze przez pełne 4 godziny niezależnie od transportu"
       ],
       "correctIndex": 2,
       "explanation": "Na mocy art. 18 ust. 5 i 7 UOZP w ZRM „P” bez natychmiastowej decyzji lekarza decyduje i osobiście nadzoruje kierujący akcją MCR, niezwłocznie zawiadamiając dyspozytora; art. 18 ust. 7 zd. 1 ogranicza ZRM do przytrzymania lub unieruchomienia (izolacja jest wykluczona; istnieje też rozbieżność ustawowa między ust. 6 pkt 3 a ust. 7 co do leków). Obowiązuje uprzedzenie, odebranie niebezpiecznych przedmiotów, kontrola stanu fizycznego co 15 minut i Karta wg Zał. nr 2.",
@@ -723,9 +765,9 @@
       "question": "10-latek doznał urazu głowy w szkole i wymaga pilnej pomocy; z rodzicami nie ma kontaktu. Czy nauczyciel może podpisać zgodę na transport albo odmowę pomocy?",
       "options": [
         "Tak — nauczyciel w godzinach lekcyjnych ma pełne prawa przedstawiciela ustawowego",
-        "Tak — nauczyciel może podpisać odmowę, ale nie może zgodzić się na transport",
-        "Nie wolno udzielić żadnej pomocy ani transportować dziecka, dopóki nie pojawi się rodzic",
-        "Nie — nauczyciel nie jest opiekunem faktycznym; ratownik działa bez zgody wg art. 57 UZRM i opisuje próby kontaktu w KMCR"
+        "Tak — nauczyciel może podpisać odmowę transportu, ale nie zgodę na procedury",
+        "Nie wolno udzielić pomocy ani transportować dziecka, dopóki nie przyjedzie rodzic",
+        "Nie — nie jest opiekunem faktycznym; ratownik działa z art. 57 UZRM i opisuje próby"
       ],
       "correctIndex": 3,
       "explanation": "Opiekunem faktycznym (art. 3 ust. 1 pkt 1 UPP) jest wyłącznie osoba sprawująca stałą opiekę, a nawet ona może wyrazić zgodę tylko na badanie (art. 17 ust. 2 zd. 2 UPP). Nauczyciel nie jest opiekunem faktycznym — gdy małoletni wymaga niezwłocznej pomocy i brak kontaktu z rodzicem, ratownik działa na podstawie art. 57 UZRM i szczegółowo odnotowuje okoliczności w KMCR.",
@@ -741,10 +783,10 @@
       "commonErrorNote": "Pytanie o zgodę wyłącznie rodzica u 16–17-latka albo uznanie, że 17-latek sam może bez rodzica podpisać skuteczną odmowę.",
       "question": "Pacjent ma 17 lat, jest przytomny i zorientowany. Czyja zgoda jest wymagana na udzielenie świadczenia zdrowotnego zgodnie z art. 17 UPP?",
       "options": [
-        "Zgoda równoległa: zarówno przedstawiciela ustawowego, jak i samego małoletniego (przy sprzeciwie rozstrzyga sąd opiekuńczy)",
-        "Wyłącznie przedstawiciela ustawowego, bo pacjent nie ma 18 lat",
-        "Wyłącznie samego 17-latka, bez udziału rodzica",
-        "Zgoda samego małoletniego, jeśli ma przy sobie legitymację szkolną"
+        "Zgoda równoległa: przedstawiciela ustawowego i 17-latka (spór rozstrzyga sąd)",
+        "Wyłącznie zgoda przedstawiciela ustawowego, bo pacjent nie ukończył 18 lat",
+        "Wyłącznie zgoda samego 17-latka, bez konieczności informowania rodziców",
+        "Zgoda samego małoletniego, jeśli okaże ważną legitymację szkolną lub dowód"
       ],
       "correctIndex": 0,
       "explanation": "U małoletniego, który ukończył 16 lat, obowiązuje zgoda równoległa (podwójna) — wymagana jest zgoda zarówno przedstawiciela ustawowego, jak i samego małoletniego. W razie sprzeciwu jednej ze stron wymagane jest zezwolenie sądu opiekuńczego (art. 17 ust. 3 UPP).",
@@ -760,10 +802,10 @@
       "commonErrorNote": "Uleganie presji na miejscu i dopisywanie w KMCR formułek o „braku przeciwwskazań do PDOZ” przez ratownika ZRM „P”.",
       "question": "Policjant prosi kierownika ZRM „P” o wystawienie zaświadczenia o braku przeciwwskazań do umieszczenia zatrzymanego w PDOZ. Jakie jest stanowisko prawa?",
       "options": [
-        "Ratownik wpisuje brak przeciwwskazań na dole KMCR i to zastępuje zaświadczenie",
-        "Zaświadczenie do PDOZ wystawia wyłącznie lekarz (wymagany nr PWZ); bez stanu nagłego transport na badanie zapewnia Policja",
-        "Ratownik może je wystawić po telefonicznej zgodzie dyspozytora",
-        "Zatrzymany musi zawsze pojechać karetką do szpitala niezależnie od stanu zdrowia"
+        "Ratownik wpisuje brak przeciwwskazań w KMCR i ten wpis zastępuje zaświadczenie",
+        "Wystawia wyłącznie lekarz (nr PWZ); bez stanu nagłego transport zapewnia Policja",
+        "Kierownik ZRM „P” może wystawić zaświadczenie po konsultacji z dyspozytorem",
+        "Każdy zatrzymany musi zostać przewieziony karetką na SOR niezależnie od stanu"
       ],
       "correctIndex": 1,
       "explanation": "Zgodnie z § 2 i § 5 rozporządzenia MSW ws. badań lekarskich osób zatrzymanych zaświadczenie o braku przeciwwskazań do PDOZ wystawia wyłącznie lekarz (z numerem PWZ), a KMCR go nie zastępuje. Jeśli nie ma stanu nagłego wymagającego hospitalizacji, transport zatrzymanego na badanie lekarskie zapewnia Policja (§ 3 ust. 1).",
@@ -779,10 +821,10 @@
       "commonErrorNote": "Przekonanie, że bez podpisu w KMCR ustna odmowa przytomnego pacjenta jest nieważna albo pomijanie dokładnego czasu i przekazanych ryzyk w KMCR.",
       "question": "Przytomny, logiczny dorosły po pełnej informacji o ryzyku zgonu odmawia transportu do SOR, ale odmawia też złożenia podpisu w KMCR. Czy jego odmowa jest skuteczna?",
       "options": [
-        "Nie — bez podpisu pacjent musi zostać przewieziony do szpitala przy użyciu siły",
-        "Nie — trzeba wezwać Policję, aby zmusiła pacjenta do złożenia podpisu",
-        "Tak — ustna odmowa jest skuteczna; w KMCR odnotuj czas co do sekundy, przekazane ryzyka, ocenę świadomości i fakt odmowy podpisu",
-        "Tak — ale nie trzeba wpisywać w KMCR przekazanych ryzyk ani czasu odmowy"
+        "Nie — bez własnoręcznego podpisu pacjenta trzeba przewieźć go na SOR siłą",
+        "Nie — należy wezwać Policję, aby zobowiązała pacjenta do złożenia podpisu",
+        "Tak — ustna odmowa działa; w KMCR wpisz czas (s), ryzyka, ocenę i brak podpisu",
+        "Tak — ale przy braku podpisu nie trzeba wpisywać w KMCR czasu ani ryzyk"
       ],
       "correctIndex": 2,
       "explanation": "Zgodnie z art. 17 ust. 4 UPP odmowa wyrażona ustnie przez świadomego, prawidłowo poinformowanego pacjenta jest skuteczna także bez jego podpisu. W KMCR trzeba dokładnie zapisać czas co do sekundy w formacie 24-godzinnym (§ 46 ust. 1 pkt 6), konkretne przekazane następstwa (w tym ryzyko zgonu), ocenę orientacji oraz adnotację o odmowie podpisu.",
@@ -799,9 +841,9 @@
       "question": "ZRM „P” przyjeżdża na miejsce i zastaje plamy opadowe oraz stężenie pośmiertne (zgon nastąpił przed przyjęciem zgłoszenia). Czy kierownik ZRM „P” wystawia kartę zgonu?",
       "options": [
         "Tak — od 2025 roku kierownik ZRM „P” wystawia kartę zgonu w każdym przypadku",
-        "Tak, ale tylko jeśli na miejscu jest rodzina zmarłego",
-        "Nie wolno odstąpić od RKO mimo stężenia pośmiertnego bez lekarza na miejscu",
-        "Nie — odstępuje od MCR (art. 56 UZRM), ale nie wystawia karty zgonu, bo zgon nie nastąpił w trakcie akcji medycznej"
+        "Tak — ale wyłącznie pod warunkiem obecności członków rodziny na miejscu",
+        "Nie wolno odstąpić od RKO mimo stężenia pośmiertnego bez decyzji lekarza",
+        "Nie — odstępuje od MCR (art. 56 UZRM), bez karty (zgon przed akcją medyczną)"
       ],
       "correctIndex": 3,
       "explanation": "Kierownik ZRM „P” ma prawo stwierdzić zgon i wystawić kartę zgonu wyłącznie wtedy, gdy zgon nastąpił w trakcie akcji medycznej z art. 40 ust. 1 UPRM (art. 11 ust. 1 pkt 2 i ust. 4 UCZ). Przy zastanych pewnych znamionach śmierci sprzed zgłoszenia kierownik ZRM „P” odstępuje od MCR (art. 56 UZRM) i wpisuje uzasadnienie w KMCR, a kartę zgonu wystawia lekarz albo koroner.",
@@ -855,10 +897,10 @@
       "commonErrorNote": "Podanie tabletki kwasu acetylosalicylowego do połknięcia w całości zamiast rozgryzienia opóźnia działanie przeciwpłytkowe w OZW.",
       "question": "Dorosły z podejrzeniem OZW bez przeciwwskazań do ASA. Jaką dawkę i sposób podania kwasu acetylosalicylowego wybierasz wg ChPL?",
       "options": [
-        "75 mg, tabletkę połknąć w całości na czczo",
-        "500 mg wyłącznie po teletransmisji EKG i zgodzie kardiologa",
-        "150–300 mg (zwykle 300 mg) doustnie; tabletkę rozgryźć i popić wodą lub rozpuścić w pół szklanki wody",
-        "300 mg doodbytniczo u każdego przytomnego pacjenta"
+        "75 mg doustnie, tabletkę połknąć w całości na czczo i popić wodą",
+        "500 mg doustnie wyłącznie po teletransmisji EKG i zgodzie kardiologa",
+        "150–300 mg (zwykle 300 mg) p.o.; rozgryźć lub rozpuścić w wodzie",
+        "300 mg doodbytniczo w czopku u każdego przytomnego pacjenta z OZW"
       ],
       "correctIndex": 2,
       "explanation": "W zawale serca lub jego podejrzeniu u dorosłych podaje się jednorazowo 150–300 mg (zwykle 300 mg) kwasu acetylosalicylowego doustnie, rozgryzając tabletkę i popijając wodą lub rozpuszczając ją w pół szklanki wody dla przyspieszenia wchłaniania. Kwas acetylosalicylowy w tabeli leków ZRM nie wymaga teletransmisji EKG.",
@@ -874,10 +916,10 @@
       "commonErrorNote": "Rozpylenie glicerolu triazotanu u pacjenta stojącego lub bez pomiaru RR grozi gwałtowną hipotonią i omdleniem.",
       "question": "Dorosły z napadem dławicy piersiowej. Jak dawkujesz glicerolu triazotan w aerozolu podjęzykowym według ChPL?",
       "options": [
-        "3 dawki (1200 µg) jednocześnie z głębokim wdechem aerozolu",
-        "1 dawka (400 µg) co 1 minutę bez limitu dawek",
+        "3 dawki (1200 µg) jednocześnie z głębokim wdechem aerozolu podczas podania",
+        "1 dawka (400 µg) podjęzykowo co 1 minutę bez limitu do ustąpienia bólu",
         "1 dawka połykana z pełną szklanką wody u pacjenta w pozycji stojącej",
-        "1 dawka (400 µg) podjęzykowo, powtarzać co 5 min do maks. 3 dawek; w pozycji siedzącej/leżącej z kontrolą RR"
+        "1 dawka (400 µg) s.l. co 5 min, maks. 3 dawki; siedząc/leżąc, kontrola RR"
       ],
       "correctIndex": 3,
       "explanation": "W ostrym napadzie dławicy piersiowej podaje się 1 dawkę (400 µg) glicerolu triazotanu podjęzykowo (nie wdychać!), a przy braku poprawy powtarza się co 5 minut, łącznie do 3 dawek. Lek podaje się najlepiej w pozycji siedzącej lub leżącej z kontrolą ciśnienia tętniczego z powodu ryzyka hipotonii.",
@@ -893,10 +935,10 @@
       "commonErrorNote": "Pozostawienie pacjenta po skutecznej dawce glukagonu bez podania węglowodanów doustnych po odzyskaniu przytomności grozi nawrotem hipoglikemii.",
       "question": "Nieprzytomny dorosły z glikemią 32 mg/dl i nieudanym dostępem dożylnym. Jak postępujesz z glukagonem wg ChPL?",
       "options": [
-        "Podajesz 1 mg s.c. lub i.m. po rozpuszczeniu proszku, a po odzyskaniu przytomności podajesz doustnie węglowodany",
-        "Podajesz 0,5 mg doustnie po rozpuszczeniu w wodzie",
-        "Podajesz 5 mg i.m. i nie podajesz żadnych węglowodanów po wybudzeniu",
-        "Glukagon działa dopiero po 60 minutach, więc nie ma zastosowania w ZRM"
+        "Podajesz 1 mg s.c. lub i.m., a po wybudzeniu podajesz doustnie węglowodany",
+        "Podajesz 0,5 mg doustnie po rozpuszczeniu proszku w 50 ml letniej wody",
+        "Podajesz 5 mg i.m. w udo i nie podajesz żadnych węglowodanów po wybudzeniu",
+        "Rezygnujesz z glukagonu, bo działa dopiero po 60 min i nie ma roli w ZRM"
       ],
       "correctIndex": 0,
       "explanation": "W ciężkiej hipoglikemii u dorosłych podaje się 1 mg glukagonu podskórnie lub domięśniowo po rozpuszczeniu proszku (u dzieci <25 kg: 0,5 mg). Reakcja następuje zwykle w ciągu 10 minut; po odzyskaniu przytomności trzeba podać doustnie węglowodany, aby uzupełnić zapasy glikogenu i zapobiec nawrotowi hipoglikemii.",
@@ -912,10 +954,10 @@
       "commonErrorNote": "Podanie stężonej 20% glukozy przez wątpliwe wkłucie w drobnej żyle bez kontroli drożności grozi martwicą tkanek przy wynaczynieniu.",
       "question": "Dorosły z ciężką hipoglikemią otrzymuje 20% roztwór glukozy i.v. Jaka jest dawka wg ChPL i główny wymóg bezpieczeństwa podania?",
       "options": [
-        "2 g/kg mc. w szybkim bolusie do dowolnej drobnej żyły dłoni",
-        "0,2 g/kg mc. powoli do dużej żyły z kontrolą drożności kaniuli i glikemii (ryzyko martwicy przy wynaczynieniu)",
-        "0,2 g/kg mc. domięśniowo w mięsień pośladkowy",
-        "Roztwór 20% glukozy jest izotoniczny i bezpieczny przy wynaczynieniu"
+        "2 g/kg mc. w szybkim bolusie do dowolnej drobnej żyły na grzbiecie dłoni",
+        "0,2 g/kg mc. powoli do dużej żyły z kontrolą kaniuli i glikemii",
+        "0,2 g/kg mc. głęboko domięśniowo w pośladek przy trudnym dostępie i.v.",
+        "0,5 g/kg mc. szybko i.v. — roztwór 20% jest bezpieczny przy wynaczynieniu"
       ],
       "correctIndex": 1,
       "explanation": "W hipoglikemii u dorosłych ChPL podaje dawkę 0,2 g/kg mc. powoli dożylnie do normalizacji glikemii. Ponieważ 20% glukoza jest roztworem hipertonicznym, należy ją podawać do dużej żyły ze ścisłą kontrolą drożności kaniuli (ryzyko podrażnienia żył i martwicy przy wynaczynieniu).",
@@ -931,10 +973,10 @@
       "commonErrorNote": "Podanie amiodaronu (wydłużającego QT) w torsade de pointes zamiast siarczanu magnezu może nasilić arytmię.",
       "question": "Na monitorze polimorficzny częstoskurcz komorowy typu torsade de pointes (wydłużony QT). Jaki lek i jaka dawka są wskazane u dorosłego?",
       "options": [
-        "Adenozyna 6 mg w szybkim bolusie i.v.",
-        "Atropina 0,5 mg i.v. co 3 minuty",
-        "Siarczan magnezu 2 g (8 mmol) i.v. w 1–2 min (ALS: 8 mmol w 10 min)",
-        "Furosemid 40 mg i.v. jako lek pierwszego wyboru"
+        "Adenozyna 6 mg w szybkim bolusie i.v. z przepłukaniem 0,9% NaCl",
+        "Atropina 0,5 mg i.v. powtarzana co 3 minuty do maks. 3 mg",
+        "Siarczan magnezu 2 g (8 mmol) i.v. w 1–2 min (ALS: 10 min)",
+        "Furosemid 40 mg powoli i.v. jako lek pierwszego wyboru w ZRM"
       ],
       "correctIndex": 2,
       "explanation": "Lekiem z wyboru w torsade de pointes u dorosłych jest siarczan magnezu w dawce 2 g (8 mmol) dożylnie (1–2 min; w algorytmie ALS 8 mmol w 10 min z możliwością jednokrotnego powtórzenia). Przy niestabilności hemodynamicznej lub braku tętna konieczna jest natychmiastowa terapia elektryczna.",
@@ -969,10 +1011,10 @@
       "commonErrorNote": "Tracenie czasu na podawanie leków antyarytmicznych pacjentowi z tachyarytmią i objawami wstrząsu zamiast pilnej kardiowersji.",
       "question": "Dorosły z częstoskurczem 180/min, RR 70/40 mmHg, zlanym potem i bólem dławicowym. Jakie jest leczenie pierwszego wyboru?",
       "options": [
-        "Zsynchronizowana kardiowersja elektryczna (po odpowiedniej sedacji, jeśli przytomny)",
-        "Wlew amiodaronu 300 mg przez 60 minut przed próbą kardiowersji",
-        "Atropina 0,5 mg i.v.",
-        "Wyłącznie obserwacja i transport bez interwencji"
+        "Zsynchronizowana kardiowersja elektryczna (po sedacji, jeśli przytomny)",
+        "Powolny wlew amiodaronu 300 mg przez 60 minut przed próbą kardiowersji",
+        "Adenozyna 6 mg i.v. w szybkim bolusie, a następnie 12 mg po 2 minutach",
+        "Wyłącznie tlenoterapia bierna, płynoterapia i pilny transport na SOR"
       ],
       "correctIndex": 0,
       "explanation": "W tachyarytmii z objawami niestabilności hemodynamicznej (wstrząs, omdlenie, niedokrwienie mięśnia sercowego, ciężka niewydolność serca) leczeniem pierwszego wyboru jest zsynchronizowana kardiowersja elektryczna. Ratownik w ZRM ma do niej samodzielne uprawnienie u pacjentów niestabilnych (Zał. nr 1 pkt 12).",
@@ -988,10 +1030,10 @@
       "commonErrorNote": "Podanie maksymalnej dawki naloksonu naraz, co wywołuje gwałtowny zespół odstawienny, wymioty i agresję pacjenta w karetce.",
       "question": "Pacjent po przedawkowaniu opioidów z częstością oddechów 5/min i zachowanym tętnem. Jaki jest cel miareczkowania naloksonu i.v. wg ChPL?",
       "options": [
-        "Natychmiastowe pełne wybudzenie dużą dawką 10 mg w jednym bolusie",
-        "Powrót wydolnego, regularnego oddechu (początkowo 0,4–2 mg i.v. co 2–3 min), unikając gwałtownego zespołu odstawiennego",
-        "Nalokson podaje się wyłącznie doustnie po zaintubowaniu pacjenta",
-        "Jeśli brak efektu po 0,4 mg, nie wolno powtarzać dawki"
+        "Natychmiastowe pełne wybudzenie dużą dawką 10 mg i.v. w jednym bolusie",
+        "Powrót wydolnego oddechu (0,4–2 mg i.v. co 2–3 min), bez gwałtownego zespołu",
+        "Podanie naloksonu wyłącznie doustnie dopiero po zabezpieczeniu intubacją",
+        "Jednorazowe podanie 0,4 mg i.v. bez możliwości powtarzania dawki w ZRM"
       ],
       "correctIndex": 1,
       "explanation": "W zatruciu opioidami nalokson podaje się preferencyjnie i.v. w dawce początkowej 0,4–2 mg, powtarzając co 2–3 minuty i miareczkując do powrotu wydolnego oddechu, aby uniknąć gwałtownego zespołu odstawiennego. Brak poprawy po łącznej dawce 10 mg każe szukać innej przyczyny stanu pacjenta.",
@@ -1007,10 +1049,10 @@
       "commonErrorNote": "Mylenie zakresu samodzielnych uprawnień z Załącznika nr 1: ratownik w ZRM „P” wykonuje odbarczenie igłowe, a nie torakostomię palcową czy drenaż.",
       "question": "Pacjent po urazie klatki piersiowej z objawami odmy prężnej. Jaką metodę odbarczenia może wykonać samodzielnie ratownik w ZRM „P” wg Dz.U. 2025 poz. 576?",
       "options": [
-        "Torakostomię palcową z założeniem drenażu ssącego",
-        "Żadną — odbarczenie odmy prężnej wymaga zlecenia lekarza",
+        "Torakostomię palcową z wprowadzeniem drenu ssącego do jamy opłucnej",
+        "Żadną — odbarczenie odmy prężnej wymaga zlecenia lekarza z Zał. nr 2",
         "Odbarczenie igłowe drogą nakłucia jamy opłucnowej (Zał. nr 1 pkt 19)",
-        "Wyłącznie założenie opatrunku okluzyjnego z czterech stron"
+        "Wyłącznie założenie szczelnego opatrunku okluzyjnego z czterech stron"
       ],
       "correctIndex": 2,
       "explanation": "Załącznik nr 1 pkt 19 rozporządzenia ws. MCR upoważnia ratownika medycznego do samodzielnego odbarczenia odmy prężnej wyłącznie drogą nakłucia jamy opłucnowej (odbarczenie igłowe). Torakostomia palcowa i drenaż jamy opłucnej nie wchodzą w ten punkt.",
@@ -1026,10 +1068,10 @@
       "commonErrorNote": "Wstrzyknięcie 1 g kwasu traneksamowego w kilka sekund zamiast w powolnym wstrzyknięciu/krótkim wlewie i.v.",
       "question": "Dorosły z masywnym krwotokiem pourazowym. Jaka jest dawka wstępna kwasu traneksamowego i.v.?",
       "options": [
-        "100 mg w szybkim bolusie",
-        "5 g we wlewie przez 5 minut",
-        "1 g domięśniowo w udo",
-        "1 g powoli dożylnie (ok. 100 mg/min) lub w krótkim wlewie i.v."
+        "100 mg w szybkim bolusie dożylnym powtarzanym co 15 minut",
+        "5 g we wlewie dożylnym podanym w ciągu pierwszych 5 minut",
+        "1 g głęboko domięśniowo w mięsień czworogłowy uda",
+        "1 g powoli i.v. (ok. 100 mg/min) lub w krótkim wlewie"
       ],
       "correctIndex": 3,
       "explanation": "W masywnym krwotoku u dorosłego podaje się 1 g kwasu traneksamowego powoli dożylnie (zgodnie z ChPL ok. 1 ml/min, tj. 100 mg/min dla 100 mg/ml, lub w krótkim wlewie i.v.). Wczesne podanie poprawia hemostazę przy zachowaniu właściwego tempa infuzji.",
@@ -1045,10 +1087,10 @@
       "commonErrorNote": "Nieznajomość formalnego warunku z Zał. nr 1 pkt 17 (gotowy zestaw) lub przedłużanie nieudanych prób wkłuć obwodowych we wstrząsie krwotocznym.",
       "question": "Pacjent we wstrząsie krwotocznym, żyły obwodowe zapadnięte, próby i.v. nieudane. Na jakich zasadach ratownik w ZRM „P” zakłada dostęp doszpikowy?",
       "options": [
-        "Samodzielnie przy użyciu gotowego zestawu do dostępu doszpikowego (Zał. nr 1 pkt 17)",
-        "Wyłącznie na zlecenie lekarza z Załącznika nr 2",
-        "Samodzielnie wyłącznie u dzieci poniżej 6. roku życia",
-        "Tylko przy pomocy zwykłej igły do punkcji lędźwiowej"
+        "Samodzielnie gotowym zestawem do dostępu doszpikowego (Zał. nr 1 pkt 17)",
+        "Wyłącznie na zlecenie lekarza systemu zgodnie z Załącznikiem nr 2",
+        "Samodzielnie wyłącznie u dzieci poniżej 6. roku życia, u dorosłych nie",
+        "Samodzielnie, ale przy użyciu standardowej igły do punkcji lędźwiowej"
       ],
       "correctIndex": 0,
       "explanation": "Zgodnie z Załącznikiem nr 1 pkt 17 rozporządzenia ws. MCR ratownik medyczny ma prawo samodzielnie wykonać dostęp doszpikowy przy użyciu gotowego zestawu. W ciężkim wstrząsie lub NZK pozwala to uniknąć opóźnienia w podawaniu leków i płynów po nieudanych próbach i.v.",
@@ -1064,10 +1106,10 @@
       "commonErrorNote": "Podłączenie roztworu mannitolu 15% bez sprawdzenia krystalizacji w chłodnej karetce albo w szybkim bolusie do drobnej żyły.",
       "question": "Przed podaniem 15% roztworu mannitolu we wlewie dożylnym pacjentowi z podejrzeniem ciasnoty śródczaszkowej musisz obowiązkowo sprawdzić:",
       "options": [
-        "Czy pacjent wypił co najmniej 500 ml wody przed wlewem",
-        "Brak krystalizacji roztworu oraz drożność dużej żyły (wlew 1,5–2 g/kg mc. przez 30–60 min)",
-        "Czy roztwór został schłodzony do 4°C",
-        "Mannitol podaje się wyłącznie domięśniowo, więc drożność żyły nie ma znaczenia"
+        "Czy pacjent wypił co najmniej 500 ml płynów przed rozpoczęciem wlewu",
+        "Brak krystalizacji i drożność dużej żyły (1,5–2 g/kg w 30–60 min)",
+        "Czy roztwór został schłodzony w lodówce do temperatury ok. 4°C",
+        "Nic — mannitol podaje się i.m., więc drożność żyły nie ma znaczenia"
       ],
       "correctIndex": 1,
       "explanation": "Mannitol 15% jest roztworem hipertonicznym (ryzyko uszkodzenia żył i martwicy przy wynaczynieniu) i ma tendencję do krystalizacji w niższej temperaturze. Podaje się go wyłącznie we wlewie i.v. do dużej żyły (1,5–2 g/kg mc. w 30–60 min wg ChPL) po sprawdzeniu braku kryształków.",
@@ -1083,10 +1125,10 @@
       "commonErrorNote": "Szybkie wstrzyknięcie pełnej ampułki morfiny i.v. bez miareczkowania, zwłaszcza u osoby starszej, powoduje depresję oddechową i hipotonię.",
       "question": "Dorosły z silnym bólem po złamaniu kończyny. Jak dawkujesz i podajesz siarczan morfiny i.v. według ChPL?",
       "options": [
-        "15–20 mg w szybkim bolusie i.v. w 15 sekund",
-        "Wyłącznie 1 mg raz na dobę bez możliwości powtórzenia",
-        "2–8 mg powoli i.v. (ok. 2 mg/min), miareczkowana do efektu, z kontrolą oddechu, świadomości i RR; u seniorów zwykle połowa dawki",
-        "Zawsze 10 mg i.v. niezależnie od wieku i masy ciała"
+        "15–20 mg w szybkim bolusie i.v. w ciągu 15 s bez rozcieńczania",
+        "Wyłącznie 1 mg i.v. raz na dobę bez możliwości miareczkowania dawki",
+        "2–8 mg powoli i.v. (2 mg/min) do efektu, kontrola parametrów (seniorzy 1/2)",
+        "Zawsze stałe 10 mg powoli i.v. niezależnie od wieku i masy ciała"
       ],
       "correctIndex": 2,
       "explanation": "Według ChPL w ostrym bólu u dorosłych siarczan morfiny podaje się dożylnie w dawce 2–8 mg powoli (ok. 2 mg/min), miareczkując do efektu przeciwbólowego przy monitorowaniu oddechu, świadomości i ciśnienia tętniczego. U osób w podeszłym wieku stosuje się zwykle połowę dawki.",
@@ -1102,10 +1144,10 @@
       "commonErrorNote": "Prowadzenie standardowej farmakoterapii (adrenalina co 3–5 min) i wielokrotnych defibrylacji u pacjenta w głębokiej hipotermii <30°C.",
       "question": "Pacjent w NZK z głęboką hipotermią (temperatura głęboka 27°C) i rytmem VF. Jak modyfikujesz defibrylację i adrenalinę?",
       "options": [
-        "Defibrylujesz co 2 minuty bez limitu i podajesz adrenalinę 1 mg co 3 minuty",
-        "W ogóle nie podejmujesz RKO poniżej 30°C",
-        "Podajesz podwójne dawki adrenaliny (2 mg), bo metabolizm jest wolniejszy",
-        "Wykonujesz maksymalnie 3 wyładowania; jeśli nieskuteczne, wstrzymujesz dalsze wyładowania i adrenalinę do ogrzania powyżej 30°C, prowadząc RKO i transport do ośrodka ECMO"
+        "Defibrylujesz co 2 minuty bez limitu i podajesz adrenalinę 1 mg co 3 min",
+        "Odstępujesz od RKO i defibrylacji poniżej 30°C do czasu ogrzania pacjenta",
+        "Podajesz podwójne dawki adrenaliny (2 mg), bo metabolizm leków jest wolniejszy",
+        "Maks. 3 wyładowania; jeśli nieskuteczne, wstrzymujesz prąd i adrenalinę do >30°C"
       ],
       "correctIndex": 3,
       "explanation": "W głębokiej hipotermii (<30°C) wykonuje się do 3 prób defibrylacji; jeśli VF utrzymuje się, kolejne wyładowania i adrenalinę wstrzymuje się do ogrzania pacjenta powyżej 30°C. Kluczowe jest nieprzerwane prowadzenie RKO i szybki transport do ośrodka z możliwością ogrzewania pozaustrojowego (ECMO).",
@@ -1123,8 +1165,8 @@
       "options": [
         "Wydłużasz odstępy dwukrotnie — co 6–10 minut",
         "Skracasz odstępy o połowę — co 1–2 minuty",
-        "Nie podajesz adrenaliny w ogóle poniżej 36°C",
-        "Podajesz adrenalinę wyłącznie domięśniowo"
+        "Wstrzymujesz adrenalinę całkowicie poniżej 36°C",
+        "Podajesz adrenalinę wyłącznie drogą domięśniową"
       ],
       "correctIndex": 0,
       "explanation": "W hipotermii umiarkowanej (30–35°C) metabolizm leków jest zwolniony, dlatego odstępy między dawkami adrenaliny wydłuża się dwukrotnie (co 6–10 minut zamiast co 3–5 minut). Zmniejsza to ryzyko kumulacji leku podczas ogrzewania.",
@@ -1140,10 +1182,10 @@
       "commonErrorNote": "Podłączanie 5% glukozy zamiast zbilansowanego krystaloidu do wypełniania łożyska naczyniowego we wstrząsie krwotocznym.",
       "question": "Dlaczego 5% roztwór glukozy NIE nadaje się do resuscytacji płynowej we wstrząsie krwotocznym u pacjenta po urazie?",
       "options": [
-        "Powoduje natychmiastowe wykrzepianie krwi w kaniuli",
-        "Po zmetabolizowaniu glukozy staje się roztworem hipotonicznym — nie utrzymuje objętości wewnątrznaczyniowej i grozi zaburzeniami elektrolitowymi",
-        "Nie wolno jej podawać dożylnie w żadnym wskazaniu",
-        "Jest roztworem hipertonicznym o osmolarności wyższej niż 20% glukoza"
+        "Powoduje natychmiastowe wykrzepianie krwi w kaniuli i zatorowość płucną",
+        "Po zmetabolizowaniu glukozy jest hipotoniczna — nie utrzymuje objętości krwi",
+        "Nie wolno jej podawać dożylnie w żadnym wskazaniu w ratownictwie medycznym",
+        "Jest roztworem hipertonicznym o osmolarności wyższej niż 20% roztwór glukozy"
       ],
       "correctIndex": 1,
       "explanation": "Po podaniu i zmetabolizowaniu glukozy 5% roztwór glukozy staje się hipotoniczny, ucieka z łożyska naczyniowego i sprzyja hiponatremii oraz obrzękowi mózgu (szczególnie groźnemu po urazie głowy). W ZRM służy głównie jako rozpuszczalnik wybranych leków (np. amiodaronu, noradrenaliny).",
@@ -1160,9 +1202,9 @@
       "question": "Pacjent z hemofilią po urazie głowy ma w domu własny koncentrat czynnika krzepnięcia. Czy ratownik w ZRM „P” może go samodzielnie podać?",
       "options": [
         "Nie — koncentraty czynników krzepnięcia podaje wyłącznie lekarz w szpitalu",
-        "Tak — ale wyłącznie doustnie po rozpuszczeniu w wodzie",
-        "Tak — w stanie nagłego zagrożenia zdrowotnego, wyłącznie z zasobów własnych chorego (Zał. nr 1 pkt 29)",
-        "Nie — wymaga to najpierw teletransmisji EKG"
+        "Tak — ale wyłącznie doustnie po rozpuszczeniu proszku w wodzie przegotowanej",
+        "Tak — w stanie nagłym, wyłącznie z zasobów własnych chorego (Zał. nr 1 pkt 29)",
+        "Nie — podanie czynnika krzepnięcia wymaga wcześniejszej teletransmisji EKG"
       ],
       "correctIndex": 2,
       "explanation": "Załącznik nr 1 pkt 29 rozporządzenia ws. MCR upoważnia ratownika medycznego do samodzielnego podawania koncentratów czynników krzepnięcia oraz desmopresyny w stanach nagłego zagrożenia zdrowotnego, pod warunkiem że pochodzą one z zasobów własnych chorego.",
@@ -1178,15 +1220,1917 @@
       "commonErrorNote": "Prowadzenie wyłącznie standardowych uciśnięć klatki w urazowym NZK przy jednoczesnym zaniedbaniu tamowania krwotoku lub odbarczenia odmy prężnej.",
       "question": "Pacjent po ciężkim urazie komunikacyjnym w zatrzymaniu krążenia. Co ma najwyższy priorytet obok działań resuscytacyjnych?",
       "options": [
-        "Podanie 3 dawek amiodaronu przed oceną klatki piersiowej",
+        "Podanie 3 dawek amiodaronu i.v. przed oceną klatki piersiowej i krwawień",
         "Wykonanie 12-odprowadzeniowego EKG przed zatamowaniem krwotoku tętniczego",
-        "Odstąpienie od badania klatki piersiowej do czasu przyjazdu do SOR",
-        "Natychmiastowe leczenie odwracalnych przyczyn: kontrola masywnego krwotoku, drożność dróg oddechowych/wentylacja i odbarczenie odmy prężnej"
+        "Odstąpienie od oceny klatki piersiowej do czasu przekazania pacjenta w SOR",
+        "Leczenie przyczyn odwracalnych: krwotok, drożność/wentylacja, odma prężna"
       ],
       "correctIndex": 3,
       "explanation": "W urazowym zatrzymaniu krążenia sama standardowa RKO bez usunięcia przyczyny ma minimalną skuteczność. Najwyższy priorytet ma równoczesne, natychmiastowe leczenie odwracalnych przyczyn: zatamowanie masywnego krwotoku zewnętrznego, zapewnienie wentylacji/tlenoterapii oraz odbarczenie odmy prężnej.",
       "source": "ERC 2025 Special Circumstances; Dz.U. 2025 poz. 576 (Zał. nr 1). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
       "estimatedSec": 20
+    },
+    {
+      "id": "qp-061",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "pominiecie-5-oddechow-u-dziecka-w-nzk",
+      "commonErrorNote": "Rozpoczynanie RKO u nieoddychającego dziecka od samych uciśnięć jak u dorosłego, mimo że przyczyną NZK jest zwykle hipoksja.",
+      "question": "Zespół ZRM zastaje nieprzytomnego 3-latka, który nie oddycha prawidłowo. Co wykonujesz jako pierwsze działanie resuscytacyjne po udrożnieniu dróg oddechowych?",
+      "options": [
+        "5 wstępnych oddechów ratowniczych",
+        "Natychmiastowe 30 uciśnięć klatki piersiowej przed pierwszą wentylacją",
+        "Podanie adrenaliny domięśniowo przed oceną oddechu",
+        "Wykonanie 2 oddechów ratowniczych i 2-minutowej obserwacji"
+      ],
+      "correctIndex": 0,
+      "explanation": "U dzieci i niemowląt NZK ma najczęściej podłoże hipoksyjne, dlatego ratownicy przeszkoleni w pediatrycznym BLS/PLS rozpoczynają resuscytację od 5 wstępnych oddechów ratowniczych po udrożnieniu dróg oddechowych.",
+      "source": "ERC 2025 PLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-062",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "stosunek-30-2-zamiast-15-2-w-zrm-u-dziecka",
+      "commonErrorNote": "Prowadzenie RKO u dziecka przez zespół ZRM w stosunku 30:2 przeznaczonym dla dorosłych lub nieprzeszkolonych świadków.",
+      "question": "Dwóch ratowników ZRM prowadzi RKO u 4-letniego dziecka bez zaawansowanego zabezpieczenia dróg oddechowych. Jaki jest prawidłowy stosunek uciśnięć klatki piersiowej do oddechów?",
+      "options": [
+        "30:2",
+        "15:2",
+        "3:1",
+        "10:1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ratownicy medyczni przeszkoleni w pediatrycznej resuscytacji prowadzą u niemowląt i dzieci RKO w stosunku 15 uciśnięć do 2 oddechów (stosunek 3:1 dotyczy wyłącznie resuscytacji noworodka po porodzie).",
+      "source": "ERC 2025 PLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-063",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "zbyt-plytkie-ucisniecia-u-dziecka",
+      "commonErrorNote": "Oszczędzanie klatki piersiowej dziecka ze strachu przed urazem i uciskanie płycej niż 1/3 wymiaru przednio-tylnego.",
+      "question": "Jaka jest docelowa głębokość uciśnięć klatki piersiowej u dzieci i niemowląt podczas RKO?",
+      "options": [
+        "Około 1–2 cm u niemowlęcia i 2–3 cm u dziecka niezależnie od budowy",
+        "Zawsze dokładnie 6 cm na środku mostka, identycznie jak u dorosłego",
+        "Co najmniej 1/3 wymiaru A–P klatki (ok. 4 cm niemowlę, 5 cm dziecko)",
+        "Maksymalnie 1/4 wymiaru przednio-tylnego, aby ograniczyć urazy żeber"
+      ],
+      "correctIndex": 2,
+      "explanation": "Klatkę piersiową dziecka należy uciskać na głębokość co najmniej 1/3 wymiaru przednio-tylnego (orientacyjnie ok. 4 cm u niemowlęcia i ok. 5 cm u dziecka), z częstością 100–120/min i pełną relaksacją.",
+      "source": "ERC 2025 PLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-064",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "srednie",
+      "commonErrorTag": "nadmierne-odgiecie-glowy-niemowlecia",
+      "commonErrorNote": "Silne odginanie głowy niemowlęcia do tyłu jak u dorosłego, co u niemowlęcia może zwęzić i zamknąć wiotkie drogi oddechowe.",
+      "question": "Udrożniasz drogi oddechowe nieprzytomnego 4-miesięcznego niemowlęcia bez podejrzenia urazu. Jakie ułożenie głowy jest prawidłowe?",
+      "options": [
+        "Maksymalne odgięcie głowy do tyłu z wałkiem podłożonym pod szyję",
+        "Ułożenie głowy na boku bez unoszenia żuchwy i bez podparcia pleców",
+        "Przygęcie brody do mostka z jednoczesnym odessaniem jamy nosowej",
+        "Pozycja neutralna głowy z delikatnym uniesieniem żuchwy"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ze względu na wydatną potylicę i podatne drogi oddechowe u niemowlęcia głowę układa się w pozycji neutralnej, unikając nadmiernego odgięcia, które mogłoby ucisnąć tchawicę.",
+      "source": "ERC 2025 PLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-065",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "srednie",
+      "commonErrorTag": "bledna-energia-defibrylacji-u-dziecka",
+      "commonErrorNote": "Ustawianie w trybie ręcznym defibrylatora u dziecka pierwszej dawki 2 J/kg albo energii dla dorosłych zamiast 4 J/kg.",
+      "question": "5-letnie dziecko o masie 20 kg w NZK ma na monitorze rytm VF. Używasz defibrylatora w trybie ręcznym. Jaką energię wyładowania wybierasz?",
+      "options": [
+        "4 J/kg (80 J)",
+        "2 J/kg (40 J) przy pierwszym wyładowaniu",
+        "10 J/kg (200 J)",
+        "Stałe 150 J jak u dorosłego"
+      ],
+      "correctIndex": 0,
+      "explanation": "W algorytmie pediatrycznym ERC 2025 zalecana energia defibrylacji ręcznej wynosi 4 J/kg mc. (dla dziecka 20 kg: 80 J).",
+      "source": "ERC 2025 PLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-066",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "pulapka",
+      "commonErrorTag": "czekanie-na-hipotonie-we-wstrzasie-u-dziecka",
+      "commonErrorNote": "Wykluczanie wstrząsu u dziecka na podstawie prawidłowego ciśnienia tętniczego, choć hipotonia u dzieci jest objawem późnym i zwiastuje załamanie krążenia.",
+      "question": "2-letnie dziecko po ciężkiej biegunce jest apatyczne, ma HR 178/min, chłodne kończyny, wydłużony nawrót włośniczkowy 4 s, ale ciśnienie tętnicze w normie dla wieku. Jak interpretujesz ten stan?",
+      "options": [
+        "Wstrząs jest wykluczony, bo ciśnienie tętnicze mieści się w normie dla wieku",
+        "Wstrząs skompensowany wymagający pilnej interwencji (spadek RR jest późny)",
+        "Tachykardia wynika wyłącznie z płaczu i wymaga jedynie doustnego nawodnienia",
+        "Stan stabilny — należy odczekać 30 minut i ponownie zmierzyć ciśnienie krwi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dzieci długo utrzymują prawidłowe ciśnienie tętnicze dzięki silnej wazokonstrykcji i tachykardii. Hipotonia pojawia się późno i świadczy o dekompensacji wstrząsu, dlatego leczenie wdraża się już przy objawach złej perfuzji.",
+      "source": "ERC 2025 PLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-067",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "pulapka",
+      "commonErrorTag": "brak-ucisnien-w-bradykardii-ponizej-60-u-dziecka",
+      "commonErrorNote": "Odkładanie uciśnięć klatki piersiowej u niemowlęcia z bradykardią <60/min i złą perfuzją tylko dlatego, że na monitorze widać czynność elektryczną.",
+      "question": "9-miesięczne niemowlę po skutecznej wentylacji z tlenem nadal nie wykazuje oznak życia, ma sinicę centralną i czynność serca 48/min. Co robisz natychmiast?",
+      "options": [
+        "Obserwujesz dziecko przez kolejne 2 minuty, skoro tętno centralne jest obecne",
+        "Podajesz wyłącznie atropinę 0,02 mg/kg i.v. bez uciskania klatki piersiowej",
+        "Rozpoczynasz uciśnięcia klatki piersiowej i prowadzisz RKO w stosunku 15:2",
+        "Wykonujesz zsynchronizowaną kardiowersję elektryczną energią 1 J/kg mc."
+      ],
+      "correctIndex": 2,
+      "explanation": "W pediatrycznej resuscytacji bradykardia <60/min z cechami złej perfuzji (brak oznak życia) mimo skutecznej wentylacji jest wskazaniem do natychmiastowego rozpoczęcia uciśnięć klatki piersiowej.",
+      "source": "ERC 2025 PLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-068",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "badanie-tetna-szyjnego-u-niemowlecia",
+      "commonErrorNote": "Szukanie tętna na tętnicy szyjnej u krótkoszyjego niemowlęcia zamiast na tętnicy ramiennej.",
+      "question": "Które miejsce oceny tętna centralnego jest preferowane u niemowlęcia (<1. roku życia), jeśli ratownik ocenia tętno w trakcie badania?",
+      "options": [
+        "Tętnica promieniowa na nadgarstku",
+        "Tętnica skroniowa powierzchowna",
+        "Tętnica grzbietowa stopy lub piszczelowa",
+        "Tętnica ramienna (ew. udowa)"
+      ],
+      "correctIndex": 3,
+      "explanation": "U niemowląt krótka i pulchna szyja utrudnia wiarygodne badanie tętna na tętnicy szyjnej, dlatego ocenia się tętno na tętnicy ramiennej (lub udowej), przeznaczając na to maksymalnie 10 sekund i łącząc ocenę z poszukiwaniem oznak życia.",
+      "source": "ERC 2025 PLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-069",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "srednie",
+      "commonErrorTag": "draznienie-gardla-w-podglosniowym-zapaleniu-krtani",
+      "commonErrorNote": "Niepotrzebne badanie gardła szpatułką i wywoływanie silnego płaczu u dziecka ze stridorem wdechowym, co nasila obturację krtani.",
+      "question": "3-latek ma szczekający kaszel, stridor wdechowy w spoczynku i wyraźny lęk. Siedzi na kolanach mamy. Które działanie w ZRM jest BŁĘDEM?",
+      "options": [
+        "Siłowe unieruchomienie dziecka na plecach i głębokie badanie gardła szpatułką",
+        "Ograniczenie zbędnych bodźców bólowych i podanie tlenu w sposób akceptowany przez dziecko",
+        "Pozwolenie dziecku pozostać na kolanach rodzica w pozycji komfortowej",
+        "Rozważenie glikokortykosteroidu i nebulizacji zgodnie ze stanem klinicznym i wskazaniami"
+      ],
+      "correctIndex": 0,
+      "explanation": "U dziecka ze stridorem (podejrzenie krupu lub zapalenia nagłośni) pobudzenie, płacz i siłowe badanie gardła mogą gwałtownie nasilić zwężenie dróg oddechowych i doprowadzić do całkowitej niedrożności.",
+      "source": "ERC 2025 PLS; zasady postępowania w duszności krtaniowej u dzieci. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-070",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "ucisniecia-klatki-zamiast-nadbrzusza-u-starszego-dziecka",
+      "commonErrorNote": "Mylenie algorytmu zadławienia niemowlęcia z algorytmem dla starszego przytomnego dziecka (>1 r.ż.).",
+      "question": "Przytomny 6-latek zakrztusił się cukierkiem, nie może mówić ani efektywnie kaszleć. Jakie rękoczyny stosujesz naprzemiennie?",
+      "options": [
+        "5 uderzeń w okolicę międzyłopatkową i 5 uciśnięć klatki piersiowej",
+        "5 uderzeń w okolicę międzyłopatkową i 5 uciśnięć nadbrzusza",
+        "Wyłącznie uciśnięcia nadbrzusza bez uderzeń w plecy",
+        "Natychmiastowe wygarnięcie ciała obcego palcem na ślepo"
+      ],
+      "correctIndex": 1,
+      "explanation": "U przytomnego dziecka powyżej 1. roku życia z ciężką niedrożnością dróg oddechowych stosuje się naprzemiennie 5 uderzeń w okolicę międzyłopatkową i 5 uciśnięć nadbrzusza (uciśnięcia klatki piersiowej zamiast nadbrzusza dotyczą niemowląt <1 r.ż.).",
+      "source": "ERC 2025 PLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-071",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "pulapka",
+      "commonErrorTag": "wygarnianie-ciala-obcego-na-slepo-u-dziecka",
+      "commonErrorNote": "Wkładanie palca na ślepo do gardła nieprzytomnego zadławionego dziecka, co może wepchnąć ciało obce głębiej w krtań.",
+      "question": "5-letnie dziecko z ciężkim zadławieniem traci przytomność na oczach ratownika. Jak postępujesz?",
+      "options": [
+        "Wygarniasz ciało obce palcem na ślepo z gardła przed każdą próbą wentylacji",
+        "Kontynuujesz uciśnięcia nadbrzusza u leżącego nieprzytomnego dziecka przez 5 min",
+        "Kładziesz na twardym, usuwasz tylko widoczne ciało, dajesz 5 oddechów i RKO",
+        "Czekasz na przyjazd drugiego zespołu z laryngoskopem bez rozpoczynania RKO"
+      ],
+      "correctIndex": 2,
+      "explanation": "Po utracie przytomności w zadławieniu u dziecka należy ułożyć je na twardym podłożu, usunąć ciało obce wyłącznie jeśli jest wyraźnie widoczne w jamie ustnej (nigdy na ślepo!), wykonać 5 oddechów ratowniczych i prowadzić RKO.",
+      "source": "ERC 2025 PLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-072",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "srednie",
+      "commonErrorTag": "wklucie-io-w-chrzastke-wzrostowa-u-dziecka",
+      "commonErrorNote": "Wprowadzanie igły doszpikowej u dziecka zbyt wysoko (w okolicę chrząstki wzrostowej) zamiast poniżej guzowatości kości piszczelowej.",
+      "question": "U 3-latka we wstrząsie nie udaje się szybko uzyskać dostępu i.v. Wybierasz dostęp doszpikowy w bliższej części kości piszczelowej. Które miejsce nakłucia jest prawidłowe?",
+      "options": [
+        "Bezpośrednio na szczycie guzowatości kości piszczelowej prostopadle do skóry",
+        "Środek trzonu kości strzałkowej po stronie bocznej goleni nad kostką",
+        "Boczna powierzchnia stawu kolanowego bezpośrednio nad głową kości strzałkowej",
+        "Przyśrodkowa płaska powierzchnia piszczeli ok. 1–2 cm poniżej guzowatości"
+      ],
+      "correctIndex": 3,
+      "explanation": "U dzieci w bliższej części piszczeli igłę doszpikową wprowadza się w płaską powierzchnię przednio-przyśrodkową ok. 1–2 cm poniżej guzowatości piszczeli, kierując ją lekko obwodowo, aby ominąć chrząstkę nasadową.",
+      "source": "ERC 2025 PLS; Dz.U. 2025 poz. 576 (Zał. nr 1). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-073",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "pulapka",
+      "commonErrorTag": "podanie-asa-dziecku-z-goraczka",
+      "commonErrorNote": "Sięganie po kwas acetylosalicylowy jako lek przeciwgorączkowy u dziecka w infekcji wirusowej mimo ryzyka zespołu Reye’a.",
+      "question": "Rodzic pyta ratownika, czy może podać 7-letniemu dziecku z wysoką gorączką w infekcji wirusowej kwas acetylosalicylowy z domowej apteczki. Jaka jest prawidłowa odpowiedź?",
+      "options": [
+        "Nie — ASA jest przeciwwskazany u dzieci z infekcją wirusową (ryzyko zespołu Reye’a)",
+        "Tak — w połowie dawki dla dorosłego, jeśli paracetamol nie obniżył temperatury",
+        "Tak — wyłącznie w postaci tabletek rozpuszczalnych podanych po lekkim posiłku",
+        "Tak — pod warunkiem jednoczesnego podania ibuprofenu i obfitego nawodnienia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kwas acetylosalicylowy nie może być stosowany przeciwgorączkowo u dzieci i młodzieży w przebiegu infekcji wirusowych ze względu na ryzyko zagrażającego życiu zespołu Reye’a.",
+      "source": "ChPL kwas acetylosalicylowy, Rejestr Produktów Leczniczych (pkt 4.3, 4.4); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-074",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "srednie",
+      "commonErrorTag": "pominiecie-glikemii-w-drgawkach-dziecka",
+      "commonErrorNote": "Skupienie się wyłącznie na podaniu leku przeciwdrgawkowego u dziecka w drgawkach bez równoczesnego sprawdzenia glikemii.",
+      "question": "2-letnie dziecko ma uogólniony napad drgawek trwający już ponad 5 minut, temperatura ciała 37,1°C. Oprócz zabezpieczenia ABCDE i przerwania napadu lekiem z wykazu, którego badania NIE wolno pominąć na miejscu?",
+      "options": [
+        "Wykonania 12-odprowadzeniowego EKG przed oceną drożności dróg oddechowych",
+        "Pomiaru stężenia glukozy we krwi włośniczkowej (glikemii)",
+        "Pomiaru ciśnienia rozkurczowego na obu kończynach dolnych",
+        "Badania ostrości wzroku"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hipoglikemia jest częstą i natychmiast odwracalną przyczyną przedłużających się drgawek bez gorączki u małych dzieci — bez jej wyrównania same benzodiazepiny nie rozwiążą problemu.",
+      "source": "ERC 2025 PLS; Dz.U. 2025 poz. 576 (Zał. nr 1). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-075",
+      "area": "pediatria",
+      "areaLabel": "Pediatria i resuscytacja dzieci (PLS)",
+      "difficulty": "srednie",
+      "commonErrorTag": "bledna-interpretacja-pat-u-dziecka",
+      "commonErrorNote": "Pomijanie szybkiej oceny wzrokowo-słuchowej (Trójkąta Oceny Pediatrycznej) przed dotykaniem dziecka, co utrudnia wczesne wyłapanie stanu krytycznego.",
+      "question": "Jakie trzy elementy składają się na wstępną ocenę dziecka „z progu” w Trójkącie Oceny Pediatrycznej (PAT)?",
+      "options": [
+        "Ciśnienie tętnicze, stężenie glukozy i temperatura głęboka ciała",
+        "Masa ciała, wzrost oraz pomiar obwodu głowy i klatki piersiowej",
+        "Wygląd ogólny, wysiłek oddechowy oraz krążenie skórne dziecka",
+        "Tętno promieniowe, reakcja źrenic na światło i wynik w skali GCS"
+      ],
+      "correctIndex": 2,
+      "explanation": "Trójkąt Oceny Pediatrycznej (PAT) pozwala w kilkanaście sekund bez dotykania dziecka ocenić ogólny wygląd, pracę oddechową i krążenie skórne, szybko wskazując niewydolność oddechową, wstrząs lub zaburzenia OUN.",
+      "source": "ERC 2025 PLS (wstępna ocena ciężko chorego dziecka). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-076",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "mylenie-niemiarowosci-oddechowej-z-af",
+      "commonErrorNote": "Rozpoznawanie migotania przedsionków u młodego pacjenta z fizjologiczną niemiarowością oddechową, mimo obecności prawidłowych załamków P.",
+      "question": "U 19-letniego pacjenta na monitorze rytm przyspiesza przy wdechu i zwalnia przy wydechu (62–84/min), przed każdym wąskim zespołem QRS widać identyczny dodatni załamek P w II i stały odstęp PR. Co przedstawia zapis?",
+      "options": [
+        "Napadowe migotanie przedsionków z szybką akcją",
+        "Częstoskurcz nadkomorowy z prawidłowym przewodzeniem",
+        "Blok przedsionkowo-komorowy II stopnia Mobitz I",
+        "Fizjologiczna niemiarowość zatokowa (oddechowa)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Obecność prawidłowego załamka P przed każdym wąskim QRS i stały odstęp PR wykluczają migotanie przedsionków i blok AV — wahania częstości związane z fazą oddechu u młodej osoby to fizjologiczna niemiarowość zatokowa.",
+      "source": "Materiały szkoleniowe EKG ZRM Trener (ekg-wiedza v1.1: rytm zatokowy); ERC 2025 ALS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-077",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "leczenie-tachykardii-zatokowej-kardiowersja",
+      "commonErrorNote": "Próba farmakologicznego lub elektrycznego „przerywania” tachykardii zatokowej zamiast leczenia jej przyczyny (hipowolemia, gorączka, ból, hipoksja).",
+      "question": "Pacjent z gorączką 39,5°C i odwodnieniem ma na EKG miarowy rytm 128/min z prawidłowym dodatnim załamkiem P przed każdym wąskim QRS. Jakie jest właściwe podejście ZRM?",
+      "options": [
+        "Rozpoznanie tachykardii zatokowej i leczenie przyczyny (płyny, infekcja)",
+        "Zsynchronizowana kardiowersja elektryczna energią 100 J po krótkiej sedacji",
+        "Podanie adenozyny 6 mg i.v. w szybkim bolusie z przepłukaniem 0,9% NaCl",
+        "Podanie amiodaronu 300 mg i.v. we wlewie w 5% glukozie w ciągu 20 minut"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tachykardia zatokowa jest odpowiedzią wtórną na bodziec (gorączka, odwodnienie, ból, wstrząs, hipoksja). Nie leczy się jej kardiowersją ani adenozyną — należy znaleźć i leczyć przyczynę.",
+      "source": "ERC 2025 ALS; materiały EKG ZRM Trener (ekg-wiedza v1.1). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-078",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "srednie",
+      "commonErrorTag": "mylenie-trzepotania-2-1-z-svt",
+      "commonErrorNote": "Przeoczenie fal F („zębów piły”) w trzepotaniu przedsionków z przewodzeniem 2:1 o częstości ok. 150/min i wzięcie go za zwykły SVT.",
+      "question": "Na zapisie EKG widać miarowy częstoskurcz z wąskimi QRS dokładnie 150/min. W odprowadzeniach II, III i aVF między zespołami QRS zarysowuje się regularna fala o kształcie „zębów piły” o częstości ok. 300/min. Jaki rytm podejrzewasz?",
+      "options": [
+        "Migotanie przedsionków z kontrolowaną odpowiedzią komór",
+        "Trzepotanie przedsionków (AFl) z przewodzeniem 2:1",
+        "Częstoskurcz komorowy jednokształtny z wąskimi zespołami",
+        "Blok przedsionkowo-komorowy III stopnia z rytmem zastępczym"
+      ],
+      "correctIndex": 1,
+      "explanation": "Miarowy rytm z wąskimi QRS o częstości ok. 150/min i falami F („zęby piły” ok. 300/min w II, III, aVF) jest klasycznym obrazem trzepotania przedsionków z przewodzeniem 2:1.",
+      "source": "Materiały EKG ZRM Trener (ekg-wiedza v1.1: trzepotanie przedsionków); ERC 2025 ALS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-079",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "pulapka",
+      "commonErrorTag": "traktowanie-szerokiego-qrs-jak-svt",
+      "commonErrorNote": "Zakładanie, że miarowy częstoskurcz z szerokimi QRS to „tylko SVT z blokiem odnogi” i opóźnianie postępowania właściwego dla VT.",
+      "question": "65-letni pacjent po przebytym zawale serca zgłasza kołatanie i osłabienie. RR 105/65 mmHg, bez objawów niestabilności. Na EKG miarowy częstoskurcz 175/min z szerokimi zespołami QRS (0,16 s). Jak traktujesz ten rytm w ZRM?",
+      "options": [
+        "Jako SVT z aberracją przewodzenia, dopóki nie udowodni się inaczej",
+        "Jako niegroźną tachykardię zatokową",
+        "Jako częstoskurcz komorowy (VT), dopóki nie udowodni się inaczej",
+        "Jako migotanie komór wymagające niesynchronizowanej defibrylacji"
+      ],
+      "correctIndex": 2,
+      "explanation": "Miarowy częstoskurcz z szerokimi zespołami QRS — zwłaszcza u pacjenta z chorobą strukturalną serca — należy w ZRM traktować jak częstoskurcz komorowy (VT) do czasu wykluczenia i pilnie monitorować pod kątem niestabilności lub utraty tętna.",
+      "source": "ERC 2025 ALS; materiały EKG ZRM Trener (ekg-wiedza v1.1: VT). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-080",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "nierozpoznanie-cech-migotania-przedsionkow",
+      "commonErrorNote": "Błędne rozpoznawanie rytmu zatokowego lub AFl mimo całkowicie nieregularnych odstępów R–R i braku załamków P.",
+      "question": "Który zestaw cech zapisu EKG jest najbardziej charakterystyczny dla migotania przedsionków (AF)?",
+      "options": [
+        "Miarowe odstępy R–R oraz regularne fale „zębów piły” w II, III, aVF",
+        "Chaotyczne, nieregularne wychylenia bez dających się wyróżnić zespołów QRS",
+        "Stały odstęp PR >0,20 s z prawidłowo przewiedzionym każdym załamkiem P",
+        "Niemiarowe odstępy R–R, brak załamków P i nieregularna linia (fala f)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Migotanie przedsionków cechuje niemiarowość zupełna odstępów R–R oraz brak zorganizowanych załamków P (zamiast nich widoczna bywa drobna, nieregularna fala f).",
+      "source": "Materiały EKG ZRM Trener (ekg-wiedza v1.1: migotanie przedsionków).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-081",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "nadmierna-interwencja-w-bloku-av-1",
+      "commonErrorNote": "Traktowanie bezobjawowego bloku AV I stopnia jak wskazania do elektrostymulacji lub podawania atropiny.",
+      "question": "U stabilnego pacjenta bez objawów na EKG widoczny jest miarowy rytm 68/min, przed każdym wąskim QRS występuje załamek P, ale odstęp PR jest stale wydłużony do 0,26 s. Żaden zespół QRS nie wypada. Co to za zaburzenie?",
+      "options": [
+        "Blok AV I stopnia",
+        "Blok AV II stopnia typu Mobitz I",
+        "Blok AV II stopnia typu Mobitz II",
+        "Blok AV III stopnia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Stałe wydłużenie odstępu PR powyżej 0,20 s przy 100% przewodzeniu załamków P do komór (brak wypadania QRS) to blok przedsionkowo-komorowy I stopnia, który sam w sobie nie wymaga pilnej interwencji w ZRM.",
+      "source": "Materiały EKG ZRM Trener (ekg-wiedza v1.1: blok AV I stopnia).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-082",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "srednie",
+      "commonErrorTag": "mylenie-mobitz-1-z-mobitz-2",
+      "commonErrorNote": "Mylenie periodyki Wenckebacha (stopniowe wydłużanie PR) z blokiem Mobitz II (stały PR i nagłe wypadanie QRS).",
+      "question": "Na pasku EKG obserwujesz stopniowe wydłużanie odstępu PR w kolejnych ewolucjach, aż po jednym z załamków P nie pojawia się zespół QRS, po czym cykl zaczyna się od nowa. Jaki to blok?",
+      "options": [
+        "Blok przedsionkowo-komorowy I stopnia (stałe PR >0,20 s)",
+        "Blok AV II stopnia typu Mobitz I (Wenckebacha)",
+        "Blok AV II stopnia typu Mobitz II (stały odstęp PR)",
+        "Blok AV III stopnia (całkowite rozkojarzenie A–V)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Progresywne wydłużanie odstępu PR aż do wypadnięcia pojedynczego zespołu QRS (periodyka Wenckebacha) jest cechą rozpoznawczą bloku AV II stopnia typu Mobitz I.",
+      "source": "Materiały EKG ZRM Trener (ekg-wiedza v1.1: blok AV II stopnia Mobitz I).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-083",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "pulapka",
+      "commonErrorTag": "bagatelizowanie-bloku-mobitz-2",
+      "commonErrorNote": "Traktowanie bloku AV II stopnia Mobitz II jako łagodnego zaburzenia bez przygotowania elektrod do stymulacji przezskórnej.",
+      "question": "U 74-letniego pacjenta z zawrotami głowy na EKG odstęp PR jest stały (0,18 s), lecz okresowo po załamku P nagle wypada zespół QRS. Dlaczego ten zapis jest szczególnie groźny w ZRM?",
+      "options": [
+        "Wymaga natychmiastowego podania 6 mg adenozyny i.v. w szybkim bolusie",
+        "To łagodny wariant normy u seniorów, który nie wymaga monitorowania EKG",
+        "To blok Mobitz II — grozi nagłą progresją do bloku III stopnia i asystolii",
+        "Wymaga natychmiastowej defibrylacji niesynchronizowanej energią 150–200 J"
+      ],
+      "correctIndex": 2,
+      "explanation": "Blok AV II stopnia typu Mobitz II (stały PR z nagłym wypadaniem QRS) wskazuje zwykle na zaburzenie przewodzenia poniżej węzła AV i niesie wysokie ryzyko nagłego przejścia w blok całkowity lub asystolię — wymaga ciągłego monitorowania i gotowości do elektrostymulacji.",
+      "source": "ERC 2025 ALS (algorytm bradykardii); materiały EKG ZRM Trener (ekg-wiedza v1.1: Mobitz II). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-084",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "srednie",
+      "commonErrorTag": "nierozpoznanie-rozkojarzenia-w-bloku-av-3",
+      "commonErrorNote": "Przeoczenie pełnego rozkojarzenia załamków P i szerokich zespołów QRS oraz poleganie wyłącznie na atropinie w objawowym bloku całkowitym.",
+      "question": "Pacjent ma zasłabnięcia, RR 78/45 mmHg. Na EKG załamki P pojawiają się miarowo z częstością 85/min, a szerokie zespoły QRS miarowo z częstością 32/min — bez żadnego stałego związku czasowego między P i QRS. Jaki to rytm?",
+      "options": [
+        "Bradykardia zatokowa",
+        "Migotanie przedsionków z wolną czynnością komór",
+        "Blok AV II stopnia typu Mobitz I",
+        "Blok AV III stopnia (całkowity)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Niezależna, miarowa czynność przedsionków (P) i wolna, miarowa czynność komór (QRS) bez związku czasowego (rozkojarzenie przedsionkowo-komorowe) to blok AV III stopnia. Przy objawach niestabilności i szerokich QRS przygotuj elektrostymulację przezskórną.",
+      "source": "ERC 2025 ALS; materiały EKG ZRM Trener (ekg-wiedza v1.1: blok AV III stopnia). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-085",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "pulapka",
+      "commonErrorTag": "pominiecie-v3r-v4r-w-stemi-dolnym",
+      "commonErrorNote": "Podanie nitrogliceryny w STEMI ściany dolnej bez wykonania odprowadzeń prawokomorowych i wykluczenia zawału prawej komory.",
+      "question": "Pacjent z bólem w klatce piersiowej ma w 12-odprowadzeniowym EKG uniesienie odcinka ST w II, III i aVF. Które dodatkowe odprowadzenia należy wykonać przed rozważeniem podania azotanów?",
+      "options": [
+        "Odprowadzenia prawokomorowe (V3R–V4R) dla oceny prawej komory",
+        "Wyłącznie powtórzenie zapisu odprowadzenia aVR po upływie 5 minut",
+        "Nie wykonujesz dodatkowych odprowadzeń, bo 12-odprowadzeniowe wystarczy",
+        "Wyłącznie odprowadzenia kończynowe po przełożeniu elektrod na tułów"
+      ],
+      "correctIndex": 0,
+      "explanation": "STEMI ściany dolnej (II, III, aVF) może współistnieć z zawałem prawej komory, który jest silnie zależny od obciążenia wstępnego — podanie nitrogliceryny może wywołać ciężki spadek ciśnienia. Konieczne jest wykonanie V3R–V4R.",
+      "source": "Materiały EKG ZRM Trener (ekg-wiedza v1.1: STEMI ściany dolnej); ESC 2023 ACS.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-086",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "pulapka",
+      "commonErrorTag": "przeoczenie-stemi-tylnego-w-v1-v3",
+      "commonErrorNote": "Błędna interpretacja obniżeń ST w V1–V3 jako „tylko niedokrwienia bez uniesienia ST” bez wykonania odprowadzeń tylnych V7–V9.",
+      "question": "U pacjenta z typowym bólem dławicowym w standardowym 12-odprowadzeniowym EKG dominują wyraźne obniżenia odcinka ST oraz wysokie załamki R w odprowadzeniach V1–V3. Jaką decyzję diagnostyczną podejmujesz w ZRM?",
+      "options": [
+        "Wykluczasz STEMI i rezygnujesz z teletransmisji EKG do hemodynamiki",
+        "Wykonujesz V7–V9 — obraz w V1–V3 może być lustrzanym odbiciem STEMI tylnej",
+        "Wykonujesz wyłącznie ponowny zapis 12-odprowadzeniowy po 60 minutach",
+        "Rozpoznajesz ostre zapalenie osierdzia i podajesz ibuprofen doustnie"
+      ],
+      "correctIndex": 1,
+      "explanation": "Obniżenia ST w V1–V3 (szczególnie z wysokimi R) mogą stanowić lustrzany obraz zawału ściany tylnej — wykonanie odprowadzeń tylnych V7–V9 pozwala ujawnić uniesienie ST i skierować pacjenta w trybie pilnym do PCI.",
+      "source": "Materiały EKG ZRM Trener (ekg-wiedza v1.1: STEMI ściany tylnej); ESC 2023 ACS.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-087",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "srednie",
+      "commonErrorTag": "brak-teletransmisji-w-stemi-przednim",
+      "commonErrorNote": "Opóźnianie teletransmisji EKG i konsultacji z ośrodkiem hemodynamiki w STEMI ściany przedniej oraz brak przygotowania na nagłe VF.",
+      "question": "W 12-odprowadzeniowym EKG u pacjenta z silnym bólem zamostkowym stwierdzasz wyraźne uniesienia odcinka ST w V1–V4. Co jest kluczowym priorytetem organizacyjnym i bezpieczeństwa w ZRM?",
+      "options": [
+        "Przewiezienie na najbliższy SOR bez pracowni hemodynamiki bez transmisji",
+        "Odczekanie 30 minut na ustąpienie bólu po nitratach przed wysłaniem EKG",
+        "Pilna teletransmisja do hemodynamiki i stałe monitorowanie (ryzyko VF)",
+        "Podanie tikagreloru i heparyny przed wykonaniem jakiejkolwiek konsultacji"
+      ],
+      "correctIndex": 2,
+      "explanation": "STEMI ściany przedniej (V1–V4) wiąże się z rozległym obszarem niedokrwienia oraz wysokim ryzykiem wstrząsu kardiogennego i migotania komór. Kluczowa jest szybka teletransmisja EKG, konsultacja z hemodynamiką i ciągłe monitorowanie z gotowym defibrylatorem.",
+      "source": "Materiały EKG ZRM Trener (ekg-wiedza v1.1: STEMI ściany przedniej); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-088",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "pulapka",
+      "commonErrorTag": "nierozpoznanie-rzekomej-asystolii",
+      "commonErrorNote": "Stwierdzenie asystolii na podstawie płaskiej linii bez sprawdzenia elektrod, przewodów, wzmocnienia i drugiego odprowadzenia.",
+      "question": "Podczas krótkiej przerwy na ocenę rytmu w NZK na monitorze pojawia się idealnie prosta, płaska linia. Co musisz zweryfikować przed potwierdzeniem asystolii?",
+      "options": [
+        "Wyłącznie temperaturę skóry pacjenta i obecność plam opadowych na plecach",
+        "Czy pacjent otrzymał już pierwszą dawkę 300 mg amiodaronu i.v. po 3. cyklu",
+        "Wyłącznie ciśnienie tętnicze metodą osłuchową oraz wynik pulsoksymetrii",
+        "Podłączenie elektrod/kabli, wzmocnienie i zapis w drugim odprowadzeniu"
+      ],
+      "correctIndex": 3,
+      "explanation": "Idealnie płaska linia bardzo często oznacza odłączoną elektrodę, zły wybór odprowadzenia lub zbyt małe wzmocnienie. Przed rozpoznaniem asystolii trzeba szybko sprawdzić przewody, wzmocnienie i drugie odprowadzenie (nie przerywając niepotrzebnie RKO).",
+      "source": "ERC 2025 ALS; materiały EKG ZRM Trener (ekg-wiedza v1.1: asystolia). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-089",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "srednie",
+      "commonErrorTag": "leczenie-pea-jak-rytmu-z-tetnem-lub-vf",
+      "commonErrorNote": "Wstrzymywanie uciśnięć albo próba defibrylacji, bo na ekranie widać zorganizowane zespoły QRS mimo braku tętna i oznak życia.",
+      "question": "Pacjent w NZK nie ma oznak życia ani tętna na tętnicy szyjnej, ale na monitorze w pauzie uciśnięć widać zorganizowany rytm z wąskimi QRS ok. 75/min. Jak nazywa się ten stan i co robisz?",
+      "options": [
+        "PEA — wznawiasz uciśnięcia, podajesz adrenalinę i szukasz 4H/4T (bez prądu)",
+        "Prawidłowy powrót krążenia (ROSC) — przerywasz uciśnięcia i mierzysz RR",
+        "Częstoskurcz komorowy bez tętna (pVT) — natychmiast wykonujesz defibrylację",
+        "Blok AV I stopnia z bradykardią — podajesz 0,5 mg atropiny w bolusie i.v."
+      ],
+      "correctIndex": 0,
+      "explanation": "Zorganizowana czynność elektryczna na monitorze przy braku oznak życia i tętna to PEA — rytm niedefibrylacyjny. Podstawą jest natychmiastowe wznowienie uciśnięć, jak najszybsze podanie 1 mg adrenaliny i.v./i.o. oraz leczenie przyczyn odwracalnych (4H/4T).",
+      "source": "ERC 2025 ALS; materiały EKG ZRM Trener (ekg-wiedza v1.1: PEA). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-090",
+      "area": "ekg",
+      "areaLabel": "EKG: odczyt zapisu i decyzja ZRM",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "ocena-rytmu-podczas-uciskania-klatki",
+      "commonErrorNote": "Interpretowanie artefaktów ruchowych powstających podczas uciskania klatki piersiowej jako VF lub VT.",
+      "question": "W trakcie ciągłego uciskania klatki piersiowej na ekranie monitora pojawiają się regularne, szerokie wychylenia o częstości ok. 110/min. Co to oznacza?",
+      "options": [
+        "Potwierdza to powrót spontanicznego krążenia (ROSC) i pozwala przerwać RKO",
+        "Artefakty od uciśnięć — ocena rytmu wymaga krótkiej pauzy (<5 s) co 2 min",
+        "Częstoskurcz komorowy — wykonujesz natychmiast defibrylację podczas uciśnięć",
+        "Oznacza to zaburzenia przewodzenia wymagające podania lidokainy 100 mg i.v."
+      ],
+      "correctIndex": 1,
+      "explanation": "Uciśnięcia klatki piersiowej generują artefakty, które na monitorze mogą imitować VT, VF lub zorganizowany rytm. Rytm ocenia się wyłącznie w krótkiej, zaplanowanej pauzie co 2 minuty.",
+      "source": "ERC 2025 ALS; materiały EKG ZRM Trener (ekg-wiedza v1.1: VF). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-091",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "srednie",
+      "commonErrorTag": "podanie-nierozcienczonej-klemastyny-iv",
+      "commonErrorNote": "Podawanie klemastyny i.v. prosto z ampułki bez rozcieńczenia 1:5 albo traktowanie jej jak leku pierwszego rzutu w anafilaksji.",
+      "question": "Chcesz podać dorosłemu 2 mg klemastyny dożylnie jako leczenie wspomagające po opanowaniu wstrząsu anafilaktycznego adrenaliną. Jak przygotowujesz lek wg ChPL?",
+      "options": [
+        "Podajesz nierozcieńczone 2 ml z ampułki w szybkim bolusie i.v. w 5–10 s",
+        "Rozcieńczasz wyłącznie w 100 ml 8,4% roztworu wodorowęglanu sodu i.v.",
+        "Rozcieńczasz pięciokrotnie (1:5) w 0,9% NaCl lub 5% glukozie i podajesz powoli",
+        "Podajesz wyłącznie doustnie po rozpuszczeniu ampułki w wodzie, nigdy i.v."
+      ],
+      "correctIndex": 2,
+      "explanation": "Według ChPL przed podaniem dożylnym zawartość ampułki klemastyny należy rozcieńczyć pięciokrotnie (1:5) w 0,9% NaCl lub 5% glukozie i podawać powoli (klemastyna jest tylko lekiem wspomagającym, nigdy zamiast adrenaliny).",
+      "source": "ChPL klemastyna, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych; Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-092",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "srednie",
+      "commonErrorTag": "zbyt-szybkie-podanie-furosemidu-iv",
+      "commonErrorNote": "Wstrzykiwanie 40–80 mg furosemidu w kilka sekund, co zwiększa ryzyko ototoksyczności (uszkodzenia słuchu).",
+      "question": "Dorosłemu z kardiogennym obrzękiem płuc podajesz wstępną dawkę 40 mg furosemidu dożylnie. Jakie maksymalne tempo wstrzyknięcia przewiduje ChPL?",
+      "options": [
+        "Tempo podania furosemidu i.v. nie ma znaczenia klinicznego",
+        "Co najmniej 40 mg w 10 sekund, żeby szybciej zadziałał",
+        "Wyłącznie we wlewie trwającym 2 godziny",
+        "Nie szybciej niż 4 mg/min (powolne podanie i.v.)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Według ChPL furosemid dożylnie podaje się powoli, z szybkością nie większą niż 4 mg/min, ze względu na ryzyko ototoksyczności przy zbyt szybkim wstrzyknięciu.",
+      "source": "ChPL furosemid, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (pkt 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-093",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "zbyt-szybki-bolus-metoklopramidu",
+      "commonErrorNote": "Szybkie wstrzyknięcie dożylne 10 mg metoklopramidu zwiększające ryzyko objawów pozapiramidowych i niepokoju ruchowego.",
+      "question": "Podajesz dorosłemu 10 mg metoklopramidu dożylnie z powodu uporczywych wymiotów. Jak długo powinien trwać powolny bolus i.v. wg ChPL?",
+      "options": [
+        "Co najmniej 3 minuty",
+        "Około 5–10 sekund",
+        "Dokładnie 30 minut w pompie",
+        "Metoklopramid podaje się wyłącznie podskórnie"
+      ],
+      "correctIndex": 0,
+      "explanation": "ChPL metoklopramidu zaleca podanie dożylne w powolnym bolusie trwającym co najmniej 3 minuty (dawka pojedyncza 10 mg, odstęp między dawkami ≥6 h, maks. 30 mg/dobę).",
+      "source": "ChPL metoklopramid, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (pkt 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-094",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "srednie",
+      "commonErrorTag": "podanie-urapidylu-na-siedzaco-bez-kontroli-rr",
+      "commonErrorNote": "Podawanie urapidylu i.v. u pacjenta siedzącego lub bez częstego pomiaru RR, co grozi gwałtowną hipotonią ortostatyczną.",
+      "question": "Dorosły ze stanem nagłym w nadciśnieniu tętniczym ma otrzymać urapidyl dożylnie (10–50 mg powoli wg ChPL). Jakie dwa warunki bezpieczeństwa są kluczowe podczas podawania?",
+      "options": [
+        "Pozycja stojąca pacjenta i pierwszy kontrolny pomiar RR dopiero po 30 min",
+        "Pozycja leżąca pacjenta i stała kontrola RR (spadek zwykle w ciągu 5 min)",
+        "Jednoczesne podanie 2 dawek nitrogliceryny podjęzykowo przed pomiarem RR",
+        "Rozcieńczenie wyłącznie w 500 ml 20% roztworu glukozy i wlew przez 60 min"
+      ],
+      "correctIndex": 1,
+      "explanation": "Urapidyl podaje się powoli dożylnie u pacjenta w pozycji leżącej z jednoczesnym monitorowaniem ciśnienia tętniczego, ponieważ obniżenie RR następuje zwykle już w ciągu 5 minut.",
+      "source": "ChPL urapidyl, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (pkt 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-095",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "podanie-drotaweryny-iv-na-stojaco-szybko",
+      "commonErrorNote": "Podanie dożylnej drotaweryny u pacjenta siedzącego lub stojącego, mimo ryzyka spadku ciśnienia tętniczego.",
+      "question": "Podajesz dorosłemu 40–80 mg drotaweryny dożylnie w ostrym napadzie kolki nerkowej. Jak należy podać lek wg ChPL?",
+      "options": [
+        "Wyłącznie głęboko domięśniowo, bo podanie dożylne drotaweryny jest zakazane",
+        "W szybkim bolusie dożylnym u pacjenta siedzącego na krześle bez pomiaru RR",
+        "Powoli i.v. (ok. 30 s) u pacjenta leżącego z uwagi na ryzyko hipotonii",
+        "Wyłącznie we wlewie 1-godzinnym po rozcieńczeniu w 500 ml 0,9% NaCl"
+      ],
+      "correctIndex": 2,
+      "explanation": "W ostrym napadzie kolki nerkowej lub żółciowej drotawerynę (40–80 mg) podaje się powoli dożylnie (ok. 30 s) u pacjenta w pozycji leżącej ze względu na ryzyko obniżenia ciśnienia tętniczego.",
+      "source": "ChPL drotaweryna, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (pkt 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-096",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "srednie",
+      "commonErrorTag": "zbyt-szybkie-podanie-metoprololu-iv",
+      "commonErrorNote": "Wstrzykiwanie 5 mg metoprololu i.v. w kilka sekund zamiast 1–2 mg/min przy monitorowaniu EKG i RR.",
+      "question": "Dorosły ze stabilnym częstoskurczem nadkomorowym otrzymuje metoprolol dożylnie. Jaka jest dawka początkowa i tempo podania wg ChPL?",
+      "options": [
+        "1 mg i.v. powtarzane co 30 minut bez konieczności monitorowania EKG i RR",
+        "15 mg w pojedynczym szybkim bolusie dożylnym podanym w ciągu 15 sekund",
+        "50 mg i.v. jednorazowo w rozcieńczeniu 100 ml 0,9% NaCl przez 10 minut",
+        "5 mg powoli i.v. (1–2 mg/min) pod kontrolą EKG i RR (powtarzać co 5 min)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Według ChPL metoprolol i.v. w częstoskurczach podaje się w dawce początkowej 5 mg powoli (1–2 mg/min) przy ciągłym monitorowaniu EKG i RR, w razie potrzeby powtarzając co 5 minut (zwykle wystarcza 10–15 mg).",
+      "source": "ChPL metoprolol, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (pkt 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-097",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "pulapka",
+      "commonErrorTag": "podanie-nierozcienczonego-klonazepamu-do-malej-zyly",
+      "commonErrorNote": "Wstrzykiwanie nierozcieńczonego klonazepamu do drobnej żyły grzbietu ręki zamiast po rozcieńczeniu powoli do dużej żyły.",
+      "question": "Przygotowujesz klonazepam i.v. (1 mg u dorosłego) w stanie padaczkowym. Jaka zasada podania obowiązuje wg ChPL?",
+      "options": [
+        "Po uprzednim rozcieńczeniu, powoli dożylnie do dużej żyły podłokciowej",
+        "Nierozcieńczony w szybkim bolusie do drobnej żyły na grzbiecie dłoni",
+        "Wyłącznie w 100 ml 5% glukozy podane w szybkim wlewie w ciągu 10 sekund",
+        "Wyłącznie bez rozcieńczania głęboko domięśniowo, nigdy drogą dożylną"
+      ],
+      "correctIndex": 0,
+      "explanation": "Klonazepam do wstrzykiwań wymaga uprzedniego rozcieńczenia i powolnego podania do dużej żyły (np. podłokciowej), aby ograniczyć ryzyko podrażnienia żyły, zakrzepowego zapalenia i depresji oddechu.",
+      "source": "ChPL klonazepam, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (pkt 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-098",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "zbyt-szybkie-podanie-hydrokortyzonu",
+      "commonErrorNote": "Szybkie wstrzykiwanie dużych dawek hydrokortyzonu i.v. zamiast powolnego podania przez 1–10 minut po rozpuszczeniu proszku.",
+      "question": "Dorosły wymaga dożylnego podania hydrokortyzonu (100–250 mg wg ChPL, w stanach ciężkich 100–500 mg). Jak należy go podać po rozpuszczeniu proszku w rozpuszczalniku?",
+      "options": [
+        "W szybkim, nierozcieńczonym bolusie dożylnym trwającym 3–5 sekund",
+        "W powolnym wstrzyknięciu i.v. przez 1–10 minut (lub w infuzji i.v.)",
+        "Wyłącznie podjęzykowo po rozpuszczeniu proszku w 2 ml rozpuszczalnika",
+        "Bez rozpuszczania proszku, bezpośrednio z gotowej ampułkostrzykawki"
+      ],
+      "correctIndex": 1,
+      "explanation": "Po rozpuszczeniu proszku w dołączonym rozpuszczalniku hydrokortyzon podaje się w powolnym wstrzyknięciu dożylnym (1–10 min), infuzji dożylnej lub domięśniowo.",
+      "source": "ChPL hydrokortyzon, proszek i rozpuszczalnik do sporządzania roztworu do wstrzykiwań, RPL (pkt 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-099",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "szybki-bolus-deksametazonu-iv",
+      "commonErrorNote": "Podawanie deksametazonu w szybkim bolusie i.v., co powoduje u pacjenta silne, nieprzyjemne pieczenie okolicy krocza i dyskomfort.",
+      "question": "Jakie są zasady podawania deksametazonu (roztwór do wstrzykiwań) dorosłemu pacjentowi wg ChPL?",
+      "options": [
+        "Szybki bolus dożylny w 5 sekund, aby przyspieszyć działanie przeciwobrzękowe",
+        "Wyłącznie wziewnie w nebulizacji po rozcieńczeniu w 3 ml 0,9% NaCl",
+        "Powoli i.v., we wlewie lub głęboko i.m.; unikać szybkiego wstrzyknięcia i.v.",
+        "Wyłącznie po teletransmisji 12-odprowadzeniowego EKG i konsultacji lekarza"
+      ],
+      "correctIndex": 2,
+      "explanation": "Deksametazon podaje się powoli dożylnie, we wlewie kroplowym lub głęboko domięśniowo — należy unikać szybkiego wstrzyknięcia dożylnego.",
+      "source": "ChPL deksametazon, roztwór do wstrzykiwań, Rejestr Produktów Leczniczych (pkt 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-100",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "pulapka",
+      "commonErrorTag": "mylenie-heparyny-z-p2y12-w-teletransmisji",
+      "commonErrorNote": "Błędne przekonanie, że heparyna sodowa wymaga ustawowej teletransmisji EKG jak klopidogrel, prasugrel i tikagrelor.",
+      "question": "Które z poniższych stwierdzeń o heparynie sodowej w ZRM „P” jest PRAWDZIWE w świetle Dz.U. 2025 poz. 576 i ChPL?",
+      "options": [
+        "Heparynę sodową ratownik podaje wyłącznie po teletransmisji EKG i konsultacji",
+        "Heparynę sodową podaje się w ZRM wyłącznie głęboko domięśniowo w pośladek",
+        "Heparyna sodowa została wykreślona z wykazu leków ratownika medycznego",
+        "Jest w Zał. nr 1 (Lp. 22) do samodzielnego podania (ChPL: np. 5000 j.m. i.v.)"
+      ],
+      "correctIndex": 3,
+      "explanation": "W Załączniku nr 1 pkt 31 (tabela, Lp. 22) do Dz.U. 2025 poz. 576 widnieje Heparinum natricum (roztwór do wstrzykiwań) bez warunku teletransmisji — wymóg teletransmisji EKG i konsultacji lekarza dotyczy wyłącznie trzech doustnych inhibitorów P2Y12 (klopidogrel Lp. 10, prasugrel Lp. 41a, tikagrelor Lp. 45). Wykaz nie określa dawek ani drogi podania (dawkę i drogę wyznacza ChPL / aktualna wiedza medyczna, m.in. 5000 j.m. i.v. w OZW; w praktyce często uzgadniane podczas konsultacji kardiologicznej).",
+      "source": "Dz.U. 2025 poz. 576, Zał. nr 1 pkt 31, tabela Lp. 22 (https://www.dziennikustaw.gov.pl/DU/2025/576); ChPL heparyna sodowa, roztwór do wstrzykiwań, RPL (pkt 4.2).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-101",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "srednie",
+      "commonErrorTag": "bledna-dawka-nasycajaca-tikagreloru",
+      "commonErrorNote": "Podanie jednej tabletki 90 mg tikagreloru zamiast pełnej dawki nasycającej 180 mg po konsultacji z lekarzem oceniającym EKG.",
+      "question": "Po teletransmisji EKG w OZW lekarz dyżurny pracowni hemodynamiki zleca dawkę nasycającą tikagreloru. Ile wynosi prawidłowa dawka nasycająca dla dorosłego wg ChPL?",
+      "options": [
+        "180 mg (2 tabletki po 90 mg)",
+        "90 mg (1 tabletka)",
+        "300 mg (jak kwas acetylosalicylowy)",
+        "600 mg"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pojedyncza dawka nasycająca tikagreloru w OZW wynosi 180 mg (2 tabletki po 90 mg) doustnie; w ZRM „P” lek wolno podać wyłącznie po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis.",
+      "source": "ChPL tikagrelor, tabletki 90 mg, Rejestr Produktów Leczniczych (pkt 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-102",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "pulapka",
+      "commonErrorTag": "rutynowe-podawanie-nahco3-w-nzk",
+      "commonErrorNote": "Rutynowe podawanie wodorowęglanu sodu w każdym przedłużającym się NZK mimo braku wskazań szczególnych.",
+      "question": "Kiedy w zatrzymaniu krążenia rozważa się podanie 8,4% roztworu wodorowęglanu sodu (1 ml = 1 mmol) zamiast rutynowego stosowania?",
+      "options": [
+        "Rutynowo po każdych 10 minutach przedłużającej się RKO niezależnie od rytmu",
+        "W szczególnych wskazaniach: NZK z ciężką hiperkaliemią lub zatrucie TCA",
+        "Zawsze profilaktycznie przed pierwszą defibrylacją w migotaniu komór (VF)",
+        "W każdym przypadku ciężkiej hipoglikemii z towarzyszącą kwasicą mleczanową"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rutynowe podawanie wodorowęglanu sodu w NZK nie jest zalecane (może nasilać kwasicę wewnątrzkomórkową i przesuwać krzywą dysocjacji hemoglobiny). Rozważa się go w sytuacjach szczególnych, np. w hiperkaliemii i zatruciu TCA.",
+      "source": "ERC 2025 ALS / Special Circumstances; ChPL wodorowęglan sodu 8,4%, RPL. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-103",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "srednie",
+      "commonErrorTag": "rutynowe-podanie-tietylperazyny-iv-lub-dziecku",
+      "commonErrorNote": "Rutynowe podawanie tietylperazyny dożylnie lub dzieciom poniżej 15 lat mimo ostrzeżeń w ChPL.",
+      "question": "Które zdanie o stosowaniu tietylperazyny (6,5 mg) w nudnościach i wymiotach jest zgodne z ChPL?",
+      "options": [
+        "Podaje się wyłącznie w szybkim bolusie dożylnym w 10 sekund u każdego dorosłego",
+        "Jest lekiem pierwszego wyboru dożylnego u dzieci od 2. roku życia w wymiotach",
+        "Preferowane jest i.m. lub czopek; i.v. tylko wyjątkowo; nie zaleca się <15 r.ż.",
+        "Wymaga wcześniejszej teletransmisji 12-odprowadzeniowego EKG przed podaniem"
+      ],
+      "correctIndex": 2,
+      "explanation": "Według ChPL tietylperazynę (6,5 mg 1–3×/d) podaje się domięśniowo lub w czopku; drogę dożylną ogranicza się wyłącznie do sytuacji wyjątkowych, a u dzieci poniżej 15. roku życia lek nie jest zalecany.",
+      "source": "ChPL tietylperazyna, roztwór do wstrzykiwań i czopki, Rejestr Produktów Leczniczych (pkt 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-104",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "pulapka",
+      "commonErrorTag": "kaptopryl-w-stanie-naglym-z-chpl",
+      "commonErrorNote": "Traktowanie kaptoprylu podjęzykowego jak oficjalnego schematu ChPL w przełomie nadciśnieniowym zamiast świadomego wyboru drogi i leku.",
+      "question": "Pacjent ma bezobjawowy wzrost ciśnienia tętniczego, a w torbie ZRM masz kaptopryl w tabletkach. Jaką drogę podania i jaki zapis o stanach nagłych zawiera ChPL kaptoprylu?",
+      "options": [
+        "ChPL przewiduje wyłącznie podanie podjęzykowe w dawkach powtarzanych co 5 min",
+        "Kaptopryl jest przeciwwskazany u dorosłych z jakimkolwiek nadciśnieniem",
+        "ChPL przewiduje rozpuszczenie tabletki w 0,9% NaCl i podanie drogą dożylną",
+        "ChPL przewiduje podanie doustne i brak schematu dla stanów nagłych (tu leki i.v.)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Według ChPL kaptopryl w tabletkach podaje się doustnie i brak w nim dawkowania dla stanów nagłych. W prawdziwym stanie nagłym z uszkodzeniem narządowym w ZRM sięga się po kontrolowane leczenie dożylne (np. urapidyl).",
+      "source": "ChPL kaptopryl, tabletki, Rejestr Produktów Leczniczych (pkt 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-105",
+      "area": "leki",
+      "areaLabel": "Torba ZRM: dawki, drogi i pułapki",
+      "difficulty": "srednie",
+      "commonErrorTag": "rutynowe-koloidy-zamiast-krystaloidow",
+      "commonErrorNote": "Sięganie w pierwszej kolejności po płyny koloidowe (HES/żelatyna) zamiast zbilansowanych krystaloidów lub podawanie początkowej objętości HES zbyt szybko.",
+      "question": "Jakie jest miejsce płynów koloidowych (skrobia hydroksyetylowana, żelatyna modyfikowana) w płynoterapii ZRM wg ChPL?",
+      "options": [
+        "Tylko gdy same krystaloidy nie wystarczą; pierwsze 10–20 ml HES podawać powoli",
+        "Stanowią płyn pierwszego wyboru w każdym łagodnym odwodnieniu przed krystaloidem",
+        "Podaje się bez limitu objętościowego, także w dawkach powyżej 60 ml/kg/dobę",
+        "Są preferowane u pacjentów z ciężką sepsą, wstrząsem septycznym i niewydolnością nerek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Koloidy stosuje się wyłącznie wtedy, gdy same krystaloidy nie wystarczają do wyrównania hipowolemii (HES: najmniejsza skuteczna dawka, maks. 30 ml/kg/dobę; pierwsze 10–20 ml powoli z obserwacją pod kątem reakcji anafilaktoidalnej).",
+      "source": "ChPL skrobia hydroksyetylowana i ChPL żelatyna modyfikowana, RPL (pkt 4.1, 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 20,
+      "active": false,
+      "reviewNote": "Dopuszczenie preparatów HES (skrobia hydroksyetylowana) w UE zawieszone w 2022 r. — wyłączono z losowania do decyzji recenzenta."
+    },
+    {
+      "id": "qp-106",
+      "area": "toksykologia",
+      "areaLabel": "Toksykologia i zatrucia w ZRM",
+      "difficulty": "pulapka",
+      "commonErrorTag": "ufanie-spo2-w-zatruciu-co",
+      "commonErrorNote": "Wykluczanie zatrucia tlenkiem węgla na podstawie wyniku SpO2 99% ze standardowego pulsoksymetru.",
+      "question": "Domownik znaleziony w łazience z piecykiem gazowym ma ból głowy, nudności i zawroty, ale standardowy pulsoksymetr wskazuje SpO2 99%. Jak interpretujesz ten wynik?",
+      "options": [
+        "Zatrucie tlenkiem węgla (CO) jest wykluczone i tlenoterapia nie jest potrzebna",
+        "Wynik fałszywie prawidłowy (COHb); podaj 100% tlen przez maskę z rezerwuarem",
+        "Wystarczy tlenoterapia o małym przepływie 2 l/min przez wąsy tlenowe",
+        "Należy natychmiast podać nalokson 0,4 mg i.v. i odstąpić od tlenoterapii"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zwykły pulsoksymetr zawyża saturację w zatruciu CO, ponieważ nie rozróżnia hemoglobiny utlenowanej od karboksyhemoglobiny. Leczeniem pierwszego rzutu po ewakuacji ze strefy skażonej jest tlen w maksymalnym stężeniu (maska z rezerwuarem).",
+      "source": "ERC 2025 Special Circumstances (zatrucia); zasady postępowania w zatruciu CO. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-107",
+      "area": "toksykologia",
+      "areaLabel": "Toksykologia i zatrucia w ZRM",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "wejscie-do-strefy-co-bez-zabezpieczenia",
+      "commonErrorNote": "Rozpoczynanie badania i RKO w zamkniętej łazience z ulatniającym się tlenkiem węgla, co naraża sam zespół ZRM na zatrucie.",
+      "question": "Po wejściu na klatkę schodową w mieszkaniu z dwoma nieprzytomnymi osobami uruchamia się osobisty detektor CO ratownika (alarm wysoki). Co robisz?",
+      "options": [
+        "Wchodzisz szybko po poszkodowanych na wstrzymanym oddechu bez sprzętu ODO",
+        "Otwierasz okno na klatce schodowej i rozpoczynasz RKO wewnątrz mieszkania",
+        "Wycofujesz zespół, zgłaszasz dyspozytorowi i wzywasz PSP w aparatach ODO",
+        "Zakładasz zwykłą maseczkę chirurgiczną lub FFP2 i przystępujesz do badania"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bezpieczeństwo zespołu jest absolutnym priorytetem. ZRM nie posiada aparatów ochrony dróg oddechowych — przy alarmie CO należy wycofać się ze strefy skażonej i wezwać PSP do ewakuacji poszkodowanych.",
+      "source": "ERC 2025 BLS / Special Circumstances (bezpieczeństwo ratownika). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-108",
+      "area": "toksykologia",
+      "areaLabel": "Toksykologia i zatrucia w ZRM",
+      "difficulty": "pulapka",
+      "commonErrorTag": "opoznianie-rko-dla-naloksonu-w-nzk",
+      "commonErrorNote": "Skupianie się na szukaniu dostępu i podaniu naloksonu u pacjenta po opioidach w pełnym zatrzymaniu krążenia zamiast natychmiastowej RKO i wentylacji.",
+      "question": "Pacjent po przedawkowaniu opioidów nie oddycha i nie ma tętna (pełne zatrzymanie krążenia). Co ma najwyższy priorytet w postępowaniu ZRM?",
+      "options": [
+        "Podanie 2 mg naloksonu i.v. jeszcze przed rozpoczęciem uciśnięć klatki piersiowej",
+        "Jednoczesne podanie flumazenilu 0,5 mg i.v. razem z pierwszą dawką naloksonu",
+        "Odczekanie 3 minut na działanie naloksonu donosowego przed rozpoczęciem RKO",
+        "Natychmiastowa RKO i wentylacja z tlenem wg ALS (nalokson nie zastępuje RKO)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nalokson jest kluczowy w depresji oddechu z zachowanym krążeniem. Gdy doszło już do pełnego NZK, priorytetem jest niezwłoczna wysokiej jakości RKO i wentylacja z tlenem (w ERC 2025 brak dowodów na przewagę rutynowego naloksonu nad standardowym ALS w pełnym NZK).",
+      "source": "ERC 2025 Special Circumstances (zatrucie opioidami). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-109",
+      "area": "toksykologia",
+      "areaLabel": "Toksykologia i zatrucia w ZRM",
+      "difficulty": "srednie",
+      "commonErrorTag": "zostawienie-pacjenta-po-naloksonie-bez-obserwacji",
+      "commonErrorNote": "Zakończenie interwencji bez uświadomienia pacjentowi ryzyka nawrotu bezdechu, bo nalokson działa krócej niż wiele opioidów.",
+      "question": "Po podaniu naloksonu pacjent po przedawkowaniu metadonu lub opioidów o przedłużonym działaniu odzyskał przytomność i prawidłowy oddech. Dlaczego wymaga dalszej obserwacji szpitalnej?",
+      "options": [
+        "Nalokson działa krócej niż wiele opioidów — możliwy nawrót depresji oddechu",
+        "Nalokson uszkadza kanaliki nerkowe i wymaga pilnego monitorowania diurezy",
+        "Nalokson wywołuje opóźnioną, ciężką hiperglikemię po 2–3 godzinach od dawki",
+        "Obserwacja szpitalna jest zbędna, jeśli pacjent wstał i ma prawidłowe SpO2"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nalokson działa stosunkowo krótko (ok. 30–60 min), znacznie krócej niż np. metadon czy opioidy o przedłużonym uwalnianiu. Grozi to nawrotem depresji oddechu (re-narkotyzacją), dlatego pacjent wymaga obserwacji w szpitalu.",
+      "source": "ChPL nalokson, roztwór do wstrzykiwań, RPL (pkt 4.4); ERC 2025 Special Circumstances. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-110",
+      "area": "toksykologia",
+      "areaLabel": "Toksykologia i zatrucia w ZRM",
+      "difficulty": "pulapka",
+      "commonErrorTag": "nierozpoznanie-kardiotoksycznosci-tca",
+      "commonErrorNote": "Przeoczenie poszerzenia zespołów QRS w zatruciu trójpierścieniowymi lekami przeciwdepresyjnymi (TCA) i brak rozważenia wodorowęglanu sodu.",
+      "question": "Pacjent po celowym spożyciu dużej dawki trójpierścieniowego leku przeciwdepresyjnego (TCA) jest splątany, ma tachykardię 135/min, a na EKG zespoły QRS poszerzyły się powyżej 0,10–0,12 s. Który lek z torby ZRM jest kluczowy w tej kardiotoksyczności?",
+      "options": [
+        "Amiodaron 300 mg w 5% glukozie i.v.",
+        "8,4% wodorowęglan sodu (NaHCO3) i.v.",
+        "Flumazenil 0,5 mg w wolnym bolusie i.v.",
+        "Atropina 1 mg w szybkim bolusie i.v."
+      ],
+      "correctIndex": 1,
+      "explanation": "W zatruciu TCA blokada kanałów sodowych powoduje poszerzenie QRS i grozi groźnymi arytmiami komorowymi. Kluczowym lekiem kardioprotekcyjnym jest wodorowęglan sodu i.v. (alkalizacja i ładunek sodu), a leków wydłużających QT/QRS należy unikać.",
+      "source": "ERC 2025 Special Circumstances (zatrucie TCA); Dz.U. 2025 poz. 576 (Zał. nr 1). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-111",
+      "area": "toksykologia",
+      "areaLabel": "Toksykologia i zatrucia w ZRM",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "prowokowanie-wymiotow-po-substancji-zracej",
+      "commonErrorNote": "Prowokowanie wymiotów lub próba chemicznego zobojętniania kwasu/ługu, co powoduje ponowne oparzenie przełyku i reakcję egzotermiczną.",
+      "question": "Dorosły przypadkowo wypił płynny środek do udrażniania rur (silna zasada). Skarży się na silny ból w jamie ustnej i za mostkiem. Które działanie w ZRM jest BEZWZGLĘDNIE przeciwwskazane?",
+      "options": [
+        "Ocena drożności dróg oddechowych i obserwacja pod kątem obrzęku krtani",
+        "Zabezpieczenie opakowania lub nazwy środka do przekazania w szpitalu",
+        "Prowokowanie wymiotów i podawanie substancji zobojętniających (np. octu)",
+        "Założenie dostępu dożylnego i podanie leczenia przeciwbólowego zgodnie ze stanem pacjenta"
+      ],
+      "correctIndex": 2,
+      "explanation": "Po spożyciu substancji żrących prowokowanie wymiotów powoduje wtórne oparzenie przełyku i ryzyko zachłyśnięcia, a próby zobojętniania wywołują reakcję egzotermiczną pogłębiającą martwicę tkanek.",
+      "source": "Zasady postępowania w zatruciach substancjami żrącymi w ZRM; ERC 2025 First Aid / Special Circumstances. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-112",
+      "area": "toksykologia",
+      "areaLabel": "Toksykologia i zatrucia w ZRM",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "pominiecie-glikemii-u-nietrzezwego",
+      "commonErrorNote": "Przypisywanie śpiączki lub splątania wyłącznie wyczuwalnemu zapachowi alkoholu bez oznaczenia glikemii.",
+      "question": "ZRM wezwano do 48-letniego mężczyzny leżącego na ławce, silnie czuć od niego alkohol, reaguje tylko na ból (GCS 8). Które badanie przyłóżkowe musisz wykonać obowiązkowo już w pierwszej ocenie?",
+      "options": [
+        "Wyłącznie ocenę szerokości źrenic bez dalszych pomiarów",
+        "Pomiar temperatury obwodowej na grzbiecie dłoni pacjenta",
+        "Próbę pionizacji i oceny chodu przed włożeniem do karetki",
+        "Oznaczenie stężenia glukozy we krwi włośniczkowej"
+      ],
+      "correctIndex": 3,
+      "explanation": "Alkohol hamuje glukoneogenezę i jest częstą przyczyną ciężkiej hipoglikemii. U każdego pacjenta z zaburzeniami świadomości i zapachem alkoholu trzeba bezwzględnie zmierzyć glikemię oraz wykluczyć uraz głowy.",
+      "source": "Zasady postępowania ZRM w zaburzeniach świadomości; Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-113",
+      "area": "toksykologia",
+      "areaLabel": "Toksykologia i zatrucia w ZRM",
+      "difficulty": "srednie",
+      "commonErrorTag": "rutynowy-flumazenil-w-zatruciu-benzodiazepinami",
+      "commonErrorNote": "Rutynowe podawanie flumazenilu pacjentowi z sennością po benzodiazepinach, ale z wydolnym oddechem, mimo ryzyka drgawek z odstawienia.",
+      "question": "Pacjentka leczona przewlekle z powodu lęku zażyła nadmierną dawkę benzodiazepin. Jest senna, ale budzi się na głos, oddycha 14/min, SpO2 97%, ciśnienie prawidłowe. Jakie jest właściwe postępowanie?",
+      "options": [
+        "Leczenie wspomagające, kontrola ABCDE i transport — bez rutynowego flumazenilu",
+        "Profilaktyczne podanie naloksonu 2 mg i.v. na wypadek zatrucia mieszanego",
+        "Sprowokowanie wymiotów przed transportem w celu ograniczenia wchłaniania",
+        "Natychmiastowe podanie flumazenilu 1 mg i.v., aby całkowicie ją wybudzić"
+      ],
+      "correctIndex": 0,
+      "explanation": "W izolowanym zatruciu benzodiazepinami z zachowanym wydolnym oddechem podstawą jest leczenie objawowe i monitorowanie. Flumazenil u osób przewlekle przyjmujących benzodiazepiny (lub w zatruciach mieszanych) może wywołać oporne drgawki.",
+      "source": "ChPL flumazenil, roztwór do wstrzykiwań, RPL (pkt 4.4); ERC 2025 Special Circumstances. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-114",
+      "area": "toksykologia",
+      "areaLabel": "Toksykologia i zatrucia w ZRM",
+      "difficulty": "srednie",
+      "commonErrorTag": "brak-monitorowania-ekg-i-temperatury-w-pobudzeniu-toksycznym",
+      "commonErrorNote": "Traktowanie silnego pobudzenia po stymulantach wyłącznie jak problemu behawioralnego bez oceny hipertermii i EKG.",
+      "question": "Młody mężczyzna po zażyciu nieznanych stymulantów jest skrajnie pobudzony, zlany potem, ma HR 155/min i drżenia mięśniowe. Oprócz bezpieczeństwa zespołu i rozważenia benzodiazepin, co jest szczególnie groźnym powikłaniem do wczesnego wykrycia?",
+      "options": [
+        "Głęboka hipotermia poniżej 32°C i spowolnienie oddechu",
+        "Ciężka hipertermia, zaburzenia rytmu serca i rabdomioliza",
+        "Izolowana bradykardia zatokowa wymagająca elektrostymulacji",
+        "Nagła niedoczynność tarczycy z obrzękiem śluzowatym skóry"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zatrucia stymulantami (sympatykomimetykami) grożą gwałtownym wzrostem temperatury ciała (hipertermią), tachyarytmiami, przełomem nadciśnieniowym i rozpadem mięśni — wymagają monitorowania EKG, temperatury, chłodzenia i sedacji benzodiazepinami.",
+      "source": "ERC 2025 Special Circumstances (zatrucia sympatykomimetykami / hipertermia). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-115",
+      "area": "toksykologia",
+      "areaLabel": "Toksykologia i zatrucia w ZRM",
+      "difficulty": "srednie",
+      "commonErrorTag": "bagatelizowanie-opoznionego-obrzeku-pluc-po-gazach",
+      "commonErrorNote": "Uspokajanie pacjenta po ekspozycji na drażniące gazy (np. chlor, opary chemii gospodarczej) bez uprzedzenia o ryzyku opóźnionego obrzęku płuc.",
+      "question": "Pracownik warsztatu po krótkiej ekspozycji na drażniące opary chemiczne miał silny kaszel i łzawienie, które po wyjściu na świeże powietrze częściowo ustąpiły. Dlaczego nie należy lekceważyć tego zgłoszenia?",
+      "options": [
+        "Ponieważ każda ekspozycja wymaga natychmiastowego podania 2 mg atropiny i.v.",
+        "Ponieważ drażniące opary chemiczne powodują wyłącznie opóźnione oparzenia skóry",
+        "Ponieważ może rozwinąć się opóźniony toksyczny obrzęk płuc po kilku godzinach",
+        "Ponieważ u każdego pacjenta wywołują wyłącznie niegroźny, przejściowy nieżyt"
+      ],
+      "correctIndex": 2,
+      "explanation": "Po inhalacji drażniących gazów i oparów (zwłaszcza słabiej rozpuszczalnych w wodzie) objawy ze strony dolnych dróg oddechowych oraz toksyczny obrzęk płuc mogą narastać z opóźnieniem — konieczna jest ocena oddechowa, tlenoterapia w razie potrzeby i obserwacja szpitalna.",
+      "source": "Zasady postępowania w zatruciach wziewnych w ZRM; ERC 2025 Special Circumstances. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-116",
+      "area": "oddech",
+      "areaLabel": "Układ oddechowy, tlenoterapia i odma",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "zbyt-wysoki-cel-spo2-w-pochp",
+      "commonErrorNote": "Podawanie 15 l/min tlenu do SpO2 99–100% pacjentowi z zaostrzeniem POChP, co zwiększa ryzyko hiperkapnii i kwasicy oddechowej.",
+      "question": "68-letni pacjent z rozpoznanym zaostrzeniem POChP (grupa ryzyka niewydolności hiperkapnicznej) ma SpO2 83%. Jaki jest docelowy zakres SpO2 podczas miareczkowanej tlenoterapii w ZRM?",
+      "options": [
+        "98–100%",
+        "94–98%",
+        "80–84%",
+        "88–92%"
+      ],
+      "correctIndex": 3,
+      "explanation": "U pacjentów z zaostrzeniem POChP i ryzykiem hiperkapnii tlen miareczkuje się do docelowego SpO2 88–92% (zgodnie z GOLD 2025 i BTS), aby skorygować hipoksemię bez nasilenia retencji CO2.",
+      "source": "GOLD 2025; BTS Guideline for Oxygen Use in Adults in Healthcare and Emergency Settings (2017).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-117",
+      "area": "oddech",
+      "areaLabel": "Układ oddechowy, tlenoterapia i odma",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "hiperoksja-po-rosc-lub-u-pacjenta-bez-pochp",
+      "commonErrorNote": "Utrzymywanie 100% tlenu i SpO2 100% u stabilnego pacjenta po ROSC z wiarygodnym odczytem pulsoksymetru zamiast miareczkowania do 94–98%.",
+      "question": "U dorosłego pacjenta bez POChP po powrocie spontanicznego krążenia (ROSC) pulsoksymetr daje wiarygodny odczyt. Do jakiego zakresu SpO2 należy miareczkować tlenoterapię?",
+      "options": [
+        "94–98%",
+        "88–92%",
+        "Zawsze 100% niezależnie od odczytu",
+        "85–90%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Po ROSC (gdy SpO2 można wiarygodnie zmierzyć) należy unikać zarówno hipoksemii, jak i hiperoksji — docelowy zakres SpO2 wynosi 94–98%.",
+      "source": "ERC 2025 Post-Resuscitation Care; ChPL tlen medyczny, RPL. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-118",
+      "area": "oddech",
+      "areaLabel": "Układ oddechowy, tlenoterapia i odma",
+      "difficulty": "srednie",
+      "commonErrorTag": "bledna-dawka-salbutamolu-w-nebulizacji",
+      "commonErrorNote": "Podawanie zbyt małej (np. 0,5 mg) lub absurdalnie zawyżonej dawki salbutamolu w rutynowej nebulizacji w skurczu oskrzeli.",
+      "question": "Dorosły z ciężkim skurczem oskrzeli (napad astmy / zaostrzenie POChP) wymaga nebulizacji salbutamolu. Jaka jest standardowa pojedyncza dawka do nebulizacji wg ChPL?",
+      "options": [
+        "0,25–0,5 mg",
+        "2,5–5 mg",
+        "15–20 mg (dawka standardowa w astmie)",
+        "50 mg"
+      ],
+      "correctIndex": 1,
+      "explanation": "Według ChPL w ciężkim skurczu oskrzeli u dorosłych standardowa dawka salbutamolu do nebulizacji wynosi 2,5–5 mg (wyższe dawki 10–20 mg w nebulizacji stosuje się w algorytmie hiperkaliemii).",
+      "source": "ChPL salbutamol, roztwór do nebulizacji (1 mg/ml), RPL (id 9060, pkt 4.2); GOLD 2025; Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-119",
+      "area": "oddech",
+      "areaLabel": "Układ oddechowy, tlenoterapia i odma",
+      "difficulty": "srednie",
+      "commonErrorTag": "budezonid-zamiast-salbutamolu-w-skurczu-oskrzeli",
+      "commonErrorNote": "Podanie samego budezonidu w nebulizacji zamiast szybko działającego leku rozszerzającego oskrzela (salbutamolu) w ostrym skurczu oskrzeli.",
+      "question": "Pacjent ma ostry napad duszności z nasilonymi świstami wydechowymi. Dlaczego sam budezonid w nebulizacji NIE zastępuje salbutamolu jako leczenia pierwszego rzutu?",
+      "options": [
+        "Ponieważ budezonid jest antybiotykiem wziewnym o działaniu bakteriobójczym",
+        "Ponieważ budezonidu w nebulizacji nie wolno w ogóle podawać osobom dorosłym",
+        "Ponieważ jako GKS działa wolniej przeciwzapalnie — nie znosi od razu skurczu",
+        "Ponieważ budezonid silnie obkurcza oskrzela i zawsze nasila świsty wydechowe"
+      ],
+      "correctIndex": 2,
+      "explanation": "W ostrym skurczu oskrzeli pierwszorzutowo podaje się szybko działający lek rozkurczający oskrzela (salbutamol), natomiast budezonid (GKS wziewny) lub GKS ogólnoustrojowe pełnią rolę przeciwzapalną o wolniejszym początku działania.",
+      "source": "ChPL budezonid, zawiesina do nebulizacji, RPL (id 8974); ChPL salbutamol, RPL (id 9060); GOLD 2025.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-120",
+      "area": "oddech",
+      "areaLabel": "Układ oddechowy, tlenoterapia i odma",
+      "difficulty": "pulapka",
+      "commonErrorTag": "mylna-interpretacja-cichej-klatki-w-astmie",
+      "commonErrorNote": "Uznanie zniknięcia świstów nad polami płucnymi w ciężkim napadzie astmy za oznakę poprawy, gdy w rzeczywistości oznacza to krytyczną obturację („cichą klatkę”).",
+      "question": "Pacjent w ciężkim napadzie astmy po 10 minutach przestał głośno świstać, stał się senny, oddycha płytko, SpO2 spadło do 85%, a osłuchowo szmer pęcherzykowy i świsty są niemal niesłyszalne. Co to oznacza?",
+      "options": [
+        "Skurcz oskrzeli ustąpił po lekach, a pacjent uspokaja się i zasypia ze zmęczenia",
+        "Poprawę wentylacji pozwalającą na bezpieczne przerwanie tlenoterapii w karetce",
+        "Prawidłową, oczekiwaną odpowiedź na podany wcześniej lek uspokajający lub tlen",
+        "„Cichą klatkę piersiową” — skrajną obturację i groźbę zatrzymania oddechu"
+      ],
+      "correctIndex": 3,
+      "explanation": "Zniknięcie świstów przy jednoczesnym pogorszeniu stanu świadomości i hipoksemii to „cicha klatka piersiowa” — przepływ powietrza jest tak mały, że nie generuje nawet świstów. To stan bezpośredniego zagrożenia życia.",
+      "source": "ERC 2025 Special Circumstances (ciężka astma). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-121",
+      "area": "oddech",
+      "areaLabel": "Układ oddechowy, tlenoterapia i odma",
+      "difficulty": "srednie",
+      "commonErrorTag": "pominiecie-magnezu-w-ciezkiej-astmie",
+      "commonErrorNote": "Zapominanie o siarczanie magnezu i.v. w ciężkim, opornym na salbutamol napadzie astmy lub podanie go w szybkim bolusie zamiast w 20 minut.",
+      "question": "Dorosły w ciężkim napadzie astmy nie odpowiada dostatecznie na salbutamol w nebulizacji. Z wykazu ZRM rozważasz siarczan magnezu i.v. Jaka jest dawka i czas podania wg ChPL?",
+      "options": [
+        "1,2–2 g i.v. powoli we wlewie przez ok. 20 minut",
+        "10 g i.v. w szybkim bolusie w ciągu 30 sekund",
+        "0,2 g głęboko domięśniowo w mięsień pośladkowy",
+        "Siarczan magnezu jest przeciwwskazany w astmie"
+      ],
+      "correctIndex": 0,
+      "explanation": "Według ChPL w ostrym, ciężkim napadzie astmy u dorosłych siarczan magnezu podaje się dożylnie w dawce 1,2–2 g w powolnym wlewie trwającym 20 minut.",
+      "source": "ChPL magnezu siarczan, roztwór do wstrzykiwań, RPL (pkt 4.2); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-122",
+      "area": "oddech",
+      "areaLabel": "Układ oddechowy, tlenoterapia i odma",
+      "difficulty": "pulapka",
+      "commonErrorTag": "hiperwentylacja-i-auto-peep-w-nzk-w-astmie",
+      "commonErrorNote": "Zbyt szybkie i gwałtowne wentylowanie workiem pacjenta w NZK z ciężką astmą/POChP, co nasila pułapkę powietrzną (auto-PEEP) i blokuje powrót żylny.",
+      "question": "Pacjent z ciężkim zaostrzeniem astmy zatrzymał krążenie (PEA). Podczas wentylacji workiem samorozprężalnym czujesz bardzo duży opór, a klatka piersiowa nie zdąży opaść przed kolejnym wdechem. Co jest kluczowym mechanizmem i jak go korygujesz?",
+      "options": [
+        "Zwiększasz częstość wentylacji do 25/min, aby przełamać opór w oskrzelach",
+        "Auto-PEEP — wentyluj wolniej mniejszą objętością, wydłuż wydech, wyklucz odmę",
+        "Podajesz dodatkowy bolus 20% roztworu glukozy i.v. i zwiększasz przepływ tlenu",
+        "Przerywasz uciśnięcia klatki piersiowej na 3 minuty, aby ustabilizować oddech"
+      ],
+      "correctIndex": 1,
+      "explanation": "W NZK w przebiegu ciężkiej astmy lub POChP zbyt szybka wentylacja powoduje narastanie pułapki powietrznej (auto-PEEP), co dławi powrót żylny do serca. Należy wentylować wolniej, umożliwić pełny wydech i wykluczyć odmę prężną.",
+      "source": "ERC 2025 Special Circumstances (astma i POChP w NZK). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-123",
+      "area": "oddech",
+      "areaLabel": "Układ oddechowy, tlenoterapia i odma",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "polozenie-na-plasko-w-obrzeku-pluc",
+      "commonErrorNote": "Układanie pacjenta z kardiogennym obrzękiem płuc na płasko na noszach, co gwałtownie nasila duszność i powrót żylny do przeciążonego krążenia płucnego.",
+      "question": "72-letni pacjent z ciężką dusznością, trzeszczeniami nad obu polami płucnymi, SpO2 86% i RR 185/105 mmHg (kardiogenny obrzęk płuc). Jakie ułożenie pacjenta jest najkorzystniejsze podczas udzielania pomocy?",
+      "options": [
+        "Pozycja leżąca na płasko z uniesionymi kończynami dolnymi",
+        "Pozycja Trendelenburga z głową poniżej poziomu tułowia",
+        "Pozycja siedząca lub półsiedząca z opuszczonymi nogami",
+        "Pozycja na brzuchu z głową skręconą na bok bez podparcia"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pozycja siedząca z opuszczonymi nogami zmniejsza powrót żylny (obciążenie wstępne) do serca i poprawia mechanikę oddychania u pacjenta z kardiogennym obrzękiem płuc.",
+      "source": "Zasady postępowania w ostrym kardiogennym obrzęku płuc w ZRM; ESC Acute Heart Failure.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-124",
+      "area": "oddech",
+      "areaLabel": "Układ oddechowy, tlenoterapia i odma",
+      "difficulty": "srednie",
+      "commonErrorTag": "odraczanie-odbarczenia-odmy-preznej-do-rtg",
+      "commonErrorNote": "Zaniechanie odbarczenia igłowego jawnej, niestabilnej hemodynamicznie odmy prężnej na miejscu z obawy przed brakiem potwierdzenia obrazowego.",
+      "question": "Po urazie klatki piersiowej pacjent ma narastającą duszność, SpO2 80%, RR 75/40 mmHg, przepełnione żyły szyjne i brak szmeru pęcherzykowego po prawej stronie. Kiedy podejmujesz decyzję o odbarczeniu odmy prężnej?",
+      "options": [
+        "Dopiero po wykonaniu zdjęcia RTG klatki piersiowej na SOR i ocenie lekarza",
+        "Wyłącznie gdy pacjent straci przytomność i tętno na tętnicy szyjnej (NZK)",
+        "Dopiero po przetoczeniu 2000 ml zbilansowanych krystaloidów drogą dożylną",
+        "Natychmiast na podstawie objawów — to rozpoznanie kliniczne (igła od razu)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Odma prężna z niestabilnością hemodynamiczną jest rozpoznaniem klinicznym — czekanie na diagnostykę obrazową grozi szybkim zatrzymaniem krążenia. Wymaga niezwłocznego odbarczenia igłowego.",
+      "source": "ERC 2025 Special Circumstances (uraz); Dz.U. 2025 poz. 576 (Zał. nr 1). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-125",
+      "area": "oddech",
+      "areaLabel": "Układ oddechowy, tlenoterapia i odma",
+      "difficulty": "pulapka",
+      "commonErrorTag": "szczelne-zaklejenie-odmy-otwartej-bez-kontroli",
+      "commonErrorNote": "Zaklejenie ssącej rany klatki piersiowej szczelnym opatrunkiem z 4 stron bez kontroli, co może przekształcić odmę otwartą w odmę prężną.",
+      "question": "Poszkodowany ma otwartą („ssącą”) ranę klatki piersiowej. Założyłeś opatrunek okluzyjny (zastawkowy / wentylowy), ale po kilku minutach duszność gwałtownie narasta, a ciśnienie spada. Co powinieneś podejrzewać i zrobić natychmiast?",
+      "options": [
+        "Rozwój odmy prężnej — chwilowo rozszczelnij opatrunek, oceń, ew. odbarcz igłą",
+        "Docisnąć opatrunek jeszcze mocniej z czterech stron i nie odklejać go w karetce",
+        "Podać wyłącznie silny lek przeciwbólowy i.v. oraz przyspieszyć transport na SOR",
+        "Zdjąć maskę tlenową i ułożyć pacjenta płasko na plecach z uniesionymi nogami"
+      ],
+      "correctIndex": 0,
+      "explanation": "Każdy opatrunek okluzyjny na ssącej ranie klatki może doprowadzić do przekształcenia odmy otwartej w prężną (zwłaszcza gdy zastawka zatka się krwią). Pierwszym odruchem przy pogorszeniu jest chwilowe uniesienie („odpowietrzenie”) opatrunku i ocena wskazania do odbarczenia.",
+      "source": "Zasady postępowania w urazach klatki piersiowej w ZRM (ITLS/PHTLS); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-126",
+      "area": "triage",
+      "areaLabel": "Triage, zdarzenie masowe i Centrum Urazowe",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "mylenie-zdarzenia-mnogiego-z-masowym",
+      "commonErrorNote": "Traktowanie każdego wypadku z kilkoma poszkodowanymi jak zdarzenia masowego bez odniesienia do bilansu sił i środków.",
+      "question": "Co odróżnia zdarzenie masowe od zdarzenia mnogiego w organizacji działań ratowniczych?",
+      "options": [
+        "Zdarzenie masowe zaczyna się zawsze dokładnie od 5 poszkodowanych na miejscu",
+        "Zapotrzebowanie na MCR przekracza możliwości sił i środków, wymuszając triage",
+        "Zdarzenie mnogie dotyczy wyłącznie wypadków komunikacyjnych w budynkach",
+        "W zdarzeniu masowym nie stosuje się kart segregacyjnych ani opasek koloru"
+      ],
+      "correctIndex": 1,
+      "explanation": "O zdarzeniu masowym decyduje nie sztywna liczba ofiar, lecz dysproporcja między potrzebami poszkodowanych a dostępnymi na miejscu siłami i środkami — w przeciwieństwie do zdarzenia mnogiego, gdzie zasoby wystarczają dla każdego.",
+      "source": "Procedury segregacji medycznej w zdarzeniach masowych (START); materiały szkoleniowe ZRM Trener.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-127",
+      "area": "triage",
+      "areaLabel": "Triage, zdarzenie masowe i Centrum Urazowe",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "brak-komendy-glosowej-na-poczatku-start",
+      "commonErrorNote": "Podbieganie od razu do pierwszego leżącego pacjenta w zdarzeniu masowym bez wydania głośnej komendy wyodrębniającej chodzących (zielonych).",
+      "question": "Jaki jest pierwszy krok segregacji pierwotnej w systemie START po zabezpieczeniu miejsca zdarzenia masowego?",
+      "options": [
+        "Pomiar ciśnienia tętniczego i saturacji wszystkim poszkodowanym po kolei",
+        "Rozpoczęcie 30-minutowej RKO u najbliższego nieoddychającego poszkodowanego",
+        "Głośne polecenie przejścia chodzących w bezpieczne miejsce (grupa ZIELONA)",
+        "Założenie dostępu dożylnego każdemu rannemu leżącemu na miejscu zdarzenia"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pierwszym krokiem algorytmu START jest komenda głosowa odseparowująca poszkodowanych zdolnych do samodzielnego poruszania się — otrzymują oni wstępnie kategorię ZIELONĄ (odroczoną), co pozwala skupić się na leżących.",
+      "source": "Algorytm segregacji pierwotnej START (Simple Triage And Rapid Treatment).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-128",
+      "area": "triage",
+      "areaLabel": "Triage, zdarzenie masowe i Centrum Urazowe",
+      "difficulty": "pulapka",
+      "commonErrorTag": "rozpoczynanie-rko-w-segregacji-pierwotnej-start",
+      "commonErrorNote": "Rozpoczynanie pełnej RKO u dorosłego bez oddechu w trakcie segregacji pierwotnej zdarzenia masowego, co blokuje ratownika kosztem wielu osób z grupy czerwonej.",
+      "question": "W zdarzeniu masowym podczas segregacji pierwotnej START podchodzisz do dorosłego poszkodowanego, który nie oddycha. Po jednorazowym ręcznym udrożnieniu dróg oddechowych oddech nadal nie powraca. Jaką kategorię nadajesz?",
+      "options": [
+        "CZERWONĄ i natychmiast rozpoczynasz pełną resuscytację krążeniowo-oddechową",
+        "ŻÓŁTĄ i wracasz do ponownej oceny oddechu poszkodowanego po upływie 5 minut",
+        "ZIELONĄ, ponieważ brak widocznego krwotoku wyklucza pilną interwencję ZRM",
+        "CZARNĄ (brak szans przy deficycie sił) — bez RKO w segregacji pierwotnej"
+      ],
+      "correctIndex": 3,
+      "explanation": "W algorytmie START u dorosłego, u którego po jednorazowym udrożnieniu dróg oddechowych nie pojawia się własny oddech, nadaje się kategorię CZARNĄ i przechodzi do kolejnego poszkodowanego.",
+      "source": "Algorytm segregacji pierwotnej START (Simple Triage And Rapid Treatment).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-129",
+      "area": "triage",
+      "areaLabel": "Triage, zdarzenie masowe i Centrum Urazowe",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "bledny-prog-oddechow-w-start",
+      "commonErrorNote": "Kwalifikowanie poszkodowanego z częstością oddechów >30/min do kategorii żółtej zamiast czerwonej.",
+      "question": "W segregacji pierwotnej START dorosły poszkodowany nie chodzi, oddycha spontanicznie z częstością 36/min. Jaką kategorię segregacyjną otrzymuje już na tym etapie?",
+      "options": [
+        "CZERWONĄ",
+        "ŻÓŁTĄ",
+        "ZIELONĄ",
+        "CZARNĄ"
+      ],
+      "correctIndex": 0,
+      "explanation": "W algorytmie START (reguła 30–2–może) częstość oddechów powyżej 30/min automatycznie kwalifikuje poszkodowanego do kategorii CZERWONEJ bez potrzeby wykonywania kolejnych testów.",
+      "source": "Algorytm segregacji pierwotnej START (RPM: Respiration >30/min).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-130",
+      "area": "triage",
+      "areaLabel": "Triage, zdarzenie masowe i Centrum Urazowe",
+      "difficulty": "srednie",
+      "commonErrorTag": "pominiecie-tamowania-krwotoku-w-start",
+      "commonErrorNote": "Przekonanie, że w segregacji START nie wolno wykonać żadnego zabiegu — tymczasem udrożnienie dróg oddechowych i szybkie zatamowanie masywnego krwotoku są dozwolone.",
+      "question": "Które z poniższych działań są dopuszczalne bezpośrednio w trakcie segregacji pierwotnej START (trwającej ok. 30–60 s na osobę)?",
+      "options": [
+        "Pełne badanie urazowe, 12-odprowadzeniowe EKG oraz płynoterapia dożylna",
+        "Ręczne udrożnienie dróg oddechowych i szybkie zatamowanie masywnego krwotoku",
+        "Intubacja dotchawicza z kapnografią i opatrzenie wszystkich drobnych otarć",
+        "Wyłącznie założenie opaski segregacyjnej bez jakiegokolwiek badania pacjenta"
+      ],
+      "correctIndex": 1,
+      "explanation": "W segregacji START wykonuje się wyłącznie szybkie, ratujące życie interwencje: jednorazowe udrożnienie dróg oddechowych oraz zatamowanie masywnego krwotoku zewnętrznego (np. opaską uciskową lub bezpośrednim uciskiem).",
+      "source": "Algorytm segregacji pierwotnej START (Simple Triage And Rapid Treatment).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-131",
+      "area": "triage",
+      "areaLabel": "Triage, zdarzenie masowe i Centrum Urazowe",
+      "difficulty": "srednie",
+      "commonErrorTag": "mylenie-kategorii-zoltej-i-czerwonej-w-start",
+      "commonErrorNote": "Nadawanie kategorii żółtej poszkodowanemu z prawidłowym oddechem i perfuzją, który jednak nie spełnia prostych poleceń.",
+      "question": "W segregacji START dorosły poszkodowany nie może chodzić (uraz uda), ma częstość oddechów 22/min, wyczuwalne tętno na tętnicy promieniowej (CRT <2 s), ale NIE wykonuje prostych poleceń. Jaką kategorię mu nadajesz?",
+      "options": [
+        "ZIELONĄ",
+        "ŻÓŁTĄ",
+        "CZERWONĄ",
+        "CZARNĄ"
+      ],
+      "correctIndex": 2,
+      "explanation": "W algorytmie START niespełnianie prostych poleceń (zaburzenia świadomości) kwalifikuje poszkodowanego do kategorii CZERWONEJ. Kategorię ŻÓŁTĄ otrzymuje leżący poszkodowany z oddechem ≤30/min, zachowaną perfuzją i spełniający proste polecenia.",
+      "source": "Algorytm segregacji pierwotnej START (RPM: Mental status).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-132",
+      "area": "triage",
+      "areaLabel": "Triage, zdarzenie masowe i Centrum Urazowe",
+      "difficulty": "pulapka",
+      "commonErrorTag": "stosowanie-doroslego-start-u-bezdechu-dziecka-z-tetnem",
+      "commonErrorNote": "Natychmiastowe nadanie dziecku z bezdechem i zachowanym tętnem kategorii czarnej jak w dorosłym START, zamiast 5 oddechów ratowniczych wg JumpSTART.",
+      "question": "W zdarzeniu masowym oceniasz 5-letnie dziecko w systemie JumpSTART. Dziecko nie oddycha po udrożnieniu dróg oddechowych, ale ma wyczuwalne tętno obwodowe. Co robisz przed nadaniem kategorii?",
+      "options": [
+        "Natychmiast nadajesz kategorię CZARNĄ tak samo jak u poszkodowanego dorosłego",
+        "Rozpoczynasz 20-minutową resuscytację krążeniowo-oddechową w stosunku 15:2",
+        "Natychmiast nadajesz kategorię ŻÓŁTĄ i przechodzisz do kolejnego rannego",
+        "Wykonujesz 5 oddechów ratowniczych: powrót oddechu = CZERWONA, brak = CZARNA"
+      ],
+      "correctIndex": 3,
+      "explanation": "W algorytmie pediatrycznym JumpSTART u dziecka bez oddechu, ale z zachowanym tętnem wykonuje się 5 oddechów ratowniczych — powrót oddechu kwalifikuje dziecko do kategorii CZERWONEJ, a brak oddechu do CZARNEJ.",
+      "source": "Algorytm segregacji pediatrycznej JumpSTART.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-133",
+      "area": "triage",
+      "areaLabel": "Triage, zdarzenie masowe i Centrum Urazowe",
+      "difficulty": "srednie",
+      "commonErrorTag": "traktowanie-kategorii-segregacyjnej-jako-niezmiennej",
+      "commonErrorNote": "Brak ponownej oceny (re-triage) poszkodowanych z grupy zielonej lub żółtej, których stan pogarsza się w trakcie oczekiwania na transport.",
+      "question": "Poszkodowany w zdarzeniu masowym otrzymał w segregacji pierwotnej opaskę ŻÓŁTĄ. Po 20 minutach oczekiwania w punkcie pomocy staje się splątany, blady i ma przyspieszony oddech 34/min. Jak należy postąpić?",
+      "options": [
+        "Wykonać segregację wtórną (re-triage) i podnieść kategorię do CZERWONEJ",
+        "Pozostawić kategorię ŻÓŁTĄ, bo raz nadanej opaski nie wolno już zmieniać",
+        "Przenieść go do grupy ZIELONEJ, aby nie blokował punktu pomocy medycznej",
+        "Utrzymać kategorię ŻÓŁTĄ i zmienić priorytet dopiero po przyjeździe do SOR"
+      ],
+      "correctIndex": 0,
+      "explanation": "Segregacja medyczna jest procesem dynamicznym i powtarzalnym (re-triage). Pogorszenie stanu poszkodowanego wymaga niezwłocznej zmiany kategorii na wyższy priorytet (CZERWONY).",
+      "source": "Zasady segregacji pierwotnej i wtórnej w zdarzeniach masowych.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-134",
+      "area": "triage",
+      "areaLabel": "Triage, zdarzenie masowe i Centrum Urazowe",
+      "difficulty": "srednie",
+      "commonErrorTag": "kadm-uwiklany-w-leczenie-jednego-pacjenta",
+      "commonErrorNote": "Pierwszy kierownik ZRM na miejscu zdarzenia masowego angażuje się w długotrwałe leczenie jednego pacjenta zamiast objąć funkcję KADM i koordynować całość.",
+      "question": "Twój ZRM przyjeżdża jako pierwszy na miejsce wypadku autobusu z ok. 25 poszkodowanymi. Jaka jest główna rola kierownika pierwszego ZRM (KADM)?",
+      "options": [
+        "Natychmiastowe podjęcie wielominutowego zaopatrywania pierwszego rannego w środku",
+        "Rozpoznanie, raport do dyspozytora, strefy i koordynacja — bez długich procedur",
+        "Zabranie pierwszego napotkanego poszkodowanego i natychmiastowy odjazd do szpitala",
+        "Oczekiwanie w karetce bez podejmowania działań aż do przyjazdu lekarza koordynatora"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kierujący Akcją Medyczną (KADM) musi zachować obraz całości: ocenić skalę zdarzenia, przekazać raport dyspozytorowi, uruchomić segregację, wyznaczyć punkt medyczny i organizować ewakuację poszkodowanych.",
+      "source": "Organizacja działań ratowniczych w zdarzeniach masowych w systemie PRM.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-135",
+      "area": "triage",
+      "areaLabel": "Triage, zdarzenie masowe i Centrum Urazowe",
+      "difficulty": "pulapka",
+      "commonErrorTag": "bledna-kwalifikacja-do-centrum-urazowego",
+      "commonErrorNote": "Kierowanie pacjenta do Centrum Urazowego wyłącznie na podstawie jednego urazu lub bez sprawdzenia łącznego warunku ≥2 obrażeń anatomicznych i ≥2 zaburzeń fizjologicznych.",
+      "question": "Jakie łączne kryteria ustawowe musi spełnić dorosły pacjent urazowy, aby zakwalifikować go do Centrum Urazowego wg § 5 Rozporządzenia MZ z 18.06.2010 r. (Dz.U. 2010 nr 118 poz. 803)?",
+      "options": [
+        "Wystarczy samo podejrzenie złamania kończyny dolnej po wypadku komunikacyjnym",
+        "Wystarczy wiek powyżej 65 lat oraz upadek z wysokości powyżej jednego metra",
+        "Co najmniej 2 obrażenia anatomiczne ORAZ 2 zaburzenia fizjologiczne (§ 5)",
+        "Wystarczy sam wynik w skali GCS 14 punktów bez innych obrażeń anatomicznych"
+      ],
+      "correctIndex": 2,
+      "explanation": "Zgodnie z § 5 Rozporządzenia MZ w sprawie centrum urazowego (Dz.U. 2010 nr 118 poz. 803) kwalifikacja wymaga łącznego wystąpienia co najmniej 2 wskazanych obrażeń anatomicznych oraz co najmniej 2 zaburzeń parametrów fizjologicznych, a § 6 nakłada obowiązek niezwłocznego zgłoszenia dyspozytorowi.",
+      "source": "Rozporządzenie MZ z dnia 18 czerwca 2010 r. w sprawie centrum urazowego (Dz.U. 2010 nr 118 poz. 803, § 5–6).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-136",
+      "area": "poloznictwo",
+      "areaLabel": "Położnictwo i resuscytacja noworodka",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "brak-lud-w-nzk-w-ciazy",
+      "commonErrorNote": "Prowadzenie RKO u ciężarnej ≥20. tygodnia płasko na plecach bez ręcznego przemieszczenia macicy w lewo (LUD), co blokuje powrót żylny.",
+      "question": "Kobieta w 30. tygodniu ciąży (dno macicy powyżej pępka) doznała NZK. Jaką specyficzną modyfikację wprowadzasz natychmiast podczas RKO na plecach?",
+      "options": [
+        "Uciskanie nadbrzusza zamiast dolnej połowy mostka u ciężarnej",
+        "Ułożenie pacjentki całkowicie na prawym boku z podparciem pleców",
+        "Rezygnację z uciśnięć klatki piersiowej na rzecz samej wentylacji",
+        "Ręczne przemieszczenie macicy w lewo (LUD) na płaskim podłożu"
+      ],
+      "correctIndex": 3,
+      "explanation": "Od ok. 20. tygodnia ciąży ciężarna macica w pozycji leżącej uciska żyłę główną dolną i aortę, drastycznie zmniejszając powrót żylny. Natychmiastowe ręczne przemieszczenie macicy w lewo (LUD) poprawia hemodynamikę RKO.",
+      "source": "ERC 2025 Special Circumstances (NZK w ciąży). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-137",
+      "area": "poloznictwo",
+      "areaLabel": "Położnictwo i resuscytacja noworodka",
+      "difficulty": "srednie",
+      "commonErrorTag": "przechyl-calego-ciala-zamiast-lud-w-nzk-ciazy",
+      "commonErrorNote": "Podkładanie klina pod całe ciało ciężarnej podczas RKO zamiast ręcznego LUD na płasko, co pogarsza jakość i głębokość uciśnięć mostka.",
+      "question": "Dlaczego w NZK u ciężarnej ≥20. tygodnia preferuje się ręczne przemieszczenie macicy w lewo (LUD) na płaskim podłożu zamiast przechyłu całego ciała o 30°?",
+      "options": [
+        "Odciąża żyłę główną dolną, zachowując pełną jakość uciśnięć na płaskim",
+        "Przechył całego ciała całkowicie uniemożliwia wykonanie defibrylacji VF",
+        "Ręczne przemieszczenie macicy zastępuje konieczność wentylacji płuc",
+        "Przechył całego ciała o 30° uniemożliwia założenie jakiegokolwiek dostępu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Przechył całego tułowia utrudnia wywieranie prostopadłej siły na mostek i pogarsza jakość uciśnięć klatki piersiowej. Ręczne odsuniecie macicy w lewo na płaskim podłożu łączy odciążenie naczyń z wysoką jakością RKO.",
+      "source": "ERC 2025 Special Circumstances (NZK w ciąży). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-138",
+      "area": "poloznictwo",
+      "areaLabel": "Położnictwo i resuscytacja noworodka",
+      "difficulty": "pulapka",
+      "commonErrorTag": "dostep-naczyniowy-ponizej-przepony-w-nzk-ciazy",
+      "commonErrorNote": "Zakładanie dostępu naczyniowego w kończynie dolnej u ciężarnej w NZK, gdzie ucisk macicy na żyłę główną dolną utrudnia dotarcie leków do krążenia centralnego.",
+      "question": "Gdzie preferencyjnie zakładasz dostęp naczyniowy (i.v./i.o.) podczas zatrzymania krążenia u kobiety w zaawansowanej ciąży?",
+      "options": [
+        "W żyle odpiszczelowej lub stopowej na kończynie dolnej",
+        "Powyżej przepony (żyły kończyny górnej lub i.o. w ramieniu)",
+        "Wyłącznie w żyłach grzbietu stopy obustronnie u ciężarnej",
+        "Lokalizacja dostępu naczyniowego nie ma w ciąży znaczenia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ucisk ciężarnej macicy na żyłę główną dolną spowalnia lub blokuje dopływ leków i płynów podawanych poniżej przepony, dlatego preferuje się dostęp naczyniowy powyżej przepony.",
+      "source": "ERC 2025 Special Circumstances (NZK w ciąży). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-139",
+      "area": "poloznictwo",
+      "areaLabel": "Położnictwo i resuscytacja noworodka",
+      "difficulty": "pulapka",
+      "commonErrorTag": "obnizanie-energii-defibrylacji-w-ciazy",
+      "commonErrorNote": "Zmniejszanie energii defibrylacji lub rezygnacja z wyładowania w VF u ciężarnej z obawy o bezpieczeństwo płodu.",
+      "question": "Kobieta w 32. tygodniu ciąży w NZK ma na monitorze rytm VF. Jak modyfikujesz energię defibrylacji?",
+      "options": [
+        "Zmniejszasz energię wyładowania o połowę, aby chronić płód przed prądem",
+        "Rezygnujesz całkowicie z defibrylacji i stosujesz wyłącznie farmakoterapię",
+        "Stosujesz standardowe energie jak u nieciężarnej (ratując matkę i płód)",
+        "Wykonujesz wyłącznie zsynchronizowaną kardiowersję energią 50 J dwufazowo"
+      ],
+      "correctIndex": 2,
+      "explanation": "W NZK u ciężarnej stosuje się standardowe dawki energii defibrylacji (jak u nieciężarnych dorosłych). Największą szansą na przeżycie płodu jest jak najszybsze przywrócenie krążenia u matki.",
+      "source": "ERC 2025 Special Circumstances (NZK w ciąży). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-140",
+      "area": "poloznictwo",
+      "areaLabel": "Położnictwo i resuscytacja noworodka",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "ulozenie-ciezarnej-z-hipotonia-na-plecach",
+      "commonErrorNote": "Przewożenie przytomnej ciężarnej w III trymestrze z zawrotami i spadkiem RR płasko na plecach zamiast na lewym boku.",
+      "question": "Przytomna kobieta w 36. tygodniu ciąży leżąca na plecach zgłasza nagłe osłabienie, zawroty głowy i mdłości; RR spadło do 85/55 mmHg. Jaka prosta interwencja jest pierwszym krokiem?",
+      "options": [
+        "Posadzenie ciężarnej pionowo na krześle z opuszczonymi nogami",
+        "Ułożenie na prawym boku z całkowicie wyprostowanymi nogami",
+        "Natychmiastowe podanie noradrenaliny i.v. bez zmiany pozycji",
+        "Ułożenie ciężarnej na lewym boku (odciążenie żyły głównej)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Zespół żyły głównej dolnej u ciężarnej w zaawansowanej ciąży leżącej na plecach ustępuje często już po ułożeniu na lewym boku, co przywraca prawidłowy powrót żylny do serca.",
+      "source": "Zasady postępowania położniczego w ZRM; ERC 2025 Special Circumstances. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-141",
+      "area": "poloznictwo",
+      "areaLabel": "Położnictwo i resuscytacja noworodka",
+      "difficulty": "srednie",
+      "commonErrorTag": "brak-siarczanu-magnezu-w-rzucawce",
+      "commonErrorNote": "Traktowanie drgawek w rzucawce wyłącznie jak zwykłej padaczki z pominięciem siarczanu magnezu jako leku z wyboru.",
+      "question": "Kobieta w 34. tygodniu ciąży z rozpoznanym nadciśnieniem ciążowym i obrzękami dostaje uogólnionego napadu drgawek (rzucawka). Który lek z wykazu ratownika medycznego jest lekiem pierwszego wyboru w leczeniu i profilaktyce kolejnych napadów rzucawki?",
+      "options": [
+        "Siarczan magnezu i.v.",
+        "Furosemid 40 mg i.v.",
+        "Adrenalina 0,5 mg i.m.",
+        "Metoklopramid 10 mg i.v."
+      ],
+      "correctIndex": 0,
+      "explanation": "W rzucawce lekiem z wyboru do przerywania drgawek i zapobiegania ich nawrotom jest siarczan magnezu i.v. (przy jednoczesnej ochronie dróg oddechowych, tlenoterapii, ułożeniu na lewym boku i pilnym transporcie do ośrodka położniczego).",
+      "source": "Dz.U. 2025 poz. 576 (Zał. nr 1); ChPL magnezu siarczan, RPL; ERC 2025 Special Circumstances. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-142",
+      "area": "poloznictwo",
+      "areaLabel": "Położnictwo i resuscytacja noworodka",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "wychlodzenie-noworodka-po-porodzie-w-karetce",
+      "commonErrorNote": "Pozostawienie mokrego noworodka w chłodnej karetce podczas zajmowania się formalnościami, co szybko prowadzi do hipotermii i hipoglikemii.",
+      "question": "Odebrałeś fizjologiczny poród w karetce; donoszony noworodek głośno płacze i ma dobre napięcie mięśniowe. Co jest absolutnym priorytetem w pierwszej minucie obok oceny oddechu i HR?",
+      "options": [
+        "Natychmiastowe zważenie i zmierzenie dziecka bez wcześniejszego okrycia",
+        "Osuszenie, usunięcie mokrych pieluch i komfort cieplny (skóra do skóry)",
+        "Rutynowe głębokie odsysanie nosa i gardła cewnikiem u każdego noworodka",
+        "Podanie 100% tlenu przez maskę z rezerwuarem profilaktycznie przez 30 min"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hipotermia u noworodka gwałtownie zwiększa zużycie tlenu, ryzyko kwasicy i hipoglikemii. Osuszenie, zdjęcie mokrych tkanin i utrzymanie ciepła (np. kontakt skóra do skóry z okryciem głowy) to priorytet od pierwszych sekund.",
+      "source": "ERC 2025 Newborn Life Support (NLS). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-143",
+      "area": "poloznictwo",
+      "areaLabel": "Położnictwo i resuscytacja noworodka",
+      "difficulty": "srednie",
+      "commonErrorTag": "zbyt-wczesne-ucisniecia-zamiast-inflacji-pluc-noworodka",
+      "commonErrorNote": "Rozpoczynanie uciśnięć klatki piersiowej u bezdechowego noworodka po porodzie zanim skutecznie upowietrzniono jego płuca.",
+      "question": "Donoszony noworodek urodzony w domu po osuszeniu i stymulacji nie oddycha (bezdech) i jest wiotki. Co jest kluczową pierwszą interwencją resuscytacyjną wg ERC 2025 NLS?",
+      "options": [
+        "Natychmiastowe rozpoczęcie 30 uciśnięć klatki piersiowej bez wentylacji",
+        "Podanie adrenaliny 0,01 mg/kg do żyły obwodowej przed oceną wentylacji",
+        "Udrożnienie w pozycji neutralnej i 5 oddechów upowietrzniających (powietrze)",
+        "Przetoczenie 50 ml zbilansowanych krystaloidów w szybkim bolusie i.v."
+      ],
+      "correctIndex": 2,
+      "explanation": "W resuscytacji noworodka kluczowe jest upowietrznienie płuc — większość noworodków odpowiada poprawą tętna już po 5 skutecznych oddechach upowietrzniających (u donoszonych rozpoczyna się od powietrza atmosferycznego, 21% O2).",
+      "source": "ERC 2025 Newborn Life Support (NLS). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-144",
+      "area": "poloznictwo",
+      "areaLabel": "Położnictwo i resuscytacja noworodka",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "stosunek-15-2-u-noworodka-po-porodzie",
+      "commonErrorNote": "Stosowanie w resuscytacji noworodka bezpośrednio po porodzie stosunku 15:2 zamiast 3:1.",
+      "question": "Mimo 30 sekund skutecznej wentylacji (widoczne unoszenie klatki) czynność serca noworodka po porodzie pozostaje poniżej 60/min. W jakim stosunku prowadzisz uciśnięcia klatki piersiowej do oddechów?",
+      "options": [
+        "30:2",
+        "15:2",
+        "5:1",
+        "3:1"
+      ],
+      "correctIndex": 3,
+      "explanation": "Jeśli mimo skutecznej wentylacji HR noworodka wynosi <60/min, rozpoczyna się skoordynowane uciśnięcia i wentylację w stosunku 3:1 (ok. 90 uciśnięć i 30 oddechów na minutę) oraz zwiększa stężenie tlenu.",
+      "source": "ERC 2025 Newborn Life Support (NLS). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-145",
+      "area": "poloznictwo",
+      "areaLabel": "Położnictwo i resuscytacja noworodka",
+      "difficulty": "pulapka",
+      "commonErrorTag": "wpychanie-wypadnietej-pepowiny",
+      "commonErrorNote": "Próba wepchnięcia wypadniętej pępowiny z powrotem do macicy albo pozostawienie jej bez odciążenia ucisku główki płodu.",
+      "question": "Podczas porodu w domu odchodzą wody płodowe i w szparze sromowej pojawia się tętniąca pętla pępowiny (wypadnięcie pępowiny). Jakie jest prawidłowe postępowanie ZRM?",
+      "options": [
+        "Nie wpychać; odciążyć ucisk (np. kolankowo-łokciowa), wilgotny gazik, pilny transport",
+        "Zacisnąć pępowinę dwoma klemami i przeciąć ją na miejscu przed transportem",
+        "Wepchnąć pępowinę z powrotem do pochwy i czekać na samoistne skurcze parte",
+        "Położyć rodzącą płasko na plecach z wyprostowanymi nogami i zalecić parcie"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wypadnięcie pępowiny grozi jej zaciśnięciem przez część przodującą płodu i ostrym niedotlenieniem płodu. Pępowiny nie wolno wpychać z powrotem ani zaciskać. Należy natychmiast odciążyć ucisk części przodującej na pępowinę (ułożenie kolankowo-łokciowe lub uniesienie miednicy, w razie potrzeby ręczne odsunięcie części przodującej), okryć pępowinę wilgotnym jałowym gazikiem i pilnie przetransportować rodzącą na blok porodowy z wcześniejszym powiadomieniem (prenotyfikacją).",
+      "source": "Zasady postępowania w stanach nagłych w położnictwie (wypadnięcie pępowiny) w ZRM.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-146",
+      "area": "neurologia",
+      "areaLabel": "Neurologia: udar, drgawki i śpiączka",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "brak-ustalenia-czasu-ostatniego-bez-objawow",
+      "commonErrorNote": "Zapisywanie godziny wezwania ZRM zamiast godziny, o której pacjent był ostatnio widziany bez objawów neurologicznych (co decyduje o oknie terapeutycznym w udarze).",
+      "question": "U 67-letniego pacjenta stwierdzasz nagłe opadnięcie kącika ust, niedowład prawej ręki i zaburzenia mowy. Jaka informacja z wywiadu jest absolutnie kluczowa dla kwalifikacji do trombolizy/trombektomii?",
+      "options": [
+        "Dokładna godzina spożycia wczorajszej kolacji i ilość wypitych płynów",
+        "Czas ostatniego widzenia bez objawów oraz lista leków przeciwkrzepliwych",
+        "Grupa krwi oznaczona w dzieciństwie oraz historia szczepień ochronnych",
+        "Informacja o przebytych w młodości złamaniach kończyn i zabiegach stomatologicznych"
+      ],
+      "correctIndex": 1,
+      "explanation": "O kwalifikacji do leczenia reperfuzyjnego udaru niedokrwiennego decyduje czas od ostatniego momentu, gdy pacjent był widziany bez objawów (nie godzina znalezienia go ani wezwania karetki), a także lista leków przeciwkrzepliwych.",
+      "source": "Wytyczne postępowania w ostrym udarze mózgu (ESO / PTN); standard ZRM.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-147",
+      "area": "neurologia",
+      "areaLabel": "Neurologia: udar, drgawki i śpiączka",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "pominiecie-glikemii-w-podejrzeniu-udaru",
+      "commonErrorNote": "Transportowanie pacjenta z „udarem” na oddział udarowy bez wcześniejszego sprawdzenia glikemii, gdy przyczyną niedowładu i afazji jest ciężka hipoglikemia.",
+      "question": "Pacjent z cukrzycą ma nagłą afazję i niedowład połowiczy. Jakie badanie musisz wykonać obowiązkowo zanim uruchomisz ścieżkę udarową?",
+      "options": [
+        "Wyłącznie pomiar temperatury błony bębenkowej w obu uszach",
+        "Wyłącznie próbę równowagi Romberga w pozycji stojącej",
+        "Oznaczenie glikemii (hipoglikemia często naśladuje udar)",
+        "Orientacyjne badanie ostrości słuchu i pola widzenia w domu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ciężka hipoglikemia potrafi idealnie imitować ogniskowe objawy udaru mózgu (niedowład, zaburzenia mowy). Oznaczenie glikemii w pierwszych minutach chroni przed opóźnieniem leczenia przyczynowego.",
+      "source": "Wytyczne postępowania w ostrym udarze mózgu (ESO / PTN); Dz.U. 2025 poz. 576 (Zał. nr 1).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-148",
+      "area": "neurologia",
+      "areaLabel": "Neurologia: udar, drgawki i śpiączka",
+      "difficulty": "pulapka",
+      "commonErrorTag": "agresywne-zbijanie-rr-w-ostrym-udarze",
+      "commonErrorNote": "Gwałtowne obniżanie podwyższonego ciśnienia (np. 180/100 mmHg) u pacjenta z podejrzeniem ostrego udaru mózgu w ZRM, co grozi pogłębieniem niedokrwienia strefy penumbry.",
+      "question": "Pacjent z podejrzeniem ostrego udaru mózgu (objawy od 45 minut) ma RR 185/100 mmHg, bez obrzęku płuc ani rozwarstwienia aorty. Jak postępujesz z ciśnieniem tętniczym w ZRM?",
+      "options": [
+        "Natychmiast podajesz 50 mg urapidylu i.v., aby obniżyć RR do 120/80 mmHg",
+        "Podajesz 2 dawki nitrogliceryny podjęzykowo i powtarzasz je co 5 minut",
+        "Podajesz 80 mg furosemidu w szybkim bolusie i.v. w celu odwodnienia",
+        "Nie obniżasz agresywnie RR — wyższe ciśnienie podtrzymuje perfuzję penumbry"
+      ],
+      "correctIndex": 3,
+      "explanation": "W ostrym udarze mózgu (do wykluczenia krwotoku i oceny w oddziale udarowym) podwyższone RR jest mechanizmem kompensacyjnym utrzymującym przepływ w strefie penumbry. Agresywne obniżanie RR w karetce może powiększyć ognisko udaru.",
+      "source": "Wytyczne postępowania w ostrym udarze mózgu (ESO / PTN); materiały szkoleniowe ZRM.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-149",
+      "area": "neurologia",
+      "areaLabel": "Neurologia: udar, drgawki i śpiączka",
+      "difficulty": "srednie",
+      "commonErrorTag": "transport-udaru-do-szpitala-bez-oddzialu-udarowego",
+      "commonErrorNote": "Zawiezie pacjenta z podejrzeniem ostrego udaru na najbliższą izbę przyjęć bez TK i oddziału udarowego zamiast bezpośredniego transportu z prenotyfikacją.",
+      "question": "Pacjent spełnia dodatnie kryteria podejrzenia ostrego udaru mózgu (czas od początku objawów 60 minut), jest wydolny krążeniowo-oddechowo. Jaka decyzja transportowa jest właściwa?",
+      "options": [
+        "Bezpośredni transport do szpitala z oddziałem udarowym i prenotyfikacja",
+        "Pozostawienie pacjenta w domu z zaleceniem pilnej wizyty w POZ rano",
+        "Transport do najbliższej izby przyjęć nawet bez oddziału udarowego i TK",
+        "Odczekanie 2 godzin w domu, aby ocenić, czy objawy same się wycofają"
+      ],
+      "correctIndex": 0,
+      "explanation": "„Czas to mózg” — bezpośredni transport do ośrodka z całodobowym TK i oddziałem udarowym oraz wcześniejsza prenotyfikacja istotnie skracają czas od przyjazdu do leczenia reperfuzyjnego.",
+      "source": "Wytyczne postępowania w ostrym udarze mózgu (ESO / PTN); organizacja PRM.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-150",
+      "area": "neurologia",
+      "areaLabel": "Neurologia: udar, drgawki i śpiączka",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "wkladanie-przedmiotow-miedzy-zeby-w-drgawkach",
+      "commonErrorNote": "Siłowe rozwieranie szczęk i wkładanie twardego przedmiotu między zęby pacjenta podczas aktywnego napadu drgawek.",
+      "question": "Dorosły pacjent ma aktywny uogólniony napad drgawek toniczno-klonicznych ze szczękościskiem. Które działanie jest BŁĘDEM?",
+      "options": [
+        "Ochrona głowy pacjenta przed urazem o twarde przedmioty w otoczeniu",
+        "Siłowe rozwieranie szczęk i wkładanie przedmiotów między zęby",
+        "Kontrola czasu napadu i przygotowanie benzodiazepiny przy przedłużaniu",
+        "Ocena ABCDE, tlenoterapia i pomiar glikemii gdy tylko to bezpieczne"
+      ],
+      "correctIndex": 1,
+      "explanation": "Siłowe rozwieranie szczęk i wkładanie przedmiotów między zęby w czasie napadu grozi złamaniem zębów, zachłyśnięciem i ciężkimi obrażeniami jamy ustnej (oraz rąk ratownika).",
+      "source": "ERC 2025 First Aid / zasady postępowania w napadzie drgawek. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-151",
+      "area": "neurologia",
+      "areaLabel": "Neurologia: udar, drgawki i śpiączka",
+      "difficulty": "srednie",
+      "commonErrorTag": "uporczywe-szukanie-zyly-w-stanie-padaczkowym",
+      "commonErrorNote": "Wielominutowe, nieudane próby wkłucia i.v. u pacjenta w aktywnym stanie padaczkowym zamiast szybkiego podania midazolamu i.m. lub diazepamu doodbytniczo.",
+      "question": "Dorosły w aktywnym stanie padaczkowym (drgawki trwają >5 min) silnie rzuca kończynami i nie masz szybkiego dostępu dożylnego. Jaka droga podania benzodiazepiny z torby ZRM jest najbezpieczniejszą alternatywą na tym etapie?",
+      "options": [
+        "Doustnie tabletka diazepamu popita niewielką ilością wody",
+        "Podskórnie w fałd brzucha z powtórzeniem dawki po 5 minutach",
+        "Midazolam domięśniowo lub diazepam we wlewce doodbytniczej",
+        "Rezygnacja z leków przeciwdrgawkowych aż do przyjazdu na SOR"
+      ],
+      "correctIndex": 2,
+      "explanation": "Przy braku szybkiego dostępu i.v. podczas aktywnych drgawek nie wolno tracić czasu na wielokrotne próby kaniulacji — skuteczną, szybką alternatywą z wykazu ZRM jest midazolam i.m. lub diazepam doodbytniczo.",
+      "source": "Dz.U. 2025 poz. 576 (Zał. nr 1); ChPL diazepam i midazolam, RPL; karta kliniczna stan padaczkowy ZRM Trener.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-152",
+      "area": "neurologia",
+      "areaLabel": "Neurologia: udar, drgawki i śpiączka",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "bledny-zakres-i-zapis-gcs",
+      "commonErrorNote": "Wpisywanie w dokumentacji „GCS 0” albo samej sumy punktów bez rozbicia na składowe E+V+M.",
+      "question": "Które stwierdzenie dotyczące skali śpiączki Glasgow (GCS) jest PRAWDZIWE?",
+      "options": [
+        "Minimalny wynik w skali GCS u pacjenta w głębokiej śpiączce to 0 punktów",
+        "Wynik GCS 12 punktów oznacza głęboką śpiączkę wymagającą intubacji",
+        "Skala ocenia wyłącznie symetrię oraz reakcję źrenic na światło latarki",
+        "Zakres wynosi 3–15 punktów; w przekazywaniu podaje się sumę i składowe E+V+M"
+      ],
+      "correctIndex": 3,
+      "explanation": "Zakres skali GCS to 3–15 punktów (każda z trzech składowych: otwieranie oczu E, odpowiedź słowna V i ruchowa M ma minimum 1 punkt). Zapis składowych (np. E2 V2 M4 = 8) daje znacznie więcej informacji klinicznych niż sama suma.",
+      "source": "Standard oceny neurologicznej w ZRM (skala Glasgow Coma Scale).",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-153",
+      "area": "neurologia",
+      "areaLabel": "Neurologia: udar, drgawki i śpiączka",
+      "difficulty": "pulapka",
+      "commonErrorTag": "podawanie-benzodiazepiny-po-ustapieniu-drgawek",
+      "commonErrorNote": "Podanie kolejnej dawki diazepamu lub midazolamu sennemu pacjentowi już w fazie ponapadowej (bez aktywnych drgawek), co nasila depresję oddechu.",
+      "question": "Po przyjeździe ZRM 3-minutowy napad drgawek u dorosłego już ustąpił. Pacjent jest senny, splątany (faza ponapadowa), oddycha samodzielnie 14/min, SpO2 96%, bez nawrotu drgawek. Jakie jest właściwe postępowanie?",
+      "options": [
+        "Zabezpieczyć drogi oddechowe, ABCDE, glikemia, obserwacja — bez benzodiazepin",
+        "Natychmiast podać 10 mg diazepamu i.v. profilaktycznie przeciw nawrotowi",
+        "Wykonać natychmiastową intubację dotchawiczą jeszcze w mieszkaniu pacjenta",
+        "Podać 0,5 mg flumazenilu powoli i.v., aby przyspieszyć wybudzenie po napadzie"
+      ],
+      "correctIndex": 0,
+      "explanation": "W fazie ponapadowej po ustąpieniu drgawek rutynowe podanie benzodiazepiny nie jest wskazane i może pogłębić zaburzenia świadomości oraz wywołać depresję oddechu. Kluczowe są drożne drogi oddechowe, ABCDE, glikemia i obserwacja.",
+      "source": "Zasady postępowania w napadzie drgawek i fazie ponapadowej w ZRM; ChPL diazepam, RPL.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-154",
+      "area": "kompetencje",
+      "areaLabel": "Pułapki kompetencji i prawo ZRM",
+      "difficulty": "pulapka",
+      "commonErrorTag": "traktowanie-nauczyciela-jako-opiekuna-faktycznego",
+      "commonErrorNote": "Przyjmowanie podpisu nauczyciela lub trenera jako zgody opiekuna faktycznego, choć w rozumieniu ustawy nie ma on takiego statusu.",
+      "question": "W szkole 11-latek ma uraz ręki bez bezpośredniego zagrożenia życia. Rodziców nie ma na miejscu, a nauczyciel chce podpisać zgodę na przewóz i zabiegi jako „opiekun faktyczny”. Jaki jest status prawny nauczyciela?",
+      "options": [
+        "Nauczyciel w godzinach lekcyjnych ma pełne prawa przedstawiciela ustawowego",
+        "Nie jest opiekunem faktycznym; poza stanem nagłym potrzebna zgoda rodzica",
+        "Nauczyciel może wyrazić zgodę na transport i wszystkie zabiegi oprócz leków",
+        "Wystarczy pisemna zgoda dyrektora szkoły zastępująca zgodę przedstawiciela"
+      ],
+      "correctIndex": 1,
+      "explanation": "Opiekun faktyczny to osoba sprawująca stałą opiekę nad pacjentem bez obowiązku ustawowego (np. babcia wychowująca dziecko), a nie nauczyciel czy trener. W stanie nagłym ZRM działa ustawowo (art. 57 UZRM), równolegle dążąc do kontaktu z rodzicem.",
+      "source": "Ustawa o prawach pacjenta i RPP (art. 3 ust. 1 pkt 1); Ustawa o zawodzie ratownika medycznego (art. 57).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-155",
+      "area": "kompetencje",
+      "areaLabel": "Pułapki kompetencji i prawo ZRM",
+      "difficulty": "pulapka",
+      "commonErrorTag": "przymusowy-transport-gdy-pacjent-nie-podpisze-odmowy",
+      "commonErrorNote": "Przekonanie, że odmowa złożenia podpisu w KMCR przez logicznego, przytomnego dorosłego unieważnia jego odmowę transportu i pozwala zabrać go wbrew woli.",
+      "question": "Przytomny, zorientowany dorosły po pełnym pouczeniu o ryzyku odmawia transportu do szpitala, ale mówi: „Nic wam nie podpiszę”. Co robisz?",
+      "options": [
+        "Wzywasz Policję i przewozisz pacjenta siłą, bo bez podpisu odmowa nie działa",
+        "Zostawiasz pustą KMCR i odjeżdżasz bez opisywania przebiegu interwencji",
+        "Szanujesz odmowę; wpisujesz w KMCR stan, pouczenie i brak podpisu (świadkowie)",
+        "Składasz podpis na oświadczeniu o odmowie w imieniu pacjenta i odjeżdżasz"
+      ],
+      "correctIndex": 2,
+      "explanation": "Brak podpisu nie unieważnia skutecznie złożonej ustnej odmowy świadomego dorosłego pacjenta ani nie daje prawa do przymusu. Kluczowe jest rzetelne udokumentowanie w KMCR zdolności do podjęcia decyzji, pełnego pouczenia i faktu odmowy podpisu.",
+      "source": "Ustawa o prawach pacjenta i RPP (art. 16–17); zasady dokumentowania KMCR.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-156",
+      "area": "kompetencje",
+      "areaLabel": "Pułapki kompetencji i prawo ZRM",
+      "difficulty": "pulapka",
+      "commonErrorTag": "automatyczne-odbieranie-prawa-do-odmowy-po-alkoholu",
+      "commonErrorNote": "Przyjmowanie, że każdy pacjent, od którego czuć alkohol, automatycznie nie może odmówić pomocy lub przeciwnie — ignorowanie stanu upojenia znoszącego świadomość.",
+      "question": "Pacjent po wypiciu alkoholu odmawia badania i transportu. Od czego zależy prawna skuteczność jego odmowy?",
+      "options": [
+        "Sam zapach alkoholu zawsze automatycznie odbiera pacjentowi prawo do odmowy",
+        "Pacjent po alkoholu ma zawsze prawo odmówić, nawet przy braku orientacji",
+        "Decyduje wyłącznie wynik badania alkomatem wykonany przez patrol Policji",
+        "Decyduje faktyczna, udokumentowana zdolność do logicznej oceny skutków odmowy"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sam fakt spożycia alkoholu nie przekreśla automatycznie autonomii pacjenta, ale głębokie upojenie znoszące zdolność rozumienia ryzyka czyni odmowę nieskuteczną. Ratownik ocenia i dokumentuje logiczność kontaktu, orientację oraz ryzyko medyczne.",
+      "source": "Ustawa o prawach pacjenta i RPP (art. 16–17); Ustawa o zawodzie ratownika medycznego.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-157",
+      "area": "kompetencje",
+      "areaLabel": "Pułapki kompetencji i prawo ZRM",
+      "difficulty": "srednie",
+      "commonErrorTag": "brak-kontroli-co-15-min-przy-przymusie",
+      "commonErrorNote": "Zastosowanie unieruchomienia w ZRM bez regularnej kontroli stanu fizycznego co najmniej co 15 minut i bez wypełnienia karty przymusu bezpośredniego.",
+      "question": "W ZRM „P” zastosowano unieruchomienie (przymus bezpośredni) wobec pacjenta z zaburzeniami psychicznymi stwarzającego bezpośrednie zagrożenie dla życia. Jak często należy kontrolować jego stan fizyczny podczas unieruchomienia?",
+      "options": [
+        "Co najmniej co 15 minut, z wpisem w karcie przymusu bezpośredniego",
+        "Raz na godzinę podczas transportu oraz po przekazaniu pacjenta",
+        "Dopiero po dojechaniu na izbę przyjęć szpitala psychiatrycznego",
+        "Wyłącznie na wyraźną prośbę unieruchomionego pacjenta lub rodziny"
+      ],
+      "correctIndex": 0,
+      "explanation": "Przepisy o ochronie zdrowia psychicznego wymagają kontroli stanu fizycznego osoby unieruchomionej nie rzadziej niż co 15 minut oraz rzetelnego dokumentowania w karcie zastosowania przymusu bezpośredniego.",
+      "source": "Ustawa o ochronie zdrowia psychicznego (art. 18); Rozporządzenie MZ w sprawie sposobu stosowania i dokumentowania zastosowania przymusu bezpośredniego.",
+      "estimatedSec": 15
+    },
+    {
+      "id": "qp-158",
+      "area": "kompetencje",
+      "areaLabel": "Pułapki kompetencji i prawo ZRM",
+      "difficulty": "srednie",
+      "commonErrorTag": "naruszenie-intymnosci-zatrzymanego-bez-wskazan-bezpieczenstwa",
+      "commonErrorNote": "Automatyczne pozwalanie na obecność osób trzecich podczas badania bez uwzględnienia poszanowania intymności i tajemnicy lub odwrotnie — brak współpracy przy realnym zagrożeniu bezpieczeństwa.",
+      "question": "ZRM bada w karetce osobę zatrzymaną przez Policję. Jak należy pogodzić obecność funkcjonariusza Policji z prawem pacjenta do intymności i tajemnicy medycznej?",
+      "options": [
+        "Policjant ma zawsze prawo nagrywać badanie i słuchać wywiadu bez ograniczeń",
+        "Chroni się intymność; obecność policjanta uzasadnia tylko bezpieczeństwo",
+        "Policjant nigdy nie może wejść do karetki, nawet przy skrajnej agresji zatrzymanego",
+        "Tajemnica zawodowa medyczna w ogóle nie obowiązuje wobec osób zatrzymanych"
+      ],
+      "correctIndex": 1,
+      "explanation": "Osoba zatrzymana zachowuje prawo do godności, intymności i tajemnicy medycznej, ale względy bezpieczeństwa zespołu i konwoju mogą uzasadniać obecność funkcjonariusza Policji w zakresie koniecznym do zapewnienia ochrony.",
+      "source": "Ustawa o prawach pacjenta i RPP (art. 13–14, 20–22); zasady współpracy ZRM z Policją.",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-159",
+      "area": "kompetencje",
+      "areaLabel": "Pułapki kompetencji i prawo ZRM",
+      "difficulty": "pulapka",
+      "commonErrorTag": "stary-mit-o-wozeniu-zwlok-na-sor-po-zgonie-w-karetce",
+      "commonErrorNote": "Powielanie nieaktualnego przekonania, że po zgonie w karetce ZRM „P” trzeba zawieźć zwłoki na SOR, bo kierownik ZRM nie może wystawić karty zgonu.",
+      "question": "Pacjent zmarł w karetce ZRM „P” podczas transportu (mimo podjętej resuscytacji odstąpiono od dalszej RKO). Jakie uprawnienie ma kierownik ZRM „P” w świetle przepisów obowiązujących od 30 maja 2025 r. (art. 45c UPRM / art. 11 UCZ)?",
+      "options": [
+        "Kierownik ZRM „P” nie ma prawa stwierdzać zgonu — zwłoki zawsze wiezie na SOR",
+        "Kartę zgonu w karetce wystawia wyłącznie dyspozytor medyczny drogą radiową",
+        "Kierownik ZRM może stwierdzić zgon i wystawić kartę (zgon w trakcie akcji ZRM)",
+        "Kierownik ZRM może stwierdzić zgon wyłącznie u pacjentów powyżej 70. roku życia"
+      ],
+      "correctIndex": 2,
+      "explanation": "Od 30 maja 2025 r. znowelizowane przepisy (art. 45c ustawy o PRM i art. 11 ustawy o cmentarzach i chowaniu zmarłych) uregulowały stwierdzanie zgonu i wystawianie karty zgonu przez kierownika ZRM również w przypadku zgonu podczas akcji medycznej i w karetce.",
+      "source": "Ustawa o Państwowym Ratownictwie Medycznym (art. 45c); Ustawa o cmentarzach i chowaniu zmarłych (art. 11 ust. 4ba–4bc, stan od 30.05.2025 r.).",
+      "estimatedSec": 20
+    },
+    {
+      "id": "qp-160",
+      "area": "kompetencje",
+      "areaLabel": "Pułapki kompetencji i prawo ZRM",
+      "difficulty": "podstawowe",
+      "commonErrorTag": "zacieranie-sladow-przy-podejrzeniu-zgonu-przestepczego",
+      "commonErrorNote": "Przestawianie przedmiotów lub sprzątanie miejsca zdarzenia po stwierdzeniu zgonu z podejrzeniem udziału osób trzecich zamiast natychmiastowego zabezpieczenia i wezwania Policji.",
+      "question": "ZRM przyjeżdża na miejsce i zastaje zgon z pewnymi znamionami śmierci oraz ślady wskazujące na możliwy udział osób trzecich (podejrzenie przestępstwa). Jakie jest prawidłowe postępowanie zespołu?",
+      "options": [
+        "Odstąpić od RKO i odjechać natychmiast z miejsca bez zawiadamiania Policji",
+        "Uporządkować pomieszczenie i przykryć ciało kocem po przesunięciu mebli",
+        "Przewieźć zwłoki karetką na najbliższy komisariat Policji celem oględzin",
+        "Odstąpić od RKO, nie naruszać śladów, wezwać Policję i przekazać miejsce"
+      ],
+      "correctIndex": 3,
+      "explanation": "Przy podejrzeniu zgonu z przyczyn przestępczych lub gwałtownych zespół odstępuje od RKO wobec pewnych znamion śmierci, minimalizuje ingerencję w ślady na miejscu zdarzenia i niezwłocznie wzywa Policję.",
+      "source": "Ustawa o cmentarzach i chowaniu zmarłych (art. 11); procedury ZRM przy podejrzeniu przestępstwa.",
+      "estimatedSec": 15
     }
   ]
 }

@@ -2,7 +2,7 @@
 import { h, icon, catChip, CAT_ICON, CAT_LABEL, openModal, snackbar } from "../ui.js";
 import { tabScreen, subScreen, go, humor, loadIndex, loadJSON, loadScenario, listItem, mockFooter, t15Footer, runtime, openFeedback, plural, nDecyzji, nScenariuszy } from "../core.js";
 import { verdict } from "../scoring.js";
-import { getState, updateState, loadResults, loadSession, currentStreak, todayKey, addReview, markActiveToday } from "../storage.js";
+import { getState, visibleReviews, updateState, loadResults, loadSession, currentStreak, todayKey, addReview, markActiveToday } from "../storage.js";
 import { FREE_SCENARIOS } from "../config.js";
 import { displayOrder } from "../shuffle.js";
 import { drawQuestions, recordQuizWrong } from "../quiz-selection.js";
@@ -52,7 +52,7 @@ export async function startScreen() {
   const contLabel = sessionMeta
     ? `${sessionMeta.title} · krok ${Math.min((session.history?.length || 0) + 1, 3)} z 3`
     : `${contTarget.title} · od początku`;
-  const reviews = s.reviews.length;
+  const reviews = visibleReviews().length;
   const byCat = (c) => list.filter((x) => x.category === c);
   const doneCat = (c) => new Set(results.filter((r) => r.category === c && !r.aborted).map((r) => r.scenarioId)).size;
 
@@ -241,12 +241,13 @@ function lessonQuestions(l) {
   if (multi && multi.length) {
     const qs = multi.map((q) => {
       const normalized = q && typeof q === "object" ? lessonQuestion({ quiz: q, source: l.source }) : null;
-      return normalized ? { ...normalized, explicitId: q.id != null ? String(q.id) : null } : null;
+      return normalized ? { ...normalized, active: q.active, explicitId: q.id != null ? String(q.id) : null } : null;
     }).filter(Boolean);
     if (qs.length) return qs.map((q, i) => ({ ...q, originalIndex: i, originalId: q.explicitId ?? ("p" + (i + 1)) }));
   }
   const one = lessonQuestion(l);
-  return one ? [{ ...one, originalId: "single", originalIndex: 0 }] : [];
+  const raw = l?.question ?? l?.checkQuestion ?? l?.quiz;
+  return one ? [{ ...one, active: raw?.active, originalId: "single", originalIndex: 0 }] : [];
 }
 
 const hasRichLesson = (l) => Boolean(l && (lessonSections(l).length || keyChange(l) || lessonQuestions(l).length));
@@ -267,7 +268,8 @@ function richLessonScreen(n, p, l) {
   const kc = keyChange(l);
   const originalQuestions = lessonQuestions(l);
   const multi = originalQuestions.length > 1;
-  const prepareQuestions = () => drawQuestions(originalQuestions, Infinity, () => Math.random(), (x) => x.originalId, (x) => x.text);
+  const activeQuestions = originalQuestions.filter((x) => x.active !== false);
+  const prepareQuestions = () => drawQuestions(activeQuestions, Infinity, () => Math.random(), (x) => x.originalId, (x) => x.text);
   let qs = prepareQuestions();
   let q = qs[0] || null;
   const body = h("div", { class: "stack lesson-rich", "data-testid": "lesson-rich" });
@@ -377,7 +379,7 @@ export async function testyScreen() {
   const session = loadSession();
   const idx = await loadIndex();
   const meta = session ? idx.scenarios.find((x) => x.id === session.scenarioId) : null;
-  const reviews = s.reviews.length;
+  const reviews = visibleReviews().length;
   const mode = (ic, title, sub, href, extra, cls = "") => listItem({ href, lead: icon(ic), leadClass: cls, title, sub, trailing: extra || undefined, testid: `mode-${href.replace(/[#/]/g, "")}` });
   return tabScreen("testy", "Testy", [
     meta ? h("section", { class: "card row", style: { background: "var(--secondary-container)", color: "var(--on-secondary-container)" } },

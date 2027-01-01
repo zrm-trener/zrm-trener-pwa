@@ -3,6 +3,10 @@
  * Główny bank: ./content/quiz-przypomnienia.json (dowolna liczba pytań).
  */
 export const QUIZ_ENGINE_CONFIG = {
+  // Dodatkowe, awaryjne wykluczenia z banku quizu dnia.
+  // Główny mechanizm to active: false w treści (obecnie m.in. qp-105).
+  excludeDailyIds: [],
+
   // Tymczasowe dolosowanie pytań z content/nauka-urazy-v3.json.
   // Włączone z filtrem Doktora House'a; wyłącz po rozbudowie osobnego banku quizu dnia.
   includeNauka: true,

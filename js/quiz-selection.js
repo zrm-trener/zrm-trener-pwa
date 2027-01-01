@@ -3,6 +3,9 @@ import { shuffle } from "./shuffle.js";
 import { getState, warsawTodayKey } from "./storage.js";
 import { QUIZ_ENGINE_CONFIG } from "./quiz-config.js";
 
+/** Brak pola active zachowuje zgodność ze starszymi bankami. */
+export const isActiveQuestion = (q) => Boolean(q) && q.active !== false && !(q.item && q.item.active === false);
+
 export const QUIZ_HISTORY_KEY = "zrm-trener-quiz-history-v1";
 
 const str = (v) => (typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "");
@@ -36,7 +39,7 @@ export function dedupeQuestions(list, getId = (q) => q.id, getText = (q) => q.qu
 /** Fisher–Yates po deduplikacji; pobiera kolejne, różne elementy. */
 export function drawQuestions(list, count = Infinity, rng = () => Math.random(), getId, getText) {
   const n = count === Infinity ? Infinity : Math.max(0, Math.floor(Number(count) || 0));
-  return shuffle(dedupeQuestions(list, getId, getText), rng).slice(0, n);
+  return shuffle(dedupeQuestions((Array.isArray(list) ? list : []).filter(isActiveQuestion), getId, getText), rng).slice(0, n);
 }
 
 /** Liczba poprzednich dni bez powtórzeń przy jednej serii dziennie. */
@@ -221,7 +224,7 @@ export function naukaQuizQuestions(data, exclusions = [], areaLabels = {}) {
       const multi = array && array.length ? array : null;
       const list = multi || [l.question ?? l.checkQuestion ?? l.quiz].filter(Boolean);
       list.forEach((raw, i) => {
-        if (!raw || typeof raw !== "object") return;
+        if (!raw || typeof raw !== "object" || raw.active === false) return;
         if (raw.audioClips?.length || raw.questionType === "wskaz_punkt" || Array.isArray(raw.correct) || Array.isArray(raw.correctIds)) return;
         const canonical = "nauka:" + JSON.stringify([String(p.id), String(l.id), i]);
         const shortKey = p.id + "/" + l.id + "/" + i;
@@ -261,7 +264,9 @@ export function naukaQuizQuestions(data, exclusions = [], areaLabels = {}) {
         out.push({
           id, reviewId, aliases,
           area: tag, tag,
-          areaLabel: str(raw.tagLabel ?? raw.dzialLabel) || areaLabels[tag] || (tag === p.id || tag === PATH_TAGS[p.id] ? str(p.title) : "") || tag,
+          areaLabel: areaLabels[tag] || str(raw.tagLabel ?? raw.dzialLabel) || (tag === p.id || tag === PATH_TAGS[p.id] ? str(p.title) : "") || tag,
+          supplementary: true,
+          needsVerification: true,
           category: str(p.category) || "torba",
           question, options,
           correctIndex: correct.idx,
@@ -284,7 +289,7 @@ export function naukaQuizQuestions(data, exclusions = [], areaLabels = {}) {
  * Błędy z dzisiejszego dnia są zawsze pomijane.
  */
 export function selectDailyQuestions(pool, { reviews = [], answeredIds = [], count = 5, areaFilter = "all", rng = () => Math.random(), history = null, today = warsawTodayKey() } = {}) {
-  const scoped = dedupeQuestions((Array.isArray(pool) ? pool : []).filter((q) => q && (!areaFilter || areaFilter === "all" || (q.tag || q.area) === areaFilter)));
+  const scoped = dedupeQuestions((Array.isArray(pool) ? pool : []).filter((q) => isActiveQuestion(q) && (!areaFilter || areaFilter === "all" || (q.tag || q.area) === areaFilter)));
   const h = history || emptyHistory();
   const lookup = indexHistory(h);
   const legacy = new Map((answeredIds || []).map((id, i) => [String(id), i + 1]));
@@ -373,4 +378,13 @@ export async function loadSupplementaryNauka(loadJSON, config = QUIZ_ENGINE_CONF
     console.warn("Dolosowanie z Nauki wyłączone: brak danych lub poprawnej listy wykluczeń.", error?.message || error);
     return [];
   }
+}
+
+/** Teksty pytań wyłączonych z losowania quizu dnia, także przed dołączeniem duplikatów. */
+export function inactiveDailyTexts(data) {
+  const excluded = new Set((QUIZ_ENGINE_CONFIG.excludeDailyIds || []).map(String));
+  return new Set((Array.isArray(data?.questions) ? data.questions : [])
+    .filter((q) => q && (q.active === false || excluded.has(String(q.id))))
+    .map((q) => normalizeQuestionText(q.question))
+    .filter(Boolean));
 }

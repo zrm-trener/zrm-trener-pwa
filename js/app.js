@@ -1,6 +1,6 @@
 /** ZRM Trener — start aplikacji, router (hash), aktualizacje SW, stan sieci. */
 import { h, icon, snackbar } from "./ui.js";
-import { runtime, go, initDevMode, initReviewMode } from "./core.js";
+import { runtime, go, initDevMode, initReviewMode, ensureQuizActivityLoaded } from "./core.js";
 import { getState } from "./storage.js";
 import { applyTheme } from "./theme.js";
 import { initBackend, bindConsent, flush, consumeAuthRedirect, pendingRecovery } from "./backend.js";
@@ -136,6 +136,7 @@ async function render() {
   const [re, fn] = route;
   let el;
   try {
+    await ensureQuizActivityLoaded();
     el = await fn(path.match(re), query);
   } catch (e) {
     console.warn(e);

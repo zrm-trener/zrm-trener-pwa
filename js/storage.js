@@ -5,6 +5,7 @@
  */
 
 import { countDecisionSteps } from "./scoring.js";
+import { QUIZ_ENGINE_CONFIG } from "./quiz-config.js";
 
 const RESULTS_KEY = "zrm-trener-results-v1"; // zgodność z v0.1
 const STATE_KEY = "zrm-trener-state-v2";
@@ -351,7 +352,63 @@ export function clearSession() {
 /* ---------- powtórki: wraca, aż 2 poprawne odpowiedzi z rzędu ---------- */
 export const REVIEW_TARGET = 2;
 
+// Rejestr wyłączonych pytań odczytywany z bieżącej treści. Stare fiszki pozostają zapisane,
+// ale nie są pokazywane ani liczone; po ponownym włączeniu pytania wrócą.
+const inactiveReviews = new Map();
+
+function reviewInactiveIds(path, data) {
+  const ids = new Set();
+  if (!data || typeof data !== "object") return ids;
+  const excluded = new Set((QUIZ_ENGINE_CONFIG.excludeDailyIds || []).map(String));
+  if (path === "./content/quiz-przypomnienia.json" || (QUIZ_ENGINE_CONFIG.additionalBanks || []).includes(path)) {
+    for (const q of Array.isArray(data.questions) ? data.questions : []) {
+      if (q && q.id != null && (q.active === false || excluded.has(String(q.id)))) ids.add("qp-" + String(q.id));
+    }
+  } else if (path === "./content/nauka-urazy-v3.json") {
+    const paths = [data.highlight, ...(Array.isArray(data.paths) ? data.paths : [])].filter(Boolean);
+    for (const p of paths) {
+      for (const l of Array.isArray(p.lessons) ? p.lessons : []) {
+        if (!l) continue;
+        const multi = Array.isArray(l.quizzes) ? l.quizzes : Array.isArray(l.questions) ? l.questions : null;
+        if (multi && multi.length) {
+          multi.forEach((q, i) => {
+            if (q && q.active === false) {
+              ids.add("lekcja-" + p.id + "-" + l.id + "-p" + (i + 1));
+              if (multi.length === 1) ids.add("lekcja-" + p.id + "-" + l.id);
+            }
+          });
+        } else {
+          const q = l.question ?? l.checkQuestion ?? l.quiz;
+          if (q && q.active === false) ids.add("lekcja-" + p.id + "-" + l.id);
+        }
+      }
+    }
+  } else if (path === "./content/quiz.json") {
+    for (const q of Array.isArray(data.questions) ? data.questions : []) {
+      if (q && q.id != null && q.active === false) ids.add("quiz-" + String(q.id));
+    }
+  }
+  return ids;
+}
+
+export function registerQuizContent(path, data) {
+  inactiveReviews.set(path, reviewInactiveIds(path, data));
+}
+
+export function isReviewVisible(item) {
+  if (!item || item.active === false) return false;
+  const id = String(item.id);
+  if ((QUIZ_ENGINE_CONFIG.excludeDailyIds || []).some((x) => id === "qp-" + x)) return false;
+  for (const ids of inactiveReviews.values()) if (ids.has(id)) return false;
+  return true;
+}
+
+export function visibleReviews() {
+  return (getState().reviews || []).filter(isReviewVisible);
+}
+
 export function addReview(item) {
+  if (!isReviewVisible(item)) return;
   updateState((s) => {
     const existing = s.reviews.find((r) => r.id === item.id);
     if (existing) {

@@ -544,7 +544,7 @@ export async function osluchiwanieHomeScreen() {
         const done = isOslLessonDone(lesson.id, state);
         const isCurrent = !done && firstUndone && firstUndone.id === lesson.id;
         const stats = lessonClipStats(lesson);
-        const qCount = (lesson.quizzes || []).length;
+        const qCount = (lesson.quizzes || []).filter((q) => q && q.active !== false).length;
 
         const audioMeta = stats.playable > 0 && stats.prep > 0
           ? h("span", { class: "osl-chip-prep" }, "Część nagrań w przygotowaniu")
@@ -816,7 +816,7 @@ export async function osluchiwanieLessonScreen(lessonId) {
           lesson.sections.map((sec) => h("section", {}, h("h3", {}, sec.heading), (sec.paragraphs || []).map((par) => h("p", { style: { marginTop: "4px" } }, par))))))
     : null;
 
-  const qCount = (lesson.quizzes || []).length;
+  const qCount = (lesson.quizzes || []).filter((q) => q && q.active !== false).length;
   return subScreen("nauka-osluchiwanie-lekcja", cleanLessonTitle(lesson.title), [
       bannerEl(), mapMount, playerMount, theoryBlock,
       h("a", { class: "osl-cta", href: "#/nauka/osluchiwanie/pytania/" + lesson.id, "data-testid": "osl-start-quiz" }, "Przejdź do pytań (" + qCount + ") →"),

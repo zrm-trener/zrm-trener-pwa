@@ -101,7 +101,8 @@ try{
   const exclusionFile=mode==="baseline"?{excluded:[],avoidTogetherInSameSession:[]}:await get("config/nauka-wykluczenia-daily-v1.json");
   const excludedKeys=new Set(exclusionFile.excluded.map(x=>x.pathId+"/"+x.lessonId+"/"+x.quizIndex));
   const audioTexts=new Set(osld.lessons.flatMap(l=>l.quizzes.map(x=>norm(x.question))));
-  const violations={excluded:[],audio:[],groups:[]};
+  const violations={excluded:[],audio:[],groups:[],dailyExcluded:[],banners:[],areaLabels:[]};
+  const bannerCounts={bank:0,newBank:0,nauka:0};
   if(mode!=="baseline"){
    for(const path of [nauka.highlight,...nauka.paths])for(const l of path.lessons){
     const list=Array.isArray(l.quizzes)&&l.quizzes.length?l.quizzes:[l.quiz];
@@ -125,6 +126,16 @@ try{
     if(!item)throw new Error("Nieznane pytanie "+text);
     items.push({id:item.id,text,area:item.area,key:item.key||item.id});
     if(excludedKeys.has(item.key))violations.excluded.push(item.key);
+    if(mode!=="baseline"){
+     const banner=q("dq-review-label");
+     const rect=banner?.getBoundingClientRect(),style=banner?getComputedStyle(banner):null;
+     if(!banner||!banner.textContent.includes("Treść do weryfikacji")||!rect.width||!rect.height||style.display==="none"||style.visibility!=="visible"||Number(style.opacity)===0)violations.banners.push(item.id);
+     if(item.id.startsWith("nauka-"))bannerCounts.nauka++;
+     else {bannerCounts.bank++;if(Number(item.id.slice(3))>60)bannerCounts.newBank++;}
+     const declaredArea=dq.areas.find(a=>a.id===item.area);
+     if(!q("dq-from-review")&&q("dq-area-label")?.textContent!==declaredArea?.label)violations.areaLabels.push({id:item.id,shown:q("dq-area-label")?.textContent});
+    }
+    if(item.id==="qp-105"||item.active===false)violations.dailyExcluded.push(item.id);
     if(audioTexts.has(norm(text)))violations.audio.push(text);
     const wrong=Boolean(wrongEvery&&((i+session)%wrongEvery===0));
     const a=wrong?(item.correctIndex+1)%item.options.length:item.correctIndex;
@@ -224,7 +235,7 @@ try{
   }
 
   const reviewBank=[
-   ...dq.questions.map(x=>({id:"qp-"+x.id,kind:"fiszka",category:"als",title:x.areaLabel||"Quiz",question:x.question,answer:x.options[x.correctIndex],source:x.source||"",reason:"Błąd"})),
+   ...dq.questions.filter(x=>mode==="baseline"||(x.id!=="qp-105"&&x.active!==false)).map(x=>({id:"qp-"+x.id,kind:"fiszka",category:"als",title:x.areaLabel||"Quiz",question:x.question,answer:x.options[x.correctIndex],source:x.source||"",reason:"Błąd"})),
    ...lessons.flatMap(({p,l,list})=>list.map((x,i)=>({id:list.length>1?"lekcja-"+p.id+"-"+l.id+"-p"+(i+1):"lekcja-"+p.id+"-"+l.id,kind:"fiszka",category:p.category||"torba",title:l.title,question:x.text??x.question??x.prompt,answer:"",source:"",reason:"Błąd"})))
   ];
   for(let i=0;i<SESSIONS;i++){
@@ -337,7 +348,7 @@ try{
 
    // Pełne wyczerpanie puli oraz rozmiar historii.
    reset();setDay(0);
-   const poolSize=dqMap.size-exclusionFile.excluded.length;
+   const poolSize=dqMap.size-exclusionFile.excluded.length-1;
    let exhaustedBad=0,all=[];
    const full=Math.floor(poolSize/5);
    for(let i=0;i<full+2;i++){
@@ -387,6 +398,42 @@ try{
     correctMapping:enabled.every(x=>x.options.find(o=>o.idx===x.correctIndex)?.key===x.correctKey)
    };
 
+   // Wszystkie chipy obszarów i zgodność z dostępną pulą.
+   reset();
+   await mount(daily.dailyQuizScreen(null,new URLSearchParams()));
+   const readChips=()=>[...current.querySelectorAll('.dq-area-chip')].map(b=>({id:b.dataset.testid.replace('dq-area-',''),text:b.textContent.trim()}));
+   const combinedChips=readChips();
+   const expectedCombined={};
+   for(const x of dq.questions.filter(x=>x.id!=="qp-105"&&x.active!==false))expectedCombined[x.area]=(expectedCombined[x.area]||0)+1;
+   for(const x of enabled)expectedCombined[x.area]=(expectedCombined[x.area]||0)+1;
+   cfg.includeNauka=false;
+   await mount(daily.dailyQuizScreen(null,new URLSearchParams()));
+   const bankChips=readChips();
+   cfg.includeNauka=true;
+
+   const hes=dq.questions.find(x=>x.id==="qp-105");
+   st.addReview({id:"qp-qp-105",kind:"fiszka",category:"torba",title:"Leki",question:hes.question,answer:hes.options[hes.correctIndex],source:hes.source,reason:"Błąd w szybkim quizie dnia"});
+   const blockedReview=st.getState().reviews.length===0;
+   let hesSeen=0;
+   const lekiSeen=new Set();
+   cfg.includeNauka=false;
+   for(let i=0;i<10;i++){
+    const items=await playDaily("leki",5,0,i);
+    for(const x of items){lekiSeen.add(x.id);if(x.id==="qp-105")hesSeen++;}
+   }
+   cfg.includeNauka=true;
+   st.updateState(state=>{state.reviews.push({id:"qp-qp-105",kind:"fiszka",category:"torba",title:"Leki",question:hes.question,answer:hes.options[hes.correctIndex],source:hes.source,reason:"Błąd",streak:0});});
+   await mount(rev.reviewsScreen());
+   const hiddenFromReviews=!current.textContent.includes(hes.question)&&!!q("reviews-empty");
+   extra.bank={
+    version:dq.version,questions:dq.questions.length,areas:dq.areas.length,combinedChips,bankChips,expectedCombined,
+    declared:Object.fromEntries(dq.areas.map(a=>[a.id,a.count])),
+    declaredLabels:Object.fromEntries(dq.areas.map(a=>[a.id,a.label])),
+    blockedReview,hesSeen,lekiSeen:lekiSeen.size,hiddenFromReviews,
+    reviewStored:st.getState().reviews.some(r=>r.id==="qp-qp-105")
+   };
+   reset();
+
    // Wykluczone pytanie z kolejki Powtórek nie wraca do quizu dnia.
    const ex=exclusionFile.excluded[0];
    const exPath=[nauka.highlight,...nauka.paths].find(x=>x.id===ex.pathId);
@@ -397,7 +444,7 @@ try{
     kind:"fiszka",category:"als",title:"Lekcja",question:exQ.question,answer:exQ.options.find(o=>o.key===exQ.correct).text,source:"",reason:"Błąd"});
    void exQ;
    let excludedReviewSeen=0;
-   for(let i=0;i<45;i++){
+   for(let i=0;i<65;i++){
     const items=await playDaily("all",5);
     excludedReviewSeen+=items.filter(x=>x.id.startsWith("excluded:")).length;
    }
@@ -458,6 +505,125 @@ try{
     stored:!!localStorage.getItem(selection.QUIZ_HISTORY_KEY)
    };
 
+   // Ogólny filtr active === false, niezależny od identyfikatora qp-105.
+   reset();setDay(0);
+   {
+    const bankData=await core.loadJSON("./content/quiz-przypomnienia.json");
+    const naukaData=await core.loadJSON("./content/nauka-urazy-v3.json");
+    const bankCopy=structuredClone(bankData),naukaCopy=structuredClone(naukaData);
+    const restore=(target,source)=>{for(const k of Object.keys(target))delete target[k];Object.assign(target,structuredClone(source));};
+    try{
+     const neuro=bankData.questions.filter(x=>x.area==="neurologia");
+     const disabled=neuro.slice(0,5);
+     disabled.forEach((x,i)=>{x.active=false;});
+     neuro[5].active=true;
+     const area=bankData.areas.find(a=>a.id==="neurologia");
+     area.count=3;
+     area.label="Dział testowy z obszarów: pełna nazwa";
+     const selectedNauka=enabled.find(x=>x.id.startsWith("nauka-bls-"));
+     const match=selectedNauka.aliases.find(x=>x.startsWith("nauka:["));
+     const [npId,nlId,nIndex]=JSON.parse(match.slice(6));
+     const nPath=[naukaData.highlight,...naukaData.paths].find(x=>x.id===npId);
+     const nLesson=nPath.lessons.find(x=>x.id===nlId);
+     const nList=nLesson.quizzes?.length?nLesson.quizzes:[nLesson.quiz];
+     nList[nIndex].active=false;
+     st.registerQuizContent("./content/quiz-przypomnienia.json",bankData);
+     st.registerQuizContent("./content/nauka-urazy-v3.json",naukaData);
+
+     cfg.includeNauka=false;
+     await mount(daily.dailyQuizScreen(null,new URLSearchParams()));
+     const chip=q("dq-area-neurologia").textContent.trim();
+     const poolText=q("dq-pool-count").textContent;
+     const shown=[];
+     let labelsOk=true;
+     for(let i=0;i<4;i++){
+      setDay(i);
+      st.updateState(state=>{state.reviews=[];});
+      localStorage.removeItem(selection.QUIZ_HISTORY_KEY);
+      await mount(daily.dailyQuizScreen(null,new URLSearchParams("n=3")));
+      click(q("dq-area-neurologia"));click(q("dq-start"));
+      for(let k=0;!q("dq-summary");k++){
+       if(k>10||!q("dq-question"))throw new Error("Nieprawidłowa sesja z filtrem active");
+       shown.push(q("dq-question").textContent.trim());
+       if(q("dq-area-label")?.textContent!==area.label)labelsOk=false;
+       click(current.querySelector(".qopt"));click(q("dq-next"));
+      }
+     }
+     const card=(id,x)=>({id,kind:"fiszka",category:"als",title:"Test",question:x.question??x.prompt,answer:"",source:"",reason:"Błąd",streak:0});
+     reset();
+     for(const x of disabled)st.addReview(card("qp-"+x.id,x));
+     const nReviewId=nList.length>1?"lekcja-"+npId+"-"+nlId+"-p"+(nIndex+1):"lekcja-"+npId+"-"+nlId;
+     st.addReview(card(nReviewId,nList[nIndex]));
+     const added=st.getState().reviews.length;
+     st.updateState(state=>{state.reviews=[
+      ...disabled.map(x=>card("qp-"+x.id,x)),
+      card(nReviewId,nList[nIndex]),
+      card("qp-qp-105",hes),
+      card("qp-"+neuro[5].id,neuro[5]),
+      {...card("custom-inactive",{question:"Nieaktywna zapisana fiszka"}),active:false}
+     ];});
+     await mount(rev.reviewsScreen());
+     const listOk=!!q("rev-state")&&!disabled.some(x=>current.textContent.includes(x.question));
+     const visibleCount=st.visibleReviews().length;
+     await mount(tabs.testyScreen());
+     const testBadge=q("mode-powtorki")?.querySelector(".badge")?.textContent;
+     await mount(rev.reviewSessionScreen());
+     const reviewShown=current.querySelector(".flash .question")?.textContent.trim();
+     const reviewBanner=q("rev-review-label")?.textContent||"";
+
+     cfg.includeNauka=true;
+     const supp=await selection.loadSupplementaryNauka(core.loadJSON);
+     const normalized=daily.normalizeQuizPool(bankData).pool;
+     const direct=[{id:"off",question:"Wyłączone",active:false},{id:"on",question:"Aktywne",active:true},{id:"legacy",question:"Bez pola"}];
+     const drawn=selection.drawQuestions(direct,10).map(x=>x.id).sort();
+     const selected=daily.pickDailyQuestions(direct,[],[],5,"all").map(x=>x.id).sort();
+
+     const alsPath=naukaData.paths.find(x=>x.id==="als");
+     const alsLesson=alsPath.lessons.find(x=>x.id==="l1");
+     const alsFirst=alsLesson.quizzes[0];
+     alsFirst.active=false;
+     st.registerQuizContent("./content/nauka-urazy-v3.json",naukaData);
+     reset();
+     await mount(tabs.lessonScreen("als","l1"));
+     const lessonButton=q("lesson-next").textContent;
+     click(q("lesson-next"));
+     const lessonTexts=[];
+     for(let k=0;q("lesson-question");k++){
+      if(k>10)throw new Error("Pętla lekcji active");
+      lessonTexts.push(q("lesson-question").textContent.trim());
+      const raw=alsLesson.quizzes.find(x=>norm(x.text??x.question??x.prompt)===norm(lessonTexts.at(-1)));
+      const correct=raw.correct??raw.correctId??raw.options?.[raw.correctIndex]?.key;
+      click([...current.querySelectorAll(".qopt")].find(b=>b.dataset.optId!==correct));
+      if(!q("lesson-quiz-next"))break;
+      click(q("lesson-quiz-next"));
+     }
+     const lessonReviewIds=st.getState().reviews.map(x=>x.id).sort();
+
+     // Dowolna wartość w areas[].count i etykieta są odczytywane z metadanych.
+     area.count=2;
+     cfg.includeNauka=false;
+     await mount(daily.dailyQuizScreen(null,new URLSearchParams()));
+     const metadataChip=q("dq-area-neurologia").textContent.trim();
+     extra.activeFilter={
+      config:cfg.excludeDailyIds.length,chip,metadataChip,poolText,
+      hiddenNeverShown:!shown.some(t=>disabled.some(x=>norm(x.question)===norm(t))),
+      shownUnique:new Set(shown).size,labelsOk,added,listOk,visibleCount,testBadge,
+      reviewOk:reviewShown===neuro[5].question,reviewBanner,
+      normalized:normalized.length,supplement:supp.length,
+      naukaHidden:!supp.some(x=>x.id===selectedNauka.id),drawn,selected,
+      lessonButton,lessonCount:lessonTexts.length,
+      lessonHidden:!lessonTexts.includes(alsFirst.text??alsFirst.question??alsFirst.prompt),
+      lessonReviewIds
+     };
+    }finally{
+     cfg.includeNauka=true;
+     restore(bankData,bankCopy);restore(naukaData,naukaCopy);
+     st.registerQuizContent("./content/quiz-przypomnienia.json",bankData);
+     st.registerQuizContent("./content/nauka-urazy-v3.json",naukaData);
+     reset();
+    }
+   }
+
    extra.numericDistinction=selection.normalizeQuestionText("Dawka 1,5 mg?")!==selection.normalizeQuestionText("Dawka 15 mg?");
 
    // Mała pula filtrów sprawdza pełną dostępną długość.
@@ -478,6 +644,7 @@ try{
    for(const n of Object.values(sc.nodes||{}))if(n&&(n.question||n.prompt||n.pytanie))scenarioQuestions++;
   }
   const unique=a=>new Set(a.map(norm)).size;
+  extra.bannerCounts=bannerCounts;
   return {
    stats,extra,
    pools:{
@@ -532,9 +699,40 @@ try{
    const counts={};
    for(const id of runs.flat().flatMap(x=>x.ids)){const a=areaOf.get(id);counts[a]=(counts[a]||0)+1;}
    console.log("DZIAŁY: "+name+" "+JSON.stringify(counts));
-   // EKG ma tylko 10 pytań. Pozostałe 5 działów powinno być losowane równomiernie.
-   const vals=Object.entries(counts).filter(([a])=>a!=="ekg-stany").map(([,n])=>n);
-   check(name+": równomierne losowanie działów, z uwzględnieniem wyczerpania małego działu",Object.keys(counts).length===6&&counts["ekg-stany"]===10*runs.length&&Math.max(...vals)-Math.min(...vals)<=Math.max(10,Math.max(...vals)*0.2),counts);
+   // 150 pytań w 30 dniach na 13 działów wyczerpuje najmniejsze działy.
+   const vals=Object.values(counts);
+   check(name+": losowanie obejmuje wszystkie 13 działów i rozkłada pytania równomiernie",Object.keys(counts).length===13&&!Object.keys(counts).includes("undefined")&&Math.max(...vals)-Math.min(...vals)<=Math.max(80,Math.max(...vals)*0.25),counts);
+  }
+  {
+   const b=result.extra.bank;
+   const number=c=>Number((c?.text.match(/\((\d+)\)\s*$/)||[])[1]);
+   const ids=Object.keys(b.declared);
+   const combined=b.combinedChips.filter(c=>c.id!=="all");
+   const bank=b.bankChips.filter(c=>c.id!=="all");
+   check("bank v1.2: 160 pytań i 13 chipów obszarów z poprawnymi liczbami",
+    b.version==="1.2.0"&&b.questions===160&&b.areas===13&&combined.length===13&&bank.length===13&&
+    number(b.combinedChips.find(c=>c.id==="all"))===311&&number(b.bankChips.find(c=>c.id==="all"))===159&&
+    ids.every(id=>number(combined.find(c=>c.id===id))===b.expectedCombined[id]&&number(bank.find(c=>c.id===id))===b.declared[id]),b);
+   check("chipy obszarów używają pełnych etykiet z areas",ids.every(id=>
+     combined.find(c=>c.id===id)?.text===b.declaredLabels[id]+" ("+b.expectedCombined[id]+")"&&
+     bank.find(c=>c.id===id)?.text===b.declaredLabels[id]+" ("+b.declared[id]+")"),b);
+   check("qp-105 nigdy nie pada w quizie dnia i nie trafia do Powtórek",
+    result.violations.dailyExcluded.length===0&&b.hesSeen===0&&b.blockedReview&&b.hiddenFromReviews&&b.lekiSeen===24,b);
+  }
+  if(mode!=="baseline"){
+   const a=result.extra.activeFilter,bc=result.extra.bannerCounts;
+   check("baner Treść do weryfikacji przy każdym pytaniu quizu dnia, także nowym i z Nauki",
+    result.violations.banners.length===0&&bc.newBank>0&&bc.nauka>0,result.violations.banners.slice(0,5));
+   check("etykieta działu przy pytaniu pochodzi z areas",result.violations.areaLabels.length===0,result.violations.areaLabels.slice(0,5));
+   check("ogólny filtr active === false: losowanie, Nauka, lekcje, Powtórki i liczniki",
+    !!a&&a.config===0&&a.chip==="Dział testowy z obszarów: pełna nazwa (3)"&&
+    a.metadataChip==="Dział testowy z obszarów: pełna nazwa (2)"&&a.poolText.includes("154")&&
+    a.hiddenNeverShown&&a.shownUnique===3&&a.labelsOk&&a.added===0&&a.listOk&&
+    a.visibleCount===1&&a.testBadge==="1"&&a.reviewOk&&a.reviewBanner.includes("Treść do weryfikacji")&&
+    a.normalized===154&&a.supplement===151&&a.naukaHidden&&
+    a.drawn.join()==="legacy,on"&&a.selected.join()==="legacy,on"&&
+    a.lessonButton.includes("(4)")&&a.lessonCount===4&&a.lessonHidden&&
+    a.lessonReviewIds.join()===[2,3,4,5].map(i=>"lekcja-als-l1-p"+i).join(),a);
   }
   check("quiz dnia: żadne wykluczone pytanie nie pada",result.violations.excluded.length===0,result.violations.excluded);
   check("quiz dnia: brak pytań z osłuchiwania",result.violations.audio.length===0,result.violations.audio);
@@ -551,11 +749,11 @@ try{
   check("następnego dnia błędne pytania mogą wrócić zgodnie z historią",e.wrong.daysNext>0,e.wrong);
   check("przerwana sesja zapisuje pokazane pytanie",!e.abandonedRepeated,e);
   check("uszkodzona historia nie blokuje quizu",e.corruptSession===5,e);
-  check("wyczerpanie puli: pełna rotacja i najstarsze pytania",e.exhausted.bad===0&&e.exhausted.uniqueFirst===e.exhausted.expectedFirst&&e.exhausted.uniqueTotalThroughBoundary===212&&e.exhausted.oldestMatches,e.exhausted);
-  check("historia: jeden wpis na pytanie, pełne answeredIds, mniej niż 256 KiB",e.exhausted.answered===212&&e.exhausted.historyEntries===212&&e.exhausted.historyChars*2<256*1024,e.exhausted);
-  check("Nauka: 220 pytań, 152 dołączone, pula 60 + 152 = 212",e.supplement.enabled&&e.supplement.allLessons===220&&e.supplement.enabledCount===152&&e.supplement.shownPool.includes("212"),e.supplement);
+  check("wyczerpanie puli: pełna rotacja i najstarsze pytania",e.exhausted.bad===0&&e.exhausted.uniqueFirst===e.exhausted.expectedFirst&&e.exhausted.uniqueTotalThroughBoundary===311&&e.exhausted.oldestMatches,e.exhausted);
+  check("historia: jeden wpis na pytanie, pełne answeredIds, mniej niż 256 KiB",e.exhausted.answered===311&&e.exhausted.historyEntries===311&&e.exhausted.historyChars*2<256*1024,e.exhausted);
+  check("Nauka: 220 pytań, 152 dołączone, pula (160 - 1) + 152 = 311",e.supplement.enabled&&e.supplement.allLessons===220&&e.supplement.enabledCount===152&&e.supplement.shownPool.includes("311"),e.supplement);
   check("Nauka: brak wykluczeń i osłuchiwania, poprawne mapowanie odpowiedzi",e.supplement.excluded===0&&e.supplement.audio===0&&e.supplement.correctMapping,e.supplement);
-  check("Nauka: przełącznik wyłącza dolosowanie i dodatkowe wykluczenia działają",e.supplement.disabled===0&&e.supplement.reads===0&&e.supplement.disabledPool.includes("60")&&e.supplement.missing===0&&e.supplement.additional===151,e.supplement);
+  check("Nauka: przełącznik wyłącza dolosowanie i dodatkowe wykluczenia działają",e.supplement.disabled===0&&e.supplement.reads===0&&e.supplement.disabledPool.includes("159")&&e.supplement.missing===0&&e.supplement.additional===151,e.supplement);
   check("Nauka: wykluczona fiszka zostaje w Powtórkach, ale nie wchodzi do quizu dnia",e.excludedReviewSeen===0&&e.excludedReviewRetained,e);
   for(const f of e.future)check("przyszły bank "+f.size+": pełna historia i mieszanie działów",f.normalized===f.size&&f.bad===0&&f.mixedBad===0&&f.answered===f.size&&f.chars*2<256*1024&&Math.max(...Object.values(f.distribution))-Math.min(...Object.values(f.distribution))<=2,f);
   check("migracja historii z -96",e.migration.entries===20&&e.migration.repeated===0&&e.migration.preserved&&e.migration.stored,e.migration);
@@ -585,6 +783,35 @@ try{
    el.remove();return st.getState().dailyQuiz.lastSession.map(x=>x.id);
   },before);
   check("historia przetrwa przeładowanie aplikacji",afterReload.length===5&&!afterReload.some(id=>before.includes(id)),{before,afterReload});
+  // Zapisane wcześniej powtórki są filtrowane już przy starcie aplikacji.
+  await page.evaluate(async()=>{
+   const imports=JSON.parse(document.querySelector('script[type="importmap"]').textContent).imports;
+   const st=await import(new URL(imports["./js/storage.js"],document.baseURI).href);
+   const d=await (await fetch("./content/quiz-przypomnienia.json")).json();
+   st.updateState(s=>{s.reviews=d.questions.filter(x=>x.active===false).map(x=>({
+    id:"qp-"+x.id,kind:"fiszka",category:"torba",title:"Wyłączona fiszka testowa",
+    question:x.question,answer:x.options[x.correctIndex],source:"",reason:"Błąd",streak:0
+   }));});
+  });
+  await page.goto("about:blank");
+  await page.goto(BASE+"?recenzja=0#/powtorki");
+  await page.waitForSelector('[data-testid="reviews-empty"]');
+  check("po ponownym uruchomieniu zapisane nieaktywne pytania są ukryte w Powtórkach",
+   !(await page.locator("body").innerText()).includes("Wyłączona fiszka testowa"));
+  let startupBanners=true,startupCount=0;
+  await page.goto(BASE+"?recenzja=0#/szybki-quiz");
+  await page.waitForSelector('[data-testid="dq-start"]');
+  const reviewModeOff=await page.evaluate(()=>![...document.querySelectorAll('[data-testid="dq-review-label"]')].length);
+  await page.locator('[data-testid="dq-start"]').click();
+  for(let i=0;i<5;i++){
+   await page.waitForSelector('[data-testid="dq-question"]');
+   const b=page.locator('[data-testid="dq-review-label"]');
+   startupBanners=startupBanners&&await b.isVisible()&&(await b.innerText()).includes("Treść do weryfikacji");
+   startupCount++;
+   await page.locator('.qopt').first().click();
+   await page.locator('[data-testid="dq-next"]').click();
+  }
+  check("baner widoczny przy wyłączonym trybie recenzji",startupBanners&&startupCount===5&&!reviewModeOff,{startupBanners,startupCount,reviewModeOff});
   check("brak błędów JS",errors.length===0,errors);
  }
 }catch(e){check("przebieg testu",false,String(e.stack||e));}

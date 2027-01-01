@@ -1,6 +1,7 @@
 /** Wspólne elementy aplikacji: nawigacja, powłoka ekranu, treści, humor, stan sesji. */
 import { h, icon, openModal } from "./ui.js";
-import { getState, updateState } from "./storage.js";
+import { getState, updateState, visibleReviews, registerQuizContent } from "./storage.js";
+import { QUIZ_ENGINE_CONFIG } from "./quiz-config.js";
 import { HUMOR } from "./humor.js";
 import { APP_NAME, APP_VERSION, APP_BUILD, UPDATE_REQUIRED, assertEngineCompatibility, setScenarioRequirement, CONTENT_LABEL, DEV_SCENARIOS, REVIEW_NOTES_DEFAULT, REVIEW_NOTES_KEY } from "./config.js";
 import { createLogo } from "./logo.js";
@@ -119,14 +120,19 @@ const cache = new Map();
 export async function loadJSON(path) {
   if (cache.has(path)) return cache.get(path);
   const url = path + (path.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(APP_VERSION + "-" + APP_BUILD);
-  const p = fetch(url, { cache: "no-cache" }).then((r) => {
+  const p = fetch(url, { cache: "no-cache" }).then(async (r) => {
     if (r.status === 409) {
       const error = new Error(UPDATE_REQUIRED);
       error.code = "UPDATE_REQUIRED";
       throw error;
     }
     if (!r.ok) throw new Error(`Nie udało się wczytać ${path}`);
-    return r.json();
+    const data = await r.json();
+    if (path === "./content/quiz-przypomnienia.json" || path === "./content/nauka-urazy-v3.json"
+      || path === "./content/quiz.json" || (QUIZ_ENGINE_CONFIG.additionalBanks || []).includes(path)) {
+      registerQuizContent(path, data);
+    }
+    return data;
   });
   cache.set(path, p);
   p.catch(() => cache.delete(path));
@@ -187,7 +193,7 @@ const TABS = [
 ];
 
 export function navbar(active) {
-  const reviews = getState().reviews.length;
+  const reviews = visibleReviews().length;
   return h("nav", { class: "navbar no-print", "aria-label": "Główna nawigacja" },
     h("div", { class: "navbar-inner" },
       TABS.map((t) =>
@@ -267,4 +273,17 @@ export function setConsentFlag(key, val) {
   updateState((s) => {
     s.consents = { ...(s.consents || {}), [key]: val, [`${key}At`]: new Date().toISOString() };
   });
+}
+
+/** Wczytuje bieżący stan aktywności pytań przed wyświetleniem liczników i Powtórek. */
+export async function ensureQuizActivityLoaded() {
+  const reviews = getState().reviews || [];
+  if (!reviews.length) return;
+  const files = ["./content/quiz-przypomnienia.json", ...(QUIZ_ENGINE_CONFIG.additionalBanks || [])];
+  if (reviews.some((r) => r && String(r.id).startsWith("lekcja-"))) files.push("./content/nauka-urazy-v3.json");
+  if (reviews.some((r) => r && String(r.id).startsWith("quiz-"))) files.push("./content/quiz.json");
+  const results = await Promise.allSettled(files.map((file) => loadJSON(file)));
+  for (const result of results) {
+    if (result.status === "rejected" && result.reason?.code === "UPDATE_REQUIRED") throw result.reason;
+  }
 }
