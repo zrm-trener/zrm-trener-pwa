@@ -7,7 +7,7 @@ export const QUIZ_ENGINE_CONFIG = {
   // Główny mechanizm to active: false w treści (obecnie m.in. qp-105).
   excludeDailyIds: [],
 
-  // Tymczasowe dolosowanie pytań z content/nauka-urazy-v4.json.
+  // Tymczasowe dolosowanie pytań z pliku NAUKA_FILE z js/config.js.
   // Włączone z filtrem Doktora House'a; wyłącz po rozbudowie osobnego banku quizu dnia.
   includeNauka: true,
 

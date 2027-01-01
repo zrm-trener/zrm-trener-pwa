@@ -1,4 +1,5 @@
 /** Zakładki: Start, Nauka, Testy, Wiedza, Postępy. */
+import { NAUKA_FILE } from "../config.js";
 import { h, icon, catChip, CAT_ICON, CAT_LABEL, openModal, snackbar } from "../ui.js";
 import { tabScreen, subScreen, go, humor, loadIndex, loadJSON, loadScenario, listItem, mockFooter, t15Footer, runtime, openFeedback, plural, nDecyzji, nScenariuszy } from "../core.js";
 import { verdict } from "../scoring.js";
@@ -106,7 +107,7 @@ export function lessonStates(p, s = getState()) {
 }
 
 export async function naukaScreen() {
-  const n = await loadJSON("./content/nauka-urazy-v4.json");
+  const n = await loadJSON(NAUKA_FILE);
   const s = getState();
   const prog = (p) => lessonStates(p, s).filter((x) => x === "done").length;
   return tabScreen("nauka", "Nauka", [
@@ -144,7 +145,7 @@ export async function naukaScreen() {
 }
 
 export async function pathScreen(pathId) {
-  const n = await loadJSON("./content/nauka-urazy-v4.json");
+  const n = await loadJSON(NAUKA_FILE);
   const p = n.highlight.id === pathId ? { ...n.highlight, category: "torba" } : n.paths.find((x) => x.id === pathId);
   if (!p) return go("#/nauka");
   const s = getState();
@@ -347,7 +348,7 @@ function richLessonScreen(n, p, l) {
 }
 
 export async function lessonScreen(pathId, lessonId) {
-  const n = await loadJSON("./content/nauka-urazy-v4.json");
+  const n = await loadJSON(NAUKA_FILE);
   const p = n.highlight.id === pathId ? { ...n.highlight, category: "torba" } : n.paths.find((x) => x.id === pathId);
   const l = p?.lessons.find((x) => x.id === lessonId);
   if (!l) return go("#/nauka");

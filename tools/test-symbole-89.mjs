@@ -271,7 +271,7 @@ try {
     }
    };
    follow('#/nauka');
-   const n=await core.loadJSON('./content/nauka-urazy-v4.json');
+   const n=await core.loadJSON(((await import(new URL("js/config.js", document.baseURI).href)).NAUKA_FILE));
    for(const p of [n.highlight,...n.paths]) {
      follow('#/nauka/'+p.id);
      for(const l of p.lessons||[])follow('#/lekcja/'+p.id+'/'+l.id);

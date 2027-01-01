@@ -1,4 +1,5 @@
 /** Losowanie bez powtórzeń i trwała historia Szybkiego quizu dnia. */
+import { NAUKA_FILE } from "./config.js";
 import { shuffle } from "./shuffle.js";
 import { getState, warsawTodayKey } from "./storage.js";
 import { QUIZ_ENGINE_CONFIG } from "./quiz-config.js";
@@ -384,7 +385,7 @@ export async function loadSupplementaryNauka(loadJSON, config = QUIZ_ENGINE_CONF
   if (!config.includeNauka) return [];
   try {
     const [data, file] = await Promise.all([
-      loadJSON("./content/nauka-urazy-v4.json"),
+      loadJSON(NAUKA_FILE),
       loadJSON(config.naukaExclusionsFile),
     ]);
     const exclusions = [...parseNaukaExclusions(file), ...(config.excludeNaukaIds || [])];

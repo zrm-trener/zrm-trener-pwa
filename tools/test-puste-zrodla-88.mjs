@@ -225,7 +225,7 @@ try {
    const get=async f=>(await fetch(base+f)).json();
    const [amp,tabs,wiedza,alg,bad,jed,ekg]=await Promise.all(['screens/ampularium.js','screens/tabs.js','screens/wiedza.js','screens/algorytmy.js','screens/badania.js','screens/jednostki.js','screens/wiedza-ekg.js'].map(load));
    await amp.loadGrafika(base+'scenarios/grafika/');
-   const n=await get('content/nauka-urazy-v4.json');
+   const n=await get(((await import(new URL("js/config.js", document.baseURI).href)).NAUKA_FILE.slice(2)));
    await render('Nauka',()=>tabs.naukaScreen());
    for(const p of [n.highlight,...n.paths])for(const l of p.lessons||[])await render('Lekcja/'+p.id+'/'+l.id,()=>tabs.lessonScreen(p.id,l.id));
    const drugs=await get('content/leki-wiedza-v4.2.json');

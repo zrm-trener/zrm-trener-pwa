@@ -1,4 +1,5 @@
 /** Wspólne elementy aplikacji: nawigacja, powłoka ekranu, treści, humor, stan sesji. */
+import { NAUKA_FILE } from "./config.js";
 import { h, icon, openModal } from "./ui.js";
 import { getState, updateState, visibleReviews, registerQuizContent } from "./storage.js";
 import { QUIZ_ENGINE_CONFIG } from "./quiz-config.js";
@@ -128,7 +129,7 @@ export async function loadJSON(path) {
     }
     if (!r.ok) throw new Error(`Nie udało się wczytać ${path}`);
     const data = await r.json();
-    if (path === "./content/quiz-przypomnienia.json" || path === "./content/nauka-urazy-v4.json"
+    if (path === "./content/quiz-przypomnienia.json" || path === NAUKA_FILE
       || path === "./content/quiz.json" || (QUIZ_ENGINE_CONFIG.additionalBanks || []).includes(path)) {
       registerQuizContent(path, data);
     }
@@ -280,7 +281,7 @@ export async function ensureQuizActivityLoaded() {
   const reviews = getState().reviews || [];
   if (!reviews.length) return;
   const files = ["./content/quiz-przypomnienia.json", ...(QUIZ_ENGINE_CONFIG.additionalBanks || [])];
-  if (reviews.some((r) => r && String(r.id).startsWith("lekcja-"))) files.push("./content/nauka-urazy-v4.json");
+  if (reviews.some((r) => r && String(r.id).startsWith("lekcja-"))) files.push(NAUKA_FILE);
   if (reviews.some((r) => r && String(r.id).startsWith("quiz-"))) files.push("./content/quiz.json");
   const results = await Promise.allSettled(files.map((file) => loadJSON(file)));
   for (const result of results) {

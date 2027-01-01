@@ -1,4 +1,5 @@
 /** Szybki quiz (10) i powtórki (22–24): pytanie wraca, aż 2 poprawne odpowiedzi z rzędu. */
+import { NAUKA_FILE } from "../config.js";
 import { h, icon, catChip, CAT_LABEL } from "../ui.js";
 import { subScreen, go, humor, loadJSON, ensureQuizActivityLoaded, runtime, mockFooter, openFeedback } from "../core.js";
 import { dailyPick } from "./tabs.js";
@@ -116,7 +117,7 @@ async function currentReviewContent() {
   const current = new Map();
   const ids = (getState().reviews || []).map((r) => String(r?.id || ""));
   const files = ["./content/quiz-przypomnienia.json", ...(QUIZ_ENGINE_CONFIG.additionalBanks || [])];
-  if (ids.some((id) => id.startsWith("lekcja-") || id.startsWith("nauka-"))) files.push("./content/nauka-urazy-v4.json");
+  if (ids.some((id) => id.startsWith("lekcja-") || id.startsWith("nauka-"))) files.push(NAUKA_FILE);
   if (ids.some((id) => id.startsWith("quiz-"))) files.push("./content/quiz.json");
   let normalizeQuizPool;
   if (ids.some((id) => id.startsWith("qp-"))) ({ normalizeQuizPool } = await import("./daily-quiz.js"));
@@ -130,7 +131,7 @@ async function currentReviewContent() {
       return;
     }
     const file = files[index], data = result.value;
-    if (file === "./content/nauka-urazy-v4.json") {
+    if (file === NAUKA_FILE) {
       // Pytania wyłączone tylko z quizu dnia nadal należą do lekcji Nauki.
       for (const q of naukaQuizQuestions(data, [], {}, { dedupe: false })) {
         const item = {

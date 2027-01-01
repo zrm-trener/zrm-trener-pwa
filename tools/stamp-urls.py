@@ -11,6 +11,18 @@ cfg = (root / "js/config.js").read_text(encoding="utf8")
 ver = re.search(r'APP_VERSION = "([^"]+)"', cfg).group(1)
 build = re.search(r'APP_BUILD = "(\d+)"', cfg).group(1)
 v = f"{ver}-{build}"
+nauka = re.search(r'export const NAUKA_FILE = "(\./content/[^"]+)"', cfg)
+if nauka:
+    target = nauka.group(1)
+    if not (root / target[2:]).is_file():
+        raise SystemExit(f"Brak pliku Nauki: {target}")
+    sw_path = root / "sw.js"
+    sw = sw_path.read_text(encoding="utf8")
+    sw, count = re.subn(r'"\./content/nauka-urazy-v[0-9]+(?:\.[0-9]+){0,2}\.json"', lambda m: '"' + target + '"', sw)
+    if count != 1:
+        raise SystemExit(f"Oczekiwano jednego pliku Nauki w sw.js, znaleziono: {count}")
+    sw_path.write_text(sw, encoding="utf8")
+
 html = (root / "index.html").read_text(encoding="utf8")
 files = sorted(str(p.relative_to(root)).replace("\\", "/") for p in (root / "js").rglob("*.js"))
 imap = ",\n".join(f'        "./{f}": "./{f}?v={v}"' for f in files if f != "js/app.js")

@@ -4,6 +4,7 @@
  * (postępy, ustawienia, zgody) — nie wymaga zgody T7.
  */
 
+import { NAUKA_FILE } from "./config.js";
 import { countDecisionSteps } from "./scoring.js";
 import { QUIZ_ENGINE_CONFIG } from "./quiz-config.js";
 
@@ -364,7 +365,7 @@ function reviewInactiveIds(path, data) {
     for (const q of Array.isArray(data.questions) ? data.questions : []) {
       if (q && q.id != null && (q.active === false || excluded.has(String(q.id)))) ids.add("qp-" + String(q.id));
     }
-  } else if (path === "./content/nauka-urazy-v4.json") {
+  } else if (path === NAUKA_FILE) {
     const paths = [data.highlight, ...(Array.isArray(data.paths) ? data.paths : [])].filter(Boolean);
     for (const p of paths) {
       for (const l of Array.isArray(p.lessons) ? p.lessons : []) {

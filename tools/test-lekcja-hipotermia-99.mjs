@@ -36,7 +36,9 @@ await new Promise(r => server.listen(0, "127.0.0.1", r));
 const BASE = "http://127.0.0.1:" + server.address().port + "/zrm-trener-pwa/";
 
 import crypto from "node:crypto";
-const nauka=JSON.parse(fs.readFileSync(path.join(root,"content/nauka-urazy-v4.json"),"utf8"));
+const naukaRelative=fs.readFileSync(root + "/js/config.js", "utf8").match(/export const NAUKA_FILE = "[.][/]([^"]+)"/)[1];
+const naukaUrl="./"+naukaRelative;
+const nauka=JSON.parse(fs.readFileSync(path.join(root,naukaRelative),"utf8"));
 const getLesson=(pid,lid)=>nauka.paths.find(p=>p.id===pid).lessons.find(l=>l.id===lid);
 const lesson=getLesson("als","l13");
 const quiz=JSON.parse(fs.readFileSync(path.join(root,"content/quiz-przypomnienia.json"),"utf8"));
@@ -53,16 +55,16 @@ async function shot(page,name,locator=null){
  if(locator)await locator.evaluate(e=>e.scrollIntoView({block:"center"}));
  else await page.evaluate(()=>window.scrollTo(0,0));
  await page.waitForTimeout(250);
- const base=name+"-v4-360-"+ver;
+ const base=name+"-v5-360-"+ver;
  let file=path.join(OUT,base+".png");
  for(let i=2;fs.existsSync(file);i++)file=path.join(OUT,base+"-"+i+".png");
  fs.writeFileSync(file,await page.screenshot(),{flag:"wx"});
  console.log("ZRZUT "+file);
 }
-check("MD5 Nauki v4",crypto.createHash("md5").update(fs.readFileSync(path.join(root,"content/nauka-urazy-v4.json"))).digest("hex")==="7a10e6fd3fd768fb5ce84f5bb17f3c97");
+check("MD5 Nauki v5",naukaRelative==="content/nauka-urazy-v5.json"&&crypto.createHash("md5").update(fs.readFileSync(path.join(root,naukaRelative))).digest("hex")==="5ccf28bea2c5f3620ef96101796a9c63");
 check("MD5 quizu v1.3",crypto.createHash("md5").update(fs.readFileSync(path.join(root,"content/quiz-przypomnienia.json"))).digest("hex")==="25f0310c8e7ae1f536f8245813e11464");
 const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-check("precache Nauki v4",sw.includes('"./content/nauka-urazy-v4.json"')&&!sw.includes('"./content/nauka-urazy-v3.json"')&&!fs.existsSync(path.join(root,"content/lekcja-hipotermia-v1.1.json")));
+check("precache Nauki z konfiguracji",sw.includes('"'+naukaUrl+'"')&&!sw.includes('"./content/nauka-urazy-v3.json"')&&!sw.includes("nauka-urazy-v4.json")&&!fs.existsSync(path.join(root,"content/nauka-urazy-v4.json"))&&!fs.existsSync(path.join(root,"content/lekcja-hipotermia-v1.1.json")));
 {
  const q56=quiz.questions.find(q=>q.id==="qp-56"),q57=quiz.questions.find(q=>q.id==="qp-57");
  check("qp-56: poprawiona treść i correctIndex 3",q56.correctIndex===3&&q56.options[3]==="1 mg i.v. jeden raz, chyba że planowane jest natychmiastowe ECPR"&&q56.question==="Pacjent w NZK z głęboką hipotermią (temperatura głęboka 27°C) i rytmem VF. Jak według ERC 2025 podajesz adrenalinę?",q56);
@@ -172,7 +174,7 @@ try{
   check(tag+"pola wewnętrzne nie trafiają do UI",!/reviewStatus|contentVersion|nauka-als-v1|szkic przed recenzją Pawła|internalOnly/.test(leaked));
 
   // Sprawdzenie ogólnej obsługi obu banerów na kopii odpowiedzi sieciowej; plik treści pozostaje bez zmian.
-  await page.route("**/content/nauka-urazy-v4.json*",async route=>{
+  await page.route("**/"+naukaRelative+"*",async route=>{
    const response=await route.fetch();
    const data=await response.json();
    const l=data.paths.find(p=>p.id==="als").lessons.find(l=>l.id==="l13");
@@ -186,7 +188,7 @@ try{
   const startLeak=(await page.locator("body").innerText()).includes("SEKRETNA_NOTATKA_TESTOWA");
   await page.locator(T("lesson-next")).click();
   check(tag+"dodatkowy baner DO WERYFIKACJI MEDYCZNEJ widoczny, notatka ukryta",startBoth&&await both()&&!startLeak&&!(await page.locator("body").innerText()).includes("SEKRETNA_NOTATKA_TESTOWA"));
-  await page.unroute("**/content/nauka-urazy-v4.json*");
+  await page.unroute("**/"+naukaRelative+"*");
 
   if(theme==="light"){
    await nav("#/szybki-quiz",T("dq-setup"));
@@ -204,7 +206,7 @@ try{
     const c=await import("./js/core.js");
     const d=await import("./js/screens/daily-quiz.js");
     const q=await s.loadSupplementaryNauka(c.loadJSON);
-    const n=await c.loadJSON("./content/nauka-urazy-v4.json");
+    const n=await c.loadJSON((await import(new URL("js/config.js",document.baseURI).href)).NAUKA_FILE);
     const bank=d.normalizeQuizPool(await c.loadJSON("./content/quiz-przypomnienia.json")).pool;
     const q56=bank.find(x=>x.id==="qp-56");
     return {daily:q.filter(x=>x.id.startsWith("nauka-als-l13-")).length,
@@ -212,6 +214,32 @@ try{
       q56:q56&&{area:q56.area,tag:q56.tag,correct:q56.options.find(o=>o.key===q56.correctKey)?.text}};
    });
    check(tag+"6 pytań l13 tymczasowo wykluczonych z quizu dnia, obecnych w Nauce",daily.daily===0&&daily.lesson.length===13,daily);
+   const comparison=await page.evaluate(async()=>{
+    const s=await import("./js/quiz-selection.js");
+    const c=await import("./js/core.js");
+    const d=await import("./js/screens/daily-quiz.js");
+    const cfg=(await import("./js/quiz-config.js")).QUIZ_ENGINE_CONFIG;
+    const file=(await import(new URL("js/config.js",document.baseURI).href)).NAUKA_FILE;
+    const old=await c.loadJSON("./content/nauka-urazy-v3.json");
+    const current=await c.loadJSON(file);
+    const exclusions=[...s.parseNaukaExclusions(await c.loadJSON(cfg.naukaExclusionsFile)),...cfg.excludeNaukaIds];
+    const bank=d.normalizeQuizPool(await c.loadJSON("./content/quiz-przypomnienia.json")).pool;
+    const build=data=>s.dedupeQuestions([...bank,...s.naukaQuizQuestions(data,exclusions)]);
+    const before=build(old),after=build(current);
+    const ids=x=>x.map(q=>q.id).sort();
+    const all=s.naukaQuizQuestions(current,[],{}, {dedupe:false});
+    const deduped=s.naukaQuizQuestions(current);
+    const texts=after.map(q=>s.normalizeQuestionText(q.question));
+    const duplicate=s.dedupeQuestions([all[0],{...all[0],id:"test-duplicate-text"}]);
+    const afterIds=new Set(after.map(q=>q.id));
+    const excluded=s.parseNaukaExclusions(await c.loadJSON(cfg.naukaExclusionsFile));
+    const excludedPresent=all.filter(q=>[q.id,...q.aliases].some(k=>[...excluded,...cfg.excludeNaukaIds].includes(k))&&afterIds.has(q.id));
+    return {before:before.length,after:after.length,sameIds:JSON.stringify(ids(before))===JSON.stringify(ids(after)),all:all.length,deduped:deduped.length,uniqueTexts:new Set(texts).size,duplicate:duplicate.length,excludedPresent:excludedPresent.map(q=>q.id)};
+   });
+   check(tag+"deduplikacja i wykluczenia: ta sama pula 310 pytań co w v3",comparison.before===310&&comparison.after===310&&comparison.sameIds&&comparison.all===226&&comparison.deduped===226&&comparison.uniqueTexts===310&&comparison.duplicate===1&&comparison.excludedPresent.length===0,comparison);
+   const legal=nauka.paths.find(p=>p.id==="als").sourcesLabel;
+   await nav("#/lekcja/als/l13",T("lesson-rich"));
+   check(tag+"l13 pokazuje pełną formułę źródeł z aktualnego pliku",(await page.locator(T("lesson-legal")).innerText()).includes(legal)&&legal.includes("Polska Rada Resuscytacji (PRC)"));
    check(tag+"silnik quizu dnia: qp-56 ma poprawioną odpowiedź i obszar als",daily.q56&&daily.q56.area==="als"&&daily.q56.tag==="als"&&daily.q56.correct==="1 mg i.v. jeden raz, chyba że planowane jest natychmiastowe ECPR",daily.q56);
   }
   check(tag+"0 błędów JS i HTTP",errors.length===0,errors);

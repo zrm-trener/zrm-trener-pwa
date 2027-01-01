@@ -298,7 +298,7 @@ try {
     }
    };
    follow('#/nauka');
-   const n=await core.loadJSON('./content/nauka-urazy-v4.json');
+   const n=await core.loadJSON(((await import(new URL("js/config.js", document.baseURI).href)).NAUKA_FILE));
    for(const p of [n.highlight,...n.paths]) {
      follow('#/nauka/'+p.id);
      for(const l of p.lessons||[])follow('#/lekcja/'+p.id+'/'+l.id);
@@ -635,7 +635,7 @@ for(const [field,want] of [
  [B,'description','Wiedza → Objawy',''],
  [E,'sources.6.citationNote','Wiedza → Objawy',''],
  [B,'sources.8.title','Wiedza → Objawy',''],
- ['content/nauka-urazy-v4.json','sources.8.citation','Wiedza → Objawy',''],
+ [fs.readFileSync(root + "/js/config.js", "utf8").match(/export const NAUKA_FILE = "[.][/]([^"]+)"/)[1],'sources.8.citation','Wiedza → Objawy',''],
  ['content/jednostki-i-stezenia-v1.1.json','module','Wiedza → Leki',''],
  [B,'module','brak oddechu → Czarny',''],
  [B,'module','Wiedza -> Badania',''],

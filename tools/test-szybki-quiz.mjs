@@ -25,7 +25,7 @@ quiz.questions = quiz.questions.filter(q => q.active !== false && !excludedDaily
 
 {
  const r = root;
- const n = JSON.parse(fs.readFileSync(r + "/content/nauka-urazy-v4.json", "utf8"));
+ const n = JSON.parse(fs.readFileSync(r + "/" + fs.readFileSync(r + "/js/config.js", "utf8").match(/export const NAUKA_FILE = "[.][/]([^"]+)"/)[1], "utf8"));
  const ex = JSON.parse(fs.readFileSync(r + "/config/nauka-wykluczenia-daily-v1.json", "utf8"));
  const excluded = new Set(ex.excluded.map(x => x.pathId + "/" + x.lessonId + "/" + x.quizIndex));
  excluded.add("urazy/l10/2");

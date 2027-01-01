@@ -263,7 +263,7 @@ const ASSETS = [
   "./content/quiz-przypomnienia.json",
   "./content/prasowka.json",
   "./content/nauka.json",
-  "./content/nauka-urazy-v4.json",
+  "./content/nauka-urazy-v5.json",
   "./css/osluchiwanie.css",
   "./css/algorytmy.css",
   "./js/screens/algorytmy.js",
@@ -385,6 +385,10 @@ self.addEventListener("install", (event) => {
       if (version + "-" + build !== APP_RELEASE || !mapped.length || mapped.some((v) => v !== APP_RELEASE) ||
           urls.some((u) => !u.endsWith('?v=' + APP_RELEASE + '"'))) {
         throw new Error("Niespójna wersja plików aplikacji: " + APP_RELEASE);
+      }
+      const naukaFile = config.match(/export const NAUKA_FILE = "([^"]+)"/)?.[1];
+      if (naukaFile && (!PRECACHE.has(new URL(naukaFile, SCOPE).pathname) || !(await cache.match(new URL(naukaFile, SCOPE).href)))) {
+        throw new Error("Brak aktualnego pliku Nauki w precache: " + naukaFile);
       }
       const index = JSON.parse(indexText);
       if (!Number.isInteger(index.minEngineBuild) || Number(build) < index.minEngineBuild) {

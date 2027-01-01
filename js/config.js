@@ -30,6 +30,10 @@ export function assertScenarioCompatibility(scenario) {
   if (scenario && scenarioRequirements.has(scenario)) assertEngineCompatibility(scenarioRequirements.get(scenario));
 }
 
+// Jedno miejsce wyboru pliku Nauki. Po zmianie uruchom tools/stamp-urls.py,
+// aby zsynchronizować precache w sw.js, i podbij wersję builda.
+export const NAUKA_FILE = "./content/nauka-urazy-v5.json";
+
 export const CONTENT_UPDATED = "2026-12-05";
 export const CONTENT_LABEL = "makieta, niezatwierdzona klinicznie";
 
