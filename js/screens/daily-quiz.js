@@ -456,8 +456,8 @@ export async function dailyQuizScreen(_, query) {
 
     body.replaceChildren(
       dailyQuizLabels(meta, q),
-      h("div", { class: "row", style: { flexWrap: "wrap", gap: "6px" } },
-        h("b", { class: "grow tnum", style: { whiteSpace: "nowrap" }, "data-testid": "dq-counter" }, `Pytanie ${idx + 1} z ${qs.length}`),
+      h("div", { class: "row", style: { flexWrap: "wrap", justifyContent: "space-between", gap: "6px" } },
+        h("b", { class: "tnum", style: { flex: "none", whiteSpace: "nowrap" }, "data-testid": "dq-counter" }, `Pytanie ${idx + 1} z ${qs.length}`),
         q.fromReview
           ? h("span", { class: "tag tag-info", style: { whiteSpace: "normal", maxWidth: "100%" }, "data-testid": "dq-from-review" }, icon("refresh"), q.areaLabel + " · z powtórek")
           : h("span", { class: "tag", style: { background: "var(--surface-container-highest)", whiteSpace: "normal", maxWidth: "100%" }, "data-testid": "dq-area-label" }, q.areaLabel)),
