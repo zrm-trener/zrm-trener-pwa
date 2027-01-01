@@ -238,7 +238,6 @@ export function naukaQuizQuestions(data, exclusions = [], areaLabels = {}, { ded
           p.id + "-" + l.id + suffix,
           p.id + "-" + l.id + "-p" + (i + 1),
           "lekcja-" + p.id + "-" + l.id + "-p" + (i + 1),
-          p.id + "/" + l.id + "/" + (i + 1),
         ])];
         if ([id, ...aliases].some((x) => excluded.has(x))) return;
         const question = str(raw.text ?? raw.question ?? raw.prompt);
@@ -345,9 +344,30 @@ export function selectDailyQuestions(pool, { reviews = [], answeredIds = [], cou
     }
   };
 
+  // Rozłóż podobne niewidziane pytania na różne sesje przed wyczerpaniem puli.
+  const sessionSize = Math.max(1, Math.floor(Number(count)) || 1);
+  const sessionsLeft = Math.ceil(unseen.length / sessionSize);
+  const unseenKeys = groups.length ? new Map(unseen.map((q) => [q, keys(q)])) : new Map();
+  const rotationGroups = groups.length ? groups.map((g) => {
+    const groupKeys = new Set(g.map(String));
+    return new Set(unseen.filter((q) => [...unseenKeys.get(q)].some((k) => groupKeys.has(k))));
+  }).filter((g) => g.size >= 2) : [];
+  const rotationIds = rotationGroups.map((g) => new Set([...g].map((q) => String(q.id))));
+
   while (picked.length < limit && unseen.length) {
-    let best = 0;
-    for (let i = 1; i < unseen.length; i++) {
+    let candidates = unseen.map((_, i) => i);
+    let urgentCount = 0;
+    for (let j = 0; j < rotationGroups.length; j++) {
+      if (picked.some((q) => rotationIds[j].has(String(q.id)))) continue;
+      const available = [];
+      for (let i = 0; i < unseen.length; i++) if (rotationGroups[j].has(unseen[i])) available.push(i);
+      if (available.length && available.length >= sessionsLeft && available.length > urgentCount) {
+        urgentCount = available.length;
+        candidates = available;
+      }
+    }
+    let best = candidates[0];
+    for (const i of candidates.slice(1)) {
       const a = tag(unseen[i]), b = tag(unseen[best]);
       const sa = inSession.get(a) || 0, sb = inSession.get(b) || 0;
       if (sa < sb || (sa === sb && (counts.get(a) || 0) < (counts.get(b) || 0))) best = i;
