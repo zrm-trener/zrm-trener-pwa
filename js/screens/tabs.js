@@ -12,6 +12,7 @@ import { algorytmyPanel, algorytmDetailScreen, loadAlgorytmy } from "./algorytmy
 import { objawyPanel } from "./objawy.js";
 import { badaniaPanel } from "./badania.js";
 import { lessonIllustration, hasLessonIllustration } from "../lesson-illustrations.js";
+import { ADDITIONAL_LESSONS, LESSON_LINKS, loadNauka, additionalLessonBanners } from "../nauka-loader.js";
 import { ekgPanel } from "./wiedza-ekg.js";
 import { dailyQuizEntryCard } from "./daily-quiz.js";
 import { prasowkaStartCard } from "./prasowka.js";
@@ -106,7 +107,7 @@ export function lessonStates(p, s = getState()) {
 }
 
 export async function naukaScreen() {
-  const n = await loadJSON("./content/nauka-urazy-v3.json");
+  const n = await loadNauka(loadJSON);
   const s = getState();
   const prog = (p) => lessonStates(p, s).filter((x) => x === "done").length;
   return tabScreen("nauka", "Nauka", [
@@ -144,7 +145,7 @@ export async function naukaScreen() {
 }
 
 export async function pathScreen(pathId) {
-  const n = await loadJSON("./content/nauka-urazy-v3.json");
+  const n = await loadNauka(loadJSON);
   const p = n.highlight.id === pathId ? { ...n.highlight, category: "torba" } : n.paths.find((x) => x.id === pathId);
   if (!p) return go("#/nauka");
   const s = getState();
@@ -259,8 +260,11 @@ function reviewLabels(l, p) {
   const status = str(l.status ?? p.status) || REVIEW_LABEL;
   const legal = str(p.sourcesLabel) || ERC_LEGAL;
   const note = str(l.educationalNote ?? p.educationalNote) || EDU_NOTE;
+  const additional = ADDITIONAL_LESSONS.some((e) => e.pathId === p.id && e.lessonId === l.id);
+  const extra = additional ? additionalLessonBanners(l).filter((label) => label !== status) : [];
   return h("div", { class: "lesson-labels", "data-testid": "lesson-labels" },
     h("p", { class: "lesson-review", role: "note", "data-testid": "lesson-review" }, icon("warn"), h("span", {}, h("b", {}, status))),
+    extra.map((label) => h("p", { class: "lesson-review", role: "note", "data-testid": "lesson-review-extra" }, icon("warn"), h("span", {}, h("b", {}, label)))),
     h("p", { class: "lesson-legal", role: "note", "data-testid": "lesson-legal" }, legal),
     h("p", { class: "lesson-legal", "data-testid": "lesson-edu-note" }, note));
 }
@@ -315,6 +319,15 @@ function richLessonScreen(n, p, l) {
     window.scrollTo(0, 0);
   };
 
+  const lessonLinks = (heading) => LESSON_LINKS.filter((link) => {
+    if (link.pathId !== p.id || link.lessonId !== l.id || link.sectionHeading !== heading) return false;
+    const target = [n.highlight, ...n.paths].find((x) => x && x.id === link.targetPathId);
+    return Boolean(target?.lessons?.some((x) => x.id === link.targetLessonId));
+  }).map((link) => h("p", { class: "lesson-link", "data-testid": "lesson-crosslink" },
+    link.before,
+    h("a", { href: "#/lekcja/" + link.targetPathId + "/" + link.targetLessonId }, h("b", {}, link.link)),
+    link.after));
+
   body.append(
     reviewLabels(l, p),
     l.summary ? h("p", { class: "muted lesson-summary" }, str(l.summary)) : null,
@@ -327,7 +340,8 @@ function richLessonScreen(n, p, l) {
         : h("h2", { class: "h3 lesson-h" }, s.heading)) : null,
       s.paragraphs.map((t) => h("p", {}, t)),
       s.bullets.length ? h("ul", { class: "lesson-list" }, s.bullets.map((b) => h("li", {}, b))) : null,
-      lessonIllustration(p, l, s))),
+      lessonIllustration(p, l, s),
+      lessonLinks(s.heading))),
     kc ? h("aside", { class: "lesson-key", role: "note", "data-testid": "lesson-keychange" },
       h("p", { class: "overline" }, kc.title), kc.paragraphs.map((t) => h("p", {}, t)),
       kc.bullets.length ? h("ul", { class: "lesson-list" }, kc.bullets.map((b) => h("li", {}, b))) : null) : null,
@@ -339,7 +353,7 @@ function richLessonScreen(n, p, l) {
 }
 
 export async function lessonScreen(pathId, lessonId) {
-  const n = await loadJSON("./content/nauka-urazy-v3.json");
+  const n = await loadNauka(loadJSON);
   const p = n.highlight.id === pathId ? { ...n.highlight, category: "torba" } : n.paths.find((x) => x.id === pathId);
   const l = p?.lessons.find((x) => x.id === lessonId);
   if (!l) return go("#/nauka");

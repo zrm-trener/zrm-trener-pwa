@@ -1,7 +1,8 @@
 /** Wspólne elementy aplikacji: nawigacja, powłoka ekranu, treści, humor, stan sesji. */
 import { h, icon, openModal } from "./ui.js";
-import { getState, updateState, visibleReviews, registerQuizContent } from "./storage.js";
+import { getState, updateState, visibleReviews, registerQuizContent, registerAdditionalLesson } from "./storage.js";
 import { QUIZ_ENGINE_CONFIG } from "./quiz-config.js";
+import { ADDITIONAL_LESSONS } from "./nauka-loader.js";
 import { HUMOR } from "./humor.js";
 import { APP_NAME, APP_VERSION, APP_BUILD, UPDATE_REQUIRED, assertEngineCompatibility, setScenarioRequirement, CONTENT_LABEL, DEV_SCENARIOS, REVIEW_NOTES_DEFAULT, REVIEW_NOTES_KEY } from "./config.js";
 import { createLogo } from "./logo.js";
@@ -128,6 +129,8 @@ export async function loadJSON(path) {
     }
     if (!r.ok) throw new Error(`Nie udało się wczytać ${path}`);
     const data = await r.json();
+    const additional = ADDITIONAL_LESSONS.find((e) => e.file === path);
+    if (additional) registerAdditionalLesson(additional, data);
     if (path === "./content/quiz-przypomnienia.json" || path === "./content/nauka-urazy-v3.json"
       || path === "./content/quiz.json" || (QUIZ_ENGINE_CONFIG.additionalBanks || []).includes(path)) {
       registerQuizContent(path, data);
@@ -281,6 +284,10 @@ export async function ensureQuizActivityLoaded() {
   if (!reviews.length) return;
   const files = ["./content/quiz-przypomnienia.json", ...(QUIZ_ENGINE_CONFIG.additionalBanks || [])];
   if (reviews.some((r) => r && String(r.id).startsWith("lekcja-"))) files.push("./content/nauka-urazy-v3.json");
+  for (const entry of ADDITIONAL_LESSONS) {
+    const prefix = "lekcja-" + entry.pathId + "-" + entry.lessonId;
+    if (reviews.some((r) => r && (String(r.id) === prefix || String(r.id).startsWith(prefix + "-p")))) files.push(entry.file);
+  }
   if (reviews.some((r) => r && String(r.id).startsWith("quiz-"))) files.push("./content/quiz.json");
   const results = await Promise.allSettled(files.map((file) => loadJSON(file)));
   for (const result of results) {

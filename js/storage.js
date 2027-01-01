@@ -395,6 +395,12 @@ export function registerQuizContent(path, data) {
   inactiveReviews.set(path, reviewInactiveIds(path, data));
 }
 
+export function registerAdditionalLesson(entry, lesson) {
+  inactiveReviews.set(entry.file, reviewInactiveIds("./content/nauka-urazy-v3.json", {
+    paths: [{ id: entry.pathId, lessons: [lesson] }],
+  }));
+}
+
 export function isReviewVisible(item) {
   if (!item || item.active === false) return false;
   const id = String(item.id);
