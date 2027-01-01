@@ -2,7 +2,6 @@
 import { shuffle } from "./shuffle.js";
 import { getState, warsawTodayKey } from "./storage.js";
 import { QUIZ_ENGINE_CONFIG } from "./quiz-config.js";
-import { ADDITIONAL_LESSONS } from "./nauka-loader.js";
 
 /** Brak pola active zachowuje zgodność ze starszymi bankami. */
 export const isActiveQuestion = (q) => Boolean(q) && q.active !== false && !(q.item && q.item.active === false);
@@ -385,7 +384,7 @@ export async function loadSupplementaryNauka(loadJSON, config = QUIZ_ENGINE_CONF
   if (!config.includeNauka) return [];
   try {
     const [data, file] = await Promise.all([
-      loadJSON("./content/nauka-urazy-v3.json"),
+      loadJSON("./content/nauka-urazy-v4.json"),
       loadJSON(config.naukaExclusionsFile),
     ]);
     const exclusions = [...parseNaukaExclusions(file), ...(config.excludeNaukaIds || [])];
@@ -393,22 +392,6 @@ export async function loadSupplementaryNauka(loadJSON, config = QUIZ_ENGINE_CONF
     const groups = Array.isArray(file?.avoidTogetherInSameSession)
       ? file.avoidTogetherInSameSession.map((g) => Array.isArray(g) ? g : g?.ids).filter(Array.isArray)
       : [];
-    for (const entry of ADDITIONAL_LESSONS) {
-      if (!entry.includeInDailyQuiz) continue;
-      try {
-        const lesson = await loadJSON(entry.file);
-        if (lesson && lesson.id === entry.lessonId) {
-          questions.push(...naukaQuizQuestions(
-            { paths: [{ id: entry.pathId, lessons: [lesson] }] },
-            config.excludeNaukaIds || [],
-            areaLabels,
-          ));
-        }
-      } catch (error) {
-        if (error?.code === "UPDATE_REQUIRED") throw error;
-        console.warn("Dodatkowa lekcja niedostępna w quizie dnia.", entry.file);
-      }
-    }
     return questions.map((q) => ({ ...q, sessionGroups: groups }));
   } catch (error) {
     if (error?.code === "UPDATE_REQUIRED") throw error;

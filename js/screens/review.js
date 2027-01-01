@@ -4,7 +4,6 @@ import { subScreen, go, humor, loadJSON, ensureQuizActivityLoaded, runtime, mock
 import { dailyPick } from "./tabs.js";
 import { shuffle } from "../shuffle.js";
 import { QUIZ_ENGINE_CONFIG } from "../quiz-config.js";
-import { ADDITIONAL_LESSONS, additionalLessonBanners } from "../nauka-loader.js";
 const isExcludedDailyReview = (x) => !isReviewVisible(x);
 import { dedupeQuestions, drawQuestions, normalizeQuestionText, recordQuizWrong, naukaQuizQuestions } from "../quiz-selection.js";
 import { getState, visibleReviews, isReviewVisible, updateState, addReview, answerReview, REVIEW_TARGET, markActiveToday, todayKey } from "../storage.js";
@@ -117,12 +116,7 @@ async function currentReviewContent() {
   const current = new Map();
   const ids = (getState().reviews || []).map((r) => String(r?.id || ""));
   const files = ["./content/quiz-przypomnienia.json", ...(QUIZ_ENGINE_CONFIG.additionalBanks || [])];
-  if (ids.some((id) => id.startsWith("lekcja-") || id.startsWith("nauka-"))) files.push("./content/nauka-urazy-v3.json");
-  for (const entry of ADDITIONAL_LESSONS) {
-    if (ids.some((id) => id.startsWith("lekcja-" + entry.pathId + "-" + entry.lessonId + "-p")
-      || id === "lekcja-" + entry.pathId + "-" + entry.lessonId
-      || id.startsWith("nauka-" + entry.pathId + "-" + entry.lessonId + "-"))) files.push(entry.file);
-  }
+  if (ids.some((id) => id.startsWith("lekcja-") || id.startsWith("nauka-"))) files.push("./content/nauka-urazy-v4.json");
   if (ids.some((id) => id.startsWith("quiz-"))) files.push("./content/quiz.json");
   let normalizeQuizPool;
   if (ids.some((id) => id.startsWith("qp-"))) ({ normalizeQuizPool } = await import("./daily-quiz.js"));
@@ -136,7 +130,7 @@ async function currentReviewContent() {
       return;
     }
     const file = files[index], data = result.value;
-    if (file === "./content/nauka-urazy-v3.json") {
+    if (file === "./content/nauka-urazy-v4.json") {
       // Pytania wyłączone tylko z quizu dnia nadal należą do lekcji Nauki.
       for (const q of naukaQuizQuestions(data, [], {}, { dedupe: false })) {
         const item = {
@@ -146,21 +140,6 @@ async function currentReviewContent() {
         };
         add(q.reviewId, item);
         add(q.id, item);
-      }
-    } else if (ADDITIONAL_LESSONS.some((e) => e.file === file)) {
-      const entry = ADDITIONAL_LESSONS.find((e) => e.file === file);
-      if (data && data.id === entry.lessonId) {
-        const banners = additionalLessonBanners(data);
-        for (const q of naukaQuizQuestions({ paths: [{ id: entry.pathId, lessons: [data] }] }, [], {}, { dedupe: false })) {
-          const item = {
-            question: q.question,
-            answer: q.options.find((o) => o.key === q.correctKey)?.text || "",
-            source: q.source,
-            banners,
-          };
-          add(q.reviewId, item);
-          add(q.id, item);
-        }
       }
     } else if (file === "./content/quiz.json") {
       for (const q of Array.isArray(data?.questions) ? data.questions : []) {
@@ -189,7 +168,7 @@ export async function reviewSessionScreen() {
   const currentContent = await currentReviewContent();
   const refresh = (x) => {
     const now = currentContent.get(String(x.id));
-    return now ? { ...x, question: now.question, answer: now.answer, source: now.source || x.source, ...(now.banners ? { currentBanners: now.banners } : {}) } : x;
+    return now ? { ...x, question: now.question, answer: now.answer, source: now.source || x.source } : x;
   };
   runtime.inSession = true;
   // Powtórki celowo przywracają fiszkę, aż użytkownik odpowie dobrze 2 razy z rzędu.
@@ -263,8 +242,6 @@ export async function reviewSessionScreen() {
         ? h("p", { class: "lesson-review", role: "note", "data-testid": "rev-review-label" },
             icon("warn"), h("span", {}, h("b", {}, "Treść do weryfikacji")))
         : null,
-      (it.currentBanners || []).filter((label) => label !== "Treść do weryfikacji").map((label) =>
-        h("p", { class: "lesson-review", role: "note" }, icon("warn"), h("span", {}, h("b", {}, label)))),
       h("section", { class: "flash" },
         h("div", { class: "row" }, ["als", "bls", "urazy"].includes(it.category) ? catChip(it.category) : h("span", { class: "chip" }, CAT_LABEL[it.category] || "Fiszka"), h("span", { class: "grow" }), h("span", { class: "xs muted tnum", "data-testid": "rev-streak" }, `Opanowanie: ${it.streak} z ${REVIEW_TARGET}`)),
         h("p", { class: "question", style: { fontSize: "1.375rem" } }, it.question),

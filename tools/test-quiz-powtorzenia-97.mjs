@@ -72,7 +72,7 @@ try{
   const mod=p=>import(new URL(imports["./js/"+p],document.baseURI).href);
   const [st,core,daily,tabs,rev,osl]=await Promise.all(["storage.js","core.js","screens/daily-quiz.js","screens/tabs.js","screens/review.js","screens/osluchiwanie.js"].map(mod));
   const get=async p=>(await fetch("./"+p)).json();
-  const [dq,nauka,osld,legacy,idx]=await Promise.all(["content/quiz-przypomnienia.json","content/nauka-urazy-v3.json","content/osluchiwanie/nauka-osluchiwanie-v1.json","content/quiz.json","scenarios/index.json"].map(get));
+  const [dq,nauka,osld,legacy,idx]=await Promise.all(["content/quiz-przypomnienia.json","content/nauka-urazy-v4.json","content/osluchiwanie/nauka-osluchiwanie-v1.json","content/quiz.json","scenarios/index.json"].map(get));
   const norm=s=>String(s??"").normalize("NFKC").toLocaleLowerCase("pl-PL").replace(/[^\p{L}\p{N}]+/gu," ").trim();
   window.scrollTo=()=>{};
   Element.prototype.scrollIntoView=function(){};
@@ -517,7 +517,7 @@ try{
    reset();setDay(0);
    {
     const bankData=await core.loadJSON("./content/quiz-przypomnienia.json");
-    const naukaData=await core.loadJSON("./content/nauka-urazy-v3.json");
+    const naukaData=await core.loadJSON("./content/nauka-urazy-v4.json");
     const bankCopy=structuredClone(bankData),naukaCopy=structuredClone(naukaData);
     const restore=(target,source)=>{for(const k of Object.keys(target))delete target[k];Object.assign(target,structuredClone(source));};
     try{
@@ -536,7 +536,7 @@ try{
      const nList=nLesson.quizzes?.length?nLesson.quizzes:[nLesson.quiz];
      nList[nIndex].active=false;
      st.registerQuizContent("./content/quiz-przypomnienia.json",bankData);
-     st.registerQuizContent("./content/nauka-urazy-v3.json",naukaData);
+     st.registerQuizContent("./content/nauka-urazy-v4.json",naukaData);
 
      cfg.includeNauka=false;
      await mount(daily.dailyQuizScreen(null,new URLSearchParams()));
@@ -590,7 +590,7 @@ try{
      const alsLesson=alsPath.lessons.find(x=>x.id==="l1");
      const alsFirst=alsLesson.quizzes[0];
      alsFirst.active=false;
-     st.registerQuizContent("./content/nauka-urazy-v3.json",naukaData);
+     st.registerQuizContent("./content/nauka-urazy-v4.json",naukaData);
      reset();
      await mount(tabs.lessonScreen("als","l1"));
      const lessonButton=q("lesson-next").textContent;
@@ -627,7 +627,7 @@ try{
      cfg.includeNauka=true;
      restore(bankData,bankCopy);restore(naukaData,naukaCopy);
      st.registerQuizContent("./content/quiz-przypomnienia.json",bankData);
-     st.registerQuizContent("./content/nauka-urazy-v3.json",naukaData);
+     st.registerQuizContent("./content/nauka-urazy-v4.json",naukaData);
      reset();
     }
    }
@@ -751,7 +751,7 @@ try{
 
  const combined=quiz.questions.map(x=>({id:x.id,area:x.area,question:x.question}));
  if(mode!=="baseline"){
-  const n=JSON.parse(fs.readFileSync(path.join(root,"content/nauka-urazy-v3.json"),"utf8"));
+  const n=JSON.parse(fs.readFileSync(path.join(root,"content/nauka-urazy-v4.json"),"utf8"));
   for(const p of [n.highlight,...n.paths])for(const l of p.lessons){
    const list=l.quizzes?.length?l.quizzes:[l.quiz];
    list.forEach((x,i)=>combined.push({id:"nauka-"+p.id+"-"+l.id+"-"+i,area:({torba:"leki",pulapki:"kompetencje"})[p.id]||p.id,question:x.question}));

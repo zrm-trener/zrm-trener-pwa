@@ -364,7 +364,7 @@ function reviewInactiveIds(path, data) {
     for (const q of Array.isArray(data.questions) ? data.questions : []) {
       if (q && q.id != null && (q.active === false || excluded.has(String(q.id)))) ids.add("qp-" + String(q.id));
     }
-  } else if (path === "./content/nauka-urazy-v3.json") {
+  } else if (path === "./content/nauka-urazy-v4.json") {
     const paths = [data.highlight, ...(Array.isArray(data.paths) ? data.paths : [])].filter(Boolean);
     for (const p of paths) {
       for (const l of Array.isArray(p.lessons) ? p.lessons : []) {
@@ -393,12 +393,6 @@ function reviewInactiveIds(path, data) {
 
 export function registerQuizContent(path, data) {
   inactiveReviews.set(path, reviewInactiveIds(path, data));
-}
-
-export function registerAdditionalLesson(entry, lesson) {
-  inactiveReviews.set(entry.file, reviewInactiveIds("./content/nauka-urazy-v3.json", {
-    paths: [{ id: entry.pathId, lessons: [lesson] }],
-  }));
 }
 
 export function isReviewVisible(item) {

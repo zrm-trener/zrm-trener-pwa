@@ -36,7 +36,10 @@ await new Promise(r => server.listen(0, "127.0.0.1", r));
 const BASE = "http://127.0.0.1:" + server.address().port + "/zrm-trener-pwa/";
 
 import crypto from "node:crypto";
-const lesson=JSON.parse(fs.readFileSync(path.join(root,"content/lekcja-hipotermia-v1.1.json"),"utf8"));
+const nauka=JSON.parse(fs.readFileSync(path.join(root,"content/nauka-urazy-v4.json"),"utf8"));
+const getLesson=(pid,lid)=>nauka.paths.find(p=>p.id===pid).lessons.find(l=>l.id===lid);
+const lesson=getLesson("als","l13");
+const quiz=JSON.parse(fs.readFileSync(path.join(root,"content/quiz-przypomnienia.json"),"utf8"));
 let pass=0,fail=0;
 const check=(name,ok,detail="")=>{
  if(ok)pass++;else fail++;
@@ -50,14 +53,23 @@ async function shot(page,name,locator=null){
  if(locator)await locator.evaluate(e=>e.scrollIntoView({block:"center"}));
  else await page.evaluate(()=>window.scrollTo(0,0));
  await page.waitForTimeout(250);
- const base=name+"-360-"+ver;
+ const base=name+"-v4-360-"+ver;
  let file=path.join(OUT,base+".png");
  for(let i=2;fs.existsSync(file);i++)file=path.join(OUT,base+"-"+i+".png");
  fs.writeFileSync(file,await page.screenshot(),{flag:"wx"});
  console.log("ZRZUT "+file);
 }
-check("MD5 lekcji v1.1",crypto.createHash("md5").update(fs.readFileSync(path.join(root,"content/lekcja-hipotermia-v1.1.json"))).digest("hex")==="5cde3f42368b932ffccb770f04e1c4a1");
-check("precache lekcji i loadera",fs.readFileSync(path.join(root,"sw.js"),"utf8").includes('"./content/lekcja-hipotermia-v1.1.json"')&&fs.readFileSync(path.join(root,"sw.js"),"utf8").includes('"./js/nauka-loader.js"'));
+check("MD5 Nauki v4",crypto.createHash("md5").update(fs.readFileSync(path.join(root,"content/nauka-urazy-v4.json"))).digest("hex")==="7a10e6fd3fd768fb5ce84f5bb17f3c97");
+check("MD5 quizu v1.3",crypto.createHash("md5").update(fs.readFileSync(path.join(root,"content/quiz-przypomnienia.json"))).digest("hex")==="25f0310c8e7ae1f536f8245813e11464");
+const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
+check("precache Nauki v4",sw.includes('"./content/nauka-urazy-v4.json"')&&!sw.includes('"./content/nauka-urazy-v3.json"')&&!fs.existsSync(path.join(root,"content/lekcja-hipotermia-v1.1.json")));
+{
+ const q56=quiz.questions.find(q=>q.id==="qp-56"),q57=quiz.questions.find(q=>q.id==="qp-57");
+ check("qp-56: poprawiona treść i correctIndex 3",q56.correctIndex===3&&q56.options[3]==="1 mg i.v. jeden raz, chyba że planowane jest natychmiastowe ECPR"&&q56.question==="Pacjent w NZK z głęboką hipotermią (temperatura głęboka 27°C) i rytmem VF. Jak według ERC 2025 podajesz adrenalinę?",q56);
+ check("qp-56 i qp-57: obszar als",q56.area==="als"&&q57.area==="als");
+ check("quiz v1.3: 160 pytań, 159 aktywnych",quiz.questions.length===160&&quiz.questions.filter(q=>q.active!==false).length===159);
+ check("ALS: podtytuł 13 lekcji",nauka.paths.find(p=>p.id==="als").subtitle.includes("(13 lekcji)"));
+}
 const browser=await pw.chromium.launch({executablePath:process.env.CHROME_PATH||"/usr/bin/google-chrome",args:["--no-sandbox"]});
 try{
  for(const theme of ["light","dark"]){
@@ -92,17 +104,21 @@ try{
   check(tag+"l13 jest na końcu ALS",ids.length===13&&ids[12]==="l13",ids);
   check(tag+"lista: tytuł i brak poziomego przewijania",(await page.locator('[data-screen="nauka-sciezka"]').innerText()).includes(lesson.title)&&await noOverflow());
 
-  await nav("#/lekcja/als/l10",T("lesson-rich"));
-  const cross=page.locator(T("lesson-crosslink"));
-  const original=JSON.parse(fs.readFileSync(path.join(root,"content/nauka-urazy-v3.json"),"utf8")).paths.find(p=>p.id==="als").lessons.find(l=>l.id==="l10").sections[0];
-  const sec=page.locator(T("lesson-section-1"));
-  const secText=await sec.innerText();
-  check(tag+"l10 zachowuje treść sekcji o hipotermii",original.paragraphs.every(p=>secText.includes(p))&&secText.includes(original.heading));
-  check(tag+"odsyłacz na końcu sekcji o hipotermii",await cross.count()===1&&await sec.locator(T("lesson-crosslink")).count()===1&&await cross.evaluate(e=>e.parentElement.lastElementChild===e));
-  if(theme==="light")await shot(page,"als-l10-odsylacz-do-l13-jasny",cross);
-  await cross.locator("a").click();
+  for(const [pid,lid,index,name] of [["als","l10",0,"als-l10"],["urazy","l3",3,"urazy-l3"]]){
+   await nav("#/lekcja/"+pid+"/"+lid,T("lesson-rich"));
+   const original=getLesson(pid,lid).sections[index];
+   const sec=page.locator(T("lesson-section-"+(index+1)));
+   const secText=await sec.innerText();
+   const reference=original.paragraphs[original.paragraphs.length-1];
+   check(tag+pid+"/"+lid+": treść v4 i jedno odsyłanie do l13",original.paragraphs.every(p=>secText.includes(p))&&secText.includes(original.heading)&&reference.includes(lesson.title)&&secText.split(reference).length===2&&await page.locator(T("lesson-crosslink")).count()===0&&await visible());
+   if(pid==="urazy")check(tag+"urazy/l3: płyny 38–42°C",secText.includes("38–42°C"));
+   texts.push(await page.locator(T("lesson-rich")).innerText());
+   if(theme==="light")await shot(page,name+"-odsylacz-do-l13-jasny",sec.locator("p").last());
+  }
+  await nav("#/nauka/als",'[data-screen="nauka-sciezka"]');
+  await page.locator('a[href="#/lekcja/als/l13"]').click();
   await page.waitForFunction(title=>location.hash==="#/lekcja/als/l13"&&document.querySelector('[data-testid=lesson-rich]')&&document.body.innerText.includes(title),lesson.summary);
-  check(tag+"odsyłacz z l10 otwiera l13",await page.evaluate(()=>location.hash)==="#/lekcja/als/l13");
+  check(tag+"l13 otwiera się z listy ALS",await page.evaluate(()=>location.hash)==="#/lekcja/als/l13");
   check(tag+"początek l13: baner widoczny",await visible());
   const lessonText=await page.locator(T("lesson-rich")).innerText();
   texts.push(lessonText);
@@ -156,11 +172,12 @@ try{
   check(tag+"pola wewnętrzne nie trafiają do UI",!/reviewStatus|contentVersion|nauka-als-v1|szkic przed recenzją Pawła|internalOnly/.test(leaked));
 
   // Sprawdzenie ogólnej obsługi obu banerów na kopii odpowiedzi sieciowej; plik treści pozostaje bez zmian.
-  await page.route("**/content/lekcja-hipotermia-v1.1.json*",async route=>{
+  await page.route("**/content/nauka-urazy-v4.json*",async route=>{
    const response=await route.fetch();
    const data=await response.json();
-   data.medicalBanner="DO WERYFIKACJI MEDYCZNEJ";
-   data.internalOnly="SEKRETNA_NOTATKA_TESTOWA";
+   const l=data.paths.find(p=>p.id==="als").lessons.find(l=>l.id==="l13");
+   l.medicalBanner="DO WERYFIKACJI MEDYCZNEJ";
+   l.internalOnly="SEKRETNA_NOTATKA_TESTOWA";
    await route.fulfill({response,json:data});
   });
   await nav("#/lekcja/als/l13",T("lesson-rich"));
@@ -169,24 +186,33 @@ try{
   const startLeak=(await page.locator("body").innerText()).includes("SEKRETNA_NOTATKA_TESTOWA");
   await page.locator(T("lesson-next")).click();
   check(tag+"dodatkowy baner DO WERYFIKACJI MEDYCZNEJ widoczny, notatka ukryta",startBoth&&await both()&&!startLeak&&!(await page.locator("body").innerText()).includes("SEKRETNA_NOTATKA_TESTOWA"));
-  await page.unroute("**/content/lekcja-hipotermia-v1.1.json*");
+  await page.unroute("**/content/nauka-urazy-v4.json*");
 
   if(theme==="light"){
    await nav("#/szybki-quiz",T("dq-setup"));
    const pool=await page.locator(T("dq-pool-count")).innerText();
    check(tag+"quiz dnia bez l13 do decyzji House'a: 310 pytań",pool.includes("310"),pool);
+   const chips=await page.locator(".dq-area-chip").allInnerTexts();
+   console.log("CHIPY "+JSON.stringify(chips));
+   const areas=chips.filter(t=>!t.startsWith("Wszystkie ("));
+   const counts=areas.map(t=>Number((t.match(/\((\d+)\)\s*$/)||[])[1]));
+   const als=areas.find(t=>t.includes("ALS i RKO dorosłych"))||"";
+   const ur=areas.find(t=>t.includes("Urazy, krwotok, odma i wstrząs"))||"";
+   check(tag+"chipy: 13 obszarów, suma 310, ALS 46, urazy 51",areas.length===13&&counts.reduce((a,b)=>a+b,0)===310&&/\(46\)\s*$/.test(als)&&/\(51\)\s*$/.test(ur),chips);
    const daily=await page.evaluate(async()=>{
     const s=await import("./js/quiz-selection.js");
     const c=await import("./js/core.js");
+    const d=await import("./js/screens/daily-quiz.js");
     const q=await s.loadSupplementaryNauka(c.loadJSON);
-    const l=await import("./js/nauka-loader.js");
-    const n=await l.loadNauka(c.loadJSON);
-    const base=await c.loadJSON("./content/nauka-urazy-v3.json");
+    const n=await c.loadJSON("./content/nauka-urazy-v4.json");
+    const bank=d.normalizeQuizPool(await c.loadJSON("./content/quiz-przypomnienia.json")).pool;
+    const q56=bank.find(x=>x.id==="qp-56");
     return {daily:q.filter(x=>x.id.startsWith("nauka-als-l13-")).length,
       lesson:n.paths.find(p=>p.id==="als").lessons.map(x=>x.id),
-      base:base.paths.find(p=>p.id==="als").lessons.map(x=>x.id)};
+      q56:q56&&{area:q56.area,tag:q56.tag,correct:q56.options.find(o=>o.key===q56.correctKey)?.text}};
    });
-   check(tag+"lista wykluczeń v3 bez zmian znaczenia; dane bazowe nie są mutowane",daily.daily===0&&daily.base.length===12&&daily.lesson.length===13,daily);
+   check(tag+"6 pytań l13 tymczasowo wykluczonych z quizu dnia, obecnych w Nauce",daily.daily===0&&daily.lesson.length===13,daily);
+   check(tag+"silnik quizu dnia: qp-56 ma poprawioną odpowiedź i obszar als",daily.q56&&daily.q56.area==="als"&&daily.q56.tag==="als"&&daily.q56.correct==="1 mg i.v. jeden raz, chyba że planowane jest natychmiastowe ECPR",daily.q56);
   }
   check(tag+"0 błędów JS i HTTP",errors.length===0,errors);
   await ctx.close();

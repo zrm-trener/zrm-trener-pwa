@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "date": "2027-01-01",
   "status": "Treść do weryfikacji",
   "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie",
@@ -14,7 +14,7 @@
       "id": "als",
       "label": "ALS i RKO dorosłych",
       "description": "Algorytm zaawansowanych zabiegów resuscytacyjnych, rytmy defibrylacyjne i niedefibrylacyjne, farmakologia NZK i arytmii okołoresuscytacyjnych.",
-      "count": 10
+      "count": 12
     },
     {
       "id": "bls",
@@ -44,7 +44,7 @@
       "id": "urazy",
       "label": "Urazy, krwotok, odma i wstrząs",
       "description": "Odma prężna, kwas traneksamowy, dostęp doszpikowy, uraz czaszkowo-mózgowy, hipotermia w NZK i urazowe NZK.",
-      "count": 10
+      "count": 8
     },
     {
       "id": "pediatria",
@@ -106,7 +106,7 @@
       ],
       "correctIndex": 0,
       "explanation": "W rytmach defibrylacyjnych (VF/pVT) u dorosłych pierwszą dawkę 1 mg adrenaliny podaje się po 3. wyładowaniu, a kolejne co 3–5 minut. Priorytetem na początku jest szybka defibrylacja i wysokiej jakości uciśnięcia klatki piersiowej.",
-      "source": "ERC 2025 ALS; ChPL adrenalina, RPL (id 3065, pkt 4.2). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS; ChPL adrenalina, RPL (id 3065, pkt 4.2). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 15
     },
     {
@@ -125,7 +125,7 @@
       ],
       "correctIndex": 1,
       "explanation": "W rytmach niedefibrylacyjnych (asystolia, PEA) adrenalinę 1 mg i.v./i.o. należy podać jak najszybciej po uzyskaniu dostępu naczyniowego, a następnie powtarzać co 3–5 minut. Wczesne podanie adrenaliny w rytmach niedefibrylacyjnych poprawia szansę na powrót spontanicznego krążenia.",
-      "source": "ERC 2025 ALS; ChPL adrenalina, RPL (id 3065, pkt 4.2). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS; ChPL adrenalina, RPL (id 3065, pkt 4.2). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 15
     },
     {
@@ -144,7 +144,7 @@
       ],
       "correctIndex": 2,
       "explanation": "W opornym na defibrylację VF/pVT u dorosłych podaje się 300 mg amiodaronu i.v./i.o. po 3. wyładowaniu oraz drugą dawkę 150 mg po 5. wyładowaniu. Amiodaron rozcieńcza się wyłącznie w 5% roztworze glukozy.",
-      "source": "ERC 2025 ALS; ChPL amiodaron, RPL (id 1581, pkt 4.2). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS; ChPL amiodaron, RPL (id 1581, pkt 4.2). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -163,7 +163,7 @@
       ],
       "correctIndex": 3,
       "explanation": "Alternatywą dla amiodaronu w opornym VF/pVT u dorosłych jest lidokaina w dawce 100 mg i.v./i.o. po 3. wyładowaniu oraz dodatkowa dawka 50 mg po 5. wyładowaniu. Nie należy łączyć rutynowo obu leków przeciwarytmicznych bez wyraźnego powodu.",
-      "source": "ERC 2025 ALS; ChPL lidokaina, RPL (id 3761, pkt 4.2). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS; ChPL lidokaina, RPL (id 3761, pkt 4.2). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 20
     },
     {
@@ -182,7 +182,7 @@
       ],
       "correctIndex": 0,
       "explanation": "W opornym VF po 3 kolejnych wyładowaniach należy rozważyć eskalację energii oraz zmianę położenia elektrod defibrylacyjnych na alternatywne, na przykład przednio-tylne. Podwójnej defibrylacji sekwencyjnej nie zaleca się rutynowo poza protokołami badań naukowych.",
-      "source": "ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 22
     },
     {
@@ -201,7 +201,7 @@
       ],
       "correctIndex": 1,
       "explanation": "U dorosłych w NZK w pierwszej kolejności należy podjąć próbę uzyskania dostępu dożylnego (i.v.). Dostęp doszpikowy (i.o.) rozważa się wtedy, gdy próby i.v. są nieudane albo dostęp żylny jest technicznie niewykonalny.",
-      "source": "ERC 2025 ALS; Dz.U. 2025 poz. 576 (Zał. nr 1 pkt 16–17). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS; Dz.U. 2025 poz. 576 (Zał. nr 1 pkt 16–17). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -220,7 +220,7 @@
       ],
       "correctIndex": 2,
       "explanation": "Prawidłowe położenie rurki dotchawiczej musi być potwierdzone ciągłą kapnografią falową (ETCO2). Osłuchiwanie ani parowanie rurki nie wykluczają pewnie intubacji przełyku, a kapnografia dodatkowo monitoruje jakość RKO i wczesny ROSC.",
-      "source": "ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 15
     },
     {
@@ -239,7 +239,7 @@
       ],
       "correctIndex": 3,
       "explanation": "Aby zminimalizować ryzyko pożaru podczas defibrylacji, maskę tlenową, kaniule donosowe lub worek samorozprężalny należy odsunąć na co najmniej 1 metr od klatki piersiowej pacjenta. Zamknięty układ oddechowy podłączony do rurki dotchawiczej można pozostawić na miejscu.",
-      "source": "ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -258,7 +258,7 @@
       ],
       "correctIndex": 0,
       "explanation": "W bradykardii z objawami niepokojącymi u dorosłych podaje się 500 µg (0,5 mg) atropiny i.v./i.o., powtarzając w razie potrzeby co 3–5 minut do dawki łącznej 3 mg. Przy braku skuteczności należy rozważyć elektrostymulację przezskórną lub wlew leku drugiego rzutu (np. adrenaliny 2–10 µg/min).",
-      "source": "ERC 2025 ALS; ChPL atropina, RPL (id 10007, pkt 4.2). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS; ChPL atropina, RPL (id 10007, pkt 4.2). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 16
     },
     {
@@ -277,7 +277,7 @@
       ],
       "correctIndex": 1,
       "explanation": "U pacjentów po przeszczepieniu serca nie podaje się atropiny, ponieważ przeszczepione serce jest odnerwione, a atropina może wywołać paradoksalny blok przedsionkowo-komorowy wysokiego stopnia lub zatrzymanie zatokowe. Należy zastosować elektrostymulację przezskórną albo inne zalecane leki (np. wlew adrenaliny).",
-      "source": "ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 20
     },
     {
@@ -296,7 +296,7 @@
       ],
       "correctIndex": 2,
       "explanation": "Oddech agonalny występuje nawet w 30–60% przypadków NZK i stanowi najczęstszą przyczynę opóźnienia resuscytacji. Nieprzytomnego pacjenta z nieprawidłowym oddechem należy natychmiast uznać za osobę w NZK i rozpocząć RKO.",
-      "source": "ERC 2025 Adult BLS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 Adult BLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 15
     },
     {
@@ -315,7 +315,7 @@
       ],
       "correctIndex": 3,
       "explanation": "U dorosłych klatkę piersiową należy uciskać na głębokość co najmniej 5 cm, ale nie więcej niż 6 cm, z częstością 100–120/min i z pełnym zwolnieniem nacisku po każdym uciśnięciu, minimalizując przerwy.",
-      "source": "ERC 2025 Adult BLS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 Adult BLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 15
     },
     {
@@ -334,7 +334,7 @@
       ],
       "correctIndex": 0,
       "explanation": "W wytycznych pediatrycznych 2025 ujednolicono zalecenie: klatkę piersiową niemowlęcia uciska się dwoma kciukami z objęciem klatki piersiowej we wszystkich sytuacjach, także przez pojedynczego ratownika. Technika dwóch kciuków zapewnia lepszą głębokość i perfuzję niż technika dwóch palców.",
-      "source": "ERC 2025 Paediatric Life Support. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 Paediatric Life Support. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -353,7 +353,7 @@
       ],
       "correctIndex": 1,
       "explanation": "U niemowląt i dzieci o masie poniżej 25 kg (ok. 8 lat) zalecane jest ułożenie elektrod przednio-tylne oraz włączenie trybu pediatrycznego AED, jeśli jest dostępny. Zapobiega to stykaniu się elektrod i kieruje prąd przez mięsień sercowy.",
-      "source": "ERC 2025 Paediatric Life Support. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 Paediatric Life Support. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 20
     },
     {
@@ -372,7 +372,7 @@
       ],
       "correctIndex": 2,
       "explanation": "Jeśli AED jest już używane przy przyjeździe zespołu ALS, należy postępować zgodnie z jego poleceniami dotyczącymi wyładowania, a przejście na defibrylator manualny zaplanować podczas 2-minutowego cyklu uciśnięć bez wydłużania przerw.",
-      "source": "ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -391,7 +391,7 @@
       ],
       "correctIndex": 3,
       "explanation": "W NZK u dzieci dawka adrenaliny wynosi 10 µg/kg mc. (0,01 mg/kg mc.) i.v./i.o. co 3–5 minut. Dla dziecka ważącego 20 kg daje to dokładnie 200 µg, czyli 0,2 mg.",
-      "source": "ERC 2025 PLS; ChPL adrenalina, RPL (id 3065, pkt 4.2). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 PLS; ChPL adrenalina, RPL (id 3065, pkt 4.2). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -410,7 +410,7 @@
       ],
       "correctIndex": 0,
       "explanation": "W 2025 roku dawkę bolusa dożylnego glukozy w hipoglikemii u dzieci obniżono z 0,3 g/kg mc. do 0,2 g/kg mc. Po podaniu należy skontrolować glikemię po 5–10 minutach i w razie potrzeby powtórzyć dawkę.",
-      "source": "ERC 2025 PLS; ChPL glukoza 20%/40%, RPL (id 20498, pkt 4.2). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 PLS; ChPL glukoza 20%/40%, RPL (id 20498, pkt 4.2). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 20
     },
     {
@@ -429,7 +429,7 @@
       ],
       "correctIndex": 1,
       "explanation": "U przytomnego niemowlęcia z ciężkim zadławieniem wykonuje się naprzemiennie 5 uderzeń w okolicę międzyłopatkową i 5 uciśnięć klatki piersiowej — według wytycznych 2025 również techniką dwóch kciuków z objęciem klatki. Uciśnięć nadbrzusza u niemowląt nigdy się nie wykonuje.",
-      "source": "ERC 2025 Paediatric Life Support. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 Paediatric Life Support. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -448,7 +448,7 @@
       ],
       "correctIndex": 2,
       "explanation": "W utonięciu przyczyną NZK jest ciężka hipoksja, dlatego resuscytację rozpoczyna się od 5 wstępnych oddechów ratowniczych (najlepiej z tlenem), a następnie przechodzi do standardowej RKO 30:2. Nie wolno tracić czasu na próby usuwania wody z płuc.",
-      "source": "ERC 2025 Special Circumstances. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 Special Circumstances. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -467,7 +467,7 @@
       ],
       "correctIndex": 3,
       "explanation": "We wstrząsie u dzieci podaje się bolus 10 ml/kg mc. zbilansowanego krystaloidu i każdorazowo ocenia odpowiedź kliniczną oraz ewentualne cechy przeciążenia płynami przed podaniem kolejnej porcji.",
-      "source": "ERC 2025 Paediatric Life Support. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 Paediatric Life Support. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -505,7 +505,7 @@
       ],
       "correctIndex": 1,
       "explanation": "Adenozyna ma bardzo krótki okres półtrwania, dlatego podaje się ją w bardzo szybkim bolusie dożylnym (ok. 2 s) do możliwie dużej, proksymalnej żyły z natychmiastowym przepłukaniem 0,9% roztworem NaCl przy ciągłym zapisie EKG. Schemat wg ERC 2025: 6 mg → 12 mg → rozważyć 18 mg (gdy brak preekscytacji w spoczynkowym EKG; ChPL: 3 → 6 → 12 mg).",
-      "source": "ChPL adenozyna, RPL (id 298, pkt 4.2); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ChPL adenozyna, RPL (id 298, pkt 4.2); ERC 2025 ALS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 20
     },
     {
@@ -581,7 +581,7 @@
       ],
       "correctIndex": 1,
       "explanation": "Kwas traneksamowy w roztworze do wstrzykiwań podaje się wyłącznie dożylnie: powoli z szybkością ok. 1 ml/min (100 mg/min dla 100 mg/ml) lub w krótkim wlewie i.v. Obowiązuje bezwzględny zakaz podania dokanałowego i zewnątrzoponowego.",
-      "source": "ChPL kwas traneksamowy, roztwór do wstrzykiwań, RPL (id 2331, pkt 4.2); ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ChPL kwas traneksamowy, roztwór do wstrzykiwań, RPL (id 2331, pkt 4.2); ERC 2025 SC. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -866,7 +866,7 @@
       ],
       "correctIndex": 0,
       "explanation": "Lekiem pierwszego rzutu w anafilaksji u dorosłego jest adrenalina 0,5 mg podana domięśniowo (preferowana przednio-boczna powierzchnia uda), powtarzana po 5 minutach przy braku poprawy. Leki przeciwhistaminowe i glikokortykosteroidy są wyłącznie leczeniem wspomagającym i nie mogą opóźniać adrenaliny.",
-      "source": "ERC 2025 Special Circumstances; ChPL adrenalina, RPL (id 3065, pkt 4.2). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 Special Circumstances; ChPL adrenalina, RPL (id 3065, pkt 4.2). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 15
     },
     {
@@ -980,7 +980,7 @@
       ],
       "correctIndex": 2,
       "explanation": "Lekiem z wyboru w torsade de pointes u dorosłych jest siarczan magnezu w dawce 2 g (8 mmol) dożylnie (1–2 min; w algorytmie ALS 8 mmol w 10 min z możliwością jednokrotnego powtórzenia). Przy niestabilności hemodynamicznej lub braku tętna konieczna jest natychmiastowa terapia elektryczna.",
-      "source": "ERC 2025 ALS; ChPL magnezu siarczan 20%, RPL (id 3078, pkt 4.2). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS; ChPL magnezu siarczan 20%, RPL (id 3078, pkt 4.2). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -999,7 +999,7 @@
       ],
       "correctIndex": 3,
       "explanation": "W hiperkaliemii dawka salbutamolu w nebulizacji jest znacznie wyższa niż w skurczu oskrzeli i wynosi 10–20 mg (w warunkach szpitalnych jako uzupełnienie insuliny z glukozą). W ciężkiej hiperkaliemii z zaburzeniami EKG kluczowe jest także szybkie przewiezienie pacjenta i monitorowanie rytmu.",
-      "source": "ERC 2025 Special Circumstances; ChPL salbutamol, RPL (id 9060, pkt 4.2). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 Special Circumstances; ChPL salbutamol, RPL (id 9060, pkt 4.2). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -1018,7 +1018,7 @@
       ],
       "correctIndex": 0,
       "explanation": "W tachyarytmii z objawami niestabilności hemodynamicznej (wstrząs, omdlenie, niedokrwienie mięśnia sercowego, ciężka niewydolność serca) leczeniem pierwszego wyboru jest zsynchronizowana kardiowersja elektryczna. Ratownik w ZRM ma do niej samodzielne uprawnienie u pacjentów niestabilnych (Zał. nr 1 pkt 12).",
-      "source": "ERC 2025 ALS; Dz.U. 2025 poz. 576 (Zał. nr 1 pkt 12). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 ALS; Dz.U. 2025 poz. 576 (Zał. nr 1 pkt 12). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -1037,7 +1037,7 @@
       ],
       "correctIndex": 1,
       "explanation": "W zatruciu opioidami nalokson podaje się preferencyjnie i.v. w dawce początkowej 0,4–2 mg, powtarzając co 2–3 minuty i miareczkując do powrotu wydolnego oddechu, aby uniknąć gwałtownego zespołu odstawiennego. Brak poprawy po łącznej dawce 10 mg każe szukać innej przyczyny stanu pacjenta.",
-      "source": "ChPL nalokson, roztwór do wstrzykiwań, RPL (id 4550, pkt 4.2); ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ChPL nalokson, roztwór do wstrzykiwań, RPL (id 4550, pkt 4.2); ERC 2025 SC. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 20
     },
     {
@@ -1075,7 +1075,7 @@
       ],
       "correctIndex": 3,
       "explanation": "W masywnym krwotoku u dorosłego podaje się 1 g kwasu traneksamowego powoli dożylnie (zgodnie z ChPL ok. 1 ml/min, tj. 100 mg/min dla 100 mg/ml, lub w krótkim wlewie i.v.). Wczesne podanie poprawia hemostazę przy zachowaniu właściwego tempa infuzji.",
-      "source": "ChPL kwas traneksamowy, RPL (id 2331, pkt 4.2); ERC 2025 SC. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ChPL kwas traneksamowy, RPL (id 2331, pkt 4.2); ERC 2025 SC. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 16
     },
     {
@@ -1094,7 +1094,7 @@
       ],
       "correctIndex": 0,
       "explanation": "Zgodnie z Załącznikiem nr 1 pkt 17 rozporządzenia ws. MCR ratownik medyczny ma prawo samodzielnie wykonać dostęp doszpikowy przy użyciu gotowego zestawu. W ciężkim wstrząsie lub NZK pozwala to uniknąć opóźnienia w podawaniu leków i płynów po nieudanych próbach i.v.",
-      "source": "Rozp. MZ ws. MCR, t.j. Dz.U. 2025 poz. 576 (Zał. nr 1 pkt 17); ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "Rozp. MZ ws. MCR, t.j. Dz.U. 2025 poz. 576 (Zał. nr 1 pkt 17); ERC 2025 ALS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -1137,27 +1137,27 @@
     },
     {
       "id": "qp-56",
-      "area": "urazy",
-      "areaLabel": "Urazy, krwotok, odma i wstrząs",
+      "area": "als",
+      "areaLabel": "ALS i RKO dorosłych",
       "difficulty": "pulapka",
       "commonErrorTag": "wielokrotne-wyladowania-i-adrenalina-ponizej-30c",
-      "commonErrorNote": "Prowadzenie standardowej farmakoterapii (adrenalina co 3–5 min) i wielokrotnych defibrylacji u pacjenta w głębokiej hipotermii <30°C.",
-      "question": "Pacjent w NZK z głęboką hipotermią (temperatura głęboka 27°C) i rytmem VF. Jak modyfikujesz defibrylację i adrenalinę?",
+      "commonErrorNote": "Typowe błędy: powtarzanie adrenaliny 1 mg co 3–5 min jak w standardowym ALS, całkowite wstrzymanie leku do >30°C (zasada z ERC 2021) albo stosowanie odstępów 6–10 min już poniżej 30°C, gdzie odstępy 6–10 min dotyczą dopiero przedziału 30–35°C.",
+      "question": "Pacjent w NZK z głęboką hipotermią (temperatura głęboka 27°C) i rytmem VF. Jak według ERC 2025 podajesz adrenalinę?",
       "options": [
-        "Defibrylujesz co 2 minuty bez limitu i podajesz adrenalinę 1 mg co 3 min",
-        "Odstępujesz od RKO i defibrylacji poniżej 30°C do czasu ogrzania pacjenta",
-        "Podajesz podwójne dawki adrenaliny (2 mg), bo metabolizm leków jest wolniejszy",
-        "Maks. 3 wyładowania; jeśli nieskuteczne, wstrzymujesz prąd i adrenalinę do >30°C"
+        "1 mg i.v. co 3–5 min, tak jak w standardowym algorytmie ALS",
+        "Całkowite wstrzymanie adrenaliny do ogrzania pacjenta powyżej 30°C",
+        "1 mg i.v. co 6–10 min już przy temperaturze głębokiej poniżej 30°C",
+        "1 mg i.v. jeden raz, chyba że planowane jest natychmiastowe ECPR"
       ],
       "correctIndex": 3,
-      "explanation": "W głębokiej hipotermii (<30°C) wykonuje się do 3 prób defibrylacji; jeśli VF utrzymuje się, kolejne wyładowania i adrenalinę wstrzymuje się do ogrzania pacjenta powyżej 30°C. Kluczowe jest nieprzerwane prowadzenie RKO i szybki transport do ośrodka z możliwością ogrzewania pozaustrojowego (ECMO).",
-      "source": "ERC 2025 Special Circumstances. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "explanation": "Poniżej 30°C adrenalina kumuluje się i może przynieść więcej szkody niż korzyści. Według ERC 2025 podaje się dożylnie 1 mg adrenaliny jeden raz, aby ułatwić ROSC, chyba że planowane jest natychmiastowe wdrożenie ECPR; dawki nie powtarza się do czasu ogrzania powyżej 30°C. Dopiero przy temperaturze głębokiej 30–35°C odstępy między dawkami adrenaliny wydłuża się do 6–10 minut. Defibrylacja to osobna zasada: poniżej 30°C, jeśli VF utrzymuje się po 3 wyładowaniach, dalsze defibrylacje wstrzymuje się do ogrzania powyżej 30°C.",
+      "source": "ERC 2025 Special Circumstances (Accidental hypothermia). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 22
     },
     {
       "id": "qp-57",
-      "area": "urazy",
-      "areaLabel": "Urazy, krwotok, odma i wstrząs",
+      "area": "als",
+      "areaLabel": "ALS i RKO dorosłych",
       "difficulty": "srednie",
       "commonErrorTag": "standardowe-odstepy-adrenaliny-w-hipotermii",
       "commonErrorNote": "Podawanie adrenaliny co 3–5 minut w hipotermii 30–35°C powoduje jej kumulację toksyczną po ogrzaniu pacjenta.",
@@ -1170,7 +1170,7 @@
       ],
       "correctIndex": 0,
       "explanation": "W hipotermii umiarkowanej (30–35°C) metabolizm leków jest zwolniony, dlatego odstępy między dawkami adrenaliny wydłuża się dwukrotnie (co 6–10 minut zamiast co 3–5 minut). Zmniejsza to ryzyko kumulacji leku podczas ogrzewania.",
-      "source": "ERC 2025 Special Circumstances. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 Special Circumstances. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 18
     },
     {
@@ -1227,7 +1227,7 @@
       ],
       "correctIndex": 3,
       "explanation": "W urazowym zatrzymaniu krążenia sama standardowa RKO bez usunięcia przyczyny ma minimalną skuteczność. Najwyższy priorytet ma równoczesne, natychmiastowe leczenie odwracalnych przyczyn: zatamowanie masywnego krwotoku zewnętrznego, zapewnienie wentylacji/tlenoterapii oraz odbarczenie odmy prężnej.",
-      "source": "ERC 2025 Special Circumstances; Dz.U. 2025 poz. 576 (Zał. nr 1). Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.",
+      "source": "ERC 2025 Special Circumstances; Dz.U. 2025 poz. 576 (Zał. nr 1). Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
       "estimatedSec": 20
     },
     {
