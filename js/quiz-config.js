@@ -14,8 +14,10 @@ export const QUIZ_ENGINE_CONFIG = {
   // Kopia 1:1 pliku Doktora House'a. Bez poprawnego pliku Nauka nie zostanie dołączona.
   naukaExclusionsFile: "./config/nauka-wykluczenia-daily-v1.json",
 
-  // Dodatkowe identyfikatory wskazane przez Doktora House'a, np. "lekcja-als-l2-p1" lub "als-l2-p1".
-  excludeNaukaIds: [],
+  // Dodatkowe identyfikatory wskazane przez Doktora House'a: nauka-<pathId>-<lessonId>-<quizIndex od 0>.
+  // Działają tylko w quizie dnia; pytania pozostają w lekcjach Nauki.
+  // urazy/l10/2 sprawdza ten sam fakt co qp-135.
+  excludeNaukaIds: ["nauka-urazy-l10-2"],
 
   // Opcjonalne dodatkowe banki w formacie opisanym w docs/format-banku-quizu.md.
   additionalBanks: [],

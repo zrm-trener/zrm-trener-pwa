@@ -3,8 +3,9 @@ import { h, icon, catChip, CAT_LABEL } from "../ui.js";
 import { subScreen, go, humor, loadJSON, ensureQuizActivityLoaded, runtime, mockFooter, openFeedback } from "../core.js";
 import { dailyPick } from "./tabs.js";
 import { shuffle } from "../shuffle.js";
+import { QUIZ_ENGINE_CONFIG } from "../quiz-config.js";
 const isExcludedDailyReview = (x) => !isReviewVisible(x);
-import { dedupeQuestions, drawQuestions, normalizeQuestionText, recordQuizWrong } from "../quiz-selection.js";
+import { dedupeQuestions, drawQuestions, normalizeQuestionText, recordQuizWrong, naukaQuizQuestions } from "../quiz-selection.js";
 import { getState, visibleReviews, isReviewVisible, updateState, addReview, answerReview, REVIEW_TARGET, markActiveToday, todayKey } from "../storage.js";
 
 /* ---------------- quiz ---------------- */
@@ -110,11 +111,68 @@ export async function reviewsScreen() {
 }
 
 /* ---------------- powtórka: fiszka ---------------- */
+/** Aktualna treść fiszek według identyfikatora; zapisana kopia służy tylko jako fallback. */
+async function currentReviewContent() {
+  const current = new Map();
+  const ids = (getState().reviews || []).map((r) => String(r?.id || ""));
+  const files = ["./content/quiz-przypomnienia.json", ...(QUIZ_ENGINE_CONFIG.additionalBanks || [])];
+  if (ids.some((id) => id.startsWith("lekcja-") || id.startsWith("nauka-"))) files.push("./content/nauka-urazy-v3.json");
+  if (ids.some((id) => id.startsWith("quiz-"))) files.push("./content/quiz.json");
+  let normalizeQuizPool;
+  if (ids.some((id) => id.startsWith("qp-"))) ({ normalizeQuizPool } = await import("./daily-quiz.js"));
+  const loaded = await Promise.allSettled(files.map((file) => loadJSON(file)));
+  const add = (id, q) => {
+    if (!current.has(id)) current.set(id, q);
+  };
+  loaded.forEach((result, index) => {
+    if (result.status === "rejected") {
+      if (result.reason?.code === "UPDATE_REQUIRED") throw result.reason;
+      return;
+    }
+    const file = files[index], data = result.value;
+    if (file === "./content/nauka-urazy-v3.json") {
+      // Pytania wyłączone tylko z quizu dnia nadal należą do lekcji Nauki.
+      for (const q of naukaQuizQuestions(data, [], {}, { dedupe: false })) {
+        const item = {
+          question: q.question,
+          answer: q.options.find((o) => o.key === q.correctKey)?.text || "",
+          source: q.source,
+        };
+        add(q.reviewId, item);
+        add(q.id, item);
+      }
+    } else if (file === "./content/quiz.json") {
+      for (const q of Array.isArray(data?.questions) ? data.questions : []) {
+        if (q && q.active !== false && q.id != null && typeof q.prompt === "string" && q.prompt
+          && Array.isArray(q.options) && q.options[q.correct] != null) {
+          add("quiz-" + q.id, { question: q.prompt, answer: q.options[q.correct], source: q.source });
+        }
+      }
+    } else if (normalizeQuizPool) {
+      const excluded = new Set((QUIZ_ENGINE_CONFIG.excludeDailyIds || []).map(String));
+      for (const q of normalizeQuizPool(data).pool) {
+        if (excluded.has(String(q.id))) continue;
+        add(q.reviewId, {
+          question: q.question,
+          answer: q.options.find((o) => o.key === q.correctKey)?.text || "",
+          source: q.source || "Materiał edukacyjny ZRM Trener",
+        });
+      }
+    }
+  });
+  return current;
+}
+
 export async function reviewSessionScreen() {
   await ensureQuizActivityLoaded();
+  const currentContent = await currentReviewContent();
+  const refresh = (x) => {
+    const now = currentContent.get(String(x.id));
+    return now ? { ...x, question: now.question, answer: now.answer, source: now.source || x.source } : x;
+  };
   runtime.inSession = true;
   // Powtórki celowo przywracają fiszkę, aż użytkownik odpowie dobrze 2 razy z rzędu.
-  const reviews = getState().reviews.filter((x) => !isExcludedDailyReview(x));
+  const reviews = getState().reviews.filter((x) => !isExcludedDailyReview(x)).map(refresh);
   const cardKey = (x) => {
     const question = normalizeQuestionText(x.question);
     return question ? question + " | " + normalizeQuestionText(x.answer) : "";
@@ -148,6 +206,7 @@ export async function reviewSessionScreen() {
       sessionStorage.setItem("zrm-reviews-done", "1");
       return go("#/powtorki");
     }
+    it = refresh(it);
     titleEl.textContent = `Powtórka ${pos + 1} z ${queue.length}`;
     const answer = h("div", { style: { display: "none" }, class: "stack" },
       h("hr", { style: { border: 0, borderTop: "1px solid var(--outline-variant)", width: "100%" } }),

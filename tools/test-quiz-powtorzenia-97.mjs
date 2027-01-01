@@ -100,6 +100,7 @@ try{
   const dqMap=new Map(dq.questions.map(x=>[norm(x.question),x]));
   const exclusionFile=mode==="baseline"?{excluded:[],avoidTogetherInSameSession:[]}:await get("config/nauka-wykluczenia-daily-v1.json");
   const excludedKeys=new Set(exclusionFile.excluded.map(x=>x.pathId+"/"+x.lessonId+"/"+x.quizIndex));
+  if(mode!=="baseline")excludedKeys.add("urazy/l10/2");
   const audioTexts=new Set(osld.lessons.flatMap(l=>l.quizzes.map(x=>norm(x.question))));
   const violations={excluded:[],audio:[],groups:[],dailyExcluded:[],banners:[],areaLabels:[]};
   const bannerCounts={bank:0,newBank:0,nauka:0};
@@ -348,7 +349,7 @@ try{
 
    // Pełne wyczerpanie puli oraz rozmiar historii.
    reset();setDay(0);
-   const poolSize=dqMap.size-exclusionFile.excluded.length-1;
+   const poolSize=dqMap.size-excludedKeys.size-1;
    let exhaustedBad=0,all=[];
    const full=Math.floor(poolSize/5);
    for(let i=0;i<full+2;i++){
@@ -381,7 +382,7 @@ try{
    let reads=0;
    await selection.loadSupplementaryNauka(async()=>{reads++;throw new Error("nie powinno czytać");},{...cfg,includeNauka:false});
    const missing=await selection.loadSupplementaryNauka(async file=>{if(file===cfg.naukaExclusionsFile)throw new Error("brak listy");return load(file);});
-   const additional=await selection.loadSupplementaryNauka(load,{...cfg,excludeNaukaIds:[enabled[0].id]});
+   const additional=await selection.loadSupplementaryNauka(load,{...cfg,excludeNaukaIds:[...cfg.excludeNaukaIds,enabled[0].id]});
    const allLessons=selection.naukaQuizQuestions(nauka);
    reset();
    await mount(daily.dailyQuizScreen(null,new URLSearchParams()));
@@ -631,6 +632,81 @@ try{
     }
    }
 
+   // Decyzja House'a: urazy/l10/2 zostaje w lekcji, ale nie w quizie dnia.
+   reset();setDay(0);
+   {
+    const targetPath=nauka.paths.find(x=>x.id==="urazy");
+    const targetLesson=targetPath.lessons.find(x=>x.id==="l10");
+    const target=targetLesson.quizzes[2];
+    st.updateState(state=>{state.reviews=[{id:"lekcja-urazy-l10-p3",kind:"fiszka",category:"urazy",title:"Lekcja",question:target.question,answer:target.options.find(o=>o.key===target.correct).text,source:"",reason:"Błąd",streak:0}];});
+    const trauma=[];
+    for(let i=0;i<12;i++){setDay(i);trauma.push(...(await playDaily("urazy",5)).map(x=>x.id));}
+    reset();
+    await mount(tabs.lessonScreen("urazy","l10"));
+    click(q("lesson-next"));
+    const inLesson=[];
+    for(let k=0;q("lesson-question");k++){
+     if(k>10)throw new Error("Pętla lekcji urazy/l10");
+     inLesson.push(q("lesson-question").textContent.trim());
+     click(current.querySelector(".qopt"));
+     if(!q("lesson-quiz-next"))break;
+     click(q("lesson-quiz-next"));
+    }
+    extra.traumaExclusion={
+     configured:cfg.excludeNaukaIds.includes("nauka-urazy-l10-2"),
+     daily:trauma.includes("nauka-urazy-l10-2")||trauma.includes("excluded:urazy/l10/2")||violations.excluded.includes("urazy/l10/2"),
+     qp135:trauma.includes("qp-135"),
+     lesson:inLesson.includes(target.question),lessonCount:inLesson.length
+    };
+   }
+
+   // Fiszkę zapisano w brzmieniu v1.0; wyświetlamy treść z v1.2.
+   reset();
+   {
+    const saved={"id": "qp-qp-05", "kind": "fiszka", "category": "als", "title": "ALS i RKO dorosłych", "question": "U dorosłego utrzymuje się oporne VF po 3 kolejnych wyładowaniach mimo prawidłowo przyklejonych elektrod. Co zalecają opracowania oparte na ERC 2025?", "answer": "Rozważenie zmiany położenia elektrod, na przykład na przednio-tylne, bez rutynowego stosowania podwójnej defibrylacji poza badaniami", "source": "ERC 2025 ALS. Oparte na wytycznych ERC 2025; ERC i PRC nie zatwierdziły tego materiału.", "reason": "Błąd w szybkim quizie dnia", "streak": 0};
+    const currentQ=dq.questions.find(x=>"qp-"+x.id===saved.id);
+    const hesQ=dq.questions.find(x=>x.id==="qp-105");
+    const readCard=async card=>{
+     st.updateState(state=>{state.reviews=[
+      card,
+      {id:"qp-"+hesQ.id,kind:"fiszka",category:"torba",title:"Nieaktywna",question:hesQ.question,answer:hesQ.options[hesQ.correctIndex],source:"",reason:"Błąd",streak:0}
+     ];});
+     await mount(rev.reviewSessionScreen());
+     if(q("rev-show"))click(q("rev-show"));
+     return {
+      question:current.querySelector(".flash .question")?.textContent.trim(),
+      text:current.querySelector(".flash")?.textContent||"",
+      hidden:!current.textContent.includes(hesQ.question),
+      count:current.querySelector("h1")?.textContent.trim()
+     };
+    };
+    const shown=await readCard(saved);
+    const storageUnchanged=st.getState().reviews.find(x=>x.id===saved.id)?.answer===saved.answer;
+    const missing=await readCard({...saved,id:"qp-usuniete-pytanie",question:"Zapisane pytanie usunięte z puli",answer:"Zapisana odpowiedź usunięta z puli"});
+    const lessonCard=nauka.paths.find(x=>x.id==="urazy").lessons.find(x=>x.id==="l10").quizzes[2];
+    const lesson=await readCard({...saved,id:"lekcja-urazy-l10-p3",category:"urazy",question:"Stara treść pytania z lekcji",answer:"Stara odpowiedź z lekcji"});
+    const cached=await core.loadJSON("./content/quiz-przypomnienia.json");
+    const cq=cached.questions.find(x=>x.id===currentQ.id);
+    const originalQuestion=cq.question;
+    let changedQuestion;
+    try{
+     cq.question="Aktualne brzmienie pytania testowego";
+     changedQuestion=await readCard(saved);
+    }finally{cq.question=originalQuestion;}
+    const expectedAnswer=currentQ.options[currentQ.correctIndex];
+    extra.currentReviews={
+     differs:saved.answer!==expectedAnswer,
+     current:shown.question===currentQ.question&&shown.text.includes(expectedAnswer)&&!shown.text.includes(saved.answer),
+     storageUnchanged,
+     fallback:missing.question==="Zapisane pytanie usunięte z puli"&&missing.text.includes("Zapisana odpowiedź usunięta z puli"),
+     lesson:lesson.question===lessonCard.question&&lesson.text.includes(lessonCard.options.find(o=>o.key===lessonCard.correct).text),
+     changedQuestion:changedQuestion.question==="Aktualne brzmienie pytania testowego",
+     inactiveHidden:[shown,missing,lesson,changedQuestion].every(x=>x.hidden&&x.count==="Powtórka 1 z 1"),
+     shown
+    };
+   }
+   reset();
+
    extra.numericDistinction=selection.normalizeQuestionText("Dawka 1,5 mg?")!==selection.normalizeQuestionText("Dawka 15 mg?");
 
    // Mała pula filtrów sprawdza pełną dostępną długość.
@@ -718,7 +794,7 @@ try{
    const bank=b.bankChips.filter(c=>c.id!=="all");
    check("bank v1.2: 160 pytań i 13 chipów obszarów z poprawnymi liczbami",
     b.version==="1.2.0"&&b.questions===160&&b.areas===13&&combined.length===13&&bank.length===13&&
-    number(b.combinedChips.find(c=>c.id==="all"))===311&&number(b.bankChips.find(c=>c.id==="all"))===159&&
+    number(b.combinedChips.find(c=>c.id==="all"))===310&&combined.reduce((sum,c)=>sum+number(c),0)===310&&number(combined.find(c=>c.id==="urazy"))===53&&number(b.bankChips.find(c=>c.id==="all"))===159&&
     ids.every(id=>number(combined.find(c=>c.id===id))===b.expectedCombined[id]&&number(bank.find(c=>c.id===id))===b.declared[id]),b);
    check("chipy obszarów używają pełnych etykiet z areas",ids.every(id=>
      combined.find(c=>c.id===id)?.text===b.declaredLabels[id]+" ("+b.expectedCombined[id]+")"&&
@@ -736,10 +812,17 @@ try{
     a.metadataChip==="Dział testowy z obszarów: pełna nazwa (2)"&&a.poolText.includes("154")&&
     a.hiddenNeverShown&&a.shownUnique===3&&a.labelsOk&&a.added===0&&a.listOk&&
     a.visibleCount===1&&a.testBadge==="1"&&a.reviewOk&&a.reviewBanner.includes("Treść do weryfikacji")&&
-    a.normalized===154&&a.supplement===151&&a.naukaHidden&&
+    a.normalized===154&&a.supplement===150&&a.naukaHidden&&
     a.drawn.join()==="legacy,on"&&a.selected.join()==="legacy,on"&&
     a.lessonButton.includes("(4)")&&a.lessonCount===4&&a.lessonHidden&&
     a.lessonReviewIds.join()===[2,3,4,5].map(i=>"lekcja-als-l1-p"+i).join(),a);
+  }
+  {
+   const t=result.extra.traumaExclusion,c=result.extra.currentReviews;
+   check("urazy/l10/2 nigdy nie pada w quizie dnia, ale dalej jest w lekcji Nauki",
+    !!t&&t.configured&&!t.daily&&t.lesson&&t.lessonCount===5&&!result.violations.excluded.includes("urazy/l10/2"),t);
+   check("Powtórki: fiszka z v1.0 wyświetla treść v1.2, fallback tylko dla brakującego id, nieaktywne ukryte",
+    !!c&&c.differs&&c.current&&c.storageUnchanged&&c.fallback&&c.lesson&&c.changedQuestion&&c.inactiveHidden,c);
   }
   check("quiz dnia: żadne wykluczone pytanie nie pada",result.violations.excluded.length===0,result.violations.excluded);
   check("quiz dnia: brak pytań z osłuchiwania",result.violations.audio.length===0,result.violations.audio);
@@ -756,11 +839,11 @@ try{
   check("następnego dnia błędne pytania mogą wrócić zgodnie z historią",e.wrong.daysNext>0,e.wrong);
   check("przerwana sesja zapisuje pokazane pytanie",!e.abandonedRepeated,e);
   check("uszkodzona historia nie blokuje quizu",e.corruptSession===5,e);
-  check("wyczerpanie puli: pełna rotacja i najstarsze pytania",e.exhausted.bad===0&&e.exhausted.uniqueFirst===e.exhausted.expectedFirst&&e.exhausted.uniqueTotalThroughBoundary===311&&e.exhausted.oldestMatches,e.exhausted);
-  check("historia: jeden wpis na pytanie, pełne answeredIds, mniej niż 256 KiB",e.exhausted.answered===311&&e.exhausted.historyEntries===311&&e.exhausted.historyChars*2<256*1024,e.exhausted);
-  check("Nauka: 220 pytań, 152 dołączone, pula (160 - 1) + 152 = 311",e.supplement.enabled&&e.supplement.allLessons===220&&e.supplement.enabledCount===152&&e.supplement.shownPool.includes("311"),e.supplement);
+  check("wyczerpanie puli: pełna rotacja i najstarsze pytania",e.exhausted.bad===0&&e.exhausted.uniqueFirst===e.exhausted.expectedFirst&&e.exhausted.uniqueTotalThroughBoundary===310&&e.exhausted.oldestMatches,e.exhausted);
+  check("historia: jeden wpis na pytanie, pełne answeredIds, mniej niż 256 KiB",e.exhausted.answered===310&&e.exhausted.historyEntries===310&&e.exhausted.historyChars*2<256*1024,e.exhausted);
+  check("Nauka: 220 pytań, 151 dołączone, pula (160 - 1) + 151 = 310",e.supplement.enabled&&e.supplement.allLessons===220&&e.supplement.enabledCount===151&&e.supplement.shownPool.includes("310"),e.supplement);
   check("Nauka: brak wykluczeń i osłuchiwania, poprawne mapowanie odpowiedzi",e.supplement.excluded===0&&e.supplement.audio===0&&e.supplement.correctMapping,e.supplement);
-  check("Nauka: przełącznik wyłącza dolosowanie i dodatkowe wykluczenia działają",e.supplement.disabled===0&&e.supplement.reads===0&&e.supplement.disabledPool.includes("159")&&e.supplement.missing===0&&e.supplement.additional===151,e.supplement);
+  check("Nauka: przełącznik wyłącza dolosowanie i dodatkowe wykluczenia działają",e.supplement.disabled===0&&e.supplement.reads===0&&e.supplement.disabledPool.includes("159")&&e.supplement.missing===0&&e.supplement.additional===150,e.supplement);
   check("Nauka: wykluczona fiszka zostaje w Powtórkach, ale nie wchodzi do quizu dnia",e.excludedReviewSeen===0&&e.excludedReviewRetained,e);
   for(const f of e.future)check("przyszły bank "+f.size+": pełna historia i mieszanie działów",f.normalized===f.size&&f.bad===0&&f.mixedBad===0&&f.answered===f.size&&f.chars*2<256*1024&&Math.max(...Object.values(f.distribution))-Math.min(...Object.values(f.distribution))<=2,f);
   check("migracja historii z -96",e.migration.entries===20&&e.migration.repeated===0&&e.migration.preserved&&e.migration.stored,e.migration);

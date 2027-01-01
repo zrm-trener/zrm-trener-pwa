@@ -28,6 +28,7 @@ quiz.questions = quiz.questions.filter(q => q.active !== false && !excludedDaily
  const n = JSON.parse(fs.readFileSync(r + "/content/nauka-urazy-v3.json", "utf8"));
  const ex = JSON.parse(fs.readFileSync(r + "/config/nauka-wykluczenia-daily-v1.json", "utf8"));
  const excluded = new Set(ex.excluded.map(x => x.pathId + "/" + x.lessonId + "/" + x.quizIndex));
+ excluded.add("urazy/l10/2");
  for (const p of [n.highlight, ...n.paths]) for (const l of p.lessons) {
   const list = Array.isArray(l.quizzes) && l.quizzes.length ? l.quizzes : [l.quiz];
   list.forEach((q, i) => {

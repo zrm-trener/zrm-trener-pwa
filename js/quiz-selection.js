@@ -210,7 +210,7 @@ export function tagOf(raw) {
 }
 
 /** Kanoniczne źródło Nauki. Alias quiz nie jest doliczany, jeśli istnieją quizzes[]. */
-export function naukaQuizQuestions(data, exclusions = [], areaLabels = {}) {
+export function naukaQuizQuestions(data, exclusions = [], areaLabels = {}, { dedupe = true } = {}) {
   if (!data || typeof data !== "object") return [];
   const excluded = new Set((exclusions || []).map(String));
   const paths = [];
@@ -280,7 +280,7 @@ export function naukaQuizQuestions(data, exclusions = [], areaLabels = {}) {
       });
     }
   }
-  return dedupeQuestions(out);
+  return dedupe ? dedupeQuestions(out) : out;
 }
 
 /**

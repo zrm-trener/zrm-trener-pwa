@@ -49,7 +49,7 @@ Silnik nie narzuca liczby pytań. Obsługuje dotychczasowe 60, rozszerzenie o qp
 W `js/quiz-config.js`:
 - `includeNauka: true` włącza dolosowanie z `content/nauka-urazy-v3.json`; `false` pozostawia wyłącznie osobny bank quizu dnia.
 - `naukaExclusionsFile` wskazuje niezmienioną kopię listy Doktora House'a. Klucz wykluczenia: `pathId`, `lessonId`, `quizIndex` od 0.
-- `excludeNaukaIds` to dodatkowa, obecnie pusta lista.
+- excludeNaukaIds to dodatkowa lista identyfikatorów silnika nauka-<pathId>-<lessonId>-<quizIndex od 0>. Zawiera nauka-urazy-l10-2, ponieważ to pytanie sprawdza ten sam fakt co qp-135. Pytanie pozostaje w lekcji Nauki.
 - Jeśli pliku wykluczeń brakuje albo jest niepoprawny, Nauka nie jest dołączana.
 - Osłuchiwanie nie jest dołączane do quizu dnia.
 
@@ -68,3 +68,7 @@ areas[].label określa pełną nazwę działu. areas[].count zawiera liczbę akt
 Pytania do weryfikacji, w tym pytania z Nauki wyświetlane w quizie dnia, zawsze mają baner „Treść do weryfikacji”, niezależnie od ?recenzja=1.
 
 QUIZ_ENGINE_CONFIG.excludeDailyIds w js/quiz-config.js pozostaje dodatkową, obecnie pustą listą wykluczeń awaryjnych.
+
+## Powtórki
+
+Przy wyświetlaniu fiszki silnik pobiera aktualne pytanie i poprawną odpowiedź po identyfikatorze z bieżącej treści. Zapisana kopia jest używana tylko wtedy, gdy identyfikatora nie ma w aktualnej puli. Nieaktywne pytania pozostają ukryte.
