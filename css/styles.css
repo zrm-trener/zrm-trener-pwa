@@ -1209,3 +1209,41 @@ form.lek-search { margin: 0; padding: 0 4px 0 6px; gap: 4px; }
   [data-screen="start"] .grid3 > .quick .cat { padding: 4px; gap: 2px; justify-content: center; white-space: nowrap; }
   [data-screen="start"] .grid3 > .quick .cat svg { flex: none; }
 }
+
+/* Ilustracja reguły dziewiątek w lekcji */
+.lesson-section-illustrated { position: relative; min-width: 0; }
+.lesson-illustration { margin: 8px -16px 0; min-width: 0; container-type: inline-size; container-name: lesson-illustration; }
+.lesson-illustration-layout { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.lesson-illustration-figure { margin: 0; min-width: 0; }
+.lesson-illustration-art svg, .lesson-illustration-art img { display: block; width: 100%; min-width: min(320px, 100vw); height: auto; max-width: 480px; aspect-ratio: 360 / 1652; margin: 0 auto; }
+.lesson-illustration-figure figcaption { margin-top: 8px; padding: 0 16px; color: var(--on-surface-variant); }
+.lesson-illustration-details { padding: 0 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; overflow-wrap: anywhere; }
+.lesson-illustration-heading { margin: 4px 0 0; font-size: 1rem; line-height: 1.4; }
+.lesson-illustration-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 1rem; line-height: 1.35; color: var(--on-surface); }
+.lesson-illustration-table caption { text-align: left; font-weight: 700; font-size: 1.125rem; margin-bottom: 8px; }
+.lesson-illustration-table th, .lesson-illustration-table td { padding: 8px 4px; border-bottom: 1px solid var(--outline-variant); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.lesson-illustration-table thead th { background: var(--surface-container-high, var(--surface)); }
+.lesson-illustration-table th:first-child { width: 38%; }
+.lesson-illustration-total th, .lesson-illustration-total td { font-weight: 700; }
+@media (max-width: 351px) {
+  .lesson-illustration { margin-left: -24px; margin-right: -24px; }
+}
+@media (min-width: 1100px) {
+  .screen[data-screen="lekcja"]:has(.lesson-illustration) { max-width: 1040px; }
+}
+@container lesson-illustration (min-width: 44em) {
+  .lesson-illustration-layout { display: grid; grid-template-columns: minmax(320px, 480px) minmax(0, 1fr); align-items: start; gap: 16px; padding: 0 16px; }
+  .lesson-illustration-figure figcaption, .lesson-illustration-details { padding-left: 0; padding-right: 0; }
+}
+
+/* Powiększony tekst: każdy wiersz tabeli jest ułożony pionowo, bez dzielenia słów. */
+@container lesson-illustration (max-width: 16em) {
+  .lesson-illustration-table, .lesson-illustration-table tbody { display: block; }
+  .lesson-illustration-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .lesson-illustration-table tbody tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--outline-variant); }
+  .lesson-illustration-table tbody th, .lesson-illustration-table tbody td { display: block; width: auto; padding: 4px 0; border-bottom: 0; }
+  .lesson-illustration-table tbody td::before { content: attr(data-label); content: attr(data-label) " "; display: block; font-size: .75em; color: var(--on-surface-variant); font-weight: 400; }
+}
+@container lesson-illustration (max-width: 16em) {
+  .lesson-illustration-table caption { display: block; width: 100%; overflow-wrap: normal; word-break: normal; }
+}
