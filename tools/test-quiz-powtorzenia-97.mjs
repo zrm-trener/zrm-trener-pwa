@@ -471,7 +471,14 @@ try{
      setDay(i);
      const picked=daily.pickDailyQuestions(bank,st.getState().reviews,st.getState().dailyQuiz.answeredIds,5,"all",Math.random,selection.readQuizHistory());
      if(new Set(picked.map(x=>x.id)).size!==5)bad++;
-     if(new Set(picked.map(x=>x.tag)).size!==Math.min(5,tags.length)&&i<Math.floor(size/5))mixedBad++;
+     // Niewidziane mają pierwszeństwo. Gdy pozostaną niewidziane pytania z mniej niż 5 działów,
+     // sesja obejmuje wszystkie pozostałe działy i rozkłada między nie pytania równomiernie.
+     const remaining=new Set(bank.filter(x=>!seen.has(x.id)).map(x=>x.tag));
+     if(i<Math.floor(size/5)){
+      const actual=new Set(picked.map(x=>x.tag)).size;
+      const per={};for(const x of picked)per[x.tag]=(per[x.tag]||0)+1;
+      if(actual!==Math.min(5,remaining.size)||Math.max(...Object.values(per))-Math.min(...Object.values(per))>1)mixedBad++;
+     }
      if(i<Math.floor(size/5)&&picked.some(x=>seen.has(x.id)))bad++;
      if(i===Math.floor(size/5)&&JSON.stringify(picked.map(x=>x.id).sort())!==JSON.stringify(order.slice(0,5).sort()))bad++;
      for(const x of picked){

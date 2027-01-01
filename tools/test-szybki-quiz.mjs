@@ -76,8 +76,10 @@ async function shot(page, name) {
   await page.screenshot({ path: p, fullPage: true, animations: "disabled" });
 }
 
+const expectedErc = JSON.parse(fs.readFileSync(path.join(root, "content/quiz-przypomnienia.json"), "utf8")).ercFormula
+  || "ERC i PRC nie zatwierdziły tego materiału";
 async function labels(page, name) {
-  const ok = await page.evaluate(() => {
+  const ok = await page.evaluate((expectedErc) => {
     const visible = text => {
       const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (w.nextNode()) {
@@ -90,9 +92,9 @@ async function labels(page, name) {
     };
     return visible("Treść do weryfikacji")
       && visible("Materiał edukacyjny, nie do użytku przy pacjencie")
-      && visible("ERC i PRC nie zatwierdziły tego materiału")
+      && visible(expectedErc)
       && document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1;
-  });
+  }, expectedErc);
   check(name + ": banery i brak overflow", ok);
 }
 
