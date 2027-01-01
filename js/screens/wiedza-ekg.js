@@ -12,8 +12,10 @@ import { loadAlgorytmy } from "./algorytmy.js";
 import { loadObjawy, norm } from "./objawy.js";
 import { ekgStrip, fitLabels } from "../ekg-strips.js";
 import { mountEkgMotion, arrangeEkgHeader, ekgMotionLeaveModule } from "../ekg-motion.js";
+import { isConductionCard, mountConduction, conductionControls } from "../ekg-przewodzenie.js";
 
 export const EKG_URL = "./content/ekg-wiedza-v1.1.json";
+export const EKG_PRZEWODZENIE_URL = "./content/ekg-zaburzenia-przewodzenia-v1.json";
 
 const SCENARIO_MAP = {
   "01-nzk-vf": "nzk-vf-01",
@@ -33,7 +35,24 @@ const SCENARIO_MAP = {
 let cache = null;
 export async function loadEkg() {
   if (cache) return cache;
-  const raw = await loadJSON(EKG_URL);
+  let raw = await loadJSON(EKG_URL);
+  // Zaburzenia przewodzenia (plik 1:1 od Doktora House): nowy dział po „Bloki przedsionkowo-komorowe”.
+  // Różnica schematu: karty mają pole source (tekst źródła karty), a lista źródeł to sources z usedFor.
+  // Obsługa w kodzie, bez zmiany pliku: źródła z obu plików łączone są bez scalania wpisów o tym samym id
+  // (cytaty różnią się zakresem), a gdy karta ma source i żadne źródło jej nie wymienia, pokazujemy source.
+  try {
+    const extra = await loadJSON(EKG_PRZEWODZENIE_URL);
+    const cats = [...raw.categories];
+    const at = cats.findIndex((c) => c.id === "bloki-av");
+    const add = (extra.categories || []).filter((c) => !cats.some((x) => x.id === c.id));
+    cats.splice(at >= 0 ? at + 1 : cats.length, 0, ...add);
+    const sources = [...(raw.sources || []), ...(extra.sources || [])];
+    const cards = [...raw.cards, ...(extra.cards || []).map((c) => {
+      const listed = sources.some((z) => (z.usedFor || []).includes(c.id));
+      return !listed && typeof c.source === "string" && c.source.trim() ? { ...c, _sourceText: c.source } : c;
+    })];
+    raw = { ...raw, categories: cats, sources, cards };
+  } catch {}
   const catOrder = new Map(raw.categories.map((c, i) => [c.id, i]));
   const items = [...raw.cards].sort((a, b) => (catOrder.get(a.category) - catOrder.get(b.category)) || ((a.order || 0) - (b.order || 0)));
   cache = { raw, items, byId: new Map(items.map((s) => [s.id, s])), cats: new Map(raw.categories.map((c) => [c.id, c])) };
@@ -163,11 +182,14 @@ export async function ekgDetailScreen(id) {
   const c = E.cats.get(s.category);
   const parts = [banner(raw)];
 
-  const fig = stripFigure(s);
+  const conduction = isConductionCard(s.id) ? mountConduction(s) : null;
+  const fig = conduction ? null : stripFigure(s);
   // EKG statyczne i ruchome (spec. Projektanta v1.1): przełącznik pod banerem, tylko dla pasków rytmu.
   const motion = fig ? mountEkgMotion(s, fig) : null;
   if (motion) parts.push(motion.controls, ...motion.notes);
   if (fig) parts.push(fig);
+  // Zaburzenia przewodzenia: zapis 12-odprowadzeniowy tylko statyczny, widok Całość | Powiększenie.
+  if (conduction) parts.push(h("p", { class: "ekgp-review", role: "note", "data-testid": "ekgp-weryfikacja-medyczna" }, "DO WERYFIKACJI MEDYCZNEJ"), ...conductionControls(), ...conduction.nodes);
 
   parts.push(sec("def", "Definicja", "ekg-definicja", h("p", {}, s.definition)));
 
@@ -213,6 +235,7 @@ export async function ekgDetailScreen(id) {
 
   const src = (raw.sources || []).filter((z) => (z.usedFor || []).includes(s.id));
   if (src.length) parts.push(h("section", { class: "bad-sources", "data-testid": "ekg-zrodla" }, h("h2", {}, "Źródła"), h("ul", {}, src.map((z) => h("li", {}, z.citation)))));
+  else if (s._sourceText) parts.push(h("section", { class: "bad-sources", "data-testid": "ekg-zrodla" }, h("h2", {}, "Źródła"), h("p", {}, s._sourceText)));
 
   parts.push(footer(raw));
 
@@ -222,6 +245,7 @@ export async function ekgDetailScreen(id) {
   arrangeEkgHeader(el);
   el._onLeave = () => {
     if (motion) motion.cleanup();
+    if (conduction) conduction.cleanup();
     else if (!/^#\/wiedza\/ekg(\/|$|\?)/.test(location.hash)) ekgMotionLeaveModule();
   };
   if (motion) el._ekgLoopRunning = motion.loopRunning;

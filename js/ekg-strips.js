@@ -381,16 +381,17 @@ function mobitz2Signal(endless = false) {
   for (let tp = 0.1; tp < 10; tp += pp) pTimes.push(tp);
   const pr = 0.18;
   const droppedIdx = new Set([2, 5]);
-  // Tryb ruchomy powtarza wzorzec z widocznego paska statycznego: dwa przewodzone P, potem wypadnięcie.
-  // Odstęp między pierwszymi wypadnięciami wyznacza długość cyklu.
-  const motionCycle = endless ? [...droppedIdx][1] - [...droppedIdx][0] : 0;
-  const motionDropped = endless ? new Set([...droppedIdx].map((i) => i % motionCycle)) : null;
+  // Pasek statyczny 10 s i tryb ruchomy powtarzają wzorzec z dotychczasowego paska statycznego:
+  // dwa przewodzone P, potem wypadnięcie. Odstęp między pierwszymi wypadnięciami wyznacza długość cyklu.
+  const dropCycle = [...droppedIdx][1] - [...droppedIdx][0];
+  const dropPhase = new Set([...droppedIdx].map((i) => i % dropCycle));
+  const isDropped = (i) => dropPhase.has(i % dropCycle);
   const live = endless ? { p: new MotionBeats(0.1, pp) } : null;
   const fn = (t) => {
     let v = 0;
     (live ? live.p.atTime(t) : pTimes).forEach((tp, i) => {
       v += pWave(t - tp);
-      if (!(live ? motionDropped.has(i % motionCycle) : droppedIdx.has(i))) { v += wideQRS(t - (tp + pr), { dur: 0.14, amp: 1.0, notch: true }); v += tWave(t - (tp + pr + 0.16), { amp: -0.22 }); }
+      if (!isDropped(i)) { v += wideQRS(t - (tp + pr), { dur: 0.14, amp: 1.0, notch: true }); v += tWave(t - (tp + pr + 0.16), { amp: -0.22 }); }
     });
     return v;
   };
@@ -690,93 +691,168 @@ function stripAFl(card) {
   });
 }
 
-function stripAV1(card) {
-  const baseY = mm(29);
-  return buildRhythm(card, mm(44), ({ svg }) => {
-    calibration(svg, mm(1.5), baseY);
-    const S = sinusSignal({ bpm: 70, pr: 0.3, start: 0.1 });
-    tracePath(svg, S.fn, { t1: T_END, x0: X0, baseY });
-    S.beats.forEach((q) => { if (q - S.pr + 0.05 < T_END - 0.05) label(svg, tx(X0, q - S.pr + 0.05), baseY - mm(5), "P"); });
-    const q1 = S.beats[1];
-    const y = baseY + mm(6.5);
-    bracket(svg, tx(X0, q1 - S.pr), tx(X0, q1), y);
-    label(svg, (tx(X0, q1 - S.pr) + tx(X0, q1)) / 2, y + 20, "PR > 0,20 s");
+/* ---------- bloki AV: ciągły zapis 10 s w dwóch wierszach po 5 s (spec przewodzenia v1.1, sekcja 6) ----------
+ * Jeden sygnał 0–10 s z tej samej funkcji co dotychczasowy pasek. Górny wiersz [0 s, 5 s), dolny [5 s, 10 s].
+ * Dolny wiersz jest kontynuacją górnego: czas generatora nie jest zerowany, morfologia nie zaczyna się od nowa.
+ * Szerokość sygnału w każdym wierszu: 5 s × 25 mm/s = 125 mm; kolumna cechy 8 mm po lewej. */
+const AV_W = mm(135);
+const AV_X0 = mm(8);
+const AV_ROW_H = mm(40);
+const AV_TOP = [mm(7), mm(53)];
+const AV_CAPTION_H = mm(9);
+
+function avX(t) { return AV_X0 + (t >= 5 ? t - 5 : t) * 25 * U; }
+function avRow(t) { return t >= 5 ? 1 : 0; }
+
+/** Rysuje jeden sygnał w dwóch wierszach. Próbka w 5 s jest wspólna dla końca górnego i początku dolnego wiersza. */
+function avTraceRows(svg, fn, baseYs) {
+  const dt = 0.002;
+  for (const row of [0, 1]) {
+    const t0 = row * 5, t1 = row * 5 + 5;
+    let d = "", i = 0;
+    for (let t = t0; t < t1 - 1e-9; t += dt, i++) {
+      d += (i ? "L" : "M") + r1(AV_X0 + (t - t0) * 25 * U) + " " + r1(baseYs[row] - fn(t) * 10 * U);
+    }
+    d += "L" + r1(AV_X0 + 125 * U) + " " + r1(baseYs[row] - fn(t1) * 10 * U);
+    s("path", { d, class: "ekg-trace", fill: "none", "data-row": String(row), "data-from": String(t0), "data-to": String(t1) }, svg);
+  }
+}
+
+function avFrame(card) {
+  const hgt = AV_TOP[1] + AV_ROW_H + AV_CAPTION_H;
+  const id = "ekgs-" + card.id.replace(/[^\w-]/g, "") + "-" + (++uid);
+  const svg = s("svg", {
+    viewBox: "0 0 " + AV_W + " " + r1(hgt), class: "ekg-svg ekg-av10", role: "img", focusable: "false",
+    preserveAspectRatio: "xMidYMid meet", "data-card": card.id, "data-seconds": "10",
+    "aria-label": "Odprowadzenie II, ciągły zapis 10 sekund. Górny wiersz 0–5 sekund, dolny wiersz 5–10 sekund.",
   });
+  const ti = s("title", {}, svg);
+  ti.textContent = card.name + " — EKG · odprowadzenie II, ciągły zapis 10 s, przesuw 25 mm/s, cecha 10 mm/mV";
+  const grid = gridDefs(svg, id);
+  paper(svg, 0, 0, AV_W, hgt, grid);
+  ["0–5 s", "5–10 s"].forEach((lab, row) => {
+    text(svg, mm(1.5), AV_TOP[row] - mm(1.6), lab, "ekg-lead", "start").setAttribute("data-row-label", String(row));
+    if (row === 0) calibNote(svg, AV_W - 8, AV_TOP[row] - mm(1.6));
+  });
+  text(svg, AV_W / 2, hgt - mm(2.6), "ciągły zapis 10 s", "ekg-lbl").setAttribute("data-testid", "ekg-av-podpis");
+  return { svg, grid, hgt };
+}
+
+/** Klamra od ta do tb; jeśli przecina granicę 5 s, dzielona na dwie części w tym samym punkcie czasu. */
+function avBracket(svg, ta, tb, baseYs, dy, opts = {}) {
+  const parts = ta < 5 && tb > 5 ? [[ta, 5], [5, tb]] : [[ta, tb]];
+  for (const [a, b] of parts) {
+    const y = baseYs[avRow(a === 5 && b > 5 ? 5 : a)] + mm(dy);
+    bracket(svg, avX(a), avX(b), y, opts);
+  }
+}
+function avLabel(svg, t, baseYs, dy, str, o = {}) {
+  return label(svg, avX(t), baseYs[avRow(t)] + mm(dy), str, o);
+}
+function avArrow(svg, grid, t, baseYs, fromDy, toDy) {
+  const b = baseYs[avRow(t)];
+  arrow(svg, avX(t), b + mm(fromDy), avX(t), b + mm(toDy), grid.marker);
+}
+
+function stripAV1(card) {
+  const { svg } = avFrame(card);
+  const baseYs = AV_TOP.map((top) => top + mm(24));
+  baseYs.forEach((b) => calibration(svg, mm(1.5), b));
+  const S = sinusSignal({ bpm: 70, pr: 0.3, start: 0.1 });
+  avTraceRows(svg, S.fn, baseYs);
+  S.beats.forEach((q) => { if (q < 9.9) avLabel(svg, q - S.pr + 0.05, baseYs, -5, "P", { cls: "ekg-lbl ekg-lbl-sm" }); });
+  // klamra PR przy każdym pobudzeniu, podpis przy drugim w każdym wierszu
+  const shown = { 0: 0, 1: 0 };
+  S.beats.forEach((q) => {
+    if (q > 9.95) return;
+    avBracket(svg, q - S.pr, q, baseYs, 6.5);
+    const row = avRow(q);
+    shown[row]++;
+    if (shown[row] === 2) avLabel(svg, q - S.pr / 2, baseYs, 6.5 + 5, "PR > 0,20 s");
+  });
+  return svg;
 }
 
 function stripMobitz1(card) {
-  const baseY = mm(30);
-  return buildRhythm(card, mm(48), ({ svg, grid }) => {
-    calibration(svg, mm(1.5), baseY);
-    const { fn, cond, pp } = mobitz1Signal();
-    tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
-    const yTop = mm(16.5);
-    const labs = ["PR 0,16 s", "PR 0,26 s", "PR 0,34 s"];
-    cond.forEach(({ tp, pr }, i) => {
-      if (i > 3) return;
-      if (pr != null) {
-        bracket(svg, tx(X0, tp), tx(X0, tp + pr), yTop, { up: true });
-        label(svg, (tx(X0, tp) + tx(X0, tp + pr)) / 2, yTop - 9, labs[i], { cls: "ekg-lbl ekg-lbl-sm" });
-      }
-    });
-    const dropped = cond.find((c, i) => c.pr == null && tx(X0, c.tp) < W - mm(8));
-    if (dropped) {
-      arrow(svg, tx(X0, dropped.tp + 0.05), baseY - mm(9), tx(X0, dropped.tp + 0.05), baseY - mm(3), grid.marker);
-      label(svg, tx(X0, dropped.tp + 0.05), baseY - mm(9.5), "P bez QRS");
+  const { svg, grid } = avFrame(card);
+  const baseYs = AV_TOP.map((top) => top + mm(25));
+  baseYs.forEach((b) => calibration(svg, mm(1.5), b));
+  const { fn, cond, pp } = mobitz1Signal();
+  avTraceRows(svg, fn, baseYs);
+  const prTxt = (pr) => "PR " + pr.toFixed(2).replace(".", ",") + " s";
+  cond.forEach(({ tp, pr }) => {
+    if (tp > 9.9) return;
+    if (pr != null) {
+      avBracket(svg, tp, tp + pr, baseYs, -13.5, { up: true });
+      avLabel(svg, tp + pr / 2, baseYs, -16.5, prTxt(pr), { cls: "ekg-lbl ekg-lbl-sm" });
+    } else {
+      avArrow(svg, grid, tp + 0.05, baseYs, -9, -3);
+      avLabel(svg, tp + 0.05, baseYs, -9.8, "P bez QRS", { cls: "ekg-lbl ekg-lbl-sm" });
     }
-    // klamra cyklu periodyki: od pierwszego P do P przed kolejnym cyklem (obejmuje wypadnięcie)
-    const cyc0 = cond[0].tp, cyc1 = cond[4] ? cond[4].tp : cond[3].tp + pp;
-    const yC = baseY + mm(8);
-    bracket(svg, tx(X0, cyc0), tx(X0, cyc1), yC);
-    label(svg, (tx(X0, cyc0) + tx(X0, cyc1)) / 2, yC + 20, "cykl periodyki");
   });
+  // klamra cyklu periodyki: od pierwszego P cyklu do P przed kolejnym cyklem (obejmuje wypadnięcie)
+  for (let i = 0; i + 4 < cond.length + 1; i += 4) {
+    const a = cond[i].tp;
+    const b = cond[i + 4] ? cond[i + 4].tp : cond[i + 3].tp + pp;
+    if (a > 9.9) break;
+    avBracket(svg, a, Math.min(b, 10), baseYs, 8);
+    const mid = (a + Math.min(b, 10)) / 2;
+    if (!(a < 5 && b > 5)) avLabel(svg, mid, baseYs, 13, "cykl periodyki", { cls: "ekg-lbl ekg-lbl-sm" });
+  }
+  return svg;
 }
 
 function stripMobitz2(card) {
-  const baseY = mm(30);
-  return buildRhythm(card, mm(48), ({ svg, grid }) => {
-    calibration(svg, mm(1.5), baseY);
-    const { fn, pTimes, pr, droppedIdx } = mobitz2Signal();
-    tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
-    const yTop = mm(16.5);
-    [0, 1, 3].forEach((i) => {
-      const tp = pTimes[i];
-      bracket(svg, tx(X0, tp), tx(X0, tp + pr), yTop, { up: true });
-    });
-    label(svg, (tx(X0, pTimes[1]) + tx(X0, pTimes[1] + pr)) / 2, yTop - 9, "PR stały");
-    let firstDrop = true;
-    for (const i of droppedIdx) {
-      const tp = pTimes[i];
-      if (tx(X0, tp) > W - mm(6)) continue;
-      arrow(svg, tx(X0, tp + 0.05), baseY - mm(9), tx(X0, tp + 0.05), baseY - mm(3), grid.marker);
-      if (firstDrop) label(svg, tx(X0, tp + 0.05) + mm(4), baseY - mm(9.5), "wypadnięcie QRS", { anchor: "start" });
-      firstDrop = false;
+  const { svg, grid } = avFrame(card);
+  const baseYs = AV_TOP.map((top) => top + mm(25));
+  baseYs.forEach((b) => calibration(svg, mm(1.5), b));
+  const { fn, pTimes, pr } = mobitz2Signal();
+  avTraceRows(svg, fn, baseYs);
+  const cycle = 3;
+  const dropped = (i) => i % cycle === 2;
+  let labelledPR = { 0: false, 1: false }, labelledDrop = { 0: false, 1: false }, labelledQ = false;
+  pTimes.forEach((tp, i) => {
+    if (tp > 9.9) return;
+    if (!dropped(i)) {
+      avBracket(svg, tp, tp + pr, baseYs, -13.5, { up: true });
+      const row = avRow(tp + pr);
+      if (!labelledPR[row] && !(tp < 5 && tp + pr >= 5)) {
+        labelledPR[row] = true;
+        avLabel(svg, tp + pr / 2, baseYs, -16.5, "PR stały", { cls: "ekg-lbl ekg-lbl-sm" });
+      }
+      if (!labelledQ && i === 3) {
+        labelledQ = true;
+        const tq = tp + pr;
+        avBracket(svg, tq, tq + 0.14, baseYs, 7);
+        avLabel(svg, tq + 0.07, baseYs, 12, "QRS ≥ 0,12 s", { cls: "ekg-lbl ekg-lbl-sm" });
+      }
+    } else {
+      avArrow(svg, grid, tp + 0.05, baseYs, -9, -3);
+      const row = avRow(tp);
+      if (!labelledDrop[row]) {
+        labelledDrop[row] = true;
+        avLabel(svg, tp + 0.05, baseYs, -9.8, "wypadnięcie QRS", { cls: "ekg-lbl ekg-lbl-sm" });
+      }
     }
-    const tq = pTimes[3] + pr;
-    const yQ = baseY + mm(7);
-    bracket(svg, tx(X0, tq), tx(X0, tq + 0.14), yQ);
-    label(svg, tx(X0, tq + 0.07), yQ + 20, "QRS ≥ 0,12 s");
   });
+  return svg;
 }
 
 function stripAV3(card) {
-  const baseY = mm(30);
-  return buildRhythm(card, mm(48), ({ svg, grid }) => {
-    calibration(svg, mm(1.5), baseY);
-    const { fn, pTimes, qTimes } = av3Signal();
-    tracePath(svg, fn, { t1: T_END, x0: X0, baseY });
-    let n = 0;
-    for (const tp of pTimes) {
-      const hidden = qTimes.some((tq) => tq - 0.02 < tp + 0.05 && tp < tq + 0.16);
-      if (hidden || n >= 4 || tx(X0, tp) > W - mm(5)) continue;
-      arrow(svg, tx(X0, tp + 0.05), mm(17), tx(X0, tp + 0.05), baseY - mm(3), grid.marker);
-      label(svg, tx(X0, tp + 0.05), mm(15.5), "P", { cls: "ekg-lbl ekg-lbl-sm" });
-      n++;
-    }
-    const q1 = qTimes[0];
-    label(svg, tx(X0, q1 + 0.08), baseY + mm(12), "rytm zastępczy");
-    label(svg, W - mm(3), baseY + mm(12), "brak stałej relacji P–QRS", { anchor: "end" });
-  });
+  const { svg, grid } = avFrame(card);
+  const baseYs = AV_TOP.map((top) => top + mm(24));
+  baseYs.forEach((b) => calibration(svg, mm(1.5), b));
+  const { fn, pTimes, qTimes } = av3Signal();
+  avTraceRows(svg, fn, baseYs);
+  for (const tp of pTimes) {
+    const hidden = qTimes.some((tq) => tq - 0.02 < tp + 0.05 && tp < tq + 0.16);
+    if (hidden || tp > 9.9) continue;
+    avArrow(svg, grid, tp + 0.05, baseYs, -12, -3);
+    avLabel(svg, tp + 0.05, baseYs, -13.5, "P", { cls: "ekg-lbl ekg-lbl-sm" });
+  }
+  qTimes.forEach((q, i) => { if (i % 2 === 0 && q < 9.8) avLabel(svg, q + 0.08, baseYs, 12, "rytm zastępczy", { cls: "ekg-lbl ekg-lbl-sm" }); });
+  label(svg, AV_W - mm(3), AV_TOP[1] + AV_ROW_H - mm(2), "brak stałej relacji P–QRS", { anchor: "end" });
+  return svg;
 }
 
 function stripVF(card) {
