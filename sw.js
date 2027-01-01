@@ -263,7 +263,7 @@ const ASSETS = [
   "./content/quiz-przypomnienia.json",
   "./content/prasowka.json",
   "./content/nauka.json",
-  "./content/nauka-urazy-v6.json",
+  "./content/nauka-urazy-v7.json",
   "./css/osluchiwanie.css",
   "./css/algorytmy.css",
   "./js/screens/algorytmy.js",
