@@ -100,7 +100,7 @@ try{
   const dqMap=new Map(dq.questions.map(x=>[norm(x.question),x]));
   const exclusionFile=mode==="baseline"?{excluded:[],avoidTogetherInSameSession:[]}:await get("config/nauka-wykluczenia-daily-v1.json");
   const excludedKeys=new Set(exclusionFile.excluded.map(x=>x.pathId+"/"+x.lessonId+"/"+x.quizIndex));
-  if(mode!=="baseline")excludedKeys.add("urazy/l10/2");
+  if(mode!=="baseline"){excludedKeys.add("urazy/l10/2");for(let i=0;i<6;i++)excludedKeys.add("als/l13/"+i);}
   const audioTexts=new Set(osld.lessons.flatMap(l=>l.quizzes.map(x=>norm(x.question))));
   const violations={excluded:[],audio:[],groups:[],dailyExcluded:[],banners:[],areaLabels:[]};
   const bannerCounts={bank:0,newBank:0,nauka:0};
@@ -792,9 +792,9 @@ try{
    const ids=Object.keys(b.declared);
    const combined=b.combinedChips.filter(c=>c.id!=="all");
    const bank=b.bankChips.filter(c=>c.id!=="all");
-   check("bank v1.2: 160 pytań i 13 chipów obszarów z poprawnymi liczbami",
-    b.version==="1.2.0"&&b.questions===160&&b.areas===13&&combined.length===13&&bank.length===13&&
-    number(b.combinedChips.find(c=>c.id==="all"))===310&&combined.reduce((sum,c)=>sum+number(c),0)===310&&number(combined.find(c=>c.id==="urazy"))===53&&number(b.bankChips.find(c=>c.id==="all"))===159&&
+   check("bank v1.3: 160 pytań i 13 chipów obszarów z poprawnymi liczbami",
+    b.version==="1.3.0"&&b.questions===160&&b.areas===13&&combined.length===13&&bank.length===13&&
+    number(b.combinedChips.find(c=>c.id==="all"))===310&&combined.reduce((sum,c)=>sum+number(c),0)===310&&number(combined.find(c=>c.id==="urazy"))===51&&number(combined.find(c=>c.id==="als"))===46&&number(bank.find(c=>c.id==="als"))===12&&number(bank.find(c=>c.id==="urazy"))===8&&number(b.bankChips.find(c=>c.id==="all"))===159&&
     ids.every(id=>number(combined.find(c=>c.id===id))===b.expectedCombined[id]&&number(bank.find(c=>c.id===id))===b.declared[id]),b);
    check("chipy obszarów używają pełnych etykiet z areas",ids.every(id=>
      combined.find(c=>c.id===id)?.text===b.declaredLabels[id]+" ("+b.expectedCombined[id]+")"&&
@@ -841,7 +841,7 @@ try{
   check("uszkodzona historia nie blokuje quizu",e.corruptSession===5,e);
   check("wyczerpanie puli: pełna rotacja i najstarsze pytania",e.exhausted.bad===0&&e.exhausted.uniqueFirst===e.exhausted.expectedFirst&&e.exhausted.uniqueTotalThroughBoundary===310&&e.exhausted.oldestMatches,e.exhausted);
   check("historia: jeden wpis na pytanie, pełne answeredIds, mniej niż 256 KiB",e.exhausted.answered===310&&e.exhausted.historyEntries===310&&e.exhausted.historyChars*2<256*1024,e.exhausted);
-  check("Nauka: 220 pytań, 151 dołączone, pula (160 - 1) + 151 = 310",e.supplement.enabled&&e.supplement.allLessons===220&&e.supplement.enabledCount===151&&e.supplement.shownPool.includes("310"),e.supplement);
+  check("Nauka: 226 pytań, 151 dołączone, pula (160 - 1) + 151 = 310",e.supplement.enabled&&e.supplement.allLessons===226&&e.supplement.enabledCount===151&&e.supplement.shownPool.includes("310"),e.supplement);
   check("Nauka: brak wykluczeń i osłuchiwania, poprawne mapowanie odpowiedzi",e.supplement.excluded===0&&e.supplement.audio===0&&e.supplement.correctMapping,e.supplement);
   check("Nauka: przełącznik wyłącza dolosowanie i dodatkowe wykluczenia działają",e.supplement.disabled===0&&e.supplement.reads===0&&e.supplement.disabledPool.includes("159")&&e.supplement.missing===0&&e.supplement.additional===150,e.supplement);
   check("Nauka: wykluczona fiszka zostaje w Powtórkach, ale nie wchodzi do quizu dnia",e.excludedReviewSeen===0&&e.excludedReviewRetained,e);
