@@ -41,7 +41,7 @@ const manifest=json('tools/md5-0.8.5-95.json');
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const md5=b=>crypto.createHash('md5').update(b).digest('hex');
 const idx=json('scenarios/index.json');
-check('minEngineBuild 96',String(idx.minEngineBuild)==="96",idx.minEngineBuild);
+check('minEngineBuild 97',String(idx.minEngineBuild)==="97",idx.minEngineBuild);
 for(const m of [...manifest.files,...(manifest.content||[])]) {
  const buf=fs.existsSync(path.join(root,m.new))?fs.readFileSync(path.join(root,m.new)):Buffer.from('');
  check('MD5 '+m.new,md5(buf)===m.md5,md5(buf));
