@@ -1,0 +1,596 @@
+/**
+ * Regresja: brak powtórzeń pytań we wszystkich trybach quizu.
+ * Użycie: node tools/test-quiz-powtorzenia-97.mjs [katalog-aplikacji]
+ * Opcjonalnie: PLAYWRIGHT_MODULE, CHROME_PATH, SCREENSHOT_DIR.
+ */
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const root = path.resolve(process.argv[2] || repo);
+const modulePath = process.env.PLAYWRIGHT_MODULE || "playwright";
+let pw;
+try {
+  pw = await import(modulePath);
+} catch (e) {
+  if (process.env.PLAYWRIGHT_MODULE) throw e;
+  pw = await import("/usr/local/lib/pnpm/5/.pnpm/playwright@1.63.0-alpha-2026-08-31/node_modules/playwright/index.mjs");
+}
+const quiz = JSON.parse(fs.readFileSync(path.join(root, "content/quiz-przypomnienia.json"), "utf8"));
+const cfg = fs.readFileSync(path.join(root, "js/config.js"), "utf8");
+const ver = cfg.match(/APP_VERSION = "([^"]+)"/)[1] + "-" + cfg.match(/APP_BUILD = "([^"]+)"/)[1];
+const MIME = { ".html":"text/html; charset=utf-8", ".js":"application/javascript", ".css":"text/css", ".json":"application/json", ".svg":"image/svg+xml", ".png":"image/png", ".webp":"image/webp", ".webmanifest":"application/manifest+json", ".ttf":"font/ttf", ".m4a":"audio/mp4", ".txt":"text/plain" };
+
+const server = http.createServer((req, res) => {
+  const u = new URL(req.url, "http://localhost");
+  const prefix = "/zrm-trener-pwa/";
+  if (!u.pathname.startsWith(prefix)) { res.writeHead(404); return res.end(); }
+  const file = path.resolve(root, decodeURIComponent(u.pathname.slice(prefix.length)) || "index.html");
+  if (!file.startsWith(root + path.sep)) { res.writeHead(403); return res.end(); }
+  fs.readFile(file, (err, data) => {
+    if (err) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-cache" });
+    res.end(data);
+  });
+});
+await new Promise(r => server.listen(0, "127.0.0.1", r));
+const BASE = "http://127.0.0.1:" + server.address().port + "/zrm-trener-pwa/";
+
+const mode=process.env.QUIZ_TEST_MODE||"fixed";
+const SESSIONS=Number(process.env.QUIZ_SESSIONS||300);
+let pass=0,fail=0;
+const check=(name,ok,detail="")=>{
+ if(ok)pass++;else fail++;
+ console.log((ok?"PASS: ":"FAIL: ")+name+(ok?"":" -> "+JSON.stringify(detail)));
+};
+const launchOpts=fs.existsSync(process.env.CHROME_PATH||"/usr/bin/google-chrome")?{executablePath:process.env.CHROME_PATH||"/usr/bin/google-chrome",args:["--no-sandbox"]}:{};
+const browser=await pw.chromium.launch(launchOpts);
+let result;
+try{
+ const ctx=await browser.newContext({...pw.devices["Pixel 7"],locale:"pl-PL",timezoneId:"Europe/Warsaw",serviceWorkers:"block"});
+ await ctx.addInitScript(()=>{
+  if(!location.protocol.startsWith("http"))return;
+  const Real=Date;
+  window.__offset=0;
+  class FakeDate extends Real{
+   constructor(...a){super(...(a.length?a:[Real.now()+window.__offset]));}
+   static now(){return Real.now()+window.__offset;}
+  }
+  window.Date=FakeDate;
+  if(!localStorage.getItem("zrm-trener-state-v2"))localStorage.setItem("zrm-trener-state-v2",JSON.stringify({onboarded:true,purchased:true,consents:{stats:false},profile:{name:"Tester"}}));
+ });
+ const page=await ctx.newPage();
+ page.setDefaultTimeout(180000);
+ const errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ await page.goto(BASE+"#/testy");
+ await page.waitForSelector('[data-screen="testy"]');
+ result=await page.evaluate(async ({SESSIONS,mode})=>{
+  const imports=JSON.parse(document.querySelector('script[type="importmap"]').textContent).imports;
+  const mod=p=>import(new URL(imports["./js/"+p],document.baseURI).href);
+  const [st,core,daily,tabs,rev,osl]=await Promise.all(["storage.js","core.js","screens/daily-quiz.js","screens/tabs.js","screens/review.js","screens/osluchiwanie.js"].map(mod));
+  const get=async p=>(await fetch("./"+p)).json();
+  const [dq,nauka,osld,legacy,idx]=await Promise.all(["content/quiz-przypomnienia.json","content/nauka-urazy-v3.json","content/osluchiwanie/nauka-osluchiwanie-v1.json","content/quiz.json","scenarios/index.json"].map(get));
+  const norm=s=>String(s??"").normalize("NFKC").toLocaleLowerCase("pl-PL").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  window.scrollTo=()=>{};
+  Element.prototype.scrollIntoView=function(){};
+  const host=document.createElement("div");host.id="quiz-simulation";document.body.append(host);
+  let current=null;
+  const mount=async promise=>{
+   if(current?._onLeave)current._onLeave();
+   current=await promise;host.replaceChildren(current);return current;
+  };
+  const q=id=>current.querySelector('[data-testid="'+id+'"]');
+  const click=el=>{if(!el)throw new Error("Brak elementu: "+current?.querySelector(".osl-options")?.outerHTML+" "+current?.textContent.slice(0,300));el.click();};
+  const reset=()=>{st.wipeAll();st.updateState(s=>{s.onboarded=true;s.purchased=true;});};
+  const setDay=d=>{const target=Date.UTC(2027,0,1+d,12,0,0);window.__offset+=target-Date.now();};
+  const stats={};
+  const repeated=a=>new Set(a.map(norm)).size<a.length;
+  const record=(m,items,extra={})=>{
+   const s=stats[m]||(stats[m]={sessions:0,withRepeats:0,withIdRepeats:0,withPreviousRepeats:0,with7DayRepeats:0,questions:0,scoringErrors:0});
+   s.sessions++;s.questions+=items.length;
+   if(repeated(items.map(x=>x.text)))s.withRepeats++;
+   if(new Set(items.map(x=>x.id)).size<items.length)s.withIdRepeats++;
+   if(extra.previous)s.withPreviousRepeats++;
+   if(extra.day7)s.with7DayRepeats++;
+   if(extra.scoring)s.scoringErrors+=extra.scoring;
+  };
+  const dqMap=new Map(dq.questions.map(x=>[norm(x.question),x]));
+  const exclusionFile=mode==="baseline"?{excluded:[],avoidTogetherInSameSession:[]}:await get("config/nauka-wykluczenia-daily-v1.json");
+  const excludedKeys=new Set(exclusionFile.excluded.map(x=>x.pathId+"/"+x.lessonId+"/"+x.quizIndex));
+  const audioTexts=new Set(osld.lessons.flatMap(l=>l.quizzes.map(x=>norm(x.question))));
+  const violations={excluded:[],audio:[],groups:[]};
+  if(mode!=="baseline"){
+   for(const path of [nauka.highlight,...nauka.paths])for(const l of path.lessons){
+    const list=Array.isArray(l.quizzes)&&l.quizzes.length?l.quizzes:[l.quiz];
+    list.forEach((x,i)=>{
+     const key=path.id+"/"+l.id+"/"+i;
+     const correctIndex=x.options.findIndex(o=>o.key===x.correct);
+     if(!excludedKeys.has(key)&&!dqMap.has(norm(x.question)))dqMap.set(norm(x.question),{id:"nauka-"+path.id+"-"+l.id+"-"+i,key,area:({torba:"leki",pulapki:"kompetencje"})[path.id]||path.id,question:x.question,options:x.options,correctIndex});
+     else if(excludedKeys.has(key)&&!dqMap.has(norm(x.question)))dqMap.set(norm(x.question),{id:"excluded:"+key,key,area:path.id,question:x.question,options:x.options,correctIndex});
+    });
+   }
+  }
+  async function playDaily(area="all",n=5,wrongEvery=0,session=0){
+   await mount(daily.dailyQuizScreen(null,new URLSearchParams(n===3?"n=3":"")));
+   if(area!=="all")click(q("dq-area-"+area));
+   click(q("dq-start"));
+   const items=[];let scoring=0,correct=0;
+   for(let i=0;!q("dq-summary");i++){
+    if(i>100)throw new Error("Pętla quizu");
+    const text=q("dq-question").textContent.trim();
+    const item=dqMap.get(norm(text));
+    if(!item)throw new Error("Nieznane pytanie "+text);
+    items.push({id:item.id,text,area:item.area,key:item.key||item.id});
+    if(excludedKeys.has(item.key))violations.excluded.push(item.key);
+    if(audioTexts.has(norm(text)))violations.audio.push(text);
+    const wrong=Boolean(wrongEvery&&((i+session)%wrongEvery===0));
+    const a=wrong?(item.correctIndex+1)%item.options.length:item.correctIndex;
+    click(q("dq-opt-"+a));
+    const ok=q("dq-verdict").classList.contains("ok-box");
+    if(ok===wrong)scoring++;
+    if(!wrong)correct++;
+    click(q("dq-next"));
+   }
+   const keys=new Set(items.map(x=>x.key));
+   for(const g of exclusionFile.avoidTogetherInSameSession||[])if(g.ids.filter(id=>keys.has(id)).length>1)violations.groups.push(g.ids);
+   const saved=st.getState().dailyQuiz.lastSession;
+   if(saved.map(x=>x.id).join()!==items.slice(0,10).map(x=>x.id).join())scoring++;
+   if(q("dq-score").textContent.trim()!==correct+" z "+items.length)scoring++;
+   items.scoring=scoring;
+   return items;
+  }
+  async function sequence(m,sessions,daysPer,play,area="all"){
+   const days=[],runs=[];
+   for(let i=0;i<sessions;i++){
+    if(i%daysPer===0){reset();days.length=0;runs.push([]);}
+    setDay(i%daysPer);
+    const items=await play(area,i);
+    const recent=new Set(days.slice(-7).flat().map(x=>norm(x.text)));
+    const prev=new Set((days.at(-1)||[]).map(x=>norm(x.text)));
+    record(m,items,{day7:items.some(x=>recent.has(norm(x.text))),previous:items.some(x=>prev.has(norm(x.text))),scoring:items.scoring||0});
+    days.push(items);runs.at(-1).push({day:st.warsawTodayKey(),ids:items.map(x=>x.id)});
+   }
+   return runs;
+  }
+
+  const dailyRuns=await sequence("daily",SESSIONS,30,(a,i)=>playDaily(a,5,0,i));
+  const mixedRuns=await sequence("dailyMixed",SESSIONS,30,(a,i)=>playDaily(a,5,4,i));
+  const areas=dq.areas.map(a=>a.id);
+  // Testy otwierają ten sam quiz; tutaj wybierane są kolejno obszary i długości 3/5.
+  const testRuns=[];
+  for(let a=0;a<areas.length;a++){
+   const count=Math.floor(SESSIONS/areas.length)+(a<SESSIONS%areas.length?1:0);
+   testRuns.push(...await sequence("tests",count,30,(ar,i)=>playDaily(ar,3,0,i),areas[a]));
+  }
+
+  const lessons=[];
+  for(const p of [nauka.highlight,...nauka.paths])for(const l of p.lessons||[]){
+   const list=l.quizzes?.length?l.quizzes:l.questions?.length?l.questions:l.quiz?[l.quiz]:l.question?[l.question]:[];
+   if(list.length)lessons.push({p,l,list});
+  }
+  const lessonOrders=new Set();
+  for(let i=0;i<SESSIONS;i++){
+   reset();
+   let items=[],scoring=0;
+   if(i%2===0){
+    // Preferuj lekcje wielopytaniowe, ale uwzględniaj też pojedyncze.
+    const {p,l,list}=lessons[(i/2)%lessons.length];
+    await mount(tabs.lessonScreen(p.id,l.id));
+    click(q("lesson-next"));
+    for(let k=0;k<100;k++){
+     const text=q("lesson-question").textContent.trim();
+     const index=list.findIndex(x=>norm(x.text??x.question??x.prompt)===norm(text));
+     const item=list[index];
+     if(!item)throw new Error("Nieznane pytanie lekcji "+text);
+     items.push({id:p.id+"/"+l.id+"/p"+(index+1),text});
+     const opts=[...current.querySelectorAll(".qopt")];
+     const wrong=k===0;
+     const correct=item.correct??item.correctId??(item.options?.[item.correctIndex]?.key);
+     const btn=wrong?opts.find(b=>b.dataset.optId!==correct):opts.find(b=>b.dataset.optId===correct);
+     click(btn);
+     if(q("lesson-verdict").classList.contains("bad-box")!==wrong)scoring++;
+     const saved=st.getState().reviews;
+     const expected=list.length>1?"lekcja-"+p.id+"-"+l.id+"-p"+(index+1):"lekcja-"+p.id+"-"+l.id;
+     if(wrong&&!saved.some(r=>r.id===expected&&r.question===text))scoring++;
+     if(!q("lesson-quiz-next"))break;
+     click(q("lesson-quiz-next"));
+    }
+    if(items.length!==list.length)throw new Error("Niepełna lekcja "+p.id+"/"+l.id);
+   }else{
+    const l=osld.lessons[Math.floor(i/2)%osld.lessons.length];
+    await mount(osl.osluchiwanieQuizScreen(l.id));
+    let correct=0;
+    for(let k=0;!q("osl-summary-card");k++){
+     if(k>100)throw new Error("Pętla osłuchiwania");
+     const text=q("osl-question-text").textContent.trim();
+     const index=l.quizzes.findIndex(x=>norm(x.question)===norm(text));
+     const item=l.quizzes[index];
+     if(!item)throw new Error("Nieznane pytanie osłuchiwania "+text);
+     items.push({id:"osluchiwanie/"+l.id+"/p"+(index+1),text});
+     const wrong=k===0;
+     const btn=[...current.querySelectorAll(".osl-opt")].find(b=>wrong?b.dataset.optKey!==item.correct:b.dataset.optKey===item.correct);
+     click(btn);click(q("osl-check-btn"));
+     if(q("osl-feedback").classList.contains("is-err")!==wrong)scoring++;
+     if(!wrong)correct++;
+     click(q("osl-next-btn"));
+    }
+    if(q("osl-summary-score").textContent.trim()!==correct+" / "+items.length)scoring++;
+   }
+   lessonOrders.add(items.map(x=>x.id).join(","));
+   record("lessons",items,{scoring});
+  }
+
+  const reviewBank=[
+   ...dq.questions.map(x=>({id:"qp-"+x.id,kind:"fiszka",category:"als",title:x.areaLabel||"Quiz",question:x.question,answer:x.options[x.correctIndex],source:x.source||"",reason:"Błąd"})),
+   ...lessons.flatMap(({p,l,list})=>list.map((x,i)=>({id:list.length>1?"lekcja-"+p.id+"-"+l.id+"-p"+(i+1):"lekcja-"+p.id+"-"+l.id,kind:"fiszka",category:p.category||"torba",title:l.title,question:x.text??x.question??x.prompt,answer:"",source:"",reason:"Błąd"})))
+  ];
+  for(let i=0;i<SESSIONS;i++){
+   reset();
+   const n=1+(i%6);
+   const chosen=Array.from({length:n},(_,k)=>reviewBank[(i*7+k*13)%reviewBank.length]);
+   st.updateState(s=>{s.reviews=chosen.map(x=>({...x,streak:0}));});
+   await mount(rev.reviewSessionScreen());
+   const items=[];
+   for(let k=0;k<200;k++){
+    if(!q("rev-show")||!q("rev-show").isConnected)break;
+    const text=current.querySelector(".flash .question")?.textContent.trim();
+    if(!text)break;
+    const item=chosen.find(x=>x.question===text);
+    items.push({id:item?.id||text,text});
+    click(q("rev-show"));
+    click(q(i%3===0&&k===0?"rev-no":"rev-yes"));
+    if(!st.getState().reviews.length)break;
+   }
+   record("reviews",items,{scoring:st.getState().reviews.length?1:0});
+  }
+
+  // Stary ekran quizu (nieaktywna trasa) — dodatkowa kontrola.
+  for(let i=0;i<SESSIONS;i++){
+   reset();
+   await mount(rev.quizScreen());
+   const items=[];let scoring=0;
+   for(let k=0;!q("quiz-summary");k++){
+    if(k>100)throw new Error("Pętla starego quizu");
+    const text=current.querySelector(".question").textContent.trim();
+    const item=legacy.questions.find(x=>x.prompt===text);
+    items.push({id:item.id,text});
+    click(q("qopt-"+item.correct));click(q("quiz-next"));
+   }
+   if(current.querySelector(".big-circle")?.textContent.trim()!==items.length+"/"+items.length)scoring++;
+   record("legacyTests",items,{scoring});
+  }
+  if(current?._onLeave)current._onLeave();
+
+  const extra={};
+  if(mode!=="baseline"){
+   const selection=await mod("quiz-selection.js");
+   const data=daily.normalizeQuizPool(dq).pool;
+   const base=data[0];
+   const synthetic=[
+    ...data,
+    {...base},
+    {...base,id:"inny-id",question:"  "+base.question.toUpperCase().replace(/ /g,"   ")+" ! "},
+   ];
+   let syntheticBad=0;
+   for(let i=0;i<300;i++){
+    const picked=daily.pickDailyQuestions(synthetic,[],[],1000,"all");
+    if(picked.length!==data.length||new Set(picked.map(x=>x.id)).size!==data.length||repeated(picked.map(x=>x.question)))syntheticBad++;
+   }
+   extra.syntheticBad=syntheticBad;
+
+   // Duplikaty w Powtórkach: jedna karta reprezentuje kilka identyfikatorów o tym samym tekście.
+   reset();
+   st.updateState(s=>{s.reviews=[
+    {...reviewBank[0],streak:0},
+    {...reviewBank[0],streak:0},
+    {...reviewBank[0],id:"lekcja-duplikat",question:reviewBank[0].question.toUpperCase(),streak:0},
+    {...reviewBank[1],streak:0}
+   ];});
+   await mount(rev.reviewSessionScreen());
+   const dupSeen=[];
+   for(let k=0;k<20&&st.getState().reviews.length;k++){
+    dupSeen.push(current.querySelector(".flash .question").textContent);
+    click(q("rev-show"));click(q("rev-yes"));
+   }
+   extra.reviewDedup={seen:dupSeen,remaining:st.getState().reviews.length};
+
+   // Kolejna seria tego samego dnia i historia po przeładowaniu modułu.
+   reset();setDay(0);
+   const a=await playDaily("all",5);
+   const b=await playDaily("all",5);
+   extra.sameDayOverlap=b.filter(x=>a.some(y=>y.id===x.id)).length;
+   extra.historyKey=Object.keys(localStorage).filter(k=>k.includes("quiz-history"));
+
+   // Błędne odpowiedzi: zapis w Powtórkach i brak powrotu tego samego dnia, nawet po wyczerpaniu puli.
+   reset();setDay(0);
+   const wrong=await playDaily("als",5,1,0);
+   let sameDayWrong=0,daysNext=0;
+   const savedReviews=st.getState().reviews.length;
+   for(let i=0;i<30;i++){
+    const items=await playDaily("als",5,0,i);
+    sameDayWrong+=items.filter(x=>wrong.some(y=>y.id===x.id)).length;
+   }
+   setDay(1);
+   // Następnego dnia blokada dzienna wygasa; decyduje kolejność najdawniej widzianych.
+   for(let i=0;i<12;i++){
+    const items=await playDaily("als",5,0,i);
+    daysNext+=items.filter(x=>wrong.some(y=>y.id===x.id)).length;
+   }
+   extra.wrong={sameDayWrong,savedReviews,daysNext};
+
+   // Przerwana sesja: pokazane pytanie też trafia do historii.
+   reset();setDay(0);
+   await mount(daily.dailyQuizScreen(null,new URLSearchParams()));
+   click(q("dq-start"));
+   const abandoned=q("dq-question").textContent.trim();
+   setDay(1);
+   const next=await playDaily("all",5);
+   extra.abandonedRepeated=next.some(x=>norm(x.text)===norm(abandoned));
+
+   // Uszkodzona historia nie blokuje quizu.
+   reset();setDay(0);
+   localStorage.setItem(selection.QUIZ_HISTORY_KEY,"{uszkodzone");
+   extra.corruptSession=(await playDaily("all",5)).length;
+
+   // Pełne wyczerpanie puli oraz rozmiar historii.
+   reset();setDay(0);
+   const poolSize=dqMap.size-exclusionFile.excluded.length;
+   let exhaustedBad=0,all=[];
+   const full=Math.floor(poolSize/5);
+   for(let i=0;i<full+2;i++){
+    setDay(i);
+    const items=await playDaily("all",5);
+    if(repeated(items.map(x=>x.text))||items.length!==5)exhaustedBad++;
+    all.push(...items.map(x=>x.id));
+   }
+   const boundary=full*5;
+   const remainder=poolSize-boundary;
+   const boundaryItems=all.slice(boundary,boundary+5);
+   const prefix=new Set(all.slice(0,boundary));
+   const newAtBoundary=boundaryItems.filter(id=>!prefix.has(id));
+   // Pierwsze nawroty muszą być najstarszymi pytaniami.
+   const repeatedBoundary=boundaryItems.filter(id=>prefix.has(id));
+   const oldestMatches=remainder===0
+     ? JSON.stringify([...boundaryItems].sort())===JSON.stringify(all.slice(0,5).sort())
+     : repeatedBoundary.every(id=>all.slice(0,5-remainder).includes(id));
+   const stored=localStorage.getItem(selection.QUIZ_HISTORY_KEY)||"";
+   extra.exhausted={poolSize,bad:exhaustedBad,uniqueFirst:prefix.size,expectedFirst:boundary,
+     uniqueTotalThroughBoundary:new Set(all.slice(0,boundary+5)).size,newAtBoundary:newAtBoundary.length,
+     oldestMatches,answered:st.getState().dailyQuiz.answeredIds.length,
+     historyChars:stored.length,historyEntries:JSON.parse(stored).entries.length};
+
+   // Konfiguracja: domyślnie włączona, możliwość wyłączenia i blokada bez listy wykluczeń.
+   const cfg=(await mod("quiz-config.js")).QUIZ_ENGINE_CONFIG;
+   const load=async file=>{const r=await fetch(file);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();};
+   const enabled=await selection.loadSupplementaryNauka(load);
+   const disabled=await selection.loadSupplementaryNauka(load,{...cfg,includeNauka:false});
+   let reads=0;
+   await selection.loadSupplementaryNauka(async()=>{reads++;throw new Error("nie powinno czytać");},{...cfg,includeNauka:false});
+   const missing=await selection.loadSupplementaryNauka(async file=>{if(file===cfg.naukaExclusionsFile)throw new Error("brak listy");return load(file);});
+   const additional=await selection.loadSupplementaryNauka(load,{...cfg,excludeNaukaIds:[enabled[0].id]});
+   const allLessons=selection.naukaQuizQuestions(nauka);
+   reset();
+   await mount(daily.dailyQuizScreen(null,new URLSearchParams()));
+   const shownPool=q("dq-pool-count").textContent;
+   cfg.includeNauka=false;
+   await mount(daily.dailyQuizScreen(null,new URLSearchParams()));
+   const disabledPool=q("dq-pool-count").textContent;
+   cfg.includeNauka=true;
+   extra.supplement={
+    enabled:cfg.includeNauka,allLessons:allLessons.length,enabledCount:enabled.length,disabled:disabled.length,reads,
+    missing:missing.length,additional:additional.length,shownPool,disabledPool,
+    excluded:enabled.filter(x=>exclusionFile.excluded.some(e=>x.id==="nauka-"+e.pathId+"-"+e.lessonId+"-"+e.quizIndex)).length,
+    audio:enabled.filter(x=>audioTexts.has(norm(x.question))).length,
+    correctMapping:enabled.every(x=>x.options.find(o=>o.idx===x.correctIndex)?.key===x.correctKey)
+   };
+
+   // Wykluczone pytanie z kolejki Powtórek nie wraca do quizu dnia.
+   const ex=exclusionFile.excluded[0];
+   const exPath=[nauka.highlight,...nauka.paths].find(x=>x.id===ex.pathId);
+   const exLesson=exPath.lessons.find(x=>x.id===ex.lessonId);
+   const exQ=(exLesson.quizzes?.length?exLesson.quizzes:[exLesson.quiz])[ex.quizIndex];
+   // Zapis wykluczonej fiszki.
+   st.addReview({id:"lekcja-"+ex.pathId+"-"+ex.lessonId+(exLesson.quizzes?.length?"-p"+(ex.quizIndex+1):""),
+    kind:"fiszka",category:"als",title:"Lekcja",question:exQ.question,answer:exQ.options.find(o=>o.key===exQ.correct).text,source:"",reason:"Błąd"});
+   void exQ;
+   let excludedReviewSeen=0;
+   for(let i=0;i<45;i++){
+    const items=await playDaily("all",5);
+    excludedReviewSeen+=items.filter(x=>x.id.startsWith("excluded:")).length;
+   }
+   extra.excludedReviewSeen=excludedReviewSeen;
+   extra.excludedReviewRetained=st.getState().reviews.length>0;
+
+   // Przyszły bank: 160 i 300 pytań, nowe działy, bez zmiany silnika.
+   extra.future=[];
+   for(const size of [160,300]){
+    reset();setDay(0);
+    const tags=["als","bls","neurologia","oddech","poloznictwo","triage"];
+    const raw=Array.from({length:size},(_,i)=>({
+     id:"qp-"+(i<60?String(i+1).padStart(2,"0"):String(i+1).padStart(3,"0")),
+     ...(i%2?{tag:tags[i%tags.length]}:{dzial:tags[i%tags.length]}),
+     question:"Pytanie testowe banku "+i,
+     options:i%2?["A","B","C","D"]:["A","B","C","D"].map((key)=>({key,text:key})),
+     ...(i%2?{correctIndex:1}:{correct:"B"})
+    }));
+    const bank=daily.normalizeQuizPool({questions:raw}).pool;
+    const seen=new Map(),distribution={};
+    let bad=0,mixedBad=0;
+    const order=[];
+    for(let i=0;i<Math.floor(size/5)+1;i++){
+     setDay(i);
+     const picked=daily.pickDailyQuestions(bank,st.getState().reviews,st.getState().dailyQuiz.answeredIds,5,"all",Math.random,selection.readQuizHistory());
+     if(new Set(picked.map(x=>x.id)).size!==5)bad++;
+     if(new Set(picked.map(x=>x.tag)).size!==Math.min(5,tags.length)&&i<Math.floor(size/5))mixedBad++;
+     if(i<Math.floor(size/5)&&picked.some(x=>seen.has(x.id)))bad++;
+     if(i===Math.floor(size/5)&&JSON.stringify(picked.map(x=>x.id).sort())!==JSON.stringify(order.slice(0,5).sort()))bad++;
+     for(const x of picked){
+      selection.recordQuizShown(x);
+      if(i<Math.floor(size/5)){seen.set(x.id,i);order.push(x.id);distribution[x.tag]=(distribution[x.tag]||0)+1;}
+     }
+     st.recordDailyQuizCompletion({score:5,total:5,answeredIds:picked.map(x=>x.id),sessionLog:[],dateKey:st.warsawTodayKey()});
+    }
+    extra.future.push({size,normalized:bank.length,bad,mixedBad,distribution,
+      answered:st.getState().dailyQuiz.answeredIds.length,
+      chars:(localStorage.getItem(selection.QUIZ_HISTORY_KEY)||"").length});
+   }
+
+   // Migracja ze starego stanu -96 bez osobnego klucza historii.
+   reset();setDay(2);
+   const oldIds=dq.questions.slice(0,20).map(x=>x.id);
+   st.updateState(state=>{
+    state.dailyQuiz.answeredIds=[...oldIds];
+    state.dailyQuiz.lastCompletedDay=st.warsawTodayKey();
+    state.dailyQuiz.lastSession=[{id:oldIds[0],question:dq.questions[0].question,ok:false}];
+   });
+   localStorage.removeItem(selection.QUIZ_HISTORY_KEY);
+   const migrated=selection.readQuizHistory();
+   const migratedPick=daily.pickDailyQuestions(data,[],st.getState().dailyQuiz.answeredIds,5,"all",Math.random,migrated);
+   selection.recordQuizShown(migratedPick[0]);
+   st.recordDailyQuizCompletion({score:1,total:1,answeredIds:[migratedPick[0].id],sessionLog:[],dateKey:st.warsawTodayKey()});
+   extra.migration={
+    entries:migrated.entries.length,
+    repeated:migratedPick.filter(x=>oldIds.includes(x.id)).length,
+    preserved:oldIds.every(id=>st.getState().dailyQuiz.answeredIds.includes(id)),
+    stored:!!localStorage.getItem(selection.QUIZ_HISTORY_KEY)
+   };
+
+   extra.numericDistinction=selection.normalizeQuestionText("Dawka 1,5 mg?")!==selection.normalizeQuestionText("Dawka 15 mg?");
+
+   // Mała pula filtrów sprawdza pełną dostępną długość.
+   extra.small=daily.pickDailyQuestions(data.slice(0,2),[],[],5,"all").length;
+   extra.empty=daily.pickDailyQuestions([],[],[],5,"all").length;
+
+   if(current?._onLeave)current._onLeave();
+   reset();setDay(0);
+   await playDaily("all",5);
+   extra.persisted=st.getState().dailyQuiz.lastSession.map(x=>x.id);
+  }
+  host.remove();
+
+  let scenarioNodes=0,scenarioQuestions=0;
+  for(const s of idx.scenarios.filter(x=>!x.hidden)){
+   const sc=await get("scenarios/"+s.file);
+   scenarioNodes+=Object.keys(sc.nodes||{}).length;
+   for(const n of Object.values(sc.nodes||{}))if(n&&(n.question||n.prompt||n.pytanie))scenarioQuestions++;
+  }
+  const unique=a=>new Set(a.map(norm)).size;
+  return {
+   stats,extra,
+   pools:{
+    daily:dq.questions.length,
+    dailyUnique:unique(dq.questions.map(x=>x.question)),
+    areas:Object.fromEntries(areas.map(a=>[a,dq.questions.filter(x=>x.area===a).length])),
+    lessons:lessons.reduce((n,x)=>n+x.list.length,0),
+    lessonCount:lessons.length,
+    auscultation:osld.lessons.reduce((n,l)=>n+(l.quizzes||[]).length,0),
+    auscultationCount:osld.lessons.length,
+    legacy:legacy.questions.length,
+    scenarios:idx.scenarios.filter(x=>!x.hidden).length,
+    scenarioNodes,scenarioQuestions,
+    reviewsKnown:reviewBank.length,
+    reviewsUnique:unique(reviewBank.map(x=>x.question))
+   },
+   daily30:dailyRuns[0],mixed30:mixedRuns[0],dailyRuns,mixedRuns,violations,
+   lessonOrders:lessonOrders.size
+  };
+ },{SESSIONS,mode});
+
+ const combined=quiz.questions.map(x=>({id:x.id,area:x.area,question:x.question}));
+ if(mode!=="baseline"){
+  const n=JSON.parse(fs.readFileSync(path.join(root,"content/nauka-urazy-v3.json"),"utf8"));
+  for(const p of [n.highlight,...n.paths])for(const l of p.lessons){
+   const list=l.quizzes?.length?l.quizzes:[l.quiz];
+   list.forEach((x,i)=>combined.push({id:"nauka-"+p.id+"-"+l.id+"-"+i,area:({torba:"leki",pulapki:"kompetencje"})[p.id]||p.id,question:x.question}));
+  }
+ }
+ for(const [name,s] of Object.entries(result.stats)){
+  console.log("STAT: "+name+" "+JSON.stringify(s));
+ }
+ console.log("PULA: "+JSON.stringify(result.pools));
+ console.log("30 DNI: "+JSON.stringify(result.daily30));
+ if(mode==="baseline"){
+  check("symulacja bazowa bez błędów JS",errors.length===0,errors);
+ }else{
+  for(const [name,s] of Object.entries(result.stats)){
+   check(name+": co najmniej 300 sesji",s.sessions>=SESSIONS,s);
+   check(name+": ocenianie bez błędów",s.scoringErrors===0,s);
+   if(name!=="reviews"){
+    check(name+": brak powtórzeń tekstu w sesji",s.withRepeats===0,s);
+    check(name+": brak powtórzeń id w sesji",s.withIdRepeats===0,s);
+   }
+  }
+  for(const [name,runs] of [["daily",result.dailyRuns],["dailyMixed",result.mixedRuns]]){
+   const bad=runs.filter(run=>{const ids=run.flatMap(x=>x.ids);return new Set(ids).size!==ids.length||run.length!==30||new Set(run.map(x=>x.day)).size!==30;});
+   check(name+": 30 kolejnych dni bez powtórzeń, gdy pula wystarcza",bad.length===0,bad.slice(0,1));
+   const areaOf=new Map(combined.map(x=>[x.id,x.area]));
+   const mixed=runs.flat().filter(x=>new Set(x.ids.map(id=>areaOf.get(id))).size!==Math.min(5,6));
+   check(name+": każde 5 pytań pochodzi z 5 różnych działów",mixed.length===0,mixed.slice(0,2));
+   const counts={};
+   for(const id of runs.flat().flatMap(x=>x.ids)){const a=areaOf.get(id);counts[a]=(counts[a]||0)+1;}
+   console.log("DZIAŁY: "+name+" "+JSON.stringify(counts));
+   // EKG ma tylko 10 pytań. Pozostałe 5 działów powinno być losowane równomiernie.
+   const vals=Object.entries(counts).filter(([a])=>a!=="ekg-stany").map(([,n])=>n);
+   check(name+": równomierne losowanie działów, z uwzględnieniem wyczerpania małego działu",Object.keys(counts).length===6&&counts["ekg-stany"]===10*runs.length&&Math.max(...vals)-Math.min(...vals)<=Math.max(10,Math.max(...vals)*0.2),counts);
+  }
+  check("quiz dnia: żadne wykluczone pytanie nie pada",result.violations.excluded.length===0,result.violations.excluded);
+  check("quiz dnia: brak pytań z osłuchiwania",result.violations.audio.length===0,result.violations.audio);
+  check("quiz dnia: pytania z grup House'a nie padają razem",result.violations.groups.length===0,result.violations.groups);
+  check("Testy: 3 pytania z obszaru bez powtórzeń z poprzedniego dnia",result.stats.tests.withPreviousRepeats===0,result.stats.tests);
+  check("Powtórki: świadome powtarzanie do opanowania",result.stats.reviews.withIdRepeats===result.stats.reviews.sessions,result.stats.reviews);
+  const e=result.extra;
+  console.log("DODATKOWE: "+JSON.stringify(e));
+  check("deduplikacja po id i znormalizowanym tekście w 300 losowaniach",e.syntheticBad===0,e.syntheticBad);
+  check("Powtórki: zdublowane karty pokazane tylko jako jedna, opanowane wszystkie id",e.reviewDedup.seen.length===4&&e.reviewDedup.remaining===0,e.reviewDedup);
+  check("kolejna seria tego samego dnia bez wcześniejszych pytań",e.sameDayOverlap===0,e.sameDayOverlap);
+  check("historia zapisana w localStorage",e.historyKey.length===1,e.historyKey);
+  check("błędne odpowiedzi zapisane w Powtórkach i nie wracają tego samego dnia",e.wrong.sameDayWrong===0&&e.wrong.savedReviews===5,e.wrong);
+  check("następnego dnia błędne pytania mogą wrócić zgodnie z historią",e.wrong.daysNext>0,e.wrong);
+  check("przerwana sesja zapisuje pokazane pytanie",!e.abandonedRepeated,e);
+  check("uszkodzona historia nie blokuje quizu",e.corruptSession===5,e);
+  check("wyczerpanie puli: pełna rotacja i najstarsze pytania",e.exhausted.bad===0&&e.exhausted.uniqueFirst===e.exhausted.expectedFirst&&e.exhausted.uniqueTotalThroughBoundary===212&&e.exhausted.oldestMatches,e.exhausted);
+  check("historia: jeden wpis na pytanie, pełne answeredIds, mniej niż 256 KiB",e.exhausted.answered===212&&e.exhausted.historyEntries===212&&e.exhausted.historyChars*2<256*1024,e.exhausted);
+  check("Nauka: 220 pytań, 152 dołączone, pula 60 + 152 = 212",e.supplement.enabled&&e.supplement.allLessons===220&&e.supplement.enabledCount===152&&e.supplement.shownPool.includes("212"),e.supplement);
+  check("Nauka: brak wykluczeń i osłuchiwania, poprawne mapowanie odpowiedzi",e.supplement.excluded===0&&e.supplement.audio===0&&e.supplement.correctMapping,e.supplement);
+  check("Nauka: przełącznik wyłącza dolosowanie i dodatkowe wykluczenia działają",e.supplement.disabled===0&&e.supplement.reads===0&&e.supplement.disabledPool.includes("60")&&e.supplement.missing===0&&e.supplement.additional===151,e.supplement);
+  check("Nauka: wykluczona fiszka zostaje w Powtórkach, ale nie wchodzi do quizu dnia",e.excludedReviewSeen===0&&e.excludedReviewRetained,e);
+  for(const f of e.future)check("przyszły bank "+f.size+": pełna historia i mieszanie działów",f.normalized===f.size&&f.bad===0&&f.mixedBad===0&&f.answered===f.size&&f.chars*2<256*1024&&Math.max(...Object.values(f.distribution))-Math.min(...Object.values(f.distribution))<=2,f);
+  check("migracja historii z -96",e.migration.entries===20&&e.migration.repeated===0&&e.migration.preserved&&e.migration.stored,e.migration);
+  check("normalizacja rozróżnia wartości liczbowe",e.numericDistinction,e.numericDistinction);
+  check("mała i pusta pula",e.small===2&&e.empty===0,e);
+
+  const before=result.extra.persisted;
+  await page.goto("about:blank");
+  await page.goto(BASE+"#/testy");
+  await page.waitForSelector('[data-screen="testy"]');
+  const afterReload=await page.evaluate(async(previous)=>{
+   const imports=JSON.parse(document.querySelector('script[type="importmap"]').textContent).imports;
+   const m=await import(new URL(imports["./js/screens/daily-quiz.js"],document.baseURI).href);
+   const st=await import(new URL(imports["./js/storage.js"],document.baseURI).href);
+   const el=await m.dailyQuizScreen(null,new URLSearchParams());
+   document.body.append(el);
+   window.scrollTo=()=>{};
+   el.querySelector('[data-testid="dq-start"]').click();
+   for(let i=0;!el.querySelector('[data-testid="dq-summary"]');i++){
+    if(i>=10)throw new Error("Pętla po przeładowaniu: "+el.textContent.slice(0,300));
+    const option=el.querySelector('.qopt'), next=()=>el.querySelector('[data-testid="dq-next"]');
+    if(!option)throw new Error("Brak pytania po przeładowaniu: "+el.textContent.slice(0,300));
+    option.click();
+    if(!next())throw new Error("Brak przejścia po przeładowaniu");
+    next().click();
+   }
+   el.remove();return st.getState().dailyQuiz.lastSession.map(x=>x.id);
+  },before);
+  check("historia przetrwa przeładowanie aplikacji",afterReload.length===5&&!afterReload.some(id=>before.includes(id)),{before,afterReload});
+  check("brak błędów JS",errors.length===0,errors);
+ }
+}catch(e){check("przebieg testu",false,String(e.stack||e));}
+finally{
+ await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));
+}
+if(process.env.QUIZ_RESULT&&result)fs.writeFileSync(process.env.QUIZ_RESULT,JSON.stringify(result,null,2));
+console.log("WYNIK: "+pass+" PASS, "+fail+" FAIL");
+process.exitCode=fail?1:0;

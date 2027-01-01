@@ -19,6 +19,24 @@ try {
   pw = await import("/usr/local/lib/pnpm/5/.pnpm/playwright@1.63.0-alpha-2026-08-31/node_modules/playwright/index.mjs");
 }
 const quiz = JSON.parse(fs.readFileSync(path.join(root, "content/quiz-przypomnienia.json"), "utf8"));
+
+{
+ const r = root;
+ const n = JSON.parse(fs.readFileSync(r + "/content/nauka-urazy-v3.json", "utf8"));
+ const ex = JSON.parse(fs.readFileSync(r + "/config/nauka-wykluczenia-daily-v1.json", "utf8"));
+ const excluded = new Set(ex.excluded.map(x => x.pathId + "/" + x.lessonId + "/" + x.quizIndex));
+ for (const p of [n.highlight, ...n.paths]) for (const l of p.lessons) {
+  const list = Array.isArray(l.quizzes) && l.quizzes.length ? l.quizzes : [l.quiz];
+  list.forEach((q, i) => {
+   if (!excluded.has(p.id + "/" + l.id + "/" + i)) quiz.questions.push({
+    id: "nauka-" + p.id + "-" + l.id + "-" + i,
+    question: q.question,
+    options: q.options.map(o => o.text),
+    correctIndex: q.options.findIndex(o => o.key === q.correct),
+   });
+  });
+ }
+}
 const cfg = fs.readFileSync(path.join(root, "js/config.js"), "utf8");
 const ver = cfg.match(/APP_VERSION = "([^"]+)"/)[1] + "-" + cfg.match(/APP_BUILD = "([^"]+)"/)[1];
 const MIME = { ".html":"text/html; charset=utf-8", ".js":"application/javascript", ".css":"text/css", ".json":"application/json", ".svg":"image/svg+xml", ".png":"image/png", ".webp":"image/webp", ".webmanifest":"application/manifest+json", ".ttf":"font/ttf", ".m4a":"audio/mp4", ".txt":"text/plain" };

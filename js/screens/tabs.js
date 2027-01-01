@@ -5,6 +5,7 @@ import { verdict } from "../scoring.js";
 import { getState, updateState, loadResults, loadSession, currentStreak, todayKey, addReview, markActiveToday } from "../storage.js";
 import { FREE_SCENARIOS } from "../config.js";
 import { displayOrder } from "../shuffle.js";
+import { drawQuestions, recordQuizWrong } from "../quiz-selection.js";
 import { installEntry } from "./install.js";
 import { lekiPanel, lekCardScreen, loadLeki } from "./wiedza.js";
 import { algorytmyPanel, algorytmDetailScreen, loadAlgorytmy } from "./algorytmy.js";
@@ -238,11 +239,14 @@ function lessonQuestion(l) {
 function lessonQuestions(l) {
   const multi = Array.isArray(l?.quizzes) ? l.quizzes : Array.isArray(l?.questions) ? l.questions : null;
   if (multi && multi.length) {
-    const qs = multi.map((q) => (q && typeof q === "object" ? lessonQuestion({ quiz: q, source: l.source }) : null)).filter(Boolean);
-    if (qs.length) return qs;
+    const qs = multi.map((q) => {
+      const normalized = q && typeof q === "object" ? lessonQuestion({ quiz: q, source: l.source }) : null;
+      return normalized ? { ...normalized, explicitId: q.id != null ? String(q.id) : null } : null;
+    }).filter(Boolean);
+    if (qs.length) return qs.map((q, i) => ({ ...q, originalIndex: i, originalId: q.explicitId ?? ("p" + (i + 1)) }));
   }
   const one = lessonQuestion(l);
-  return one ? [one] : [];
+  return one ? [{ ...one, originalId: "single", originalIndex: 0 }] : [];
 }
 
 const hasRichLesson = (l) => Boolean(l && (lessonSections(l).length || keyChange(l) || lessonQuestions(l).length));
@@ -261,8 +265,10 @@ function reviewLabels(l, p) {
 function richLessonScreen(n, p, l) {
   const sections = lessonSections(l);
   const kc = keyChange(l);
-  const qs = lessonQuestions(l);
-  const multi = qs.length > 1;
+  const originalQuestions = lessonQuestions(l);
+  const multi = originalQuestions.length > 1;
+  const prepareQuestions = () => drawQuestions(originalQuestions, Infinity, () => Math.random(), (x) => x.originalId, (x) => x.text);
+  let qs = prepareQuestions();
   let q = qs[0] || null;
   const body = h("div", { class: "stack lesson-rich", "data-testid": "lesson-rich" });
   const back = () => h("button", { class: "btn btn-filled btn-block", "data-testid": "lesson-back", onclick: () => go(`#/nauka/${p.id}`) }, "Wróć do ścieżki");
@@ -270,17 +276,26 @@ function richLessonScreen(n, p, l) {
 
   let score = 0;
   const showQuestion = (qi = 0) => {
-    if (qi === 0) score = 0;
+    if (qi === 0) {
+      score = 0;
+      qs = prepareQuestions();
+    }
     q = qs[qi];
+    let answered = false;
+    let advanced = false;
     const order = displayOrder(q.options, q); // Fisher–Yates przy każdym wyświetleniu; ocena po id
     const opts = order.map((o, i) => h("button", { class: "qopt", "data-opt-id": o.id, onclick: (e) => answer(o, e.currentTarget) }, h("span", { class: "key" }, "ABCD"[i] || String(i + 1)), h("span", { class: "grow" }, o.text)));
     const answer = (o, btn) => {
+      if (answered) return;
+      answered = true;
       const ok = o.id === q.correctId;
       if (ok) score++;
       opts.forEach((b) => { b.disabled = true; if (b.dataset.optId === q.correctId) b.classList.add("correct"); });
       if (!ok) {
         btn.classList.add("wrong");
-        addReview({ id: multi ? `lekcja-${p.id}-${l.id}-p${qi + 1}` : `lekcja-${p.id}-${l.id}`, kind: "fiszka", category: p.category, title: l.title, question: q.text, answer: q.options.find((x) => x.id === q.correctId)?.text || "", source: q.source || "", reason: "Błąd w lekcji" });
+        const reviewId = multi ? `lekcja-${p.id}-${l.id}-p${q.originalIndex + 1}` : `lekcja-${p.id}-${l.id}`;
+        recordQuizWrong({ id: reviewId, reviewId, question: q.text }, undefined, { lesson: true });
+        addReview({ id: reviewId, kind: "fiszka", category: p.category, title: l.title, question: q.text, answer: q.options.find((x) => x.id === q.correctId)?.text || "", source: q.source || "", reason: "Błąd w lekcji" });
       }
       const last = qi === qs.length - 1;
       if (last) finish();
@@ -288,7 +303,7 @@ function richLessonScreen(n, p, l) {
         h("p", { class: ok ? "ok-box" : "bad-box", role: "status", "data-testid": "lesson-verdict" }, h("b", {}, ok ? "Poprawna odpowiedź. " : "Niepoprawna odpowiedź. "), ok ? "" : `Poprawna: ${q.options.find((x) => x.id === q.correctId)?.text || ""}`),
         q.explanation ? h("div", { class: "card lesson-expl wenfl-note", "data-testid": "lesson-explanation" }, wenflAvatar("wskazowka", 52), h("div", { class: "wenfl-note__text" }, h("p", { class: "overline" }, "Wyjaśnienie"), h("p", {}, q.explanation))) : null,
         q.source ? h("p", { class: "small lesson-source", "data-testid": "lesson-source" }, h("b", {}, "Źródło: "), q.source) : null,
-        last ? back() : h("button", { class: "btn btn-filled btn-block", "data-testid": "lesson-quiz-next", onclick: () => showQuestion(qi + 1) }, `Następne pytanie (${qi + 2} z ${qs.length})`),
+        last ? back() : h("button", { class: "btn btn-filled btn-block", "data-testid": "lesson-quiz-next", onclick: () => { if (advanced) return; advanced = true; showQuestion(qi + 1); } }, `Następne pytanie (${qi + 2} z ${qs.length})`),
         multi ? h("p", { class: "small muted", "data-testid": "lesson-quiz-score" }, `Dotychczas poprawnie: ${score} z ${qi + 1}`) : null);
       body.querySelector("[data-testid=lesson-verdict]")?.scrollIntoView?.({ block: "nearest" });
     };

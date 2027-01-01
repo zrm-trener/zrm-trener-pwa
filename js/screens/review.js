@@ -3,12 +3,13 @@ import { h, icon, catChip, CAT_LABEL } from "../ui.js";
 import { subScreen, go, humor, loadJSON, runtime, mockFooter, openFeedback } from "../core.js";
 import { dailyPick } from "./tabs.js";
 import { shuffle } from "../shuffle.js";
+import { dedupeQuestions, drawQuestions, normalizeQuestionText, recordQuizWrong } from "../quiz-selection.js";
 import { getState, updateState, addReview, answerReview, REVIEW_TARGET, markActiveToday, todayKey } from "../storage.js";
 
 /* ---------------- quiz ---------------- */
 export async function quizScreen() {
   const quiz = await loadJSON("./content/quiz.json");
-  const qs = quiz.questions.slice(0, 5);
+  const qs = drawQuestions(quiz.questions, 5, () => Math.random(), (q) => q.id, (q) => q.prompt);
   let i = 0;
   let correct = 0;
   runtime.inSession = true;
@@ -35,7 +36,10 @@ export async function quizScreen() {
         if (!ok) e.currentTarget.classList.add("wrong");
         e.currentTarget.append(h("span", { class: "xs", style: { marginLeft: "auto" } }, "Twoja odpowiedź"));
         if (ok) correct += 1;
-        else addReview({ id: `quiz-${q.id}`, kind: "quiz", category: q.category, title: `Pytanie ${q.id}`, question: q.prompt, answer: q.options[q.correct], source: q.source, reason: "Błąd w quizie" });
+        else {
+          recordQuizWrong({ id: "quiz-" + q.id, reviewId: "quiz-" + q.id, question: q.prompt }, undefined, { lesson: true });
+          addReview({ id: `quiz-${q.id}`, kind: "quiz", category: q.category, title: `Pytanie ${q.id}`, question: q.prompt, answer: q.options[q.correct], source: q.source, reason: "Błąd w quizie" });
+        }
         updateState((s) => { s.quizStats.answered += 1; if (ok) s.quizStats.correct += 1; s.dailyDone[todayKey()] = (s.dailyDone[todayKey()] || 0) + 1; });
         fb.replaceChildren(h("div", { class: "card stack" },
           h("div", { class: "row" }, h("span", { style: { color: ok ? "var(--poprawna-main)" : "var(--krytycznie-main)" } }, icon(ok ? "checkCircle" : "xSquare")), h("b", {}, ok ? "Poprawna odpowiedź" : "Niepoprawna odpowiedź")),
@@ -106,14 +110,36 @@ export async function reviewsScreen() {
 /* ---------------- powtórka: fiszka ---------------- */
 export function reviewSessionScreen() {
   runtime.inSession = true;
-  const queue = getState().reviews.map((x) => x.id);
+  // Powtórki celowo przywracają fiszkę, aż użytkownik odpowie dobrze 2 razy z rzędu.
+  const reviews = getState().reviews;
+  const cardKey = (x) => {
+    const question = normalizeQuestionText(x.question);
+    return question ? question + " | " + normalizeQuestionText(x.answer) : "";
+  };
+  const unique = dedupeQuestions(reviews, (x) => x.id, cardKey);
+  const groups = new Map();
+  for (const x of unique) {
+    const key = cardKey(x);
+    groups.set(x.id, key
+      ? [...new Set(reviews.filter((r) => r.id === x.id || cardKey(r) === key).map((r) => r.id))]
+      : [x.id]);
+  }
+  const queue = shuffle(unique.map((x) => x.id));
   let pos = 0;
   const body = h("div", { class: "stack", style: { flex: 1 } });
   const titleEl = h("h1", {}, "Powtórka");
   const draw = () => {
     const items = getState().reviews;
     const id = queue[pos];
-    const it = items.find((x) => x.id === id);
+    let it = items.find((x) => x.id === id);
+    if (!it && id != null && groups.has(id)) {
+      const remaining = groups.get(id).find((candidate) => items.some((x) => x.id === candidate));
+      if (remaining != null) {
+        groups.set(remaining, groups.get(id));
+        queue[pos] = remaining;
+        it = items.find((x) => x.id === remaining);
+      }
+    }
     if (!it) {
       runtime.inSession = false;
       sessionStorage.setItem("zrm-reviews-done", "1");
@@ -125,12 +151,24 @@ export function reviewSessionScreen() {
       h("p", { class: "overline" }, "Odpowiedź"),
       h("p", { style: { fontWeight: 800 } }, it.answer),
       (it.source && !(typeof it.source === "string" && ["", "[źródło]"].includes(it.source.trim())) ? h("span", { class: "src-chip" }, icon("doc"), it.source) : null));
+    let rated = false;
     const rate = h("div", { style: { display: "none" }, class: "stack" },
       h("p", { class: "small muted", style: { textAlign: "center" } }, "Jak poszło?"),
       h("div", { class: "grid2" },
-        h("button", { class: "btn btn-outline btn-big", "data-testid": "rev-no", onclick: () => { answerReview(it.id, false); queue.push(it.id); pos += 1; draw(); } }, "Jeszcze nie"),
+        h("button", { class: "btn btn-outline btn-big", "data-testid": "rev-no", onclick: () => {
+          if (rated) return;
+          rated = true;
+          for (const id of groups.get(it.id) || [it.id]) answerReview(id, false);
+          queue.push(it.id); pos += 1; draw();
+        } }, "Jeszcze nie"),
         h("button", { class: "btn btn-filled btn-big", "data-testid": "rev-yes", onclick: () => {
-          const out = answerReview(it.id, true);
+          if (rated) return;
+          rated = true;
+          let out = "mastered";
+          for (const id of groups.get(it.id) || [it.id]) {
+            const result = answerReview(id, true);
+            if (getState().reviews.some((r) => r.id === id)) out = result;
+          }
           if (out !== "mastered") queue.push(it.id);
           pos += 1;
           draw();

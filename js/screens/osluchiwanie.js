@@ -7,6 +7,7 @@ import { h, icon, openModal, snackbar } from "../ui.js";
 import { loadJSON, navbar, subScreen, go, back, runtime, plural } from "../core.js";
 import { getState, updateState, markActiveToday } from "../storage.js";
 import { shuffle } from "../shuffle.js";
+import { drawQuestions } from "../quiz-selection.js";
 import { APP_NAME_TM } from "../config.js";
 import { SCISZONY_ATTRIBUTION_FULL, SCISZONY_STATUS } from "../audio.js";
 import { FIELDS, FIELD_LABEL, SIDE_LABEL, lungSideLabels, NAUKA_OUTSIDE, NAUKA_CLIP_PINS, naukaFieldOfPin, collectLungLessonClips, fieldClipLabels, clipUniqueKey } from "../osluchiwanie-4-pola.js";
@@ -861,7 +862,18 @@ export async function osluchiwanieQuizScreen(lessonId) {
 
   const lessonIdx = lessons.indexOf(lesson);
   const isHeart = lessonSection(lesson) === "serce";
-  const questions = lesson.quizzes || [];
+  const originalQuestions = lesson.quizzes || [];
+  const prepareQuestions = () => drawQuestions(
+    originalQuestions.map((item, originalIndex) => ({
+      item, originalIndex,
+      id: item.id != null ? String(item.id) : lesson.id + "-p" + (originalIndex + 1),
+      // Ten sam tekst przy innym nagraniu może oznaczać inne zadanie.
+      text: String(item.question || "") + " " + (item.audioClips || []).map((c) => c.file || c.label || "").join(" "),
+    })),
+    Infinity,
+  );
+  let ordered = prepareQuestions();
+  let questions = ordered.map((x) => x.item);
 
   let qIdx = 0;
   let score = 0;
@@ -883,6 +895,7 @@ export async function osluchiwanieQuizScreen(lessonId) {
     }
 
     const q = questions[qIdx];
+    const originalIndex = ordered[qIdx].originalIndex;
     selectedKey = null;
     checked = false;
     userPickedPin = null;
@@ -904,7 +917,7 @@ export async function osluchiwanieQuizScreen(lessonId) {
       mapWrap.innerHTML = "";
       if (resolved.view !== "serce") {
         // Osłuchiwanie płuc: 4 pola; każdy punkt pytania jest przeliczany w swoim własnym widoku.
-        const { fields, outside } = quizLungFields(q, isHeart, lesson.id, qIdx);
+        const { fields, outside } = quizLungFields(q, isHeart, lesson.id, originalIndex);
         const chipParts = [...fields.map((f) => FIELD_LABEL[f]), ...(outside ? ["Krtań i tchawica"] : [])];
         const chip = chipParts.join(" · ") || null;
         mapWrap.append(buildLungFieldsMap({ activeFields: fields, interactive: false, compact: true, chipText: chip || (outside ? "Okolica krtani i tchawicy (poza polami płuc)" : null) }));
@@ -941,7 +954,7 @@ export async function osluchiwanieQuizScreen(lessonId) {
     const quizLabels = (q.audioClips || []).map((clip) => clip.label);
     const byField = new Map();
     (q.audioClips || []).forEach((clip, ci) => {
-      const entry = !isHeart ? NAUKA_CLIP_PINS[lesson.id + "|" + (qIdx + 1) + "|" + (ci + 1)] : null;
+      const entry = !isHeart ? NAUKA_CLIP_PINS[lesson.id + "|" + (originalIndex + 1) + "|" + (ci + 1)] : null;
       let fs;
       if (entry) fs = [...new Set(entry.pins.map((x) => naukaFieldOfPin(...x.split("|"))))];
       else {
@@ -1093,7 +1106,7 @@ export async function osluchiwanieQuizScreen(lessonId) {
         type: "button",
         class: "btn btn-outlined btn-block",
         "data-testid": "osl-retry-quiz",
-        onclick: () => { qIdx = 0; score = 0; runtime.inSession = true; renderQuestion(); },
+        onclick: () => { ordered = prepareQuestions(); questions = ordered.map((x) => x.item); qIdx = 0; score = 0; runtime.inSession = true; renderQuestion(); },
       }, "Powtórz pytania z tej lekcji"),
       h("a", { class: "btn btn-text btn-block", href: "#/nauka/osluchiwanie", "data-testid": "osl-back-home" }, "Wróć do listy lekcji"),
       disclaimerEl()

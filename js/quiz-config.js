@@ -1,0 +1,18 @@
+/**
+ * Konfiguracja silnika Szybkiego quizu dnia. To nie jest plik treści medycznych.
+ * Główny bank: ./content/quiz-przypomnienia.json (dowolna liczba pytań).
+ */
+export const QUIZ_ENGINE_CONFIG = {
+  // Tymczasowe dolosowanie pytań z content/nauka-urazy-v3.json.
+  // Włączone z filtrem Doktora House'a; wyłącz po rozbudowie osobnego banku quizu dnia.
+  includeNauka: true,
+
+  // Kopia 1:1 pliku Doktora House'a. Bez poprawnego pliku Nauka nie zostanie dołączona.
+  naukaExclusionsFile: "./config/nauka-wykluczenia-daily-v1.json",
+
+  // Dodatkowe identyfikatory wskazane przez Doktora House'a, np. "lekcja-als-l2-p1" lub "als-l2-p1".
+  excludeNaukaIds: [],
+
+  // Opcjonalne dodatkowe banki w formacie opisanym w docs/format-banku-quizu.md.
+  additionalBanks: [],
+};

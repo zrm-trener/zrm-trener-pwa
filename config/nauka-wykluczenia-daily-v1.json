@@ -1,0 +1,1254 @@
+{
+  "version": "1.0",
+  "date": "2027-01-01",
+  "source": "pwa-build-testowy-97/content/nauka-urazy-v3.json",
+  "sourceMd5": "757fbaa26474d727edf675f7868b6efc",
+  "dailySource": "pwa-build-testowy-97/content/quiz-przypomnienia.json",
+  "dailySourceMd5": "1d5252cdac1446fd9cecd388562be7d6",
+  "totalMcqInPwa": 220,
+  "excludedCount": 68,
+  "remainingCount": 152,
+  "excludedPercent": 30.91,
+  "indexBase": 0,
+  "reasonCounts": {
+    "duplicate-daily": 66,
+    "spoiler": 2,
+    "lesson-context": 0,
+    "needs-material": 0
+  },
+  "excluded": [
+    {
+      "pathId": "als",
+      "lessonId": "l1",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Zespół ZRM zastaje nieprzytomnego 62-letniego mężczyznę leżącego na podłodze. Wykonuje on pojedyncze, głośne, rzadkie westchnięcia co kil…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-11: Pacjent nie reaguje na bodźce, a w ciągu 10 sekund wykonuje dwa powolne, głośne, wysiłkowe westchnienia. Jak postępujesz?",
+      "duplicateOf": [
+        "qp-11"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l1",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jakie są zalecane parametry wysokiej jakości uciśnięć klatki piersiowej u dorosłego pacjenta w NZK?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-12: Jakie są docelowe parametry uciśnięć klatki piersiowej u dorosłego w RKO?",
+      "duplicateOf": [
+        "qp-12"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l2",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "W którym momencie algorytmu ALS dla VF/pVT należy podać pierwszą dawkę adrenaliny (1 mg) oraz pierwszą dawkę amiodaronu (300 mg)?",
+      "correct": "C",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily",
+        "spoiler"
+      ],
+      "detail": "To samo zagadnienie co qp-01: Dorosły w NZK, rytm VF. Kiedy podajesz pierwszą dawkę adrenaliny 1 mg i.v.? Zdradza als/l2/3. Odpowiedź i omówienie podają, że po wyładowaniu należy natychmiast wznowić uciśnięcia.",
+      "duplicateOf": [
+        "qp-01"
+      ],
+      "duplicateList": "uzupelnienie",
+      "spoils": [
+        "als/l2/3"
+      ]
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l2",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jakie jest dawkowanie lidokainy jako alternatywy dla amiodaronu w opornym VF/pVT u dorosłego?",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-04: W torbie ZRM nie ma amiodaronu, a dorosły ma oporne VF po 3. wyładowaniu. Jak dawkujesz lidokainę jako alternatywę?",
+      "duplicateOf": [
+        "qp-04"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l2",
+      "quizIndex": 2,
+      "reason": "duplicate-daily",
+      "stemPreview": "U 58-letniego pacjenta z VF utrzymuje się migotanie komór po 3 kolejnych wyładowaniach mimo prawidłowo przyklejonych elektrod AL. Która s…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-05: U dorosłego utrzymuje się oporne VF po 3 kolejnych wyładowaniach mimo prawidłowo przyklejonych elektrod. Co zalecają opracowania oparte na ERC 2025?",
+      "duplicateOf": [
+        "qp-05"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l2",
+      "quizIndex": 4,
+      "reason": "duplicate-daily",
+      "stemPreview": "Które zdanie dotyczące bezpieczeństwa tlenowego podczas defibrylacji w karetce jest prawidłowe?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-08: Przygotowujesz defibrylację u pacjenta wentylowanego maską z rezerwuarem tlenu. Na jaką minimalną odległość należy odsunąć źródło wolnego tlenu od klatki piersiowej?",
+      "duplicateOf": [
+        "qp-08"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l3",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Kiedy należy podać pierwszą dawkę adrenaliny (1 mg i.v./i.o.) w przypadku rozpoznania PEA lub asystolii u dorosłego?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-02: Dorosły w NZK, na monitorze asystolia potwierdzona w dwóch odprowadzeniach. Kiedy podajesz pierwszą dawkę adrenaliny 1 mg i.v./i.o.?",
+      "duplicateOf": [
+        "qp-02"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l3",
+      "quizIndex": 3,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jaki warunek prawny musi spełnić ratownik medyczny w Polsce, aby samodzielnie wykonać badanie USG wg protokołów ratunkowych podczas RKO?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-34: Jaki warunek formalny musi spełnić ratownik medyczny, aby samodzielnie wykonywać badanie USG według protokołów ratunkowych (Zał. nr 1 pkt 30a)?",
+      "duplicateOf": [
+        "qp-34"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l4",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Którą interwencję w ramach 4T ratownik medyczny w ZRM „P” może wykonać samodzielnie na podstawie Załącznika nr 1 Rozp. MCR (t.j. Dz.U. 20…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-51: Pacjent po urazie klatki piersiowej z objawami odmy prężnej. Jaką metodę odbarczenia może wykonać samodzielnie ratownik w ZRM „P” wg Dz.U. 2025 poz. 576?",
+      "duplicateOf": [
+        "qp-51"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l5",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Kiedy ratownik medyczny w Polsce może samodzielnie wykonać intubację dotchawiczą (bez zlecenia lekarza) zgodnie z Rozp. MCR (t.j. Dz.U. 2…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-32: Kiedy ratownik medyczny w ZRM „P” może wykonać intubację dotchawiczą samodzielnie według Dz.U. 2025 poz. 576?",
+      "duplicateOf": [
+        "qp-32"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l5",
+      "quizIndex": 3,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jaki jest złoty standard potwierdzenia prawidłowego położenia rurki dotchawiczej i wykluczenia intubacji przełyku podczas RKO?",
+      "correct": "C",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-07: Zaintubowałeś dorosłego pacjenta w NZK. Co jest obowiązkową metodą potwierdzenia prawidłowego położenia rurki dotchawiczej?",
+      "duplicateOf": [
+        "qp-07"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l5",
+      "quizIndex": 4,
+      "reason": "duplicate-daily",
+      "stemPreview": "W sytuacji „nie mogę zaintubować, nie mogę wentylować” (niedrożność krtani) w ZRM „P” — jaki jest status prawny konikopunkcji dla ratowni…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-33: Czy ratownik medyczny w ZRM „P” ma uprawnienie do samodzielnego wykonania konikopunkcji w stanie zagrożenia życia?",
+      "duplicateOf": [
+        "qp-33"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l6",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jaka jest zalecana strategia wyboru pierwszego dostępu naczyniowego u dorosłego pacjenta w NZK?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-06: Dorosły w NZK bez dostępu naczyniowego. Która kolejność uzyskiwania dostępu do podawania leków jest prawidłowa?",
+      "duplicateOf": [
+        "qp-06"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l6",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jaki warunek techniczny stawia Rozp. MCR (t.j. Dz.U. 2025 poz. 576, Zał. nr 1 pkt 17) dla samodzielnego wykonania dostępu doszpikowego pr…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-53: Pacjent we wstrząsie krwotocznym, żyły obwodowe zapadnięte, próby i.v. nieudane. Na jakich zasadach ratownik w ZRM „P” zakłada dostęp doszpikowy?",
+      "duplicateOf": [
+        "qp-53"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l6",
+      "quizIndex": 4,
+      "reason": "duplicate-daily",
+      "stemPreview": "Który lek z wykazu ratownika medycznego jest lekiem z wyboru w częstoskurczu komorowym typu torsades de pointes?",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-47: Na monitorze polimorficzny częstoskurcz komorowy typu torsade de pointes (wydłużony QT). Jaki lek i jaka dawka są wskazane u dorosłego?",
+      "duplicateOf": [
+        "qp-47"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l7",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jakie jest zalecane dawkowanie atropiny u dorosłego z bradykardią i objawami niestabilności hemodynamicznej?",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-09: Dorosły z bradykardią 34/min i cechami wstrząsu. Jaka jest dawka początkowa i łączny limit atropiny i.v.?",
+      "duplicateOf": [
+        "qp-09"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l8",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Do 64-letniego pacjenta wezwano ZRM z powodu nagłego kołatania serca. RR 78/45 mmHg, skóra zimna i spocona, ból w klatce piersiowej, na m…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-49: Dorosły z częstoskurczem 180/min, RR 70/40 mmHg, zlanym potem i bólem dławicowym. Jakie jest leczenie pierwszego wyboru?",
+      "duplicateOf": [
+        "qp-49"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l8",
+      "quizIndex": 2,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jak prawidłowo podaje się adenozynę (6 mg) u stabilnego dorosłego z regularnym częstoskurczem z wąskimi QRS po nieskutecznych manewrach w…",
+      "correct": "C",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-22: Stabilny dorosły z miarowym częstoskurczem z wąskimi QRS po nieskutecznych manewrach wagalnych. Jak prawidłowo podasz adenozynę?",
+      "duplicateOf": [
+        "qp-22"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l9",
+      "quizIndex": 4,
+      "reason": "duplicate-daily",
+      "stemPreview": "O czym należy pamiętać przy podawaniu noradrenaliny przez żyłę obwodową u niestabilnego pacjenta po ROSC zgodnie z ChPL?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-24: Jakie są zasady podawania noradrenaliny przez dużą żyłę obwodową u dorosłego z groźnym niedociśnieniem według ChPL?",
+      "duplicateOf": [
+        "qp-24"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l10",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jakie są zasady defibrylacji w NZK z VF u pacjenta w głębokiej hipotermii (temperatura głęboka 27°C)?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-56: Pacjent w NZK z głęboką hipotermią (temperatura głęboka 27°C) i rytmem VF. Jak modyfikujesz defibrylację i adrenalinę?",
+      "duplicateOf": [
+        "qp-56"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l10",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jak zmienia się dawkowanie adrenaliny w NZK u pacjenta z hipotermią o temperaturze głębokiej 32°C (przedział 30–35°C)?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-57: Pacjent w NZK z hipotermią umiarkowaną (temperatura głęboka 32°C). Jak modyfikujesz odstępy między dawkami adrenaliny?",
+      "duplicateOf": [
+        "qp-57"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l10",
+      "quizIndex": 2,
+      "reason": "duplicate-daily",
+      "stemPreview": "Zespół ZRM podejmuje nieprzytomnego, nieoddychającego mężczyznę wyciągniętego z jeziora po podtopieniu. Od czego należy rozpocząć resuscy…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-19: Wyciągnięto z wody nieprzytomnego, nieoddychającego poszkodowanego. Od czego rozpoczynasz RKO po zapewnieniu bezpieczeństwa?",
+      "duplicateOf": [
+        "qp-19"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l10",
+      "quizIndex": 3,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jaka jest dawka i droga podania pierwszego rzutu adrenaliny u dorosłego pacjenta z podejrzeniem anafilaksji (obrzęk warg, świsty, RR 80/5…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-41: Dorosły po użądleniu ze świstem wdechowym, pokrzywką i RR 75/45 mmHg. Jaki jest lek pierwszego rzutu, dawka i droga podania?",
+      "duplicateOf": [
+        "qp-41"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l10",
+      "quizIndex": 4,
+      "reason": "duplicate-daily",
+      "stemPreview": "U przytomnego pacjenta dializowanego z silnym osłabieniem i wysokimi spiczastymi załamkami T oraz poszerzeniem QRS w EKG — który lek z wy…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-48: Pacjent dializowany z wysokimi, spiczastymi załamkami T i podejrzeniem ciężkiej hiperkaliemii. Jaką dawkę salbutamolu w nebulizacji wskazują opracowania oparte na ERC 2025?",
+      "duplicateOf": [
+        "qp-48"
+      ],
+      "duplicateList": "additional"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l11",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "W urazowym zatrzymaniu krążenia (TCA) po wypadku komunikacyjnym z masywnym krwotokiem z uda i podejrzeniem odmy prężnej — co ma absolutne…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-60: Pacjent po ciężkim urazie komunikacyjnym w zatrzymaniu krążenia. Co ma najwyższy priorytet obok działań resuscytacyjnych?",
+      "duplicateOf": [
+        "qp-60"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "als",
+      "lessonId": "l11",
+      "quizIndex": 2,
+      "reason": "duplicate-daily",
+      "stemPreview": "Dlaczego u pacjenta z podejrzeniem zatrucia mieszanego (benzodiazepiny + trójpierścieniowy lek przeciwdepresyjny) NIE należy podawać flum…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-30: Pacjent po przedawkowaniu nieznanej mieszanki leków, prawdopodobnie benzodiazepin i leków przeciwdepresyjnych. Na jakie kluczowe ryzyko flumazenilu zwraca uwagę ChPL?",
+      "duplicateOf": [
+        "qp-30"
+      ],
+      "duplicateList": "additional"
+    },
+    {
+      "pathId": "bls",
+      "lessonId": "l1",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Podczas zabezpieczania zdarzenia w miejscu publicznym widzisz leżącego 58-letniego mężczyznę. Miejsce jest bezpieczne, mężczyzna nie reag…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-11: Pacjent nie reaguje na bodźce, a w ciągu 10 sekund wykonuje dwa powolne, głośne, wysiłkowe westchnienia. Jak postępujesz?",
+      "duplicateOf": [
+        "qp-11"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "bls",
+      "lessonId": "l2",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "Który zestaw parametrów prawidłowo opisuje wysokiej jakości ręczne uciśnięcia klatki piersiowej u dorosłego w NZK?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-12: Jakie są docelowe parametry uciśnięć klatki piersiowej u dorosłego w RKO?",
+      "duplicateOf": [
+        "qp-12"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "bls",
+      "lessonId": "l3",
+      "quizIndex": 4,
+      "reason": "duplicate-daily",
+      "stemPreview": "Podczas resuscytacji pacjent miał założoną maskę tlenową z wolnym przepływem tlenu 15 l/min. AED właśnie zalecił wyładowanie. Jak zachowa…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-08: Przygotowujesz defibrylację u pacjenta wentylowanego maską z rezerwuarem tlenu. Na jaką minimalną odległość należy odsunąć źródło wolnego tlenu od klatki piersiowej?",
+      "duplicateOf": [
+        "qp-08"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "bls",
+      "lessonId": "l4",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "8-miesięczne niemowlę podczas zabawy nagle przestało wydawać dźwięki, ma siniejące wargi, nie płacze i nie kaszle, ale jest jeszcze przyt…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-18: Przytomne 8-miesięczne niemowlę ma ciężkie zadławienie i nie kaszle efektywnie. Jakie rękoczyny wykonujesz naprzemiennie?",
+      "duplicateOf": [
+        "qp-18"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "bls",
+      "lessonId": "l6",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "Którą technikę uciskania klatki piersiowej u niemowlęcia (<1. roku życia) jednoznacznie zaleca opracowanie oparte na wytycznych ERC 2025…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-13: Prowadzisz RKO u 6-miesięcznego niemowlęcia jako pojedynczy ratownik. Jaką technikę uciskania klatki piersiowej zalecają opracowania oparte na ERC 2025 PLS?",
+      "duplicateOf": [
+        "qp-13"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "urazy",
+      "lessonId": "l1",
+      "quizIndex": 3,
+      "reason": "duplicate-daily",
+      "stemPreview": "Które stwierdzenie dotyczące podania kwasu traneksamowego przez ratownika medycznego w ciężkim krwotoku urazowym jest PRAWDZIWE?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-26 i qp-52: Jak prawidłowo podać 1 g kwasu traneksamowego (roztwór 100 mg/ml) dorosłemu pacjentowi według ChPL? / Dorosły z masywnym krwotokiem pourazowym. Jaka jest dawka wstępna kwasu traneksamowego i.v.?",
+      "duplicateOf": [
+        "qp-26",
+        "qp-52"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "urazy",
+      "lessonId": "l1",
+      "quizIndex": 4,
+      "reason": "duplicate-daily",
+      "stemPreview": "Podczas oceny miejsca zdarzenia po ciężkim urazie u 28-letniego motocyklisty stwierdzasz zatrzymanie krążenia (TCA). Co odróżnia postępow…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-60: Pacjent po ciężkim urazie komunikacyjnym w zatrzymaniu krążenia. Co ma najwyższy priorytet obok działań resuscytacyjnych?",
+      "duplicateOf": [
+        "qp-60"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "urazy",
+      "lessonId": "l3",
+      "quizIndex": 2,
+      "reason": "spoiler",
+      "stemPreview": "Dlaczego w niekontrolowanym krwotoku wewnętrznym unikamy przetaczania dużych objętości (np. 2–3 litrów) zimnych krystaloidów na miejscu z…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "spoiler"
+      ],
+      "detail": "Zdradza urazy/l3/3. Odpowiedź wskazuje hipotermię i koagulopatię jako elementy triady śmierci; tylko jedna opcja kolejnego pytania zawiera oba te elementy.",
+      "spoils": [
+        "urazy/l3/3"
+      ]
+    },
+    {
+      "pathId": "urazy",
+      "lessonId": "l4",
+      "quizIndex": 2,
+      "reason": "spoiler",
+      "stemPreview": "U 68-letniego mężczyzny przyjmującego doustny antykoagulant doszło do upadku na chodniku i uderzenia w potylicę. Przy przyjeździe ZRM ma…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "spoiler"
+      ],
+      "detail": "Zdradza urazy/l4/3. Omówienie wyjaśnia, że 5% glukoza staje się hipotoniczna i może nasilać obrzęk mózgu, co wskazuje odpowiedź kolejnego pytania.",
+      "spoils": [
+        "urazy/l4/3"
+      ]
+    },
+    {
+      "pathId": "urazy",
+      "lessonId": "l9",
+      "quizIndex": 2,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jaką zasadę podawania metamizolu sodowego drogą dożylną u dorosłego pacjenta określa ChPL?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-23: Podajesz dorosłemu 1000 mg metamizolu sodowego dożylnie (roztwór 500 mg/ml). Jakie maksymalne tempo wstrzyknięcia i warunki wymaga ChPL?",
+      "duplicateOf": [
+        "qp-23"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "urazy",
+      "lessonId": "l9",
+      "quizIndex": 3,
+      "reason": "duplicate-daily",
+      "stemPreview": "Po podaniu opioidu u 78-letniego pacjenta po złamaniu szyjki kości udowej częstość oddechów spadła do 5/min, a SpO2 do 85%. Jaka jest pra…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-50: Pacjent po przedawkowaniu opioidów z częstością oddechów 5/min i zachowanym tętnem. Jaki jest cel miareczkowania naloksonu i.v. wg ChPL?",
+      "duplicateOf": [
+        "qp-50"
+      ],
+      "duplicateList": "additional"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l1",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "U dorosłego pacjenta w NZK z rytmem asystolii zespół uzyskał dostęp dożylny. Kiedy należy podać pierwszą dawkę adrenaliny?",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-02: Dorosły w NZK, na monitorze asystolia potwierdzona w dwóch odprowadzeniach. Kiedy podajesz pierwszą dawkę adrenaliny 1 mg i.v./i.o.?",
+      "duplicateOf": [
+        "qp-02"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l1",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jaki rozpuszczalnik należy wybrać do rozcieńczenia amiodaronu podawanego dożylnie?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-21: W jakim rozpuszczalniku należy rozcieńczać amiodaron do podania dożylnego?",
+      "duplicateOf": [
+        "qp-21"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l1",
+      "quizIndex": 2,
+      "reason": "duplicate-daily",
+      "stemPreview": "Dorosły pacjent w NZK ma oporne VF po 3. i 5. wyładowaniu, a amiodaron jest niedostępny. Jakie dawki lidokainy przewidują opracowania na…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-04: W torbie ZRM nie ma amiodaronu, a dorosły ma oporne VF po 3. wyładowaniu. Jak dawkujesz lidokainę jako alternatywę?",
+      "duplicateOf": [
+        "qp-04"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l1",
+      "quizIndex": 3,
+      "reason": "duplicate-daily",
+      "stemPreview": "Które zdanie najlepiej opisuje bezpieczne podawanie noradrenaliny w groźnym niedociśnieniu tętniczym w ZRM?",
+      "correct": "C",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-24: Jakie są zasady podawania noradrenaliny przez dużą żyłę obwodową u dorosłego z groźnym niedociśnieniem według ChPL?",
+      "duplicateOf": [
+        "qp-24"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l2",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jak należy podać adenozynę pacjentowi z napadowym częstoskurczem nadkomorowym (SVT) po nieskutecznych manewrach wagalnych?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-22: Stabilny dorosły z miarowym częstoskurczem z wąskimi QRS po nieskutecznych manewrach wagalnych. Jak prawidłowo podasz adenozynę?",
+      "duplicateOf": [
+        "qp-22"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l2",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "U dorosłego z objawową bradykardią zatokową i objawami niepokojącymi przygotowujesz atropinę. Jaka jest zalecana dawka pojedyncza i maksy…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-09: Dorosły z bradykardią 34/min i cechami wstrząsu. Jaka jest dawka początkowa i łączny limit atropiny i.v.?",
+      "duplicateOf": [
+        "qp-09"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l3",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Który z poniższych leków przeciwpłytkowych ratownik medyczny może podać samodzielnie przy podejrzeniu zawału serca, bez uprzedniej teletr…",
+      "correct": "C",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-43: Dorosły z podejrzeniem OZW bez przeciwwskazań do ASA. Jaką dawkę i sposób podania kwasu acetylosalicylowego wybierasz wg ChPL?",
+      "duplicateOf": [
+        "qp-43"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l5",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "U dorosłego pacjenta z zachowanym oddechem własnym podajesz dożylnie fentanyl w silnym bólu pourazowym. Jaki jest zakres dawki początkowe…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-28: Dorosły z silnym bólem, oddychający samodzielnie. Jaką dawkę początkową fentanylu i.v. podaje ChPL przy oddechu własnym?",
+      "duplicateOf": [
+        "qp-28"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l5",
+      "quizIndex": 2,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jakie są kluczowe zasady bezpiecznego dożylnego podania metamizolu sodowego w ZRM?",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-23: Podajesz dorosłemu 1000 mg metamizolu sodowego dożylnie (roztwór 500 mg/ml). Jakie maksymalne tempo wstrzyknięcia i warunki wymaga ChPL?",
+      "duplicateOf": [
+        "qp-23"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l5",
+      "quizIndex": 3,
+      "reason": "duplicate-daily",
+      "stemPreview": "Przygotowujesz dożylny wlew paracetamolu u dorosłego o masie ciała 75 kg. Jaka jest dawka pojedyncza, czas wlewu i główna pułapka przy dz…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-25: Dziecko o masie 8 kg (≤10 kg) wymaga paracetamolu i.v. (10 mg/ml). Jaka jest prawidłowa dawka jednorazowa i zasada bezpieczeństwa wg ChPL?",
+      "duplicateOf": [
+        "qp-25"
+      ],
+      "duplicateList": "additional"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l6",
+      "quizIndex": 2,
+      "reason": "duplicate-daily",
+      "stemPreview": "Pacjent w wieku 72 lat wymaga płytkiej sedacji midazolamem do bolesnego zabiegu w ZRM. Jak wg ChPL zmienia się dawkowanie u osób ≥60 lat…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-29: Pacjent 76-letni, osłabiony, wymaga płytkiej sedacji midazolamem i.v. Jaką dawkę początkową zaleca ChPL?",
+      "duplicateOf": [
+        "qp-29"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l6",
+      "quizIndex": 4,
+      "reason": "duplicate-daily",
+      "stemPreview": "Które z poniższych stwierdzeń prawidłowo opisuje stosowanie 15% mannitolu w obniżaniu ciśnienia śródczaszkowego?",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-54: Przed podaniem 15% roztworu mannitolu we wlewie dożylnym pacjentowi z podejrzeniem ciasnoty śródczaszkowej musisz obowiązkowo sprawdzić:",
+      "duplicateOf": [
+        "qp-54"
+      ],
+      "duplicateList": "additional"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l7",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Dorosły pacjent po użądleniu owada ma duszność ze świstem, obrzęk warg i ciśnienie 75/45 mmHg. Jaki lek i jaką drogą podajesz jako PIERWS…",
+      "correct": "C",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily",
+        "spoiler"
+      ],
+      "detail": "To samo zagadnienie co qp-41: Dorosły po użądleniu ze świstem wdechowym, pokrzywką i RR 75/45 mmHg. Jaki jest lek pierwszego rzutu, dawka i droga podania? Zdradza torba/l7/4. Omówienie podaje, że klemastyna i glikokortykosteroidy są tylko leczeniem wspomagającym i nie mogą opóźniać adrenaliny.",
+      "duplicateOf": [
+        "qp-41"
+      ],
+      "duplicateList": "uzupelnienie",
+      "spoils": [
+        "torba/l7/4"
+      ]
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l8",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Dorosły pacjent z cukrzycą jest nieprzytomny, glikemia wynosi 34 mg/dl, a zespół uzyskał dostęp dożylny. Jak bezpiecznie podać stężony ro…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-46: Dorosły z ciężką hipoglikemią otrzymuje 20% roztwór glukozy i.v. Jaka jest dawka wg ChPL i główny wymóg bezpieczeństwa podania?",
+      "duplicateOf": [
+        "qp-46"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l8",
+      "quizIndex": 2,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jaka jest objętość pojedynczego bolusa zbilansowanego krystaloidu (np. PWE lub roztworu Ringera) we wstrząsie u dziecka wg opracowań na b…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-20: Jaki jest zalecany pojedynczy bolus płynów we wstrząsie u dziecka według opracowań opartych na ERC 2025 PLS?",
+      "duplicateOf": [
+        "qp-20"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l8",
+      "quizIndex": 4,
+      "reason": "duplicate-daily",
+      "stemPreview": "Dlaczego 5% roztwór glukozy do wlewu dożylnego nie jest płynem z wyboru do resuscytacji płynowej we wstrząsie hipowolemicznym?",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-58: Dlaczego 5% roztwór glukozy NIE nadaje się do resuscytacji płynowej we wstrząsie krwotocznym u pacjenta po urazie?",
+      "duplicateOf": [
+        "qp-58"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l9",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Podajesz kwas traneksamowy (1 g) dorosłemu pacjentowi z masywnym krwotokiem. Jaka droga podania i jakie tempo są prawidłowe wg ChPL?",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-26 i qp-52: Jak prawidłowo podać 1 g kwasu traneksamowego (roztwór 100 mg/ml) dorosłemu pacjentowi według ChPL? / Dorosły z masywnym krwotokiem pourazowym. Jaka jest dawka wstępna kwasu traneksamowego i.v.?",
+      "duplicateOf": [
+        "qp-26",
+        "qp-52"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "torba",
+      "lessonId": "l9",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "Pacjent z podejrzeniem przedawkowania opioidów ma częstość oddechów 4/min i wąskie źrenice. Jaki jest cel miareczkowania naloksonu i co o…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-50: Pacjent po przedawkowaniu opioidów z częstością oddechów 5/min i zachowanym tętnem. Jaki jest cel miareczkowania naloksonu i.v. wg ChPL?",
+      "duplicateOf": [
+        "qp-50"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "pulapki",
+      "lessonId": "l1",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Który zestaw leków z Załącznika nr 1 pkt 31 Rozp. MCR (t.j. Dz.U. 2025 poz. 576) wymaga w ZRM uprzedniej teletransmisji EKG i konsultacji…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-31: Które leki z Załącznika nr 1 (Dz.U. 2025 poz. 576) ratownik w ZRM może podać WYŁĄCZNIE po teletransmisji EKG i konsultacji z lekarzem oceniającym zapis?",
+      "duplicateOf": [
+        "qp-31"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "pulapki",
+      "lessonId": "l1",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "Zespół ZRM „P” zabezpiecza drogi oddechowe u pacjenta z ciężkim urazem twarzoczaszki i zachowanym krążeniem. Która czynność mieści się w…",
+      "correct": "C",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-33: Czy ratownik medyczny w ZRM „P” ma uprawnienie do samodzielnego wykonania konikopunkcji w stanie zagrożenia życia?",
+      "duplicateOf": [
+        "qp-33"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "pulapki",
+      "lessonId": "l1",
+      "quizIndex": 3,
+      "reason": "duplicate-daily",
+      "stemPreview": "Który warunek musi spełnić ratownik medyczny, aby samodzielnie wykonać badanie USG według protokołów ratunkowych w ZRM „P”?",
+      "correct": "C",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-34: Jaki warunek formalny musi spełnić ratownik medyczny, aby samodzielnie wykonywać badanie USG według protokołów ratunkowych (Zał. nr 1 pkt 30a)?",
+      "duplicateOf": [
+        "qp-34"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "pulapki",
+      "lessonId": "l2",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Podczas zajęć WF 12-letni uczeń doznał urazu głowy z krótkotrwałą utratą przytomności. Na miejscu jest nauczyciel, a telefon matki nie od…",
+      "correct": "C",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-36: 10-latek doznał urazu głowy w szkole i wymaga pilnej pomocy; z rodzicami nie ma kontaktu. Czy nauczyciel może podpisać zgodę na transport albo odmowę pomocy?",
+      "duplicateOf": [
+        "qp-36"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "pulapki",
+      "lessonId": "l2",
+      "quizIndex": 2,
+      "reason": "duplicate-daily",
+      "stemPreview": "17-letnia pacjentka po omdleniu bez zagrożenia życia zgadza się na przewóz do szpitala, natomiast jej obecna na miejscu matka stanowczo s…",
+      "correct": "C",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-37: Pacjent ma 17 lat, jest przytomny i zorientowany. Czyja zgoda jest wymagana na udzielenie świadczenia zdrowotnego zgodnie z art. 17 UPP?",
+      "duplicateOf": [
+        "qp-37"
+      ],
+      "duplicateList": "additional"
+    },
+    {
+      "pathId": "pulapki",
+      "lessonId": "l3",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Policjanci wzywają ZRM „P” do komisariatu wyłącznie po to, aby ratownik wystawił zaświadczenie o braku przeciwwskazań do umieszczenia zat…",
+      "correct": "C",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-38: Policjant prosi kierownika ZRM „P” o wystawienie zaświadczenia o braku przeciwwskazań do umieszczenia zatrzymanego w PDOZ. Jakie jest stanowisko prawa?",
+      "duplicateOf": [
+        "qp-38"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "pulapki",
+      "lessonId": "l4",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "Świadomy, pełnoletni pacjent po wysłuchaniu pełnej informacji o ryzyku zgonu podtrzymuje ustną odmowę transportu, ale mówi: „Nic wam nie…",
+      "correct": "B",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily",
+        "spoiler"
+      ],
+      "detail": "To samo zagadnienie co qp-39: Przytomny, logiczny dorosły po pełnej informacji o ryzyku zgonu odmawia transportu do SOR, ale odmawia też złożenia podpisu w KMCR. Czy jego odmowa jest skuteczna? Zdradza pulapki/l4/2. Odpowiedź i omówienie podają zapis czasu odmowy w KMCR co do sekundy.",
+      "duplicateOf": [
+        "qp-39"
+      ],
+      "duplicateList": "uzupelnienie",
+      "spoils": [
+        "pulapki/l4/2"
+      ]
+    },
+    {
+      "pathId": "pulapki",
+      "lessonId": "l6",
+      "quizIndex": 1,
+      "reason": "duplicate-daily",
+      "stemPreview": "ZRM „P” przyjeżdża do mieszkania i zastaje pacjenta z utrwalonymi plamami opadowymi oraz pełnym stężeniem pośmiertnym (zgon nastąpił wiel…",
+      "correct": "A",
+      "field": "quizzes",
+      "reasons": [
+        "duplicate-daily",
+        "spoiler"
+      ],
+      "detail": "To samo zagadnienie co qp-40: ZRM „P” przyjeżdża na miejsce i zastaje plamy opadowe oraz stężenie pośmiertne (zgon nastąpił przed przyjęciem zgłoszenia). Czy kierownik ZRM „P” wystawia kartę zgonu? Zdradza pulapki/l6/4. Omówienie podaje, że akcja medyczna rozpoczyna się w chwili przyjęcia zgłoszenia przez dyspozytora.",
+      "duplicateOf": [
+        "qp-40"
+      ],
+      "duplicateList": "uzupelnienie",
+      "spoils": [
+        "pulapki/l6/4"
+      ]
+    },
+    {
+      "pathId": "erc2025",
+      "lessonId": "l1",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Po trzech kolejnych wstrząsach u dorosłego nadal utrzymuje się VF, a elektrody w ułożeniu przednio-bocznym leżą prawidłowo. Co według ERC…",
+      "correct": "A",
+      "field": "quiz",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-05: U dorosłego utrzymuje się oporne VF po 3 kolejnych wyładowaniach mimo prawidłowo przyklejonych elektrod. Co zalecają opracowania oparte na ERC 2025?",
+      "duplicateOf": [
+        "qp-05"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "erc2025",
+      "lessonId": "l2",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Który sposób potwierdzenia, że rurka intubacyjna nie leży w przełyku, jest według ERC 2025 wymagany?",
+      "correct": "B",
+      "field": "quiz",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-07: Zaintubowałeś dorosłego pacjenta w NZK. Co jest obowiązkową metodą potwierdzenia prawidłowego położenia rurki dotchawiczej?",
+      "duplicateOf": [
+        "qp-07"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "erc2025",
+      "lessonId": "l3",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Dorosły w zatrzymaniu krążenia. Dwie próby uzyskania dostępu dożylnego nie powiodły się. Co według ERC 2025 jest rozsądne?",
+      "correct": "C",
+      "field": "quiz",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-06: Dorosły w NZK bez dostępu naczyniowego. Która kolejność uzyskiwania dostępu do podawania leków jest prawidłowa?",
+      "duplicateOf": [
+        "qp-06"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "erc2025",
+      "lessonId": "l4",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Dorosły z podejrzeniem anafilaksji ma obrzęk języka, świst wdechowy i spadek ciśnienia. Jakie jest pierwsze leczenie farmakologiczne wedł…",
+      "correct": "D",
+      "field": "quiz",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-41: Dorosły po użądleniu ze świstem wdechowym, pokrzywką i RR 75/45 mmHg. Jaki jest lek pierwszego rzutu, dawka i droga podania?",
+      "duplicateOf": [
+        "qp-41"
+      ],
+      "duplicateList": "uzupelnienie"
+    },
+    {
+      "pathId": "erc2025",
+      "lessonId": "l5",
+      "quizIndex": 0,
+      "reason": "duplicate-daily",
+      "stemPreview": "Jakie ułożenie elektrod do defibrylacji jest według ERC 2025 zalecane u dziecka o masie poniżej 25 kg?",
+      "correct": "A",
+      "field": "quiz",
+      "reasons": [
+        "duplicate-daily"
+      ],
+      "detail": "To samo zagadnienie co qp-14: Dziecko o masie ok. 18 kg w NZK. Jakie ułożenie elektrod defibrylatora i tryb AED są zalecane w pierwszej kolejności?",
+      "duplicateOf": [
+        "qp-14"
+      ],
+      "duplicateList": "uzupelnienie"
+    }
+  ],
+  "avoidTogetherInSameSession": [
+    {
+      "ids": [
+        "als/l9/0",
+        "torba/l4/0"
+      ],
+      "detail": "To samo pytanie o docelowe SpO₂ 94–98% po ROSC."
+    },
+    {
+      "ids": [
+        "als/l6/2",
+        "torba/l1/4"
+      ],
+      "detail": "Te same wskazania do wodorowęglanu sodu w NZK."
+    },
+    {
+      "ids": [
+        "als/l12/1",
+        "pulapki/l6/0"
+      ],
+      "detail": "Stwierdzenie zgonu i karta zgonu przy zgonie w trakcie akcji medycznej."
+    },
+    {
+      "ids": [
+        "qp-48",
+        "torba/l4/1"
+      ],
+      "detail": "Salbutamol 10–20 mg w ciężkiej hiperkaliemii."
+    },
+    {
+      "ids": [
+        "qp-48",
+        "urazy/l8/3"
+      ],
+      "detail": "Salbutamol 10–20 mg w ciężkiej hiperkaliemii."
+    },
+    {
+      "ids": [
+        "qp-47",
+        "torba/l2/3"
+      ],
+      "detail": "Siarczan magnezu 2 g w torsade de pointes."
+    },
+    {
+      "ids": [
+        "qp-39",
+        "pulapki/l4/2"
+      ],
+      "detail": "Zapis czasu odmowy co do sekundy."
+    },
+    {
+      "ids": [
+        "qp-35",
+        "pulapki/l5/0",
+        "pulapki/l5/1",
+        "pulapki/l5/2"
+      ],
+      "detail": "Zasady przymusu bezpośredniego; qp-35 obejmuje kilka elementów."
+    }
+  ],
+  "notesForDefibrillator": "Filtruj wyłącznie tymczasowe dolosowanie do Szybkiego quizu dnia; nie usuwaj pytań z lekcji Nauki. Użyj content/nauka-urazy-v3.json, który wczytuje tabs.js w buildzie -97. Pobieraj pytania tak jak lessonQuestions(): quizzes, a quiz tylko gdy quizzes jest puste lub go brak (5 lekcji highlight, pathId=erc2025). quizIndex liczony od 0. Przed scaleniem pul i przed uwzględnieniem powtórek odrzuć wpisy pasujące do klucza pathId + lessonId + quizIndex. Nadawaj unikalne ID w osobnej przestrzeni nazw, np. nauka-<pathId>-<lessonId>-<quizIndex>. Mapuj poprawną odpowiedź z klucza opcji (correct) na correctIndex. Zachowaj status „Treść do weryfikacji”, źródło i formułę ERC/PRC z nagłówka ścieżki. Po zmianie kolejności lub treści pytań wygeneruj listę ponownie."
+}

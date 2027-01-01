@@ -253,7 +253,13 @@ export function recordDailyQuizCompletion({ score, total, sessionLog = [], answe
     const trimmed = days.slice(-365);
     const protectedSet = new Set(Array.isArray(dq.protectedDays) ? dq.protectedDays : []);
     const cur = streakFromDays(new Set(trimmed), protectedSet, dateKey);
-    const mergedAnswered = [...new Set([...(Array.isArray(dq.answeredIds) ? dq.answeredIds : []), ...answeredIds])].slice(-200);
+    // Pełny zbiór unikalnych id; ponowiona odpowiedź trafia na koniec. Rozmiar ogranicza liczba pytań.
+    const currentAnswered = [...new Set(answeredIds || [])];
+    const currentSet = new Set(currentAnswered);
+    const mergedAnswered = [
+      ...new Set((Array.isArray(dq.answeredIds) ? dq.answeredIds : []).filter((id) => !currentSet.has(id))),
+      ...currentAnswered,
+    ];
     s.dailyQuiz = {
       ...dq,
       days: trimmed,

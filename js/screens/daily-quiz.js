@@ -1,11 +1,13 @@
 /**
  * Szybki quiz dnia — Moduł 1 (wg spec-quiz-przypomnienia-v1.md).
- * 60 pytań z content/quiz-przypomnienia.json (mapowanie options[] + correctIndex przed tasowaniem Fisher–Yates).
- * Priorytet powtórek błędów i nieodpowiedzianych pytań, seria dni Europe/Warsaw chroniona przez tryb po dyżurze.
+ * content/quiz-przypomnienia.json (mapowanie options[] + correctIndex przed tasowaniem Fisher–Yates).
+ * Najpierw pytania niewidziane, mieszane między działami; potem najdawniej widziane. Seria dni Europe/Warsaw.
  */
 import { h, icon } from "../ui.js";
 import { subScreen, go, loadJSON, runtime, openFeedback, plural } from "../core.js";
-import { shuffle, displayOrder } from "../shuffle.js";
+import { displayOrder } from "../shuffle.js";
+import { QUIZ_ENGINE_CONFIG } from "../quiz-config.js";
+import { dedupeQuestions, loadSupplementaryNauka, readQuizHistory, recordQuizShown, recordQuizWrong, selectDailyQuestions, tagOf } from "../quiz-selection.js";
 import { wenflAvatar, wenflReaction } from "../wenfloniusz.js";
 import {
   getState,
@@ -33,65 +35,77 @@ const AREA_TO_CAT = {
   urazy: "urazy",
 };
 
-/** Normalizuje 60 pytań z content/quiz-przypomnienia.json (options[] + correctIndex -> opcje z oryginalnym idx). */
+/** Normalizuje bank pytań dowolnej wielkości (options[] + correctIndex albo key -> opcje z oryginalnym idx). */
 export function normalizeQuizPool(data) {
   const list = Array.isArray(data?.questions) ? data.questions : [];
-  const meta = {
-    reviewLabel: str(data?.status) || REVIEW_LABEL,
-    disclaimer: str(data?.disclaimer) || EDU_NOTE,
-    ercFormula: str(data?.ercFormula) || ERC_FORMULA,
-    areas: Array.isArray(data?.areas) ? data.areas : [],
-  };
+  const declared = Array.isArray(data?.areas) ? data.areas : Array.isArray(data?.dzialy) ? data.dzialy : [];
+  const labels = new Map(declared.filter((a) => a && a.id).map((a) => [String(a.id), str(a.label) || String(a.id)]));
   const pool = [];
   for (const raw of list) {
     if (!raw || typeof raw !== "object") continue;
-    const id = str(raw.id);
+    const id = typeof raw.id === "number" ? String(raw.id) : str(raw.id);
     const question = str(raw.question);
     const opts = Array.isArray(raw.options)
-      ? raw.options.map((text, idx) => ({ idx, text: str(text) })).filter((o) => o.text)
+      ? raw.options.map((o, idx) => o && typeof o === "object"
+        ? { idx, id: str(o.key ?? o.id) || ("o" + (idx + 1)), key: str(o.key ?? o.id) || ("o" + (idx + 1)), text: str(o.text ?? o.label) }
+        : { idx, id: String(idx), key: String(idx), text: str(o) }).filter((o) => o.text)
       : [];
-    const correctIndex = Number.isInteger(raw.correctIndex) ? raw.correctIndex : -1;
-    if (!id || !question || opts.length < 2 || !opts.some((o) => o.idx === correctIndex)) continue;
+    let correct = null;
+    if (typeof raw.correct === "string") correct = opts.find((o) => o.key === raw.correct);
+    else if (Number.isInteger(raw.correctIndex)) correct = opts.find((o) => o.idx === raw.correctIndex);
+    if (!id || !question || opts.length < 2 || !correct) continue;
+    const area = tagOf(raw) || "bez-dzialu";
     pool.push({
       id,
-      reviewId: `qp-${id}`,
-      area: str(raw.area) || "als",
-      areaLabel: str(raw.areaLabel) || "Quiz dnia",
-      category: AREA_TO_CAT[raw.area] || "torba",
+      reviewId: "qp-" + id,
+      area,
+      tag: area,
+      areaLabel: str(raw.areaLabel ?? raw.tagLabel ?? raw.dzialLabel) || labels.get(area) || area,
+      category: AREA_TO_CAT[area] || (["torba", "pulapki"].includes(area) ? area : "torba"),
       question,
       options: opts,
-      correctIndex,
+      correctIndex: correct.idx,
+      correctKey: correct.key,
       explanation: str(raw.explanation),
       commonErrorNote: str(raw.commonErrorNote),
       source: str(raw.source),
     });
   }
+  const meta = {
+    reviewLabel: str(data?.status) || REVIEW_LABEL,
+    disclaimer: str(data?.disclaimer) || EDU_NOTE,
+    ercFormula: str(data?.ercFormula) || ERC_FORMULA,
+    areas: declared,
+  };
   return { meta, pool };
+}
+
+function areasForPool(declared, pool) {
+  const areas = [];
+  const known = new Set();
+  for (const a of declared || []) {
+    const n = pool.filter((q) => q.area === a.id).length;
+    if (n && !known.has(a.id)) {
+      areas.push({ ...a, count: n });
+      known.add(a.id);
+    }
+  }
+  for (const q of pool) {
+    if (known.has(q.area)) continue;
+    known.add(q.area);
+    areas.push({ id: q.area, label: q.areaLabel || q.area, count: pool.filter((x) => x.area === q.area).length });
+  }
+  return areas;
 }
 
 /**
  * Dobiera count pytań (3 lub 5):
- * 1) priorytet dla błędów w kolejce powtórek (reviews),
- * 2) następnie pytania nieodpowiadane wcześniej (poza answeredIds),
- * 3) reszta losowo bez powtórek (Fisher–Yates).
+ * 1) pytania jeszcze niewidziane, równomiernie między działami,
+ * 2) po ich wyczerpaniu najdawniej widziane.
+ * Błędy trafiają do osobnego trybu Powtórki.
  */
-export function pickDailyQuestions(pool, reviews = [], answeredIds = [], count = 5, areaFilter = "all", rng = () => Math.random()) {
-  const scoped = areaFilter && areaFilter !== "all" ? pool.filter((q) => q.area === areaFilter) : pool;
-  const reviewIds = new Set((reviews || []).map((r) => r.id));
-  const seenSet = new Set(answeredIds || []);
-
-  const due = shuffle(scoped.filter((q) => reviewIds.has(q.reviewId) || reviewIds.has(q.id)), rng)
-    .map((q) => ({ ...q, fromReview: true }));
-  const dueIds = new Set(due.map((q) => q.id));
-
-  const fresh = shuffle(scoped.filter((q) => !dueIds.has(q.id) && !seenSet.has(q.id)), rng)
-    .map((q) => ({ ...q, fromReview: false }));
-  const freshIds = new Set(fresh.map((q) => q.id));
-
-  const rest = shuffle(scoped.filter((q) => !dueIds.has(q.id) && !freshIds.has(q.id)), rng)
-    .map((q) => ({ ...q, fromReview: false }));
-
-  return [...due, ...fresh, ...rest].slice(0, Math.min(count, scoped.length));
+export function pickDailyQuestions(pool, reviews = [], answeredIds = [], count = 5, areaFilter = "all", rng = () => Math.random(), history = null) {
+  return selectDailyQuestions(pool, { reviews, answeredIds, count, areaFilter, rng: rng || (() => Math.random()), history });
 }
 
 /** Zawsze widoczne etykiety bezpieczeństwa i ERC 2025 (nigdy za ?recenzja=1). */
@@ -148,7 +162,7 @@ export function dailyQuizEntryCard(testid = "card-daily-quiz") {
 
   const streakBadgeText = streak.current > 0 ? `Seria: ${dni(streak.current)}` : "Zacznij serię";
   const reviewLine = reviewsCount > 0
-    ? `Zawiera ${reviewsCount} ${plural(reviewsCount, "pytanie", "pytania", "pytań")} z Twoich ostatnich błędów`
+    ? "Błędy do utrwalenia w Powtórkach: " + reviewsCount
     : "Same nowe pytania. Brak błędów do powtórki";
 
   return h("div", { class: "stack", style: { gap: "6px" } },
@@ -171,7 +185,24 @@ export function dailyQuizEntryCard(testid = "card-daily-quiz") {
 /* ---------------- Ekran Szybkiego quizu dnia ---------------- */
 export async function dailyQuizScreen(_, query) {
   const data = await loadJSON("./content/quiz-przypomnienia.json");
-  const { meta, pool } = normalizeQuizPool(data);
+  const base = normalizeQuizPool(data);
+  const meta = { ...base.meta };
+  const declared = [...meta.areas];
+  const collected = [...base.pool];
+  for (const file of QUIZ_ENGINE_CONFIG.additionalBanks || []) {
+    try {
+      const extra = normalizeQuizPool(await loadJSON(file));
+      collected.push(...extra.pool);
+      declared.push(...extra.meta.areas);
+    } catch (error) {
+      if (error?.code === "UPDATE_REQUIRED") throw error;
+      console.warn("Nie udało się wczytać dodatkowego banku quizu.", file);
+    }
+  }
+  const labels = Object.fromEntries(declared.map((a) => [a.id, str(a.label)]));
+  collected.push(...await loadSupplementaryNauka(loadJSON, QUIZ_ENGINE_CONFIG, labels));
+  const pool = dedupeQuestions(collected);
+  meta.areas = areasForPool(declared, pool);
   const body = h("div", { class: "stack lesson-rich", "data-testid": "dq-body" });
 
   let sessionLength = Number(query?.get("n")) === 3 ? 3 : 5;
@@ -245,9 +276,7 @@ export async function dailyQuizScreen(_, query) {
           h("span", { class: "overline grow" }, "Trening dzienny"),
           h("span", { class: "small muted tnum", "data-testid": "dq-pool-count" }, `Pula: ${pool.length} pytań`)),
         h("p", { class: "small" },
-          dueCount > 0
-            ? `Priorytetowo wstawimy ${Math.min(dueCount, sessionLength)} ${plural(Math.min(dueCount, sessionLength), "pytanie", "pytania", "pytań")} z powtórek błędów, a resztę dolosujemy z pytań nieodpowiadanych.`
-            : "Pytania losujemy z 60-pytaniowej bazy (6 obszarów ZRM). Błędne odpowiedzi trafiają do Powtórek."),
+            "Najpierw losujemy pytania jeszcze niewidziane, z różnych działów. Po wyczerpaniu puli wracają najdawniej widziane. Błędne odpowiedzi trafiają do Powtórek."),
         h("div", { class: "dq-stats-row", "data-testid": "dq-setup-streak" },
           h("div", { class: "dq-stat-box" },
             h("span", { class: "xs muted" }, "Aktualna seria"),
@@ -289,8 +318,17 @@ export async function dailyQuizScreen(_, query) {
 
   const startSession = () => {
     const s = getState();
-    qs = pickDailyQuestions(pool, s.reviews || [], s.dailyQuiz?.answeredIds || [], sessionLength, areaFilter);
+    qs = pickDailyQuestions(pool, s.reviews || [], s.dailyQuiz?.answeredIds || [], sessionLength, areaFilter, undefined, readQuizHistory());
     idx = 0;
+    if (!qs.length) {
+      runtime.inSession = false;
+      body.replaceChildren(
+        dailyQuizLabels(meta),
+        h("p", { class: "muted", "data-testid": "dq-empty" }, "Brak dostępnych pytań w tym wyborze na dziś. Błędne pytania możesz przećwiczyć w Powtórkach."),
+        h("button", { type: "button", class: "btn btn-outline btn-block", onclick: () => drawSetup() }, "Wróć do ustawień quizu"),
+      );
+      return;
+    }
     correctCount = 0;
     wrongCount = 0;
     sessionLog = [];
@@ -301,6 +339,7 @@ export async function dailyQuizScreen(_, query) {
   const drawQuestion = () => {
     if (idx >= qs.length) return drawSummary();
     const q = qs[idx];
+    recordQuizShown(q);
     const order = displayOrder(q.options, q); // Fisher–Yates przy każdym wyświetleniu; ocena po oryginalnym idx!
     const fb = h("div", { class: "stack", "aria-live": "polite" });
 
@@ -315,9 +354,13 @@ export async function dailyQuizScreen(_, query) {
         h("span", { class: "key" }, "ABCD"[pos] || String(pos + 1)),
         h("span", { class: "grow" }, o.text)));
 
+    let answered = false;
+    let advanced = false;
     const handleAnswer = (chosen, btn) => {
-      const ok = chosen.idx === q.correctIndex;
-      const correctOpt = q.options.find((x) => x.idx === q.correctIndex);
+      if (answered) return;
+      answered = true;
+      const ok = q.correctKey != null ? chosen.key === q.correctKey : chosen.idx === q.correctIndex;
+      const correctOpt = q.options.find((x) => q.correctKey != null ? x.key === q.correctKey : x.idx === q.correctIndex);
       opts.forEach((b) => {
         b.disabled = true;
         if (Number(b.dataset.optIdx) === q.correctIndex) b.classList.add("correct");
@@ -327,6 +370,7 @@ export async function dailyQuizScreen(_, query) {
       } else {
         wrongCount += 1;
         btn.classList.add("wrong");
+        recordQuizWrong(q);
         addReview({
           id: q.reviewId,
           kind: "fiszka",
@@ -367,11 +411,17 @@ export async function dailyQuizScreen(_, query) {
         q.source
           ? h("p", { class: "small lesson-source", "data-testid": "dq-source" }, h("b", {}, "Źródło: "), q.source)
           : null,
+        q.pathSourcesLabel && q.pathSourcesLabel !== q.source
+          ? h("p", { class: "small lesson-source", "data-testid": "dq-path-source" }, h("b", {}, "Źródła ścieżki: "), q.pathSourcesLabel)
+          : null,
+        q.contentStatus && q.contentStatus !== meta.reviewLabel
+          ? h("p", { class: "lesson-review", role: "note" }, q.contentStatus)
+          : null,
         h("button", {
           type: "button",
           class: "btn btn-filled btn-big btn-block",
           "data-testid": "dq-next",
-          onclick: () => { idx += 1; drawQuestion(); },
+          onclick: () => { if (advanced) return; advanced = true; idx += 1; drawQuestion(); },
         }, isLast ? "Zobacz podsumowanie" : `Następne pytanie (${idx + 2} z ${qs.length})`),
       );
       
@@ -424,7 +474,7 @@ export async function dailyQuizScreen(_, query) {
             h("b", { "data-testid": "dq-streak-today" }, "Zaliczony"))),
         wrongCount > 0
           ? h("p", { class: "small muted", "data-testid": "dq-errors-saved" },
-              `Błędne odpowiedzi (${wrongCount}) zostały zapisane w Powtórkach i wrócą z priorytetem w kolejnym quizie.`)
+              `Błędne odpowiedzi (${wrongCount}) zostały zapisane w Powtórkach. Dziś nie wrócą w Szybkim quizie dnia.`)
           : h("p", { class: "small muted" }, "Bez błędów w tej serii. Świetna robota!"),
         h("div", { class: "stack", style: { gap: "8px", marginTop: "4px" } },
           h("button", {
