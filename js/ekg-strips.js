@@ -124,15 +124,47 @@ function tracePath(svg, fn, { t0 = 0, t1, x0, baseY, cls = "ekg-trace", dt = 0.0
 }
 const tx = (x0, t) => x0 + t * 25 * U;
 
+/* ---------- nieograniczony sygnał tylko dla trybu ruchomego ----------
+ * Pobudzenia są wyznaczane na bieżąco z numeru pobudzenia i czasu. Nie ma sklejania odcinków:
+ * kolejne pobudzenie następuje po tym samym odstępie co w zapisie statycznym.
+ * Bufor jest osobny dla każdej listy; listy VT i AV III nie iterują same siebie zagnieżdżenie.
+ * Widok statyczny nie włącza tego trybu i zachowuje swoje skończone listy. */
+class MotionBeats extends Array {
+  constructor(start, step, map = null) {
+    super();
+    this.start = start;
+    this.step = step;
+    this.first = 0;
+    this.make = map;
+  }
+  atTime(t) {
+    // Załamki trwają krócej niż 1 s; zapas 1,5 s obejmuje także pomijalny ogon gaussowski SVT.
+    const lo = Math.max(0, Math.floor((t - this.start - 1.5) / this.step));
+    const hi = Math.floor((t - this.start + 1.5) / this.step);
+    if (lo === this.first && this.length === Math.max(0, hi - lo + 1) && this.ready) return this;
+    this.length = 0;
+    this.first = lo;
+    for (let k = lo; k <= hi; k++) {
+      const tk = this.start + k * this.step;
+      this.push(this.make ? this.make(tk, k) : tk);
+    }
+    this.ready = true;
+    return this;
+  }
+  forEach(cb) { for (let i = 0; i < this.length; i++) cb(this[i], this.first + i, this); }
+  some(cb) { for (let i = 0; i < this.length; i++) if (cb(this[i], this.first + i, this)) return true; return false; }
+}
+
 /* ---------- rytmy ---------- */
 /** Rytm zatokowy: P przed każdym QRS. */
-function sinusSignal({ bpm = 75, pr = 0.16, qrs = "narrow", pInv = false, st = 0, tAmp = 0.28, pOnT = false, qrsOpt = {}, start = 0.12 }) {
+function sinusSignal({ bpm = 75, pr = 0.16, qrs = "narrow", pInv = false, st = 0, tAmp = 0.28, pOnT = false, qrsOpt = {}, start = 0.12, endless = false }) {
   const rr = 60 / bpm;
   const beats = [];
   for (let tq = start + pr; tq < 30; tq += rr) beats.push(tq);
+  const live = endless ? new MotionBeats(start + pr, rr) : null;
   const fn = (t) => {
     let v = 0;
-    for (const tq of beats) {
+    for (const tq of (live ? live.atTime(t) : beats)) {
       const tp = tq - pr;
       v += pWave(t - tp, { inv: pInv, amp: pOnT ? 0.16 : 0.18 });
       if (qrs === "narrow") v += narrowQRS(t - tq, qrsOpt);
@@ -226,13 +258,14 @@ function afSignalLoop() {
   return afFromBeats(afBeats(3600));
 }
 
-function svtSignal() {
+function svtSignal(endless = false) {
   const rr = 60 / 180;
   const beats = [];
   for (let tq = 0.2; tq < 10; tq += rr) beats.push(tq);
+  const live = endless ? { q: new MotionBeats(0.2, rr) } : null;
   const fn = (t) => {
     let v = 0;
-    for (const tq of beats) {
+    for (const tq of (live ? live.q.atTime(t) : beats)) {
       v += narrowQRS(t - tq, { r: 1.05 });
       v -= g(t, tq + 0.1, 0.014, 0.09); // wsteczne P tuż za QRS (ujemne w II)
       v += tWave(t - (tq + 0.15), { amp: 0.12 });
@@ -242,7 +275,7 @@ function svtSignal() {
   return { fn, beats };
 }
 
-function vtSignal({ pvt = false } = {}) {
+function vtSignal({ pvt = false, endless = false } = {}) {
   const rr = 60 / (pvt ? 180 : 170);
   const beats = [];
   for (let tq = 0.15; tq < 10; tq += rr) beats.push(tq);
@@ -250,9 +283,10 @@ function vtSignal({ pvt = false } = {}) {
   const pPeriod = 60 / 80;
   const pTimes = [];
   for (let tp = 0.05; tp < 10; tp += pPeriod) pTimes.push(tp);
+  const live = endless ? { q: new MotionBeats(0.15, rr), p: new MotionBeats(0.05, pPeriod) } : null;
   const fn = (t) => {
     let v = 0;
-    beats.forEach((tq, i) => {
+    (live ? live.q.atTime(t) : beats).forEach((tq, i) => {
       if (i === captureIdx) {
         v += narrowQRS(t - tq, { r: 0.9 });
         v += tWave(t - (tq + 0.15), { amp: 0.2 });
@@ -261,9 +295,9 @@ function vtSignal({ pvt = false } = {}) {
         v += tWave(t - (tq + 0.17), { amp: -0.3, inv: false });
       }
     });
-    if (!pvt) for (const tp of pTimes) {
+    if (!pvt) for (const tp of (live ? live.p.atTime(t) : pTimes)) {
       // niezależne P — pomijamy te ukryte w QRS
-      const hidden = beats.some((tq, i) => tq - 0.03 < tp + 0.05 && tp < tq + (i === captureIdx ? 0.09 : 0.17));
+      const hidden = (live ? live.q.atTime(t) : beats).some((tq, i) => tq - 0.03 < tp + 0.05 && tp < tq + (i === captureIdx ? 0.09 : 0.17));
       if (!hidden) v += pWave(t - tp, { amp: 0.14 });
     }
     return v;
@@ -287,19 +321,22 @@ function tdpPreSignal() {
 }
 
 /** TdP: napad. */
-function tdpSignal() {
+function tdpSignal(endless = false) {
   const rr = 0.27;
   const beats = [];
   for (let tq = 0.08; tq < 10; tq += rr) beats.push(tq);
   const envPeriod = 2.4;
+  const live = endless ? { q: new MotionBeats(0.08, rr) } : null;
   const fn = (t) => {
     let v = 0;
-    for (const tq of beats) {
+    for (const tq of (live ? live.q.atTime(t) : beats)) {
       const e = Math.sin((2 * Math.PI * (tq + 0.07)) / envPeriod);
       const a = 1.25 * e;
       if (t >= tq && t <= tq + 0.19) {
         const x = (t - tq) / 0.19;
-        v += a * Math.sin(Math.PI * x) ** 1.1;
+        // Błąd zaokrąglenia na końcu zespołu może dać sin < 0; w ruchu zwracamy wtedy 0 zamiast NaN.
+        const sn = Math.sin(Math.PI * x);
+        v += a * (live ? Math.max(0, sn) : sn) ** 1.1;
       }
     }
     return v;
@@ -307,27 +344,29 @@ function tdpSignal() {
   return { fn, beats, envPeriod };
 }
 
-function aflSignal() {
+function aflSignal(endless = false) {
   const rr = 0.4;
   const beats = [];
   for (let tq = 0.3; tq < 10; tq += rr) beats.push(tq);
+  const live = endless ? { q: new MotionBeats(0.3, rr) } : null;
   const fn = (t) => {
     let v = flutterWave(t);
-    for (const tq of beats) v += narrowQRS(t - tq, { r: 1.0 });
+    for (const tq of (live ? live.q.atTime(t) : beats)) v += narrowQRS(t - tq, { r: 1.0 });
     return v;
   };
   return fn;
 }
 
-function mobitz1Signal() {
+function mobitz1Signal(endless = false) {
   const pp = 0.8;
   const pTimes = [];
   for (let tp = 0.1; tp < 10; tp += pp) pTimes.push(tp);
   const prs = [0.16, 0.26, 0.34, null];
   const cond = pTimes.map((tp, i) => ({ tp, pr: prs[i % 4] }));
+  const live = endless ? { p: new MotionBeats(0.1, pp, (tp, i) => ({ tp, pr: prs[i % 4] })) } : null;
   const fn = (t) => {
     let v = 0;
-    for (const { tp, pr } of cond) {
+    for (const { tp, pr } of (live ? live.p.atTime(t) : cond)) {
       v += pWave(t - tp);
       if (pr != null) { v += narrowQRS(t - (tp + pr)); v += tWave(t - (tp + pr + 0.14), { amp: 0.25 }); }
     }
@@ -336,35 +375,41 @@ function mobitz1Signal() {
   return { fn, cond, pp };
 }
 
-function mobitz2Signal() {
+function mobitz2Signal(endless = false) {
   const pp = 0.75;
   const pTimes = [];
   for (let tp = 0.1; tp < 10; tp += pp) pTimes.push(tp);
   const pr = 0.18;
   const droppedIdx = new Set([2, 5]);
+  // Tryb ruchomy powtarza wzorzec z widocznego paska statycznego: dwa przewodzone P, potem wypadnięcie.
+  // Odstęp między pierwszymi wypadnięciami wyznacza długość cyklu.
+  const motionCycle = endless ? [...droppedIdx][1] - [...droppedIdx][0] : 0;
+  const motionDropped = endless ? new Set([...droppedIdx].map((i) => i % motionCycle)) : null;
+  const live = endless ? { p: new MotionBeats(0.1, pp) } : null;
   const fn = (t) => {
     let v = 0;
-    pTimes.forEach((tp, i) => {
+    (live ? live.p.atTime(t) : pTimes).forEach((tp, i) => {
       v += pWave(t - tp);
-      if (!droppedIdx.has(i)) { v += wideQRS(t - (tp + pr), { dur: 0.14, amp: 1.0, notch: true }); v += tWave(t - (tp + pr + 0.16), { amp: -0.22 }); }
+      if (!(live ? motionDropped.has(i % motionCycle) : droppedIdx.has(i))) { v += wideQRS(t - (tp + pr), { dur: 0.14, amp: 1.0, notch: true }); v += tWave(t - (tp + pr + 0.16), { amp: -0.22 }); }
     });
     return v;
   };
   return { fn, pTimes, pr, droppedIdx };
 }
 
-function av3Signal() {
+function av3Signal(endless = false) {
   const pp = 60 / 90, rr = 60 / 35;
   const pTimes = [], qTimes = [];
   for (let tp = 0.08; tp < 10; tp += pp) pTimes.push(tp);
   for (let tq = 0.45; tq < 10; tq += rr) qTimes.push(tq);
+  const live = endless ? { p: new MotionBeats(0.08, pp), q: new MotionBeats(0.45, rr) } : null;
   const fn = (t) => {
     let v = 0;
-    for (const tp of pTimes) {
-      const hidden = qTimes.some((tq) => tq - 0.02 < tp + 0.05 && tp < tq + 0.16);
+    for (const tp of (live ? live.p.atTime(t) : pTimes)) {
+      const hidden = (live ? live.q.atTime(t) : qTimes).some((tq) => tq - 0.02 < tp + 0.05 && tp < tq + 0.16);
       if (!hidden) v += pWave(t - tp, { amp: 0.17 });
     }
-    for (const tq of qTimes) { v += wideQRS(t - tq, { dur: 0.16, amp: 1.0, dir: 1 }); v += tWave(t - (tq + 0.18), { amp: -0.25 }); }
+    for (const tq of (live ? live.q.atTime(t) : qTimes)) { v += wideQRS(t - tq, { dur: 0.16, amp: 1.0, dir: 1 }); v += tWave(t - (tq + 0.18), { amp: -0.25 }); }
     return v;
   };
   return { fn, pTimes, qTimes };
@@ -372,11 +417,12 @@ function av3Signal() {
 
 const vfMainSignal = (t) => vfSignal(t);
 
-function pvtSignal() {
+function pvtSignal(endless = false) {
   const rr = 60 / 180;
   const beats = [];
   for (let tq = 0.15; tq < 10; tq += rr) beats.push(tq);
-  const fn = (t) => { let v = 0; for (const tq of beats) { v += wideQRS(t - tq, { dur: 0.16, amp: 1.15 }); v += tWave(t - (tq + 0.17), { amp: -0.3 }); } return v; };
+  const live = endless ? { q: new MotionBeats(0.15, rr) } : null;
+  const fn = (t) => { let v = 0; for (const tq of (live ? live.q.atTime(t) : beats)) { v += wideQRS(t - tq, { dur: 0.16, amp: 1.15 }); v += tWave(t - (tq + 0.17), { amp: -0.3 }); } return v; };
   return fn;
 }
 
@@ -393,21 +439,21 @@ function asystoleSignal() {
  * Zapisy 12-odprowadzeniowe (STEMI) nie mają wpisu — pozostają wyłącznie statyczne.
  */
 export const EKG_MOTION = {
-  "ekg-rytm-zatokowy": { fn: () => sinusSignal({ bpm: 75, pr: 0.16 }).fn, mainH: 52, baseY: 30 },
-  "ekg-bradykardia-zatokowa": { fn: () => sinusSignal({ bpm: 45, pr: 0.16, start: 0.2 }).fn, mainH: 44, baseY: 27, inset: "below" },
-  "ekg-tachykardia-zatokowa": { fn: () => sinusSignal({ bpm: 125, pr: 0.14, start: 0.1 }).fn, mainH: 40, baseY: 27, inset: "below" },
-  "ekg-svt": { fn: () => svtSignal().fn, mainH: 44, baseY: 29 },
-  "ekg-vt": { fn: () => vtSignal().fn, mainH: 50, baseY: 30 },
-  "ekg-tdp": { fn: () => tdpSignal().fn, mainH: 46, baseY: 24, inset: "above", mainTop: 46 },
+  "ekg-rytm-zatokowy": { fn: () => sinusSignal({ bpm: 75, pr: 0.16, endless: true }).fn, period: 60 / 75, mainH: 52, baseY: 30 },
+  "ekg-bradykardia-zatokowa": { fn: () => sinusSignal({ bpm: 45, pr: 0.16, start: 0.2, endless: true }).fn, period: 60 / 45, mainH: 44, baseY: 27, inset: "below" },
+  "ekg-tachykardia-zatokowa": { fn: () => sinusSignal({ bpm: 125, pr: 0.14, start: 0.1, endless: true }).fn, period: 60 / 125, mainH: 40, baseY: 27, inset: "below" },
+  "ekg-svt": { fn: () => svtSignal(true).fn, period: 60 / 180, mainH: 44, baseY: 29 },
+  "ekg-vt": { fn: () => vtSignal({ endless: true }).fn, period: 6, mainH: 50, baseY: 30 },
+  "ekg-tdp": { fn: () => tdpSignal(true).fn, period: 21.6, mainH: 46, baseY: 24, inset: "above", mainTop: 46 },
   "ekg-af": { fn: () => afSignalLoop(), mainH: 46, baseY: 28, inset: "below" },
-  "ekg-afl": { fn: () => aflSignal(), mainH: 46, baseY: 29 },
-  "ekg-blok-av-1": { fn: () => sinusSignal({ bpm: 70, pr: 0.3, start: 0.1 }).fn, mainH: 44, baseY: 29 },
-  "ekg-blok-av-2-mobitz1": { fn: () => mobitz1Signal().fn, mainH: 48, baseY: 30 },
-  "ekg-blok-av-2-mobitz2": { fn: () => mobitz2Signal().fn, mainH: 48, baseY: 30 },
-  "ekg-blok-av-3": { fn: () => av3Signal().fn, mainH: 48, baseY: 30 },
+  "ekg-afl": { fn: () => aflSignal(true), period: 0.4, mainH: 46, baseY: 29 },
+  "ekg-blok-av-1": { fn: () => sinusSignal({ bpm: 70, pr: 0.3, start: 0.1, endless: true }).fn, period: 60 / 70, mainH: 44, baseY: 29 },
+  "ekg-blok-av-2-mobitz1": { fn: () => mobitz1Signal(true).fn, period: 3.2, mainH: 48, baseY: 30 },
+  "ekg-blok-av-2-mobitz2": { fn: () => mobitz2Signal(true).fn, period: 2.25, mainH: 48, baseY: 30 },
+  "ekg-blok-av-3": { fn: () => av3Signal(true).fn, period: 12, mainH: 48, baseY: 30 },
   "ekg-vf": { fn: () => vfMainSignal, mainH: 38, baseY: 27, inset: "below" },
-  "ekg-pvt": { fn: () => pvtSignal(), mainH: 40, baseY: 26, inset: "below" },
-  "ekg-pea": { fn: () => sinusSignal({ bpm: 48, pr: 0.16, start: 0.2, qrsOpt: { r: 1.0 } }).fn, mainH: 46, baseY: 28 },
+  "ekg-pvt": { fn: () => pvtSignal(true), period: 60 / 180, mainH: 40, baseY: 26, inset: "below" },
+  "ekg-pea": { fn: () => sinusSignal({ bpm: 48, pr: 0.16, start: 0.2, qrsOpt: { r: 1.0 }, endless: true }).fn, period: 60 / 48, mainH: 46, baseY: 28 },
   "ekg-asystolia": { fn: () => asystoleSignal().fn, mainH: 40, baseY: 26, inset: "below" },
 };
 
