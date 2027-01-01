@@ -55,16 +55,16 @@ async function shot(page,name,locator=null){
  if(locator)await locator.evaluate(e=>e.scrollIntoView({block:"center"}));
  else await page.evaluate(()=>window.scrollTo(0,0));
  await page.waitForTimeout(250);
- const base=name+"-v7-360-"+ver;
+ const base=name+"-v8-360-"+ver;
  let file=path.join(OUT,base+".png");
  for(let i=2;fs.existsSync(file);i++)file=path.join(OUT,base+"-"+i+".png");
  fs.writeFileSync(file,await page.screenshot(),{flag:"wx"});
  console.log("ZRZUT "+file);
 }
-check("MD5 Nauki v7",naukaRelative==="content/nauka-urazy-v7.json"&&crypto.createHash("md5").update(fs.readFileSync(path.join(root,naukaRelative))).digest("hex")==="be0b8ed2dccce11757e1991f8f25400c");
+check("MD5 Nauki v8",naukaRelative==="content/nauka-urazy-v8.json"&&crypto.createHash("md5").update(fs.readFileSync(path.join(root,naukaRelative))).digest("hex")==="5e7b05d0b8ac07dbed9562403ae32812");
 check("MD5 quizu v1.3",crypto.createHash("md5").update(fs.readFileSync(path.join(root,"content/quiz-przypomnienia.json"))).digest("hex")==="25f0310c8e7ae1f536f8245813e11464");
 const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-check("precache Nauki z konfiguracji",sw.includes('"'+naukaUrl+'"')&&!sw.includes('"./content/nauka-urazy-v3.json"')&&!sw.includes("nauka-urazy-v4.json")&&!fs.existsSync(path.join(root,"content/nauka-urazy-v4.json"))&&!sw.includes("nauka-urazy-v5.json")&&!fs.existsSync(path.join(root,"content/nauka-urazy-v5.json"))&&!sw.includes("nauka-urazy-v6.json")&&!fs.existsSync(path.join(root,"content/nauka-urazy-v6.json"))&&!fs.existsSync(path.join(root,"content/lekcja-hipotermia-v1.1.json")));
+check("precache Nauki z konfiguracji",sw.includes('"'+naukaUrl+'"')&&!sw.includes('"./content/nauka-urazy-v3.json"')&&!sw.includes("nauka-urazy-v4.json")&&!fs.existsSync(path.join(root,"content/nauka-urazy-v4.json"))&&!sw.includes("nauka-urazy-v5.json")&&!fs.existsSync(path.join(root,"content/nauka-urazy-v5.json"))&&!sw.includes("nauka-urazy-v6.json")&&!fs.existsSync(path.join(root,"content/nauka-urazy-v6.json"))&&!sw.includes("nauka-urazy-v7.json")&&!fs.existsSync(path.join(root,"content/nauka-urazy-v7.json"))&&!fs.existsSync(path.join(root,"content/lekcja-hipotermia-v1.1.json")));
 {
  const q56=quiz.questions.find(q=>q.id==="qp-56"),q57=quiz.questions.find(q=>q.id==="qp-57");
  check("qp-56: poprawiona treść i correctIndex 3",q56.correctIndex===3&&q56.options[3]==="1 mg i.v. jeden raz, chyba że planowane jest natychmiastowe ECPR"&&q56.question==="Pacjent w NZK z głęboką hipotermią (temperatura głęboka 27°C) i rytmem VF. Jak według ERC 2025 podajesz adrenalinę?",q56);
