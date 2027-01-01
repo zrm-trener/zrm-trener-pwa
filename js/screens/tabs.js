@@ -10,6 +10,7 @@ import { lekiPanel, lekCardScreen, loadLeki } from "./wiedza.js";
 import { algorytmyPanel, algorytmDetailScreen, loadAlgorytmy } from "./algorytmy.js";
 import { objawyPanel } from "./objawy.js";
 import { badaniaPanel } from "./badania.js";
+import { lessonIllustration, hasLessonIllustration } from "../lesson-illustrations.js";
 import { ekgPanel } from "./wiedza-ekg.js";
 import { dailyQuizEntryCard } from "./daily-quiz.js";
 import { prasowkaStartCard } from "./prasowka.js";
@@ -184,6 +185,7 @@ function lessonSections(l) {
     if (typeof s === "string") return { heading: "", paragraphs: [s], bullets: [] };
     if (!s || typeof s !== "object") return null;
     return {
+      ...(typeof s.id === "string" ? { id: s.id } : {}),
       heading: str(s.heading ?? s.title),
       paragraphs: arr(s.paragraphs ?? s.text ?? s.body).map(str).filter(Boolean),
       bullets: arr(s.bullets ?? s.items ?? s.points).map((b) => (typeof b === "object" ? str(b?.text) : str(b))).filter(Boolean),
@@ -302,12 +304,13 @@ function richLessonScreen(n, p, l) {
     ...sections.map((s, i) => !kc && /^co się zmieniło/i.test(s.heading) ? h("aside", { class: "lesson-key", role: "note", "data-testid": "lesson-keychange" },
       h("p", { class: "overline" }, s.heading), s.paragraphs.map((t) => h("p", {}, t)),
       s.bullets.length ? h("ul", { class: "lesson-list" }, s.bullets.map((b) => h("li", {}, b))) : null)
-    : h("section", { class: "card lesson-section", "data-testid": `lesson-section-${i + 1}` },
+    : h("section", { class: "card lesson-section" + (hasLessonIllustration(p, l, s) ? " lesson-section-illustrated" : ""), "data-testid": `lesson-section-${i + 1}` },
       s.heading ? (/pułapk|uwaga|ostrzeż/i.test(s.heading)
         ? h("div", { class: "wenfl-note", "data-testid": "wenfl-lesson-warning" }, wenflAvatar("uwaga", 52), h("h2", { class: "h3 lesson-h wenfl-note__text" }, s.heading))
         : h("h2", { class: "h3 lesson-h" }, s.heading)) : null,
       s.paragraphs.map((t) => h("p", {}, t)),
-      s.bullets.length ? h("ul", { class: "lesson-list" }, s.bullets.map((b) => h("li", {}, b))) : null)),
+      s.bullets.length ? h("ul", { class: "lesson-list" }, s.bullets.map((b) => h("li", {}, b))) : null,
+      lessonIllustration(p, l, s))),
     kc ? h("aside", { class: "lesson-key", role: "note", "data-testid": "lesson-keychange" },
       h("p", { class: "overline" }, kc.title), kc.paragraphs.map((t) => h("p", {}, t)),
       kc.bullets.length ? h("ul", { class: "lesson-list" }, kc.bullets.map((b) => h("li", {}, b))) : null) : null,

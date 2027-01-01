@@ -39,6 +39,7 @@ const ASSETS = [
   "./js/backend.js",
   "./js/screens/onboarding.js",
   "./js/screens/tabs.js",
+  "./js/lesson-illustrations.js",
   "./js/screens/wiedza.js",
   "./js/screens/scenario.js",
   "./js/screens/steps.js",
@@ -332,6 +333,8 @@ const ASSETS = [
   "./icons/monochrome-512.png",
   "./icons/logo-poziome-jasny-v13.svg",
   "./icons/logo-poziome-ciemny-v13.svg",
+  "./ilustracje/regula-dziewiatek-jasny-v1.1.svg",
+  "./ilustracje/regula-dziewiatek-ciemny-v1.1.svg",
 ];
 
 const APP_RELEASE = CACHE_VERSION.replace("zrm-trener-", "");
