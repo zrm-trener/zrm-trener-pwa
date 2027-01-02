@@ -840,7 +840,7 @@ export function renderBag(node, snap, api, helpers) {
           h("p", { class: "small" }, h("b", {}, name)), det,
           [h("p", { class: "small", id: `dq-${it.id}` }, shownItem(it.id).doseStep.question || "Dawka i droga podania"),
               h("div", { class: "ix-list", role: "group", "aria-labelledby": `dq-${it.id}` },
-                (helpers.order ? helpers.order(`dose:${it.id}`, it.doseStep.options, it.doseStep) : helpers.seeded(it.doseStep.options, `${it.id}:${s.startedAt ?? ""}`)).filter((o) => studentDoseLabel(it.id, o.id) || !o.label).map((o) => h("button", { class: "ix-btn", type: "button", "data-testid": `dose-${it.id}-${o.id}`, "aria-pressed": d.doseId === o.id ? "true" : "false", onclick: () => api.act((e) => toggleDoseSelection(e, it.id, o.id)) }, (d.doseId === o.id ? "✓ " : "") + studentDoseLabel(it.id, o.id))))]);
+                (helpers.order ? helpers.order(`dose:${it.id}`, it.doseStep.options, it.doseStep) : helpers.seeded(it.doseStep.options, `${it.id}:${s.startedAt ?? ""}`)).filter((o) => studentDoseLabel(it.id, o.id) || !o.label).map((o) => h("button", { class: "ix-btn", type: "button", "data-testid": `dose-${it.id}-${o.id}`, "data-dose-option": "true", "aria-pressed": d.doseId === o.id ? "true" : "false", onclick: () => api.act((e) => toggleDoseSelection(e, it.id, o.id)) }, studentDoseLabel(it.id, o.id))))]);
       }) : [h("p", { class: "xs muted" }, "Nie wybrano jeszcze żadnego leku.")]));
       pendingRestore = restoreView;
     }

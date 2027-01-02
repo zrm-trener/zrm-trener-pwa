@@ -232,9 +232,13 @@ try {
    delete a.explanation;delete a.feedback;delete a.debrief;
    delete b.explanation;b.feedback=b.debrief||'Treść feedbacku z karty testowej.';
    const actions=[['pick',a.id],['undo',a.id],['pick',b.id]];
-   const expected=[entry(b,'timeout')];
+   const expected=[{id:b.id,label:b.label||b.name||'',kind:'timeout',status:labels.timeout,explanation:b.feedback}];
    const R=compare('brak wyjaśnienia i fallback feedback',sc,'krok-3',actions,'timeout',expected);
-   check('brak wyjaśnienia: brak pustego pola w danych',!('explanation' in (R.state.history[0].consideredDrugs||[]).find(x=>x.id===a.id)));
+   check('brak wyjaśnienia: wycofany lek nie tworzy wpisu',!(R.state.history[0].consideredDrugs||[]).some(x=>x.id===a.id));
+   {
+     const E=run(newEngine,sc,'krok-3',[['pick',a.id]],'timeout');
+     check('brak wyjaśnienia: brak pustego pola w danych',!('explanation' in (E.state.history[0].consideredDrugs||[]).find(x=>x.id===a.id)));
+   }
    await renderCheck('brak wyjaśnienia i fallback feedback',R,expected,null);
  }
  check('brak błędów JS',errors.length===0,errors.join(' | '));
