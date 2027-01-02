@@ -774,13 +774,7 @@ export function createEngine(scenario, options = {}) {
         }
       }
     }
-    for (const id of current.withdrawnDrugs || []) {
-      if (seen.has(id)) continue;
-      const it = items.find((x) => x.id === id);
-      if (selected.some((d) => d.itemId === id && it && (!needsDose(it) || d.doseId))) continue;
-      add(it, "withdrawn");
-      seen.add(id);
-    }
+    // Wycofane przed zatwierdzeniem wybory nie trafiają do omówienia (także ze starszych zapisanych sesji).
     return out;
   }
 
@@ -855,6 +849,8 @@ export function createEngine(scenario, options = {}) {
     const lad = scenario.engineRules?.deteriorationLadder || {};
     if (!ladder || !arr || arrested || !node || isAlsNode(node) || node.type === "oxygenTherapy") return;
     if (lad.nzkMidStepInEveryStep === false && node.type !== "drugSelection") return;
+    // Przed zatwierdzeniem wybór leku można zmienić; ocena i konsekwencje następują przy zatwierdzeniu.
+    if (node.type === "drugSelection") return;
     const res = evaluateInteractive(node, work, { variant, el: elapsed(nowFn()), transitions, timedOut: false, schema, engineRules: scenario.engineRules, scenarioId: scenario.id, nodeId });
     const onlyCrit = lad.nzkMidStepOnlyOnCritical !== false;
     const committed = res.errors.filter((e) => !["skip", "group", "missing", "overLimit"].includes(e.kind) && (onlyCrit ? e.severity === "krytyczny" : (e.severity === "krytyczny" || e.severity === "niekrytyczny")));
@@ -1002,6 +998,7 @@ export function createEngine(scenario, options = {}) {
       revealed = new Set(r.ext.revealed || []);
       frozen = r.ext.frozen || {};
       work = { ...emptyWork(), ...(r.ext.work || {}) };
+      if (phase === "decision") delete work.withdrawnDrugs;
       pendingLater = r.ext.pendingLater || null;
       carry = r.ext.carry && typeof r.ext.carry === "object" && r.ext.carry.values ? { stage: Number(r.ext.carry.stage) || 0, values: { ...r.ext.carry.values } } : null;
     }
@@ -1025,13 +1022,14 @@ export function createEngine(scenario, options = {}) {
 
   /** Opóźnienie monitora po zmianie tlenu (P09-26): już w kroku 2; reszta przenosi się do następnego, jeśli krok zamknięto wcześniej. */
   function startOxygenHold(node) {
+    hold = null;
     if (!work.device || work.flow == null) return;
     const d = (node.devices || []).find((x) => x.id === work.device);
     const after = afterFor(bandFor(d, work.flow), variant);
     if (!after) return;
     const el = elapsed(nowFn());
-    const shown = (hold && el < hold.ms) ? hold.params : (hold?.after ? overlay(livePatient(nowFn()), hold.after, schema) : livePatient(nowFn()));
-    hold = { ms: el + monitorDelaySec * 1000, params: shown, after, totalSec: monitorDelaySec };
+    // Punktem wyjścia jest stan bez wcześniejszych, niezatwierdzonych ustawień tlenu.
+    hold = { ms: el + monitorDelaySec * 1000, params: livePatient(nowFn()), after, totalSec: monitorDelaySec };
   }
 
   return {
@@ -1153,13 +1151,19 @@ export function createEngine(scenario, options = {}) {
     },
     setSchema(schemaId) {
       return act("handover", (node) => {
+        if (schemaId == null) { work.schema = null; return; }
         if (!(node.schemaOptions || []).some((x) => x.id === schemaId)) throw new ScenarioError(`Nieznany schemat „${schemaId}”.`);
         work.schema = schemaId;
       });
     },
-    /** oxygenTherapy: sposób podania i przepływ można zmieniać do zatwierdzenia (readjust). */
+    /** oxygenTherapy: sposób podania i przepływ można odznaczać i zmieniać do zatwierdzenia. */
     setDevice(deviceId) {
       return act("oxygenTherapy", (node) => {
+        if (deviceId == null) {
+          work.device = null;
+          work.flow = null;
+          return;
+        }
         const d = (node.devices || []).find((x) => x.id === deviceId);
         if (!d) throw new ScenarioError(`Nieznany sposób podania „${deviceId}”.`);
         work.device = deviceId;
@@ -1168,21 +1172,26 @@ export function createEngine(scenario, options = {}) {
     },
     setFlow(value) {
       return act("oxygenTherapy", (node) => {
+        if (value == null) { work.flow = null; return; }
         const d = (node.devices || []).find((x) => x.id === work.device) || null;
         const v = Number(value);
         if (!flowValues(node, d).includes(v)) throw new ScenarioError(`Przepływ ${value} nie jest dostępny na pokrętle.`);
         work.flow = v;
       });
     },
-    /** drugSelection: wybór ampułki (podanego leku nie da się cofnąć). Limit na ekranie tylko gdy selection.enforceOnScreen !== false i jest maxItems. */
+    /** drugSelection: lek lub płyn przed zatwierdzeniem. Kroki wielokrotne pozwalają dodawać pozycje do limitu; po osiągnięciu limitu nowa pozycja zamienia ostatnią. */
     pickDrug(itemId) {
       act("drugSelection", (node) => {
         const it = (node.items || []).find((x) => x.id === itemId);
         if (!it) throw new ScenarioError(`Nieznana ampułka „${itemId}”.`);
         if (work.drugs.some((d) => d.itemId === itemId)) return;
         const max = node.selection?.enforceOnScreen === false ? null : node.selection?.maxItems;
-        const counted = work.drugs.filter((d) => !(node.items.find((x) => x.id === d.itemId)?.neutral)).length;
-        if (!it.neutral && max && counted >= max) return;
+        const countedItems = work.drugs.filter((d) => !(node.items.find((x) => x.id === d.itemId)?.neutral));
+        if (!it.neutral && max && countedItems.length >= max) {
+          const last = countedItems[countedItems.length - 1];
+          work.drugs = work.drugs.map((d) => d === last ? { itemId, doseId: null } : d);
+          return;
+        }
         work.drugs.push({ itemId, doseId: null });
       });
       // pozycja ustawiająca wariant (karta 10: metamizol) = natychmiastowe przejście do gałęzi, bez dalszego wyboru leków (krok-2.scoring)
@@ -1200,22 +1209,18 @@ export function createEngine(scenario, options = {}) {
         const it = (node.items || []).find((x) => x.id === itemId);
         const d = work.drugs.find((x) => x.itemId === itemId);
         if (!it || !d || !needsDose(it)) throw new ScenarioError(`Ampułka „${itemId}” nie ma podkroku dawki albo nie została wybrana.`);
+        if (doseId == null) { d.doseId = null; return; }
         if (!it.doseStep.options.some((o) => o.id === doseId)) throw new ScenarioError(`Nieznana opcja dawki „${doseId}”.`);
-        if (d.doseId) return; // dawka podana — bez zmiany
         d.doseId = doseId;
       });
     },
-    /** Cofnięcie wyboru ampułki przed wybraniem dawki. */
+    /** Cofnięcie wyboru leku lub płynu (także z dawką i drogą) przed zatwierdzeniem, bez wpływu na ocenę i omówienie. */
     removeDrug(itemId) {
       return act("drugSelection", (node) => {
         const d = work.drugs.find((x) => x.itemId === itemId);
         const it = (node.items || []).find((x) => x.id === itemId);
-        if (!d || !it || !needsDose(it) || d.doseId) return;
+        if (!d || !it) return;
         work.drugs = work.drugs.filter((x) => x.itemId !== itemId);
-        if (!it.correct && !it.neutral) {
-          const withdrawn = work.withdrawnDrugs || [];
-          if (!withdrawn.includes(itemId)) work.withdrawnDrugs = [...withdrawn, itemId];
-        }
       });
     },
     /** Zakończenie kroku interaktywnego (finish / confirm). */
