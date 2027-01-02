@@ -16,24 +16,6 @@
       "title": "Algorytm 2 — opracowanie własne",
       "subtitle": "oparte na wytycznych ERC 2025 · [makieta]",
       "icon": "algo"
-    },
-    {
-      "id": "druk-alg",
-      "group": "Do druku",
-      "filter": "druk",
-      "title": "Karty algorytmów (A4)",
-      "subtitle": "druk z przeglądarki, działa offline",
-      "icon": "print",
-      "print": true
-    },
-    {
-      "id": "druk-omowienia",
-      "group": "Do druku",
-      "filter": "druk",
-      "title": "Twoje omówienia",
-      "subtitle": "eksport debriefu (tekst / druk do PDF)",
-      "icon": "doc",
-      "route": "#/postepy"
     }
   ]
 }

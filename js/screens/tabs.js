@@ -445,11 +445,15 @@ export function examScreen() {
 }
 
 /* ---------------- Wiedza ---------------- */
-const WIEDZA_SEGMENTS = [["algorytmy", "Algorytmy"], ["leki", "Leki"], ["objawy", "Objawy"], ["badania", "Badania"], ["ekg", "EKG"], ["druk", "Do druku"]];
+const WIEDZA_SEGMENTS = [["algorytmy", "Algorytmy"], ["leki", "Leki"], ["objawy", "Objawy"], ["badania", "Badania"], ["ekg", "EKG"]];
 export async function wiedzaScreen() {
   const w = await loadJSON("./content/wiedza.json");
   let seg = sessionStorage.getItem("zrm-wiedza-seg");
-  if (!WIEDZA_SEGMENTS.some(([k]) => k === seg)) seg = "leki";
+  if (seg === null) seg = "leki"; // pierwsze wejście: brak zapisanego wyboru
+  else if (!WIEDZA_SEGMENTS.some(([k]) => k === seg)) {
+    seg = WIEDZA_SEGMENTS[0][0];
+    sessionStorage.setItem("zrm-wiedza-seg", seg);
+  }
   const body = h("div", { class: "stack", "data-testid": "wiedza-body" });
   const staticPanel = (k) => {
     const items = w.items.filter((i) => i.filter === k);
