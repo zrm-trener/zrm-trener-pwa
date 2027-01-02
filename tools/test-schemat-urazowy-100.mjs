@@ -7,6 +7,7 @@ import crypto from "node:crypto";
 import http from "node:http";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { checkSingleHeader } from "./test-single-header-helper.mjs";
 import { chromium } from "/usr/local/lib/pnpm/5/.pnpm/playwright@1.63.0-alpha-2026-08-31/node_modules/playwright/index.mjs";
 const ROOT = path.resolve(process.argv[2] || path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));
 const MIME = { ".html":"text/html; charset=utf-8", ".js":"application/javascript", ".css":"text/css", ".json":"application/json", ".svg":"image/svg+xml", ".png":"image/png", ".webp":"image/webp", ".webmanifest":"application/manifest+json", ".woff2":"font/woff2", ".woff":"font/woff", ".ttf":"font/ttf", ".mp3":"audio/mpeg", ".m4a":"audio/mp4", ".jpg":"image/jpeg", ".ico":"image/x-icon" };
@@ -107,6 +108,7 @@ try {
     check(tag+" motyw "+expect, d.theme===expect && d.app===expect && d.src==="ilustracje/schemat-badania-urazowego-"+(expect==="dark"?"ciemny":"jasny")+"-v1.1.svg", JSON.stringify([d.theme,d.app,d.src]));
     check(tag+" alt i role img", d.alt==="Schemat badania pacjenta po urazie" && d.role==="img", JSON.stringify([d.alt,d.role]));
     check(tag+" tytuł z JSON", d.title===data.title, d.title);
+    await checkSingleHeader(page, check, "trauma", tag+" tekst 100%");
     check(tag+" baner widoczny", d.bannerVisible && /Treść do weryfikacji/.test(d.banner||""), d.banner);
     check(tag+" 12 etapów w kolejności 1,2,3,10,4…9,11,12", d.orders.join()==="1,2,3,10,4,5,6,7,8,9,11,12", d.orders.join());
     const missing=[];
@@ -135,6 +137,7 @@ try {
     try { await page.waitForSelector('[data-testid=trauma-schema-image][data-theme="'+other+'"]',{timeout:8000}); } catch {}
     const d2 = await info(page);
     check(tag+" ręczna zmiana motywu na "+other, d2.theme===other && d2.src.includes(other==="dark"?"ciemny":"jasny"), JSON.stringify([d2.theme,d2.src]));
+    await checkSingleHeader(page, check, "trauma", tag+" po ręcznej zmianie motywu");
     await setMode(page, mode);
 
     await page.evaluate(()=>{ document.documentElement.style.fontSize="200%"; });
@@ -150,6 +153,8 @@ try {
     });
     check(tag+" tekst 200% bez poziomego przewijania", await overflow(page) <= 1, String(await overflow(page)));
     check(tag+" tekst 200% bez przyciętego tekstu", clipped.length===0, clipped.slice(0,3).join(" | "));
+    await page.waitForSelector('[data-testid=trauma-schema-image][data-theme="'+expect+'"]',{timeout:8000});
+    await checkSingleHeader(page, check, "trauma", tag+" tekst 200%");
     await page.evaluate(()=>{ document.documentElement.style.fontSize=""; });
 
     if (mode==="system") {

@@ -7,6 +7,7 @@ import crypto from "node:crypto";
 import http from "node:http";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { checkSingleHeader } from "./test-single-header-helper.mjs";
 import { chromium } from "/usr/local/lib/pnpm/5/.pnpm/playwright@1.63.0-alpha-2026-08-31/node_modules/playwright/index.mjs";
 const ROOT = path.resolve(process.argv[2] || path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));
 const MIME = { ".html":"text/html; charset=utf-8", ".js":"application/javascript", ".css":"text/css", ".json":"application/json", ".svg":"image/svg+xml", ".png":"image/png", ".webp":"image/webp", ".webmanifest":"application/manifest+json", ".woff2":"font/woff2", ".woff":"font/woff", ".ttf":"font/ttf", ".mp3":"audio/mpeg", ".m4a":"audio/mp4", ".jpg":"image/jpeg", ".ico":"image/x-icon" };
@@ -126,6 +127,7 @@ try {
     const expect = mode === "system" ? scheme : mode;
     try { await page.waitForSelector('[data-testid=ecls-image][data-theme="'+expect+'"]',{timeout:8000}); } catch {}
     const d = await info(page);
+    await checkSingleHeader(page, check, "ecls", tag+" tekst 100%");
     check(tag+" karty i ECLS w als/l13 po jednym razie", d.htCount===1 && d.eclsCount===1, JSON.stringify([d.htCount,d.eclsCount]));
     check(tag+" karty po sekcji 1 (klasyfikacja)", d.cardsAfter0);
     check(tag+" ECLS po sekcji 4 (transport do ECLS)", d.eclsAfter3);
@@ -165,6 +167,7 @@ try {
     try { await page.waitForSelector('[data-testid=ecls-image][data-theme="'+other+'"]',{timeout:8000}); } catch {}
     const d2 = await info(page);
     check(tag+" ręczna zmiana motywu ECLS na "+other, d2.theme===other && d2.src.includes(other==="dark"?"ciemny":"jasny"), JSON.stringify([d2.theme,d2.src]));
+    await checkSingleHeader(page, check, "ecls", tag+" po ręcznej zmianie motywu");
     await setMode(page, mode);
 
     await page.evaluate(()=>{ document.documentElement.style.fontSize="200%"; });
@@ -180,6 +183,8 @@ try {
     });
     check(tag+" tekst 200% bez poziomego przewijania", await overflow(page) <= 1, String(await overflow(page)));
     check(tag+" tekst 200% bez przyciętego tekstu", clipped.length===0, clipped.slice(0,3).join(" | "));
+    await page.waitForSelector('[data-testid=ecls-image][data-theme="'+expect+'"]',{timeout:8000});
+    await checkSingleHeader(page, check, "ecls", tag+" tekst 200%");
     await page.evaluate(()=>{ document.documentElement.style.fontSize=""; });
 
     if (mode==="system") {

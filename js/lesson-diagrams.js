@@ -18,6 +18,9 @@ export const TRAUMA_SCHEMA = {
   dark: "ilustracje/schemat-badania-urazowego-ciemny-v1.1.svg",
   width: 360,
   height: 2546,
+  // Widoczna część osadzonej grafiki: bez tytułu i banerów (u góry i na dole).
+  // Legenda czerwonych flag i treść medyczna pozostają widoczne.
+  crop: [111, 2458],
   alt: "Schemat badania pacjenta po urazie",
 };
 
@@ -171,6 +174,7 @@ export const HYPOTHERMIA_PLACEMENT = {
     dark: "ilustracje/schemat-ecls-hipotermia-ciemny-v1.1.svg",
     width: 360,
     height: 2754,
+    crop: [193, 2674],
     alt: "Decyzja transportowa ZRM w hipotermii: u każdego pacjenta z oznakami życia (HT I–III) sprawdza się czynniki ryzyka, a przy braku oznak życia (HT IV) cztery wyjątki. Przy co najmniej jednym wyjątku, w tym ważnym, jednoznacznym pisemnym oświadczeniu pacjenta o niepodejmowaniu resuscytacji (DNAR), rozważa się niepodejmowanie lub zakończenie RKO; decyzję podejmuje kierownik ZRM, a w razie wątpliwości podejmuje się lub kontynuuje RKO. Schemat pokazuje też NZK z innej przyczyny przed wychłodzeniem, transport do ECLS lub najbliższego szpitala oraz RKO przerywaną.",
     title: "Decyzja transportowa ZRM w hipotermii (ERC 2025) — oznaki życia, wyjątki i NZK",
     description: "Decyzja transportowa ZRM w hipotermii (ERC 2025). Treść do weryfikacji · Materiał edukacyjny, nie do użytku przy pacjencie. Podejrzenie hipotermii (<35°C lub zimny w dotyku) → Oceń oznaki życia (do 60 s + EKG). Oznaki życia OBECNE (HT I–III): U każdego pacjenta, niezależnie od stopnia i stanu świadomości → Sprawdź czynniki ryzyka bliskiego NZK: HR <45/min, SBP <90 mmHg, niestabilność krążenia lub arytmia komorowa, temp. <30°C (młodzi zdrowi) lub <32°C (starsi/wielochorobowi). TAK (≥1 czynnik) → Pozycja pozioma, izolacja, bezpośredni transport do ośrodka ECLS (≤6 h). NIE, przytomny (HT I) → Izolacja, ogrzewanie bierne; szpital w razie urazu. NIE, zaburzenia świadomości (HT II–III) → Pozycja pozioma, izolacja + ogrzewanie tułowia, najbliższy odpowiedni szpital. BRAK oznak życia (HT IV): Sprawdź, czy występuje którykolwiek wyjątek: oczywiste znamiona śmierci: dekapitacja, przecięcie tułowia, rozkład całego ciała lub całkowite zamarznięcie całego ciała (klatka piersiowa nie poddaje się uciśnięciom); ważne, jednoznaczne pisemne oświadczenie pacjenta o niepodejmowaniu resuscytacji (DNAR). W Polsce nie ma ustawowego wzoru; oceń autentyczność i jednoznaczność, a przy wątpliwości podejmij RKO. warunki niebezpieczne dla ratownika; lawina: zasypanie >60 min + nos i usta całkowicie zatkane zbitym śniegiem lub innymi zanieczyszczeniami + asystolia. TAK (≥1 wyjątek) → Rozważ niepodejmowanie lub zakończenie RKO. Decyzję podejmuje kierownik ZRM na podstawie aktualnej wiedzy medycznej; w razie wątpliwości podejmij lub kontynuuj RKO. Przy braku bezpieczeństwa najpierw zadbaj o bezpieczeństwo ratownika. NIE (brak wszystkich wyjątków) → Rozpocznij RKO. NZK z innej przyczyny, przed wychłodzeniem (np. zasypanie w lawinie <60 min) → najbliższy odpowiedni szpital lub postępowanie według osoby nadzorującej. NZK hipotermiczne → RKO + bezpośredni transport do ośrodka ECLS (≤6 h) (gdy brak ECLS ≤6 h → najbliższy szpital, ogrzewanie niepozaustrojowe). Trudna ewakuacja bez RKO mechanicznej (jednoznaczne hipotermiczne NZK), tylko w gałęzi bez wyjątków: Temp. od 20°C włącznie do poniżej 28°C (lub nieznana): 5 min RKO / ≤5 min bez RKO. Temp. <20°C (potwierdzona): 5 min RKO / ≤10 min bez RKO. Temp. ≥28°C: bez RKO przerywanej (RKO mechaniczna / śmigłowiec). Przypis: Potas i skala HOPE służą do oceny rokowania w szpitalu; nie są kryteriami decyzji ZRM na tym schemacie. Sama asystolia lub nieobserwowane hipotermiczne NZK nie wykluczają ECLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
@@ -245,6 +249,28 @@ function themedFigure(cfg, testid, caption) {
       svg.setAttribute("data-testid", testid);
       svg.setAttribute("data-theme", mode);
       svg.setAttribute("data-src", rel);
+      if (cfg.crop) {
+        const [top, bottom] = cfg.crop;
+        svg.setAttribute("viewBox", "0 " + top + " " + cfg.width + " " + (bottom - top));
+        svg.setAttribute("width", String(cfg.width));
+        svg.setAttribute("height", String(bottom - top));
+        svg.style.aspectRatio = cfg.width + " / " + (bottom - top);
+        svg.style.overflow = "hidden";
+        // Ukryj też dla czytników elementy znajdujące się poza przyciętym obszarem.
+        for (const el of svg.children) {
+          if (!["text", "rect"].includes(el.localName) || !el.hasAttribute("y")) continue;
+          const y = Number(el.getAttribute("y"));
+          if (y < top && !(el.localName === "rect" && y + Number(el.getAttribute("height")) >= bottom)) {
+            el.style.display = "none";
+            el.setAttribute("aria-hidden", "true");
+            el.setAttribute("data-cropped", "true");
+          } else if (y >= bottom) {
+            el.style.display = "none";
+            el.setAttribute("aria-hidden", "true");
+            el.setAttribute("data-cropped", "true");
+          }
+        }
+      }
       svgInstance++;
       const suffix = "-zrm" + svgInstance;
       const ids = [...svg.querySelectorAll("[id]")].map((el) => el.id);

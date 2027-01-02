@@ -1,6 +1,7 @@
 // Test ilustracji reguły dziewiątek v1.1 w lekcji Urazy l7.
 // Użycie: node tools/test-regula-dziewiatek.mjs [katalog-aplikacji]
 import { fileURLToPath } from "node:url";
+import { checkSingleHeader } from "./test-single-header-helper.mjs";
 import http from "node:http";
 import { chromium } from "/usr/local/lib/pnpm/5/.pnpm/playwright@1.63.0-alpha-2026-08-31/node_modules/playwright/index.mjs";
 const ROOT = path.resolve(process.argv[2] || path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));
@@ -153,6 +154,7 @@ async function clipping(p,tag){
   if(svg){
    const sr=svg.getBoundingClientRect();
    for(const t of svg.querySelectorAll("text")){
+    if(t.getAttribute("data-cropped")==="true"&&getComputedStyle(t).display==="none"&&["Reguła dziewiątek","Ocena rozległości oparzeń","Treść do weryfikacji · Materiał edukacyjny, nie do użytku przy pacjencie"].includes(t.textContent.replaceAll("  "," ").trim()))continue;
     const r=t.getBoundingClientRect();
     if(r.left<sr.left-1||r.right>sr.right+1||r.top<sr.top-1||r.bottom>sr.bottom+1)
       issues.push("tekst poza SVG: "+t.textContent.trim().slice(0,60));
@@ -189,12 +191,13 @@ try{
    await p.waitForSelector(sel,{timeout:15000});
    await p.evaluate(()=>document.fonts.ready);
    const d=await expectTheme(p,scheme,tag+" automatyczny");
-   R.check(tag+" szerokość co najmniej 320 px",!!d&&d.w>=320&&d.x>=0&&d.right<=361&&Math.abs(d.h/d.w-1652/360)<0.01,JSON.stringify(d));
+   R.check(tag+" szerokość co najmniej 320 px",!!d&&d.w>=320&&d.x>=0&&d.right<=361&&Math.abs(d.h/d.w-(1571-84)/360)<0.01,JSON.stringify(d));
    R.check(tag+" alt zgodny z .md",!!d?.alt&&d.alt===altText,d?.alt);
 
    const rows=await p.locator('[data-testid=lesson-illustration-table] tr').evaluateAll(trs=>trs.map(tr=>[...tr.children].map(c=>c.textContent.trim())));
    R.check(tag+" tabela zgodna z .md",JSON.stringify(rows)===JSON.stringify(expected),JSON.stringify(rows));
    await banner(p,tag);
+   await checkSingleHeader(p,R.check,"nines",tag+" tekst 100%");
    const below=await p.evaluate(()=>{
     const a=document.querySelector(".lesson-illustration-figure").getBoundingClientRect();
     const b=document.querySelector('[data-testid=lesson-illustration-table]').getBoundingClientRect();
@@ -229,6 +232,7 @@ try{
    const zoom=await clipping(p,tag+" tekst 200%");
    R.check(tag+" tekst 200% bez poziomego przewijania",zoom.overflow<=1,JSON.stringify(zoom.overflow));
    await banner(p,tag+" tekst 200%");
+   await checkSingleHeader(p,R.check,"nines",tag+" tekst 200%");
    if(!!process.env.SCREENSHOT_DIR){
     const table=p.locator('[data-testid=lesson-illustration-table]');
     await table.scrollIntoViewIfNeeded();

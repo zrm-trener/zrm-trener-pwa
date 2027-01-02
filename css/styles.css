@@ -1288,3 +1288,20 @@ form.lek-search { margin: 0; padding: 0 4px 0 6px; gap: 4px; }
 @media (max-width: 359px) {
   .lesson-diagram-abbr { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Pojedynczy baner reguły dziewiątek: nad osadzoną grafiką. */
+.lesson-illustration-figure figcaption.lesson-illustration-banner {
+  margin: 0 16px 10px;
+  padding: 8px 12px;
+  color: var(--uwaga-on-container);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+@container lesson-illustration (min-width: 44em) {
+  .lesson-illustration-figure figcaption.lesson-illustration-banner {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}

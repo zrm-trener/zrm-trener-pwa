@@ -13,6 +13,7 @@ export const LESSON_ILLUSTRATIONS = [
     "dark": "ilustracje/regula-dziewiatek-ciemny-v1.1.svg",
     "width": 360,
     "height": 1652,
+    "crop": [84, 1571],
     "alt": "Reguła dziewiątek — przód i tył dorosłego i niemowlęcia poniżej 1. roku życia z podziałem powierzchni ciała oraz dłoń pacjenta z palcami odpowiadająca około 1% TBSA.",
     "headers": [
       "Strefa",
@@ -138,8 +139,8 @@ export function lessonIllustration(p, l, s) {
   const cfg = findIllustration(p, l, s);
   if (!cfg) return null;
   const art = h("div", { class: "lesson-illustration-art", "data-testid": "lesson-illustration-art" });
-  const figure = h("figure", { class: "lesson-illustration-figure" }, art,
-    h("figcaption", { class: "small" }, cfg.caption));
+  const figure = h("figure", { class: "lesson-illustration-figure" },
+    h("figcaption", { class: "small lesson-review lesson-illustration-banner", role: "note", "data-testid": "lesson-illustration-banner" }, cfg.caption), art);
 
   let requested = "";
   async function update() {
@@ -158,6 +159,28 @@ export function lessonIllustration(p, l, s) {
       svg.setAttribute("data-testid", "lesson-illustration-image");
       svg.setAttribute("data-theme", mode);
       svg.setAttribute("data-src", cfg[mode]);
+      if (cfg.crop) {
+        const [top, bottom] = cfg.crop;
+        svg.setAttribute("viewBox", "0 " + top + " " + cfg.width + " " + (bottom - top));
+        svg.setAttribute("width", String(cfg.width));
+        svg.setAttribute("height", String(bottom - top));
+        svg.style.aspectRatio = cfg.width + " / " + (bottom - top);
+        svg.style.overflow = "hidden";
+        // Ukryj też dla czytników elementy znajdujące się poza przyciętym obszarem.
+        for (const el of svg.children) {
+          if (!["text", "rect"].includes(el.localName) || !el.hasAttribute("y")) continue;
+          const y = Number(el.getAttribute("y"));
+          if (y < top && !(el.localName === "rect" && y + Number(el.getAttribute("height")) >= bottom)) {
+            el.style.display = "none";
+            el.setAttribute("aria-hidden", "true");
+            el.setAttribute("data-cropped", "true");
+          } else if (y >= bottom) {
+            el.style.display = "none";
+            el.setAttribute("aria-hidden", "true");
+            el.setAttribute("data-cropped", "true");
+          }
+        }
+      }
       instance++;
       for (const el of svg.querySelectorAll("[id]")) el.id = el.id + "-" + instance;
       art.replaceChildren(svg);
