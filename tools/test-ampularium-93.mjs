@@ -377,10 +377,11 @@ try {
         const {needsDose}=await import(base+"js/interactive.js");
         const {reviewModeOn}=await import(base+"js/core.js");
         const {studentDrugText,drugFinishLock}=window.ampTest;
+        const ampHelpers=await import(base+"js/screens/ampularium.js");
         const el=()=>document.createElement("div");
-        const fn=new Function("orderMemo","renderBag","questionBlock","stickyFoot","finishBtn","seededOrder","studentText","reviewModeOn","studentDrugText","h","icon","needsDose","drugFinishLock",
+        const fn=new Function("orderMemo","renderBag","questionBlock","stickyFoot","finishBtn","seededOrder","studentText","reviewModeOn","studentDrugText","h","icon","needsDose","drugFinishLock","toggleDrugSelection","toggleDoseSelection","preserveDrugView",
           source.slice(start,end)+"\nreturn renderDrugs;");
-        const render=fn(()=>(list)=>[...list],()=>null,el,el,el,()=>[],v=>v,reviewModeOn,studentDrugText,h,icon,needsDose,drugFinishLock);
+        const render=fn(()=>(list)=>[...list],()=>null,el,el,el,()=>[],v=>v,reviewModeOn,studentDrugText,h,icon,needsDose,drugFinishLock,ampHelpers.toggleDrugSelection,ampHelpers.toggleDoseSelection,ampHelpers.preserveDrugView);
         const state={startedAt:1,interactive:{work:{drugs:node.items.map(i=>({itemId:i.id}))}}};
         const view=render(node,state,{act(){}});
         return [...node.items].map(i=>({
