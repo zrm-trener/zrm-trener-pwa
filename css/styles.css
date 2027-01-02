@@ -699,6 +699,7 @@ html:has(.ix-foot:not([hidden])) { scroll-padding-bottom: calc(var(--foot-h, 90p
 .ap-shelf { display: flex; flex-direction: column; gap: 6px; }
 .ap-shelf-head { font-weight: 800; }
 .ap-chips { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; overflow-x: auto; min-height: 36px; align-items: center; }
+.ap-chip-toggle { cursor: pointer; min-height: 48px; }
 .ap-chips:empty::before { content: "Nic jeszcze nie wybrano"; font-size: var(--fs-small); color: var(--on-surface-variant); }
 .ap-chip { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 18px; background: var(--secondary-container); color: var(--on-secondary-container); border: 1px solid var(--secondary); font-size: var(--fs-small); font-weight: 700; }
 .ap-details summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--secondary); }

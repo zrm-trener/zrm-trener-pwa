@@ -341,6 +341,14 @@ try {
         const given=h.details?.given||[];
         check(m.file+'/'+ch.name+': zapisano wybór',given.some(g=>g.id===ch.it.id&&(!ch.o||g.dose===ch.o.label)),given);
       }
+      if(ch.kind==='considered') {
+        check(m.file+'/'+ch.name+': wycofany lek nie trafia do nowego omówienia',!(h.consideredDrugs||[]).some(g=>g.kind==='withdrawn'),h.consideredDrugs);
+        if(!ch.it.correct&&!ch.it.neutral) {
+          // Zachowanie odczytu starszych zapisanych wyników.
+          const explanation=[ch.it.explanation,ch.it.feedback,ch.it.debrief].find(v=>typeof v==='string'&&v.trim());
+          h.consideredDrugs=[...(h.consideredDrugs||[]),{id:ch.it.id,label:ch.it.label||ch.it.name||'',kind:'withdrawn',status:'rozważany, wycofany',...(explanation?{explanation}:{})}];
+        }
+      }
       entries.push({name:ch.name,kind:ch.kind,itemId:ch.it?.id,doseId:ch.kind==='drug'?ch.o?.id:null,doseCorrect:Boolean(ch.o?.correct),
         expectConsidered:ch.kind==='considered'&&!ch.it.correct&&!ch.it.neutral,
         result:{id:'test86',scenarioId:m.id,scenarioVersion:sc.version,scenarioTitle:sc.title||'',totalSteps:v.totalSteps,

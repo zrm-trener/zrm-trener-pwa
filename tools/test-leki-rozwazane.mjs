@@ -198,12 +198,14 @@ try {
        if(!needsDose(it)) {
          counts.immediate++;
          const T=compare(name+' bez podkroku timeout',sc,nid,[['pick',it.id]],'timeout',[]);
-         const U=compare(name+' bez podkroku cofnięcie',sc,nid,[['pick',it.id],['undo',it.id]],'finish',[]);
-         check(name+': lek bez podkroku pozostaje podany',
-           [T,U].every(r=>r.state.history[0]?.details?.given?.some(g=>g.id===it.id)));
+         const immediate=it.setsVariant==='A'||it.setsVariant==='B';
+         const U=compare(name+' bez podkroku cofnięcie',sc,nid,[['pick',it.id],['undo',it.id]],'finish',[],immediate?[['pick',it.id]]:[]);
+         check(name+': lek bez podkroku pozostaje podany tylko po zatwierdzeniu lub natychmiastowym przejściu',
+           Boolean(T.state.history[0]?.details?.given?.some(g=>g.id===it.id)) &&
+           Boolean(U.state.history[0]?.details?.given?.some(g=>g.id===it.id))===immediate);
          continue;
        }
-       const t=[entry(it,'timeout')],w=[entry(it,'withdrawn')];
+       const t=[entry(it,'timeout')],w=[]; // Nowy wymóg: wycofany przed zatwierdzeniem lek nie trafia do omówienia.
        const T=compare(name+' timeout',sc,nid,[['pick',it.id]],'timeout',t);
        await renderCheck(name+' timeout',T,t,it);counts.timeout++;
        for(const ending of ['finish','timeout']) {
@@ -230,9 +232,13 @@ try {
    delete a.explanation;delete a.feedback;delete a.debrief;
    delete b.explanation;b.feedback=b.debrief||'Treść feedbacku z karty testowej.';
    const actions=[['pick',a.id],['undo',a.id],['pick',b.id]];
-   const expected=[entry(b,'timeout'),entry(a,'withdrawn')];
+   const expected=[{id:b.id,label:b.label||b.name||'',kind:'timeout',status:labels.timeout,explanation:b.feedback}];
    const R=compare('brak wyjaśnienia i fallback feedback',sc,'krok-3',actions,'timeout',expected);
-   check('brak wyjaśnienia: brak pustego pola w danych',!('explanation' in (R.state.history[0].consideredDrugs||[]).find(x=>x.id===a.id)));
+   check('brak wyjaśnienia: wycofany lek nie tworzy wpisu',!(R.state.history[0].consideredDrugs||[]).some(x=>x.id===a.id));
+   {
+     const E=run(newEngine,sc,'krok-3',[['pick',a.id]],'timeout');
+     check('brak wyjaśnienia: brak pustego pola w danych',!('explanation' in (E.state.history[0].consideredDrugs||[]).find(x=>x.id===a.id)));
+   }
    await renderCheck('brak wyjaśnienia i fallback feedback',R,expected,null);
  }
  check('brak błędów JS',errors.length===0,errors.join(' | '));

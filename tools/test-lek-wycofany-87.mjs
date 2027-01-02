@@ -52,6 +52,15 @@ for (const c of ["09", "12"]) {
     const v = e.getSnapshot();
     const h = v.history.find((x) => x.nodeId === nid);
     const tag = "K" + c + " " + nid + " " + it.id;
+    const immediate = (it.setsVariant === "A" || it.setsVariant === "B") && (!it.doseStep?.options?.length || it.doseStepPending);
+    if (h && !immediate) {
+      check(tag + ": wycofanie przed zatwierdzeniem nie trafia do nowego omówienia",
+        !(h.consideredDrugs || []).some((g) => g.id === it.id) &&
+        !(h.details?.given || []).some((g) => g.id === it.id), JSON.stringify(h.consideredDrugs));
+      // Starsze zapisane wyniki nadal zawierają takie wpisy; ich wyświetlanie pozostaje bez zmian.
+      const explanation = [it.explanation, it.feedback, it.debrief].find((v) => typeof v === "string" && v.trim());
+      h.consideredDrugs = [...(h.consideredDrugs || []), { id: it.id, label: it.label || it.name || "", kind: "withdrawn", status: "rozważany, wycofany", ...(explanation ? { explanation } : {}) }];
+    }
     if (!(h?.consideredDrugs || []).some((g) => g.id === it.id && g.kind === "withdrawn")) { skipped.push(tag + " (" + (h?.optionLabel || "brak kroku") + ")"); continue; }
     check(tag + ": lek zapisany jako wycofany", (h?.consideredDrugs || []).some((g) => g.id === it.id && g.kind === "withdrawn"), JSON.stringify(h?.consideredDrugs));
     const d = stepDebrief(h, n);

@@ -544,7 +544,7 @@ export function drugFinishLock(node, finish, api, id) {
     }
   }
   function undo(it, onDone) {
-    if (!it || !needsDose(it)) return null;
+    if (!it) return null;
     return h("button", {
       class: "btn btn-outline btn-block drug-undo", type: "button",
       "data-testid": "drug-undo-" + it.id,
@@ -557,6 +557,27 @@ export function drugFinishLock(node, finish, api, id) {
     }, "Cofnij wybór: " + name(it));
   }
   return { box, update, undo, blocked: () => current.length > 0 };
+}
+
+export function toggleDrugSelection(e, id) {
+  const drugs = e.getSnapshot().interactive?.work?.drugs || [];
+  if (drugs.some((d) => d.itemId === id)) e.removeDrug(id);
+  else e.pickDrug(id);
+}
+export function toggleDoseSelection(e, id, doseId) {
+  const d = (e.getSnapshot().interactive?.work?.drugs || []).find((x) => x.itemId === id);
+  e.pickDose(id, d?.doseId === doseId ? null : doseId);
+}
+export function preserveDrugView(container) {
+  const active = document.activeElement;
+  const focusId = container.contains(active) ? active.dataset?.testid : null;
+  const opened = [...container.querySelectorAll("details[open]")].map((d) => d.dataset.testid).filter(Boolean);
+  return () => {
+    for (const d of container.querySelectorAll("[data-testid]")) {
+      if (d.tagName === "DETAILS" && opened.includes(d.dataset.testid)) d.open = true;
+      if (focusId && d.dataset.testid === focusId) d.focus({ preventScroll: true });
+    }
+  };
 }
 
 function routeChoices(it) {
@@ -611,7 +632,7 @@ export function renderBag(node, snap, api, helpers) {
       "data-dose": uniform ? null : JSON.stringify(cardData.get(id).options.length ? cardData.get(id).options.map((o) => ({ id: o.id, label: o.label })) : (cardData.get(id).dose || null)),
       "data-route": uniform ? null : JSON.stringify(cardData.get(id).options.length ? cardData.get(id).options.map((o) => ({ id: o.id, label: o.label })) : (cardData.get(id).route || null)),
       "data-missing": review ? cardData.get(id).missing.join(",") : null,
-      onclick: () => api.act((e) => { if (!(e.getSnapshot().interactive?.work?.drugs || []).some((d) => d.itemId === id)) e.pickDrug(id); }) },
+      onclick: () => api.act((e) => toggleDrugSelection(e, id)) },
       pocket ? null : h("span", { class: "ap-loop", "aria-hidden": "true" }), svg || h("span", { class: "ap-fallback", "aria-hidden": "true" }, s.nazwa),
       s.rozroznienie_formy ? h("span", { class: "ap-tag", "aria-hidden": "true" }, s.rozroznienie_formy) : null,
       h("span", { class: "ap-check", "aria-hidden": "true" }, icon("check")));
@@ -674,7 +695,7 @@ export function renderBag(node, snap, api, helpers) {
   }
   selectTab("torba");
 
-  let sig = "", prev = [];
+  let sig = "", prev = [], pendingRestore = null;
   const shownItem = (id) => {
     const it = nodeItems.get(id);
     return review ? it : studentDrugItem(it).item;
@@ -788,7 +809,7 @@ export function renderBag(node, snap, api, helpers) {
     for (const [id, b] of cells) {
       const isSel = sel.has(id);
       b.setAttribute("aria-pressed", isSel ? "true" : "false");
-      const dis = !isSel && limitReached && !(nodeItems.get(id)?.neutral);
+      const dis = s.phase != null ? s.phase !== "decision" : false;
       b.disabled = dis;
       b.setAttribute("aria-disabled", dis ? "true" : "false");
     }
@@ -797,11 +818,17 @@ export function renderBag(node, snap, api, helpers) {
     count.textContent = max ? `Wybrane: ${counted} / ${max}` : `Wybrane: ${total}`;
     const nsig = JSON.stringify(drugs);
     if (nsig !== sig) {
+      const restoreView = preserveDrugView(doseBox);
       const added = drugs.filter((d) => !prev.includes(d.itemId)).map((d) => d.itemId).filter((id) => subst.has(id));
       if (added.length && sig !== "") live.textContent = `Wybrano: ${added.map(nameOf).join(", ")}. Wybrane: ${total}`;
       prev = drugs.map((d) => d.itemId);
       sig = nsig;
-      chips.replaceChildren(...(shown.length ? shown.map((d) => h("li", { class: "ap-chip", "data-testid": `chip-${d.itemId}` }, nameOf(d.itemId))) : []));
+      chips.replaceChildren(...(shown.length ? shown.map((d) => {
+        const remove = () => api.act((e) => e.removeDrug(d.itemId));
+        return h("li", { class: "ap-chip ap-chip-toggle", "data-testid": "chip-" + d.itemId, role: "button", tabindex: "0",
+          "aria-label": "Odznacz: " + nameOf(d.itemId), onclick: remove,
+          onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); remove(); } } }, nameOf(d.itemId));
+      }) : []));
       doseBox.replaceChildren(...(drugs.length ? drugs.map((d) => {
         const it = nodeItems.get(d.itemId);
         const name = subst.has(d.itemId) ? nameOf(d.itemId) : cardData.get(d.itemId).name;
@@ -809,19 +836,18 @@ export function renderBag(node, snap, api, helpers) {
         if (uniform && !needsDose(it)) return h("div", { class: "ix-dose", "data-testid": "given-" + it.id }, h("p", { class: "small" }, h("b", {}, name)), det);
         if (!needsDose(it)) return h("div", { class: "ix-dose", "data-testid": `given-${it.id}` }, h("p", { class: "small" }, icon("check"), ` ${name}`), det,
           it.doseStepPending ? h("p", { class: "xs muted", "data-testid": `dose-pending-${it.id}` }, "Dawka i schemat tego leku nie są jeszcze ustalone — bez podkroku dawki.") : null);
-        const chosen = it.doseStep.options.find((o) => o.id === d.doseId);
         return h("div", { class: "ix-dose", "data-testid": `dose-${it.id}` },
           h("p", { class: "small" }, h("b", {}, name)), det,
-          chosen ? (studentDoseLabel(it.id, chosen.id) ? h("p", { class: "small" }, icon("check"), ` ${studentDoseLabel(it.id, chosen.id)}`) : null)
-            : [h("p", { class: "small", id: `dq-${it.id}` }, shownItem(it.id).doseStep.question || "Dawka i droga podania"),
+          [h("p", { class: "small", id: `dq-${it.id}` }, shownItem(it.id).doseStep.question || "Dawka i droga podania"),
               h("div", { class: "ix-list", role: "group", "aria-labelledby": `dq-${it.id}` },
-                (helpers.order ? helpers.order(`dose:${it.id}`, it.doseStep.options, it.doseStep) : helpers.seeded(it.doseStep.options, `${it.id}:${s.startedAt ?? ""}`)).filter((o) => studentDoseLabel(it.id, o.id) || !o.label).map((o) => h("button", { class: "ix-btn", type: "button", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, studentDoseLabel(it.id, o.id))))]);
+                (helpers.order ? helpers.order(`dose:${it.id}`, it.doseStep.options, it.doseStep) : helpers.seeded(it.doseStep.options, `${it.id}:${s.startedAt ?? ""}`)).filter((o) => studentDoseLabel(it.id, o.id) || !o.label).map((o) => h("button", { class: "ix-btn", type: "button", "data-testid": `dose-${it.id}-${o.id}`, "aria-pressed": d.doseId === o.id ? "true" : "false", onclick: () => api.act((e) => toggleDoseSelection(e, it.id, o.id)) }, (d.doseId === o.id ? "✓ " : "") + studentDoseLabel(it.id, o.id))))]);
       }) : [h("p", { class: "xs muted" }, "Nie wybrano jeszcze żadnego leku.")]));
+      pendingRestore = restoreView;
     }
     for (const d of drugs) {
       const it = nodeItems.get(d.itemId);
-      if (!it || !needsDose(it) || d.doseId) continue;
-      const box = [...doseBox.children].find((x) => x.dataset.testid === "dose-" + d.itemId);
+      if (!it) continue;
+      const box = [...doseBox.children].find((x) => x.dataset.testid === (needsDose(it) ? "dose-" : "given-") + d.itemId);
       if (box && !box.querySelector(".drug-undo")) {
         box.append(lock.undo(it, (n) => {
           live.textContent = "Cofnięto wybór leku: " + n + ".";
@@ -829,6 +855,7 @@ export function renderBag(node, snap, api, helpers) {
         }));
       }
     }
+    if (pendingRestore) { pendingRestore(); pendingRestore = null; }
     lock.update(drugs);
   }
   el.append(live);
