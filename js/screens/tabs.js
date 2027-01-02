@@ -462,7 +462,7 @@ export async function wiedzaScreen() {
   const show = async () => { body.replaceChildren(seg === "algorytmy" ? await algorytmyPanel() : seg === "leki" ? await lekiPanel() : seg === "objawy" ? await objawyPanel() : seg === "badania" ? await badaniaPanel() : await ekgPanel()); };
   await show();
   return tabScreen("wiedza", "Wiedza", [
-    h("div", { class: "seg seg-wiedza seg-wiedza-6", role: "group", "aria-label": "Dział wiedzy" }, btns),
+    h("div", { class: "seg seg-wiedza seg-wiedza-5", role: "group", "aria-label": "Dział wiedzy" }, btns),
     body,
   ]);
 }
