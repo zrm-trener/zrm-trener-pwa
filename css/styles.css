@@ -1247,3 +1247,44 @@ form.lek-search { margin: 0; padding: 0 4px 0 6px; gap: 4px; }
 @container lesson-illustration (max-width: 16em) {
   .lesson-illustration-table caption { display: block; width: 100%; overflow-wrap: normal; word-break: normal; }
 }
+
+/* Build 0.8.5-100: schemat badania urazowego, karty HT I–IV i schemat ECLS. */
+.lesson-diagram { min-width: 0; overflow-wrap: anywhere; }
+.lesson-diagram-banner { margin: 8px 0; }
+.lesson-diagram-figure { margin: 12px -28px; width: calc(100% + 56px); min-width: 0; }
+.lesson-diagram-art svg, .lesson-diagram-art img { min-width: min(320px, 100vw); }
+.lesson-diagram-art svg, .lesson-diagram-art img { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+.lesson-diagram-disclaimer { color: var(--on-surface-variant); }
+.lesson-diagram-abbr { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 10px; margin: 12px 0; }
+.lesson-diagram-abbr dt { font-weight: 700; }
+.lesson-diagram-abbr dd { margin: 0; }
+
+.trauma-steps { list-style: none; margin: 12px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.trauma-step-details { border: 1px solid var(--outline, #74788C); border-radius: 12px; background: var(--surface, transparent); }
+.trauma-step-parallel .trauma-step-details { border-style: dashed; }
+.trauma-step-details > summary { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; cursor: pointer; min-height: 44px; }
+.trauma-step-num { flex: 0 0 auto; min-width: 1.8em; font-weight: 700; }
+.trauma-step-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.trauma-step-short { font-weight: 400; color: var(--on-surface-variant); }
+.trauma-step-body { padding: 0 12px 10px; }
+.trauma-redflags li::marker { color: #B3261E; }
+:root[data-mode="dark"] .trauma-redflags li::marker { color: #FFB4AB; }
+
+.ht-list { list-style: none; margin: 12px 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ht-card { border: 1px solid var(--outline, #74788C); border-left: 8px solid var(--ht-bar); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.ht-card-title { margin: 0 0 8px; font-size: 1.05rem; }
+.ht-classic { border: 1px dashed #35679F; border-radius: 8px; padding: 6px 8px; margin-bottom: 8px; background: #EDF5FB; color: #1A1C1E; }
+.ht-revised { border: 1px solid var(--outline, #74788C); border-left: 4px solid var(--ht-bar); border-radius: 8px; padding: 6px 8px; margin-bottom: 8px; }
+.ht-revised-title { margin: 0 0 4px; font-weight: 700; }
+:root[data-mode="dark"] .ht-classic { background: #1B2C38; color: #E2E2E5; border-color: #A3D1EE; }
+.ht-dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 0; }
+.ht-dl dt { font-size: .85em; color: var(--on-surface-variant); margin-top: 4px; }
+.ht-classic dt { color: #41474F; }
+:root[data-mode="dark"] .ht-classic dt { color: #C6CAD2; }
+.ht-dl dd { margin: 0 0 4px; }
+.ht-risk { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--ht-bg); color: var(--ht-fg); font-weight: 700; }
+.ht-notes { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.ecls-description summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
+@media (max-width: 359px) {
+  .lesson-diagram-abbr { grid-template-columns: minmax(0, 1fr); }
+}

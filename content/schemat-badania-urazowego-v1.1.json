@@ -1,0 +1,248 @@
+{
+  "version": "1.1",
+  "date": "2027-01-01",
+  "status": "Treść do weryfikacji",
+  "title": "Schemat badania pacjenta po urazie",
+  "banner": "Treść do weryfikacji",
+  "disclaimer": "Materiał edukacyjny, nie do użytku przy pacjencie.",
+  "intro": "Badanie pacjenta po urazie zacznij od etapu SSS, czyli oceny bezpieczeństwa miejsca zdarzenia, sytuacji i mechanizmu urazu, a następnie oceń pacjenta według schematu <C>ABCDE: <C> — masywny krwotok zewnętrzny, A — drogi oddechowe, B — oddech, C — krążenie, D — neurologia, E — ekspozycja i ochrona przed wychłodzeniem. Skrót SAMPLE oznacza wywiad o objawach, alergiach, przyjmowanych lekach, przebytych chorobach, ostatnim posiłku oraz przebiegu zdarzenia.",
+  "source": "Opracowanie własne: europejskie wytyczne urazowe 2023 (Rossaint i wsp.) oraz struktura badania ITLS/PHTLS. Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału",
+  "ercFormula": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału",
+  "abbreviations": [
+    {
+      "abbr": "SSS",
+      "meaning": "ocena bezpieczeństwa miejsca zdarzenia, sytuacji i mechanizmu urazu"
+    },
+    {
+      "abbr": "<C>ABCDE",
+      "meaning": "masywny krwotok zewnętrzny, drogi oddechowe, oddech, krążenie, neurologia, ekspozycja i ochrona przed wychłodzeniem"
+    },
+    {
+      "abbr": "SAMPLE",
+      "meaning": "objawy, alergie, przyjmowane leki, przebyte choroby, ostatni posiłek oraz przebieg zdarzenia"
+    },
+    {
+      "abbr": "Dz.U.",
+      "meaning": "Dziennik Ustaw"
+    },
+    {
+      "abbr": "ERC",
+      "meaning": "Europejska Rada Resuscytacji"
+    },
+    {
+      "abbr": "PRC",
+      "meaning": "Polska Rada Resuscytacji"
+    },
+    {
+      "abbr": "ITLS",
+      "meaning": "kurs ratownictwa urazowego International Trauma Life Support"
+    },
+    {
+      "abbr": "PHTLS",
+      "meaning": "kurs przedszpitalnego postępowania w urazach Prehospital Trauma Life Support"
+    }
+  ],
+  "steps": [
+    {
+      "id": "bezpieczenstwo",
+      "order": 1,
+      "label": "Bezpieczeństwo miejsca zdarzenia, sytuacja i mechanizm urazu (SSS)",
+      "short": "Bezpieczeństwo i mechanizm urazu",
+      "description": "Załóż środki ochrony indywidualnej i oceń zagrożenia, liczbę poszkodowanych oraz mechanizm urazu, szczególnie wysokoenergetyczny (wypadek komunikacyjny przy dużej prędkości, potrącenie, upadek z wysokości, przygniecenie).",
+      "decision": "Podejdź tylko wtedy, gdy miejsce zdarzenia jest bezpieczne, w razie potrzeby wezwij wsparcie i spodziewaj się ukrytych obrażeń po urazie wysokoenergetycznym.",
+      "redFlags": [
+        "Ruch drogowy, pożar, prąd lub agresja",
+        "Więcej poszkodowanych, niż może obsłużyć zespół",
+        "Mechanizm wysokoenergetyczny"
+      ]
+    },
+    {
+      "id": "wstepne-wrazenie",
+      "order": 2,
+      "label": "Wstępne wrażenie",
+      "short": "Wstępne wrażenie o pacjencie",
+      "description": "W pierwszych sekundach oceń wygląd i pozycję pacjenta, jego reakcję na głos, wysiłek oddechowy oraz widoczne krwawienie.",
+      "decision": "Widoczny masywny krwotok tamuj od razu, a brak reakcji i brak prawidłowego oddechu potraktuj jako podejrzenie zatrzymania krążenia.",
+      "redFlags": [
+        "Masywny krwotok zewnętrzny",
+        "Brak reakcji lub nieprawidłowy oddech"
+      ]
+    },
+    {
+      "id": "masywny-krwotok",
+      "order": 3,
+      "label": "<C> — masywny krwotok zewnętrzny",
+      "short": "<C> Tamowanie masywnego krwotoku",
+      "description": "Szukaj krwawienia zagrażającego życiu, także pod ubraniem i pod pacjentem, i natychmiast zastosuj silny ucisk bezpośredni.",
+      "decision": "W okolicach przejściowych upakuj ranę, a przy nieopanowanym krwotoku z kończyny załóż opaskę uciskową, zapisz godzinę i sprawdź skuteczność tamowania.",
+      "redFlags": [
+        "Krwotok tętniczy, amputacja lub powiększająca się kałuża krwi",
+        "Krwawienie utrzymujące się mimo ucisku lub pierwszej opaski"
+      ],
+      "group": "<C>ABCDE"
+    },
+    {
+      "id": "drogi-oddechowe",
+      "order": 4,
+      "label": "A — drogi oddechowe ze stabilizacją kręgosłupa szyjnego",
+      "short": "A Drogi oddechowe i szyja",
+      "description": "Oceń drożność dróg oddechowych, szukając krwi, wymiocin i ciał obcych oraz nasłuchując odgłosów świadczących o zwężeniu dróg oddechowych, a przy podejrzeniu urazu kręgosłupa ogranicz ruchy głowy i szyi.",
+      "decision": "Niedrożność usuń od razu, zaczynając od wysunięcia żuchwy, ponieważ drożność dróg oddechowych ma pierwszeństwo przed ochroną kręgosłupa.",
+      "redFlags": [
+        "Niedrożne lub zagrożone drogi oddechowe",
+        "Ból szyi albo drętwienie kończyn"
+      ],
+      "group": "<C>ABCDE"
+    },
+    {
+      "id": "oddech",
+      "order": 5,
+      "label": "B — oddech",
+      "short": "B Oddech i klatka piersiowa",
+      "description": "Oceń częstość i wydolność oddechu, saturację oraz symetrię ruchów i szmerów oddechowych klatki piersiowej.",
+      "decision": "Rozpoznane zagrożenie lecz natychmiast: odbarcz odmę prężną, otwartą ranę klatki piersiowej zabezpiecz opatrunkiem wentylowym, a przy niedotlenieniu lub niewydolnym oddechu podaj tlen albo wspomagaj wentylację.",
+      "redFlags": [
+        "Narastająca duszność z jednostronnym brakiem szmeru oddechowego",
+        "Rana ssąca klatki piersiowej",
+        "Pogorszenie po nałożeniu opatrunku na klatkę piersiową"
+      ],
+      "group": "<C>ABCDE"
+    },
+    {
+      "id": "krazenie",
+      "order": 6,
+      "label": "C — krążenie",
+      "short": "C Krążenie i objawy wstrząsu",
+      "description": "Oceń tętno, nawrót włośniczkowy, skórę i ciśnienie tętnicze oraz szukaj pozostałych krwawień zewnętrznych i cech krwawienia wewnętrznego do klatki piersiowej, brzucha, miednicy lub uda.",
+      "decision": "Przy objawach wstrząsu opanuj dostępne krwawienia, przy podejrzeniu niestabilnego złamania miednicy wcześnie załóż pas miedniczny i przygotuj pilny transport.",
+      "redFlags": [
+        "Niepokój, szybkie tętno, blada i chłodna skóra mimo prawidłowego ciśnienia",
+        "Wstrząs bez widocznego krwotoku zewnętrznego"
+      ],
+      "group": "<C>ABCDE"
+    },
+    {
+      "id": "neurologia",
+      "order": 7,
+      "label": "D — neurologia",
+      "short": "D Stan neurologiczny i glikemia",
+      "description": "Oceń świadomość w skali śpiączki Glasgow i zapisz jej składowe, sprawdź wielkość, symetrię i reakcję źrenic na światło oraz ruchy kończyn, a także zmierz glikemię.",
+      "decision": "Przy zaburzeniach świadomości wyklucz niedotlenienie, wstrząs i niedocukrzenie, nie tłumacz ich wyłącznie alkoholem i traktuj pogorszenie neurologiczne jako wskazanie do pilnego transportu.",
+      "redFlags": [
+        "Spadek w skali śpiączki Glasgow o co najmniej 2 punkty",
+        "Nierówne źrenice lub nowe niedowłady",
+        "Drgawki, wymioty lub narastająca senność"
+      ],
+      "group": "<C>ABCDE"
+    },
+    {
+      "id": "ekspozycja",
+      "order": 8,
+      "label": "E — ekspozycja i ochrona przed wychłodzeniem",
+      "short": "E Ukryte obrażenia i ciepło",
+      "description": "Odsłaniaj kolejne części ciała w poszukiwaniu ukrytych ran, krwiaków i oparzeń, pamiętając także o plecach, i oceń temperaturę pacjenta.",
+      "decision": "Usuń mokrą odzież, odizoluj pacjenta od zimnego podłoża i natychmiast go okryj, bo ochronę przed utratą ciepła prowadzi się od pierwszych minut.",
+      "redFlags": [
+        "Temperatura ciała poniżej 35°C",
+        "Mokra odzież lub leżenie na zimnym podłożu"
+      ],
+      "group": "<C>ABCDE"
+    },
+    {
+      "id": "szybkie-badanie",
+      "order": 9,
+      "label": "Szybkie badanie urazowe od głowy do stóp",
+      "short": "Szybkie badanie całego ciała",
+      "description": "Jeszcze w ramach oceny wstępnej szybko zbadaj głowę, szyję, klatkę piersiową, brzuch, miednicę, kończyny i plecy, szukając przeoczonych krwawień, ran, bolesności i zniekształceń.",
+      "decision": "Wykryte zagrożenie życia lecz od razu i uwzględnij je w decyzji o pilności transportu, a miednicę oceń tylko raz i delikatnie, bez sprawdzania jej ruchomości.",
+      "redFlags": [
+        "Cechy krwawienia wewnętrznego przy miękkim lub mało bolesnym brzuchu",
+        "Podejrzenie złamania miednicy z objawami wstrząsu",
+        "Brak tętna obwodowego w uszkodzonej kończynie"
+      ]
+    },
+    {
+      "id": "wywiad",
+      "order": 10,
+      "label": "Wywiad SAMPLE — równolegle z oceną",
+      "short": "Wywiad SAMPLE zbierany równolegle",
+      "description": "Po opanowaniu masywnego krwotoku drugi ratownik zbiera od pacjenta lub świadków krótki wywiad SAMPLE: objawy, alergie, przyjmowane leki, przebyte choroby, ostatni posiłek oraz przebieg i godzinę zdarzenia.",
+      "decision": "Szczególnie ustal, czy doszło do utraty przytomności i czy pacjent przyjmuje leki przeciwkrzepliwe, a brakujące informacje uzupełnij podczas transportu, nie opóźniając oceny ani wyjazdu.",
+      "redFlags": [
+        "Leki przeciwkrzepliwe lub przeciwpłytkowe",
+        "Choćby krótkotrwała utrata przytomności",
+        "Możliwość, że uraz poprzedziła choroba, np. omdlenie"
+      ],
+      "parallel": true,
+      "parallelFrom": "masywny-krwotok",
+      "parallelTo": "ponowna-ocena",
+      "parallelNote": "Gałąź trwa od opanowania masywnego krwotoku do końca ponownej oceny; braki uzupełniasz w drodze."
+    },
+    {
+      "id": "transport",
+      "order": 11,
+      "label": "Decyzja o pilnym transporcie i wybór szpitala",
+      "short": "Pilny transport pacjenta krytycznego",
+      "description": "Na podstawie oceny wstępnej z szybkim badaniem urazowym rozpoznaj pacjenta krytycznego, który wymaga szybkiego załadunku i transportu, i porównaj jego stan z kryteriami przyjęcia do centrum urazowego (Dz.U. 2010 nr 118 poz. 803, § 5).",
+      "decision": "Pacjenta krytycznego przewieź bez zwłoki do centrum urazowego, jeśli spełnia te kryteria, a jeśli ich nie spełnia — do innego właściwego szpitala ustalonego z dyspozytorem medycznym; w obu przypadkach wcześniej zapowiedz jego przyjazd.",
+      "redFlags": [
+        "Zagrożone drogi oddechowe lub niewydolny oddech",
+        "Wstrząs lub podejrzenie krwawienia wewnętrznego",
+        "Ciężki uraz głowy lub pogarszająca się świadomość"
+      ],
+      "branches": [
+        {
+          "id": "krytyczny",
+          "label": "Krytyczny",
+          "short": "Szybki załadunek i pilny transport",
+          "next": "ponowna-ocena"
+        },
+        {
+          "id": "niekrytyczny",
+          "label": "Niekrytyczny",
+          "short": "Dokończ ocenę na miejscu, potem transport",
+          "next": "ponowna-ocena"
+        }
+      ]
+    },
+    {
+      "id": "ponowna-ocena",
+      "order": 12,
+      "label": "Badanie szczegółowe i ponowna ocena",
+      "short": "Ponawiaj ocenę w drodze",
+      "description": "Przed transportem, w drodze, po każdej interwencji i przy każdym pogorszeniu powtórz <C>ABCDE i sprawdź skuteczność tamowania krwawienia, a u stabilnego pacjenta wykonaj w trakcie transportu dokładne badanie od głowy do stóp.",
+      "decision": "Porównuj wyniki z poprzednimi i zapisuj godziny pomiarów, a przy pogorszeniu natychmiast lecz nowe zagrożenie i w razie potrzeby uzgodnij z dyspozytorem zmianę miejsca docelowego.",
+      "redFlags": [
+        "Nawrót krwawienia",
+        "Spadek saturacji lub ciśnienia tętniczego",
+        "Pogorszenie świadomości"
+      ]
+    }
+  ],
+  "notes": [
+    "Każde zagrożenie życia lecz natychmiast po jego wykryciu, zanim przejdziesz dalej, i od pierwszych minut chroń pacjenta przed wychłodzeniem.",
+    "Jeśli już na początku rozpoznasz pacjenta krytycznego, od razu przygotowuj pilny transport; żadne badanie ani wywiad nie mogą go opóźniać.",
+    "Wywiad SAMPLE zbieraj równolegle z oceną wstępną, po opanowaniu masywnego krwotoku, i uzupełniaj go w trakcie transportu aż do przekazania pacjenta.",
+    "U pacjenta stabilnego nadal wykonaj pełną ocenę i regularnie ją powtarzaj, ponieważ jego stan może się pogorszyć.",
+    "Brak spełnienia kryteriów centrum urazowego nie oznacza, że pacjent jest stabilny: przy pojedynczym ciężkim urazie również potrzebny jest szybki transport do właściwego szpitala.",
+    "Przy pogorszeniu zawsze wróć do początku <C>ABCDE."
+  ],
+  "sources": [
+    {
+      "text": "Opracowanie własne na podstawie europejskich wytycznych dotyczących leczenia ciężkiego krwawienia i koagulopatii po urazie: Rossaint i wsp., European guideline on management of major bleeding and coagulopathy following trauma, 6. wydanie, Critical Care 2023;27:80.",
+      "url": "https://doi.org/10.1186/s13054-023-04327-7"
+    },
+    {
+      "text": "Opracowanie własne oparte na wytycznych ERC 2025; ERC i Polska Rada Resuscytacji (PRC) nie zatwierdziły tego materiału.",
+      "url": ""
+    },
+    {
+      "text": "Opracowanie własne wykorzystujące jedynie ogólną strukturę badania pacjenta po urazie znaną z kursów ITLS i PHTLS; tekst i układ tego materiału są własne.",
+      "url": ""
+    },
+    {
+      "text": "Rozporządzenie Ministra Zdrowia z dnia 18 czerwca 2010 r. w sprawie centrum urazowego (Dz.U. 2010 nr 118 poz. 803), § 5–6.",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20101180803"
+    }
+  ]
+}

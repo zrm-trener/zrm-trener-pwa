@@ -332,6 +332,15 @@ try {
  for(const f of fs.readdirSync(path.join(root,'content')).filter(f=>f.endsWith('.json')&&!superseded.has(f))) {
    try {for(const x of flatten(json('content/'+f)))content.push({...x,path:'content/'+f+':'+x.path});}catch{}
  }
+ // Build 100: karty HT I–IV i opis schematu ECLS pochodzą z MD i SVG Projektanta, nie z JSON w content/.
+ for (const f of ['js/lesson-diagrams.js']) {
+   const src=fs.readFileSync(path.join(root,f),'utf8');
+   for (const m of src.matchAll(/"((?:[^"\\]|\\.)*)"/g)) if (m[1].includes('→')) content.push({path:f+':tekst',text:JSON.parse('"'+m[1]+'"')});
+ }
+ for (const f of ['ilustracje/schemat-ecls-hipotermia-jasny-v1.1.svg','ilustracje/schemat-ecls-hipotermia-ciemny-v1.1.svg']) {
+   const src=fs.readFileSync(path.join(root,f),'utf8').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+   content.push({path:f+':tekst',text:src});
+ }
 
  // Nazwane wyjątki, każdy ograniczony do konkretnego rodzaju zapisu.
  const num=String.raw`[0-9]+(?:[.,][0-9]+)?(?:\s*[–-]\s*[0-9]+(?:[.,][0-9]+)?)?`;

@@ -13,6 +13,7 @@ import { algorytmyPanel, algorytmDetailScreen, loadAlgorytmy } from "./algorytmy
 import { objawyPanel } from "./objawy.js";
 import { badaniaPanel } from "./badania.js";
 import { lessonIllustration, hasLessonIllustration } from "../lesson-illustrations.js";
+import { lessonBlocksAfterSection, lessonBlocksAtEnd } from "../lesson-diagrams.js";
 import { ekgPanel } from "./wiedza-ekg.js";
 import { dailyQuizEntryCard } from "./daily-quiz.js";
 import { prasowkaStartCard } from "./prasowka.js";
@@ -327,7 +328,7 @@ function richLessonScreen(n, p, l) {
   body.append(
     reviewLabels(l, p),
     l.summary ? h("p", { class: "muted lesson-summary" }, str(l.summary)) : null,
-    ...sections.map((s, i) => !kc && /^co się zmieniło/i.test(s.heading) ? h("aside", { class: "lesson-key", role: "note", "data-testid": "lesson-keychange" },
+    ...sections.flatMap((s, i) => [!kc && /^co się zmieniło/i.test(s.heading) ? h("aside", { class: "lesson-key", role: "note", "data-testid": "lesson-keychange" },
       h("p", { class: "overline" }, s.heading), s.paragraphs.map((t) => h("p", {}, t)),
       s.bullets.length ? h("ul", { class: "lesson-list" }, s.bullets.map((b) => h("li", {}, b))) : null)
     : h("section", { class: "card lesson-section" + (hasLessonIllustration(p, l, s) ? " lesson-section-illustrated" : ""), "data-testid": `lesson-section-${i + 1}` },
@@ -336,10 +337,12 @@ function richLessonScreen(n, p, l) {
         : h("h2", { class: "h3 lesson-h" }, s.heading)) : null,
       s.paragraphs.map((t) => h("p", {}, t)),
       s.bullets.length ? h("ul", { class: "lesson-list" }, s.bullets.map((b) => h("li", {}, b))) : null,
-      lessonIllustration(p, l, s))),
+      lessonIllustration(p, l, s)),
+    ...lessonBlocksAfterSection(p, l, i)]),
     kc ? h("aside", { class: "lesson-key", role: "note", "data-testid": "lesson-keychange" },
       h("p", { class: "overline" }, kc.title), kc.paragraphs.map((t) => h("p", {}, t)),
       kc.bullets.length ? h("ul", { class: "lesson-list" }, kc.bullets.map((b) => h("li", {}, b))) : null) : null,
+    ...lessonBlocksAtEnd(p, l),
     l.source && !q ? h("p", { class: "small lesson-source" }, h("b", {}, "Źródło: "), sourceText(l.source)) : null,
     q ? h("button", { class: "btn btn-filled btn-big btn-block", onclick: () => showQuestion(0), "data-testid": "lesson-next" }, multi ? `Dalej: pytania kontrolne (${qs.length})` : "Dalej: pytanie kontrolne")
       : h("button", { class: "btn btn-filled btn-big btn-block", "data-testid": "lesson-done", onclick: () => { finish(); go(`#/nauka/${p.id}`); } }, "Oznacz jako zrobioną"),
