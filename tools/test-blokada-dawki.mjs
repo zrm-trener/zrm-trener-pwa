@@ -115,7 +115,11 @@ try{
          const hasDose=!it.doseStepPending&&Boolean(it.doseStep?.options?.length);
          let finished=e.serialize();
          if(!hasDose&&it.setsVariant){
-           ok(finished.history.length===1,'lek zmieniający wariant nie zakończył kroku');
+           ok(finished.history.length===0,'lek zmieniający wariant zakończył krok przed zatwierdzeniem');
+           click('drugs-next');
+           finish()?.click();
+           finished=e.serialize();
+           ok(finished.history.length===1,'lek zmieniający wariant: zatwierdzenie nie zakończyło kroku');
            ok(finished.history[0]?.details?.given?.some(g=>g.id===it.id),'lek zmieniający wariant nie został podany');
            out.push({id:it.id,hasDose,problems});continue;
          }

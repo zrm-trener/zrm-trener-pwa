@@ -52,8 +52,7 @@ for (const c of ["09", "12"]) {
     const v = e.getSnapshot();
     const h = v.history.find((x) => x.nodeId === nid);
     const tag = "K" + c + " " + nid + " " + it.id;
-    const immediate = (it.setsVariant === "A" || it.setsVariant === "B") && (!it.doseStep?.options?.length || it.doseStepPending);
-    if (h && !immediate) {
+    if (h) {
       check(tag + ": wycofanie przed zatwierdzeniem nie trafia do nowego omówienia",
         !(h.consideredDrugs || []).some((g) => g.id === it.id) &&
         !(h.details?.given || []).some((g) => g.id === it.id), JSON.stringify(h.consideredDrugs));

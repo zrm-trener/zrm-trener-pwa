@@ -391,15 +391,20 @@ try {
   for (const card of scenarios.keys()) for (const category of ["drug", "fluid", "oxygen"])
     check(card + ": pokrycie " + category, coverage.some(c => c.card === card && c.category === category));
 
-  // Karta 10: dotychczasowe natychmiastowe przejście po wybraniu Metamizolu pozostaje bez zmian.
+  // Karta 10: Metamizol, tak jak pozostałe leki, czeka na zatwierdzenie kroku (decyzja Doktora House'a).
   {
     const sc = scenarios.get("10");
     const found = Object.entries(sc.nodes).flatMap(([nid, n]) => (n.type === "drugSelection" ? n.items : []).filter(immediate).map(it => ({ nid, it })));
-    check("karta 10: pozycja z natychmiastowym przejściem", found.length > 0);
+    check("karta 10: pozycja ustawiająca wariant", found.length > 0);
     for (const { nid, it } of found) {
       const t = restore(sc, savedFor(sc, nid));
       t.e.pickDrug(it.id);
-      check("10/" + nid + ": natychmiastowe przejście bez zmian", t.e.serialize().history.length === 1 && t.e.serialize().history[0].variantSetBy === it.id);
+      check("10/" + nid + ": Metamizol czeka na zatwierdzenie", t.e.serialize().history.length === 0 && t.e.serialize().nodeId === nid);
+      t.e.removeDrug(it.id);
+      check("10/" + nid + ": Metamizol można odznaczyć", t.e.serialize().ext.work.drugs.length === 0 && t.e.serialize().history.length === 0);
+      t.e.pickDrug(it.id);
+      t.e.finishStep();
+      check("10/" + nid + ": zatwierdzenie Metamizolu zmienia wariant", t.e.serialize().history.length === 1 && t.e.serialize().history[0].variantSetBy === it.id);
     }
   }
 

@@ -1194,14 +1194,7 @@ export function createEngine(scenario, options = {}) {
         }
         work.drugs.push({ itemId, doseId: null });
       });
-      // pozycja ustawiająca wariant (karta 10: metamizol) = natychmiastowe przejście do gałęzi, bez dalszego wyboru leków (krok-2.scoring)
-      const node = currentNode();
-      const it = node?.type === "drugSelection" ? (node.items || []).find((x) => x.id === itemId) : null;
-      if (phase === "decision" && pausedAt == null && it && (it.setsVariant === "A" || it.setsVariant === "B") && !needsDose(it) && work.drugs.some((d) => d.itemId === itemId)) {
-        const at = nowFn();
-        finishInteractive(at, false);
-        return snapshot(at);
-      }
+      // Każdy lek, także ustawiający wariant (karta 10: metamizol), czeka na wspólne zatwierdzenie kroku.
       return snapshot();
     },
     pickDose(itemId, doseId) {

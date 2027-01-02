@@ -159,8 +159,8 @@ try {
    check(name+': widok omówienia',p.length===0,p.join('; '));
  }
 
- function compare(name,sc,nid,actions,ending,expected,oldActions=actions) {
-   const N=run(newEngine,sc,nid,actions,ending);
+ function compare(name,sc,nid,actions,ending,expected,oldActions=actions,newEnding=ending) {
+   const N=run(newEngine,sc,nid,actions,newEnding);
    const O=run(oldEngine,sc,nid,oldActions,ending);
    const h=N.state.history[0]||{};
    const actual=h.consideredDrugs||[];
@@ -197,12 +197,18 @@ try {
        if(![it.explanation,it.feedback,it.debrief].some(v=>typeof v==='string'&&v.trim()))missing.push(name);
        if(!needsDose(it)) {
          counts.immediate++;
-         const T=compare(name+' bez podkroku timeout',sc,nid,[['pick',it.id]],'timeout',[]);
-         const immediate=it.setsVariant==='A'||it.setsVariant==='B';
-         const U=compare(name+' bez podkroku cofnięcie',sc,nid,[['pick',it.id],['undo',it.id]],'finish',[],immediate?[['pick',it.id]]:[]);
-         check(name+': lek bez podkroku pozostaje podany tylko po zatwierdzeniu lub natychmiastowym przejściu',
+         let T;
+         if(it.setsVariant==='A'||it.setsVariant==='B') {
+           // Od 101 pozycja zmieniająca wariant też czeka na zatwierdzenie; w -82 kliknięcie kończyło krok od razu.
+           compare(name+' bez podkroku zatwierdzenie',sc,nid,[['pick',it.id]],'timeout',[],[['pick',it.id]],'finish');
+           T=run(newEngine,sc,nid,[['pick',it.id]],'timeout');
+           const h=T.state.history[0]||{};
+           check(name+' bez podkroku timeout: koniec czasu przed zatwierdzeniem',h.timedOut===true&&h.optionId==='timeout'&&h.critical===true&&(h.consideredDrugs||[]).length===0,JSON.stringify({timedOut:h.timedOut,optionId:h.optionId,critical:h.critical}));
+         } else T=compare(name+' bez podkroku timeout',sc,nid,[['pick',it.id]],'timeout',[]);
+         const U=compare(name+' bez podkroku cofnięcie',sc,nid,[['pick',it.id],['undo',it.id]],'finish',[],[]);
+         check(name+': lek bez podkroku pozostaje podany tylko po zatwierdzeniu',
            Boolean(T.state.history[0]?.details?.given?.some(g=>g.id===it.id)) &&
-           Boolean(U.state.history[0]?.details?.given?.some(g=>g.id===it.id))===immediate);
+           !Boolean(U.state.history[0]?.details?.given?.some(g=>g.id===it.id)));
          continue;
        }
        const t=[entry(it,'timeout')],w=[]; // Nowy wymóg: wycofany przed zatwierdzeniem lek nie trafia do omówienia.
