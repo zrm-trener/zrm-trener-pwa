@@ -445,29 +445,24 @@ export function examScreen() {
 }
 
 /* ---------------- Wiedza ---------------- */
-const WIEDZA_SEGMENTS = [["algorytmy", "Algorytmy"], ["leki", "Leki"], ["objawy", "Objawy"], ["badania", "Badania"], ["ekg", "EKG"], ["druk", "Do druku"]];
+const WIEDZA_SEGMENTS = [["algorytmy", "Algorytmy"], ["leki", "Leki"], ["objawy", "Objawy"], ["badania", "Badania"], ["ekg", "EKG"]];
 export async function wiedzaScreen() {
-  const w = await loadJSON("./content/wiedza.json");
   let seg = sessionStorage.getItem("zrm-wiedza-seg");
-  if (!WIEDZA_SEGMENTS.some(([k]) => k === seg)) seg = "leki";
+  if (seg === null) seg = "leki"; // pierwsze wejście: brak zapisanego wyboru
+  else if (!WIEDZA_SEGMENTS.some(([k]) => k === seg)) {
+    seg = WIEDZA_SEGMENTS[0][0];
+    sessionStorage.setItem("zrm-wiedza-seg", seg);
+  }
   const body = h("div", { class: "stack", "data-testid": "wiedza-body" });
-  const staticPanel = (k) => {
-    const items = w.items.filter((i) => i.filter === k);
-    const groups = [...new Set(items.map((i) => i.group))];
-    return h("div", { class: "stack" },
-      ...groups.map((g) => [h("p", { class: "section-title" }, g), h("div", { class: "list" }, items.filter((i) => i.group === g).map((i) => listItem({ href: i.route || "#/wiedza/" + i.id, lead: icon(i.icon), title: i.title, sub: i.subtitle, testid: "w-" + i.id })))]).flat(),
-      h("p", { class: "small muted row", style: { justifyContent: "center" } }, icon("download"), "Wszystko dostępne offline · treści z 2026-12-05"),
-      mockFooter());
-  };
   const btns = WIEDZA_SEGMENTS.map(([k, label]) => h("button", { type: "button", "data-seg": k, "data-testid": "seg-" + k, "aria-pressed": String(k === seg), onclick: async () => {
     seg = k; sessionStorage.setItem("zrm-wiedza-seg", k);
     btns.forEach((b) => { const on = b.dataset.seg === seg; b.setAttribute("aria-pressed", String(on)); }); // 0.8.5 build 39: tylko aria-pressed; znacznik ✓ pokazuje/ukrywa CSS (.seg-wiedza), bez mutacji DOM
     await show();
   } }, icon("check"), label));
-  const show = async () => { body.replaceChildren(seg === "algorytmy" ? await algorytmyPanel() : seg === "leki" ? await lekiPanel() : seg === "objawy" ? await objawyPanel() : seg === "badania" ? await badaniaPanel() : seg === "ekg" ? await ekgPanel() : staticPanel(seg)); };
+  const show = async () => { body.replaceChildren(seg === "algorytmy" ? await algorytmyPanel() : seg === "leki" ? await lekiPanel() : seg === "objawy" ? await objawyPanel() : seg === "badania" ? await badaniaPanel() : await ekgPanel()); };
   await show();
   return tabScreen("wiedza", "Wiedza", [
-    h("div", { class: "seg seg-wiedza seg-wiedza-6", role: "group", "aria-label": "Dział wiedzy" }, btns),
+    h("div", { class: "seg seg-wiedza seg-wiedza-5", role: "group", "aria-label": "Dział wiedzy" }, btns),
     body,
   ]);
 }
