@@ -206,7 +206,11 @@ try {
           if (b) {
             b.click();
             const after = [...view.el.querySelectorAll(".ix-dose")].find((e) => e.dataset.testid === "dose-" + it.id);
-            rec.chosen.push({ id: o.id, fields: details(it.id), text: [...(after?.querySelectorAll(":scope > p") || [])].map((p) => p.textContent) });
+            const selected = [...(after?.querySelectorAll('button.ix-btn[aria-pressed="true"]') || [])];
+            const selectedMatches = selected.length === 1 && selected[0].dataset.testid === "dose-" + it.id + "-" + o.id;
+            const text = [...(after?.querySelectorAll(":scope > p") || [])].map((p) => p.textContent);
+            if (selectedMatches) text.push(selected[0].textContent.replace(/^✓ /, ""));
+            rec.chosen.push({ id: o.id, fields: details(it.id), text });
             // Umożliw sprawdzenie kolejnej opcji tej samej pozycji.
             const d = state.interactive.work.drugs.find((x) => x.itemId === it.id);
             delete d.doseId;
