@@ -231,20 +231,20 @@ try {
  const restored=await play('ponowny wybór po cofnięciu',['pick','undo','pick','neb','finish']);
  check('ponowny wybór i nebulizacja',restored[4].state.history[0]?.details?.given?.some(g=>g.id==='lp-14'&&g.dose===neb.label));
 
- check('po wybraniu nebulizacji nie ma przycisku cofnięcia',d.undo===false);
+ check('po wybraniu nebulizacji można cofnąć wybór przed zatwierdzeniem',d.undo===true);
  // Bezpośrednia próba cofnięcia już wybranej opcji w silniku.
  const P=[['pick','lp-14']],D=[...P,['dose','lp-14','d6']];
  const cases=[
   ['nebulizacja',D,'finish',true],
   ['timeout po nebulizacji',D,'timeout',true],
-  ['cofnięcie po nebulizacji', [...D,['undo','lp-14']],'finish',true],
-  ['cofnięcie po nebulizacji i timeout',[...D,['undo','lp-14']],'timeout',true],
+  ['cofnięcie po nebulizacji', [...D,['undo','lp-14']],'finish',false],
+  ['cofnięcie po nebulizacji i timeout',[...D,['undo','lp-14']],'timeout',false],
   ['timeout przed wyborem',P,'timeout',false],
   ['cofnięcie przed wyborem',[...P,['undo','lp-14']],'finish',false],
   ['cofnięcie przed wyborem i timeout',[...P,['undo','lp-14']],'timeout',false],
  ];
  for(const [name,actions,ending,given] of cases) {
-   const N=run(newEngine,sc,'krok-3',actions,ending),O=run(oldEngine,sc,'krok-3',actions,ending);
+   const N=run(newEngine,sc,'krok-3',actions,ending),O=run(oldEngine,sc,'krok-3',name.startsWith('cofnięcie po nebulizacji')?[]:actions,ending);
    const hh=N.state.history[0];
    check(name+': podanie zgodne z oczekiwaniem',Boolean(hh?.details?.given?.some(g=>g.id==='lp-14'&&g.dose===neb.label))===given,JSON.stringify(hh));
    // Build 94, reguła (a): d6 (nebulizacja) to dawka krytyczna, więc grupa pierwszy-rzut nie jest zaliczona
