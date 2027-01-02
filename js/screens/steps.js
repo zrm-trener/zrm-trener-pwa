@@ -13,7 +13,7 @@ import { drawingBox, zoneOf } from "../anatomy.js";
 import { FIELDS, FIELD_LABEL, SIDE_LABEL, lungSideLabels, REVIEW_CONFLICT_MARK, isLungAuscultation, pointsOfField, fieldRequired, fieldResult, heardFields, fieldClipLabels, fieldGroupLabel, lungDisplayText, fieldOfPoint } from "../osluchiwanie-4-pola.js";
 import { reviewModeOn } from "../core.js";
 import { flowValues, findingOf, needsDose, resultOf } from "../interactive.js";
-import { renderBag, deviceSvg, butlaSvg, studentDrugText, drugFinishLock } from "./ampularium.js";
+import { renderBag, deviceSvg, butlaSvg, studentDrugText, drugFinishLock, toggleDrugSelection, toggleDoseSelection, preserveDrugView } from "./ampularium.js";
 import { openLayer, closeLayer } from "../backlayers.js";
 import { audioFileFor, audioPlayer, stopAudio, NO_RECORDING } from "../audio.js";
 import { displayOrder, orderMemo } from "../shuffle.js";
@@ -503,10 +503,10 @@ function litersText(v) {
  */
 /** Haptyka na zatrzaskach suwaka: navigator.vibrate(10), jeśli przeglądarka to obsługuje (bez błędów, gdy nie). */
 function buzz() { try { if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(10); } catch (e) { /* brak haptyki */ } }
-function flowSlider({ vals, unit, onPick: pickRaw }) {
+function flowSlider({ vals, unit, onPick: pickRaw, onClear }) {
   const onPick = (v) => { buzz(); pickRaw(v); };
   const N = vals.length;
-  let cur = null, enabled = false, dragging = false;
+  let cur = null, enabled = false, dragging = false, tapSelected = null;
   const pos = (i) => "calc(14px + (100% - 28px) * " + (N > 1 ? i / (N - 1) : 0) + ")";
   const stops = vals.map((v, i) => h("span", { class: "ox-stop", "aria-hidden": "true", "data-testid": "flow-" + v, "data-value": String(v), style: { left: pos(i) } }, h("span", { class: "ox-dot" }), h("span", { class: "ox-lab" }, String(v))));
   const fill = h("span", { class: "ox-fill", "aria-hidden": "true" });
@@ -514,14 +514,28 @@ function flowSlider({ vals, unit, onPick: pickRaw }) {
   const track = h("span", { class: "ox-track", "aria-hidden": "true" });
   const slider = h("div", { class: "ox-slider", role: "slider", tabindex: "0", "data-testid": "flow-dial", "aria-label": "Przepływ tlenu, " + unit, "aria-valuemin": "0", "aria-valuemax": String(N - 1), "aria-valuenow": "0", "aria-valuetext": "nie ustawiono", "aria-disabled": "true" }, track, fill, stops, thumb);
   const idxAt = (clientX) => { const r = slider.getBoundingClientRect(); const x = Math.min(Math.max(clientX - r.left - 14, 0), r.width - 28); return Math.round((x / (r.width - 28)) * (N - 1)); };
-  const pick = (e) => { const i = idxAt(e.clientX); if (i !== cur) onPick(vals[i]); };
-  slider.addEventListener("pointerdown", (e) => { if (!enabled) return; dragging = true; slider.setPointerCapture?.(e.pointerId); pick(e); });
+  const pick = (e) => {
+    const i = idxAt(e.clientX);
+    if (i !== cur) { tapSelected = null; onPick(vals[i]); }
+  };
+  slider.addEventListener("pointerdown", (e) => {
+    if (!enabled) return;
+    dragging = true;
+    slider.setPointerCapture?.(e.pointerId);
+    const i = idxAt(e.clientX);
+    tapSelected = cur != null && i === cur ? i : null;
+    if (tapSelected == null) pick(e);
+  });
   slider.addEventListener("pointermove", (e) => { if (dragging) pick(e); });
-  const end = () => { dragging = false; };
-  slider.addEventListener("pointerup", end); slider.addEventListener("pointercancel", end);
+  slider.addEventListener("pointerup", (e) => {
+    if (dragging && tapSelected != null && cur === tapSelected && idxAt(e.clientX) === tapSelected) { buzz(); onClear(); }
+    dragging = false; tapSelected = null;
+  });
+  slider.addEventListener("pointercancel", () => { dragging = false; tapSelected = null; });
   slider.addEventListener("keydown", (e) => {
     const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
     const jump = e.key === "Home" ? 0 : e.key === "End" ? N - 1 : null;
+    if (enabled && cur != null && (e.key === "Delete" || e.key === "Backspace")) { e.preventDefault(); onClear(); return; }
     if (!enabled || cur == null || (d == null && jump == null)) return;
     e.preventDefault();
     const nx = jump != null ? jump : cur + d;
@@ -557,7 +571,12 @@ function renderOxygen(node, snap, api) {
   const ordered = node.deviceOrder?.mode === "randomPerAttempt" ? seededOrder(devList, "dev:" + (snap.startedAt ?? "")) : devList; // losowana raz na podejście (stała w jego trakcie)
   // Wybór sposobu podania ustawia suwak na pozycji startowej (0, a gdyby karta jej nie miała — pierwsza wartość).
   const startOf = (dev) => { const v = flowValues(node, dev); return v.includes(0) ? 0 : v[0]; };
-  const onDev = (id) => api.act((e) => { e.setDevice(id); const w = e.getSnapshot().interactive?.work; if (w?.flow == null) e.setFlow(startOf(node.devices.find((d) => d.id === id))); });
+  const onDev = (id) => api.act((e) => {
+    if (e.getSnapshot().interactive?.work?.device === id) { e.setDevice(null); return; }
+    e.setDevice(id);
+    const w = e.getSnapshot().interactive?.work;
+    if (w?.flow == null) e.setFlow(startOf(node.devices.find((d) => d.id === id)));
+  });
   const chips = ordered.map((it, i) => h("button", { class: "ox-chip", type: "button", role: "radio", "aria-checked": "false", tabindex: i === 0 ? "0" : "-1", "data-testid": "dev-" + it.id, "data-value": it.id, onclick: () => onDev(it.id) },
     h("span", { class: "ox-chip-t" }, it.label), h("span", { class: "ox-chip-ok", "aria-hidden": "true" }, icon("check"))));
   const chipGroup = h("div", { class: "ox-chips dv-cards", role: "radiogroup", "aria-label": "Sposób podania tlenu" }, chips);
@@ -625,7 +644,7 @@ function renderOxygen(node, snap, api) {
     if (flowFor !== (dev?.id ?? null) || !slider) {
       flowFor = dev?.id ?? null;
       const vals = flowValues(node, dev); // wartości suwaka — wyłącznie z pliku scenariusza
-      slider = flowSlider({ vals, unit, onPick: (v) => api.act((e) => e.setFlow(v)) });
+      slider = flowSlider({ vals, unit, onPick: (v) => api.act((e) => e.setFlow(v)), onClear: () => api.act((e) => e.setFlow(null)) });
       flowBox.replaceChildren(slider.value, h("div", { class: "ox-stepbtns" }, slider.minus, slider.plus));
       sliderBox.replaceChildren(slider.slider);
     }
@@ -665,7 +684,7 @@ function renderDrugs(node, snap, api, sc) {
   if (bag) return bag;
   const drugLabel = (v) => reviewModeOn() ? v : (studentDrugText(v) || "");
   // Zapas, gdy plików rysunków nie ma (np. brak sieci przy pierwszym uruchomieniu): zwykła lista, bez wyszukiwarki i bez licznika limitu.
-  const btns = (node.items || []).filter((it) => !it.neutral).map((it) => ({ it, b: h("button", { class: "ix-btn", "data-testid": `drug-${it.id}`, "aria-pressed": "false", onclick: () => api.act((e) => e.pickDrug(it.id)) }, h("span", {}, drugLabel(it.label))) }));
+  const btns = (node.items || []).filter((it) => !it.neutral).map((it) => ({ it, b: h("button", { class: "ix-btn", "data-testid": `drug-${it.id}`, "aria-pressed": "false", onclick: () => api.act((e) => toggleDrugSelection(e, it.id)) }, h("span", {}, drugLabel(it.label))) }));
   const given = h("div", { class: "stack", "data-testid": "drug-given" });
   const finish = finishBtn(node.finish?.label || "Zakończ podawanie leków", () => api.finish());
   const lock = drugFinishLock(node, finish, api, "dose-lock-note");
@@ -674,37 +693,38 @@ function renderDrugs(node, snap, api, sc) {
     h("section", { class: "card ix-given" }, h("p", { class: "overline" }, "Wybrane"), given),
     h("div", { class: "ix-list", role: "group", "aria-label": "Torba z lekami" }, btns.map((x) => x.b)),
     stickyFoot(lock.box, finish));
-  let sig = "";
+  let sig = "", restorePending = null;
   function refresh(s) {
     const drugs = s.interactive?.work?.drugs || [];
     const max = node.selection?.enforceOnScreen === false ? null : node.selection?.maxItems;
     const counted = drugs.filter((d) => !(node.items.find((x) => x.id === d.itemId)?.neutral)).length;
     const limitReached = Boolean(max && counted >= max);
-    for (const { it, b } of btns) { const on = drugs.some((d) => d.itemId === it.id); b.setAttribute("aria-pressed", on ? "true" : "false"); b.disabled = on || (!it.neutral && limitReached); }
+    for (const { it, b } of btns) { const on = drugs.some((d) => d.itemId === it.id); b.setAttribute("aria-pressed", on ? "true" : "false"); b.disabled = s.phase != null ? s.phase !== "decision" : false; }
     const nsig = JSON.stringify(drugs);
     if (nsig !== sig) {
       sig = nsig;
+      restorePending = preserveDrugView(given);
       given.replaceChildren(...(drugs.length ? drugs.map((d) => {
         const it = node.items.find((i) => i.id === d.itemId);
         const reviewNote = reviewModeOn() && typeof it.reviewNote === "string" && it.reviewNote
           ? h("p", { class: "xs", "data-testid": "review-note-" + it.id, style: { overflowWrap: "anywhere", whiteSpace: "pre-wrap" } }, h("b", {}, "Notatka recenzenta: "), it.reviewNote) : null;
         if (!needsDose(it)) return h("div", { class: "ix-dose", "data-testid": `given-${it.id}` }, h("p", { class: "small" }, icon("check"), ` ${drugLabel(it.label)}`), reviewNote);
-        const chosen = it.doseStep.options.find((o) => o.id === d.doseId);
+        
         return h("div", { class: "ix-dose", "data-testid": `dose-${it.id}` }, h("p", { class: "small" }, h("b", {}, drugLabel(it.label))), reviewNote,
-          chosen ? h("p", { class: "small" }, icon("check"), ` ${drugLabel(chosen.label)}`)
-            : [h("p", { class: "small", id: `dq-${it.id}` }, drugLabel(it.doseStep.question) || "Dawka i droga podania"),
+          [h("p", { class: "small", id: `dq-${it.id}` }, drugLabel(it.doseStep.question) || "Dawka i droga podania"),
               h("div", { class: "ix-list", role: "group", "aria-labelledby": `dq-${it.id}` },
-                memo(`dose:${it.id}`, it.doseStep.options, it.doseStep).map((o) => h("button", { class: "ix-btn", "data-testid": `dose-${it.id}-${o.id}`, onclick: () => api.act((e) => e.pickDose(it.id, o.id)) }, drugLabel(o.label))))]);
+                memo(`dose:${it.id}`, it.doseStep.options, it.doseStep).map((o) => h("button", { class: "ix-btn", "data-testid": `dose-${it.id}-${o.id}`, "aria-pressed": d.doseId === o.id ? "true" : "false", onclick: () => api.act((e) => toggleDoseSelection(e, it.id, o.id)) }, (d.doseId === o.id ? "✓ " : "") + drugLabel(o.label))))]);
       }) : [h("p", { class: "xs muted" }, "Nie wybrano jeszcze żadnego leku.")]));
     }
     for (const d of drugs) {
       const it = node.items.find((i) => i.id === d.itemId);
-      if (!it || !needsDose(it) || d.doseId) continue;
-      const box = [...given.children].find((x) => x.dataset.testid === "dose-" + d.itemId);
+      if (!it) continue;
+      const box = [...given.children].find((x) => x.dataset.testid === (needsDose(it) ? "dose-" : "given-") + d.itemId);
       if (box && !box.querySelector(".drug-undo")) {
         box.append(lock.undo(it, () => btns.find((x) => x.it.id === d.itemId)?.b.focus()));
       }
     }
+    if (restorePending) { restorePending(); restorePending = null; }
     lock.update(drugs);
   }
   refresh(snap);
@@ -748,7 +768,7 @@ function renderChecklist(node, snap, api) {
 
 /* ---------------- handover ---------------- */
 function renderHandover(node, snap, api) {
-  const schema = radioGroup({ label: "Schemat raportu", testid: "schema", items: displayOrder(node.schemaOptions, node).map((s) => ({ id: s.id, label: s.label })), onPick: (id) => api.act((e) => e.setSchema(id)) });
+  const schema = radioGroup({ label: "Schemat raportu", testid: "schema", items: displayOrder(node.schemaOptions, node).map((s) => ({ id: s.id, label: s.label })), onPick: (id) => api.act((e) => e.setSchema(e.getSnapshot().interactive?.work?.schema === id ? null : id)) });
   const rows = displayOrder(node.elements, node).map((it) => ({ it, b: h("button", { class: "ix-btn", role: "checkbox", "aria-checked": "false", "data-testid": `el-${it.id}`, onclick: () => api.act((e) => e.toggleItem(it.id)) }, it.label) }));
   const el = h("div", { class: "ix", "data-ix": "handover" },
     questionBlock(node),
