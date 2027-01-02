@@ -43,7 +43,7 @@ for (const f of fs.readdirSync(path.join(ROOT,"content")).filter(f=>/^nauka-uraz
 }
 const cfg = fs.readFileSync(path.join(ROOT,"js/config.js"),"utf8");
 const VERSION = cfg.match(/APP_VERSION = "([^"]+)"/)[1] + "-" + cfg.match(/APP_BUILD = "([^"]+)"/)[1];
-check("build 100", /APP_BUILD = "100"/.test(cfg) && sw.includes('const CACHE_VERSION = "zrm-trener-0.8.5-100"'));
+check("build 101", /APP_BUILD = "101"/.test(cfg) && sw.includes('const CACHE_VERSION = "zrm-trener-0.8.5-101"'));
 const data = JSON.parse(fs.readFileSync(path.join(ROOT,"content/schemat-badania-urazowego-v1.1.json"),"utf8"));
 
 const browser = await chromium.launch({executablePath:"/usr/bin/google-chrome",headless:true,args:["--no-sandbox","--hide-scrollbars"]});
